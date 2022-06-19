@@ -1,0 +1,63 @@
+package net.crankedpvp.crankedarmor.listeners;
+
+import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedarmor.struct.cache.ArmorSetCache;
+import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
+import net.crankedpvp.crankedutils.utils.cache.CacheManager;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
+
+public class PlayerListener  implements Listener {
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onJoin(PlayerJoinEvent event) {
+        CrankedArmorAPI.refreshArmorSets(event.getPlayer());
+    }
+
+    @EventHandler
+    public void onDeath(PlayerDeathEvent event) {
+        if (event.getEntity() != null) {
+            Bukkit.getScheduler().runTaskLater(CrankedArmor.getInstance(), () -> {
+                CrankedArmorAPI.refreshArmorSets(event.getEntity());
+            }, 30L);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onArmorChange(ArmorEquipEvent event) {
+        ArmorSetCache cache = (ArmorSetCache) CacheManager.getInstance().getCachedPlayer(event.getPlayer()).getCache("armor_set");
+        if (event.getOldArmorPiece() != null && event.getOldArmorPiece().getType() != Material.AIR) {
+            if (CrankedArmorAPI.hasSetTypeOnItem(event.getOldArmorPiece()))
+                cache.removeArmorSet(CrankedArmorAPI.getSetTypeOnItem(event.getOldArmorPiece()));
+        }
+        if (event.getNewArmorPiece() != null && event.getNewArmorPiece().getType() != Material.AIR) {
+            if (CrankedArmorAPI.hasSetTypeOnItem(event.getNewArmorPiece()))
+                cache.addArmorSet(CrankedArmorAPI.getSetTypeOnItem(event.getNewArmorPiece()));
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onAttack(EntityDamageByEntityEvent event) {
+        Entity attacker = event.getDamager();
+        Entity attacked = event.getEntity();
+        if (attacked instanceof Player) {
+            ArmorSetCache cache = (ArmorSetCache) CacheManager.getInstance().getCachedPlayer((Player) attacked).getCache("armor_set");
+            if (cache.getCurrentArmorSet() != null)
+                cache.getCurrentArmorSet().onAttacked((Player) attacked, attacker, event);
+        }
+        if (attacker instanceof Player) {
+            ArmorSetCache cache = (ArmorSetCache) CacheManager.getInstance().getCachedPlayer((Player) attacker).getCache("armor_set");
+            if (cache.getCurrentArmorSet() != null)
+                cache.getCurrentArmorSet().onAttack((Player) attacker, attacked, event);
+        }
+    }
+}

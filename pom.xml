@@ -12,6 +12,7 @@
     <modules>
         <module>Utils</module>
         <module>Enchants</module>
+        <module>Armor</module>
     </modules>
 
     <properties>

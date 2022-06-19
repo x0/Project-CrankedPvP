@@ -1,0 +1,5 @@
+INVALID_ARMOR_SET: "&c&l(!)&c Invalid armor set name."
+
+NA_COMMAND_HELP:
+  - "&8--- &4Cranked &cArmor Sets &8---"
+  - "&4/na &cset &7<armorset> [player]"

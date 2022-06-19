@@ -48,7 +48,7 @@ public class ArmorSwapListener implements Listener {
 
         /*ArmorSetCache armorSetCache = (ArmorSetCache) CacheManager.getInstance().getCachedPlayer(event.getPlayer()).getCache("armor_set");
         armorSetCache.clear();
-        NightmareArmorSetsAPI.refreshArmorSets(player);*/
+        CrankedArmorAPI.refreshArmorSets(player);*/
 
 
         player.setItemInHand(armorItem);
