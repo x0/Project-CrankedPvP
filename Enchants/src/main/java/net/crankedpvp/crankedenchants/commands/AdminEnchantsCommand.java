@@ -322,8 +322,7 @@ public class AdminEnchantsCommand extends CommandBase {
         EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(sender.getItemInHand());
 
         if (enchantedItemBuilder.hasEnchantment(enchantment)) {
-            Language.ALREADY_HAS_ENCHANTMENT.send(sender);
-            return;
+            enchantedItemBuilder.removeEnchantment(enchantment);
         }
 
         enchantedItemBuilder.addEnchantment(enchantment, level);
