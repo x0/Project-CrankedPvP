@@ -11,6 +11,7 @@
 
     <modules>
         <module>Utils</module>
+        <module>Enchants</module>
     </modules>
 
     <properties>
@@ -51,6 +52,11 @@
                 <groupId>net.objecthunter</groupId>
                 <artifactId>exp4j</artifactId>
                 <version>${exp4j-version}</version>
+            </dependency>
+            <dependency>
+                <artifactId>Utils</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.sk89q</groupId>

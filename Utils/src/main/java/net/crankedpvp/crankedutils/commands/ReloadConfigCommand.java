@@ -8,8 +8,8 @@ import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.base.CommandBase;
 import org.bukkit.entity.Player;
 
-@Command("nreload")
-@Alias("nightmarereload")
+@Command("creload")
+@Alias("crankedreload")
 public class ReloadConfigCommand extends CommandBase {
 
     private final ConfigManager configManager;
