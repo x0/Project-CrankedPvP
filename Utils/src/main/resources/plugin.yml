@@ -1,0 +1,7 @@
+name: CrankedUtils
+main: com.nightmaremc.nightmareutils.NightmareUtils
+version: ${git.total.commit.count}
+description: ${git.commit.id.abbrev"}
+depend:
+  - WorldGuard
+  - Factions

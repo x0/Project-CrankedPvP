@@ -4,13 +4,119 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.example</groupId>
+    <groupId>net.crankedpvp</groupId>
     <artifactId>ProjectCranked</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <version>1.0</version>
+
+    <modules>
+        <module>Utils</module>
+    </modules>
 
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
+
+        <world-guard-version>6.1</world-guard-version>
+        <particle-api-version>1.7</particle-api-version>
+        <item-nbt-api-plugin-version>2.9.2</item-nbt-api-plugin-version>
+        <triumph-gui-version>3.1.2</triumph-gui-version>
+        <spigot-version>1.8.8-R0.1-SNAPSHOT</spigot-version>
+        <lombok-version>1.18.24</lombok-version>
+        <matt-framework-version>1.4.6</matt-framework-version>
+        <factions-version>1.6.9.5-U0.5.18</factions-version>
+        <world-guard-version>6.1</world-guard-version>
+        <exp4j-version>0.4.8</exp4j-version>
     </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.spigotmc</groupId>
+            <artifactId>spigot</artifactId>
+            <version>${spigot-version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok-version}</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>net.objecthunter</groupId>
+                <artifactId>exp4j</artifactId>
+                <version>${exp4j-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.sk89q</groupId>
+                <artifactId>worldguard</artifactId>
+                <version>${world-guard-version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>xyz.xenondevs</groupId>
+                <artifactId>particle</artifactId>
+                <version>${particle-api-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>de.tr7zw</groupId>
+                <artifactId>item-nbt-api-plugin</artifactId>
+                <version>${item-nbt-api-plugin-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>dev.triumphteam</groupId>
+                <artifactId>triumph-gui</artifactId>
+                <version>${triumph-gui-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>me.mattstudios.utils</groupId>
+                <artifactId>matt-framework</artifactId>
+                <version>${matt-framework-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.massivecraft</groupId>
+                <artifactId>Factions</artifactId>
+                <version>${factions-version}</version>
+                <scope>provided</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>pl.project13.maven</groupId>
+                <artifactId>git-commit-id-plugin</artifactId>
+                <version>4.0.0</version>
+                <executions>
+                    <execution>
+                        <id>get-the-git-infos</id>
+                        <goals>
+                            <goal>revision</goal>
+                        </goals>
+                        <phase>initialize</phase>
+                    </execution>
+                </executions>
+                <configuration>
+                    <dotGitDirectory>${project.basedir}/.git</dotGitDirectory>
+                    <prefix>git</prefix>
+                    <verbose>false</verbose>
+                    <generateGitPropertiesFile>true</generateGitPropertiesFile>
+                    <generateGitPropertiesFilename>${project.basedir}/target/git.properties</generateGitPropertiesFilename>
+                    <format>json</format>
+                    <gitDescribe>
+                        <skip>false</skip>
+                        <always>false</always>
+                        <dirty>-dirty</dirty>
+                    </gitDescribe>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 
 </project>
