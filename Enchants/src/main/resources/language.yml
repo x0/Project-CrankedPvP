@@ -33,7 +33,7 @@ NE_COMMAND_HELP:
 INVALID_ENCHANTMENT_NAME: "&c&l(!) &cInvalid enchantment name."
 INVALID_ENCHANTMENT_LEVEL: "&c&l(!) &cInvalid enchantment level (max level: {max})."
 EMPTY_HAND: "&c&l(!) &cPlease hold an item in your hand."
-ALREADY_HAS_ENCHANTMENT: "&c&l(!) &cThis item already has this enchantment."
+ALREADY_HAS_ENCHANTMENT: "&c&l(!) &cThis item already has this enchantment with a higher level."
 DOESNT_HAVE_ANY_ENCHANTMENTS: "&c&l(!) &cThis item doesn't have any enchantments."
 
 ADMIN_RELOADING: "&c&l(!) &7Reloading configs now..."

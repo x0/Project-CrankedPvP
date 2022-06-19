@@ -124,10 +124,20 @@ public class BookListeners implements Listener {
                 player.playSound(player.getLocation(), Sound.LAVA_POP, 5.0F, 0.1F);
                 this.lavaParticle.setLocation(player.getLocation()).display(PVPUtils.getNearbyPlayers(player, 20));
                 break;
-            case CONTAINS:
+            case CONTAINS_HIGHER_LEVEL:
                 event.setCancelled(true);
                 Language.ALREADY_HAS_ENCHANTMENT.send(player);
                 player.playSound(player.getLocation(), Sound.ANVIL_LAND, 5.0F, 0.1F);
+                break;
+            case CONTAINS_LOWER_LEVEL:
+                event.setCancelled(true);
+                enchantedItemBuilder.removeEnchantment(enchantment);
+                enchantedItemBuilder.addEnchantment(enchantment, level);
+                event.setCurrentItem(enchantedItemBuilder.build());
+                event.setCursor(null);
+                player.playSound(player.getLocation(), Sound.LEVEL_UP, 1.0f, 0.75f);
+                this.spellParticle.setLocation(player.getLocation()).display(PVPUtils.getNearbyPlayers(player, 20));
+                this.critMagicParticle.setLocation(player.getLocation()).display(PVPUtils.getNearbyPlayers(player, 20));
                 break;
             case INVALID_COUNT:
                 event.setCancelled(true);
@@ -153,8 +163,13 @@ public class BookListeners implements Listener {
     private EnchantResult applyEnchantment(EnchantedItemBuilder enchantedItemBuilder, BookBuilder bookBuilder) {
         Enchantment enchantment = bookBuilder.getBookEnchantment();
 
-        if (enchantedItemBuilder.hasEnchantment(enchantment))
-            return EnchantResult.CONTAINS;
+        if (enchantedItemBuilder.hasEnchantment(enchantment)) {
+            if (enchantedItemBuilder.getEnchantmentLevel(enchantment) < bookBuilder.getBookLevel()) {
+                return EnchantResult.CONTAINS_LOWER_LEVEL;
+            }
+            return EnchantResult.CONTAINS_HIGHER_LEVEL;
+        }
+
 
         if (enchantedItemBuilder.build().getAmount() > 1 || bookBuilder.build().getAmount() > 1)
             return EnchantResult.INVALID_COUNT;
@@ -184,7 +199,7 @@ public class BookListeners implements Listener {
     }
 
     private enum EnchantResult {
-        SUCCESS, FAIL, DESTROY, INVALID_COUNT, INVALID_TYPE, CONTAINS, NOT_ENOUGH_SLOTS, PROTECTED
+        SUCCESS, FAIL, DESTROY, INVALID_COUNT, INVALID_TYPE, CONTAINS_LOWER_LEVEL, CONTAINS_HIGHER_LEVEL, NOT_ENOUGH_SLOTS, PROTECTED
     }
 
     private int generateChance() {
