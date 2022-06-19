@@ -1,0 +1,7 @@
+/target/
+/.idea/
+*.iml
+*/target/
+*/dependency-reduced-pom.xml
+/Enchantments/out/
+*/out/
