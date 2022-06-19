@@ -94,6 +94,7 @@
     </dependencyManagement>
 
     <build>
+        <finalName>Cranked${project.name}</finalName>
         <plugins>
             <plugin>
                 <groupId>pl.project13.maven</groupId>

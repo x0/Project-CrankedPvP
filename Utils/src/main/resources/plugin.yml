@@ -1,5 +1,5 @@
 name: CrankedUtils
-main: com.nightmaremc.nightmareutils.NightmareUtils
+main: net.crankedpvp.crankedutils.CrankedUtils
 version: ${git.total.commit.count}
 description: ${git.commit.id.abbrev"}
 depend:
