@@ -1,7 +1,7 @@
 name: CrankedUtils
 main: net.crankedpvp.crankedutils.CrankedUtils
-version: ${git.total.commit.count}
-description: ${git.commit.id.abbrev"}
+version: ${git.total.commit.count}.0
+description: "§fcommit id: §a${git.commit.id.abbrev}"
 depend:
   - WorldGuard
   - Factions
