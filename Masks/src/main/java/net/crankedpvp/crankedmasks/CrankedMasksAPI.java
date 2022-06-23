@@ -2,12 +2,14 @@ package net.crankedpvp.crankedmasks;
 
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
-import net.crankedpvp.crankedmasks.struct.MaskType;
+import net.crankedpvp.crankedmasks.struct.Mask;
+import net.crankedpvp.crankedmasks.struct.MasksRegister;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
 public class CrankedMasksAPI {
-    public static MaskType getMaskTypeFromItem(ItemStack item) {
+
+    public static Mask getMaskFromItem(ItemStack item) {
         if(item == null || item.getType() == Material.AIR)
             return null;
         if(item.getType() != Material.SKULL_ITEM)
@@ -15,10 +17,10 @@ public class CrankedMasksAPI {
         NBTItem wrapper = new NBTItem(item);
         if(!wrapper.hasKey("cosmicType") || !wrapper.getString("cosmicType").equals("mask"))
             return null;
-        NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
-        if(!cosmicData.hasKey("maskType"))
+        NBTCompound compound = wrapper.getOrCreateCompound("cosmicData");
+        if(!compound.hasKey("maskType"))
             return null;
-        return MaskType.valueOf(cosmicData.getString("maskType"));
+        return MasksRegister.getInstance().getMaskFromID(compound.getString("maskType"));
     }
 
     public static boolean itemHasMaskEquipped(ItemStack item) {
@@ -26,14 +28,14 @@ public class CrankedMasksAPI {
             return false;
         if(!item.getType().name().contains("_HELMET"))
             return false;
-        NBTItem wrapper = new NBTItem(item);
-        if(wrapper.hasKey("cosmicType") && wrapper.getString("cosmicType").equals("mask"))
+        NBTItem compound = new NBTItem(item);
+        if(compound.hasKey("cosmicType") && compound.getString("cosmicType").equals("mask"))
             return false;
-        NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
+        NBTCompound cosmicData = compound.getOrCreateCompound("cosmicData");
         return cosmicData.hasKey("maskType");
     }
 
-    public static MaskType getMaskOnItem(ItemStack item) {
-        return MaskType.valueOf(new NBTItem(item).getOrCreateCompound("cosmicData").getString("maskType"));
+    public static Mask getMaskOnItem(ItemStack item) {
+        return MasksRegister.getInstance().getMaskFromID(new NBTItem(item).getOrCreateCompound("cosmicData").getString("maskType"));
     }
 }

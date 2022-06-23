@@ -68,11 +68,11 @@ public class ArmorSetRegister {
     public ArmorSet getArmorSetFromName(String name) {
         Validate.notNull(name);
         Validate.notEmpty(name);
-        name = this.getEnchantIDFromName(name);
+        name = this.getArmorIDFromName(name);
         return this.sets.get(name.toLowerCase());
     }
 
-    public String getEnchantIDFromName(String name) {
+    public String getArmorIDFromName(String name) {
         return name.replace(" ", "").toLowerCase(Locale.ROOT);
     }
 

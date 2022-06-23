@@ -1,10 +1,31 @@
 package net.crankedpvp.crankedmasks.struct;
 
+import de.tr7zw.nbtapi.NBTCompound;
+import de.tr7zw.nbtapi.NBTItem;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.inventory.ItemStack;
 
-public abstract class Mask {
+import java.util.List;
+import java.util.Locale;
+
+public abstract class Mask implements Listener {
+
+    public abstract String getName();
+
+    public abstract String getDisplayName();
+
+    public abstract String getTexture();
+
+    public abstract List<String> getPerks();
+
+    public abstract List<String> getLore();
+
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent e)  {}
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent e) {}
@@ -12,4 +33,53 @@ public abstract class Mask {
     public void onEquip(Player player) {}
 
     public void onUnequip(Player player) {}
+
+    public String getID() {
+        return this.getName().toLowerCase(Locale.ROOT).replace(" ", "");
+    }
+
+    public ItemStack apply(ItemStack item) {
+        short durability = item.getDurability();
+        short maxDurability = item.getType().getMaxDurability();
+        item = new ItemBuilder(item).addLore("&7&lATTACHED: " + this.getDisplayName() + " &f(" + String.join(", ", this.getPerks()) + "&f)").colorize().build();
+
+        NBTItem wrapper = new NBTItem(item);
+        NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
+        cosmicData.setString("maskType", this.getName());
+        return wrapper.getItem();
+    }
+
+    public ItemStack remove(ItemStack item) {
+        NBTItem nbt = new NBTItem(item);
+        NBTCompound cosmicData = nbt.getOrCreateCompound("cosmicData");
+        cosmicData.removeKey("maskType");
+        item = nbt.getItem();
+        List<String> lore = item.getItemMeta().getLore();
+        if(lore != null) {
+            lore.removeIf(string -> string.startsWith("&7&lATTACHED:"));
+            item = new ItemBuilder(item).setLore(lore).build();
+        }
+
+        return item;
+    }
+
+    public ItemStack getItem() {
+        ItemStack skull = SkullUtils.getSkull(this.getTexture());
+        skull = new ItemBuilder(skull).setName(this.getDisplayName())
+                .addLore(this.getPerks())
+                .addLore(this.getLore())
+                .addLore("")
+                .addLore("&7&oAttach this mask to any helmet")
+                .addLore("&7to give it a visual override!")
+                .addLore("")
+                .addLore("&7To equip, place this mask on a helmet.")
+                .addLore("&7To remove, right-click helmet while attached.")
+                .colorize()
+                .build();
+        NBTItem wrapper = new NBTItem(skull);
+        wrapper.setString("cosmicType", "mask");
+        NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
+        cosmicData.setString("maskType", this.getID());
+        return wrapper.getItem();
+    }
 }

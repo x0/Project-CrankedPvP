@@ -70,7 +70,7 @@ public class CrankedArmor extends JavaPlugin {
 
     private void registerCommandParameters() {
         this.commandManager.getParameterHandler().register(ArmorSet.class, argument -> {
-            ArmorSet armorSet = this.armorSetRegister.getArmorSetFromID(this.armorSetRegister.getEnchantIDFromName(String.valueOf(argument)));
+            ArmorSet armorSet = this.armorSetRegister.getArmorSetFromID(this.armorSetRegister.getArmorIDFromName(String.valueOf(argument)));
             return new TypeResult(armorSet, argument);
         });
     }

@@ -1,13 +1,5 @@
 package net.crankedpvp.crankedmasks.items;
 
-import net.crankedpvp.crankedmasks.CrankedMasksAPI;
-import net.crankedpvp.crankedmasks.struct.MaskType;
-import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.event.inventory.ClickType;
-import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.inventory.ItemStack;
-
 public class MaskItem {
     public MaskItem() {
 
