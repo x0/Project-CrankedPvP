@@ -1,7 +1,7 @@
 package net.crankedpvp.crankedarmor.struct;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
-import net.crankedpvp.crankedarmor.struct.armorsets.*;
+import net.crankedpvp.crankedarmor.armorsets.*;
 import lombok.Getter;
 import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;

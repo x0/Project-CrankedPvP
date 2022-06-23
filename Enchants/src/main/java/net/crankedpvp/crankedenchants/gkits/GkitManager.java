@@ -1,8 +1,8 @@
 package net.crankedpvp.crankedenchants.gkits;
 
 import net.crankedpvp.crankedenchants.CrankedEnchants;
-import net.crankedpvp.crankedenchants.struct.configuration.ConfigManager;
-import net.crankedpvp.crankedenchants.struct.configuration.ConfigParser;
+import net.crankedpvp.crankedenchants.struct.config.ConfigManager;
+import net.crankedpvp.crankedenchants.struct.config.ConfigParser;
 import net.crankedpvp.crankedutils.utils.Pair;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;

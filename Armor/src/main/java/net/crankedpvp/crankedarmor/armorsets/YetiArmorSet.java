@@ -1,7 +1,8 @@
-package net.crankedpvp.crankedarmor.struct.armorsets;
+package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.WeaponArmorSet;
+import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import de.tr7zw.nbtapi.NBTItem;
@@ -16,6 +17,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class YetiArmorSet extends ArmorSet implements WeaponArmorSet {
+
+    @ConfigValue
+    private int damagePercentDecrease = 10;
+    @ConfigValue
+    private int damagePercentIncrease = 10;
     
     @Override
     public String getName() {
@@ -52,12 +58,12 @@ public class YetiArmorSet extends ArmorSet implements WeaponArmorSet {
     }
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
-        super.getDamageHandler().increaseDamage(10, event, "YetiSet");
+        super.getDamageHandler().increaseDamage(this.damagePercentIncrease, event, "YetiSet");
     }
 
     @Override
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
-        super.getDamageHandler().reduceDamage(10, event, "YetiSet");
+        super.getDamageHandler().reduceDamage(this.damagePercentDecrease, event, "YetiSet");
 
     }
 

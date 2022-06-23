@@ -16,6 +16,8 @@ public enum Language {
 
     NA_COMMAND_HELP,
     INVALID_ARMOR_SET,
+    ADMIN_RELOADING,
+    ADMIN_RELOADED,
     ;
 
     private String value;

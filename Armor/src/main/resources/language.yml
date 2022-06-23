@@ -3,3 +3,7 @@ INVALID_ARMOR_SET: "&c&l(!)&c Invalid armor set name."
 NA_COMMAND_HELP:
   - "&8--- &4Cranked &cArmor Sets &8---"
   - "&4/na &cset &7<armorset> [player]"
+
+
+ADMIN_RELOADING: "&c&l(!) &7Reloading configs now..."
+ADMIN_RELOADED: "&c&l(!) &7Reloaded configs and other cool stuff. Took &4%took%ms&7."

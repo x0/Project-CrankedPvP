@@ -1,6 +1,7 @@
-package net.crankedpvp.crankedarmor.struct.armorsets;
+package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -15,6 +16,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class KothArmorSet extends ArmorSet {
+
+    @ConfigValue
+    private int damagePercentIncreaseToPlayers = 20;
+
+    @ConfigValue
+    private int damagePercentIncreaseToMobs = 20;
 
     @Override
     public String getName() {
@@ -64,9 +71,9 @@ public class KothArmorSet extends ArmorSet {
     
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(20, event, "KothSet");
+            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "KothSet");
         } else {
-            super.getDamageHandler().increaseDamage(50, event, "KothSetMob");
+            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToMobs, event, "KothSetMob");
         }
     }
 

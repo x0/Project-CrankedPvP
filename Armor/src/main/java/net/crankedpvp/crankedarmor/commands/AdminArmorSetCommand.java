@@ -1,9 +1,12 @@
 package net.crankedpvp.crankedarmor.commands;
 
+import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.language.Language;
+import net.crankedpvp.crankedarmor.language.LanguageHandler;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.cache.ArmorSetCache;
+import net.crankedpvp.crankedarmor.struct.config.ArmorConfigManager;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
@@ -12,6 +15,14 @@ import org.bukkit.entity.Player;
 
 @Command("na")
 public class AdminArmorSetCommand extends CommandBase {
+
+    private final ArmorConfigManager armorConfigManager;
+    private final LanguageHandler languageHandler;
+
+    public AdminArmorSetCommand(CrankedArmor plugin) {
+        this.armorConfigManager = plugin.getArmorConfigManager();
+        this.languageHandler = plugin.getLanguageHandler();
+    }
 
     @Default
     @Permission("cranked.admin")
@@ -37,6 +48,20 @@ public class AdminArmorSetCommand extends CommandBase {
         if (sender instanceof Player) {
             armorSet.givePlayerArmorSet((Player) sender);
         }
+    }
+
+    @SubCommand("reload")
+    @WrongUsage("&cUsage: /na reload")
+    @Permission("cranked.admin")
+    public void reloadCommand(Player sender) {
+        Language.ADMIN_RELOADING.send(sender);
+        long then = System.currentTimeMillis();
+
+        this.languageHandler.load();
+        this.armorConfigManager.reloadFiles();
+
+        long diff = System.currentTimeMillis() - then;
+        Language.ADMIN_RELOADED.send(sender, str -> str.replace("%took%", String.valueOf(diff)));
     }
 
     @SubCommand("debug")

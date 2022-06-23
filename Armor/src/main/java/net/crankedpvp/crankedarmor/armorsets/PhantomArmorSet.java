@@ -1,7 +1,8 @@
-package net.crankedpvp.crankedarmor.struct.armorsets;
+package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.WeaponArmorSet;
+import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import de.tr7zw.nbtapi.NBTItem;
@@ -17,6 +18,9 @@ import java.util.Arrays;
 import java.util.List;
 
 public class PhantomArmorSet extends ArmorSet implements WeaponArmorSet {
+
+    @ConfigValue
+    private int damagePercentIncrease = 25;
 
     @Override
     public String getName() {
@@ -71,7 +75,7 @@ public class PhantomArmorSet extends ArmorSet implements WeaponArmorSet {
     }
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
-        super.getDamageHandler().increaseDamage(25, event, "PhantomSet");
+        super.getDamageHandler().increaseDamage(this.damagePercentIncrease, event, "PhantomSet");
     }
 
     public List<String> getArmorLore() {

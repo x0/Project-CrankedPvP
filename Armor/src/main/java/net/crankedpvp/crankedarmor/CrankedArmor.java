@@ -9,6 +9,7 @@ import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
+import net.crankedpvp.crankedarmor.struct.config.ArmorConfigManager;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -24,6 +25,7 @@ public class CrankedArmor extends JavaPlugin {
     private CommandManager commandManager;
     private ArmorSetRegister armorSetRegister;
     private LanguageHandler languageHandler;
+    private ArmorConfigManager armorConfigManager;
 
     @Override
     public void onEnable() {
@@ -35,10 +37,13 @@ public class CrankedArmor extends JavaPlugin {
         this.armorSetRegister = new ArmorSetRegister();
         this.armorSetRegister.initialize();
 
+        this.armorConfigManager = new ArmorConfigManager(this);
+        this.armorConfigManager.setupFiles();
+
         this.commandManager = new CommandManager(this);
         this.registerCommandParameters();
         this.registerCommandCompletion();
-        this.commandManager.register(new AdminArmorSetCommand());
+        this.commandManager.register(new AdminArmorSetCommand(this));
 
         this.registerListeners();
 

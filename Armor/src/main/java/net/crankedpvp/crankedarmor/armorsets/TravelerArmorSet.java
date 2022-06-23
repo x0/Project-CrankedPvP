@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedarmor.struct.armorsets;
+package net.crankedpvp.crankedarmor.armorsets;
 
 import com.google.common.collect.Sets;
 import com.massivecraft.factions.FPlayer;
@@ -6,6 +6,7 @@ import com.massivecraft.factions.FPlayers;
 import com.massivecraft.factions.perms.Relation;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -29,6 +30,9 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class TravelerArmorSet extends ArmorSet implements Listener {
+
+    @ConfigValue
+    private int damagePercentIncrease = 30;
 
     private final Map<UUID, TravelerFallingBlock> fallingBlocks;
 
@@ -74,7 +78,7 @@ public class TravelerArmorSet extends ArmorSet implements Listener {
     }
     
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
-        super.getDamageHandler().increaseDamage(30, event, "TravelerSet");
+        super.getDamageHandler().increaseDamage(this.damagePercentIncrease, event, "TravelerSet");
     }
 
     @Override

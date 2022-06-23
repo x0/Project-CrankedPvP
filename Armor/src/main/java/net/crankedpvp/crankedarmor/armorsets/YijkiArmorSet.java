@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedarmor.struct.armorsets;
+package net.crankedpvp.crankedarmor.armorsets;
 
 
 import com.massivecraft.factions.FPlayer;
@@ -7,6 +7,7 @@ import com.massivecraft.factions.perms.Relation;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.WeaponArmorSet;
+import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.LocationUtils;
@@ -23,6 +24,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class YijkiArmorSet extends ArmorSet implements WeaponArmorSet {
+
+    @ConfigValue
+    private int damagePercentDecrease = 30;
+    @ConfigValue
+    private double abilityProcChance = 0.05;
 
     @Override
     public String getName() {
@@ -58,8 +64,8 @@ public class YijkiArmorSet extends ArmorSet implements WeaponArmorSet {
 
     @Override
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
-        super.getDamageHandler().reduceDamage(30, event, "YijkiSet");
-        if (Math.random() < 0.05 && attacker instanceof Player) {
+        super.getDamageHandler().reduceDamage(this.damagePercentDecrease, event, "YijkiSet");
+        if (Math.random() < this.abilityProcChance && attacker instanceof Player) {
         if (!CrankedUtils.getInstance().getWorldGuardUtils().canPvPInRegion(attacker.getLocation()) || !CrankedUtils.getInstance().getWorldGuardUtils().canPvPInRegion(attacked.getLocation())) return;
             this.activateYijki(attacker.getLocation(), attacked);
         }

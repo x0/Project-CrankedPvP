@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedenchants.struct.configuration;
+package net.crankedpvp.crankedenchants.struct.config;
 
 import net.crankedpvp.crankedenchants.gkits.ConfigEnchants;
 import net.crankedpvp.crankedenchants.gkits.MinMaxValue;
