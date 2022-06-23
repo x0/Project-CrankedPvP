@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
-import com.google.common.collect.Sets;
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
 import com.massivecraft.factions.perms.Relation;

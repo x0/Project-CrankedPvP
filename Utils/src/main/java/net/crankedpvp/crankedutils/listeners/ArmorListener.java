@@ -107,15 +107,19 @@ public class ArmorListener implements Listener {
 		if (event.getClick().equals(ClickType.NUMBER_KEY)){
 			numberkey = true;
 		}
+
 		if (event.getSlotType() != SlotType.ARMOR && event.getSlotType() != SlotType.QUICKBAR && event.getSlotType() != SlotType.CONTAINER) return;
 		if (event.getClickedInventory() != null && !event.getClickedInventory().getType().equals(InventoryType.PLAYER)) return;
 		if (!event.getInventory().getType().equals(InventoryType.CRAFTING) && !event.getInventory().getType().equals(InventoryType.PLAYER)) return;
 		if (!(event.getWhoClicked() instanceof Player)) return;
+
 		ArmorType newArmorType = ArmorType.matchType(shift ? event.getCurrentItem() : event.getCursor());
+
 		if (!shift && newArmorType != null && event.getRawSlot() != newArmorType.getSlot()){
 			// Used for drag and drop checking to make sure you aren't trying to place a helmet in the boots slot.
 			return;
 		}
+
 		if (shift){
 			newArmorType = ArmorType.matchType(event.getCurrentItem());
 			if (newArmorType != null){
@@ -135,12 +139,21 @@ public class ArmorListener implements Listener {
 			ItemStack oldArmorPiece = event.getCurrentItem();
 			if (numberkey){
 				if (event.getClickedInventory().getType().equals(InventoryType.PLAYER)){// Prevents shit in the 2by2 crafting
+
+					System.out.println("--------- Click ----------");
+					System.out.println(event.getClick().name());
+					System.out.println(event.getAction().name());
+					System.out.println(event.getRawSlot());
+					System.out.println(event.getSlotType());
+					System.out.println("---------------------------------");
+
 					// e.getClickedInventory() == The players inventory
 					// e.getHotBarButton() == key people are pressing to equip or unequip the item to or from.
 					// e.getRawSlot() == The slot the item is going to.
 					// e.getSlot() == Armor slot, can't use e.getRawSlot() as that gives a hotbar slot ;-;
+
 					ItemStack hotbarItem = event.getClickedInventory().getItem(event.getHotbarButton());
-					if (!isAirOrNull(hotbarItem)){// Equipping
+					if (!isAirOrNull(hotbarItem) && event.getAction() != InventoryAction.HOTBAR_MOVE_AND_READD){// Equipping
 						newArmorType = ArmorType.matchType(hotbarItem);
 						newArmorPiece = hotbarItem;
 						oldArmorPiece = event.getClickedInventory().getItem(event.getSlot());
@@ -159,15 +172,6 @@ public class ArmorListener implements Listener {
 			if (newArmorType != null && event.getRawSlot() == newArmorType.getSlot()){
 				ArmorEquipEvent.EquipMethod method = ArmorEquipEvent.EquipMethod.PICK_DROP;
 				if (event.getAction().equals(InventoryAction.HOTBAR_SWAP) || numberkey) method = ArmorEquipEvent.EquipMethod.HOTBAR_SWAP;
-
-/*
-				System.out.println("---------------------------------");
-				System.out.println(event.getClick().name());
-				System.out.println(event.getAction().name());
-				System.out.println(event.getRawSlot());
-				System.out.println(event.getSlotType());
-				System.out.println("---------------------------------");
-*/
 
 				ArmorEquipEvent armorEquipEvent;
 
