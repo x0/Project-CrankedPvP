@@ -2,6 +2,7 @@ package net.crankedpvp.crankedmasks.struct;
 
 import lombok.Getter;
 import net.crankedpvp.crankedmasks.CrankedMasks;
+import net.crankedpvp.crankedmasks.masks.SantaMask;
 import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
 
@@ -21,7 +22,7 @@ public class MasksRegister {
 
     public void initialize() {
         this.registerAll(
-
+            new SantaMask()
         );
     }
 

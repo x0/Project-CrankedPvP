@@ -1,83 +1,83 @@
 package net.crankedpvp.crankedmasks.listeners;
 
-import com.comphenix.protocol.PacketType;
-import com.comphenix.protocol.ProtocolLibrary;
-import com.comphenix.protocol.events.PacketAdapter;
-import com.comphenix.protocol.events.PacketContainer;
-import com.comphenix.protocol.events.PacketEvent;
-import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedmasks.events.MaskedItemEquipEvent;
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
-import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
 
 public class MaskListener implements Listener {
 
-    public MaskListener() {
-        ProtocolLibrary.getProtocolManager().addPacketListener(
-                new PacketAdapter(CrankedMasks.getInstance(), PacketType.Play.Server.ENTITY_EQUIPMENT) {
-                    @Override
-                    public void onPacketSending(PacketEvent event) {
-                        //Equipment showing for other players
-                        if (event.getPacketType() == PacketType.Play.Server.ENTITY_EQUIPMENT) {
-                            PacketContainer packet = event.getPacket();
-
-                            ItemStack item = packet.getItemModifier().read(0);
-
-                            if (!CrankedMasksAPI.itemHasMaskEquipped(item))
-                                return;
-
-                            Mask mask = CrankedMasksAPI.getMaskOnItem(item);
-                            item = SkullUtils.getSkull(mask.getTexture());
-                            packet.getItemModifier().write(0, item);
-
-                        }
-                    }
-                }
-        );
-    }
-
     @EventHandler
-    public void onRemoveMask(InventoryClickEvent e) {
-        ItemStack clicked = e.getCurrentItem();
-        ItemStack cursor = e.getCursor();
-        if(!CrankedMasksAPI.itemHasMaskEquipped(clicked))
-            return;
-        if(cursor != null)
-            return;
-        Mask mask = CrankedMasksAPI.getMaskFromItem(clicked);
-        if(mask == null)
-            return;
-        e.setCursor(mask.getItem());
-        e.setCurrentItem(mask.remove(clicked));
+    public void onRemoveMask(InventoryClickEvent event) {
+        ItemStack clicked = event.getCurrentItem();
+
+        if (event.getClick() != ClickType.RIGHT) return;
+
+        if(!CrankedMasksAPI.itemHasMaskEquipped(clicked)) return;
+
+        event.setCancelled(true);
+
+        if(!ItemUtils.isAirOrNull(event.getCursor())) return;
+
+        Mask mask = CrankedMasksAPI.getMaskOnItem(clicked);
+
+        if(mask == null) return;
+
+        event.setCursor(mask.getItem());
+        event.setCurrentItem(mask.remove(clicked));
 
     }
 
     @EventHandler
-    public void onMaskEquip(ArmorEquipEvent e) {
-        if(e.getOldArmorPiece() != null && e.getOldArmorPiece().getType().name().endsWith("_HELMET")) {
-            if(CrankedMasksAPI.itemHasMaskEquipped(e.getOldArmorPiece())) {
-                Mask mask = CrankedMasksAPI.getMaskOnItem(e.getOldArmorPiece());
+    public void onMaskEquip(ArmorEquipEvent event) {
+        if(ItemUtils.isHelmet(event.getOldArmorPiece())) {
+            if(CrankedMasksAPI.itemHasMaskEquipped(event.getOldArmorPiece())) {
+                Mask mask = CrankedMasksAPI.getMaskOnItem(event.getOldArmorPiece());
                 if(mask != null)
-                    mask.onUnequip(e.getPlayer());
+                    mask.onUnequip(event.getPlayer());
             }
         }
-        if(e.getNewArmorPiece() != null && e.getNewArmorPiece().getType().name().endsWith("_HELMET")) {
-            if(CrankedMasksAPI.itemHasMaskEquipped(e.getNewArmorPiece())) {
-                Mask mask = CrankedMasksAPI.getMaskOnItem(e.getNewArmorPiece());
+        if(ItemUtils.isHelmet(event.getNewArmorPiece())) {
+            if(CrankedMasksAPI.itemHasMaskEquipped(event.getNewArmorPiece())) {
+                Mask mask = CrankedMasksAPI.getMaskOnItem(event.getNewArmorPiece());
                 if(mask != null) {
-                    MaskedItemEquipEvent event = new MaskedItemEquipEvent(e.getPlayer(), mask, e);
-                    Bukkit.getPluginManager().callEvent(event);
-                    if(!event.isCancelled()) 
-                        mask.onEquip(e.getPlayer());
+                    MaskedItemEquipEvent maskedItemEquipEvent = new MaskedItemEquipEvent(event.getPlayer(), mask, event);
+                    Bukkit.getPluginManager().callEvent(maskedItemEquipEvent);
+                    if(!maskedItemEquipEvent.isCancelled())
+                        mask.onEquip(event.getPlayer());
                 }
             }
         }
+    }
+
+    @EventHandler
+    public void onMaskApply(InventoryClickEvent event) {
+        ItemStack cursor = event.getCursor();
+        ItemStack clicked = event.getCurrentItem();
+
+        if (ItemUtils.isAirOrNull(cursor)) return;
+        if (!ItemUtils.isHelmet(clicked)) return;
+        if (CrankedMasksAPI.itemHasMaskEquipped(clicked)) return;
+        if (!CrankedMasksAPI.isMask(cursor)) return;
+
+        Mask mask = CrankedMasksAPI.getMaskFromItem(cursor);
+
+        if (mask == null) return;
+
+        Player player = ((Player) event.getWhoClicked());
+
+        event.setCancelled(true);
+        event.setCursor(null);
+        event.setCurrentItem(mask.apply(clicked));
+        player.updateInventory();
+        mask.onEquip(player);
     }
 }

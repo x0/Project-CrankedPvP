@@ -1,7 +1,8 @@
 package net.crankedpvp.crankedutils.enums;
 
-import net.crankedpvp.crankedutils.listeners.ArmorListener;
 import org.bukkit.inventory.ItemStack;
+
+import static net.crankedpvp.crankedutils.utils.items.ItemUtils.isAirOrNull;
 
 /**
  * @author Arnah
@@ -23,7 +24,7 @@ public enum ArmorType {
 	 * @return The parsed ArmorType, or null if not found.
 	 */
 	public static ArmorType matchType(final ItemStack itemStack){
-		if(ArmorListener.isAirOrNull(itemStack)) return null;
+		if(isAirOrNull(itemStack)) return null;
 		String type = itemStack.getType().name();
 		if(type.endsWith("_HELMET") || type.endsWith("SKULL")) return HELMET;
 		else if(type.endsWith("_CHESTPLATE")) return CHESTPLATE;

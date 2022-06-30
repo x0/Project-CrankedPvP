@@ -21,6 +21,8 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Arrays;
 import java.util.List;
 
+import static net.crankedpvp.crankedutils.utils.items.ItemUtils.isAirOrNull;
+
 
 /**
  * @author Arnah
@@ -140,12 +142,12 @@ public class ArmorListener implements Listener {
 			if (numberkey){
 				if (event.getClickedInventory().getType().equals(InventoryType.PLAYER)){// Prevents shit in the 2by2 crafting
 
-					System.out.println("--------- Click ----------");
+/*					System.out.println("--------- Click ----------");
 					System.out.println(event.getClick().name());
 					System.out.println(event.getAction().name());
 					System.out.println(event.getRawSlot());
 					System.out.println(event.getSlotType());
-					System.out.println("---------------------------------");
+					System.out.println("---------------------------------");*/
 
 					// e.getClickedInventory() == The players inventory
 					// e.getHotBarButton() == key people are pressing to equip or unequip the item to or from.
@@ -274,7 +276,5 @@ public class ArmorListener implements Listener {
 		}
 	}
 
-	public static boolean isAirOrNull(ItemStack item){
-		return item == null || item.getType().equals(Material.AIR);
-	}
+
 }

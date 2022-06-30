@@ -8,7 +8,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchan
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
-import net.crankedpvp.crankedenchants.utils.ItemUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.crankedenchants.struct.NbtTags;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import de.tr7zw.nbtapi.NBTItem;

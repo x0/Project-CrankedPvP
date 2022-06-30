@@ -8,7 +8,7 @@ import net.crankedpvp.crankedenchants.struct.cache.SoulTrackerCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.souls.SoulManager;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
-import net.crankedpvp.crankedenchants.utils.ItemUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.crankedenchants.struct.items.*;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;

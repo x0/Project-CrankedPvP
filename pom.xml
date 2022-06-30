@@ -30,7 +30,6 @@
         <factions-version>1.6.9.5-U0.5.18</factions-version>
         <world-guard-version>6.1</world-guard-version>
         <exp4j-version>0.4.8</exp4j-version>
-        <protocol-lib-version>4.7.0</protocol-lib-version>
     </properties>
 
     <dependencies>
@@ -98,11 +97,6 @@
                 <artifactId>Factions</artifactId>
                 <version>${factions-version}</version>
                 <scope>provided</scope>
-            </dependency>
-            <dependency>
-                <groupId>com.comphenix.protocol</groupId>
-                <artifactId>ProtocolLib</artifactId>
-                <version>${protocol-lib-version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

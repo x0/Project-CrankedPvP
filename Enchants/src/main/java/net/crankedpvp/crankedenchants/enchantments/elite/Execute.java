@@ -19,9 +19,11 @@ import xyz.xenondevs.particle.data.texture.BlockTexture;
 public class Execute extends WeaponDamageEventEnchant implements Reloadable {
 
     @ConfigValue
-    private double procChance = 0.03;
+    private double procChance = 0.05;
     @ConfigValue
-    private double damageBuff = 12.5;
+    private double damageBuff = 25;
+    @ConfigValue
+    private int requiredHealthForActivation = 14;
 
     private ParticleBuilder particle;
 
@@ -39,7 +41,7 @@ public class Execute extends WeaponDamageEventEnchant implements Reloadable {
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
         if (!(victim instanceof Player)) return;
-        if (victim.getHealth() > 10) return;
+        if (victim.getHealth() > requiredHealthForActivation) return;
         if (Math.random() < procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
             Player victimPlayer = (Player) victim;
             super.getDamageHandler().increaseDamage(damageBuff, event, this.getName());

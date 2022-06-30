@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedenchants.utils;
+package net.crankedpvp.crankedutils.utils.items;
 
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
@@ -10,23 +10,23 @@ public final class ItemUtils {
     }
 
     public static boolean isBoots(ItemStack itemStack) {
-        return (itemStack != null && (itemStack.getType().name().contains("_BOOTS")));
+        return (!isAirOrNull(itemStack) && (itemStack.getType().name().contains("_BOOTS")));
     }
 
     public static boolean isLeggings(ItemStack itemStack) {
-        return (itemStack != null && (itemStack.getType().name().contains("_LEGGINGS")));
+        return (!isAirOrNull(itemStack) && (itemStack.getType().name().contains("_LEGGINGS")));
     }
 
     public static boolean isChestplate(ItemStack itemStack) {
-        return (itemStack != null && (itemStack.getType().name().contains("_CHESTPLATE")));
+        return (!isAirOrNull(itemStack) && (itemStack.getType().name().contains("_CHESTPLATE")));
     }
 
     public static boolean isHelmet(ItemStack itemStack) {
-        return (itemStack != null && (itemStack.getType().name().contains("_HELMET")));
+        return (!isAirOrNull(itemStack) && (itemStack.getType().name().contains("_HELMET")));
     }
 
     public static boolean isArmor(ItemStack itemStack) {
-        return (itemStack != null && (itemStack
+        return (!isAirOrNull(itemStack) && (itemStack
                 .getType().name().contains("_HELMET") || itemStack
                 .getType().name().contains("_CHESTPLATE") || itemStack
                 .getType().name().contains("_LEGGINGS") || itemStack
@@ -34,25 +34,25 @@ public final class ItemUtils {
     }
 
     public static boolean isTool(ItemStack itemStack) {
-        return (itemStack != null && (itemStack
+        return (!isAirOrNull(itemStack) && (itemStack
                 .getType().name().contains("_SHOVEL") || itemStack
                 .getType().name().contains("_HOE") || itemStack
                 .getType().name().contains("_PICKAXE")));
     }
 
     public static boolean isWeapon(ItemStack itemStack) {
-        return (itemStack != null && (itemStack
+        return (!isAirOrNull(itemStack) && (itemStack
                 .getType().name().contains("_SWORD") || itemStack
                 .getType().name().contains("_AXE")));
     }
 
     public static boolean isSword(ItemStack itemStack) {
-        return (itemStack != null && itemStack
+        return (!isAirOrNull(itemStack) && itemStack
                 .getType().name().contains("_SWORD"));
     }
 
     public static boolean isAxe(ItemStack itemStack) {
-        return (itemStack != null && itemStack
+        return (!isAirOrNull(itemStack) && itemStack
                 .getType().name().contains("_AXE"));
     }
 
@@ -62,5 +62,9 @@ public final class ItemUtils {
                 isArmor(itemStack) ||
                 isWeapon(itemStack) ||
                 itemStack.getType() == Material.BOW);
+    }
+
+    public static boolean isAirOrNull(ItemStack item){
+        return item == null || item.getType().equals(Material.AIR);
     }
 }

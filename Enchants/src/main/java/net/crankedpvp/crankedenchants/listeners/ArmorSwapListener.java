@@ -2,7 +2,7 @@ package net.crankedpvp.crankedenchants.listeners;
 
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
-import net.crankedpvp.crankedenchants.utils.ItemUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;

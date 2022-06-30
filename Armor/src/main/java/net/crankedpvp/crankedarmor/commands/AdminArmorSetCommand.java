@@ -27,7 +27,7 @@ public class AdminArmorSetCommand extends CommandBase {
     @Default
     @Permission("cranked.admin")
     public void mainCommand(CommandSender sender)  {
-        Language.NA_COMMAND_HELP.send(sender);
+        Language.ADMIN_COMMAND_HELP.send(sender);
     }
 
     @SubCommand("set")

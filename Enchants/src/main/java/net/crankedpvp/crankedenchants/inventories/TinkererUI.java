@@ -5,7 +5,7 @@ import net.crankedpvp.crankedenchants.struct.items.BookBuilder;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedenchants.struct.items.MiscItems;
 import net.crankedpvp.crankedenchants.struct.items.SecretDust;
-import net.crankedpvp.crankedenchants.utils.ItemUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import de.tr7zw.nbtapi.NBTItem;

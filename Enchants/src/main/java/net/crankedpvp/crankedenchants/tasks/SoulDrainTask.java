@@ -9,7 +9,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.DrainSoulE
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.SoulEnchant;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedenchants.struct.souls.SoulManager;
-import net.crankedpvp.crankedenchants.utils.ItemUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;

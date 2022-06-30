@@ -3,6 +3,9 @@ package net.crankedpvp.crankedmasks.masks;
 
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedutils.utils.CC;
+import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -16,7 +19,7 @@ public class SantaMask extends Mask {
 
     @Override
     public String getDisplayName() {
-        return "&cSanta Mask";
+        return CC.translate("&cSanta Mask");
     }
 
     @Override
@@ -32,5 +35,28 @@ public class SantaMask extends Mask {
     @Override
     public List<String> getLore() {
         return Arrays.asList("&7An eerie mask imbued with", "&7Christmas Joy that knows", "&7who is naughty or nice.");
+    }
+
+    @Override
+    public void onEquip(Player player) {
+        if (player.hasPotionEffect(PotionEffectType.HEALTH_BOOST)) {
+            player.addPotionEffect(new PotionEffect(PotionEffectType.HEALTH_BOOST, Integer.MAX_VALUE, 0), true);
+        }
+    }
+
+    @Override
+    public void onUnequip(Player player) {
+        if (player.hasPotionEffect(PotionEffectType.HEALTH_BOOST)) {
+            int amplifier = 0;
+            for (PotionEffect effect : player.getActivePotionEffects()) {
+                if (effect.getType() == PotionEffectType.HEALTH_BOOST) {
+                    amplifier = effect.getAmplifier();
+                }
+            }
+            player.removePotionEffect(PotionEffectType.HEALTH_BOOST);
+            if (amplifier != 0) {
+                player.addPotionEffect(new PotionEffect(PotionEffectType.HEALTH_BOOST, Integer.MAX_VALUE, amplifier - 1), true);
+            }
+        }
     }
 }

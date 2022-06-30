@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.commands;
 import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedenchants.struct.items.SoulGemBuilder;
-import net.crankedpvp.crankedenchants.utils.ItemUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;

@@ -1,0 +1,9 @@
+INVALID_ARMOR_SET: "&c&l(!)&c Invalid armor set name."
+
+ADMIN_COMMAND_HELP:
+  - "&8--- &3Cranked &fMasks &8---"
+  - "&3/cm &fmask &7<mask> [player]"
+
+
+ADMIN_RELOADING: "&3&l(!) &7Reloading configs now..."
+ADMIN_RELOADED: "&3&l(!) &7Reloaded configs and other cool stuff. Took &3%took%ms&7."

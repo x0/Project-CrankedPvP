@@ -45,7 +45,7 @@ public abstract class Mask implements Listener {
 
         NBTItem wrapper = new NBTItem(item);
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
-        cosmicData.setString("maskType", this.getName());
+        cosmicData.setString("maskType", this.getID());
         return wrapper.getItem();
     }
 
@@ -56,7 +56,7 @@ public abstract class Mask implements Listener {
         item = nbt.getItem();
         List<String> lore = item.getItemMeta().getLore();
         if(lore != null) {
-            lore.removeIf(string -> string.startsWith("&7&lATTACHED:"));
+            lore.removeIf(string -> string.startsWith(CC.translate("&7&lATTACHED:")));
             item = new ItemBuilder(item).setLore(lore).build();
         }
 
