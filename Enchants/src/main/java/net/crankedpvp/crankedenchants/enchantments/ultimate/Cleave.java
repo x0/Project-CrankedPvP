@@ -8,7 +8,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnch
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
-import net.crankedpvp.crankedenchants.utils.PVPUtils;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.GameMode;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;

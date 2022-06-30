@@ -9,7 +9,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.SoulEnchan
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
 import net.crankedpvp.crankedenchants.struct.souls.SoulManager;
-import net.crankedpvp.crankedenchants.utils.PVPUtils;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.TitleUtils;
 import org.bukkit.Sound;

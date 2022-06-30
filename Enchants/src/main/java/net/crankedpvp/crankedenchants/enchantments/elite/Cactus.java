@@ -9,7 +9,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Silenceabl
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
-import net.crankedpvp.crankedenchants.utils.PVPUtils;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Effect;
 import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;

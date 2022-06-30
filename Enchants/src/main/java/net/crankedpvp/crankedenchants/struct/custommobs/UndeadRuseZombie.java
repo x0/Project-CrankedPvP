@@ -1,7 +1,7 @@
 package net.crankedpvp.crankedenchants.struct.custommobs;
 
 import net.crankedpvp.crankedenchants.CrankedEnchants;
-import net.crankedpvp.crankedenchants.utils.NmsUtils;
+import net.crankedpvp.crankedutils.utils.NmsUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.minecraft.server.v1_8_R3.*;
 import org.bukkit.World;

@@ -8,7 +8,7 @@ import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
-import net.crankedpvp.crankedenchants.utils.PVPUtils;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedenchants.struct.NbtTags;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import org.bukkit.Bukkit;

@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedenchants.utils;
+package net.crankedpvp.crankedutils.utils;
 
 import net.crankedpvp.crankedutils.CrankedUtils;
 import org.bukkit.Location;

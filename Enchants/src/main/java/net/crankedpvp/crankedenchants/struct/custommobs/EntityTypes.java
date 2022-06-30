@@ -6,7 +6,7 @@ import org.bukkit.craftbukkit.v1_8_R3.CraftWorld;
 
 import java.util.Map;
 
-import static net.crankedpvp.crankedenchants.utils.NmsUtils.getPrivateField;
+import static net.crankedpvp.crankedutils.utils.NmsUtils.getPrivateField;
 
 public enum EntityTypes {
 

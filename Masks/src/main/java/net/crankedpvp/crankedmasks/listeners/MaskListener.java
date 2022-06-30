@@ -4,13 +4,16 @@ import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedmasks.events.MaskedItemEquipEvent;
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryType;
@@ -26,7 +29,6 @@ public class MaskListener implements Listener {
         Player player = event.getPlayer();
         ItemStack helmet = player.getInventory().getHelmet();
 
-        if (!ItemUtils.isHelmet(helmet)) return;
         if (!CrankedMasksAPI.itemHasMaskEquipped(helmet)) return;
 
         Mask mask = CrankedMasksAPI.getMaskOnItem(helmet);
@@ -41,7 +43,6 @@ public class MaskListener implements Listener {
         Player player = event.getPlayer();
         ItemStack helmet = player.getInventory().getHelmet();
 
-        if (!ItemUtils.isHelmet(helmet)) return;
         if (!CrankedMasksAPI.itemHasMaskEquipped(helmet)) return;
 
         Mask mask = CrankedMasksAPI.getMaskOnItem(helmet);
@@ -67,9 +68,7 @@ public class MaskListener implements Listener {
         ItemStack clicked = event.getCurrentItem();
 
         if (event.getClick() != ClickType.RIGHT) return;
-
         if (!CrankedMasksAPI.itemHasMaskEquipped(clicked)) return;
-
         if (!ItemUtils.isAirOrNull(event.getCursor())) return;
 
         Mask mask = CrankedMasksAPI.getMaskOnItem(clicked);
@@ -84,6 +83,48 @@ public class MaskListener implements Listener {
 
         if (event.getSlotType() == InventoryType.SlotType.ARMOR && event.getRawSlot() == 5)
             mask.onUnequip(player);
+    }
+
+    @EventHandler
+    public void onAttackWithMask(EntityDamageByEntityEvent event) {
+        if (event.isCancelled()) return;
+        if (event.getDamage() <= 0) return;
+
+        if (!(event.getDamager() instanceof Player)) return;
+        if (!(event.getEntity() instanceof LivingEntity)) return;
+
+        LivingEntity victim = (LivingEntity) event.getEntity();
+        Player attacker = (Player) event.getDamager();
+        ItemStack helmet = attacker.getInventory().getHelmet();
+
+        if (!CrankedMasksAPI.itemHasMaskEquipped(helmet)) return;
+
+        Mask mask = CrankedMasksAPI.getMaskOnItem(helmet);
+
+        if (mask == null) return;
+
+        mask.onAttack(attacker, victim, event);
+    }
+
+    @EventHandler
+    public void onAttackedWithMask(EntityDamageByEntityEvent event) {
+        if (event.isCancelled()) return;
+        if (event.getDamage() <= 0) return;
+
+        if (!(event.getDamager() instanceof LivingEntity)) return;
+        if (!(event.getEntity() instanceof Player)) return;
+
+        Player victim = (Player) event.getEntity();
+        LivingEntity attacker = (LivingEntity) event.getDamager();
+        ItemStack helmet = victim.getInventory().getHelmet();
+
+        if (!CrankedMasksAPI.itemHasMaskEquipped(helmet)) return;
+
+        Mask mask = CrankedMasksAPI.getMaskOnItem(helmet);
+
+        if (mask == null) return;
+
+        mask.onAttacked(victim, attacker, event);
     }
 
     @EventHandler

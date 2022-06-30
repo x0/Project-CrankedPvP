@@ -26,9 +26,9 @@ public abstract class Mask implements Listener {
 
     public abstract List<String> getLore();
 
-    public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent e)  {}
+    public void onAttack(Player attacker, Entity victim, EntityDamageByEntityEvent event)  {}
 
-    public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent e) {}
+    public void onAttacked(Player victim, Entity attacker, EntityDamageByEntityEvent event) {}
 
     public void onEquip(Player player) {}
 

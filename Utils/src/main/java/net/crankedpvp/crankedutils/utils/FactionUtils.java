@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedenchants.utils;
+package net.crankedpvp.crankedutils.utils;
 
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
