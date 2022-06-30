@@ -274,17 +274,16 @@ public class EnchantedItemBuilder {
         this.nbtItem.getItem().setItemMeta(itemMeta);
     }
 
-    public void updateSlotsLore() {
+    public void updateSlotsLore(int newSlotsAmount) {
         ItemStack itemStack = this.nbtItem.getItem();
         ItemMeta itemMeta = itemStack.getItemMeta();
-        List<String> lore = this.getLore();
-        int amountOfEnchants = this.getAmountOfEnchantments();
 
-        if (lore.size() > amountOfEnchants && lore.get(amountOfEnchants).contains(" Enchantment Slots ") && !lore.get(amountOfEnchants).startsWith(CC.translate("&6&lLORE"))) {
-            lore.remove(amountOfEnchants);
-        }
+        List<String> lore = this.getLore()
+                .stream()
+                .filter(str -> !str.startsWith(CC.translate("&a&l" + this.getSlots() + " Enchantment Slots &7(Orb [&a+")))
+                .collect(Collectors.toList());
 
-        lore.add(amountOfEnchants, CC.translate("&a&l" + this.getSlots() + " Enchantment Slots &7(Orb [&a+" + (this.getSlots() - 9) + "&7])"));
+        lore.add(CC.translate("&a&l" + newSlotsAmount + " Enchantment Slots &7(Orb [&a+" + (newSlotsAmount - 9) + "&7])"));
 
         itemMeta.setLore(lore);
         this.nbtItem.getItem().setItemMeta(itemMeta);
@@ -313,5 +312,4 @@ public class EnchantedItemBuilder {
     public ItemStack build() {
         return this.nbtItem.getItem();
     }
-
 }

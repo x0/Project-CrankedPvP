@@ -143,8 +143,8 @@ public class ItemListener implements Listener {
             return;
         }
 
+        enchantedItemBuilder.updateSlotsLore(slots);
         enchantedItemBuilder.setSlots(slots);
-        enchantedItemBuilder.updateSlotsLore();
         event.setCurrentItem(enchantedItemBuilder.build());
     }
 
