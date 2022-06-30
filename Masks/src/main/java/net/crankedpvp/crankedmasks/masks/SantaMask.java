@@ -3,8 +3,8 @@ package net.crankedpvp.crankedmasks.masks;
 
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.Player;
-import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
@@ -39,24 +39,11 @@ public class SantaMask extends Mask {
 
     @Override
     public void onEquip(Player player) {
-        if (player.hasPotionEffect(PotionEffectType.HEALTH_BOOST)) {
-            player.addPotionEffect(new PotionEffect(PotionEffectType.HEALTH_BOOST, Integer.MAX_VALUE, 0), true);
-        }
+        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.HEALTH_BOOST, 1);
     }
 
     @Override
     public void onUnequip(Player player) {
-        if (player.hasPotionEffect(PotionEffectType.HEALTH_BOOST)) {
-            int amplifier = 0;
-            for (PotionEffect effect : player.getActivePotionEffects()) {
-                if (effect.getType() == PotionEffectType.HEALTH_BOOST) {
-                    amplifier = effect.getAmplifier();
-                }
-            }
-            player.removePotionEffect(PotionEffectType.HEALTH_BOOST);
-            if (amplifier != 0) {
-                player.addPotionEffect(new PotionEffect(PotionEffectType.HEALTH_BOOST, Integer.MAX_VALUE, amplifier - 1), true);
-            }
-        }
+        PotionEffectUtils.removePotionEffectFromPlayer(player, PotionEffectType.HEALTH_BOOST, 1);
     }
 }

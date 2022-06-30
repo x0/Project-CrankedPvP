@@ -22,7 +22,7 @@ public class ArmorSwapListener implements Listener {
         this.plugin = plugin;
     }
 
-    @EventHandler
+/*    @EventHandler
     public void onArmorSwap(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         if (!event.hasItem()) return;
@@ -46,9 +46,9 @@ public class ArmorSwapListener implements Listener {
         event.getPlayer().getInventory().setArmorContents(armorContents);
         CrankedEnchantsAPI.reprocEnchantsFromOneArmorItem(player, itemInHand);
 
-        /*ArmorSetCache armorSetCache = (ArmorSetCache) CacheManager.getInstance().getCachedPlayer(event.getPlayer()).getCache("armor_set");
+        *//*ArmorSetCache armorSetCache = (ArmorSetCache) CacheManager.getInstance().getCachedPlayer(event.getPlayer()).getCache("armor_set");
         armorSetCache.clear();
-        CrankedArmorAPI.refreshArmorSets(player);*/
+        CrankedArmorAPI.refreshArmorSets(player);*//*
 
 
         player.setItemInHand(armorItem);
@@ -75,5 +75,5 @@ public class ArmorSwapListener implements Listener {
             return 0;
         }
         return -1;
-    }
+    }*/
 }

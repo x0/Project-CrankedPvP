@@ -34,4 +34,39 @@ public final class PotionEffectUtils {
             }
         }
     }
+
+    public static int getPlayerEffectLevel(Player player, PotionEffectType effectType) {
+        for (PotionEffect effect : player.getActivePotionEffects()) {
+            if (effect.getType().equals(effectType)) {
+                return effect.getAmplifier();
+            }
+        }
+        return -1;
+    }
+
+    public static void addPotionEffectToPlayer(Player player, PotionEffectType effectType, int level) {
+        int effectLevel = PotionEffectUtils.getPlayerEffectLevel(player, effectType);
+
+        if (effectLevel == -1) {
+            player.addPotionEffect(new PotionEffect(effectType, Integer.MAX_VALUE, level - 1), true);
+        } else {
+            player.removePotionEffect(effectType);
+            player.addPotionEffect(new PotionEffect(effectType, Integer.MAX_VALUE, effectLevel + level, true));
+        }
+    }
+
+    public static void removePotionEffectFromPlayer(Player player, PotionEffectType effectType, int level) {
+        int effectLevel = PotionEffectUtils.getPlayerEffectLevel(player, effectType);
+
+        if (effectLevel <= level - 1) {
+            player.removePotionEffect(effectType);
+        } else {
+            player.removePotionEffect(effectType);
+            player.addPotionEffect(new PotionEffect(effectType, Integer.MAX_VALUE, effectLevel - level, true));
+        }
+    }
+
+    public static void clearPlayerEffects(Player player) {
+        player.getActivePotionEffects().forEach(potionEffect -> player.removePotionEffect(potionEffect.getType()));
+    }
 }

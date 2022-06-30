@@ -17,14 +17,14 @@ import org.bukkit.inventory.ItemStack;
 
 public class EnchantmentListener implements Listener {
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOW)
     public void onPlayerJoin(PlayerJoinEvent event) {
         CrankedEnchantsAPI.reprocEnchants(event.getPlayer());
     }
 
     @EventHandler
     public void onPlayerLeave(PlayerQuitEvent event) {
-        CrankedEnchantsAPI.clearEnchants(event.getPlayer());
+        CrankedEnchantsAPI.clearEnchantsFromCache(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.LOW)

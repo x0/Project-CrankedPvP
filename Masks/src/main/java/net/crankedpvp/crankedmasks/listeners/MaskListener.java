@@ -8,50 +8,87 @@ import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 
 public class MaskListener implements Listener {
 
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onJoinWhileWearingMask(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        ItemStack helmet = player.getInventory().getHelmet();
+
+        if (!ItemUtils.isHelmet(helmet)) return;
+        if (!CrankedMasksAPI.itemHasMaskEquipped(helmet)) return;
+
+        Mask mask = CrankedMasksAPI.getMaskOnItem(helmet);
+
+        if (mask == null) return;
+
+        mask.onEquip(player);
+    }
+
     @EventHandler
+    public void onQuitWhileWearingMask(PlayerQuitEvent event) {
+        Player player = event.getPlayer();
+        ItemStack helmet = player.getInventory().getHelmet();
+
+        if (!ItemUtils.isHelmet(helmet)) return;
+        if (!CrankedMasksAPI.itemHasMaskEquipped(helmet)) return;
+
+        Mask mask = CrankedMasksAPI.getMaskOnItem(helmet);
+
+        if (mask == null) return;
+
+        mask.onUnequip(player);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
     public void onRemoveMask(InventoryClickEvent event) {
         ItemStack clicked = event.getCurrentItem();
 
         if (event.getClick() != ClickType.RIGHT) return;
 
-        if(!CrankedMasksAPI.itemHasMaskEquipped(clicked)) return;
+        if (!CrankedMasksAPI.itemHasMaskEquipped(clicked)) return;
 
-        event.setCancelled(true);
-
-        if(!ItemUtils.isAirOrNull(event.getCursor())) return;
+        if (!ItemUtils.isAirOrNull(event.getCursor())) return;
 
         Mask mask = CrankedMasksAPI.getMaskOnItem(clicked);
 
-        if(mask == null) return;
+        if (mask == null) return;
 
+        Player player = ((Player) event.getWhoClicked());
+
+        event.setCancelled(true);
         event.setCursor(mask.getItem());
         event.setCurrentItem(mask.remove(clicked));
 
+        if (event.getSlotType() == InventoryType.SlotType.ARMOR && event.getRawSlot() == 5)
+            mask.onUnequip(player);
     }
 
     @EventHandler
     public void onMaskEquip(ArmorEquipEvent event) {
-        if(ItemUtils.isHelmet(event.getOldArmorPiece())) {
-            if(CrankedMasksAPI.itemHasMaskEquipped(event.getOldArmorPiece())) {
+        if (ItemUtils.isHelmet(event.getOldArmorPiece())) {
+            if (CrankedMasksAPI.itemHasMaskEquipped(event.getOldArmorPiece())) {
                 Mask mask = CrankedMasksAPI.getMaskOnItem(event.getOldArmorPiece());
-                if(mask != null)
+                if (mask != null)
                     mask.onUnequip(event.getPlayer());
             }
         }
-        if(ItemUtils.isHelmet(event.getNewArmorPiece())) {
-            if(CrankedMasksAPI.itemHasMaskEquipped(event.getNewArmorPiece())) {
+        if (ItemUtils.isHelmet(event.getNewArmorPiece())) {
+            if (CrankedMasksAPI.itemHasMaskEquipped(event.getNewArmorPiece())) {
                 Mask mask = CrankedMasksAPI.getMaskOnItem(event.getNewArmorPiece());
-                if(mask != null) {
+                if (mask != null) {
                     MaskedItemEquipEvent maskedItemEquipEvent = new MaskedItemEquipEvent(event.getPlayer(), mask, event);
                     Bukkit.getPluginManager().callEvent(maskedItemEquipEvent);
-                    if(!maskedItemEquipEvent.isCancelled())
+                    if (!maskedItemEquipEvent.isCancelled())
                         mask.onEquip(event.getPlayer());
                 }
             }
@@ -78,6 +115,8 @@ public class MaskListener implements Listener {
         event.setCursor(null);
         event.setCurrentItem(mask.apply(clicked));
         player.updateInventory();
-        mask.onEquip(player);
+
+        if (event.getSlotType() == InventoryType.SlotType.ARMOR && event.getRawSlot() == 5)
+            mask.onEquip(player);
     }
 }

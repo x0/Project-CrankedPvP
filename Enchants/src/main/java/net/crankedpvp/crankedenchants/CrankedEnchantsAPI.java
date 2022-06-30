@@ -8,6 +8,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchan
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.crankedenchants.struct.NbtTags;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
@@ -187,7 +188,7 @@ public class CrankedEnchantsAPI {
         return(EnchantmentCache) CacheManager.getInstance().getCachedPlayer(player).getCache(NbtTags.ENCHANTMENT_CACHE_ID);
     }
 
-    public static void clearEnchants(Player player) {
+    public static void clearEnchantsFromCache(Player player) {
         EnchantmentCache enchantmentCache = getEnchantCache(player);
         enchantmentCache.clearEnchantments();
     }
@@ -207,8 +208,8 @@ public class CrankedEnchantsAPI {
 
     public static void reprocEnchants(Player player) {
         if (player == null || player.isDead()) return;
-        clearEnchants(player);
-        player.getActivePotionEffects().clear();
+        clearEnchantsFromCache(player);
+        PotionEffectUtils.clearPlayerEffects(player);
         for (ItemStack itemStack : player.getInventory().getArmorContents()) {
             if (!ItemUtils.isEnchantable(itemStack)) continue;
             EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
