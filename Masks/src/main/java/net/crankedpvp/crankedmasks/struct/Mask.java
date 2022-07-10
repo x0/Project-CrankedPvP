@@ -70,7 +70,7 @@ public abstract class Mask implements Listener {
                 .addLore(this.getLore())
                 .addLore("")
                 .addLore("&7&oAttach this mask to any helmet")
-                .addLore("&7to give it a visual override!")
+                .addLore("&7&oto give it a visual override!")
                 .addLore("")
                 .addLore("&7To equip, place this mask on a helmet.")
                 .addLore("&7To remove, right-click helmet while attached.")
