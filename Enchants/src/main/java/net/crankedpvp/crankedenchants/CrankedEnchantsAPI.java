@@ -1,7 +1,7 @@
 package net.crankedpvp.crankedenchants;
 
 import net.crankedpvp.crankedenchants.events.EnchantProcEvent;
-import net.crankedpvp.crankedenchants.events.EnchantProcOnEquip;
+import net.crankedpvp.crankedenchants.events.EnchantProcOnEquipEvent;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantmentCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
@@ -215,7 +215,7 @@ public class CrankedEnchantsAPI {
             EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
             enchantedItemBuilder.getEnchantments().forEach((enchant, level) -> {
                 if (enchant instanceof ArmorEquipEventEnchant) {
-                    EnchantProcEvent procEvent = new EnchantProcOnEquip(player, enchant, level);
+                    EnchantProcEvent procEvent = new EnchantProcOnEquipEvent(player, enchant, level);
                     Bukkit.getPluginManager().callEvent(procEvent);
                     if(procEvent.isCancelled()) return;
                     ((ArmorEquipEventEnchant) enchant).runArmorEquipEvent(player, level);
@@ -230,7 +230,7 @@ public class CrankedEnchantsAPI {
         EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
         enchantedItemBuilder.getEnchantments().forEach((enchant, level) -> {
             if (enchant instanceof ArmorEquipEventEnchant) {
-                EnchantProcEvent procEvent = new EnchantProcOnEquip(player, enchant, level);
+                EnchantProcEvent procEvent = new EnchantProcOnEquipEvent(player, enchant, level);
                 Bukkit.getPluginManager().callEvent(procEvent);
                 if(procEvent.isCancelled()) return;
                 ((ArmorEquipEventEnchant) enchant).runArmorEquipEvent(player, level);

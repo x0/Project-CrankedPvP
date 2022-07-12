@@ -1,9 +1,11 @@
 package net.crankedpvp.crankedenchants.tasks;
 
+import net.crankedpvp.crankedenchants.events.NaturesLightningHitEvent;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.NaturesWrathCache;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
+import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -42,6 +44,11 @@ public class NaturesWrathTask extends BukkitRunnable {
                     continue;
                 }
 
+                NaturesLightningHitEvent event = new NaturesLightningHitEvent(victim, this.level, this.timeLeft);
+
+                Bukkit.getPluginManager().callEvent(event);
+
+                if(event.isCancelled()) return;
                 this.applyNaturesWrathDamage(victim);
             }
         }
@@ -53,5 +60,6 @@ public class NaturesWrathTask extends BukkitRunnable {
         player.damage(this.level);
         player.playSound(player.getLocation(), Sound.GHAST_SCREAM2, 2.0f, 2.0f);
         player.sendMessage(CC.translate("&2&l** NATURES **"));
+
     }
 }

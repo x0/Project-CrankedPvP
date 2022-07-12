@@ -1,6 +1,6 @@
 package net.crankedpvp.crankedenchants.enchantments.elite;
 
-import net.crankedpvp.crankedenchants.events.SlownessEnchantProc;
+import net.crankedpvp.crankedenchants.events.SlownessEnchantProcEvent;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.SlownessEnchant;
@@ -28,7 +28,7 @@ public class Trap extends WeaponDamageEventEnchant implements SlownessEnchant {
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
         if (Math.random() < procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
-            SlownessEnchantProc slownessEnchantProcEvent = new SlownessEnchantProc(attacker, victim, this, enchantedItemBuilder.getEnchantmentLevel(this));
+            SlownessEnchantProcEvent slownessEnchantProcEvent = new SlownessEnchantProcEvent(attacker, victim, this, enchantedItemBuilder.getEnchantmentLevel(this));
             Bukkit.getPluginManager().callEvent(slownessEnchantProcEvent);
 
             if (event.isCancelled()) return;

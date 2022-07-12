@@ -2,7 +2,7 @@ package net.crankedpvp.crankedenchants.listeners;
 
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.events.EnchantProcEvent;
-import net.crankedpvp.crankedenchants.events.EnchantProcOnEquip;
+import net.crankedpvp.crankedenchants.events.EnchantProcOnEquipEvent;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
@@ -37,7 +37,7 @@ public class EnchantmentListener implements Listener {
 
         enchantedItemBuilder.getEnchantments().forEach(((enchantment, level) -> {
             if (enchantment instanceof ArmorEquipEventEnchant) {
-                EnchantProcEvent procEvent = new EnchantProcOnEquip(event.getPlayer(), enchantment, level);
+                EnchantProcEvent procEvent = new EnchantProcOnEquipEvent(event.getPlayer(), enchantment, level);
                 Bukkit.getPluginManager().callEvent(procEvent);
                 if(procEvent.isCancelled()) return;
                 ((ArmorEquipEventEnchant) enchantment).runArmorEquipEvent(event.getPlayer(), level);

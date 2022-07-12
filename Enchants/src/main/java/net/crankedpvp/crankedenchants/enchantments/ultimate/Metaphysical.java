@@ -1,7 +1,7 @@
 package net.crankedpvp.crankedenchants.enchantments.ultimate;
 
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
-import net.crankedpvp.crankedenchants.events.SlownessEnchantProc;
+import net.crankedpvp.crankedenchants.events.SlownessEnchantProcEvent;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
@@ -21,7 +21,7 @@ public class Metaphysical extends Enchantment {
     }
 
     @EventHandler
-    public void runEnchantDamageProcEvent(SlownessEnchantProc event) {
+    public void runEnchantDamageProcEvent(SlownessEnchantProcEvent event) {
         if (!(event.getVictim() instanceof Player)) return;
         if (CrankedEnchantsAPI.hasEnchantment(((Player) event.getVictim()), this)) {
             if (Math.random() < procChance * CrankedEnchantsAPI.getEnchantmentLevel((Player) event.getVictim(), this)) {

@@ -1,0 +1,9 @@
+INVALID_ARMOR_SET: "&c&l(!)&c Invalid pet name."
+
+ADMIN_COMMAND_HELP:
+  - "&8--- &3Cranked &fPets &8---"
+  - "&3/cp &fpet &7<pet> [player]"
+
+
+ADMIN_RELOADING: "&3&l(!) &7Reloading configs now..."
+ADMIN_RELOADED: "&3&l(!) &7Reloaded configs and other cool stuff. Took &3%took%ms&7."

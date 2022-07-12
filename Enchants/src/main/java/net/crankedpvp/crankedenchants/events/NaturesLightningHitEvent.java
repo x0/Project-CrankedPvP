@@ -1,24 +1,25 @@
 package net.crankedpvp.crankedenchants.events;
 
-import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import lombok.Getter;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.Cancellable;
+import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 
 @Getter
-public class SlownessEnchantProc extends EnchantProcEvent implements Cancellable {
+public class NaturesLightningHitEvent extends Event implements Cancellable {
 
     private boolean cancelled;
-    private final LivingEntity attacker;
     private final LivingEntity victim;
+    private final int level;
+    private final int timeLeft;
 
     private static final HandlerList handlers = new HandlerList();
 
-    public SlownessEnchantProc(LivingEntity attacker, LivingEntity victim, Enchantment enchantment, int level) {
-        super(enchantment, level);
-        this.attacker = attacker;
+    public NaturesLightningHitEvent(LivingEntity victim, int level, int timeLeft) {
         this.victim = victim;
+        this.level = level;
+        this.timeLeft = timeLeft;
     }
 
     @Override

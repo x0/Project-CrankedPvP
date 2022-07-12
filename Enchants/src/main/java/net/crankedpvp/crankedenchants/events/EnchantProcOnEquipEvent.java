@@ -6,12 +6,12 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 
 @Getter
-public class EnchantProcOnEquip extends EnchantProcEvent {
+public class EnchantProcOnEquipEvent extends EnchantProcEvent {
 
     private static final HandlerList handlers = new HandlerList();
     private final Player player;
 
-    public EnchantProcOnEquip(Player player, Enchantment enchantment, int level) {
+    public EnchantProcOnEquipEvent(Player player, Enchantment enchantment, int level) {
         super(enchantment, level);
         this.player = player;
     }

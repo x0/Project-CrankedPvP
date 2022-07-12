@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.elite;
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
 import com.massivecraft.factions.perms.Relation;
-import net.crankedpvp.crankedenchants.events.SlownessEnchantProc;
+import net.crankedpvp.crankedenchants.events.SlownessEnchantProcEvent;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
@@ -37,7 +37,7 @@ public class Pummel extends WeaponDamageEventEnchant {
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
         if (super.isOnCooldown(attacker)) return;
         if (Math.random() < procChance) {
-            SlownessEnchantProc slownessEnchantProcEvent = new SlownessEnchantProc(attacker, victim, this, enchantedItemBuilder.getEnchantmentLevel(this));
+            SlownessEnchantProcEvent slownessEnchantProcEvent = new SlownessEnchantProcEvent(attacker, victim, this, enchantedItemBuilder.getEnchantmentLevel(this));
             Bukkit.getPluginManager().callEvent(slownessEnchantProcEvent);
 
             if (event.isCancelled()) return;
