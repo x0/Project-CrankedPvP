@@ -5,6 +5,7 @@ import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 
@@ -24,6 +25,8 @@ public abstract class Pet implements Listener {
     public abstract List<String> getLore();
 
     public abstract int getCooldownInSeconds();
+
+    public abstract void procAbility(Player player);
 
     public String getID() {
         return this.getName().toLowerCase(Locale.ROOT).replace(" ", "");
@@ -47,5 +50,4 @@ public abstract class Pet implements Listener {
         cosmicData.setString("petType", this.getID());
         return wrapper.getItem();
     }
-
 }

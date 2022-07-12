@@ -57,11 +57,15 @@ public final class ItemUtils {
     }
 
     public static boolean isEnchantable(ItemStack itemStack) {
-        if (itemStack == null) return false;
+        if (isAirOrNull(itemStack)) return false;
         return (isTool(itemStack) ||
                 isArmor(itemStack) ||
                 isWeapon(itemStack) ||
                 itemStack.getType() == Material.BOW);
+    }
+
+    public static boolean isSkull(ItemStack itemStack) {
+        return (!isAirOrNull(itemStack) && itemStack.getType() == Material.SKULL_ITEM);
     }
 
     public static boolean isAirOrNull(ItemStack item){

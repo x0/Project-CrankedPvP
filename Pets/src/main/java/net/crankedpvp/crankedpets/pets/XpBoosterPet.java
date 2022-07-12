@@ -1,0 +1,50 @@
+package net.crankedpvp.crankedpets.pets;
+
+import net.crankedpvp.crankedpets.struct.Pet;
+import org.bukkit.entity.Player;
+
+import java.util.Arrays;
+import java.util.List;
+
+public class XpBoosterPet extends Pet {
+
+    @Override
+    public String getName() {
+        return "Zeus Pet";
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "&bZeus Pet";
+    }
+
+    @Override
+    public String getTexture() {
+        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTEzODM1MmY0NzQ1ZTAyYzA5MzkxNDZkYmQzNjZlNjUzNWE3ZjRlZjM5NjUzMDA5YjVjMzljMjRiOTRkNGNhNyJ9fX0=";
+    }
+
+    @Override
+    public List<String> getPerks() {
+        return Arrays.asList(
+                "&7Gain a 1.25x Vanilla XP",
+                "increase for 5 minutes!"
+        );
+    }
+
+    @Override
+    public List<String> getLore() {
+        return Arrays.asList(
+                ""
+        );
+    }
+
+    @Override
+    public int getCooldownInSeconds() {
+        return 3600;
+    }
+
+    @Override
+    public void procAbility(Player player) {
+
+    }
+}
