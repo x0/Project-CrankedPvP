@@ -10,12 +10,12 @@ public class XpBoosterPet extends Pet {
 
     @Override
     public String getName() {
-        return "Zeus Pet";
+        return "Xp Boost Pet";
     }
 
     @Override
     public String getDisplayName() {
-        return "&bZeus Pet";
+        return "&aXP Boost Pet";
     }
 
     @Override
@@ -27,7 +27,7 @@ public class XpBoosterPet extends Pet {
     public List<String> getPerks() {
         return Arrays.asList(
                 "&7Gain a 1.25x Vanilla XP",
-                "increase for 5 minutes!"
+                "&7increase for 5 minutes!"
         );
     }
 

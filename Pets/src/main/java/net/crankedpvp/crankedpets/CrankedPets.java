@@ -1,16 +1,26 @@
 package net.crankedpvp.crankedpets;
 
 import lombok.Getter;
+import me.mattstudios.mf.base.CommandManager;
+import me.mattstudios.mf.base.components.TypeResult;
+import net.crankedpvp.crankedpets.commands.AdminPetCommand;
 import net.crankedpvp.crankedpets.language.LanguageHandler;
 import net.crankedpvp.crankedpets.listeners.PetListeners;
+import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedpets.struct.PetsRegister;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.stream.Collectors;
+
+@Getter
 public class CrankedPets extends JavaPlugin {
 
     @Getter
     public static CrankedPets instance;
     public LanguageHandler languageHandler;
+    private PetsRegister petRegister;
+    private CommandManager commandManager;
 
     @Override
     public void onEnable() {
@@ -19,6 +29,34 @@ public class CrankedPets extends JavaPlugin {
         this.languageHandler = new LanguageHandler(this);
         this.languageHandler.load();
 
+
+
+        this.petRegister = new PetsRegister();
+        this.petRegister.initialize();
+
+        this.commandManager = new CommandManager(this);
+        this.registerCommandParameters();
+        this.registerCommandCompletion();
+        this.commandManager.register(new AdminPetCommand(this));
+
         PluginUtils.registerListeners(this, new PetListeners());
+    }
+
+    private void registerCommandParameters() {
+        this.commandManager.getParameterHandler().register(Pet.class, argument -> {
+            Pet pet = this.petRegister.getPetFromID(this.petRegister.getPetIDFromName(String.valueOf(argument)));
+            return new TypeResult(pet, argument);
+        });
+    }
+
+    private void registerCommandCompletion() {
+        this.commandManager.getCompletionHandler().register("#pets", input -> {
+            return this.petRegister.getPets().stream().map(Pet::getID).collect(Collectors.toList());
+        });
+    }
+
+    @Override
+    public void onDisable() {
+        instance = null;
     }
 }

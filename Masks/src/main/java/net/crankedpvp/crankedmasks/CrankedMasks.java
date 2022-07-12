@@ -48,8 +48,8 @@ public class CrankedMasks extends JavaPlugin {
 
     private void registerCommandParameters() {
         this.commandManager.getParameterHandler().register(Mask.class, argument -> {
-            Mask armorSet = this.masksRegister.getMaskFromID(this.masksRegister.getMaskIDFromName(String.valueOf(argument)));
-            return new TypeResult(armorSet, argument);
+            Mask mask = this.masksRegister.getMaskFromID(this.masksRegister.getMaskIDFromName(String.valueOf(argument)));
+            return new TypeResult(mask, argument);
         });
     }
 

@@ -29,7 +29,7 @@ public class AdminMaskCommand extends CommandBase {
     @Permission("cranked.admin")
     public void maskCommand(CommandSender sender, @Completion("#masks") Mask mask, @Completion("#players") @Optional Player player) {
         if (mask == null) {
-            Language.INVALID_ARMOR_SET.send(sender);
+            Language.INVALID_MASK.send(sender);
             return;
         }
 

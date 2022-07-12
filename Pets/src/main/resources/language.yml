@@ -1,4 +1,4 @@
-INVALID_ARMOR_SET: "&c&l(!)&c Invalid pet name."
+INVALID_PET: "&c&l(!)&c Invalid pet name."
 
 ADMIN_COMMAND_HELP:
   - "&8--- &3Cranked &fPets &8---"

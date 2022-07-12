@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 public enum Language {
 
     ADMIN_COMMAND_HELP,
-    INVALID_ARMOR_SET,
+    INVALID_MASK,
     ADMIN_RELOADING,
     ADMIN_RELOADED,
     ;

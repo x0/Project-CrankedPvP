@@ -15,5 +15,6 @@ public class PetListeners implements Listener {
         Pet pet = CrankedPetsAPI.getPetFromItem(event.getItem());
 
         pet.procAbility(event.getPlayer());
+        event.setCancelled(true);
     }
 }

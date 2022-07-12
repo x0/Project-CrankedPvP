@@ -11,10 +11,8 @@ import org.bukkit.inventory.ItemStack;
 public class CrankedMasksAPI {
 
     public static Mask getMaskFromItem(ItemStack item) {
-        if(item == null || item.getType() == Material.AIR)
-            return null;
-        if(item.getType() != Material.SKULL_ITEM)
-            return null;
+        if (!ItemUtils.isSkull(item)) return null;
+
         NBTItem wrapper = new NBTItem(item);
         if(!wrapper.hasKey("cosmicType") || !wrapper.getString("cosmicType").equals("mask"))
             return null;
@@ -41,7 +39,7 @@ public class CrankedMasksAPI {
     }
 
     public static boolean isMask(ItemStack item) {
-        if (ItemUtils.isAirOrNull(item)) return false;
+        if (!ItemUtils.isSkull(item)) return false;
 
         NBTItem nbtItem = new NBTItem(item);
         if (!nbtItem.hasKey("cosmicType")) return false;

@@ -1,0 +1,58 @@
+package net.crankedpvp.crankedpets.commands;
+
+import me.mattstudios.mf.annotations.*;
+import me.mattstudios.mf.base.CommandBase;
+import net.crankedpvp.crankedpets.CrankedPets;
+import net.crankedpvp.crankedpets.language.Language;
+import net.crankedpvp.crankedpets.language.LanguageHandler;
+import net.crankedpvp.crankedpets.struct.Pet;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+
+@Command("cp")
+public class AdminPetCommand extends CommandBase {
+
+    private final LanguageHandler languageHandler;
+
+    public AdminPetCommand(CrankedPets plugin) {
+        this.languageHandler = plugin.getLanguageHandler();
+    }
+
+    @Default
+    @Permission("cranked.admin")
+    public void mainCommand(CommandSender sender) {
+        Language.ADMIN_COMMAND_HELP.send(sender);
+    }
+
+    @SubCommand("pet")
+    @WrongUsage("&cUsage: /cm pet <pet> [player]")
+    @Permission("cranked.admin")
+    public void petCommand(CommandSender sender, @Completion("#pets") Pet pet, @Completion("#players") @Optional Player player) {
+        if (pet == null) {
+            Language.INVALID_PET.send(sender);
+            return;
+        }
+
+        if (player != null) {
+            player.getInventory().addItem(pet.getItem());
+            return;
+        }
+
+        if (sender instanceof Player) {
+            ((Player) sender).getInventory().addItem(pet.getItem());
+        }
+    }
+
+    @SubCommand("reload")
+    @WrongUsage("&cUsage: /cm reload")
+    @Permission("cranked.admin")
+    public void reloadCommand(Player sender) {
+        Language.ADMIN_RELOADING.send(sender);
+        long then = System.currentTimeMillis();
+
+        this.languageHandler.load();
+
+        long diff = System.currentTimeMillis() - then;
+        Language.ADMIN_RELOADED.send(sender, str -> str.replace("%took%", String.valueOf(diff)));
+    }
+}
