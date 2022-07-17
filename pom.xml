@@ -15,6 +15,7 @@
         <module>Armor</module>
         <module>Masks</module>
         <module>Pets</module>
+        <module>Core</module>
     </modules>
 
     <properties>

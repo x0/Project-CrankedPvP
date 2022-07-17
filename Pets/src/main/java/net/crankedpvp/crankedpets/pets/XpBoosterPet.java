@@ -1,12 +1,15 @@
 package net.crankedpvp.crankedpets.pets;
 
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.entity.Player;
 
-import java.util.Arrays;
-import java.util.List;
+import java.sql.Struct;
+import java.util.*;
 
 public class XpBoosterPet extends Pet {
+
+    private final Map<UUID, Long> playersUsingEXPPet = new HashMap<>();
 
     @Override
     public String getName() {
@@ -34,7 +37,9 @@ public class XpBoosterPet extends Pet {
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                ""
+                "&7An experimental pet dedicated",
+                "&7to boosting the experience",
+                "&7of it's empowered owner"
         );
     }
 
@@ -45,6 +50,5 @@ public class XpBoosterPet extends Pet {
 
     @Override
     public void procAbility(Player player) {
-
     }
 }

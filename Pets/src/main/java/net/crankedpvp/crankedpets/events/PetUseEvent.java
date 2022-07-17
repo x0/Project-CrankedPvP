@@ -26,4 +26,5 @@ public class PetUseEvent extends Event implements Cancellable {
         this.cancelled = false;
         this.handlers = new HandlerList();
     }
+
 }
