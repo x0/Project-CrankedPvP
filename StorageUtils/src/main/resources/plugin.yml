@@ -1,0 +1,5 @@
+name: StorageUtil
+main: net.astropvp.storage.StoragePlugin
+version: ${git.total.commit.count}.0
+description: "§fCommit ID: §a${git.commit.id.abbrev}"
+website: https://crankedpvp.net/

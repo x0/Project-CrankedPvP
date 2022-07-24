@@ -16,13 +16,13 @@
         <module>Masks</module>
         <module>Pets</module>
         <module>Core</module>
+        <module>StorageUtils</module>
     </modules>
 
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
 
-        <world-guard-version>6.1</world-guard-version>
         <particle-api-version>1.7</particle-api-version>
         <item-nbt-api-plugin-version>2.9.2</item-nbt-api-plugin-version>
         <triumph-gui-version>3.1.2</triumph-gui-version>
@@ -39,6 +39,10 @@
         <repository>
             <id>dmulloy2-repo</id>
             <url>https://repo.dmulloy2.net/repository/public/</url>
+        </repository>
+        <repository>
+            <id>enginehub-maven</id>
+            <url>https://maven.enginehub.org/repo/</url>
         </repository>
     </repositories>
 
@@ -78,14 +82,14 @@
             <dependency>
                 <groupId>com.sk89q</groupId>
                 <artifactId>worldguard</artifactId>
+                <version>${world-guard-version}</version>
+                <scope>provided</scope>
                 <exclusions>
                     <exclusion>
                         <groupId>org.bukkit</groupId>
                         <artifactId>bukkit</artifactId>
                     </exclusion>
                 </exclusions>
-                <version>${world-guard-version}</version>
-                <scope>provided</scope>
             </dependency>
             <dependency>
                 <groupId>xyz.xenondevs</groupId>
