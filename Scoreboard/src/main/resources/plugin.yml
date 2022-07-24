@@ -1,0 +1,5 @@
+main: net.crankedpvp.scoreboard.CrankedScoreboardPlugin
+name: CrankedScoreboard
+depend:
+  - TAB
+version: 1.0

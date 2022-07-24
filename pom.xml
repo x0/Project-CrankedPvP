@@ -16,6 +16,7 @@
         <module>Masks</module>
         <module>Pets</module>
         <module>Core</module>
+        <module>Scoreboard</module>
         <module>StorageUtils</module>
     </modules>
 
