@@ -22,7 +22,7 @@
             <artifactId>tab-api</artifactId>
             <version>0.1</version>
             <scope>system</scope>
-            <systemPath>${project.basedir}/lib/TAB.v3.1.2.jar</systemPath>
+            <systemPath>${project.basedir}/../.lib/TAB.v3.1.2.jar</systemPath>
         </dependency>
         <dependency>
             <groupId>com.massivecraft</groupId>

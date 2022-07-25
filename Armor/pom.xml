@@ -30,7 +30,7 @@
             <artifactId>winespigot</artifactId>
             <version>1.0</version>
             <scope>system</scope>
-            <systemPath>${project.basedir}/libs/WineSpigot-V1.4.4.3.jar</systemPath>
+            <systemPath>${project.basedir}/../.lib/WineSpigot-V1.4.4.3.jar</systemPath>
         </dependency>
     </dependencies>
 
