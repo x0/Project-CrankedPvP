@@ -6,6 +6,7 @@ import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.language.Language;
+import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
@@ -25,6 +26,10 @@ public class PotsCommand extends CommandBase {
     public void defaultCommand(CommandSender commandSender) {
         Player player = (Player) commandSender;
 
+        if (!InventoryUtils.hasAvailableSlot(player)) {
+            Language.FULL_INVENTORY.send(player);
+            return;
+        }
         int amount = 0;
         for(ItemStack itemStack : player.getInventory().getContents()) {
             if(itemStack == null || itemStack.getType() == Material.AIR) amount++;

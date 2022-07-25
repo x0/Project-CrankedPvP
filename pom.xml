@@ -94,6 +94,11 @@
                 <version>${project.version}</version>
             </dependency>
             <dependency>
+                <artifactId>StorageUtils</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>com.sk89q</groupId>
                 <artifactId>worldguard</artifactId>
                 <version>${world-guard-version}</version>

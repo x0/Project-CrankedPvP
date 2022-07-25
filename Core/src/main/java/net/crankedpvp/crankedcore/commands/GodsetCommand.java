@@ -59,6 +59,7 @@ public class GodsetCommand extends CommandBase {
         }
 
         Language.GODSET_SUCCESS.send(player);
+        player.getInventory().setItemInHand(enchantedItemBuilder.build());
         player.playSound(player.getLocation(), Sound.VILLAGER_YES, 2.0F, 2.0F);
 
     }

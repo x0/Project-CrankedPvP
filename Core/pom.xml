@@ -22,6 +22,10 @@
             <groupId>net.crankedpvp</groupId>
         </dependency>
         <dependency>
+            <artifactId>StorageUtils</artifactId>
+            <groupId>net.crankedpvp</groupId>
+        </dependency>
+        <dependency>
             <groupId>net.astropvp</groupId>
             <artifactId>FactionsKore</artifactId>
             <version>0.1</version>

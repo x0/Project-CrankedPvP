@@ -25,6 +25,7 @@ public class InvseeCommand extends CommandBase {
             Player sender = (Player)commandSender;
             Language.CANNOT_INVSEE_YOURSELF.send(sender);
             sender.playSound(sender.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            //TODO: finish this
             return;
         }
     }

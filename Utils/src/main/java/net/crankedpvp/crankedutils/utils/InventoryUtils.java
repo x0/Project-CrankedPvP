@@ -13,15 +13,7 @@ public final class InventoryUtils {
     }
 
     public static boolean hasAvailableSlot(Player player) {
-        Inventory inv = player.getInventory();
-        boolean check = false;
-        for (ItemStack item : inv.getContents()) {
-            if (item == null) {
-                check = true;
-                break;
-            }
-        }
-        return check;
+        return player.getInventory().firstEmpty() != -1;
     }
 
     public static void giveItemToPlayer(Player player, ItemStack itemStack) {

@@ -7,3 +7,4 @@ depend:
   - CrankedUtils
   - FactionsKore
   - CrankedEnchants
+  - StorageUtil

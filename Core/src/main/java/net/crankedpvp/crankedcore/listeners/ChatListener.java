@@ -7,6 +7,8 @@ import com.massivecraft.factions.FPlayers;
 import com.massivecraft.factions.Faction;
 import com.massivecraft.factions.struct.ChatMode;
 import net.crankedpvp.crankedcore.CrankedCore;
+import net.crankedpvp.crankedcore.data.CrankedUserManager;
+import net.crankedpvp.crankedcore.managers.StaffChatManager;
 import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.cache.cooldown.CurrentCooldown;
 import net.luckperms.api.LuckPermsProvider;
@@ -30,18 +32,20 @@ public class ChatListener extends CurrentCooldown implements Listener {
 
     private final Pattern ipPattern = Pattern.compile("((?<![0-9])(?:(?:25[0-5]|2[0-4][0-9]|[0-1]?[0-9]{1,2})[ ]?[.,-:; ][ ]?(?:25[0-5]|2[0-4][0-9]|[0-1]?[0-9]{1,2})[ ]?[., ][ ]?(?:25[0-5]|2[0-4][0-9]|[0-1]?[0-9]{1,2})[ ]?[., ][ ]?(?:25[0-5]|2[0-4][0-9]|[0-1]?[0-9]{1,2}))(?![0-9]))", Pattern.CASE_INSENSITIVE);
     private final Pattern webpattern = Pattern.compile("[-a-zA-Z0-9@:%_\\+.~#?&//=]{2,256}\\.[a-z]{2,4}\\b(\\/[-a-zA-Z0-9@:%_\\+.~#?&//=]*)?");
-    private final List<String> badWords = Arrays.asList("nigger", "jew", "kys", "demonicpvp", "jurassicpvp", "cursedpvp", "exoduspvp", "blizzardmc", "galacticpvp", "exoticmc", "nig", "fag", "faggot", "ddos", "doss", "niggar", "hitler");
     private final ShieldFeature shieldFeature;
+    private final StaffChatManager staffChatManager;
+    private final CrankedUserManager crankedUserManager;
 
     public ChatListener(CrankedCore plugin) {
-        super("chatCooldown", 5000);
+        super("chatCooldown", 2);
         this.shieldFeature = FactionsKore.get().getFeature(ShieldFeature.class);
+        this.staffChatManager = plugin.getStaffChatManager();
+        this.crankedUserManager = plugin.getCrankedUserManager();
     }
 
     // Chat Filter
     @EventHandler(priority = EventPriority.HIGH)
     public void playerChat(AsyncPlayerChatEvent event) {
-
         if (event.isCancelled()) return;
 
         event.setCancelled(true);
@@ -53,8 +57,10 @@ public class ChatListener extends CurrentCooldown implements Listener {
 
         if (fPlayer.getChatMode() != ChatMode.PUBLIC) return;
 
-        //if (StaffUtil.inStaffChat.contains(event.getPlayer())) return;
-
+        if (staffChatManager.getInStaffChat().contains(event.getPlayer())) {
+            staffChatManager.sendStaffMessage(event.getPlayer(), event.getMessage());
+            return;
+        }
 
         if (CooldownUtils.isCooldownActive(player, "chatCooldown")) {
             player.sendMessage(CC.translate("&c&l(!)&c You cannot send messages for another " + CooldownUtils.getFormattedCooldown(player, "chatCooldown") + "."));
@@ -76,7 +82,7 @@ public class ChatListener extends CurrentCooldown implements Listener {
 
         if (ipMatcher.find() && !player.isOp()) {
             player.sendMessage(CC.translate("&c&l(!)&c You are not allowed to send ip's in chat!"));
-            //StaffChat.sendGlobal(CC.translate("&c" + player.getName() + " &ctried sending an ip in chat &7(" + event.getMessage() + "&7)"));
+            staffChatManager.sendStaffMessage(CC.translate("&c" + player.getName() + " &ctried sending an ip in chat &7(" + event.getMessage() + "&7)"));
             return;
         }
 
@@ -84,7 +90,7 @@ public class ChatListener extends CurrentCooldown implements Listener {
 
         if (webMatcher.find() && !player.isOp()) {
             player.sendMessage(CC.translate("&c&l(!)&c You are not allowed to send links in chat!"));
-            //StaffChat.sendGlobal(CC.translate("&c" + player.getName() + " &ctried sending a link in chat &7(" + event.getMessage() + "&7)"));
+            staffChatManager.sendStaffMessage(CC.translate("&c" + player.getName() + " &ctried sending a link in chat &7(" + event.getMessage() + "&7)"));
             return;
         }
 
@@ -110,13 +116,13 @@ public class ChatListener extends CurrentCooldown implements Listener {
                 }
 
                 clickable.add( "&8[" + faction.getRelationTo(recipientFaction).getColor() + fPlayer.getChatTag() + "&8]&r ",
-                        "&6&lFaction Info: &f" + faction.getTag() + " \n" +
-                                "&6* &eStrikes: &f" + faction.getStrikes().size() + " \n" +
-                                "&6* &ePower: &a" + (int) faction.getPower() + "&8/&a" + (int) faction.getPowerMax() + " \n" +
-                                "&6* &eShield: &f" + shieldStatus + "\n" +
-                                "&6* &eOnline: &f" + faction.getOnlinePlayers().size() + " \n" +
-                                //"&6* &eFtop: &f" + FactionsTopAPI.getFactionTop(faction) + " \n" +
-                                //"&6* &eFaction Koth Wins: &f" + CosmicKOTHAPI.getFactionKothWins(FactionUtils.getFaction(event.getPlayer())) + " \n\n" +
+                        "&4&lFaction Info: &f" + faction.getTag() + " \n" +
+                                "&4* &cStrikes: &f" + faction.getStrikes().size() + " \n" +
+                                "&4* &cPower: &a" + (int) faction.getPower() + "&8/&a" + (int) faction.getPowerMax() + " \n" +
+                                "&4* &cShield: &f" + shieldStatus + "\n" +
+                                "&4* &cOnline: &f" + faction.getOnlinePlayers().size() + " \n" +
+                                //"&4* &cFtop: &f" + FactionsTopAPI.getFactionTop(faction) + " \n" +
+                                //"&4* &cFaction Koth Wins: &f" + CosmicKOTHAPI.getFactionKothWins(FactionUtils.getFaction(event.getPlayer())) + " \n\n" +
                                 "&7&oClick to view this faction",
                         "/f who " + player.getName()
                 );
@@ -124,21 +130,20 @@ public class ChatListener extends CurrentCooldown implements Listener {
 
 
             clickable.add(Objects.requireNonNull(LuckPermsProvider.get().getUserManager().getUser(player.getUniqueId())).getCachedData().getMetaData().getPrefix() + " " +  player.getName(),
-                    "&6&lUser: &f" + player.getName() + " \n" +
-                            "&6* &eNick: &f" + player.getDisplayName() + " \n" +
-                            "&6* &eFaction: &f" +faction.getTag() + " \n" +
-                            "&6* &eBalance: &a$" + NumberUtils.formatMoney(EconomyUtils.getBalance(player)) + " \n" +
-                            //"&6* &eLogged in: &f" + DateUtil.formatDateDiff(EssentialsUtils.getEssentials().getUser(player).getLastLogin()) + " ago" + " \n" +
+                    "&4&lUser: &f" + player.getName() + " \n" +
+                            "&4* &cNick: &f" + player.getDisplayName() + " \n" +
+                            "&4* &cFaction: &f" +faction.getTag() + " \n" +
+                            "&4* &cBalance: &a$" + NumberUtils.formatMoney(EconomyUtils.getBalance(player)) + " \n" +
+                            //"&4* &cLogged in: &f" + DateUtil.formatDateDiff(EssentialsUtils.getEssentials().getUser(player).getLastLogin()) + " ago" + " \n" +
                             "&7&oClick to see when the player logged online",
                     "/stats " + player.getName()
             );
 
 
-            //ChatColor chatcolor;
-            //chatcolor = AstroCore.getInstance().getCachedColors().getOrDefault(event.getPlayer().getUniqueId(), ChatColor.WHITE);
+            ChatColor chatcolor = crankedUserManager.getCrankedUser(player.getUniqueId()).getChatColor();
 
 
-            clickable.add("&8 » ");
+            clickable.add("&8 » " + chatcolor);
 
 
             if (message.contains("[item]") || message.contains("[ITEM]")) {
