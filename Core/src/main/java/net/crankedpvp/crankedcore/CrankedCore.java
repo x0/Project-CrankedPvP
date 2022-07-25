@@ -18,7 +18,7 @@ public class CrankedCore extends JavaPlugin {
     }
 
     public void registerListeners() {
-        this.getServer().getPluginManager().registerEvents(new ChatListener(), this);
+        this.getServer().getPluginManager().registerEvents(new ChatListener(this), this);
 
     }
 }
