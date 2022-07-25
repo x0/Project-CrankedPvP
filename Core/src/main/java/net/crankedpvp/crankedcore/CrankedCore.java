@@ -5,6 +5,7 @@ import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.crankedcore.commands.BlessCommand;
 import net.crankedpvp.crankedcore.commands.InvseeCommand;
 import net.crankedpvp.crankedcore.commands.PotsCommand;
+import net.crankedpvp.crankedcore.language.LanguageHandler;
 import net.crankedpvp.crankedcore.listeners.ChatListener;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
@@ -12,6 +13,9 @@ import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class CrankedCore extends JavaPlugin {
+
+    @Getter
+    private LanguageHandler languageHandler;
 
     @Getter
     private Economy economy;
@@ -24,10 +28,13 @@ public class CrankedCore extends JavaPlugin {
     public void onEnable() {
         instance = this;
         this.commandManager = new CommandManager(this);
-        setupEconomy();
+        this.languageHandler = new LanguageHandler(this);
+        this.languageHandler.load();
 
+        setupEconomy();
         registerCommands();
         registerListeners();
+
 
     }
 
