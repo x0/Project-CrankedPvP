@@ -35,6 +35,10 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
+            <groupId>com.github.MilkBowl</groupId>
+            <artifactId>VaultAPI</artifactId>
+        </dependency>
+        <dependency>
             <groupId>xyz.xenondevs</groupId>
             <artifactId>particle</artifactId>
         </dependency>
@@ -58,6 +62,11 @@
             <groupId>com.massivecraft</groupId>
             <artifactId>Factions</artifactId>
         </dependency>
+        <dependency>
+            <groupId>net.luckperms</groupId>
+            <artifactId>api</artifactId>
+        </dependency>
+
     </dependencies>
 
     <build>

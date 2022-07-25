@@ -33,6 +33,9 @@
         <factions-version>1.6.9.5-U0.5.18</factions-version>
         <world-guard-version>6.1</world-guard-version>
         <exp4j-version>0.4.8</exp4j-version>
+        <vault-version>1.7</vault-version>
+        <luckperms-version>5.4</luckperms-version>
+
         <protocol-lib-version>4.7.0</protocol-lib-version>
     </properties>
 
@@ -65,6 +68,16 @@
 
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>net.milkbowl.vault</groupId>
+                <artifactId>VaultAPI</artifactId>
+                <version>${vault-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>net.luckperms</groupId>
+                <artifactId>api</artifactId>
+                <version>${luckperms-version}</version>
+            </dependency>
             <dependency>
                 <groupId>com.comphenix.protocol</groupId>
                 <artifactId>ProtocolLib</artifactId>

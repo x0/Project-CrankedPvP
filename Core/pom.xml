@@ -21,6 +21,17 @@
             <artifactId>Utils</artifactId>
             <groupId>net.crankedpvp</groupId>
         </dependency>
+        <dependency>
+            <groupId>net.astropvp</groupId>
+            <artifactId>FactionsKore</artifactId>
+            <version>0.1</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/lib/factionskore-main-0.4-SNAPSHOT.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>com.massivecraft</groupId>
+            <artifactId>Factions</artifactId>
+        </dependency>
     </dependencies>
 
 </project>
