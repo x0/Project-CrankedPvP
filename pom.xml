@@ -74,11 +74,6 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.github.MilkBowl</groupId>
-                <artifactId>VaultAPI</artifactId>
-                <version>${vault-version}</version>
-            </dependency>
-            <dependency>
                 <groupId>net.luckperms</groupId>
                 <artifactId>api</artifactId>
                 <version>${luckperms-version}</version>
@@ -103,6 +98,17 @@
                 <artifactId>worldguard</artifactId>
                 <version>${world-guard-version}</version>
                 <scope>provided</scope>
+                <exclusions>
+                    <exclusion>
+                        <groupId>org.bukkit</groupId>
+                        <artifactId>bukkit</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+            <dependency>
+                <groupId>com.github.MilkBowl</groupId>
+                <artifactId>VaultAPI</artifactId>
+                <version>${vault-version}</version>
                 <exclusions>
                     <exclusion>
                         <groupId>org.bukkit</groupId>
