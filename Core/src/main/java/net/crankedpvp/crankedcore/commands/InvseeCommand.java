@@ -6,10 +6,9 @@ import me.mattstudios.mf.annotations.WrongUsage;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.language.Language;
+import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-
-import java.util.Objects;
 
 @Command("invsee")
 public class InvseeCommand extends CommandBase {
@@ -22,8 +21,11 @@ public class InvseeCommand extends CommandBase {
     @Default
     @WrongUsage("&cYou must invsee another player")
     public void defaultCommand(CommandSender commandSender, Player player) {
-        if(Objects.equals(player.getName(), commandSender.getName())) {
-            Language.CANNOT_INVSEE_YOURSELF.send(player);
+        if(player.getName().equals(commandSender.getName())) {
+            Player sender = (Player)commandSender;
+            Language.CANNOT_INVSEE_YOURSELF.send(sender);
+            sender.playSound(sender.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            return;
         }
     }
 

@@ -17,7 +17,9 @@ public enum Language {
     BLESS,
     NO_PERMISSION,
     INVSEE,
-    CANNOT_INVSEE_YOURSELF
+    CANNOT_INVSEE_YOURSELF,
+    POTS_RECEIVED,
+    POTS_TOO_EXPENSIVE
 
     ;
 
