@@ -1,0 +1,7 @@
+spawners:
+  can-place: true
+  max-stack-size: 1000
+  worth:
+    IRON_GOLEM: 5000000
+    VILLAGER: 10000000
+    WITCH: 8000000
