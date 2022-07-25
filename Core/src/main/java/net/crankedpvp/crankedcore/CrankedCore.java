@@ -2,26 +2,25 @@ package net.crankedpvp.crankedcore;
 
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
-import net.crankedpvp.crankedcore.commands.BlessCommand;
-import net.crankedpvp.crankedcore.commands.GodsetCommand;
-import net.crankedpvp.crankedcore.commands.InvseeCommand;
-import net.crankedpvp.crankedcore.commands.PotsCommand;
+import net.crankedpvp.crankedcore.commands.*;
+import net.crankedpvp.crankedcore.data.CrankedUserManager;
 import net.crankedpvp.crankedcore.language.LanguageHandler;
 import net.crankedpvp.crankedcore.listeners.ChatListener;
+import net.crankedpvp.crankedcore.managers.StaffChatManager;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
+@Getter
 public class CrankedCore extends JavaPlugin {
 
-    @Getter
     private LanguageHandler languageHandler;
-
-    @Getter
     private Economy economy;
-
+    private StaffChatManager staffChatManager;
     private CommandManager commandManager;
+    private CrankedUserManager crankedUserManager;
+
 
     @Getter
     private static CrankedCore instance;
@@ -31,7 +30,8 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager = new CommandManager(this);
         this.languageHandler = new LanguageHandler(this);
         this.languageHandler.load();
-
+        this.staffChatManager = new StaffChatManager();
+        this.crankedUserManager = new CrankedUserManager(this);
         setupEconomy();
         registerCommands();
         registerListeners();
@@ -45,13 +45,17 @@ public class CrankedCore extends JavaPlugin {
 
     private void registerListeners() {
         this.getServer().getPluginManager().registerEvents(new ChatListener(this), this);
+
     }
 
     private void registerCommands() {
         this.commandManager.register(new BlessCommand(this));
         this.commandManager.register(new InvseeCommand(this));
         this.commandManager.register(new PotsCommand(this));
+        this.commandManager.register(new StaffChatCommand(this));
         this.commandManager.register(new GodsetCommand(this));
+
+
     }
 
     private void setupEconomy() {
