@@ -1,7 +1,7 @@
 package net.crankedpvp.spawners.configs;
 
-import me.astropvp.astrospawners.AstroSpawners;
-import me.astropvp.astrospawners.data.SpawnerData;
+import net.crankedpvp.spawners.SpawnerPlugin;
+import net.crankedpvp.spawners.data.spawners.SpawnerData;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -15,7 +15,7 @@ public class LoadSpawner {
     public static void load() {
 
         // Looping through all the files in a directory.
-        File directory = new File(AstroSpawners.getInstance().getDataFolder() + File.separator + "data");
+        File directory = new File(SpawnerPlugin.getInstance().getDataFolder() + File.separator + "data");
         File[] files = directory.listFiles();
         if (files == null || files.length == 0) {
             return;
@@ -43,7 +43,7 @@ public class LoadSpawner {
                 }
 
                 SpawnerData data = new SpawnerData(type, amount);
-                AstroSpawners.getInstance().getSpawnersMap().put(location, data);
+                SpawnerPlugin.getInstance().getSpawnersMap().put(location, data);
 
             } catch (Exception e) {
                 e.printStackTrace();

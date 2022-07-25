@@ -1,28 +1,11 @@
 package net.crankedpvp.spawners.listeners;
 
-import com.astropvp.cc.player.CosmicPlayers;
-import com.cosmicpvp.cosmicutils.utils.CC;
-import com.cosmicpvp.cosmicutils.utils.EconomyUtils;
-import com.cosmicpvp.cosmicutils.utils.FactionUtils;
-import com.cosmicpvp.cosmicutils.utils.NumberUtils;
-import com.rit.sucy.CustomEnchantment;
-import com.rit.sucy.EnchantmentAPI;
 import io.netty.util.internal.ThreadLocalRandom;
-import me.astropvp.astropvpskins.AstroItemSkinsAPI;
-import me.astropvp.astropvpskins.enums.SkinType;
-import me.astropvp.astrospawners.AstroSpawners;
-import me.astropvp.astrospawners.utils.MobStackerUtils;
-import me.astropvp.astrospawners.utils.PlayerDataManager;
-import me.astropvp.astrospawners.utils.StackedMobDeathEvent;
-import me.astropvp.astrospawners.utils.config.ConfigManager;
-import me.astropvp.cratekeys.enums.CrateType;
-import me.astropvp.cratekeys.items.CrateKeyItem;
-import me.ifamasssxd.cosmichcf.api.HCFOutpostAPI;
-import me.ifamasssxd.cosmichcf.struct.OutpostType;
-import me.ifamasssxd.cosmicsky.inventorypets.CosmicSkyInventoryPets;
-import net.astropvp.armorsets.AstroArmorSetsAPI;
-import net.astropvp.armorsets.struct.ArmorSetType;
-import net.astropvp.core.utils.OutpostUtil;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.EconomyUtils;
+import net.crankedpvp.crankedutils.utils.FactionUtils;
+import net.crankedpvp.crankedutils.utils.NumberUtils;
+import net.crankedpvp.spawners.SpawnerPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Creature;
@@ -59,7 +42,7 @@ public class EntityStackerListener implements Listener {
         this.mobStackerUtils = plugin.getMobStackerUtils();
         this.manager = plugin.getManager();
         this.blazeCooldown = new HashMap<>();
-        Bukkit.getScheduler().scheduleAsyncRepeatingTask(AstroSpawners.getInstance(), () -> {
+        Bukkit.getScheduler().scheduleAsyncRepeatingTask(SpawnerPlugin.getInstance(), () -> {
             this.blazeCooldown.clear();
         }, 10, 5 * 20 * 60);
         this.playerMoneyMap = new HashMap<>();
@@ -85,12 +68,12 @@ public class EntityStackerListener implements Listener {
                 if (e.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FIRE_TICK) return;
             }
 
-            if (AstroSpawners.getInstance().getWaitingForAfkGrindingVerification().contains(e.getDamager().getUniqueId())) {
+            if (SpawnerPlugin.getInstance().getWaitingForAfkGrindingVerification().contains(e.getDamager().getUniqueId())) {
                 e.setCancelled(true);
                 e.getDamager().sendMessage(CC.translate("&c&l(!)&c You cannot interact with blazes until you have solved the captcha, if you think there is an issue, relog and it will be resolved."));
                 return;
             }
-            double exp = AstroSpawners.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("baseXp") * 0.01;
+            double exp = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("baseXp") * 0.01;
             int remove = 1;
 
             if (((Player) e.getDamager()).getItemInHand() != null) {
@@ -101,7 +84,7 @@ public class EntityStackerListener implements Listener {
                 } else {
                     enchants = EnchantmentAPI.getEnchantments(((Player) e.getDamager()).getItemInHand());
                     cachedWeaponEnchants.put(uuid, enchants);
-                    Bukkit.getScheduler().runTaskLaterAsynchronously(AstroSpawners.getInstance(), () -> {
+                    Bukkit.getScheduler().runTaskLaterAsynchronously(SpawnerPlugin.getInstance(), () -> {
                         cachedWeaponEnchants.remove(uuid);
                     }, 60*20L);
                 }
@@ -184,7 +167,7 @@ public class EntityStackerListener implements Listener {
 
             plugin.addPlayerToAfkGrinding(p);
 
-            boolean showParticles = AstroSpawners.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getBoolean("showGrindParticles");
+            boolean showParticles = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getBoolean("showGrindParticles");
 
             if (showParticles) {
                 de.inventivegames.particle.ParticleEffect.CRIT.sendToPlayers(Bukkit.getOnlinePlayers(), entity.getLocation(), 0, 1, 0, 0.4f, 12);
@@ -232,9 +215,9 @@ public class EntityStackerListener implements Listener {
     }
 
     public void blazeLoot(Player p) {
-        double legKeyChance = AstroSpawners.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("legKeyChancePercent") * 0.01; //0.01
-        double astroKeyChance = AstroSpawners.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("astroKeyChancePercent") * 0.01; //0.125
-        double godlyKeyChance = AstroSpawners.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("godlyKeyChancePercent") * 0.01; //0.001
+        double legKeyChance = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("legKeyChancePercent") * 0.01; //0.01
+        double astroKeyChance = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("astroKeyChancePercent") * 0.01; //0.125
+        double godlyKeyChance = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("godlyKeyChancePercent") * 0.01; //0.001
 
         if (AstroArmorSetsAPI.getCurrentArmorSet(p) != null && AstroArmorSetsAPI.getCurrentArmorSet(p) == ArmorSetType.GRINDER) {
             legKeyChance *= 1.1;

@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedcore.data;
 
-import com.google.gson.Gson;
 import lombok.Getter;
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.utils.SaveLoadManager;

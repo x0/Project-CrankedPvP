@@ -70,7 +70,6 @@
         </dependency>
     </dependencies>
 
-
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -90,11 +89,6 @@
             </dependency>
             <dependency>
                 <artifactId>Utils</artifactId>
-                <groupId>net.crankedpvp</groupId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <artifactId>StorageUtils</artifactId>
                 <groupId>net.crankedpvp</groupId>
                 <version>${project.version}</version>
             </dependency>

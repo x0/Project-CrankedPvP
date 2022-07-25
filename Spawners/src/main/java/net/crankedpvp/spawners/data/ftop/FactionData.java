@@ -2,6 +2,7 @@ package net.crankedpvp.spawners.data.ftop;
 
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.Faction;
+import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.crankedutils.utils.FactionUtils;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.data.spawners.SpawnerData;

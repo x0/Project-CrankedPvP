@@ -1,7 +1,7 @@
 package net.crankedpvp.spawners.configs;
 
-import me.astropvp.astrospawners.AstroSpawners;
-import me.astropvp.astrospawners.data.SpawnerData;
+import net.crankedpvp.spawners.SpawnerPlugin;
+import net.crankedpvp.spawners.data.spawners.SpawnerData;
 import org.bukkit.Location;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.EntityType;
@@ -12,7 +12,7 @@ import java.io.IOException;
 public class MakeSpawner {
 
     public static void newFileItem(Location location, EntityType type, int amount) {
-        File file = new File(AstroSpawners.getInstance().getDataFolder().toString() + "/data/" + SpawnerData.toString(location) + ".yml");
+        File file = new File(SpawnerPlugin.getInstance().getDataFolder().toString() + "/data/" + SpawnerData.toString(location) + ".yml");
 
         if (!file.exists()) {
             try {
@@ -30,7 +30,7 @@ public class MakeSpawner {
         ymlFile.set("amount", amount);
 
         SpawnerData data = new SpawnerData(type, amount);
-        AstroSpawners.getInstance().getSpawnersMap().put(location, data);
+        SpawnerPlugin.getInstance().getSpawnersMap().put(location, data);
 
 
         try {

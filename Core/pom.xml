@@ -18,19 +18,15 @@
 
     <dependencies>
         <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>StorageUtils</artifactId>
+            <version>1.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/../StorageUtils/target/StorageUtils-1.0-shaded.jar</systemPath>
+        </dependency>
+        <dependency>
             <artifactId>Utils</artifactId>
             <groupId>net.crankedpvp</groupId>
-        </dependency>
-        <dependency>
-            <artifactId>StorageUtils</artifactId>
-            <groupId>net.crankedpvp</groupId>
-        </dependency>
-        <dependency>
-            <groupId>net.astropvp</groupId>
-            <artifactId>FactionsKore</artifactId>
-            <version>0.1</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/../.lib/factionskore-main-0.4-SNAPSHOT.jar</systemPath>
         </dependency>
         <dependency>
             <groupId>com.massivecraft</groupId>
@@ -48,6 +44,13 @@
             <groupId>net.crankedpvp</groupId>
             <artifactId>Enchants</artifactId>
             <version>1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>net.astropvp</groupId>
+            <artifactId>FactionsKore</artifactId>
+            <version>0.1</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/../.lib/factionskore-main-0.4-SNAPSHOT.jar</systemPath>
         </dependency>
     </dependencies>
 

@@ -3,6 +3,7 @@ package net.crankedpvp.spawners.listeners;
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.EntityUtils;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.configs.MakeSpawner;
@@ -95,7 +96,6 @@ public class MobSpawnerListener implements Listener {
         int math = Math.min(amount, ItemSpawner.getSpawnerLimit());
         int spawnersLeft = amount - math;
         event.getPlayer().sendMessage(CC.translate("&a&l+ &a&n" + amount + "&a " + EntityUtils.getEntityName(type) + " Spawner(s) &7[" + amount + " Total]"));
-
 
         AstroSpawners.coolDownSpawnerPlace.add(event.getPlayer());
         Bukkit.getScheduler().runTaskLaterAsynchronously(plugin, () -> {
