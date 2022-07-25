@@ -8,6 +8,7 @@ import com.massivecraft.factions.Faction;
 import com.massivecraft.factions.struct.ChatMode;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedutils.utils.*;
+import net.crankedpvp.crankedutils.utils.cache.cooldown.CurrentCooldown;
 import net.luckperms.api.LuckPermsProvider;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -27,23 +28,16 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class ChatListener implements Listener {
+public class ChatListener extends CurrentCooldown implements Listener {
 
     private final Pattern ipPattern = Pattern.compile("((?<![0-9])(?:(?:25[0-5]|2[0-4][0-9]|[0-1]?[0-9]{1,2})[ ]?[.,-:; ][ ]?(?:25[0-5]|2[0-4][0-9]|[0-1]?[0-9]{1,2})[ ]?[., ][ ]?(?:25[0-5]|2[0-4][0-9]|[0-1]?[0-9]{1,2})[ ]?[., ][ ]?(?:25[0-5]|2[0-4][0-9]|[0-1]?[0-9]{1,2}))(?![0-9]))", Pattern.CASE_INSENSITIVE);
     private final Pattern webpattern = Pattern.compile("[-a-zA-Z0-9@:%_\\+.~#?&//=]{2,256}\\.[a-z]{2,4}\\b(\\/[-a-zA-Z0-9@:%_\\+.~#?&//=]*)?");
     private final List<String> badWords = Arrays.asList("nigger", "jew", "kys", "demonicpvp", "jurassicpvp", "cursedpvp", "exoduspvp", "nig", "fag", "faggot", "ddos", "doss", "niggar", "hitler");
     private final ShieldFeature shieldFeature;
-    private double chatCooldown;
 
     public ChatListener(CrankedCore plugin) {
+        super("chatCooldown", 5000);
         this.shieldFeature = FactionsKore.get().getFeature(ShieldFeature.class);
-    }
-
-    @EventHandler
-    public void onInventoryClick(InventoryClickEvent event) {
-        if (event.getInventory().getName().endsWith("'s Inventory")) {
-            event.setCancelled(true);
-        }
     }
 
     // Chat Filter
@@ -63,17 +57,9 @@ public class ChatListener implements Listener {
 
         //if (StaffUtil.inStaffChat.contains(event.getPlayer())) return;
 
-        if (player.hasPermission("astrocore.nebula")) {
-            chatCooldown = 0;
-        } else if (player.hasPermission("astrocore.apollo")) {
-            chatCooldown = 1;
-        } else {
-            chatCooldown = 2;
-        }
 
         if (CooldownUtils.isCooldownActive(player, "chatCooldown")) {
             player.sendMessage(CC.translate("&c&l(!)&c You cannot send messages for another " + CooldownUtils.getFormattedCooldown(player, "chatCooldown") + "."));
-            player.sendMessage(CC.translate("&cTo reduce this cooldown, purchase a higher rank at &7buy.astropvp.net&c!"));
             return;
         }
 
@@ -113,9 +99,9 @@ public class ChatListener implements Listener {
             Faction recipientFaction = fRecipient.getFaction();
 
             Clickable clickable = new Clickable("");
-            String nitroLeader = getNitroLeader(player);
+            //String nitroLeader = getNitroLeader(player);
 
-            clickable.add(nitroLeader);
+            //clickable.add(nitroLeader);
 
             if (!faction.isWilderness()) {
                 String shieldStatus;
@@ -139,18 +125,18 @@ public class ChatListener implements Listener {
             }
 
 
-            clickable.add(Objects.requireNonNull(LuckPermsProvider.get().getUserManager().getUser(player.getUniqueId())).getCachedData().getMetaData().getPrefix() + " " +  player.getName() + getTag(player),
+            clickable.add(Objects.requireNonNull(LuckPermsProvider.get().getUserManager().getUser(player.getUniqueId())).getCachedData().getMetaData().getPrefix() + " " +  player.getName(),
                     "&6&lUser: &f" + player.getName() + " \n" +
                             "&6* &eNick: &f" + player.getDisplayName() + " \n" +
                             "&6* &eFaction: &f" +faction.getTag() + " \n" +
                             "&6* &eBalance: &a$" + NumberUtils.formatMoney(EconomyUtils.getBalance(player)) + " \n" +
-                            "&6* &eLogged in: &f" + DateUtil.formatDateDiff(EssentialsUtils.getEssentials().getUser(player).getLastLogin()) + " ago" + " \n" +
+                            //"&6* &eLogged in: &f" + DateUtil.formatDateDiff(EssentialsUtils.getEssentials().getUser(player).getLastLogin()) + " ago" + " \n" +
                             "&7&oClick to see when the player logged online",
                     "/stats " + player.getName()
             );
 
 
-            ChatColor chatcolor;
+            //ChatColor chatcolor;
             //chatcolor = AstroCore.getInstance().getCachedColors().getOrDefault(event.getPlayer().getUniqueId(), ChatColor.WHITE);
 
 
@@ -177,27 +163,17 @@ public class ChatListener implements Listener {
                 message = message.replace("[brag]", "").replace("[BRAG]", "");
             }
 
-            clickable.add(chatcolor + message);
+            clickable.add(message);
             clickable.sendToPlayer(recipient);
             if (!player.isOp()) {
-                AstroCore.getInstance().getCooldownUtils().add(player, "chatCooldown", (long) (chatCooldown * 1000));
+                CooldownUtils.registerCooldown(player, this);
             }
         }
     }
 
-    public String getTag(Player player) {
-        String title = "";
-        if (PlayerTitleAPI.getEquippedTitle(player.getUniqueId()) != null)
-            if (PlayerTitleAPI.getEquippedTitle(player.getUniqueId()).equals("none")) {
-                title = "";
-            } else {
-                title = " &8[&a" + PlayerTitleAPI.getEquippedTitle(player.getUniqueId()) + "&8]";
-            }
 
-        return title;
-    }
 
-    public String getNitroLeader(Player player) {
+/*    public String getNitroLeader(Player player) {
         String prefix = "";
         if (me.astropvp.discordsync.listeners.ChatListener.isNitroBooster(player)) {
             prefix += me.astropvp.discordsync.listeners.ChatListener.BOOSTER_BADGE;
@@ -209,5 +185,5 @@ public class ChatListener implements Listener {
             prefix = "&8<" + prefix + "&8> ";
         }
         return prefix;
-    }
+    }*/
 }
