@@ -19,18 +19,18 @@ public class ChatColorGUI {
 
     public ChatColorGUI(CrankedUser crankedUser) {
         this.crankedUser = crankedUser;
-        this.chatColorGUI = new Gui(1, "&8Select a chat color");
-        addPaneToGUI(1, (short)14, ChatColor.RED);
-        addPaneToGUI(2, (short)5, ChatColor.GREEN);
-        addPaneToGUI(3, (short)3, ChatColor.BLUE);
-        addPaneToGUI(4, (short)10, ChatColor.DARK_PURPLE);
-        addPaneToGUI(5, (short)6, ChatColor.LIGHT_PURPLE);
-        addPaneToGUI(6, (short)4, ChatColor.YELLOW);
-        addPaneToGUI(7, (short)1, ChatColor.GOLD);
-        addPaneToGUI(8, (short)0, ChatColor.WHITE);
-        addPaneToGUI(9, (short)15, ChatColor.BLACK);
+        this.chatColorGUI = new Gui(1, "Select a chat color");
+        addPaneToGUI(0, (short)14, ChatColor.RED);
+        addPaneToGUI(1, (short)5, ChatColor.GREEN);
+        addPaneToGUI(2, (short)3, ChatColor.AQUA);
+        addPaneToGUI(3, (short)10, ChatColor.DARK_PURPLE);
+        addPaneToGUI(4, (short)6, ChatColor.LIGHT_PURPLE);
+        addPaneToGUI(5, (short)4, ChatColor.YELLOW);
+        addPaneToGUI(6, (short)1, ChatColor.GOLD);
+        addPaneToGUI(7, (short)0, ChatColor.WHITE);
+        addPaneToGUI(8, (short)15, ChatColor.BLACK);
 
-
+        this.chatColorGUI.setDefaultClickAction(event -> event.setCancelled(true));
 
     }
 

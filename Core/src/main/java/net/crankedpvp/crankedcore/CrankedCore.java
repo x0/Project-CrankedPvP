@@ -35,11 +35,13 @@ public class CrankedCore extends JavaPlugin {
         setupEconomy();
         registerCommands();
         registerListeners();
+        crankedUserManager.loadAll();
 
 
     }
 
     public void onDisable() {
+        crankedUserManager.saveAll();
         instance = null;
     }
 
@@ -54,6 +56,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new PotsCommand(this));
         this.commandManager.register(new StaffChatCommand(this));
         this.commandManager.register(new GodsetCommand(this));
+        this.commandManager.register(new ChatColorCommand(this));
 
 
     }

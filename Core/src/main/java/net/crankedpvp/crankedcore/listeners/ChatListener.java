@@ -143,7 +143,7 @@ public class ChatListener extends CurrentCooldown implements Listener {
             ChatColor chatcolor = crankedUserManager.getCrankedUser(player.getUniqueId()).getChatColor();
 
 
-            clickable.add("&8 » " + chatcolor);
+            clickable.add("&8 » ");
 
 
             if (message.contains("[item]") || message.contains("[ITEM]")) {
@@ -166,7 +166,7 @@ public class ChatListener extends CurrentCooldown implements Listener {
                 message = message.replace("[brag]", "").replace("[BRAG]", "");
             }
 
-            clickable.add(message);
+            clickable.add(chatcolor +  message);
             clickable.sendToPlayer(recipient);
             if (!player.isOp()) {
                 CooldownUtils.registerCooldown(player, this);
