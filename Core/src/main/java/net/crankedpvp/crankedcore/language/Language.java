@@ -19,7 +19,8 @@ public enum Language {
     INVSEE,
     CANNOT_INVSEE_YOURSELF,
     POTS_RECEIVED,
-    POTS_TOO_EXPENSIVE
+    POTS_TOO_EXPENSIVE,
+    GODSET_SUCCESS
 
     ;
 

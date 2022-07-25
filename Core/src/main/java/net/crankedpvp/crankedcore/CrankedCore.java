@@ -3,6 +3,7 @@ package net.crankedpvp.crankedcore;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.crankedcore.commands.BlessCommand;
+import net.crankedpvp.crankedcore.commands.GodsetCommand;
 import net.crankedpvp.crankedcore.commands.InvseeCommand;
 import net.crankedpvp.crankedcore.commands.PotsCommand;
 import net.crankedpvp.crankedcore.language.LanguageHandler;
@@ -50,6 +51,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new BlessCommand(this));
         this.commandManager.register(new InvseeCommand(this));
         this.commandManager.register(new PotsCommand(this));
+        this.commandManager.register(new GodsetCommand(this));
     }
 
     private void setupEconomy() {
