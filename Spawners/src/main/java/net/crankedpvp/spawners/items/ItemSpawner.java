@@ -5,6 +5,7 @@ import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EntityUtils;
 import net.crankedpvp.spawners.SpawnerPlugin;
+import net.crankedpvp.spawners.utils.ConfigManager;
 import org.bukkit.Material;
 import org.bukkit.entity.EntityType;
 import org.bukkit.inventory.ItemStack;
@@ -34,18 +35,19 @@ public class ItemSpawner {
         compound.setString("spawnerType", creatureType.name());
         compound.setInteger("amount", amount);
         compound.setString("uuid", UUID.randomUUID().toString());
-        return Utils.addSkin(creatureType.name().toUpperCase()+"_SPAWNER", item);
+        //Utils.addSkin(creatureType.name().toUpperCase()+"_SPAWNER", item)
+        return nbtItem.getItem();
     }
 
     public static EntityType getEntityTypeFromItem(ItemStack item) {
         if (item == null || item.getType() != Material.MOB_SPAWNER) {
             return null;
         }
-        NBTWrapper wrapper = new NBTWrapper(item);
+        NBTItem wrapper = new NBTItem(item);
         if (!wrapper.hasKey("spawnerData")) {
             return null;
         }
-        NBTTagCompoundBuilder compound = new NBTTagCompoundBuilder(wrapper.getNBTBase("spawnerData"));
+        NBTCompound compound = wrapper.getCompound("spawnerData");
         return EntityType.valueOf(compound.getString("spawnerType"));
     }
 
@@ -53,15 +55,15 @@ public class ItemSpawner {
         if (item == null || item.getType() != Material.MOB_SPAWNER) {
             return -1;
         }
-        NBTWrapper wrapper = new NBTWrapper(item);
+        NBTItem wrapper = new NBTItem(item);
         if (!wrapper.hasKey("spawnerData")) {
             return -1;
         }
-        NBTTagCompoundBuilder compound = new NBTTagCompoundBuilder(wrapper.getNBTBase("spawnerData"));
-        return compound.getInt("amount");
+        NBTCompound compound = wrapper.getCompound("spawnerData");
+        return compound.getInteger("amount");
     }
 
     public static int getSpawnerLimit() {
-        return SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("max-spawner-stack");
+        return SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getInt("max-stack-size");
     }
 }

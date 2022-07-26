@@ -52,7 +52,7 @@ public class FactionData {
             if (FactionUtils.getFactionAt(location).getTag().contentEquals(tag)) {
                 this.stackedSpawners++;
                 this.spawnerAmount += spawnerData.getSpawnerAmount();
-                this.spawnerValue += FactionsTopManager.getValueOfSpawner(spawnerData.getEntityType()) * spawnerData.getSpawnerAmount();
+                this.spawnerValue += SpawnerPlugin.getInstance().getFactionsTopManager().getValueOfSpawner(spawnerData.getEntityType()) * spawnerData.getSpawnerAmount();
             }
         }
     }

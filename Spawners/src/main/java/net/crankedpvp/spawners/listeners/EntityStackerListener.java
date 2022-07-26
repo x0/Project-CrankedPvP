@@ -6,6 +6,9 @@ import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.crankedutils.utils.FactionUtils;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.spawners.SpawnerPlugin;
+import net.crankedpvp.spawners.events.StackedMobDeathEvent;
+import net.crankedpvp.spawners.utils.ConfigManager;
+import net.crankedpvp.spawners.utils.MobStackerUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Creature;
@@ -28,25 +31,23 @@ public class EntityStackerListener implements Listener {
 
     private final MobStackerUtils mobStackerUtils;
     private final PlayerDataManager manager;
-    private final AstroSpawners plugin;
-    private final ItemStack astroKey = CrateKeyItem.getItem(CrateType.ASTRO);
+    private final SpawnerPlugin plugin;
+/*    private final ItemStack astroKey = CrateKeyItem.getItem(CrateType.ASTRO);
     private final ItemStack legKey = CrateKeyItem.getItem(CrateType.LEGENDARY);
     private final ItemStack godlyKey = CrateKeyItem.getItem(CrateType.GODLY);
-    private final Map<UUID, Map<CustomEnchantment, Integer>> cachedWeaponEnchants;
+    private final Map<UUID, Map<CustomEnchantment, Integer>> cachedWeaponEnchants;*/
 
-    private Map<UUID, Long> blazeCooldown;
+    private final Map<UUID, Long> blazeCooldown;
     private final Map<UUID, Integer> playerMoneyMap;
 
-    public EntityStackerListener(AstroSpawners plugin) {
+    public EntityStackerListener(SpawnerPlugin plugin) {
         this.plugin = plugin;
         this.mobStackerUtils = plugin.getMobStackerUtils();
         this.manager = plugin.getManager();
         this.blazeCooldown = new HashMap<>();
-        Bukkit.getScheduler().scheduleAsyncRepeatingTask(SpawnerPlugin.getInstance(), () -> {
-            this.blazeCooldown.clear();
-        }, 10, 5 * 20 * 60);
+        Bukkit.getScheduler().scheduleAsyncRepeatingTask(SpawnerPlugin.getInstance(), this.blazeCooldown::clear, 10, 5 * 20 * 60);
         this.playerMoneyMap = new HashMap<>();
-        this.cachedWeaponEnchants = new HashMap<>();
+        //this.cachedWeaponEnchants = new HashMap<>();
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
@@ -68,15 +69,15 @@ public class EntityStackerListener implements Listener {
                 if (e.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FIRE_TICK) return;
             }
 
-            if (SpawnerPlugin.getInstance().getWaitingForAfkGrindingVerification().contains(e.getDamager().getUniqueId())) {
+/*            if (SpawnerPlugin.getInstance().getWaitingForAfkGrindingVerification().contains(e.getDamager().getUniqueId())) {
                 e.setCancelled(true);
                 e.getDamager().sendMessage(CC.translate("&c&l(!)&c You cannot interact with blazes until you have solved the captcha, if you think there is an issue, relog and it will be resolved."));
                 return;
-            }
-            double exp = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("baseXp") * 0.01;
+            }*/
+            double exp = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getInt("baseXp") * 0.01;
             int remove = 1;
 
-            if (((Player) e.getDamager()).getItemInHand() != null) {
+/*            if (((Player) e.getDamager()).getItemInHand() != null) {
                 Map<CustomEnchantment, Integer> enchants;
                 UUID uuid = e.getDamager().getUniqueId();
                 if (cachedWeaponEnchants.containsKey(uuid)) {
@@ -100,7 +101,7 @@ public class EntityStackerListener implements Listener {
                     remove = ThreadLocalRandom.current().nextInt(2, 5 + 1);
                 }
 
-            }
+            }*/
 
 
             int amount = mobStackerUtils.getStackSize(entity);
@@ -116,18 +117,10 @@ public class EntityStackerListener implements Listener {
             if (remove > 1) {
                 p.sendMessage(CC.translate("&6&l* KILL AURA [&7-" + remove + "x&6&l] *"));
             }
-            boolean isOnCosmicClient = CosmicPlayers.get().getCosmicPlayer(p).isOnCosmicClient();
 
-
-            //EconomyUtils.depositBalance(p, 27);
-
-
-            //PlayerData data = manager.getPlayerData(p);
-
-
-            if (AstroArmorSetsAPI.getCurrentArmorSet(p) != null && AstroArmorSetsAPI.getCurrentArmorSet(p) == ArmorSetType.GRINDER) {
+          /*  if (AstroArmorSetsAPI.getCurrentArmorSet(p) != null && AstroArmorSetsAPI.getCurrentArmorSet(p) == ArmorSetType.GRINDER) {
                 exp += 50;
-            }
+            }*/
 
             if (p.getInventory().firstEmpty() != -1) {
                 while (remove != 0) {
@@ -135,11 +128,7 @@ public class EntityStackerListener implements Listener {
                     remove--;
                 }
             }
-
-
-            if (isOnCosmicClient) {
-                exp += 50;
-            }
+            /*
 
             if (CosmicSkyInventoryPets.get().getPetManager().getPetBuffExpiration().containsKey(p.getUniqueId())) {
                 exp *= 2.05;
@@ -161,17 +150,17 @@ public class EntityStackerListener implements Listener {
             if (e.getDamager().hasPermission("astrocore.nebula")) {
                 exp *= 2;
             }
-
+*/
             attemptGiveMoney(p);
             p.giveExp((int) exp);
 
-            plugin.addPlayerToAfkGrinding(p);
+/*            plugin.addPlayerToAfkGrinding(p);
 
             boolean showParticles = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getBoolean("showGrindParticles");
 
             if (showParticles) {
                 de.inventivegames.particle.ParticleEffect.CRIT.sendToPlayers(Bukkit.getOnlinePlayers(), entity.getLocation(), 0, 1, 0, 0.4f, 12);
-            }
+            }*/
 
         }
 

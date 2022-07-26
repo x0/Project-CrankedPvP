@@ -1,6 +1,6 @@
 package net.crankedpvp.spawners.listeners;
 
-import me.astropvp.astrospawners.items.ItemSpawner;
+import net.crankedpvp.spawners.items.ItemSpawner;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;

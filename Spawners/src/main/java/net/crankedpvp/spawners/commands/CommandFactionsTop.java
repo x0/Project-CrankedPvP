@@ -2,6 +2,7 @@ package net.crankedpvp.spawners.commands;
 
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
+import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.data.ftop.FactionData;
 import net.crankedpvp.spawners.struct.ftop.FactionsTopManager;
 import net.md_5.bungee.api.chat.ComponentBuilder;
@@ -16,6 +17,12 @@ import java.util.Map;
 
 public class CommandFactionsTop implements CommandExecutor {
 
+    private final FactionsTopManager factionsTopManager;
+
+    public CommandFactionsTop(SpawnerPlugin plugin) {
+        this.factionsTopManager = plugin.getFactionsTopManager();
+    }
+
     public boolean onCommand(CommandSender sender, Command arg1, String arg2, String[] args) {
         Player player = (Player)sender;
         int page = (args.length >= 1) ? Integer.parseInt(args[0]) : 1;
@@ -25,7 +32,7 @@ public class CommandFactionsTop implements CommandExecutor {
         int pos = 1;
         int from = (page - 1) * 9;
         int to = (page - 1) * 9 + 9;
-        Map<Integer, FactionData> data = FactionsTopManager.getTopFactions(from, to);
+        Map<Integer, FactionData> data = this.factionsTopManager.getTopFactions(from, to);
         for (int x = from; x < to; x++) {
             if (data.containsKey(x)) {
                 FactionData faction = data.get(x);
