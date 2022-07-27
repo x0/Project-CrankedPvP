@@ -4,6 +4,8 @@ import net.crankedpvp.teams.struct.Team;
 import net.crankedpvp.teams.struct.TeamManager;
 import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 public class TeamsAPI {
@@ -32,6 +34,15 @@ public class TeamsAPI {
 
     public static Player getTeamLeader(Player player) {
         return teamManager.getTeamFromPlayer(player).getLeader();
+    }
+
+    public static List<Player> getAllPlayersInTeam(Player player) {
+        List<Player> players = new ArrayList<>();
+        Team team = teamManager.getTeamFromPlayer(player);
+        players.add(team.getLeader());
+        players.addAll(team.getMembers());
+
+        return players;
     }
 
 }

@@ -21,7 +21,6 @@ public class Teams extends JavaPlugin {
 
         CommandManager commandManager = new CommandManager(this);
         commandManager.register(new TeamCommand(this));
-
     }
 
 }
