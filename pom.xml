@@ -19,6 +19,7 @@
         <module>Scoreboard</module>
         <module>StorageUtils</module>
         <module>Spawners</module>
+        <module>Teams</module>
     </modules>
 
     <properties>

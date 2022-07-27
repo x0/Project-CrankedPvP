@@ -28,7 +28,7 @@ public class GodsetCommand extends CommandBase {
 
     private final CrankedCore plugin;
     private final EnchantRegister enchantRegister;
-    private Map<String, List<String>> enchantments = new HashMap<>();
+    private final Map<String, List<String>> enchantments = new HashMap<>();
 
     public GodsetCommand(CrankedCore plugin) {
         this.plugin = plugin;

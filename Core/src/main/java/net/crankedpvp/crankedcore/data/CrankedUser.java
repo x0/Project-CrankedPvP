@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedcore.data;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.storageutils.utils.KeyToSave;
