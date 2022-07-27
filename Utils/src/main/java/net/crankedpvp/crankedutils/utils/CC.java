@@ -5,6 +5,10 @@ package net.crankedpvp.crankedutils.utils;
 
 import org.bukkit.ChatColor;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 public class CC {
     public static final String Black = ChatColor.BLACK.toString();
     public static final String BlackB = ChatColor.BLACK + ChatColor.BOLD.toString();
@@ -85,7 +89,25 @@ public class CC {
     }
 
     public static String translate(String string) {
-        return ChatColor.translateAlternateColorCodes('&', string);
+        char[] b = string.toCharArray();
+
+        for (int i = 0; i < b.length - 1; ++i) {
+            if (b[i] == '&' && "0123456789AaBbCcDdEeFfKkLlMmNnOoRr".indexOf(b[i + 1]) > -1) {
+                b[i] = 167;
+                b[i + 1] = Character.toLowerCase(b[i + 1]);
+            }
+        }
+
+        return new String(b);
+    }
+
+    public static List<String> translate(List<String> stringList) {
+        stringList.replaceAll(CC::translate);
+        return stringList;
+    }
+
+    public static List<String> translate(String... string) {
+        return CC.translate(Arrays.asList(string));
     }
 
     public static String strip(String string) {

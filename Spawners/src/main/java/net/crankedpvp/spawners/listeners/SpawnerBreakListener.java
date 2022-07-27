@@ -4,6 +4,8 @@ package net.crankedpvp.spawners.listeners;
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
 
+import net.crankedpvp.collectors.collector.Collector;
+import net.crankedpvp.collectors.collector.CollectorManager;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EntityUtils;
 import net.crankedpvp.spawners.SpawnerPlugin;
@@ -24,8 +26,6 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 
 import java.util.List;
-import java.util.stream.Collector;
-
 
 public class SpawnerBreakListener implements Listener {
 
@@ -61,7 +61,7 @@ public class SpawnerBreakListener implements Listener {
                     data.setSpawnerAmount(0);
                     DeleteSpawner.delete(location);
                     if (CollectorManager.DELEGATE.isCollectorContained(block.getLocation())) {
-                        Collector collector = CollectorManager.DELEGATE.getCollector(block.getLocation());
+                        net.crankedpvp.collectors.collector.Collector collector = CollectorManager.DELEGATE.getCollector(block.getLocation());
                         collector.clearSpawners();
                         collector.scanSpawners(collector.getLocation());
                     }
@@ -91,9 +91,9 @@ public class SpawnerBreakListener implements Listener {
                     collector.scanSpawners(collector.getLocation());
                 }
                 FPlayer fPlayer = FPlayers.getInstance().getByPlayer(event.getPlayer());
-                if (!fPlayer.getFaction().isWilderness()) {
+/*                if (!fPlayer.getFaction().isWilderness()) {
                     FactionsLogsAPI.log(fPlayer.getFaction().getId(), new SpawnerBreak(amount, event.getBlock().getLocation(), type, fPlayer.getPlayer().getUniqueId()));
-                }
+                }*/
             }
         }
     }

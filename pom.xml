@@ -19,7 +19,7 @@
         <module>Scoreboard</module>
         <module>StorageUtils</module>
         <module>Spawners</module>
-        <module>Teams</module>
+        <module>Collectors</module>
     </modules>
 
     <properties>
@@ -37,7 +37,6 @@
         <exp4j-version>0.4.8</exp4j-version>
         <vault-version>1.7</vault-version>
         <luckperms-version>5.4</luckperms-version>
-
         <protocol-lib-version>4.7.0</protocol-lib-version>
     </properties>
 
@@ -77,6 +76,16 @@
                 <groupId>net.luckperms</groupId>
                 <artifactId>api</artifactId>
                 <version>${luckperms-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>net.crankedpvp</groupId>
+                <artifactId>Spawners</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>net.crankedpvp</groupId>
+                <artifactId>Collectors</artifactId>
+                <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.comphenix.protocol</groupId>
