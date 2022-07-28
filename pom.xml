@@ -20,6 +20,8 @@
         <module>StorageUtils</module>
         <module>Spawners</module>
         <module>Collectors</module>
+        <module>Tournaments</module>
+        <module>Teams</module>
     </modules>
 
     <properties>
@@ -99,6 +101,11 @@
             </dependency>
             <dependency>
                 <artifactId>Utils</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <artifactId>Teams</artifactId>
                 <groupId>net.crankedpvp</groupId>
                 <version>${project.version}</version>
             </dependency>

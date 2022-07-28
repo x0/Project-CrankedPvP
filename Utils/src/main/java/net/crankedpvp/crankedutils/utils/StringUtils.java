@@ -25,6 +25,14 @@ public class StringUtils {
         return sb.toString();
     }
 
+    public static String getProperCase(String text) {
+        StringBuilder sb = new StringBuilder(text.length());
+        char[] charArray = text.toLowerCase().toCharArray();
+        charArray[0] = Character.toUpperCase(charArray[0]);
+        sb.append(new String(charArray));
+        return sb.toString().trim();
+    }
+
     public static String flipString(String string) {
         StringBuilder input = new StringBuilder();
         input.append(string);

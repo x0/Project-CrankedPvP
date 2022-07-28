@@ -3,6 +3,7 @@ package net.crankedpvp.crankedutils.utils;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 
 import java.util.List;
 
@@ -35,4 +36,14 @@ public final class InventoryUtils {
             giveItemToPlayer(player, itemStack);
         }
     }
+
+    public static boolean isEmptyInventory(Player player) {
+        PlayerInventory playerInventory = player.getInventory();
+        if(playerInventory.getHelmet() != null) return false;
+        if(playerInventory.getChestplate() != null) return false;
+        if(playerInventory.getLeggings() != null) return false;
+        if(playerInventory.getBoots() != null) return false;
+        return player.getInventory().firstEmpty() == 0;
+    }
+
 }

@@ -27,4 +27,9 @@ public class NumberUtils {
     public static String formatNum(float number) {
         return nf.format(number);
     }
+
+    public static double round (double value, int precision) {
+        int scale = (int) Math.pow(10, precision);
+        return (double) Math.round(value * scale) / scale;
+    }
 }
