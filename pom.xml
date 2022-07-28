@@ -20,6 +20,8 @@
         <module>StorageUtils</module>
         <module>Spawners</module>
         <module>Collectors</module>
+        <module>Teams</module>
+
     </modules>
 
     <properties>
