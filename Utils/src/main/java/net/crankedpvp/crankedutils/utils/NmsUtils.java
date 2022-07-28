@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedutils.utils;
 
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 
 import java.lang.reflect.Field;
 
@@ -52,6 +53,68 @@ public final class NmsUtils {
         } catch (Exception e){
             e.printStackTrace();
             return null;
+        }
+    }
+
+
+
+    public static int getVersionNumber(){
+        String name = getVersion().substring(3);
+        return Integer.parseInt(name.substring(0, name.length() - 4));
+    }
+
+    public static int getVersionReleaseNumber(){
+        String NMSVersion = getVersion();
+        return Integer.parseInt(NMSVersion.substring(NMSVersion.length() - 2).replace(".", ""));
+    }
+
+    public static Field getField(Class<?> clazz, String name, boolean declared){
+        try {
+            Field field;
+            if(declared) {
+                field = clazz.getDeclaredField(name);
+            } else{
+                field = clazz.getField(name);
+            }
+            field.setAccessible(true);
+            return field;
+        } catch (Exception e){
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public static Object getFieldObject(Object object, Field field){
+        try {
+            return field.get(object);
+        } catch (Exception e){
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public static void setField(Object object, String fieldName, Object fieldValue, boolean declared){
+        try {
+            Field field;
+            if(declared) {
+                field = object.getClass().getDeclaredField(fieldName);
+            } else{
+                field = object.getClass().getField(fieldName);
+            }
+            field.setAccessible(true);
+            field.set(object, fieldValue);
+        } catch (Exception e){
+            e.printStackTrace();
+        }
+    }
+
+    public static void sendPacket(Player player, Object packet){
+        try {
+            Object handle = player.getClass().getMethod("getHandle", new Class[0]).invoke(player);
+            Object playerConnection = handle.getClass().getField("playerConnection").get(handle);
+            playerConnection.getClass().getMethod("sendPacket", new Class[]{getNMSClass("Packet")}).invoke(playerConnection, packet);
+        } catch (Exception e){
+            e.printStackTrace();
         }
     }
     

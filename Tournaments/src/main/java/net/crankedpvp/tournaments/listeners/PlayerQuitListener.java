@@ -1,0 +1,94 @@
+package net.crankedpvp.tournaments.listeners;
+
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.teams.TeamsAPI;
+import net.crankedpvp.teams.struct.Team;
+import net.crankedpvp.tournaments.CrankedTournaments;
+import net.crankedpvp.tournaments.enums.TournamentType;
+import net.crankedpvp.tournaments.objects.TournamentMatch;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.potion.PotionEffectType;
+
+public class PlayerQuitListener implements Listener {
+
+    private final CrankedTournaments plugin;
+
+    public PlayerQuitListener(CrankedTournaments plugin) {
+        this.plugin = plugin;
+    }
+
+    @EventHandler
+    public void playerQuit(PlayerQuitEvent event) {
+        if(event.getPlayer() == null) return;
+        Player player1 = event.getPlayer();
+        Player player2;
+
+        if(plugin.getTournamentManager().getTournamentMatchList().size() < 1) return;
+
+        if(plugin.getTournamentManager().getTournamentType() == TournamentType.ONE_VS_ONE) {
+            for(TournamentMatch tournamentMatch : plugin.getTournamentManager().getTournamentMatchList()) {
+                if(tournamentMatch.getTeamOne().getLeader().equals(player1) || tournamentMatch.getTeamTwo().getLeader().equals(player1)) {
+
+                    player1.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
+
+                    if(tournamentMatch.getTeamOne().getLeader().equals(player1)) {
+                        player2 = tournamentMatch.getTeamTwo().getLeader();
+                    } else {
+                        player1 = tournamentMatch.getTeamTwo().getLeader();
+                        player2 = tournamentMatch.getTeamOne().getLeader();
+                    }
+
+                    for(Player player : plugin.getTournamentManager().getTournamentParticipants()) {
+                        player.sendMessage(CC.translate("&6Tournaments &8| &7" + player2.getName() + " &ehas beaten the player &7" + player1.getName() + " &ein a tournament match"));
+                    }
+
+                    tournamentMatch.getArena().reset();
+                    plugin.getTournamentManager().getTournamentMatchList().remove(tournamentMatch);
+
+                    Team playerOneTeam = TeamsAPI.getTeamFromPlayer(player1);
+                    if(plugin.getTournamentManager().getTeamQueue().contains(playerOneTeam))
+                        plugin.getTournamentManager().getTeamQueue().removeFromQueue(playerOneTeam);
+                    plugin.getTournamentManager().getTournamentParticipants().remove(player1);
+
+                    player2.teleport(plugin.getTournamentManager().getWaitingRoomLocation());
+                    player1.sendMessage(CC.translate("&cYou have been eliminated from the tournament"));
+
+                    Team playerTwoTeam = TeamsAPI.getTeamFromPlayer(player2);
+                    if(plugin.getTournamentManager().getTeamQueue().contains(playerTwoTeam))
+                        plugin.getTournamentManager().getTeamQueue().removeFromQueue(playerTwoTeam);
+                    plugin.getTournamentManager().getTeamQueue().enqueue(playerTwoTeam);
+
+                    plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+                        plugin.getTournamentManager().putNextPlayersInArenas();
+                    }, 20L);
+
+                    emptyInventory(player1);
+                    emptyInventory(player2);
+
+                    return;
+                }
+            }
+
+            if(plugin.getTournamentManager().getTournamentParticipants().contains(player1)) {
+
+                player1.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
+                if(plugin.getTournamentManager().getTeamQueue().contains(TeamsAPI.getTeamFromPlayer(player1)))
+                    plugin.getTournamentManager().getTeamQueue().removeFromQueue(TeamsAPI.getTeamFromPlayer(player1));
+                plugin.getTournamentManager().getTournamentParticipants().remove(player1);
+            }
+        }
+    }
+
+    private void emptyInventory(Player player) {
+        player.getInventory().clear();
+        player.getInventory().setHelmet(null);
+        player.getInventory().setChestplate(null);
+        player.getInventory().setLeggings(null);
+        player.getInventory().setBoots(null);
+        player.removePotionEffect(PotionEffectType.SPEED);
+    }
+
+}

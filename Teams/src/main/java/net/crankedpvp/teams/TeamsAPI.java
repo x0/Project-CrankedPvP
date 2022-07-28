@@ -40,9 +40,28 @@ public class TeamsAPI {
         List<Player> players = new ArrayList<>();
         Team team = teamManager.getTeamFromPlayer(player);
         players.add(team.getLeader());
-        players.addAll(team.getMembers());
+        if(!team.getMembers().isEmpty()) players.addAll(team.getMembers());
 
         return players;
+    }
+
+    public static List<Player> getAllPlayersInTeam(Team team) {
+        List<Player> players = new ArrayList<>();
+        players.add(team.getLeader());
+        players.addAll(team.getMembers());
+        return players;
+    }
+
+    public static int getTeamSize(Player player) {
+        return teamManager.getTeamFromPlayer(player).getMembers().size() + 1;
+    }
+
+    public static int getTeamSize(Team team) {
+        return team.getMembers().size() + 1;
+    }
+
+    public static Team createTeam(Player player) {
+        return new Team(player, new ArrayList<>());
     }
 
 }
