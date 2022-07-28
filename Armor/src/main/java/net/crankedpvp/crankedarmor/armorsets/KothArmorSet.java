@@ -29,21 +29,21 @@ public class KothArmorSet extends ArmorSet {
     }
 
     public ItemStack getHelmet() {
-        return (new ItemBuilder(Material.DIAMOND_HELMET)).setName(CC.translate("&f&l&k;&r &c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&l&k;&r &f&l&nHelmet&r")).addLore(
+        return (new ItemBuilder(Material.DIAMOND_HELMET)).setName(CC.translate("&8✧ &f&l&k;&r &c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&l&k;&r &f&l&nHelmet&r &8✧")).addLore(
                 CC.translate("&dReceived from opening the koth lootbag.")
         ).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
     public ItemStack getChestplate() {
-        return (new ItemBuilder(Material.DIAMOND_CHESTPLATE)).setName(CC.translate("&f&l&k;&r &c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&l&k;&r &f&l&nChestplate&r")).addLore(CC.translate("&dReceived from opening the koth lootbag.")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).build();
+        return (new ItemBuilder(Material.DIAMOND_CHESTPLATE)).setName(CC.translate("&8✧ &f&l&k;&r &c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&l&k;&r &f&l&nChestplate&r &8✧")).addLore(CC.translate("&dReceived from opening the koth lootbag.")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
     public ItemStack getLeggings() {
-        return (new ItemBuilder(Material.DIAMOND_LEGGINGS)).setName(CC.translate("&f&l&k;&r &c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&l&k;&r &f&l&nLeggings&r")).addLore(CC.translate("&dReceived from opening the koth lootbag.")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).build();
+        return (new ItemBuilder(Material.DIAMOND_LEGGINGS)).setName(CC.translate("&8✧ &f&l&k;&r &c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&l&k;&r &f&l&nLeggings&r &8✧")).addLore(CC.translate("&dReceived from opening the koth lootbag.")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
     public ItemStack getBoots() {
-        return (new ItemBuilder(Material.DIAMOND_BOOTS)).setName(CC.translate("&f&l&k;&r &c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&l&k;&r &f&l&nBoots&r")).addLore(CC.translate("&dReceived from opening the koth lootbag.")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).build();
+        return (new ItemBuilder(Material.DIAMOND_BOOTS)).setName(CC.translate("&8✧ &f&l&k;&r &c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&l&k;&r &f&l&nBoots&r &8✧")).addLore(CC.translate("&dReceived from opening the koth lootbag.")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
     @Override
@@ -51,9 +51,10 @@ public class KothArmorSet extends ArmorSet {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lSET BONUS"));
-        message.add(CC.translate("&8* &bDeal +20% damage to all enemies."));
-        message.add(CC.translate("&8* &bDeal +50% damage to mobs."));
-        message.add(CC.translate("&8* &bAuto Bless."));
+        message.add(CC.translate("&8 ● &b+10% Outgoing Damage."));
+        message.add(CC.translate("&8 ● &b-10% Incoming Damage."));
+        message.add(CC.translate("&8 ● &bPermanent Speed IV."));
+        message.add(CC.translate("&8 ● &bAuto Bless."));
         message.add("");
         return message;
     }
@@ -62,10 +63,11 @@ public class KothArmorSet extends ArmorSet {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lSET BONUS"));
-        lore.add(CC.translate("&8* &bDeal +20% damage to all enemies."));
-        lore.add(CC.translate("&8* &bDeal +50% damage to mobs."));
-        lore.add(CC.translate("&8* &bAuto Bless."));
-        lore.add(CC.translate("&7(&oRequires all 4 koth items.&7)"));
+        lore.add(CC.translate("&8 ● &b+10% Outgoing Damage."));
+        lore.add(CC.translate("&8 ● &b-10% Incoming Damage."));
+        lore.add(CC.translate("&8 ● &bPermanent Speed IV."));
+        lore.add(CC.translate("&8 ● &bAuto Bless."));
+        lore.add(CC.translate("&7(&oRequires all 4 koth set items.&7)"));
         return lore;
     }
     

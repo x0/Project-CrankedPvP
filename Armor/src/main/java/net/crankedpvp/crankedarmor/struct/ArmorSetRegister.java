@@ -22,7 +22,7 @@ public class ArmorSetRegister {
 
     public void initialize() {
         this.registerAll(
-                new KothArmorSet(), new PhantomArmorSet(), new TravelerArmorSet(), new YetiArmorSet(), new YijkiArmorSet()
+                new KothArmorSet(), new AgaresArmorSet(), new DracoArmorSet(), new GoblinArmorSet(), new KothArmorSet(), new LucidArmorSet(), new NightmareArmorSet(), new ReaperArmorSet(), new SacredArmorSet(), new SpectreArmorSet(), new SpiritArmorSet()
         );
     }
 
