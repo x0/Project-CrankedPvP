@@ -15,6 +15,8 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
+import java.util.concurrent.atomic.AtomicBoolean;
+
 @Command("tournament")
 @Alias({"tm", "crankedtournament", "tournaments"})
 public class TournamentCommand extends CommandBase {
@@ -82,6 +84,12 @@ public class TournamentCommand extends CommandBase {
                 return;
             }
 
+            if(plugin.getTournamentManager().getTeamParticipants().contains(TeamsAPI.getTeamFromPlayer(player))) {
+                player.sendMessage(CC.translate("&cYour team is already in the tournament"));
+                player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+                return;
+            }
+
             int maxPlayersInTeam = plugin.getTournamentManager().getTournamentType().getMaxPlayersInTeam();
             if(TeamsAPI.getTeamSize(player) != maxPlayersInTeam) {
                 player.sendMessage(CC.translate("&cYour team must only consist of " + maxPlayersInTeam + " players to join this tournament"));
@@ -89,11 +97,23 @@ public class TournamentCommand extends CommandBase {
                 return;
             }
 
+
             if(TeamsAPI.getTeamLeader(player) != player) {
                 player.sendMessage(CC.translate("&cYou must be the team leader to enter the tournament"));
                 player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
                 return;
             }
+
+            AtomicBoolean test = new AtomicBoolean(false);
+            TeamsAPI.getAllPlayersInTeam(player).forEach(teamPlayer -> {
+                if(!InventoryUtils.isEmptyInventory(teamPlayer)) {
+                    teamPlayer.sendMessage(CC.translate("&cYou must have an empty inventory to join the tournament"));
+                    teamPlayer.playSound(teamPlayer.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+                    player.sendMessage(CC.translate("&eThe player &7" + teamPlayer.getName() + " &edoes not have an empty inventory"));
+                    test.set(true);
+                }
+            });
+            if(test.get()) return;
 
             TeamsAPI.getTeamFromPlayer(player).getMembers().forEach(teamPlayer -> {
                 plugin.getTournamentManager().getTournamentParticipants().add(teamPlayer);
