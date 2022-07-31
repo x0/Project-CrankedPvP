@@ -1,8 +1,10 @@
 package net.crankedpvp.crankedutils;
 
+import lombok.SneakyThrows;
 import net.crankedpvp.crankedutils.commands.ReloadConfigCommand;
 import net.crankedpvp.crankedutils.listeners.ArmorListener;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
+import net.crankedpvp.crankedutils.utils.FactionUtils;
 import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import net.crankedpvp.crankedutils.utils.config.ConfigManager;
@@ -24,6 +26,7 @@ public class CrankedUtils extends JavaPlugin {
     private DamageHandler damageHandler;
     private CommandManager commandManager;
 
+    @SneakyThrows
     @Override
     public void onEnable() {
         instance = this;
@@ -41,10 +44,14 @@ public class CrankedUtils extends JavaPlugin {
 
         this.commandManager = new CommandManager(this);
         this.commandManager.register(new ReloadConfigCommand(this));
+
+        FactionUtils.init();
+
     }
 
     @Override
     public void onDisable() {
+        FactionUtils.destroy();
         instance = null;
     }
 }
