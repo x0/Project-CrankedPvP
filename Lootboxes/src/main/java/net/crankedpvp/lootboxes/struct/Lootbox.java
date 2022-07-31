@@ -55,8 +55,7 @@ public class Lootbox {
         ItemBuilder itemBuilder = new ItemBuilder(material, amount, (short) 0, displayname).setLore(this.getLore()).colorize();
         if (glowing) itemBuilder.setGlowing();
         NBTItem nbtItem = new NBTItem(itemBuilder.build());
-        nbtItem.getOrCreateCompound("cosmicData");
-        nbtItem.getCompound("cosmicData").setString("customItem", "lootbox");
+        nbtItem.getOrCreateCompound("cosmicData").setString("customItem", "lootbox");
         nbtItem.getCompound("cosmicData").setString("lootboxID", id);
         return nbtItem.getItem();
     }
