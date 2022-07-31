@@ -111,7 +111,7 @@ public class TournamentManager {
                     arena.setCurrentlyFighting(new Pair<>(TeamsAPI.getTeamFromPlayer(player1), TeamsAPI.getTeamFromPlayer(player2)));
                     arena.setInUse(true);
 
-                    this.plugin.getTournamentManager().getTournamentMatchList().add(new TournamentMatch(TeamsAPI.getTeamFromPlayer(player1), TeamsAPI.getTeamFromPlayer(player2), arena));
+                    this.plugin.getTournamentManager().getTournamentMatchList().add(new TournamentMatch(TeamsAPI.getTeamFromPlayer(player1), TeamsAPI.getTeamFromPlayer(player2), arena, plugin.getTournamentManager().getTournamentType().getMaxPlayersInTeam(),  plugin.getTournamentManager().getTournamentType().getMaxPlayersInTeam()));
                     return;
                 }
 
@@ -128,7 +128,7 @@ public class TournamentManager {
                 arena.setCurrentlyFighting(new Pair<>(teamOne, teamTwo));
                 arena.setInUse(true);
 
-                this.plugin.getTournamentManager().getTournamentMatchList().add(new TournamentMatch(teamOne, teamTwo, arena));
+                this.plugin.getTournamentManager().getTournamentMatchList().add(new TournamentMatch(teamOne, teamTwo, arena, plugin.getTournamentManager().getTournamentType().getMaxPlayersInTeam(), plugin.getTournamentManager().getTournamentType().getMaxPlayersInTeam()));
                 return;
             }
 

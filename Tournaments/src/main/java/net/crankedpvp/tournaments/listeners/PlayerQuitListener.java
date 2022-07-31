@@ -27,9 +27,8 @@ public class PlayerQuitListener implements Listener {
         Player player2;
 
         if(plugin.getTournamentManager().getTournamentMatchList().size() < 1) return;
-
-        if(plugin.getTournamentManager().getTournamentType() == TournamentType.ONE_VS_ONE) {
-            for(TournamentMatch tournamentMatch : plugin.getTournamentManager().getTournamentMatchList()) {
+        for(TournamentMatch tournamentMatch : plugin.getTournamentManager().getTournamentMatchList()) {
+            if(plugin.getTournamentManager().getTournamentType() == TournamentType.ONE_VS_ONE) {
                 if(tournamentMatch.getTeamOne().getLeader().equals(player1) || tournamentMatch.getTeamTwo().getLeader().equals(player1)) {
 
                     player1.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
@@ -70,15 +69,64 @@ public class PlayerQuitListener implements Listener {
 
                     return;
                 }
+
+                if(plugin.getTournamentManager().getTournamentParticipants().contains(player1)) {
+
+                    player1.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
+                    if(plugin.getTournamentManager().getTeamQueue().contains(TeamsAPI.getTeamFromPlayer(player1)))
+                        plugin.getTournamentManager().getTeamQueue().removeFromQueue(TeamsAPI.getTeamFromPlayer(player1));
+                    plugin.getTournamentManager().getTournamentParticipants().remove(player1);
+                }
+                return;
+            }
+            if(TeamsAPI.getAllPlayersInTeam(tournamentMatch.getTeamOne()).contains(player1) || TeamsAPI.getAllPlayersInTeam(tournamentMatch.getTeamTwo()).contains(player1)) {
+
+                Team winTeam;
+                Team loseTeam;
+                if(TeamsAPI.getAllPlayersInTeam(tournamentMatch.getTeamOne()).contains(player1)) {
+                    winTeam = tournamentMatch.getTeamTwo();
+                    loseTeam = tournamentMatch.getTeamOne();
+                } else {
+                    winTeam = tournamentMatch.getTeamOne();
+                    loseTeam = tournamentMatch.getTeamTwo();
+                }
+
+                for(Player player : plugin.getTournamentManager().getTournamentParticipants()) {
+                    player.sendMessage(CC.translate("&6Tournaments &8| &7" + loseTeam.getLeader().getName() + "'s &eteam has quit while fighting &7" + winTeam.getLeader().getName() + "'s &eteam in a tournament match"));
+                }
+
+                tournamentMatch.getArena().reset();
+                plugin.getTournamentManager().getTournamentMatchList().remove(tournamentMatch);
+
+                if(plugin.getTournamentManager().getTeamQueue().contains(loseTeam))
+                    plugin.getTournamentManager().getTeamQueue().removeFromQueue(loseTeam);
+
+                if(plugin.getTournamentManager().getTeamQueue().contains(winTeam))
+                    plugin.getTournamentManager().getTeamQueue().removeFromQueue(winTeam);
+                plugin.getTournamentManager().getTeamQueue().enqueue(winTeam);
+
+                TeamsAPI.getAllPlayersInTeam(loseTeam).forEach(teamPlayer -> {
+                    plugin.getTournamentManager().getTournamentParticipants().remove(teamPlayer);
+                    teamPlayer.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
+                    teamPlayer.sendMessage(CC.translate("&cYou have been eliminated from the tournament"));
+                    emptyInventory(teamPlayer);
+                });
+                TeamsAPI.getAllPlayersInTeam(winTeam).forEach(teamPlayer -> {
+                    teamPlayer.teleport(plugin.getTournamentManager().getWaitingRoomLocation());
+                    teamPlayer.sendMessage(CC.translate("&aYour team is in the next round of the tournament"));
+                    emptyInventory(teamPlayer);
+                });
+
+                plugin.getTournamentManager().getTeamParticipants().remove(loseTeam);
+                plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+                    plugin.getTournamentManager().putNextPlayersInArenas();
+                }, 20L);
+
+
+                return;
             }
 
-            if(plugin.getTournamentManager().getTournamentParticipants().contains(player1)) {
 
-                player1.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
-                if(plugin.getTournamentManager().getTeamQueue().contains(TeamsAPI.getTeamFromPlayer(player1)))
-                    plugin.getTournamentManager().getTeamQueue().removeFromQueue(TeamsAPI.getTeamFromPlayer(player1));
-                plugin.getTournamentManager().getTournamentParticipants().remove(player1);
-            }
         }
     }
 

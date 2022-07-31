@@ -3,6 +3,7 @@ package net.crankedpvp.teams.commands;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.Clickable;
 import net.crankedpvp.teams.Teams;
 import net.crankedpvp.teams.struct.Team;
 import net.crankedpvp.teams.struct.TeamManager;
@@ -98,7 +99,10 @@ public class TeamCommand extends CommandBase {
         }
 
         player.sendMessage(CC.translate("&eInvited to join " + sender.getName() + "'s team"));
-        player.sendMessage(CC.translate("&eUse /team join <player> to join"));
+        Clickable clickable = new Clickable(CC.translate("&eUse /team join " + sender.getName() + " to join or click &7here"),
+                CC.translate("&7Click to join " + sender.getName() + "'s team"),
+                "/team join " + sender.getName());
+        clickable.sendToPlayer(player);
         player.sendMessage(CC.translate("&eYou have 2 minutes to accept"));
         sender.sendMessage(CC.translate("&eYou invited " + player.getName() + " to join your team"));
 

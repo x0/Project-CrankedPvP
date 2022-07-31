@@ -6,7 +6,6 @@ import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.Pair;
 import net.crankedpvp.teams.struct.Team;
 import org.bukkit.Location;
-import org.bukkit.entity.Player;
 
 @Getter @AllArgsConstructor @Setter
 public class Arena {
