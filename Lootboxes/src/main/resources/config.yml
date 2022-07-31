@@ -1,0 +1,15 @@
+LOOTBOX_MATERIAL: CHEST
+LOOTBOX_HEADER:
+  - "&7Right-Click to receive some"
+  - "&7the following rewards..."
+  - ""
+  - "&2&l(!) &7Obtained from &abuy.yourserver.com &7(/buy)"
+  - ""
+LOOTBOX_FOOTER:
+  - ""
+  - "&c&lNOTE: &fThis is a physical item"
+  - "&fIt will not be refunded if lost"
+LOOTBOX_REWARD_TITLE: "&f&lRandom Loot (&7%rewards% Items&f&l)"
+LOOTBOX_REWARD_LINE: "&f&l* %amount%x %name%"
+LOOTBOX_JACKPOT_TITLE: "&f&lJackpot Loot"
+LOOTBOX_JACKPOT_LINE: " &f&l* %amount%x %name%"

@@ -21,8 +21,11 @@ public class TempFix implements Listener {
             Player victim = ((Player) event.getEntity());
             Player attacker = ((Player) event.getDamager());
 
+            if(!TeamsAPI.hasTeam(victim) || !TeamsAPI.hasTeam(attacker)) return;
             if(TeamsAPI.getTeamFromPlayer(victim) == TeamsAPI.getTeamFromPlayer(attacker)) {
-                if(plugin.getTournamentManager().isActive()) event.setCancelled(true);
+                if(plugin.getTournamentManager().isActive()){
+                    event.setCancelled(true);
+                }
             }
         }
     }

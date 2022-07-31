@@ -20,13 +20,15 @@ public class TournamentDeathListener implements Listener {
         this.plugin = plugin;
     }
 
+    private Player victim;
+
     @EventHandler
     public void tournamentDeathListener(PlayerDeathEvent event) {
         if(event.getEntity() == null || event.getEntity().getKiller() == null) return;
         Player victim = event.getEntity();
         Player attacker;
 
-        if(plugin.getTournamentManager().getTournamentMatchList().size() < 1) return;
+        if(plugin.getTournamentManager().getTournamentMatchList().size() < 1 || plugin.getTournamentManager().getTournamentMatchList().isEmpty()) return;
 
 
         if(plugin.getTournamentManager().getTournamentType() == TournamentType.ONE_VS_ONE) {
@@ -47,7 +49,6 @@ public class TournamentDeathListener implements Listener {
 
                     Team victimTeam = TeamsAPI.getTeamFromPlayer(victim);
                     Team attackerTeam = TeamsAPI.getTeamFromPlayer(attacker);
-
 
                     for(Player player : plugin.getTournamentManager().getTournamentParticipants()) {
                         player.sendMessage(CC.translate("&6Tournaments &8| &7" + attacker.getName() + " &ehas beaten the player &7" + victim.getName() + " &ein a tournament match"));
@@ -149,7 +150,6 @@ public class TournamentDeathListener implements Listener {
         plugin.getTournamentManager().getTournamentParticipants().forEach(teamPlayer -> {
             teamPlayer.sendMessage(CC.translate("&6Tournaments &8| &7" + victimTeam.getLeader().getName() + " 's &eteam has &c&lLOST &eto &7" + attackerTeam.getLeader().getName() + "'s &eteam in the tournament"));
         });
-
 
         if(plugin.getTournamentManager().getTeamQueue().contains(victimTeam))
             plugin.getTournamentManager().getTeamQueue().removeFromQueue(victimTeam);

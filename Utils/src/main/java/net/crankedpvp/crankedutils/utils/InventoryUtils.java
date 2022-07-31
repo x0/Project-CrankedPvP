@@ -17,6 +17,17 @@ public final class InventoryUtils {
         return player.getInventory().firstEmpty() != -1;
     }
 
+    public static boolean hasAvaliableSlot(Player player, int amount){
+        int amountOpen = 0;
+        Inventory inv = player.getInventory();
+        for (ItemStack item : inv.getContents()) {
+            if(item == null) {
+                amountOpen += 1;
+            }
+        }
+        return amountOpen >= amount;
+    }
+
     public static void giveItemToPlayer(Player player, ItemStack itemStack) {
         if (!InventoryUtils.hasAvailableSlot(player)) {
             player.getWorld().dropItemNaturally(player.getLocation(), itemStack);
@@ -38,12 +49,16 @@ public final class InventoryUtils {
     }
 
     public static boolean isEmptyInventory(Player player) {
-        PlayerInventory playerInventory = player.getInventory();
-        if(playerInventory.getHelmet() != null) return false;
-        if(playerInventory.getChestplate() != null) return false;
-        if(playerInventory.getLeggings() != null) return false;
-        if(playerInventory.getBoots() != null) return false;
+        if(isWearingArmor(player)) return false;
         return player.getInventory().firstEmpty() == 0;
+    }
+
+    public static boolean isWearingArmor(Player player) {
+        PlayerInventory playerInventory = player.getInventory();
+        if(playerInventory.getHelmet() != null) return true;
+        if(playerInventory.getChestplate() != null) return true;
+        if(playerInventory.getLeggings() != null) return true;
+        return playerInventory.getBoots() != null;
     }
 
 }
