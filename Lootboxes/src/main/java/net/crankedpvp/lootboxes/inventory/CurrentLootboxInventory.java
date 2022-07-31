@@ -24,6 +24,7 @@ public class CurrentLootboxInventory {
         this.currentLootboxInventory = new Gui(6, "Cranked Weekly Lootbox");
         this.currentLootboxInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.currentLootboxInventory.getFiller().fill(new GuiItem(createFillerItem()));
+        ItemStack lootbox = this.plugin.getLootboxRegister().getWeeklyLootbox() == null ? this.plugin.getLootboxRegister().select(this.plugin.getLootboxRegister().getLootboxObjects()).createLootbox(1) : this.plugin.getLootboxRegister().getWeeklyLootbox().createLootbox(1);
         this.currentLootboxInventory.setItem(3, 5, new GuiItem(this.plugin.getLootboxRegister().getWeeklyLootbox().createLootbox(1)));
     }
 

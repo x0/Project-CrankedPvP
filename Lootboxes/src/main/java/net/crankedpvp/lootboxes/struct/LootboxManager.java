@@ -4,9 +4,9 @@ import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.lootboxes.CrankedLootboxes;
+import net.crankedpvp.lootboxes.language.Config;
 import net.crankedpvp.lootboxes.language.Language;
 import net.crankedpvp.lootboxes.utils.ItemStackSerializer;
-import net.crankedpvp.lootboxes.language.Config;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -18,7 +18,9 @@ import org.bukkit.inventory.ItemStack;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class LootboxManager {
@@ -31,9 +33,8 @@ public class LootboxManager {
     public static boolean isLootbox(ItemStack itemStack) {
         if (itemStack == null || itemStack.getType() == Material.AIR) return false;
         NBTItem nbtItem = new NBTItem(itemStack);
-        nbtItem.getOrCreateCompound("cosmicData");
-        if(!nbtItem.getCompound("cosmicData").hasKey("customItem")) return false;
-        return nbtItem.getCompound("cosmicData").getString("lootboxID").equalsIgnoreCase("lootbox");
+        if(!nbtItem.getOrCreateCompound("cosmicData").hasKey("customItem")) return false;
+        return nbtItem.getCompound("cosmicData").hasKey("lootboxID");
 
     }
 
@@ -57,11 +58,11 @@ public class LootboxManager {
         yamlConfiguration.set("Item.Display.Name", "&f&ki&r " + color + "&l" + StringUtils.toNiceString(name) + " &f&ki&r &f&lLootbox");
         yamlConfiguration.set("Item.Display.Header", Config.LOOTBOX_HEADER.getValuesAsList());
         yamlConfiguration.set("Item.Display.Footer", Config.LOOTBOX_FOOTER.getValuesAsList());
-        yamlConfiguration.set("Item.Reward.Title", Config.LOOTBOX_REWARD_TITLE.getValue());
-        yamlConfiguration.set("Item.Reward.Line", Config.LOOTBOX_REWARD_LINE.getValue());
-        yamlConfiguration.set("Item.Jackpot.Title", Config.LOOTBOX_JACKPOT_TITLE.getValue());
-        yamlConfiguration.set("Item.Jackpot.Line", Config.LOOTBOX_JACKPOT_LINE.getValue());
-        yamlConfiguration.set("Item.Material", Config.LOOTBOX_MATERIAL.getValue());
+        yamlConfiguration.set("Item.Reward.Title", "" + Config.LOOTBOX_REWARD_TITLE.getValue());
+        yamlConfiguration.set("Item.Reward.Line", "" + Config.LOOTBOX_REWARD_LINE.getValue());
+        yamlConfiguration.set("Item.Jackpot.Title", "" + Config.LOOTBOX_JACKPOT_TITLE.getValue());
+        yamlConfiguration.set("Item.Jackpot.Line", "" + Config.LOOTBOX_JACKPOT_LINE.getValue());
+        yamlConfiguration.set("Item.Material", "" + Config.LOOTBOX_MATERIAL.getValue());
         yamlConfiguration.set("Item.Glowing", true);
         yamlConfiguration.set("Misc.Reward.Amount", amountOfRewards);
         yamlConfiguration.set("Misc.View.Rewards", true);
@@ -95,16 +96,17 @@ public class LootboxManager {
     }
 
     public void initializeAll() {
-        File[] files = (new File(this.plugin.getDataFolder(), "Lootboxes")).listFiles();
-        assert files != null;
-        for (File file : files) {
-            if (file.getName().startsWith("-")) return;
-            try {
-                initialize(file.getName().replace(".yml", ""));
-            } catch (NullPointerException exception) {
-                System.out.println("[CrankedLootboxes] Failed to register lootbox: " + file.getName().replace(".yml", ""));
-            }
-        }
+        File dataFolder = new File(this.plugin.getDataFolder(), "Lootboxes");
+        Arrays.stream(Objects.requireNonNull(dataFolder.listFiles()))
+                .filter(file -> !file.isDirectory())
+                .filter(file -> !file.getName().startsWith("-"))
+                .forEach(file -> {
+                    try {
+                        initialize(file.getName().replace(".yml", ""));
+                    } catch (NullPointerException exception) {
+                        System.out.println("[CrankedLootboxes] Failed to register lootbox: " + file.getName().replace(".yml", ""));
+                    }
+                });
     }
 
     public void initialize(String fileName) {

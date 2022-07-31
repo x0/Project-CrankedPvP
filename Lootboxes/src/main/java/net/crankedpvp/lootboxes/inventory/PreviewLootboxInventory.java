@@ -5,9 +5,11 @@ import dev.triumphteam.gui.guis.PaginatedGui;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.lootboxes.CrankedLootboxes;
+import net.crankedpvp.lootboxes.language.Language;
 import net.crankedpvp.lootboxes.struct.Reward;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -48,10 +50,17 @@ public class PreviewLootboxInventory {
                 if (player.hasPermission("lootboxes.admin")) {
                     if (event.isRightClick()) {
                         plugin.getLootboxManager().removeItemFromLootbox(player, item, name);
-                        this.previewInventory.setItem(event.getSlot(), new GuiItem(createDeletedItem()));
+                        ItemStack itemStack = this.previewInventory.getInventory().getItem(event.getSlot());
+                        itemStack.setType(Material.BARRIER);
+                        this.previewInventory.setItem(event.getSlot(), new GuiItem(itemStack));
+                        player.sendMessage(CC.translate(Language.PREFIX.getMessage() + "&cDeleted " + item.getItemMeta().getDisplayName() + "&r &cfrom " + name));
+                        player.playSound(player.getLocation(), Sound.ANVIL_BREAK, 2.0F, 2.0F);
                     }
-                    if (event.isLeftClick())
+                    if (event.isLeftClick()) {
                         player.getInventory().addItem(item);
+                        player.sendMessage(CC.translate(Language.PREFIX.getMessage() + "&a+ " + item.getItemMeta().getDisplayName()));
+                        player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+                    }
                 }
             }));
         }

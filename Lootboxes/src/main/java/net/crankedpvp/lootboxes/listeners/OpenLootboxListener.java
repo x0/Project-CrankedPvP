@@ -39,6 +39,7 @@ public class OpenLootboxListener implements Listener {
                 event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.LAVA_POP, 1.0F, 1.0F);
                 return;
             }
+
             int amount = itemStack.getAmount();
             if (amount <= 1) {
                 event.getPlayer().setItemInHand(null);
@@ -46,6 +47,7 @@ public class OpenLootboxListener implements Listener {
                 itemStack.setAmount(amount - 1);
                 event.getPlayer().setItemInHand(itemStack);
             }
+
             event.getPlayer().sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_OPENED.getMessage().replace("%lootbox%", StringUtils.toNiceString(lootbox.getId())));
             event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.SUCCESSFUL_HIT, 0.5F, 0.5F);
 

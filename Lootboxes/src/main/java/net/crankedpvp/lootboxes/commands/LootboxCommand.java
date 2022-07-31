@@ -172,6 +172,23 @@ public class LootboxCommand extends CommandBase {
         player.playSound(player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
     }
 
+    @SubCommand("setweekly")
+    @Alias({"setweekly", "setweeklylootbox"})
+    @WrongUsage("&eUsage: /lootbox setweekly <lootbox>")
+    public void setWeeklyCommand(CommandSender commandSender, String lootbox) {
+        Player player = (Player) commandSender;
+
+        if (!this.plugin.getLootboxRegister().isLootbox(lootbox)) {
+            player.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_INVALID.getMessage().replace("%lootbox%", lootbox));
+            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            return;
+        }
+
+        this.plugin.getLootboxRegister().setWeeklyLootbox(this.plugin.getLootboxRegister().getLootbox(lootbox));
+        player.sendMessage(Language.PREFIX.getMessage() + CC.translate("&aSuccessfully set weekly lootbox to " + lootbox));
+        player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+    }
+
     @SubCommand("give")
     @Alias("send")
     @Permission("lootboxes.admin")
@@ -258,6 +275,7 @@ public class LootboxCommand extends CommandBase {
         player.sendMessage(CC.translate(" &c* &f/lootbox reload [lootbox]"));
         player.sendMessage(CC.translate(" &c* &f/lootbox list"));
         player.sendMessage(CC.translate(" &c* &f/lootbox viewweekly"));
+        player.sendMessage(CC.translate(" &c* &f/lootbox setweekly <lootbox>"));
         player.sendMessage(CC.translate(" &c* &f/lootbox give <player> <lootbox> [amount]"));
         player.sendMessage(CC.translate(" &c* &f/lootbox giveall <lootbox> [amount]"));
         player.sendMessage("");

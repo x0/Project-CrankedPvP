@@ -5,9 +5,11 @@ import dev.triumphteam.gui.guis.PaginatedGui;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.lootboxes.CrankedLootboxes;
+import net.crankedpvp.lootboxes.language.Language;
 import net.crankedpvp.lootboxes.struct.Lootbox;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -47,7 +49,11 @@ public class AdminLootboxInventory {
         for (Lootbox lootbox : lootboxObjectMap.values()) {
             ItemStack item = lootbox.createLootbox(1);
             this.lootboxMenu.addItem(new GuiItem(item, event -> {
-                if(player.hasPermission("lootboxes.admin")) player.getInventory().addItem(item);
+                if(player.hasPermission("lootboxes.admin")) {
+                    player.getInventory().addItem(item);
+                    player.sendMessage(CC.translate(Language.PREFIX.getMessage() + "&aYou have been given a " + lootbox.getId() + " lootbox"));
+                    player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+                }
             }));
         }
     }
