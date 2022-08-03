@@ -1,51 +1,47 @@
 package net.crankedpvp.crankedpets.pets;
 
 import net.crankedpvp.crankedpets.struct.Pet;
-import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.entity.Player;
 
-import java.sql.Struct;
 import java.util.*;
 
-public class XpBoosterPet extends Pet {
+public class ShieldPet extends Pet {
 
     private final Map<UUID, Long> playersUsingEXPPet = new HashMap<>();
 
     @Override
     public String getName() {
-        return "Xp Boost Pet";
+        return "Shield Pet";
     }
 
     @Override
     public String getDisplayName() {
-        return "&aXP Boost Pet";
+        return "&a&lShield Pet";
     }
 
     @Override
     public String getTexture() {
-        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTEzODM1MmY0NzQ1ZTAyYzA5MzkxNDZkYmQzNjZlNjUzNWE3ZjRlZjM5NjUzMDA5YjVjMzljMjRiOTRkNGNhNyJ9fX0=";
+        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTJlOGE0ZjYxMjU1N2Y2MzU3MTQ0ODEyNTlkODA2M2MxM2VlNmM2ZWEzN2VlYThiMWNiZTlkNzE3ZDA1ZDRhYiJ9fX0=";
     }
 
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&7Gain a 1.25x Vanilla XP",
-                "&7increase for 5 minutes!"
+                "&7Gain temporary",
+                "&7resistance effect."
         );
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&7An experimental pet dedicated",
-                "&7to boosting the experience",
-                "&7of it's empowered owner"
-        );
+                "&7A shield made by the",
+                "&7ancient warriors from camelot.");
     }
 
     @Override
     public int getCooldownInSeconds() {
-        return 3600;
+        return 300;
     }
 
     @Override
