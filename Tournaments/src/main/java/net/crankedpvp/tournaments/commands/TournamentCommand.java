@@ -69,7 +69,7 @@ public class TournamentCommand extends CommandBase {
         }
 
         if(plugin.getTournamentManager().getTournamentType() == TournamentType.ONE_VS_ONE) {
-            if(TeamsAPI.getTeamSize(player) > 1) {
+            if(TeamsAPI.hasTeam(player) && TeamsAPI.getTeamSize(player) > 1) {
                 player.sendMessage(CC.translate("&cYou cannot have people in your team when joining a 1v1 tournament"));
                 player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
                 return;

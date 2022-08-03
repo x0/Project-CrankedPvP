@@ -37,4 +37,5 @@ public class Queue<E> {
     public void clear() {
         list.clear();
     }
+
 }

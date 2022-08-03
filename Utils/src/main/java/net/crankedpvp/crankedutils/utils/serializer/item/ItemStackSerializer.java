@@ -27,7 +27,7 @@ public class ItemStackSerializer implements VariableSerializer<ItemStack> {
     }
 
     @Override
-    public ItemStack deserialize(String s) {
+    public  ItemStack deserialize(String s) {
         try {
             ByteArrayInputStream inputStream = new ByteArrayInputStream(Base64Coder.decodeLines(s));
             BukkitObjectInputStream dataInput = new BukkitObjectInputStream(inputStream);

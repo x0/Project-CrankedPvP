@@ -1,0 +1,62 @@
+package net.crankedpvp.lootboxes.struct;
+
+import de.tr7zw.nbtapi.NBTItem;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Getter @AllArgsConstructor
+public class Lootbox {
+
+    private final String id;
+    private final String displayname;
+    private final List<String> header;
+    private final List<String> footer;
+    private final String rewardTitle;
+    private final String rewardLine;
+    private final String jackpotTitle;
+    private final String jackpotLine;
+    private final Material material;
+    private final boolean glowing;
+    private final boolean viewRewards;
+    private final int amountOfRewards;
+    private final List<Reward> rewards;
+
+    public List<String> getLore() {
+        List<String> lore = new ArrayList<>();
+        if(!header.isEmpty()) lore.addAll(header);
+        if(viewRewards) {
+            if(rewards.stream().anyMatch(rewardObject -> !rewardObject.isJackpot())) {
+                lore.add(rewardTitle.replace("%rewards%", String.valueOf(amountOfRewards)));
+                for(Reward reward : rewards) {
+                    if(!reward.isJackpot())
+                        lore.add(rewardLine.replace("%amount%", String.valueOf(reward.getItemStack().getAmount())).replace("%name%", reward.getItemStack().getItemMeta().getDisplayName()));
+                }
+            }
+            if(rewards.stream().anyMatch(Reward::isJackpot)) {
+                if(rewards.stream().anyMatch(rewardObject -> !rewardObject.isJackpot())) lore.add("");
+                lore.add(jackpotTitle);
+                for(Reward reward : rewards) {
+                    if(reward.isJackpot())
+                        lore.add(jackpotLine.replace("%amount%", String.valueOf(reward.getItemStack().getAmount())).replace("%name%", reward.getItemStack().getItemMeta().getDisplayName()));
+                }
+            }
+        }
+        lore.addAll(footer);
+        return lore;
+    }
+
+    public ItemStack createLootbox(int amount) {
+        ItemBuilder itemBuilder = new ItemBuilder(material, amount, (short) 0, displayname).setLore(this.getLore()).colorize();
+        if (glowing) itemBuilder.setGlowing();
+        NBTItem nbtItem = new NBTItem(itemBuilder.build());
+        nbtItem.getOrCreateCompound("cosmicData").setString("customItem", "lootbox");
+        nbtItem.getCompound("cosmicData").setString("lootboxID", id);
+        return nbtItem.getItem();
+    }
+}

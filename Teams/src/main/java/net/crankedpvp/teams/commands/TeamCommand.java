@@ -5,6 +5,7 @@ import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.Clickable;
 import net.crankedpvp.teams.Teams;
+import net.crankedpvp.teams.TeamsAPI;
 import net.crankedpvp.teams.struct.Team;
 import net.crankedpvp.teams.struct.TeamManager;
 import org.bukkit.Sound;
@@ -63,6 +64,27 @@ public class TeamCommand extends CommandBase {
 
     }
 
+    @SubCommand("disband")
+    public void disbandCommand(CommandSender commandSender) {
+        Player sender = (Player) commandSender;
+
+        if(!this.teamManager.hasTeam(sender)) {
+            sender.sendMessage(CC.translate("&cYou do not have a team"));
+            sender.playSound(sender.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            return;
+        }
+
+        if(!TeamsAPI.isTeamLeader(sender)) {
+            sender.sendMessage(CC.translate("&cYou are not the leader of your team"));
+            sender.playSound(sender.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            return;
+        }
+
+        this.teamManager.getTeams().remove(sender);
+        sender.sendMessage(CC.translate("&aYour team has been successfully disbanded"));
+        sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+    }
+
     @SubCommand("invite")
     @WrongUsage("&eUsage: /team invite <player>")
     public void inviteCommand(CommandSender commandSender, Player player) {
@@ -71,6 +93,7 @@ public class TeamCommand extends CommandBase {
         if(!this.teamManager.hasTeam(sender)) {
             this.teamManager.getTeams().put(sender, new Team(sender, new ArrayList<>()));
             sender.sendMessage(CC.translate("&eYour team has been created"));
+            sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
         }
 
         if(!this.teamManager.isTeamLeader(sender)) {
@@ -145,6 +168,7 @@ public class TeamCommand extends CommandBase {
 
         Team teamToJoin = this.teamManager.getTeamFromPlayer(player);
         if(this.teamManager.getTeamsInvitedTo().get(sender).contains(teamToJoin)) {
+            TeamsAPI.getAllPlayersInTeam(teamToJoin).forEach(teamPlayer -> teamPlayer.sendMessage(CC.translate("&eThe player &7" + sender.getName() + " &ejoined your team")));
             List<Player> newMembers = teamToJoin.getMembers();
             newMembers.add(sender);
             teamToJoin.setMembers(newMembers);
@@ -154,6 +178,32 @@ public class TeamCommand extends CommandBase {
         }
         sender.playSound(sender.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
         sender.sendMessage(CC.translate("&cYou do not have an invite to this team"));
+    }
+
+    @SubCommand("leave")
+    public void leaveCommand(CommandSender commandSender) {
+        Player sender = (Player) commandSender;
+        if(!this.teamManager.hasTeam(sender)) {
+            sender.sendMessage(CC.translate("&cYou are not apart of a team"));
+            sender.playSound(sender.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            return;
+        }
+
+        if(this.teamManager.getTeamFromPlayer(sender).getLeader() == sender) {
+            sender.sendMessage(CC.translate("&cYou cannot leave your own team"));
+            sender.playSound(sender.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            return;
+        }
+
+        Team team = TeamsAPI.getTeamFromPlayer(sender);
+        List<Player> members = team.getMembers();
+        members.remove(sender);
+        team.setMembers(members);
+
+        sender.sendMessage(CC.translate("&aYou have left your team"));
+        sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+
+
     }
 
     @SubCommand("leader")
@@ -240,11 +290,12 @@ public class TeamCommand extends CommandBase {
 
     private void sendHelpMessage(CommandSender commandSender) {
         commandSender.sendMessage(CC.translate("&aTeams"));
-        commandSender.sendMessage(CC.translate(""));
         commandSender.sendMessage(CC.translate(" &a/team invite <player>"));
         commandSender.sendMessage(CC.translate(" &a/team kick <player>"));
         commandSender.sendMessage(CC.translate(" &a/team join <player>"));
+        commandSender.sendMessage(CC.translate(" &a/team leave"));
         commandSender.sendMessage(CC.translate(" &a/team leader <player>"));
+        commandSender.sendMessage(CC.translate(" &a/team disband"));
         commandSender.sendMessage(CC.translate(" &a/team view"));
         commandSender.sendMessage(CC.translate(""));
         Player player = (Player) commandSender;

@@ -61,7 +61,9 @@ public class TeamsAPI {
     }
 
     public static Team createTeam(Player player) {
-        return new Team(player, new ArrayList<>());
+        Team team = new Team(player, new ArrayList<>());
+        teamManager.getTeams().put(player, team);
+        return team;
     }
 
 }

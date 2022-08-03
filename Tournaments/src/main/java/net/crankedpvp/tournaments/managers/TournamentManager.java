@@ -75,7 +75,6 @@ public class TournamentManager {
 
             if(plugin.getTournamentManager().getTournamentParticipants().size() == plugin.getTournamentManager().getTournamentType().getMaxPlayersInTeam()) {
                 Team winningTeam = plugin.getTournamentManager().getTeamParticipants().get(0);
-                Bukkit.broadcastMessage(String.valueOf(winningTeam.getLeader().getName()));
                 List<Player> winners = TeamsAPI.getAllPlayersInTeam(winningTeam);
                 Player winner = plugin.getTournamentManager().getTeamParticipants().get(0).getLeader();
                 StringJoiner stringJoiner = new StringJoiner(", ");

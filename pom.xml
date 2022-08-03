@@ -22,6 +22,7 @@
         <module>Collectors</module>
         <module>Teams</module>
         <module>Tournaments</module>
+        <module>Lootboxes</module>
 
     </modules>
 
