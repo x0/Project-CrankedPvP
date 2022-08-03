@@ -1,16 +1,34 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
+import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.listeners.SpectreSetListener;
+import net.crankedpvp.crankedarmor.listeners.SpiritSetListener;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class SpiritArmorSet extends ArmorSet {
+
+    public SpiritArmorSet() {
+        CrankedArmor.getInstance().getServer().getPluginManager().registerEvents(new SpiritSetListener(), CrankedArmor.getInstance());
+    }
+
+    @ConfigValue
+    private double damagePercentIncreaseToPlayers = 5;
+
+    @ConfigValue
+    private double damagePercentDecreaseFromPlayers = 5;
+
     @Override
     public String getName() {
         return "SPIRIT";
@@ -63,6 +81,9 @@ public class SpiritArmorSet extends ArmorSet {
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
+        lore.add("&7&oLife without liberty is");
+        lore.add("&7&olike a body without spirit.");
+        lore.add(CC.translate(""));
         lore.add(CC.translate("&e&lSPIRIT SET BONUS"));
         lore.add(CC.translate("&8 ● &e+5% Outgoing Damage."));
         lore.add(CC.translate("&8 ● &e-5% Incoming Damage."));
@@ -70,4 +91,17 @@ public class SpiritArmorSet extends ArmorSet {
         lore.add(CC.translate("&7(&oRequires all 4 spirit set items.&7)"));
         return lore;
     }
+
+    public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "SpiritSet");
+        }
+    }
+
+    public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
+        if (attacker instanceof Player) {
+            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "SpiritSet");
+        }
+    }
+
 }

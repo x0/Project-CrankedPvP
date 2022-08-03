@@ -3,7 +3,7 @@ package net.crankedpvp.crankedarmor;
 import net.crankedpvp.crankedarmor.commands.AdminArmorSetCommand;
 import net.crankedpvp.crankedarmor.language.LanguageHandler;
 import net.crankedpvp.crankedarmor.listeners.PlayerListener;
-import net.crankedpvp.crankedarmor.listeners.WinePlayerListeners;
+import net.crankedpvp.crankedarmor.listeners.KothSetListener;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import lombok.Getter;
@@ -47,12 +47,7 @@ public class CrankedArmor extends JavaPlugin {
 
         this.registerListeners();
 
-        try {
-            isWineServer();
-            this.registerWineListeners();
-        } catch (ClassNotFoundException e) {
-            Bukkit.getLogger().log(Level.WARNING, "This server is not running wine spigot: KOTH set ability disabled");
-        }
+
     }
 
     @Override
@@ -64,9 +59,7 @@ public class CrankedArmor extends JavaPlugin {
         this.getServer().getPluginManager().registerEvents(new PlayerListener(), this);
     }
 
-    private void registerWineListeners() {
-        this.getServer().getPluginManager().registerEvents(new WinePlayerListeners(), this);
-    }
+
 
     private void registerCommandParameters() {
         this.commandManager.getParameterHandler().register(ArmorSet.class, argument -> {
@@ -81,7 +74,4 @@ public class CrankedArmor extends JavaPlugin {
         });
     }
 
-    public static void isWineServer() throws ClassNotFoundException {
-        Class.forName("org.bukkit.event.entity.PotionEffectAddEvent");
-    }
 }

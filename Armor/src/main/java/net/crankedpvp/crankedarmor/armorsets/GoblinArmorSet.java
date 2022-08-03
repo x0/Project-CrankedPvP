@@ -7,6 +7,7 @@ import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class GoblinArmorSet extends ArmorSet {
@@ -49,11 +50,30 @@ public class GoblinArmorSet extends ArmorSet {
 
     @Override
     public List<String> getEquipMessage() {
-        return null;
+        List<String> message = new ArrayList<>();
+        message.add("");
+        message.add(CC.translate("&6&lGOBLIN SET BONUS"));
+        message.add(CC.translate("&8 ● &62x EXP from Mobs."));
+        message.add(CC.translate("&8 ● &6Permanent Haste III."));
+        message.add(CC.translate("&8 ● &6Chance to kill multiple mobs at once."));
+        message.add(CC.translate("&8 ● &6Increased % to obtain keys while grinding."));
+        message.add("");
+        return message;
     }
 
-    @Override
     public List<String> getArmorLore() {
-        return null;
+        List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&7&oWho’s going to pay for the ring?"));
+        lore.add(CC.translate("&7&oIt doesn’t matter who pays."));
+        lore.add(CC.translate("&7&oYou’ll both pay a heavy price for it anyway."));
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&6&lGOBLIN SET BONUS"));
+        lore.add(CC.translate("&8 ● &62x EXP from Mobs."));
+        lore.add(CC.translate("&8 ● &6Permanent Haste III."));
+        lore.add(CC.translate("&8 ● &6Chance to kill multiple mobs at once."));
+        lore.add(CC.translate("&8 ● &6Increased % to obtain keys while grinding."));
+        lore.add(CC.translate("&7(&oRequires all 4 goblin set items.&7)"));
+        return lore;
     }
 }

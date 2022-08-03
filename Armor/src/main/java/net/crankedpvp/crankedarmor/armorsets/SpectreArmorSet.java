@@ -1,16 +1,47 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
+import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.listeners.PlayerListener;
+import net.crankedpvp.crankedarmor.listeners.SpectreSetListener;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.Potion;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class SpectreArmorSet extends ArmorSet {
+    public List<UUID> immuneList;
+
+    public SpectreArmorSet() {
+        CrankedArmor.getInstance().getServer().getPluginManager().registerEvents(new SpectreSetListener(), CrankedArmor.getInstance());
+        this.immuneList = new ArrayList<>();
+    }
+
+    @ConfigValue
+    private double damagePercentIncreaseToPlayers = 7.5;
+
+    @ConfigValue
+    private double damagePercentDecreaseFromPlayers = 7.5;
+
+    @ConfigValue
+    private double spectreAbilityChancePercent = 2.5;
+
+    @ConfigValue
+    private int spectreAbilityDurationInSeconds = 3;
+
     @Override
     public String getName() {
         return "SPECTRE";
@@ -63,11 +94,43 @@ public class SpectreArmorSet extends ArmorSet {
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
+        lore.add(CC.translate("&7&oA license to kill also"));
+        lore.add(CC.translate("&7&omeans a license Not to kill."));
+        lore.add(CC.translate(""));
         lore.add(CC.translate("&d&lSPECTRE SET BONUS"));
         lore.add(CC.translate("&8 ● &d+7.5% Outgoing Damage."));
         lore.add(CC.translate("&8 ● &d-7.5% Incoming Damage."));
         lore.add(CC.translate("&8 ● &dSpectre Vanishing Ability."));
         lore.add(CC.translate("&7(&oRequires all 4 spectre set items.&7)"));
         return lore;
+    }
+
+    public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "SpectreSet");
+        }
+    }
+
+    public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
+        if (attacker instanceof Player) {
+            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "SpectreSet");
+
+            if (Math.random() < this.spectreAbilityChancePercent*0.01) {
+                procSpectreAbility(attacked);
+            }
+        }
+    }
+
+    public void procSpectreAbility(Player player) {
+        player.sendMessage(CC.translate("&d&l* SPECTRE VANISHING ABILITY [&7" + this.spectreAbilityDurationInSeconds + "s&d&l] *"));
+        player.sendMessage(CC.translate("&7&o(Immune to all incoming damage)"));
+
+        player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20 * this.spectreAbilityDurationInSeconds, 2,false));
+        this.immuneList.add(player.getUniqueId());
+
+        Bukkit.getScheduler().runTaskLaterAsynchronously(CrankedArmor.getInstance(), ()-> {
+            this.immuneList.remove(player.getUniqueId());
+        },spectreAbilityDurationInSeconds * 20L);
+
     }
 }

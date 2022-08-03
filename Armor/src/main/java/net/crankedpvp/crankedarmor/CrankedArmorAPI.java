@@ -32,7 +32,9 @@ public class CrankedArmorAPI {
 
     public static ArmorSet getCurrentArmorSet(Player player) {
         CachedPlayer cachedPlayer = CacheManager.getInstance().getCachedPlayer(player);
+        if (cachedPlayer == null) return null;
         ArmorSetCache cache = (ArmorSetCache) cachedPlayer.getCache("armor_set");
+        if (cache == null) return null;
         return cache.getCurrentArmorSet();
     }
 

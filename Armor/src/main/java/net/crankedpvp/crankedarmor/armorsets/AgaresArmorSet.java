@@ -11,6 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AgaresArmorSet extends ArmorSet {
+
+
     @Override
     public String getName() {
         return "AGARES";
@@ -63,6 +65,10 @@ public class AgaresArmorSet extends ArmorSet {
 
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&7&oAgares is a devout follower of the Holy"));
+        lore.add(CC.translate("&7&oChurch and believes that all humans"));
+        lore.add(CC.translate("&7&oshould offer their lives to their god."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&a&lAGARES SET BONUS"));
         lore.add(CC.translate("&8 ● &a+30% Outgoing Bow Damage."));
