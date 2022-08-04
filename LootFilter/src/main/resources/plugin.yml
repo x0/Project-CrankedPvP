@@ -1,0 +1,6 @@
+name: CrankedLootFilter
+version: ${project.version}
+main: net.cranked.lootfilter.LootFilterPlugin
+authors: [CrankedPvP]
+description: AstroCore
+depend: [CrankedUtils, StorageUtil]

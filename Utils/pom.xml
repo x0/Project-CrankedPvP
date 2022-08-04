@@ -66,6 +66,10 @@
             <groupId>net.luckperms</groupId>
             <artifactId>api</artifactId>
         </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>LootFilter</artifactId>
+        </dependency>
 
     </dependencies>
 
