@@ -7,14 +7,13 @@ import com.massivecraft.factions.Factions;
 import com.massivecraft.factions.FactionsPlugin;
 import com.massivecraft.factions.event.FPlayerLeaveEvent;
 import com.massivecraft.factions.event.FactionDisbandEvent;
-import com.massivecraft.factions.gui.FDisbandConfirm;
+import com.massivecraft.factions.gui.FDisbandConfirmGUI;
 import com.massivecraft.factions.integration.Econ;
 import com.massivecraft.factions.perms.PermissibleAction;
 import com.massivecraft.factions.scoreboards.FTeamWrapper;
 import com.massivecraft.factions.struct.Permission;
 import com.massivecraft.factions.util.TL;
 import org.bukkit.Bukkit;
-import org.bukkit.Sound;
 
 import java.util.concurrent.TimeUnit;
 
@@ -68,7 +67,8 @@ public class CmdDisband extends FCommand {
         }
         if (!access) {
             context.player.playSound(context.player.getLocation(), "ANVIL_LAND", 1.0f, 1.4f);
-            new FDisbandConfirm(context.player, faction).openGUI(FactionsPlugin.getInstance());
+            FDisbandConfirmGUI fDisbandConfirmGUI = new FDisbandConfirmGUI(context.player, faction);
+            fDisbandConfirmGUI.getConfirmGUI().open(context.player);
             return;
         }
 

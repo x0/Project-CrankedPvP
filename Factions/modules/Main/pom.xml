@@ -426,8 +426,16 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <artifactId>Utils</artifactId>
             <groupId>net.crankedpvp</groupId>
+            <artifactId>Utils</artifactId>
+            <version>1.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Core</artifactId>
+            <version>1.0</version>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
 

@@ -1,6 +1,5 @@
 package com.massivecraft.factions.listeners;
 
-import com.cosmicpvp.cosmicutils.utils.CC;
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
 import com.massivecraft.factions.Faction;
@@ -9,9 +8,10 @@ import com.massivecraft.factions.config.file.MainConfig;
 import com.massivecraft.factions.perms.Relation;
 import com.massivecraft.factions.perms.Role;
 import com.massivecraft.factions.struct.ChatMode;
-import net.astropvp.core.conaxgames.staff.StaffChat;
+import net.crankedpvp.crankedcore.CrankedCore;
+import net.crankedpvp.crankedcore.managers.StaffChatManager;
+import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.ChatColor;
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -48,7 +48,7 @@ public class FactionsChatListener implements Listener {
 
         if (ipMatcher.find() && !player.isOp()) {
             player.sendMessage(CC.translate("&c&l(!)&c You are not allowed to send ip's in chat!"));
-            StaffChat.sendGlobal(CC.translate("&c" + player.getName() + " &ctried sending an ip in chat &7(" + event.getMessage() + "&7)"));
+            CrankedCore.getInstance().getStaffChatManager().sendStaffMessage(CC.translate("&c" + player.getName() + " &ctried sending an ip in chat &7(" + event.getMessage() + "&7)"));
             return;
         }
 
@@ -56,7 +56,7 @@ public class FactionsChatListener implements Listener {
 
         if (webMatcher.find() && !player.isOp()) {
             player.sendMessage(CC.translate("&c&l(!)&c You are not allowed to send links in chat!"));
-            StaffChat.sendGlobal(CC.translate("&c" + player.getName() + " &ctried sending a link in chat &7(" + event.getMessage() + "&7)"));
+            CrankedCore.getInstance().getStaffChatManager().sendStaffMessage(CC.translate("&c" + player.getName() + " &ctried sending a link in chat &7(" + event.getMessage() + "&7)"));
             return;
         }
 

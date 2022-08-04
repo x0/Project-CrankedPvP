@@ -1,6 +1,5 @@
 package com.massivecraft.factions.cmd.alts;
 
-import com.cosmicpvp.cosmicutils.utils.CC;
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.Faction;
 import com.massivecraft.factions.cmd.CommandContext;
@@ -11,6 +10,7 @@ import com.massivecraft.factions.perms.PermissibleAction;
 import com.massivecraft.factions.perms.Role;
 import com.massivecraft.factions.struct.Permission;
 import com.massivecraft.factions.util.TL;
+import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.Bukkit;
 
 public class CmdAltClear extends FCommand {

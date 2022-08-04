@@ -46,6 +46,10 @@
             <artifactId>Utils</artifactId>
             <groupId>net.crankedpvp</groupId>
         </dependency>
+        <dependency>
+            <artifactId>Core</artifactId>
+            <groupId>net.crankedpvp</groupId>
+        </dependency>
     </dependencies>
 
 </project>

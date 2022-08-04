@@ -1,7 +1,5 @@
 package com.massivecraft.factions.cmd;
 
-import com.compilex.CosmicKOTH.CosmicKOTHAPI;
-import com.cosmicpvp.cosmicutils.utils.CC;
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.Faction;
 import com.massivecraft.factions.Factions;
@@ -14,9 +12,8 @@ import com.massivecraft.factions.tag.FancyTag;
 import com.massivecraft.factions.tag.Tag;
 import com.massivecraft.factions.util.MiscUtil;
 import com.massivecraft.factions.util.TL;
-import com.massivecraft.factions.util.TextUtil;
-import me.astropvp.astrospawners.ftop.FactionsTopAPI;
 import mkremins.fanciful.FancyMessage;
+import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
@@ -127,15 +124,11 @@ public class CmdShow extends FCommand {
                 messageList.add(parsed);
             }
         }
-        try {
-            messageList.add(CC.translate("&6 * &eKoth Wins: &f" + CosmicKOTHAPI.getFactionKothWins(faction)));
-            messageList.add(CC.translate("&6 * &eFtop: &f#" + FactionsTopAPI.getFactionTop(faction)));
+        //messageList.add(CC.translate("&6 * &eKoth Wins: &f" + CosmicKOTHAPI.getFactionKothWins(faction)));
+        //messageList.add(CC.translate("&6 * &eFtop: &f#" + FactionsTopAPI.getFactionTop(faction)));
 
-            messageList.add(CC.translate("&8&m---------------------------------"));
+        messageList.add(CC.translate("&8&m---------------------------------"));
 
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
         if (context.fPlayer != null && this.groupPresent()) {
             new GroupGetter(messageList, context.fPlayer, faction).runTaskAsynchronously(FactionsPlugin.getInstance());
         } else {
