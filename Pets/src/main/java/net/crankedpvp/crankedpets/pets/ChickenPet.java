@@ -48,5 +48,6 @@ public class ChickenPet extends Pet {
 
     @Override
     public void procAbility(Player player) {
+        //Add speed 5
     }
 }

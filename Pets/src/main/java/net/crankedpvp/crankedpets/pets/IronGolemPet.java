@@ -46,5 +46,6 @@ public class IronGolemPet extends Pet {
 
     @Override
     public void procAbility(Player player) {
+        //Give absorption hearts
     }
 }

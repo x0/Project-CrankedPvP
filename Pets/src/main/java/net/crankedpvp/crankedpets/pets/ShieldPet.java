@@ -46,5 +46,6 @@ public class ShieldPet extends Pet {
 
     @Override
     public void procAbility(Player player) {
+        //Give resistance effect
     }
 }

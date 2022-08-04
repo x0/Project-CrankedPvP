@@ -12,23 +12,21 @@ import org.bukkit.plugin.Plugin;
 
 public class WorldGuardUtils {
 
-    private final WorldGuardPlugin worldGuard;
+    private static final WorldGuardPlugin worldGuard = getWorldGuard();
 
-    public WorldGuardUtils() {
-        this.worldGuard = this.getWorldGuard();
+
+
+    public static boolean canPvPInRegion(Player player) {
+        return canPvPInRegion(player.getLocation());
     }
 
-    public boolean canPvPInRegion(Player player) {
-        return this.canPvPInRegion(player.getLocation());
-    }
-
-    public boolean canPvPInRegion(Location location) {
-        RegionManager regionManager = this.worldGuard.getRegionManager(location.getWorld());
+    public static boolean canPvPInRegion(Location location) {
+        RegionManager regionManager = worldGuard.getRegionManager(location.getWorld());
         ApplicableRegionSet set = regionManager.getApplicableRegions(location);
         return set.queryState(null, DefaultFlag.PVP) != StateFlag.State.DENY;
     }
 
-    public WorldGuardPlugin getWorldGuard() {
+    public static WorldGuardPlugin getWorldGuard() {
         Plugin plugin = Bukkit.getServer().getPluginManager().getPlugin("WorldGuard");
         if (!(plugin instanceof WorldGuardPlugin)) return null;
         return (WorldGuardPlugin) plugin;
