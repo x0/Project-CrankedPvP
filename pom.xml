@@ -24,6 +24,7 @@
         <module>LootFilter</module>
         <module>Tournaments</module>
         <module>Lootboxes</module>
+        <module>Factions</module>
 
     </modules>
 

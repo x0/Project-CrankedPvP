@@ -94,6 +94,10 @@ public class CagePet extends Pet {
             }
         }
 
+        if (target == null) {
+            player.sendMessage(CC.translate("&c&lPET: &cNo nearby target found!"));
+            return;
+        }
         //TODO: if target is null, don't activate cooldown
         //Active cooldown if target not null
 
