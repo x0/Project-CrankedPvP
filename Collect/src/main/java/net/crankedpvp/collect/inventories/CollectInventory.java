@@ -79,7 +79,7 @@ public class CollectInventory {
 
     private ItemStack getCategoryItem(Player player, CollectCategory cat) {
         return new ItemBuilder(cat.getType().getMaterial(), CC.translate(cat.getName()), CC.translate(""), CC.translate("&aLeft-Click&7 to open inventory"), CC.translate("&cSHIFT Right-Click&7 to remove inventory"), "", CC.translate("&6Expires in&7: &f") +
-                ((cat.getTimeCollected() + 86400000) - System.currentTimeMillis() <= 0 ? "Now" : fancy((cat.getTimeCollected() + 86400000) - System.currentTimeMillis()))).build();
+                ((cat.getTimeCollected() + 259200000) - System.currentTimeMillis() <= 0 ? "Now" : fancy((cat.getTimeCollected() + 259200000) - System.currentTimeMillis()))).build();
     }
 
 
@@ -87,12 +87,12 @@ public class CollectInventory {
 
     public String fancy(long seconds) {
         seconds = seconds/1000;
-        int day = (int) TimeUnit.SECONDS.toDays(seconds);
-        long hours = TimeUnit.SECONDS.toHours(seconds) - (day * 24);
+        int days = (int) TimeUnit.SECONDS.toDays(seconds);
+        long hours = TimeUnit.SECONDS.toHours(seconds) - (days * 24L);
         long minute = TimeUnit.SECONDS.toMinutes(seconds) - (TimeUnit.SECONDS.toHours(seconds) * 60);
         long second = TimeUnit.SECONDS.toSeconds(seconds) - (TimeUnit.SECONDS.toMinutes(seconds) * 60);
 
-        return hours + "h " + minute + "m " + second + "s ";
+        return days + "d " + hours + "h " + minute + "m " + second + "s ";
 
     }
 }
