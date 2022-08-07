@@ -1,0 +1,10 @@
+name: CrankedCollect
+main: net.crankedpvp.collect.CollectPlugin
+version: 1.0
+depend:
+  - StorageUtil
+  - CrankedUtils
+commands:
+  collect:
+  collectsave:
+  collectload:

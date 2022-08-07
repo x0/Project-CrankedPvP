@@ -5,18 +5,16 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 
-public class LocationSerializer implements VariableSerializer<Location> {
+public class LocationSerializer {
 
-    @Override
-    public String serialize(Location obj) {
+    public static String serialize(Location obj) {
         if (obj == null) {
             return "";
         }
         return obj.getWorld().getName() + ":" + obj.getBlockX() + ":" + obj.getBlockY() + ":" + obj.getBlockZ();
     }
 
-    @Override
-    public Location deserialize(String s) {
+    public static Location deserialize(String s) {
         if (s == null || s.trim().equals("")) {
             return null;
         }

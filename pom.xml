@@ -26,6 +26,8 @@
         <module>Lootboxes</module>
         <module>Factions</module>
         <module>Keys</module>
+        <module>Revive</module>
+        <module>Collect</module>
 
     </modules>
 
@@ -87,6 +89,11 @@
             <dependency>
                 <groupId>net.crankedpvp</groupId>
                 <artifactId>Spawners</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>net.crankedpvp</groupId>
+                <artifactId>Collect</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

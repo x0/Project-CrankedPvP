@@ -1,0 +1,7 @@
+name: CrankedRevive
+main: net.crankedpvp.revive.CrankedRevivePlugin
+version: 1.0
+depend:
+   - StorageUtil
+   - CrankedUtils
+   - CrankedCollect

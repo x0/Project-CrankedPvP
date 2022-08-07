@@ -6,6 +6,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import lombok.Getter;
 import net.crankedpvp.storageutils.utils.*;
+import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -26,6 +27,8 @@ public class StorageUtils extends JavaPlugin {
             .registerTypeAdapter(ItemStack.class, new ItemStackDeserializer()).setLenient()
             .registerTypeAdapter(ItemStack[].class, new ItemStackArraySerializer()).setLenient()
             .registerTypeAdapter(ItemStack[].class, new ItemStackArrayDeserializer()).setLenient()
+            .registerTypeAdapter(Location.class, new LocationSerializer()).setLenient()
+            .registerTypeAdapter(Location.class, new LocationDeserializer()).setLenient()
             .registerTypeAdapter(listType, new ItemStackArrayListSerializer()).setLenient()
             .registerTypeAdapter(listType, new ItemStackArrayListDeserializer()).setLenient()
             .setFieldNamingPolicy(FieldNamingPolicy.IDENTITY)

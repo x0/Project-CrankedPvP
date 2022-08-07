@@ -7,10 +7,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public class UUIDListSerializer implements VariableSerializer<List<UUID>> {
+public class UUIDListSerializer {
 
-    @Override
-    public String serialize(List<UUID> l) {
+
+    public static String serialize(List<UUID> l) {
         StringBuilder b = new StringBuilder();
         if(l == null) return "";
         for(UUID u : l)
@@ -18,8 +18,7 @@ public class UUIDListSerializer implements VariableSerializer<List<UUID>> {
         return b.toString();
     }
 
-    @Override
-    public List<UUID> deserialize(String s) {
+    public static List<UUID> deserialize(String s) {
         if(s==null || s.isEmpty()) return null;
         String[] array = s.split(",");
         List<UUID> uuids = new ArrayList<>();

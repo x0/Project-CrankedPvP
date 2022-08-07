@@ -5,16 +5,14 @@ import net.crankedpvp.crankedutils.utils.serializer.VariableSerializer;
 
 import java.util.UUID;
 
-public class UUIDSerializer implements VariableSerializer<UUID> {
+public class UUIDSerializer  {
 
-    @Override
-    public String serialize(UUID obj) {
+    public static String serialize(UUID obj) {
         if(obj == null) return "";
         return obj.toString();
     }
 
-    @Override
-    public UUID deserialize(String s) {
+    public static UUID deserialize(String s) {
         try {
             return UUID.fromString(s);
         }catch(Exception e) {

@@ -1,0 +1,22 @@
+package net.crankedpvp.collect.listeners;
+
+import net.crankedpvp.collect.CollectPlugin;
+import net.crankedpvp.crankedutils.utils.CC;
+import org.bukkit.Bukkit;
+import org.bukkit.Sound;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerLoginEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+
+public class PlayerListener implements Listener {
+    @EventHandler
+    public void onJoin(PlayerLoginEvent e) {
+        Bukkit.getScheduler().runTaskLaterAsynchronously(CollectPlugin.getInstance(), () -> {
+            e.getPlayer().sendMessage(CC.translate("&b&l(!)&b You have items in your &7\"/collect\"&b, make sure to claim the before they expire!"));
+            e.getPlayer().playSound(e.getPlayer().getLocation(), Sound.NOTE_PLING, 10, 10);
+        }, 100L);
+    }
+
+
+}

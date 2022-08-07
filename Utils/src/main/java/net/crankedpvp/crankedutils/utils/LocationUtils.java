@@ -14,4 +14,8 @@ public class LocationUtils {
         Block b = rand_loc.getWorld().getHighestBlockAt(rand_loc).getLocation().getBlock();
         return (double) b.getY() < rand_loc.getY() ? b.getLocation() : rand_loc;
     }
+
+    public static String locationToFancy(Location location) {
+        return "[" + location.getWorld().getName() + "," + Math.round(location.getX()) + "," + Math.round(location.getY()) + "," + Math.round(location.getZ()) + "]";
+    }
 }
