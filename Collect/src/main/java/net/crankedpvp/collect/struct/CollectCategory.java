@@ -47,7 +47,7 @@ public class CollectCategory implements Serializable {
 
 
     public boolean isExpired() {
-        return System.currentTimeMillis() > timeCollected + 86400000;
+        return System.currentTimeMillis() > timeCollected + 25920000;
     }
 
     public ItemStack[] removeItem(ItemStack item) {
