@@ -7,7 +7,7 @@
     <version>1.6.9.5-U0.5.18</version>
     <packaging>pom</packaging>
 
-    <name>AstroFactions</name>
+    <name>Factions</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

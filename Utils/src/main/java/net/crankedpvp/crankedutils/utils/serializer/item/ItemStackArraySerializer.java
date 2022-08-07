@@ -9,10 +9,9 @@ import org.yaml.snakeyaml.external.biz.base64Coder.Base64Coder;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 
-public class ItemStackArraySerializer implements VariableSerializer<ItemStack[]> {
+public class ItemStackArraySerializer  {
 
-    @Override
-    public String serialize(ItemStack[] obj) {
+    public static String serialize(ItemStack[] obj) {
         try {
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
             BukkitObjectOutputStream dataOutput = new BukkitObjectOutputStream(outputStream);
@@ -30,8 +29,7 @@ public class ItemStackArraySerializer implements VariableSerializer<ItemStack[]>
         }
     }
 
-    @Override
-    public ItemStack[] deserialize(String s) {
+    public static ItemStack[] deserialize(String s) {
         try {
             ByteArrayInputStream inputStream = new ByteArrayInputStream(Base64Coder.decodeLines(s));
             BukkitObjectInputStream dataInput = new BukkitObjectInputStream(inputStream);

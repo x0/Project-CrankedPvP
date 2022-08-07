@@ -11,10 +11,9 @@ import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ItemStackListSerializer implements VariableSerializer<List<ItemStack>> {
+public class ItemStackListSerializer {
 
-    @Override
-    public String serialize(List<ItemStack> obj) {
+    public static String serialize(List<ItemStack> obj) {
         try {
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
             BukkitObjectOutputStream dataOutput = new BukkitObjectOutputStream(outputStream);
@@ -31,8 +30,7 @@ public class ItemStackListSerializer implements VariableSerializer<List<ItemStac
         }
     }
 
-    @Override
-    public List<ItemStack> deserialize(String s) {
+    public static List<ItemStack> deserialize(String s) {
         try {
             ByteArrayInputStream inputStream = new ByteArrayInputStream(Base64Coder.decodeLines(s));
             BukkitObjectInputStream dataInput = new BukkitObjectInputStream(inputStream);

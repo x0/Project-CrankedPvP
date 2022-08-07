@@ -25,6 +25,7 @@
         <module>Tournaments</module>
         <module>Lootboxes</module>
         <module>Factions</module>
+        <module>Keys</module>
 
     </modules>
 
