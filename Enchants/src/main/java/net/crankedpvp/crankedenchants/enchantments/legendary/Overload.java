@@ -7,7 +7,6 @@ import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.RomanNumeral;
 import org.bukkit.entity.Player;
-import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 public class Overload extends ArmorEquipEventEnchant {
@@ -18,7 +17,7 @@ public class Overload extends ArmorEquipEventEnchant {
 
     @Override
     public void runArmorEquipEvent(Player player, int level) {
-        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.HEALTH_BOOST, level);
+        PotionEffectUtils.addPotionEffectOnTopOfPotionToPlayer(player, PotionEffectType.HEALTH_BOOST, level);
 
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str

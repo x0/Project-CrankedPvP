@@ -28,6 +28,7 @@
         <module>Keys</module>
         <module>Revive</module>
         <module>Collect</module>
+        <module>Trade</module>
 
     </modules>
 
@@ -46,6 +47,7 @@
         <exp4j-version>0.4.8</exp4j-version>
         <vault-version>1.7</vault-version>
         <luckperms-version>5.4</luckperms-version>
+        <essentials-version>2.17.2</essentials-version>
         <protocol-lib-version>4.7.0</protocol-lib-version>
     </properties>
 
@@ -61,6 +63,10 @@
         <repository>
             <id>jitpack.io</id>
             <url>https://jitpack.io</url>
+        </repository>
+        <repository>
+            <id>ess-repo</id>
+            <url>https://ci.ender.zone/plugin/repository/everything/</url>
         </repository>
     </repositories>
 
@@ -81,6 +87,12 @@
 
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>net.ess3</groupId>
+                <artifactId>EssentialsX</artifactId>
+                <version>${essentials-version}</version>
+            </dependency>
+
             <dependency>
                 <groupId>net.luckperms</groupId>
                 <artifactId>api</artifactId>

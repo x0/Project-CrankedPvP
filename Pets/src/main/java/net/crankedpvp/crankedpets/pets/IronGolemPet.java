@@ -1,7 +1,9 @@
 package net.crankedpvp.crankedpets.pets;
 
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.*;
 
@@ -11,7 +13,7 @@ public class IronGolemPet extends Pet {
 
     @Override
     public String getName() {
-        return "Iron Golem Pet";
+        return "Iron Golem";
     }
 
     @Override
@@ -35,8 +37,8 @@ public class IronGolemPet extends Pet {
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&7A heavy and bulky pet",
-                "&7created to protect it's owner.");
+                "&7&oA heavy and bulky pet",
+                "&7&ocreated to protect it's owner.");
     }
 
     @Override
@@ -46,6 +48,6 @@ public class IronGolemPet extends Pet {
 
     @Override
     public void procAbility(Player player) {
-        //Give absorption hearts
+        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.ABSORPTION, 5, 10);
     }
 }

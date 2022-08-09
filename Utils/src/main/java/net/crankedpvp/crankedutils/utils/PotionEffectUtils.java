@@ -1,6 +1,8 @@
 package net.crankedpvp.crankedutils.utils;
 
 import lombok.Getter;
+import net.crankedpvp.crankedutils.CrankedUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -44,7 +46,18 @@ public final class PotionEffectUtils {
         return -1;
     }
 
-    public static void addPotionEffectToPlayer(Player player, PotionEffectType effectType, int level) {
+    public static void addPotionEffectToPlayer(Player player, PotionEffectType effectType, int level, int durationInSeconds) {
+        final int effectLevel = PotionEffectUtils.getPlayerEffectLevel(player, effectType);
+        if (effectLevel == -1) {
+            player.addPotionEffect(new PotionEffect(effectType, durationInSeconds*20, level - 1), true);
+        } else {
+            player.removePotionEffect(effectType);
+            player.addPotionEffect(new PotionEffect(effectType, durationInSeconds*20, level-1, true));
+            Bukkit.getScheduler().runTaskLater(CrankedUtils.getInstance(), ()-> player.addPotionEffect(new PotionEffect(effectType, Integer.MAX_VALUE, effectLevel), true),durationInSeconds*20L);
+        }
+    }
+
+    public static void addPotionEffectOnTopOfPotionFromPlayer(Player player, PotionEffectType effectType, int level) {
         int effectLevel = PotionEffectUtils.getPlayerEffectLevel(player, effectType);
 
         if (effectLevel == -1) {
@@ -55,7 +68,7 @@ public final class PotionEffectUtils {
         }
     }
 
-    public static void removePotionEffectFromPlayer(Player player, PotionEffectType effectType, int level) {
+    public static void removePotionEffectOnTopOfPotionFromPlayer(Player player, PotionEffectType effectType, int level) {
         int effectLevel = PotionEffectUtils.getPlayerEffectLevel(player, effectType);
 
         if (effectLevel <= level - 1) {

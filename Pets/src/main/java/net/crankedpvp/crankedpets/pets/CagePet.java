@@ -32,7 +32,7 @@ public class CagePet extends Pet {
 
     @Override
     public String getName() {
-        return "Cage Pet";
+        return "Cage";
     }
 
     @Override
@@ -56,9 +56,9 @@ public class CagePet extends Pet {
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&7A dangerous pet created",
-                "&7by prisoners that",
-                "&7escaped from the metal cages."
+                "&7&oA dangerous pet created",
+                "&7&oby prisoners that",
+                "&7&oescaped from the metal cages."
         );
     }
 

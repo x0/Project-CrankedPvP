@@ -13,7 +13,7 @@ public class ExperiencePet extends Pet {
 
     @Override
     public String getName() {
-        return "Experience Pet";
+        return "Experience";
     }
 
     @Override
@@ -23,7 +23,7 @@ public class ExperiencePet extends Pet {
 
     @Override
     public String getTexture() {
-        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTEzODM1MmY0NzQ1ZTAyYzA5MzkxNDZkYmQzNjZlNjUzNWE3ZjRlZjM5NjUzMDA5YjVjMzljMjRiOTRkNGNhNyJ9fX0=";
+        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjIwNjU3ZTI0YjU2ZTFiMmY4ZmMyMTlkYTFkZTc4OGMwYzI0ZjM2Mzg4YjFhNDA5ZDBjZDJkOGRiYTQ0YWEzYiJ9fX0=";
     }
 
     @Override
@@ -37,9 +37,9 @@ public class ExperiencePet extends Pet {
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&7An experimental pet dedicated",
-                "&7to boosting the experience",
-                "&7of it's empowered owner."
+                "&7&oAn experimental pet dedicated",
+                "&7&oto boosting the experience",
+                "&7&oof it's empowered owner."
         );
     }
 

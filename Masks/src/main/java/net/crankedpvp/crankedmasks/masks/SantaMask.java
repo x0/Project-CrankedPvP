@@ -39,11 +39,11 @@ public class SantaMask extends Mask {
 
     @Override
     public void onEquip(Player player) {
-        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.HEALTH_BOOST, 1);
+        PotionEffectUtils.addPotionEffectOnTopOfPotionFromPlayer(player, PotionEffectType.HEALTH_BOOST, 1);
     }
 
     @Override
     public void onUnequip(Player player) {
-        PotionEffectUtils.removePotionEffectFromPlayer(player, PotionEffectType.HEALTH_BOOST, 1);
+        PotionEffectUtils.removePotionEffectOnTopOfPotionFromPlayer(player, PotionEffectType.HEALTH_BOOST, 1);
     }
 }

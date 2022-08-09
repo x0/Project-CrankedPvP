@@ -1,7 +1,9 @@
 package net.crankedpvp.crankedpets.pets;
 
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.*;
 
@@ -11,7 +13,7 @@ public class ShieldPet extends Pet {
 
     @Override
     public String getName() {
-        return "Shield Pet";
+        return "Shield";
     }
 
     @Override
@@ -21,7 +23,7 @@ public class ShieldPet extends Pet {
 
     @Override
     public String getTexture() {
-        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTJlOGE0ZjYxMjU1N2Y2MzU3MTQ0ODEyNTlkODA2M2MxM2VlNmM2ZWEzN2VlYThiMWNiZTlkNzE3ZDA1ZDRhYiJ9fX0=";
+        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTFkMDIyNTkzNzkxZjA1OTM5ZjYyZDYwY2Q1ZDg2NWZmNjhjOWI0OTNlYWFmYWI1ZTQ0MjZjODllMDE2ZTNkIn19fQ==";
     }
 
     @Override
@@ -35,8 +37,8 @@ public class ShieldPet extends Pet {
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&7A shield made by the",
-                "&7ancient warriors from camelot.");
+                "&7&oA shield made by the",
+                "&7&oancient warriors from camelot.");
     }
 
     @Override
@@ -46,6 +48,6 @@ public class ShieldPet extends Pet {
 
     @Override
     public void procAbility(Player player) {
-        //Give resistance effect
+        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.DAMAGE_RESISTANCE, 5, 10);
     }
 }

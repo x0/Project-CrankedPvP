@@ -37,6 +37,8 @@
         <dependency>
             <groupId>com.github.MilkBowl</groupId>
             <artifactId>VaultAPI</artifactId>
+            <scope>provided</scope>
+
         </dependency>
         <dependency>
             <groupId>xyz.xenondevs</groupId>
@@ -61,10 +63,17 @@
         <dependency>
             <groupId>com.massivecraft</groupId>
             <artifactId>Factions</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>net.ess3</groupId>
+            <artifactId>EssentialsX</artifactId>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>net.luckperms</groupId>
             <artifactId>api</artifactId>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>net.crankedpvp</groupId>

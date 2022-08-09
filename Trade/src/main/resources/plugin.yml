@@ -1,0 +1,5 @@
+name: CrankedTrade
+version: 1.0
+main: net.crankedpvp.trade.TradePlugin
+commands:
+  trade:

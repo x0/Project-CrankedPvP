@@ -2,7 +2,6 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.listeners.KothSetListener;
-import net.crankedpvp.crankedarmor.listeners.SpectreSetListener;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -88,6 +87,6 @@ public class KothArmorSet extends ArmorSet {
 
     public void onEquip(Player player) {
         PotionEffectUtils.bless(player);
-        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.SPEED, 4);
+        PotionEffectUtils.addPotionEffectOnTopOfPotionToPlayer(player, PotionEffectType.SPEED, 4);
     }
 }

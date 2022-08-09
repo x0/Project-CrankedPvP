@@ -1,7 +1,9 @@
 package net.crankedpvp.crankedpets.pets;
 
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.*;
 
@@ -11,7 +13,7 @@ public class ChickenPet extends Pet {
 
     @Override
     public String getName() {
-        return "Chicken Pet";
+        return "Chicken";
     }
 
     @Override
@@ -21,7 +23,7 @@ public class ChickenPet extends Pet {
 
     @Override
     public String getTexture() {
-        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWY1ZmY1NDUxYzAzNjAwZmRhMGQ2MzJmNjlhMzU0Yjk2NzQzZWVkMGY0NTgwMmEwMmUzOWNlZDk5ZmE2YTA0ZiJ9fX0=";
+        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTYzODQ2OWE1OTljZWVmNzIwNzUzNzYwMzI0OGE5YWIxMWZmNTkxZmQzNzhiZWE0NzM1YjM0NmE3ZmFlODkzIn19fQ==";
     }
 
     @Override
@@ -35,9 +37,9 @@ public class ChickenPet extends Pet {
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&7An abnormal pet making",
-                "&7it's owner feel light",
-                "&7like a chicken when he flies."
+                "&7&oAn abnormal pet making",
+                "&7&oit's owner feel light",
+                "&7&olike a chicken when he flies."
         );
     }
 
@@ -48,6 +50,6 @@ public class ChickenPet extends Pet {
 
     @Override
     public void procAbility(Player player) {
-        //Add speed 5
+        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.SPEED, 5, 10);
     }
 }

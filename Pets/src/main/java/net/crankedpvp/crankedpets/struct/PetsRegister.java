@@ -2,7 +2,7 @@ package net.crankedpvp.crankedpets.struct;
 
 import lombok.Getter;
 import net.crankedpvp.crankedpets.CrankedPets;
-import net.crankedpvp.crankedpets.pets.ExperiencePet;
+import net.crankedpvp.crankedpets.pets.*;
 import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
 
@@ -22,7 +22,12 @@ public class PetsRegister {
 
     public void initialize() {
         this.registerAll(
-            new ExperiencePet()
+            new ExperiencePet(),
+                new ChickenPet(),
+                new CagePet(),
+                new IronGolemPet(),
+                new ShieldPet(),
+                new ValentinePet()
         );
     }
 

@@ -1,7 +1,9 @@
 package net.crankedpvp.crankedpets.pets;
 
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.*;
 
@@ -11,7 +13,7 @@ public class ValentinePet extends Pet {
 
     @Override
     public String getName() {
-        return "Valentine Pet";
+        return "Valentine";
     }
 
     @Override
@@ -35,9 +37,9 @@ public class ValentinePet extends Pet {
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&7A pet that is not scared",
-                "&7to to spread it's positive",
-                "&vibes among it's owners."
+                "&7&oA pet that is not scared",
+                "&7&oto to spread it's positive",
+                "&7&ovibes among it's owners."
         );
     }
 
@@ -48,7 +50,7 @@ public class ValentinePet extends Pet {
 
     @Override
     public void procAbility(Player player) {
-        //Give regen effect
+        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.REGENERATION, 5, 10);
 
     }
 }
