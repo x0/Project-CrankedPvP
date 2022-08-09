@@ -1,6 +1,6 @@
 settings:
-  filtered-items-line: '&d&lFiltered Items (&f{0}&d&l)'
-  filtered-list-format: '&d&l* &f{1}'
+  filtered-items-line: '&4&lFiltered Items (&f{0}&4&l)'
+  filtered-list-format: '&4&l* &f{1}'
   Will:
     ItemName: '&a{2}'
     ItemLore:
@@ -51,32 +51,32 @@ settings:
     items:
       Equipment:
         id: DIAMOND_CHESTPLATE
-        name: '&b&lEquipment'
+        name: '&c&lEquipment'
         slot: 1
         enable: true
       Potion:
         id: POTION
-        name: '&b&lPotion Supplies'
+        name: '&c&lPotion Supplies'
         slot: 2
         enable: true
       Raiding:
         id: REDSTONE
-        name: '&b&lRaiding'
+        name: '&c&lRaiding'
         slot: 3
         enable: true
       Food:
         id: BREAD
-        name: '&b&lFood'
+        name: '&c&lFood'
         slot: 5
         enable: true
       Specialty:
         id: 52
-        name: '&b&lSpecialty'
+        name: '&c&lSpecialty'
         slot: 6
         enable: true
       Ores:
         id: DIAMOND_ORE
-        name: '&b&lOres'
+        name: '&c&lOres'
         slot: 7
         enable: true
   equipment-inventory:
@@ -104,7 +104,7 @@ messages:
   - '&c&n{player}&c has never joined this server before!'
   item-filter-usage:
   - ''
-  - '&b&lItem Filter Commands'
+  - '&c&lItem Filter Commands'
   - '&f/filter toggle'
   - '&7Toggle item pickup filter.'
   - ''

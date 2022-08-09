@@ -23,7 +23,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.scheduler.BukkitRunnable;
 
-public class GlobalListener
+public class FilterListener
         implements Listener {
 
     @EventHandler
@@ -138,11 +138,7 @@ public class GlobalListener
         e.getPlayer().chat("/filters toggle");
     }
 
-    @EventHandler
-    public void onJoin(PlayerJoinEvent paramPlayerJoinEvent) {
-        //Player localPlayer = paramPlayerJoinEvent.getPlayer();
-        //Core.getFilterHandler().load(localPlayer.getUniqueId());
-    }
+
 
     @EventHandler
     public void onItemPickup(PlayerPickupItemEvent paramPlayerPickupItemEvent) {

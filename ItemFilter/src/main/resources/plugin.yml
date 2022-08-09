@@ -1,8 +1,5 @@
-name: CrankedFilter
+name: CrankedItemFilter
 main: net.crankedpvp.itemfilter.ItemFilterPlugin
 version: 1.0
 depend: [CrankedUtils, StorageUtil]
 commands:
-  filter:
-    aliases: [filters, filter, ft]
-    description: 'Filter which dropped items should be picked up'
