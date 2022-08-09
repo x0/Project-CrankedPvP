@@ -5,10 +5,7 @@ import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.crankedcore.commands.*;
 import net.crankedpvp.crankedcore.data.CrankedUserManager;
 import net.crankedpvp.crankedcore.language.LanguageHandler;
-import net.crankedpvp.crankedcore.listeners.AntiBoatListener;
-import net.crankedpvp.crankedcore.listeners.AntiBookEnchantListener;
-import net.crankedpvp.crankedcore.listeners.AntiMinecartListener;
-import net.crankedpvp.crankedcore.listeners.ChatListener;
+import net.crankedpvp.crankedcore.listeners.*;
 import net.crankedpvp.crankedcore.managers.StaffChatManager;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.milkbowl.vault.economy.Economy;
@@ -50,7 +47,25 @@ public class CrankedCore extends JavaPlugin {
     }
 
     private void registerListeners() {
-        PluginUtils.registerListeners(this, new ChatListener(this), new AntiBoatListener(), new AntiMinecartListener(), new AntiBookEnchantListener());
+        PluginUtils.registerListeners(this
+                , new ChatListener(this)
+                , new AntiBoatListener()
+                , new AntiMinecartListener()
+                , new AntiBookEnchantListener()
+                , new AlwaysSunnyListener()
+                , new AntiBedListener()
+                , new AntiBlockCraftListener()
+                , new AntiBlockGlitchListener()
+                , new AntiDroppedItemRemoveListener()
+                , new AntiDrownListener()
+                , new AntiFallDamageListener()
+                , new AntiHopperListener()
+                , new AntiMinecartListener()
+                , new AntiSlimeSplitListener()
+                , new AntiVillagerTradeListener()
+                , new NoHungerListener()
+
+        );
 
     }
 

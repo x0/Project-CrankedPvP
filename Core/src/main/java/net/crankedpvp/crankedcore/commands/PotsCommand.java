@@ -35,7 +35,7 @@ public class PotsCommand extends CommandBase {
             if(itemStack == null || itemStack.getType() == Material.AIR) amount++;
         }
 
-        double cost = (amount * 55);
+        double cost = (amount * 75);
         if(plugin.getEconomy().has(player, cost)) {
             plugin.getEconomy().withdrawPlayer(player, cost);
             for(int i = 0; i < amount; i++) {

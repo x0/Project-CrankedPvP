@@ -80,25 +80,5 @@ public class AntiMinecartListener implements Listener {
             event.getPlayer().sendMessage(ChatColor.RED + "You " + ChatColor.UNDERLINE + "cannot" + ChatColor.RESET + "" + ChatColor.RED + " pickup minecarts or rails.");
         }
     }
-
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void onPrepareCraft(PrepareItemCraftEvent event) {
-        ItemStack block = event.getRecipe().getResult();
-        if (block != null && (block.getType() == Material.MINECART || block.getType() == Material.POWERED_MINECART || block.getType() == Material.POWERED_RAIL || block.getType() == Material.RAILS || block.getType() == Material.DETECTOR_RAIL)) {
-            event.getInventory().setResult(null);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void onCraft(CraftItemEvent event) {
-        ItemStack block = event.getRecipe().getResult();
-        if (block != null && (block.getType() == Material.MINECART || block.getType() == Material.POWERED_MINECART || block.getType() == Material.POWERED_RAIL || block.getType() == Material.RAILS || block.getType() == Material.DETECTOR_RAIL)) {
-            event.getInventory().setResult(null);
-            event.setCancelled(true);
-            event.setCurrentItem(null);
-            ((Player) event.getWhoClicked()).updateInventory();
-            event.getWhoClicked().sendMessage(ChatColor.RED + "You " + ChatColor.UNDERLINE + "cannot" + ChatColor.RESET + "" + ChatColor.RED + " craft minecarts or rails.");
-        }
-    }
 }
 
