@@ -8,7 +8,6 @@ import org.bukkit.entity.Player;
 
 import java.util.Collection;
 import java.util.List;
-import java.util.Map;
 
 public abstract class FactionHandler {
     public abstract void initHandler() throws NoSuchMethodException;

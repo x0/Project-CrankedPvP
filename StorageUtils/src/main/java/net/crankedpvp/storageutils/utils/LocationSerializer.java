@@ -13,8 +13,11 @@ import java.lang.reflect.Type;
 
 public class LocationSerializer implements JsonSerializer<Location> {
 
-    public static String serialize(Location location) throws IOException {
-        return net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializer.serialize(location);
+    public static String serialize(Location obj) {
+        if (obj == null) {
+            return "";
+        }
+        return obj.getWorld().getName() + ":" + obj.getBlockX() + ":" + obj.getBlockY() + ":" + obj.getBlockZ();
     }
 
     @SneakyThrows

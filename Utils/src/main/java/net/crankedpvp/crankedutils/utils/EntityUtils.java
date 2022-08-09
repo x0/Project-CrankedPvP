@@ -1,11 +1,7 @@
 package net.crankedpvp.crankedutils.utils;
 
-import com.google.common.collect.Lists;
-import org.bukkit.Bukkit;
-import org.bukkit.World;
-import org.bukkit.entity.*;
-
-import java.util.List;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.LivingEntity;
 
 
 public class EntityUtils {

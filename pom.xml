@@ -38,6 +38,7 @@
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <particle-api-version>1.7</particle-api-version>
         <item-nbt-api-plugin-version>2.9.2</item-nbt-api-plugin-version>
@@ -128,6 +129,11 @@
             </dependency>
             <dependency>
                 <artifactId>Utils</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <artifactId>Core</artifactId>
                 <groupId>net.crankedpvp</groupId>
                 <version>${project.version}</version>
             </dependency>
