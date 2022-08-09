@@ -4,14 +4,15 @@ package net.crankedpvp.spawners.listeners;
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
 
-import net.crankedpvp.collectors.collector.Collector;
-import net.crankedpvp.collectors.collector.CollectorManager;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EntityUtils;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.configs.DeleteSpawner;
 import net.crankedpvp.spawners.data.spawners.SpawnerData;
+import net.crankedpvp.spawners.events.SpawnerBreakEvent;
+import net.crankedpvp.spawners.events.SpawnerPlaceEvent;
 import net.crankedpvp.spawners.items.ItemSpawner;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -60,11 +61,16 @@ public class SpawnerBreakListener implements Listener {
                     }
                     data.setSpawnerAmount(0);
                     DeleteSpawner.delete(location);
-                    if (CollectorManager.DELEGATE.isCollectorContained(block.getLocation())) {
+
+                    SpawnerBreakEvent spawnerBreakEvent = new SpawnerBreakEvent(block.getLocation());
+                    Bukkit.getPluginManager().callEvent(spawnerBreakEvent);
+
+
+/*                    if (CollectorManager.DELEGATE.isCollectorContained(block.getLocation())) {
                         net.crankedpvp.collectors.collector.Collector collector = CollectorManager.DELEGATE.getCollector(block.getLocation());
                         collector.clearSpawners();
                         collector.scanSpawners(collector.getLocation());
-                    }
+                    }*/
                 }
             }
         }
@@ -85,11 +91,15 @@ public class SpawnerBreakListener implements Listener {
                 DeleteSpawner.delete(block.getLocation());
                 block.setType(Material.AIR);
                 event.setCancelled(true);
-                if (CollectorManager.DELEGATE.isCollectorContained(event.getBlock().getLocation())) {
+
+                SpawnerBreakEvent spawnerBreakEvent = new SpawnerBreakEvent(block.getLocation());
+                Bukkit.getPluginManager().callEvent(spawnerBreakEvent);
+
+/*                if (CollectorManager.DELEGATE.isCollectorContained(event.getBlock().getLocation())) {
                     Collector collector = CollectorManager.DELEGATE.getCollector(event.getBlock().getLocation());
                     collector.clearSpawners();
                     collector.scanSpawners(collector.getLocation());
-                }
+                }*/
                 FPlayer fPlayer = FPlayers.getInstance().getByPlayer(event.getPlayer());
 /*                if (!fPlayer.getFaction().isWilderness()) {
                     FactionsLogsAPI.log(fPlayer.getFaction().getId(), new SpawnerBreak(amount, event.getBlock().getLocation(), type, fPlayer.getPlayer().getUniqueId()));

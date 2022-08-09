@@ -10,6 +10,7 @@ import net.crankedpvp.collectors.listeners.collectorlisteners.BlockBreakListener
 import net.crankedpvp.collectors.listeners.collectorlisteners.BlockPlaceListener;
 import net.crankedpvp.collectors.listeners.collectorlisteners.PlayerInteractListener;
 import net.crankedpvp.collectors.listeners.collectorlisteners.StackedMobDeathListener;
+import net.crankedpvp.collectors.listeners.spawnerlisteners.SpawnerEvents;
 import net.crankedpvp.collectors.tasks.CollectorWorthUpdateTask;
 import net.crankedpvp.collectors.utils.SpawnerUtil;
 import net.crankedpvp.collectors.utils.config.ConfigManager;
@@ -67,6 +68,7 @@ public class CollectorsPlugin extends JavaPlugin {
         //pm.registerEvents(new SpawnerBlockBreakListener(), this);
         //pm.registerEvents(new SpawnerExplodeListener(), this);
         pm.registerEvents(new StackedMobDeathListener(this), this);
+        pm.registerEvents(new SpawnerEvents(), this);
     }
 
     private void registerCommands() {

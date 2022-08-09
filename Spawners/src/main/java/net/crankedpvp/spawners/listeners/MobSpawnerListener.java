@@ -3,11 +3,11 @@ package net.crankedpvp.spawners.listeners;
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.EntityUtils;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.configs.MakeSpawner;
 import net.crankedpvp.spawners.data.spawners.SpawnerData;
+import net.crankedpvp.spawners.events.SpawnerPlaceEvent;
 import net.crankedpvp.spawners.items.ItemSpawner;
 import net.crankedpvp.spawners.struct.spawners.SpawnerManager;
 import net.crankedpvp.spawners.utils.ConfigManager;
@@ -28,8 +28,6 @@ import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
-
-import java.util.stream.Collector;
 
 public class MobSpawnerListener implements Listener {
 
@@ -80,7 +78,7 @@ public class MobSpawnerListener implements Listener {
             return;
         }
 
-        if (AstroSpawners.coolDownSpawnerPlace.contains(event.getPlayer())) {
+        if (SpawnerPlugin.coolDownSpawnerPlace.contains(event.getPlayer())) {
             event.getPlayer().sendMessage(CC.translate("&c&l(!)&c Please be patient, you are still on spawner place cooldown."));
             event.setCancelled(true);
             return;
@@ -97,9 +95,9 @@ public class MobSpawnerListener implements Listener {
         int spawnersLeft = amount - math;
         event.getPlayer().sendMessage(CC.translate("&a&l+ &a&n" + amount + "&a " + EntityUtils.getEntityName(type) + " Spawner(s) &7[" + amount + " Total]"));
 
-        AstroSpawners.coolDownSpawnerPlace.add(event.getPlayer());
+        SpawnerPlugin.coolDownSpawnerPlace.add(event.getPlayer());
         Bukkit.getScheduler().runTaskLaterAsynchronously(plugin, () -> {
-            AstroSpawners.coolDownSpawnerPlace.remove(event.getPlayer());
+            SpawnerPlugin.coolDownSpawnerPlace.remove(event.getPlayer());
         }, 20L);
         Bukkit.getScheduler().runTask(plugin,
                 (Runnable) new BukkitRunnable() {
@@ -116,20 +114,22 @@ public class MobSpawnerListener implements Listener {
             public void run() {
                 location.getBlock().setType(Material.MOB_SPAWNER);
                 ((CreatureSpawner) location.getBlock().getState()).setSpawnedType(type);
-                if (CollectorManager.DELEGATE.isCollectorContained(event.getBlock().getLocation())) {
+                SpawnerPlaceEvent spawnerPlaceEvent = new SpawnerPlaceEvent(location);
+                Bukkit.getPluginManager().callEvent(spawnerPlaceEvent);
+/*                if (CollectorManager.DELEGATE.isCollectorContained(event.getBlock().getLocation())) {
                     Collector collector = CollectorManager.DELEGATE.getCollector(event.getBlock().getLocation());
                     collector.clearSpawners();
                     collector.scanSpawners(collector.getLocation());
-                }
+                }*/
             }
 
         }, 1);
         event.setCancelled(true);
 
         FPlayer fPlayer = FPlayers.getInstance().getByPlayer(event.getPlayer());
-        if (!fPlayer.getFaction().isWilderness()) {
+/*        if (!fPlayer.getFaction().isWilderness()) {
             FactionsLogsAPI.log(fPlayer.getFaction().getId(), new SpawnerPlace(amount, location, type, fPlayer.getPlayer().getUniqueId()));
-        }
+        }*/
         event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.NOTE_PLING, 10f, 10f);
 
     }
@@ -149,7 +149,7 @@ public class MobSpawnerListener implements Listener {
                         return;
                     }
 
-                    if (AstroSpawners.coolDownSpawnerPlace.contains(event.getPlayer())) {
+                    if (SpawnerPlugin.coolDownSpawnerPlace.contains(event.getPlayer())) {
                         event.getPlayer().sendMessage(CC.translate("&c&l(!)&c Please be patient, you are still on spawner place cooldown."));
                         event.setCancelled(true);
                         return;
@@ -161,15 +161,15 @@ public class MobSpawnerListener implements Listener {
                     //CHANGED
                     event.setCancelled(true);
                     Player player = event.getPlayer();
-                    AstroSpawners.coolDownSpawnerPlace.add(event.getPlayer());
+                    SpawnerPlugin.coolDownSpawnerPlace.add(event.getPlayer());
                     Bukkit.getScheduler().runTaskLaterAsynchronously(this.plugin, () -> {
-                        AstroSpawners.coolDownSpawnerPlace.remove(event.getPlayer());
+                        SpawnerPlugin.coolDownSpawnerPlace.remove(event.getPlayer());
                     }, 20L);
                     Bukkit.getScheduler().runTask(this.plugin,
                             (Runnable) new BukkitRunnable() {
                                 @Override
                                 public void run() {
-                                    SpawnerData found = this.plugin.getSpawnersMap().get(event.getBlockAgainst().getLocation());
+                                    SpawnerData found = plugin.getSpawnersMap().get(event.getBlockAgainst().getLocation());
                                     if (found != null) {
                                         if (found.getSpawnerAmount() >= ItemSpawner.getSpawnerLimit()) {
                                             player.sendMessage(CC.RedB + "(!) " + CC.Red + "You can not have more than "
@@ -203,15 +203,17 @@ public class MobSpawnerListener implements Listener {
                                         MakeSpawner.newFileItem(event.getBlockAgainst().getLocation(), found.getEntityType(), found.getSpawnerAmount());
                                         player.sendMessage(CC.translate("&a&l+ &a&n" + amount + "&a " + EntityUtils.getEntityName(type) + " Spawner(s) &7[" + found.getSpawnerAmount() + " Total]"));
                                         player.playSound(player.getLocation(), Sound.NOTE_PLING, 10f, 10f);
-                                        if (CollectorManager.DELEGATE.isCollectorContained(event.getBlock().getLocation())) {
+                                        SpawnerPlaceEvent spawnerPlaceEvent = new SpawnerPlaceEvent(block.getLocation());
+                                        Bukkit.getPluginManager().callEvent(spawnerPlaceEvent);
+                                        /*if (CollectorManager.DELEGATE.isCollectorContained(event.getBlock().getLocation())) {
                                             Collector collector = CollectorManager.DELEGATE.getCollector(event.getBlock().getLocation());
                                             collector.clearSpawners();
                                             collector.scanSpawners(collector.getLocation());
-                                        }
+                                        }*/
                                         FPlayer fPlayer = FPlayers.getInstance().getByPlayer(event.getPlayer());
-                                        if (!fPlayer.getFaction().isWilderness()) {
+/*                                        if (!fPlayer.getFaction().isWilderness()) {
                                             FactionsLogsAPI.log(fPlayer.getFaction().getId(), new SpawnerPlace(amount, event.getBlockAgainst().getLocation(), type, fPlayer.getPlayer().getUniqueId()));
-                                        }
+                                        }*/
                                         player.setItemInHand(
                                                 spawnersLeft <= 0 ? null : ItemSpawner.getItem(type, spawnersLeft));
                                     } else {

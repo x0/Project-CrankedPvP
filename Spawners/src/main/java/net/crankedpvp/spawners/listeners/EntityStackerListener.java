@@ -30,7 +30,6 @@ public class EntityStackerListener implements Listener {
 
 
     private final MobStackerUtils mobStackerUtils;
-    private final PlayerDataManager manager;
     private final SpawnerPlugin plugin;
 /*    private final ItemStack astroKey = CrateKeyItem.getItem(CrateType.ASTRO);
     private final ItemStack legKey = CrateKeyItem.getItem(CrateType.LEGENDARY);
@@ -43,7 +42,6 @@ public class EntityStackerListener implements Listener {
     public EntityStackerListener(SpawnerPlugin plugin) {
         this.plugin = plugin;
         this.mobStackerUtils = plugin.getMobStackerUtils();
-        this.manager = plugin.getManager();
         this.blazeCooldown = new HashMap<>();
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(SpawnerPlugin.getInstance(), this.blazeCooldown::clear, 10, 5 * 20 * 60);
         this.playerMoneyMap = new HashMap<>();
@@ -204,7 +202,7 @@ public class EntityStackerListener implements Listener {
     }
 
     public void blazeLoot(Player p) {
-        double legKeyChance = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("legKeyChancePercent") * 0.01; //0.01
+        /*double legKeyChance = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("legKeyChancePercent") * 0.01; //0.01
         double astroKeyChance = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("astroKeyChancePercent") * 0.01; //0.125
         double godlyKeyChance = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("godlyKeyChancePercent") * 0.01; //0.001
 
@@ -227,7 +225,7 @@ public class EntityStackerListener implements Listener {
                 }
             } catch (IllegalArgumentException ignored) {
             }
-        }
+        }*/
     }
 
     public void attemptGiveMoney(Player player) {

@@ -20,10 +20,10 @@ import java.util.UUID;
 
 public class MobStackerUtils {
 
-    HashMap<UUID, Integer> mobMap = new HashMap<>();
+    private final HashMap<UUID, Integer> mobMap;
 
     public MobStackerUtils() {
-
+        this.mobMap = new HashMap<>();
     }
 
     public static void onDisable() {
@@ -110,9 +110,9 @@ public class MobStackerUtils {
         if (deathEffect) {
             entity = (LivingEntity) entity.getWorld().spawnEntity(entity.getLocation(), entity.getType());
         }
-        entity.setMetadata("stacked_mob", new FixedMetadataValue(AstroSpawners.getInstance(), amount));
-        //entity.setMetadata("fromMobSpawner", new FixedMetadataValue(AstroSpawners.getInstance(), null));
-        //entity.setMetadata("no_attack", new FixedMetadataValue(AstroSpawners.getInstance(), null));
+        entity.setMetadata("stacked_mob", new FixedMetadataValue(SpawnerPlugin.getInstance(), amount));
+        //entity.setMetadata("fromMobSpawner", new FixedMetadataValue(SpawnerPlugin.getInstance(), null));
+        //entity.setMetadata("no_attack", new FixedMetadataValue(SpawnerPlugin.getInstance(), null));
         entity.setCustomName(CC.Green + EntityUtils.getEntityName(entity.getType()) + " " + CC.Gray + "[" + CC.White + "x " + CC.Underline+ amount+ CC.Gray + "]");
     }
 

@@ -40,10 +40,5 @@
             <groupId>com.massivecraft</groupId>
             <artifactId>Factions</artifactId>
         </dependency>
-        <dependency>
-            <groupId>net.crankedpvp</groupId>
-            <artifactId>Collectors</artifactId>
-            <version>1.0</version>
-        </dependency>
     </dependencies>
 </project>
