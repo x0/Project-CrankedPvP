@@ -137,6 +137,10 @@ public final class ArmorEquipEvent extends PlayerEvent implements Cancellable{
 		 * When you die causing all armor to unequip
 		 */
 		DEATH,
+		/**
+		 * When you right click an armor piece in the hotbar without the inventory open to equip and the player already has that piece equipped.
+		 */
+		HOTBAR_ARMOR_SWITCH
 		;
 	}
 }

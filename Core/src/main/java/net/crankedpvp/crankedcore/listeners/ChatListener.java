@@ -142,7 +142,6 @@ public class ChatListener extends CurrentCooldown implements Listener {
 
             ChatColor chatcolor = crankedUserManager.getCrankedUser(player.getUniqueId()).getChatColor();
 
-
             clickable.add("&8 » ");
 
 

@@ -5,8 +5,11 @@ import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.crankedcore.commands.*;
 import net.crankedpvp.crankedcore.data.CrankedUserManager;
 import net.crankedpvp.crankedcore.language.LanguageHandler;
+import net.crankedpvp.crankedcore.listeners.AntiBoatPatchListener;
+import net.crankedpvp.crankedcore.listeners.AntiMinecartPatchListener;
 import net.crankedpvp.crankedcore.listeners.ChatListener;
 import net.crankedpvp.crankedcore.managers.StaffChatManager;
+import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.RegisteredServiceProvider;
@@ -46,7 +49,7 @@ public class CrankedCore extends JavaPlugin {
     }
 
     private void registerListeners() {
-        //this.getServer().getPluginManager().registerEvents(new ChatListener(this), this);
+        PluginUtils.registerListeners(this, new ChatListener(this), new AntiBoatPatchListener(), new AntiMinecartPatchListener());
 
     }
 
