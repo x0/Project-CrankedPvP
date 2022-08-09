@@ -13,17 +13,16 @@ import java.util.Map;
 import java.util.Random;
 
 public class StackedMobDeathEvent extends Event implements Cancellable {
-    private static final HandlerList handlers;
+
     private boolean cancel;
     private final Entity entity;
     private final Entity damager;
-    private final Map<EntityType, ItemStack> drops;
 
-    public StackedMobDeathEvent(Entity entity, Entity damager) {
-        this.entity = entity;
-        this.damager = damager;
+    private static final HandlerList handlers;
+    private static final Map<EntityType, ItemStack> drops = new EnumMap<>(EntityType.class);
+
+    static {
         Random random = new Random();
-        drops = new EnumMap<>(EntityType.class);
         drops.put(EntityType.VILLAGER, new ItemStack(Material.EMERALD, random.nextInt((3 - 1)+1) + 1));
         drops.put(EntityType.CREEPER, new ItemStack(Material.TNT, 1));
         drops.put(EntityType.WITCH, new ItemStack(Material.DIAMOND,random.nextInt((3 - 1)+1) + 1));
@@ -32,6 +31,11 @@ public class StackedMobDeathEvent extends Event implements Cancellable {
         drops.put(EntityType.SKELETON, new ItemStack(Material.BONE));
         drops.put(EntityType.ZOMBIE, new ItemStack(Material.ROTTEN_FLESH));
         drops.put(EntityType.BLAZE, new ItemStack(Material.BLAZE_ROD, 1));
+    }
+
+    public StackedMobDeathEvent(Entity entity, Entity damager) {
+        this.entity = entity;
+        this.damager = damager;
     }
 
     public static HandlerList getHandlerList() {

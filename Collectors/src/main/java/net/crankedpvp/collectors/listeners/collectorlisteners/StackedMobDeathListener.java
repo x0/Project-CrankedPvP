@@ -20,7 +20,7 @@ public class StackedMobDeathListener implements Listener {
 /*        Entity entity = e.getEntity();
         if (!(entity instanceof LivingEntity)) return;
         if (entity instanceof Blaze) return;
-        int stackSize = AstroSpawners.getInstance().getMobStackerUtils().getStackSize(entity);
+        int stackSize = SpawnerPlugin.getInstance().getMobStackerUtils().getStackSize(entity);
         if (!(e.getDamager() instanceof Player)) {
             Location location = entity.getLocation();
             if (!CollectorManager.DELEGATE.isCollectorContained(location)) return;
@@ -31,7 +31,7 @@ public class StackedMobDeathListener implements Listener {
             if (collector.getTotalMobDropAmount() + (stackSize*4) >= Integer.MAX_VALUE) return;
 
             collector.incrementAmount(itemStack.getType(), stackSize);
-            AstroSpawners.getInstance().getMobStackerUtils().removeStackedMob(entity);
+            SpawnerPlugin.getInstance().getMobStackerUtils().removeStackedMob(entity);
         }
     }
 
@@ -71,14 +71,14 @@ public class StackedMobDeathListener implements Listener {
         Entity entity = e.getEntity();
         if (!(e.getDamager() instanceof Player)) {
             Location location = entity.getLocation();
-            int amount = AstroSpawners.getInstance().getMobStackerUtils().getStackSize(entity);
+            int amount = SpawnerPlugin.getInstance().getMobStackerUtils().getStackSize(entity);
             if (!CollectorManager.DELEGATE.isCollectorContained(location)) return;
             Collector collector = CollectorManager.DELEGATE.getCollector(location);
             ItemStack itemStack = e.getDrops(entity.getType());
             itemStack.setAmount(itemStack.getAmount()*4);
             if (itemStack == null) return;
             collector.incrementAmount(itemStack.getType(), amount * 200);
-            AstroSpawners.getInstance().getMobStackerUtils().removeStackedMob(entity);
+            SpawnerPlugin.getInstance().getMobStackerUtils().removeStackedMob(entity);
 
         }
 
@@ -97,7 +97,7 @@ public class StackedMobDeathListener implements Listener {
 
         if (!(e.getEntity() instanceof Creature)) return;
 
-        //if (!AstroSpawners.getInstance().getMobStackerUtils().isStackedMob(e.getEntity())) return;
+        //if (!SpawnerPlugin.getInstance().getMobStackerUtils().isStackedMob(e.getEntity())) return;
         final StackedMobDeathEvent stackedMobDeathEvent = new StackedMobDeathEvent(e.getEntity(), null);
         Bukkit.getPluginManager().callEvent(stackedMobDeathEvent);
         e.setCancelled(true);

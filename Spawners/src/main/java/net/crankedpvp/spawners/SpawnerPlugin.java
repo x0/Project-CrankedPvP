@@ -1,21 +1,23 @@
 package net.crankedpvp.spawners;
 
 import lombok.Getter;
-import net.crankedpvp.crankedutils.utils.EntityUtils;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.spawners.configs.LoadSpawner;
 import net.crankedpvp.spawners.data.spawners.SpawnerData;
+import net.crankedpvp.spawners.language.LanguageHandler;
 import net.crankedpvp.spawners.listeners.*;
 import net.crankedpvp.spawners.struct.ftop.FactionsTopManager;
-import net.crankedpvp.spawners.language.LanguageHandler;
 import net.crankedpvp.spawners.struct.ftop.RecalculationTask;
 import net.crankedpvp.spawners.utils.ConfigManager;
+import net.crankedpvp.spawners.utils.MobStackerUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.plugin.Plugin;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Getter
@@ -24,15 +26,21 @@ public class SpawnerPlugin extends JavaPlugin {
     @Getter
     private static SpawnerPlugin instance;
 
+    @Getter
+    public static List<Player> coolDownSpawnerPlace = new ArrayList<>();
+
     private LanguageHandler languagehandler;
     private ConfigManager configManager;
     private FactionsTopManager factionsTopManager;
     private Map<Location, SpawnerData> spawnersMap;
+    private MobStackerUtils mobStackerUtils;
 
     @Override
     public void onEnable() {
         instance = this;
         this.spawnersMap = new HashMap<>();
+
+        this.mobStackerUtils = new MobStackerUtils();
 
         this.languagehandler = new LanguageHandler(this);
         this.languagehandler.load();
