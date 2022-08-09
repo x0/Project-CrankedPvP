@@ -1,0 +1,2206 @@
+shops:
+  PotionShop:
+    name: "&7Shop Items (Potion Shop)"
+    items:
+      1:
+        type: command
+        item:
+          material: POTION
+          quantity: 1
+          name: "&a&lRegeneration Potion II (0:22)"
+          damage: 8225
+        commands:
+          - "give %player% 373:8225 1"
+        buyPrice: 120
+        slot: 11
+      2:
+        type: command
+        item:
+          material: POTION
+          quantity: 1
+          name: "&a&lRegeneration Splash II (0:16)"
+          damage: 16417
+        commands:
+          - "give %player% 373:16417 1"
+        buyPrice: 145
+        slot: 12
+      3:
+        type: command
+        item:
+          material: POTION
+          quantity: 1
+          name: "&a&lSwiftness Potion II (1:30)"
+          damage: 8226
+        commands:
+          - "give %player% 373:8226 1"
+        buyPrice: 30
+        slot: 13
+      4:
+        type: command
+        item:
+          material: POTION
+          quantity: 1
+          name: "&a&lSwiftness Splash II (1:07)"
+          damage: 16418
+        commands:
+          - "give %player% 373:16418 1"
+        buyPrice: 55
+        slot: 14
+      5:
+        type: command
+        item:
+          material: POTION
+          quantity: 1
+          name: "&a&lWater Breathing Potion (8:00)"
+          damage: 8269
+        commands:
+          - "give %player% 373:8269 1"
+        buyPrice: 225
+        slot: 15
+      6:
+        type: command
+        item:
+          material: POTION
+          quantity: 1
+          name: "&a&lStrength Splash II (1:07)"
+          damage: 16425
+        commands:
+          - "give %player% 373:16425 1"
+        buyPrice: 110
+        slot: 30
+      7:
+        type: command
+        item:
+          material: POTION
+          quantity: 1
+          name: "&a&lStrength Potion II (1:30)"
+          damage: 8233
+        commands:
+          - "give %player% 373:8233 1"
+        buyPrice: 85
+        slot: 31
+      8:
+        type: command
+        item:
+          material: POTION
+          quantity: 1
+          name: "&a&lInstant Health II"
+          damage: 16421
+        commands:
+          - "give %player% 373:16421 1"
+        buyPrice: 75
+        slot: 22
+      9:
+        type: command
+        item:
+          material: POTION
+          quantity: 1
+          name: "&a&lFire Resistance Potion (8:00)"
+          damage: 8259
+        commands:
+          - "give %player% 373:8259 1"
+        buyPrice: 1000
+        slot: 32
+  RaidShop:
+    name: "&7Shop Items (Raid Shop)"
+    items:
+      1:
+        type: item
+        item:
+          material: REDSTONE
+          quantity: 1
+        buyPrice: 125
+        sellPrice: 0.23
+        slot: 0
+      2:
+        type: item
+        item:
+          material: PISTON_STICKY_BASE
+          quantity: 1
+        buyPrice: 1750
+        sellPrice: 50
+        slot: 1
+      3:
+        type: item
+        item:
+          material: PISTON_BASE
+          quantity: 1
+        buyPrice: 900
+        sellPrice: 25
+        slot: 2
+      4:
+        type: item
+        item:
+          material: STONE
+          quantity: 1
+        buyPrice: 5.47
+        sellPrice: 1.48
+        slot: 3
+      5:
+        type: item
+        item:
+          material: GLOWSTONE
+          quantity: 1
+        buyPrice: 7.03
+        sellPrice: 2.50
+        slot: 4
+      6:
+        type: item
+        item:
+          material: SAND
+          quantity: 1
+        buyPrice: 3.05
+        sellPrice: 0.05
+        slot: 5
+      7:
+        type: item
+        item:
+          material: ICE
+          quantity: 1
+        buyPrice: 250
+        sellPrice: 0.50
+        slot: 6
+      8:
+        type: item
+        item:
+          material: WEB
+          quantity: 1
+        buyPrice: 40
+        sellPrice: 0.20
+        slot: 7
+      9:
+        type: item
+        item:
+          material: SPONGE
+          quantity: 1
+        buyPrice: 8000
+        sellPrice: 100
+        slot: 8
+      10:
+        type: item
+        item:
+          material: QUARTZ
+          quantity: 1
+        buyPrice: 3.05
+        sellPrice: 0.01
+        slot: 9
+      11:
+        type: item
+        item:
+          material: TNT
+          quantity: 1
+        buyPrice: 360
+        sellPrice: 8.12
+        slot: 10
+      12:
+        type: item
+        item:
+          material: GLASS
+          quantity: 1
+        buyPrice: 4.06
+        sellPrice: 1.27
+        slot: 11
+      13:
+        type: item
+        item:
+          material: WATER_BUCKET
+          quantity: 1
+        buyPrice: 1250
+        sellPrice: 50
+        slot: 12
+      14:
+        type: item
+        item:
+          material: LAVA_BUCKET
+          quantity: 16
+        buyPrice: 1750
+        sellPrice: 1
+        slot: 13
+      15:
+        type: item
+        item:
+          material: STEP
+          quantity: 1
+        buyPrice: 80.86
+        sellPrice: 12.28
+        slot: 14
+      16:
+        type: item
+        item:
+          material: REDSTONE_TORCH_ON
+          quantity: 1
+        buyPrice: 25
+        sellPrice: 5
+        slot: 15
+      17:
+        type: item
+        item:
+          material: REDSTONE_COMPARATOR
+          quantity: 1
+        buyPrice: 150
+        sellPrice: 25
+        slot: 16
+      18:
+        type: item
+        item:
+          material: DIODE
+          quantity: 1
+        buyPrice: 250
+        sellPrice: 10
+        slot: 17
+      19:
+        type: item
+        item:
+          material: DISPENSER
+          quantity: 1
+        buyPrice: 2000
+        sellPrice: 100
+        slot: 18
+      20:
+        type: item
+        item:
+          material: DROPPER
+          quantity: 1
+        buyPrice: 100
+        sellPrice: 25
+        slot: 19
+      21:
+        type: item
+        item:
+          material: LADDER
+          quantity: 1
+        buyPrice: 10
+        sellPrice: 0.50
+        slot: 20
+      22:
+        type: item
+        item:
+          material: MONSTER_EGG
+          quantity: 1
+          damage: 50
+        buyPrice: 800000
+        sellPrice: 25000
+        slot: 21
+      23:
+        type: item
+        item:
+          material: STONE_BUTTON
+          quantity: 1
+        buyPrice: 5.50
+        sellPrice: 0.20
+        slot: 22
+      24:
+        type: item
+        item:
+          material: LEVER
+          quantity: 1
+        buyPrice: 20
+        sellPrice: 0.50
+        slot: 23
+  Spawnershop:
+    name: "&7Shop Items (Spawner Shop)"
+    items:
+      1:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lIron Golem &fSpawner"
+          mob: VILLAGERGOLEM
+          quantity: 1
+        buyPrice: 8000000
+        sellPrice: -1
+        slot: 0
+      2:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lBlaze &fSpawner"
+          mob: BLAZE
+          quantity: 1
+        buyPrice: 2800000
+        sellPrice: -1
+        slot: 1
+      3:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lCreeper &fSpawner"
+          mob: CREEPER
+          quantity: 1
+        buyPrice: 2750000
+        sellPrice: -1
+        slot: 2
+      4:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lEnderman &fSpawner"
+          mob: ENDERMAN
+          quantity: 1
+        buyPrice: 1800000
+        sellPrice: -1
+        slot: 3
+      5:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lGhast &fSpawner"
+          mob: GHAST
+          quantity: 1
+        buyPrice: 30000000
+        sellPrice: -1
+        slot: 4
+      6:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lSlime &fSpawner"
+          mob: SLIME
+          quantity: 1
+        buyPrice: 3000000
+        sellPrice: -1
+        slot: 5
+      7:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lCave Spider &fSpawner"
+          mob: CAVESPIDER
+          quantity: 1
+        buyPrice: 1750000
+        sellPrice: -1
+        slot: 6
+      8:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lSpider &fSpawner"
+          mob: SPIDER
+          quantity: 1
+        buyPrice: 1750000
+        sellPrice: -1
+        slot: 7
+      9:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lSkeleton &fSpawner"
+          mob: SKELETON
+          quantity: 1
+        buyPrice: 3500000
+        sellPrice: -1
+        slot: 8
+      10:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lZombie &fSpawner"
+          mob: ZOMBIE
+          quantity: 1
+        buyPrice: 2500000
+        sellPrice: -1
+        slot: 9
+      11:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lCow &fSpawner"
+          mob: COW
+          quantity: 1
+        buyPrice: 1250000
+        sellPrice: -1
+        slot: 10
+      12:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lSheep &fSpawner"
+          mob: SHEEP
+          quantity: 1
+        buyPrice: 200000
+        sellPrice: -1
+        slot: 11
+      13:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lChicken &fSpawner"
+          mob: CHICKEN
+          quantity: 1
+        buyPrice: 250000
+        sellPrice: -1
+        slot: 12
+      14:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lPig &fSpawner"
+          mob: PIG
+          quantity: 1
+        buyPrice: 250000
+        sellPrice: -1
+        slot: 13
+      15:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lWitch &fSpawner"
+          mob: WITCH
+          quantity: 1
+        buyPrice: 40000000
+        sellPrice: -1
+        slot: 14
+      16:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lVillager &fSpawner"
+          mob: VILLAGER
+          quantity: 1
+        buyPrice: 24000000
+        sellPrice: -1
+        slot: 15
+      17:
+        type: item
+        item:
+          spawner: true
+          name: "&a&lSilver Fish &fSpawner"
+          mob: SILVERFISH
+          quantity: 1
+        buyPrice: 50000000
+        sellPrice: -1
+        slot: 16
+  Buildingshop:
+    name: "&7Shop Items (Building Shop)"
+    items:
+      1:
+        type: item
+        item:
+          material: GRASS
+          quantity: 1
+        buyPrice: 3
+        sellPrice: 0.69
+        slot: 0
+      2:
+        type: item
+        item:
+          material: LOG
+          quantity: 1
+        buyPrice: 8.12
+        sellPrice: 2.03
+        slot: 1
+      3:
+        type: item
+        item:
+          material: LOG
+          damage: 2
+          quantity: 1
+        buyPrice: 8.12
+        sellPrice: 2.03
+        slot: 2
+      4:
+        type: item
+        item:
+          material: LOG
+          damage: 3
+          quantity: 1
+        buyPrice: 8.12
+        sellPrice: 2.03
+        slot: 3
+      5:
+        type: item
+        item:
+          material: DIRT
+          quantity: 1
+        buyPrice: 3
+        sellPrice: 0.69
+        slot: 4
+      6:
+        type: item
+        item:
+          material: DIRT
+          damage: 2
+          quantity: 1
+        buyPrice: 10.94
+        sellPrice: 3.75
+        slot: 5
+      7:
+        type: item
+        item:
+          material: MYCEL
+          quantity: 1
+        buyPrice: 10.16
+        sellPrice: 3.33
+        slot: 6
+      8:
+        type: item
+        item:
+          material: STONE
+          quantity: 1
+        buyPrice: 5.47
+        sellPrice: 1.48
+        slot: 7
+      9:
+        type: item
+        item:
+          material: COBBLESTONE
+          quantity: 1
+        buyPrice: 4.06
+        sellPrice: 1.02
+        slot: 8
+      10:
+        type: item
+        item:
+          material: SMOOTH_BRICK
+          quantity: 1
+        buyPrice: 6.56
+        sellPrice: 1.23
+        slot: 9
+      11:
+        type: item
+        item:
+          material: SMOOTH_BRICK
+          damage: 1
+          quantity: 1
+        buyPrice: 6.56
+        sellPrice: 1.23
+        slot: 10
+      12:
+        type: item
+        item:
+          material: SMOOTH_BRICK
+          damage: 2
+          quantity: 1
+        buyPrice: 6.56
+        sellPrice: 1.23
+        slot: 11
+      13:
+        type: item
+        item:
+          material: SMOOTH_BRICK
+          damage: 3
+          quantity: 1
+        buyPrice: 6.56
+        sellPrice: 1.23
+        slot: 12
+      14:
+        type: item
+        item:
+          material: SANDSTONE
+          quantity: 1
+        buyPrice: 12.19
+        sellPrice: 2.98
+        slot: 13
+      15:
+        type: item
+        item:
+          material: SANDSTONE
+          damage: 1
+          quantity: 1
+        buyPrice: 12.19
+        sellPrice: 2.98
+        slot: 14
+      16:
+        type: item
+        item:
+          material: SANDSTONE
+          damage: 2
+          quantity: 1
+        buyPrice: 48.78
+        sellPrice: 10.76
+        slot: 15
+      17:
+        type: item
+        item:
+          material: QUARTZ_BLOCK
+          quantity: 1
+        buyPrice: 12.19
+        sellPrice: 1.78
+        slot: 16
+      18:
+        type: item
+        item:
+          material: QUARTZ_BLOCK
+          damage: 1
+          quantity: 1
+        buyPrice: 48.78
+        sellPrice: 10.76
+        slot: 17
+      19:
+        type: item
+        item:
+          material: QUARTZ_BLOCK
+          damage: 2
+          quantity: 1
+        buyPrice: 12.19
+        sellPrice: 1.78
+        slot: 18
+      20:
+        type: item
+        item:
+          material: NETHERRACK
+          damage: 2
+          quantity: 1
+        buyPrice: 2.34
+        sellPrice: 0.94
+        slot: 19
+      21:
+        type: item
+        item:
+          material: NETHER_BRICK
+          quantity: 1
+        buyPrice: 5.47
+        sellPrice: 1.28
+        slot: 20
+      22:
+        type: item
+        item:
+          material: GLOWSTONE
+          quantity: 1
+        buyPrice: 7.03
+        sellPrice: 2.50
+        slot: 21
+      23:
+        type: item
+        item:
+          material: SOUL_SAND
+          quantity: 1
+        buyPrice: 7.06
+        sellPrice: 1.28
+        slot: 22
+      24:
+        type: item
+        item:
+          material: ENDER_STONE
+          quantity: 1
+        buyPrice: 7.03
+        sellPrice: 1.18
+        slot: 23
+      25:
+        type: item
+        item:
+          material: SAND
+          quantity: 1
+        buyPrice: 3.05
+        sellPrice: 0.05
+        slot: 24
+      26:
+        type: item
+        item:
+          material: GRAVEL
+          quantity: 1
+        buyPrice: 3.52
+        sellPrice: 0.12
+        slot: 25
+      27:
+        type: item
+        item:
+          material: OBSIDIAN
+          quantity: 1
+        buyPrice: 14.84
+        sellPrice: 5.47
+        slot: 26
+      28:
+        type: item
+        item:
+          material: ICE
+          quantity: 1
+        buyPrice: 50
+        sellPrice: 0.50
+        slot: 27
+      29:
+        type: item
+        item:
+          material: PACKED_ICE
+          quantity: 1
+        buyPrice: 75
+        sellPrice: 0.75
+        slot: 28
+      30:
+        type: item
+        item:
+          material: SNOW_BLOCK
+          quantity: 1
+        buyPrice: 250
+        sellPrice: -1
+        slot: 29
+  Oreandgemshop:
+    name: "&7Shop Items (Ores and Gem Shop)"
+    items:
+      1:
+        type: item
+        item:
+          material: IRON_BLOCK
+          quantity: 1
+        buyPrice: 1170
+        sellPrice: 360
+        slot: 0
+      2:
+        type: item
+        item:
+          material: IRON_INGOT
+          quantity: 1
+        buyPrice: 130
+        sellPrice: 40
+        slot: 1
+      3:
+        type: item
+        item:
+          material: GOLD_INGOT
+          quantity: 1
+        buyPrice: 100
+        sellPrice: 50
+        slot: 2
+      4:
+        type: item
+        item:
+          material: COAL
+          quantity: 1
+        buyPrice: 9.06
+        sellPrice: 0.94
+        slot: 3
+      5:
+        type: item
+        item:
+          material: COAL_BLOCK
+          quantity: 1
+        buyPrice: 80
+        sellPrice: 8
+        slot: 4
+      6:
+        type: item
+        item:
+          material: GOLD_BLOCK
+          quantity: 1
+        buyPrice: 1850
+        sellPrice: 450
+        slot: 5
+      7:
+        type: item
+        item:
+          material: INK_SACK
+          damage: 4
+          quantity: 1
+        buyPrice: 18.12
+        sellPrice: 1.25
+        slot: 6
+      8:
+        type: item
+        item:
+          material: LAPIS_BLOCK
+          quantity: 1
+        buyPrice: 160
+        sellPrice: 9
+        slot: 7
+      9:
+        type: item
+        item:
+          material: REDSTONE
+          quantity: 1
+        buyPrice: 16.25
+        sellPrice: 0.23
+        slot: 8
+      10:
+        type: item
+        item:
+          material: REDSTONE_BLOCK
+          quantity: 1
+        buyPrice: 195
+        sellPrice: 10
+        slot: 9
+      11:
+        type: item
+        item:
+          material: DIAMOND
+          quantity: 1
+        buyPrice: 390
+        sellPrice: 100
+        slot: 10
+      12:
+        type: item
+        item:
+          material: DIAMOND_BLOCK
+          quantity: 1
+        buyPrice: 3500
+        sellPrice: 800
+        slot: 11
+      13:
+        type: item
+        item:
+          material: EMERALD
+          quantity: 1
+        buyPrice: 1150
+        sellPrice: 200
+        slot: 12
+      14:
+        type: item
+        item:
+          material: EMERALD_BLOCK
+          quantity: 1
+        buyPrice: 8775
+        sellPrice: 1250
+        slot: 13
+  foodandfarmingshop:
+    name: "&7Shop Items (Food and Farming Shop)"
+    items:
+      1:
+        type: item
+        item:
+          material: CACTUS
+          quantity: 1
+        buyPrice: 18.75
+        sellPrice: 1.88
+        slot: 0
+      2:
+        type: item
+        item:
+          material: SUGAR_CANE
+          quantity: 1
+        buyPrice: 16.25
+        sellPrice: 3.12
+        slot: 1
+      3:
+        type: item
+        item:
+          material: MELON
+          quantity: 1
+        buyPrice: 20.31
+        sellPrice: 3.14
+        slot: 2
+      4:
+        type: item
+        item:
+          material: PUMPKIN
+          quantity: 1
+        buyPrice: 325
+        sellPrice: 2.65
+        slot: 3
+      5:
+        type: item
+        item:
+          material: WHEAT
+          quantity: 1
+        buyPrice: 11.88
+        sellPrice: 6.25
+        slot: 4
+      6:
+        type: item
+        item:
+          material: APPLE
+          quantity: 1
+        buyPrice: 25
+        sellPrice: 10
+        slot: 5
+      7:
+        type: item
+        item:
+          material: GOLDEN_APPLE
+          quantity: 1
+        buyPrice: 1500
+        sellPrice: 125
+        slot: 6
+      8:
+        type: item
+        item:
+          material: CAKE
+          quantity: 1
+        buyPrice: 50
+        sellPrice: 5
+        slot: 7
+      9:
+        type: item
+        item:
+          material: BREAD
+          quantity: 1
+        buyPrice: 31.25
+        sellPrice: 12.75
+        slot: 8
+      10:
+        type: item
+        item:
+          material: COOKED_BEEF
+          quantity: 1
+        buyPrice: 11.88
+        sellPrice: 10
+        slot: 9
+      11:
+        type: item
+        item:
+          material: GRILLED_PORK
+          quantity: 1
+        buyPrice: 11.88
+        sellPrice: 1.88
+        slot: 10
+      12:
+        type: item
+        item:
+          material: CARROT_ITEM
+          quantity: 1
+        buyPrice: 25
+        sellPrice: 1.56
+        slot: 11
+      13:
+        type: item
+        item:
+          material: POTATO_ITEM
+          quantity: 1
+        buyPrice: 50
+        sellPrice: -1
+        slot: 12
+  MobdropShop:
+    name: "&7Shop Items (Mob Drops Shop)"
+    items:
+      1:
+        type: item
+        item:
+          material: SULPHUR
+          quantity: 1
+        buyPrice: 25
+        sellPrice: 4.38
+        slot: 0
+      2:
+        type: item
+        item:
+          material: ARROW
+          quantity: 1
+        buyPrice: 6.25
+        sellPrice: 2.19
+        slot: 1
+      3:
+        type: item
+        item:
+          material: FEATHER
+          quantity: 1
+        buyPrice: 8.12
+        sellPrice: 1.09
+        slot: 2
+      4:
+        type: item
+        item:
+          material: BLAZE_ROD
+          quantity: 1
+        buyPrice: 62.5
+        sellPrice: 28.75
+        slot: 3
+      5:
+        type: item
+        item:
+          material: WATER_LILY
+          quantity: 1
+        buyPrice: 20
+        sellPrice: 5
+        slot: 4
+      6:
+        type: item
+        item:
+          material: ROTTEN_FLESH
+          quantity: 1
+        buyPrice: 2.5
+        sellPrice: 1.09
+        slot: 5
+      7:
+        type: item
+        item:
+          material: STRING
+          quantity: 1
+        buyPrice: 8.12
+        sellPrice: 1.88
+        slot: 6
+      8:
+        type: item
+        item:
+          material: LEATHER
+          quantity: 1
+        buyPrice: 16.25
+        sellPrice: 5.62
+        slot: 7
+      9:
+        type: item
+        item:
+          material: ENDER_PEARL
+          quantity: 1
+        buyPrice: 25
+        sellPrice: 10
+        slot: 8
+      10:
+        type: item
+        item:
+          material: BONE
+          quantity: 1
+        buyPrice: 6.25
+        sellPrice: 0.50
+        slot: 9
+      11:
+        type: item
+        item:
+          material: EMERALD
+          quantity: 1
+        buyPrice: 1150
+        sellPrice: 200
+        slot: 10
+      12:
+        type: item
+        item:
+          material: DIAMOND
+          quantity: 1
+        buyPrice: 390
+        sellPrice: 100
+        slot: 11
+      13:
+        type: item
+        item:
+          material: GOLD_INGOT
+          quantity: 1
+        buyPrice: 100
+        sellPrice: 50
+        slot: 12
+  specialityshop:
+    name: "&7Shop Items (Speciality Shop)"
+    items:
+      1:
+        type: item
+        item:
+          material: CHEST
+          quantity: 1
+        buyPrice: 15
+        sellPrice: -1
+        slot: 0
+      2:
+        type: item
+        item:
+          material: TRAPPED_CHEST
+          quantity: 1
+        buyPrice: 150
+        sellPrice: -1
+        slot: 1
+      3:
+        type: item
+        item:
+          material: ENCHANTMENT_TABLE
+          damage: 2
+          quantity: 1
+        buyPrice: 25000
+        sellPrice: -1
+        slot: 2
+      4:
+        type: item
+        item:
+          material: ANVIL
+          quantity: 1
+        buyPrice: 1500
+        sellPrice: 400
+        slot: 3
+      5:
+        type: item
+        item:
+          material: ENDER_CHEST
+          quantity: 1
+        buyPrice: 6430
+        sellPrice: -1
+        slot: 4
+      6:
+        type: item
+        item:
+          material: BEACON
+          damage: 2
+          quantity: 1
+        buyPrice: 250000
+        sellPrice: 17500
+        slot: 5
+      7:
+        type: item
+        item:
+          material: FLINT_AND_STEEL
+          quantity: 1
+        buyPrice: 145
+        sellPrice: 25
+        slot: 6
+      8:
+        type: item
+        item:
+          material: DAYLIGHT_DETECTOR
+          quantity: 1
+        buyPrice: 640
+        sellPrice: 250
+        slot: 7
+      9:
+        type: item
+        item:
+          material: TRIPWIRE_HOOK
+          quantity: 1
+        buyPrice: 100
+        sellPrice: -1
+        slot: 8
+      10:
+        type: item
+        item:
+          material: PISTON_STICKY_BASE
+          quantity: 1
+        buyPrice: 325
+        sellPrice: 50
+        slot: 9
+      11:
+        type: item
+        item:
+          material: PISTON_BASE
+          quantity: 1
+        buyPrice: 195
+        sellPrice: 25
+        slot: 10
+      12:
+        type: item
+        item:
+          material: REDSTONE_LAMP_OFF
+          damage: 3
+          quantity: 1
+        buyPrice: 730
+        sellPrice: 200
+        slot: 11
+      13:
+        type: item
+        item:
+          material: WEB
+          quantity: 1
+        buyPrice: 40
+        sellPrice: 0.20
+        slot: 12
+      14:
+        type: item
+        item:
+          material: DISPENSER
+          quantity: 1
+        buyPrice: 2000
+        sellPrice: 100
+        slot: 13
+      15:
+        type: item
+        item:
+          material: ICE
+          quantity: 1
+        buyPrice: 250
+        sellPrice: 0.50
+        slot: 14
+      16:
+        type: item
+        item:
+          material: PACKED_ICE
+          quantity: 1
+        buyPrice: 75
+        sellPrice: 0.75
+        slot: 15
+      17:
+        type: item
+        item:
+          material: SPONGE
+          quantity: 1
+        buyPrice: 2000
+        sellPrice: 100
+        slot: 16
+      18:
+        type: item
+        item:
+          material: FISHING_ROD
+          quantity: 1
+        buyPrice: 175
+        sellPrice: -1
+        slot: 17
+      19:
+        type: command
+        item:
+          name: "&e&lChunk Hopper"
+          lore:
+            - "&7Items that are dropped into this chunk"
+            - "&7will automatically enter this hopper."
+            - ""
+            - "&a&lPOSITIVES"
+            - "&f&l* &7Better in performance"
+            - "&f&l* &7x10 Times Faster"
+            - "&f&l* &7Efficient"
+            - "&f&l* &7Only 1 per chunk"
+            - "&f&l* &7Filter (Option)"
+            - "&f&l* &7Cheaper"
+            - ""
+            - "&c&lNEGATIVES"
+            - "&f&l* &7None"
+            - ""
+          material: HOPPER
+          quantity: 1
+        buyPrice: 500
+        sellPrice: -1
+        commands:
+          - "givehopper %player% 1"
+        slot: 31
+      20:
+        type: command
+        item:
+          name: "&a&lVertical Gen Bucket &7(Cobblestone)"
+          lore:
+            - "&7Click here to purchase this gen bucket."
+            - ""
+          material: LAVA_BUCKET
+          quantity: 1
+        buyPrice: 400
+        sellPrice: -1
+        commands:
+          - "genbucket give %player% cobble vertical 1"
+        slot: 36
+      21:
+        type: command
+        item:
+          name: "&a&lHorizontal Gen Bucket &7(Cobblestone)"
+          lore:
+            - "&7Click here to purchase this gen bucket."
+            - ""
+          material: LAVA_BUCKET
+          quantity: 1
+        buyPrice: 400
+        sellPrice: -1
+        commands:
+          - "genbucket give %player% cobble horizontal 1"
+        slot: 37
+      22:
+        type: command
+        item:
+          name: "&a&lVertical Gen Bucket &7(Obsidian)"
+          lore:
+            - "&7Click here to purchase this gen bucket."
+            - ""
+          material: LAVA_BUCKET
+          quantity: 1
+        buyPrice: 600
+        sellPrice: -1
+        commands:
+          - "genbucket give %player% obsidian vertical 1"
+        slot: 38
+      23:
+        type: command
+        item:
+          name: "&a&lHorizontal Gen Bucket &7(Obsidian)"
+          lore:
+            - "&7Click here to purchase this gen bucket."
+            - ""
+          material: LAVA_BUCKET
+          quantity: 1
+        buyPrice: 600
+        sellPrice: -1
+        commands:
+          - "genbucket give %player% obsidian horizontal 1"
+        slot: 39
+      24:
+        type: command
+        item:
+          name: "&a&lVertical Gen Bucket &7(Cobblestone)"
+          lore:
+            - "&7Click here to purchase this gen bucket."
+            - ""
+          material: LAVA_BUCKET
+          quantity: 32
+        buyPrice: 12800
+        sellPrice: -1
+        commands:
+          - "genbucket give %player% cobble vertical 32"
+        slot: 41
+      25:
+        type: command
+        item:
+          name: "&a&lHorizontal Gen Bucket &7(Cobblestone)"
+          lore:
+            - "&7Click here to purchase this gen bucket."
+            - ""
+          material: LAVA_BUCKET
+          quantity: 32
+        buyPrice: 12800
+        sellPrice: -1
+        commands:
+          - "genbucket give %player% cobble horizontal 32"
+        slot: 42
+      26:
+        type: command
+        item:
+          name: "&a&lVertical Gen Bucket &7(Obsidian)"
+          lore:
+            - "&7Click here to purchase this gen bucket."
+            - ""
+          material: LAVA_BUCKET
+          quantity: 32
+        buyPrice: 19200
+        sellPrice: -1
+        commands:
+          - "genbucket give %player% obsidian vertical 32"
+        slot: 43
+      27:
+        type: command
+        item:
+          name: "&a&lHorizontal Gen Bucket &7(Obsidian)"
+          lore:
+            - "&7Click here to purchase this gen bucket."
+            - ""
+          material: LAVA_BUCKET
+          quantity: 32
+        buyPrice: 19200
+        sellPrice: -1
+        commands:
+          - "genbucket give %player% obsidian horizontal 32"
+        slot: 44
+  BrewingShop:
+    name: "&7Shop Items (Brewing Shop)"
+    items:
+      1:
+        type: item
+        item:
+          material: SPIDER_EYE
+          quantity: 1
+        buyPrice: 130
+        sellPrice: 7.5
+        slot: 0
+      2:
+        type: item
+        item:
+          material: GHAST_TEAR
+          quantity: 1
+        buyPrice: 97.50
+        sellPrice: 40
+        slot: 1
+      3:
+        type: item
+        item:
+          material: BREWING_STAND_ITEM
+          quantity: 1
+        buyPrice: 315
+        sellPrice: -1
+        slot: 2
+      4:
+        type: item
+        item:
+          material: POTION
+          quantity: 1
+        buyPrice: -1
+        sellPrice: -1
+        slot: 3
+      5:
+        type: item
+        item:
+          material: GOLDEN_CARROT
+          quantity: 1
+        buyPrice: 73.12
+        sellPrice: 25.5
+        slot: 4
+      6:
+        type: item
+        item:
+          material: GLOWSTONE_DUST
+          quantity: 1
+        buyPrice: 5
+        sellPrice: 0.10
+        slot: 5
+      7:
+        type: item
+        item:
+          material: SUGAR
+          quantity: 1
+        buyPrice: 5
+        sellPrice: 0.10
+        slot: 6
+      8:
+        type: item
+        item:
+          material: SLIME_BALL
+          quantity: 1
+        buyPrice: 200
+        sellPrice: 25
+        slot: 7
+      9:
+        type: item
+        item:
+          material: NETHER_STALK
+          quantity: 1
+        buyPrice: 16.25
+        sellPrice: 4.06
+        slot: 8
+      10:
+        type: item
+        item:
+          material: SPECKLED_MELON
+          quantity: 1
+        buyPrice: 38.75
+        sellPrice: 12.25
+        slot: 9
+  WoolShop:
+    name: "&7Shop Items (Wool Shop)"
+    items:
+      1:
+        type: item
+        item:
+          material: WOOL
+          quantity: 1
+        buyPrice: 2.34
+        sellPrice: 1.25
+        slot: 0
+      2:
+        type: item
+        item:
+          material: WOOL
+          quantity: 1
+          damage: 1
+        buyPrice: 2.34
+        sellPrice: 1.25
+        slot: 1
+      3:
+        type: item
+        item:
+          material: WOOL
+          quantity: 1
+          damage: 2
+        buyPrice: 2.34
+        sellPrice: 1.25
+        slot: 2
+      4:
+        type: item
+        item:
+          material: WOOL
+          quantity: 1
+          damage: 3
+        buyPrice: 2.34
+        sellPrice: 1.25
+        slot: 3
+      5:
+        type: item
+        item:
+          material: WOOL
+          quantity: 1
+          damage: 4
+        buyPrice: 2.34
+        sellPrice: 1.25
+        slot: 4
+      6:
+        type: item
+        item:
+          material: WOOL
+          quantity: 1
+          damage: 5
+        buyPrice: 2.34
+        sellPrice: 1.25
+        slot: 5
+      7:
+        type: item
+        item:
+          material: WOOL
+          quantity: 1
+          damage: 6
+        buyPrice: 2.34
+        sellPrice: 1.25
+        slot: 6
+      8:
+        type: item
+        item:
+          material: WOOL
+          quantity: 1
+          damage: 7
+        buyPrice: 2.34
+        sellPrice: 1.25
+        slot: 7
+      9:
+        type: item
+        item:
+          material: WOOL
+          quantity: 1
+          damage: 8
+        buyPrice: 2.34
+        sellPrice: 1.25
+        slot: 8
+      10:
+        type: item
+        item:
+          material: WOOL
+          quantity: 1
+          damage: 9
+        buyPrice: 2.34
+        sellPrice: 1.25
+        slot: 9
+      11:
+        type: item
+        item:
+          material: WOOL
+          quantity: 1
+          damage: 10
+        buyPrice: 2.34
+        sellPrice: 1.25
+        slot: 10
+      12:
+        type: item
+        item:
+          material: WOOL
+          quantity: 1
+          damage: 11
+        buyPrice: 2.34
+        sellPrice: 1.25
+        slot: 11
+      13:
+        type: item
+        item:
+          material: WOOL
+          quantity: 1
+          damage: 12
+        buyPrice: 2.34
+        sellPrice: 1.25
+        slot: 12
+      14:
+        type: item
+        item:
+          material: WOOL
+          quantity: 1
+          damage: 13
+        buyPrice: 2.34
+        sellPrice: 1.25
+        slot: 13
+      15:
+        type: item
+        item:
+          material: WOOL
+          quantity: 1
+          damage: 14
+        buyPrice: 2.34
+        sellPrice: 1.25
+        slot: 14
+      16:
+        type: item
+        item:
+          material: WOOL
+          quantity: 1
+          damage: 15
+        buyPrice: 2.34
+        sellPrice: 1.25
+        slot: 15
+      17:
+        type: item
+        item:
+          material: CARPET
+          quantity: 1
+          damage: 13
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 16
+      18:
+        type: item
+        item:
+          material: CARPET
+          quantity: 1
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 17
+      19:
+        type: item
+        item:
+          material: CARPET
+          quantity: 1
+          damage: 1
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 18
+      20:
+        type: item
+        item:
+          material: CARPET
+          quantity: 1
+          damage: 2
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 19
+      21:
+        type: item
+        item:
+          material: CARPET
+          quantity: 1
+          damage: 3
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 20
+      22:
+        type: item
+        item:
+          material: CARPET
+          quantity: 1
+          damage: 4
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 21
+      23:
+        type: item
+        item:
+          material: CARPET
+          quantity: 1
+          damage: 5
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 22
+      24:
+        type: item
+        item:
+          material: CARPET
+          quantity: 1
+          damage: 6
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 23
+      25:
+        type: item
+        item:
+          material: CARPET
+          quantity: 1
+          damage: 7
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 24
+      26:
+        type: item
+        item:
+          material: CARPET
+          quantity: 1
+          damage: 8
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 25
+      27:
+        type: item
+        item:
+          material: CARPET
+          quantity: 1
+          damage: 9
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 26
+      28:
+        type: item
+        item:
+          material: CARPET
+          quantity: 1
+          damage: 10
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 27
+      29:
+        type: item
+        item:
+          material: CARPET
+          quantity: 1
+          damage: 11
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 28
+      30:
+        type: item
+        item:
+          material: CARPET
+          quantity: 1
+          damage: 12
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 29
+  GlassShop:
+    name: "&7Shop Items (Glass Shop)"
+    items:
+      1:
+        type: item
+        item:
+          material: GLASS
+          quantity: 1
+        buyPrice: 4.06
+        sellPrice: 0.88
+        slot: 0
+      2:
+        type: item
+        item:
+          material: STAINED_GLASS
+          quantity: 1
+          damage: 1
+        buyPrice: 4.06
+        sellPrice: 0.88
+        slot: 1
+      3:
+        type: item
+        item:
+          material: STAINED_GLASS
+          quantity: 1
+          damage: 2
+        buyPrice: 4.06
+        sellPrice: 0.88
+        slot: 2
+      4:
+        type: item
+        item:
+          material: STAINED_GLASS
+          quantity: 1
+          damage: 3
+        buyPrice: 4.06
+        sellPrice: 0.88
+        slot: 3
+      5:
+        type: item
+        item:
+          material: STAINED_GLASS
+          quantity: 1
+          damage: 4
+        buyPrice: 4.06
+        sellPrice: 0.88
+        slot: 4
+      6:
+        type: item
+        item:
+          material: STAINED_GLASS
+          quantity: 1
+          damage: 5
+        buyPrice: 4.06
+        sellPrice: 0.88
+        slot: 5
+      7:
+        type: item
+        item:
+          material: STAINED_GLASS
+          quantity: 1
+          damage: 6
+        buyPrice: 4.06
+        sellPrice: 0.88
+        slot: 6
+      8:
+        type: item
+        item:
+          material: STAINED_GLASS
+          quantity: 1
+          damage: 7
+        buyPrice: 4.06
+        sellPrice: 0.88
+        slot: 7
+      9:
+        type: item
+        item:
+          material: STAINED_GLASS
+          quantity: 1
+          damage: 8
+        buyPrice: 4.06
+        sellPrice: 0.88
+        slot: 8
+      10:
+        type: item
+        item:
+          material: STAINED_GLASS
+          quantity: 1
+          damage: 9
+        buyPrice: 4.06
+        sellPrice: 0.88
+        slot: 9
+      11:
+        type: item
+        item:
+          material: STAINED_GLASS
+          quantity: 1
+          damage: 10
+        buyPrice: 4.06
+        sellPrice: 0.88
+        slot: 10
+      12:
+        type: item
+        item:
+          material: STAINED_GLASS
+          quantity: 1
+          damage: 11
+        buyPrice: 4.06
+        sellPrice: 0.88
+        slot: 11
+      13:
+        type: item
+        item:
+          material: STAINED_GLASS
+          quantity: 1
+          damage: 12
+        buyPrice: 4.06
+        sellPrice: 0.88
+        slot: 12
+      14:
+        type: item
+        item:
+          material: STAINED_GLASS
+          quantity: 1
+          damage: 13
+        buyPrice: 4.06
+        sellPrice: 0.88
+        slot: 13
+      15:
+        type: item
+        item:
+          material: STAINED_GLASS
+          quantity: 1
+          damage: 14
+        buyPrice: 4.06
+        sellPrice: 0.88
+        slot: 14
+      16:
+        type: item
+        item:
+          material: STAINED_GLASS
+          quantity: 1
+          damage: 15
+        buyPrice: 4.06
+        sellPrice: 0.88
+        slot: 15
+      17:
+        type: item
+        item:
+          material: THIN_GLASS
+          quantity: 1
+          damage: 13
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 16
+      18:
+        type: item
+        item:
+          material: STAINED_GLASS_PANE
+          quantity: 1
+        buyPrice: 2.34
+        sellPrice: 0.05
+        slot: 17
+      19:
+        type: item
+        item:
+          material: STAINED_GLASS_PANE
+          quantity: 1
+          damage: 1
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 18
+      20:
+        type: item
+        item:
+          material: STAINED_GLASS_PANE
+          quantity: 1
+          damage: 2
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 19
+      21:
+        type: item
+        item:
+          material: STAINED_GLASS_PANE
+          quantity: 1
+          damage: 3
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 20
+      22:
+        type: item
+        item:
+          material: STAINED_GLASS_PANE
+          quantity: 1
+          damage: 4
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 21
+      23:
+        type: item
+        item:
+          material: STAINED_GLASS_PANE
+          quantity: 1
+          damage: 5
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 22
+      24:
+        type: item
+        item:
+          material: STAINED_GLASS_PANE
+          quantity: 1
+          damage: 6
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 23
+      25:
+        type: item
+        item:
+          material: STAINED_GLASS_PANE
+          quantity: 1
+          damage: 7
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 24
+      26:
+        type: item
+        item:
+          material: STAINED_GLASS_PANE
+          quantity: 1
+          damage: 8
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 25
+      27:
+        type: item
+        item:
+          material: STAINED_GLASS_PANE
+          quantity: 1
+          damage: 9
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 26
+      28:
+        type: item
+        item:
+          material: STAINED_GLASS_PANE
+          quantity: 1
+          damage: 10
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 27
+      29:
+        type: item
+        item:
+          material: STAINED_GLASS_PANE
+          quantity: 1
+          damage: 11
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 28
+      30:
+        type: item
+        item:
+          material: STAINED_GLASS_PANE
+          quantity: 1
+          damage: 12
+        buyPrice: 1.56
+        sellPrice: 0.05
+        slot: 29
+  ClayShop:
+    name: "&7Shop Items (Clay Shop)"
+    items:
+      1:
+        type: item
+        item:
+          material: STAINED_CLAY
+          quantity: 1
+        buyPrice: 6.25
+        sellPrice: 1.25
+        slot: 0
+      2:
+        type: item
+        item:
+          material: STAINED_CLAY
+          quantity: 1
+          damage: 1
+        buyPrice: 6.25
+        sellPrice: 1.25
+        slot: 1
+      3:
+        type: item
+        item:
+          material: STAINED_CLAY
+          quantity: 1
+          damage: 2
+        buyPrice: 6.25
+        sellPrice: 1.25
+        slot: 2
+      4:
+        type: item
+        item:
+          material: STAINED_CLAY
+          quantity: 1
+          damage: 3
+        buyPrice: 6.25
+        sellPrice: 1.25
+        slot: 3
+      5:
+        type: item
+        item:
+          material: STAINED_CLAY
+          quantity: 1
+          damage: 4
+        buyPrice: 6.25
+        sellPrice: 1.25
+        slot: 4
+      6:
+        type: item
+        item:
+          material: STAINED_CLAY
+          quantity: 1
+          damage: 5
+        buyPrice: 6.25
+        sellPrice: 1.25
+        slot: 5
+      7:
+        type: item
+        item:
+          material: STAINED_CLAY
+          quantity: 1
+          damage: 6
+        buyPrice: 6.25
+        sellPrice: 1.25
+        slot: 6
+      8:
+        type: item
+        item:
+          material: STAINED_CLAY
+          quantity: 1
+          damage: 7
+        buyPrice: 6.25
+        sellPrice: 1.25
+        slot: 7
+      9:
+        type: item
+        item:
+          material: STAINED_CLAY
+          quantity: 1
+          damage: 8
+        buyPrice: 6.25
+        sellPrice: 1.25
+        slot: 8
+      10:
+        type: item
+        item:
+          material: STAINED_CLAY
+          quantity: 1
+          damage: 9
+        buyPrice: 6.25
+        sellPrice: 1.25
+        slot: 9
+      11:
+        type: item
+        item:
+          material: STAINED_CLAY
+          quantity: 1
+          damage: 10
+        buyPrice: 6.25
+        sellPrice: 1.25
+        slot: 10
+      12:
+        type: item
+        item:
+          material: STAINED_CLAY
+          quantity: 1
+          damage: 11
+        buyPrice: 6.25
+        sellPrice: 1.25
+        slot: 11
+      13:
+        type: item
+        item:
+          material: STAINED_CLAY
+          quantity: 1
+          damage: 12
+        buyPrice: 6.25
+        sellPrice: 1.25
+        slot: 12
+      14:
+        type: item
+        item:
+          material: STAINED_CLAY
+          quantity: 1
+          damage: 13
+        buyPrice: 6.25
+        sellPrice: 1.25
+        slot: 13
+      15:
+        type: item
+        item:
+          material: STAINED_CLAY
+          quantity: 1
+          damage: 14
+        buyPrice: 6.25
+        sellPrice: 1.25
+        slot: 14
+      16:
+        type: item
+        item:
+          material: STAINED_CLAY
+          quantity: 1
+          damage: 15
+        buyPrice: 6.25
+        sellPrice: 1.25
+        slot: 15
+  FlowerShop:
+    name: "&7Shop Items (Flower Shop)"
+    items:
+      1:
+        type: item
+        item:
+          material: RED_ROSE
+          quantity: 1
+        buyPrice: 18.75
+        sellPrice: 9.88
+        slot: 0
+      2:
+        type: item
+        item:
+          material: RED_ROSE
+          quantity: 1
+          damage: 1
+        buyPrice: 18.75
+        sellPrice: 9.88
+        slot: 1
+      3:
+        type: item
+        item:
+          material: RED_ROSE
+          quantity: 1
+          damage: 2
+        buyPrice: 18.75
+        sellPrice: 9.88
+        slot: 2
+      4:
+        type: item
+        item:
+          material: RED_ROSE
+          quantity: 1
+          damage: 3
+        buyPrice: 18.75
+        sellPrice: 9.88
+        slot: 3
+      5:
+        type: item
+        item:
+          material: RED_ROSE
+          quantity: 1
+          damage: 4
+        buyPrice: 18.75
+        sellPrice: 9.88
+        slot: 4
+      6:
+        type: item
+        item:
+          material: RED_ROSE
+          quantity: 1
+          damage: 5
+        buyPrice: 18.75
+        sellPrice: 9.88
+        slot: 5
+      7:
+        type: item
+        item:
+          material: RED_ROSE
+          quantity: 1
+          damage: 6
+        buyPrice: 18.75
+        sellPrice: 9.88
+        slot: 6
+      8:
+        type: item
+        item:
+          material: RED_ROSE
+          quantity: 1
+          damage: 7
+        buyPrice: 18.75
+        sellPrice: 9.88
+        slot: 7
+      9:
+        type: item
+        item:
+          material: RED_ROSE
+          quantity: 1
+          damage: 8
+        buyPrice: 18.75
+        sellPrice: 9.88
+        slot: 8
+      10:
+        type: item
+        item:
+          material: FLOWER_POT_ITEM
+          quantity: 1
+        buyPrice: 300
+        sellPrice: 150
+        slot: 9

@@ -31,6 +31,7 @@
         <module>Trade</module>
         <module>CombatLog</module>
         <module>ItemFilter</module>
+        <module>Shop</module>
 
     </modules>
 

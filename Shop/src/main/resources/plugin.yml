@@ -1,0 +1,12 @@
+name: CrankedShop
+main: net.crankedpvp.shop.ShopPlugin
+version: 1.0
+depend:
+  - CrankedUtils
+  - Vault
+  - Essentials
+commands:
+  shop:
+    description: "Server Items Shop"
+  sell:
+    description: "Sell Inventory Items"

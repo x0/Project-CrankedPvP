@@ -1,0 +1,173 @@
+shopMenuName: "&8Shop Menu"
+# Size of the main GUI, valid values are 9, 18, 27, 36, 45 and 54
+shopMenuSize: 18
+
+# Sell hand command settings
+sellHand:
+  # When set to true, players will be able to sell any quantity of the item (the price will be calculated from the base price)
+  allowAllQuantites: true
+  # When set to true, /sell hand will work same way as /sell handall does
+  sellsAllItems: false
+
+# Sell all command settings
+sellAll:
+  # When set to true, players will get a detailed summary with prices of each item stack sold
+  detailedSummary: false
+
+buttons:
+  goBack:
+    item:
+      # Material name, full list can be found here: http://wiki.brcdev.net/Materials
+      material: Arrow
+      # Amount of the item
+      amount: 1
+      # (optional) Data value, for example 1 for WOOD:1 means spruce wood planks
+      damage: 0
+      # (optional) Custom name
+      name: "&c<- Go Back"
+      # (optional) Lore, can contain multiple lines
+      lore:
+      - "&7Click to go back."
+    # Slot in each shop's GUI
+    slot: 49
+
+shopMenuItems:
+  1:
+    item:
+      material: POTION
+      quantity: 1
+      damage: 0
+      name: "&a&lPotion Shop"
+      lore:
+      - "&7Click to view this category."
+    shop: "PotionShop"
+    slot: 0
+  2:
+    item:
+      material: REDSTONE
+      quantity: 1
+      damage: 0
+      name: "&a&lRaid Shop"
+      lore:
+      - "&7Click to view this category."
+    shop: "RaidShop"
+    slot: 1
+  3:
+    item:
+      material: MOB_SPAWNER
+      quantity: 1
+      damage: 0
+      name: "&a&lSpawner Shop"
+      lore:
+      - "&7Click to view this category."
+    shop: "Spawnershop"
+    slot: 2
+  4:
+    item:
+      material: SMOOTH_BRICK
+      quantity: 1
+      damage: 0
+      name: "&a&lBuilding Blocks"
+      lore:
+      - "&7Click to view this category."
+    shop: "Buildingshop"
+    slot: 3
+  5:
+    item:
+      material: EMERALD
+      quantity: 1
+      damage: 0
+      name: "&a&lOres and Gems"
+      lore:
+      - "&7Click to view this category."
+    shop: "Oreandgemshop"
+    slot: 4
+  6:
+    item:
+      material: COOKED_BEEF
+      quantity: 1
+      damage: 0
+      name: "&a&lFood and Farming"
+      lore:
+      - "&7Click to view this category."
+    shop: "foodandfarmingshop"
+    slot: 5
+  7:
+    item:
+      material: BLAZE_ROD
+      quantity: 1
+      damage: 0
+      name: "&a&lMob Drops"
+      lore:
+      - "&7Click to view this category."
+    shop: "MobdropShop"
+    slot: 6
+  8:
+    item:
+      material: EYE_OF_ENDER
+      quantity: 1
+      damage: 0
+      name: "&a&lSpeciality"
+      lore:
+      - "&7Click to view this category."
+    shop: "specialityshop"
+    slot: 7
+  9:
+    item:
+      material: BREWING_STAND_ITEM
+      quantity: 1
+      damage: 0
+      name: "&a&lBrewing"
+      lore:
+      - "&7Click to view this category."
+    shop: "BrewingShop"
+    slot: 8
+  10:
+    item:
+      material: WOOL
+      quantity: 1
+      damage: 0
+      name: "&a&lWool"
+      lore:
+      - "&7Click to view this category."
+    shop: "WoolShop"
+    slot: 11
+  11:
+    item:
+      material: GLASS
+      quantity: 1
+      damage: 0
+      name: "&a&lGlass"
+      lore:
+      - "&7Click to view this category."
+    shop: "GlassShop"
+    slot: 12
+  12:
+    item:
+      material: CLAY
+      quantity: 1
+      damage: 0
+      name: "&a&lClay"
+      lore:
+      - "&7Click to view this category."
+    shop: "ClayShop"
+    slot: 14
+  13:
+    item:
+      material: RED_ROSE
+      quantity: 1
+      damage: 0
+      name: "&a&lFlowers"
+      lore:
+      - "&7Click to view this category."
+    shop: "FlowerShop"
+    slot: 15
+
+specialElements:
+  balance:
+    item:
+      material: GOLD_INGOT
+      quantity: 1
+      name: "&6&lYour balance"
+      lore:
+      - "&7$%balance%"
