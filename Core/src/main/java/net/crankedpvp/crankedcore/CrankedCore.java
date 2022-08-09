@@ -5,8 +5,9 @@ import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.crankedcore.commands.*;
 import net.crankedpvp.crankedcore.data.CrankedUserManager;
 import net.crankedpvp.crankedcore.language.LanguageHandler;
-import net.crankedpvp.crankedcore.listeners.AntiBoatPatchListener;
-import net.crankedpvp.crankedcore.listeners.AntiMinecartPatchListener;
+import net.crankedpvp.crankedcore.listeners.AntiBoatListener;
+import net.crankedpvp.crankedcore.listeners.AntiBookEnchantListener;
+import net.crankedpvp.crankedcore.listeners.AntiMinecartListener;
 import net.crankedpvp.crankedcore.listeners.ChatListener;
 import net.crankedpvp.crankedcore.managers.StaffChatManager;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
@@ -49,7 +50,7 @@ public class CrankedCore extends JavaPlugin {
     }
 
     private void registerListeners() {
-        PluginUtils.registerListeners(this, new ChatListener(this), new AntiBoatPatchListener(), new AntiMinecartPatchListener());
+        PluginUtils.registerListeners(this, new ChatListener(this), new AntiBoatListener(), new AntiMinecartListener(), new AntiBookEnchantListener());
 
     }
 

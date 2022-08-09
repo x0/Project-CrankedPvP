@@ -19,7 +19,7 @@ import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.event.world.ChunkUnloadEvent;
 import org.bukkit.inventory.ItemStack;
 
-public class AntiMinecartPatchListener implements Listener {
+public class AntiMinecartListener implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void onLoad(ChunkLoadEvent event) {
         for (Entity entity : event.getChunk().getEntities()) {

@@ -29,6 +29,8 @@
         <module>Revive</module>
         <module>Collect</module>
         <module>Trade</module>
+        <module>CombatLog</module>
+        <module>ItemFilter</module>
 
     </modules>
 

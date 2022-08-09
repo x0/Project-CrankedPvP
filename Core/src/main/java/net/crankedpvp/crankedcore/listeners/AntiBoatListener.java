@@ -11,7 +11,7 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.vehicle.VehicleCreateEvent;
 
-public class AntiBoatPatchListener implements Listener {
+public class AntiBoatListener implements Listener {
     @EventHandler
     public void onVehicleCreateEvent(VehicleCreateEvent e) {
         if (e.getVehicle() instanceof Boat) {
