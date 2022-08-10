@@ -32,6 +32,7 @@
         <module>CombatLog</module>
         <module>ItemFilter</module>
         <module>Shop</module>
+        <module>Gambling</module>
         <module>PlayerVaultsX</module>
 
     </modules>
