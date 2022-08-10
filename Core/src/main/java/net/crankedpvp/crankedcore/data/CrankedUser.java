@@ -15,6 +15,7 @@ public class CrankedUser implements KeyToSave {
     private ChatColor chatColor;
     private UUID uuid;
 
+
     public CrankedUser(UUID uuid) {
         this.chatColor = ChatColor.WHITE;
         this.uuid = uuid;
