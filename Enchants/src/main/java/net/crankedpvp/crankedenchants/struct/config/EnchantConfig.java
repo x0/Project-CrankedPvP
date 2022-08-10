@@ -108,7 +108,7 @@ public class EnchantConfig {
                     field.set(this.enchantment, fieldValue);
                 }
             } catch (IllegalAccessException | NullPointerException | IllegalArgumentException e) {
-                Bukkit.getConsoleSender().sendMessage(CC.translate("&c[CrankedEnchants] - Error invalid config value for enchant" + enchantment.getName()));
+                Bukkit.getConsoleSender().sendMessage(CC.translate("&c[CrankedEnchants] - Error invalid config value for enchant " + enchantment.getName()));
             }
 
             if (this.enchantment instanceof Reloadable) {

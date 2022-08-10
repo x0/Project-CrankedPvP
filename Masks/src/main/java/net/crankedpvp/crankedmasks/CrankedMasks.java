@@ -9,6 +9,7 @@ import net.crankedpvp.crankedmasks.listeners.MaskListener;
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedmasks.struct.MaskSkinManager;
 import net.crankedpvp.crankedmasks.struct.MasksRegister;
+import net.crankedpvp.crankedmasks.struct.config.MaskConfigManager;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -23,6 +24,7 @@ public class CrankedMasks extends JavaPlugin {
     private LanguageHandler languageHandler;
     private CommandManager commandManager;
     private MaskSkinManager maskSkinManager;
+    private MaskConfigManager maskConfigManager;
 
     @Override
     public void onEnable() {
@@ -36,6 +38,9 @@ public class CrankedMasks extends JavaPlugin {
 
         this.masksRegister = new MasksRegister();
         this.masksRegister.initialize();
+
+        this.maskConfigManager = new MaskConfigManager(this);
+        this.maskConfigManager.setupFiles();
 
         this.commandManager = new CommandManager(this);
         this.registerCommandParameters();
