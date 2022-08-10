@@ -20,14 +20,15 @@ public class ItemSpawner {
     public static ItemStack getItem(EntityType creatureType, int amount) {
         ItemStack item = new ItemStack(Material.MOB_SPAWNER);
         ItemMeta meta = item.getItemMeta();
-        meta.setDisplayName(CC.translate("&a&l") + EntityUtils.getEntityName(creatureType) + CC.translate("&f Spawner"));
-        meta.setLore(Arrays.asList(CC.translate("&7This is a stacked spawner block."),
+        meta.setDisplayName(CC.translate("&c&l" + EntityUtils.getEntityName(creatureType) + CC.translate("&f Spawner")));
+        meta.setLore(Arrays.asList(
+                CC.translate("&8Stacked Spawner"),
                 CC.translate(""),
-                CC.translate("&a&lINFO"),
-                CC.translate("&a&l * &fAmount: &a" + amount),
-                CC.translate("&a&l * &fType: &a" + EntityUtils.getEntityName(creatureType)),
-                CC.translate(""),
-                CC.translate("&7&nRight-Click&7 on a block to place this spawner down.")
+                CC.translate("&4&lSpawner Info"),
+                CC.translate("&4┇ &cType&7: &f" + EntityUtils.getEntityName(creatureType)),
+                CC.translate("&4┇ &cAmount&7: &f" + amount),
+                CC.translate("&4┖")
+
                 ));
         item.setItemMeta(meta);
         NBTItem nbtItem = new NBTItem(item);

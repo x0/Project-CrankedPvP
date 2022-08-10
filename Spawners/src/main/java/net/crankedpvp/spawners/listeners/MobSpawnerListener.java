@@ -2,8 +2,10 @@ package net.crankedpvp.spawners.listeners;
 
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
+import net.crankedpvp.collectors.CollectorsPlugin;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EntityUtils;
+import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.configs.MakeSpawner;
 import net.crankedpvp.spawners.data.spawners.SpawnerData;
@@ -24,6 +26,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -131,6 +134,22 @@ public class MobSpawnerListener implements Listener {
         }*/
         event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.NOTE_PLING, 10f, 10f);
 
+    }
+
+    @EventHandler
+    public void onInteract(PlayerInteractEvent e) {
+        if (e.getClickedBlock() == null && e.getPlayer().getItemInHand() != null && e.getPlayer().getItemInHand().getType() == Material.MOB_SPAWNER) {
+            Player player = e.getPlayer();
+            EntityType type = ItemSpawner.getEntityTypeFromItem(e.getItem());
+            int amount = ItemSpawner.getSpawnerAmount(e.getItem());
+            player.sendMessage(CC.translate(""));
+            player.sendMessage(CC.translate("&4&lSpawner Info"));
+            player.sendMessage(CC.RedB + " * " + CC.White + "Type: " + CC.Red + EntityUtils.getEntityName(type));
+            player.sendMessage(CC.RedB + " * " + CC.White + "Amount: " + CC.Red + amount);
+            player.sendMessage(CC.RedB + " * " + CC.White + "Income: " + CC.Red +"$" + NumberUtils.formatMoney(CollectorsPlugin.INSTANCE.getSpawnerUtil().getMoneyPerMinute(type)*60) + "/h");
+            player.sendMessage(CC.translate(""));
+
+        }
     }
 
 
@@ -243,10 +262,10 @@ public class MobSpawnerListener implements Listener {
                                 SpawnerData found = plugin.getSpawnersMap().get(block.getLocation());
                                 Player player = event.getPlayer();
                                 player.sendMessage("");
-                                player.sendMessage(CC.GreenB + "Spawner Information");
-                                player.sendMessage(CC.GreenB + " * " + CC.White + "Type: " +
-                                        CC.Green + EntityUtils.getEntityName(type));
-                                player.sendMessage(CC.GreenB + " * " + CC.White + "Amount: " + CC.Green
+                                player.sendMessage(CC.DarkRedB + "Spawner Info");
+                                player.sendMessage(CC.RedB + " * " + CC.White + "Type: " +
+                                        CC.Red + EntityUtils.getEntityName(type));
+                                player.sendMessage(CC.RedB + " * " + CC.White + "Amount: " + CC.Red
                                         + (found != null ? found.getSpawnerAmount() : 1) + "x");
                                 player.sendMessage("");
                                 player.playSound(player.getLocation(), Sound.NOTE_PLING, 10f, 10f);
