@@ -178,7 +178,7 @@ public class MobSpawnerListener implements Listener {
                                             return;
                                         }
 
-                                        boolean allowSpawners = plugin.getConfig().getBoolean("allow-spawner-placement");
+                                        boolean allowSpawners = plugin.getConfig().getBoolean("spawners.allow-spawner-placement");
 
 
                                         if (!allowSpawners) {

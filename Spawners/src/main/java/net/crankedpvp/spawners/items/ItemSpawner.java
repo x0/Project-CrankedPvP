@@ -64,6 +64,6 @@ public class ItemSpawner {
     }
 
     public static int getSpawnerLimit() {
-        return SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getInt("max-stack-size");
+        return SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getInt("spawners.max-stack-size");
     }
 }

@@ -22,7 +22,7 @@ public class CommandStopSpawnersPlace extends CommandBase {
     public void onCommand(CommandSender commandSender) {
 
 
-        boolean allowSpawners = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getBoolean("can-place");
+        boolean allowSpawners = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getBoolean("spawners.can-place");
 
 
         Bukkit.broadcastMessage(CC.translate(""));
@@ -30,14 +30,14 @@ public class CommandStopSpawnersPlace extends CommandBase {
             Bukkit.broadcastMessage(CC.translate("&a&l** SPAWNER PLACEMENT HAS BEEN ENABLED **"));
             Bukkit.broadcastMessage(CC.translate("&7&o( You can now place spawners again for FTOP value. )"));
             Bukkit.broadcastMessage(CC.translate(""));
-            SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).set("can-place", true);
+            SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).set("spawners.can-place", true);
 
 
         } else {
             Bukkit.broadcastMessage(CC.translate("&c&l** SPAWNER PLACEMENT HAS BEEN DISABLED **"));
             Bukkit.broadcastMessage(CC.translate("&7&o( You can no longer place spawners for FTOP value anymore. )"));
             Bukkit.broadcastMessage(CC.translate(""));
-            SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).set("can-place", false);
+            SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).set("spawners.can-place", false);
         }
         SpawnerPlugin.getInstance().getConfigManager().reloadFiles();
     }
