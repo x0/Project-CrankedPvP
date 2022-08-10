@@ -25,7 +25,7 @@ import java.util.Map;
         }
 
         public SearchGUI(Player executor, Player openFor, Map<Integer, ArrayList<ItemStack>> hashMap) {
-            executor.sendMessage(CC.translate("&e&l(!)&e Done searching... Found &f" + hashMap.size() + "&e unique vaults."));
+            executor.sendMessage(CC.translate("&b&lVaults &8➥ &7Finished searching... Found &f" + hashMap.size() + "&7 unique vaults."));
             executor.playSound(executor.getLocation(), Sound.valueOf("CHEST_OPEN"), 10.0F, 10.0F);
             this.expShopUI = new PaginatedGui(6, 45, ChatColor.DARK_GRAY + openFor.getName() + " Vaults (" + hashMap.size() + " Unique)");
             this.expShopUI.setDefaultClickAction((event) -> {

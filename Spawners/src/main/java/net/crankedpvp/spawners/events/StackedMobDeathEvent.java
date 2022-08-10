@@ -55,6 +55,8 @@ public class StackedMobDeathEvent extends Event implements Cancellable {
         return StackedMobDeathEvent.handlers;
     }
 
+
+
     @Override
     public final void setCancelled(final boolean cancel) {
         this.cancel = cancel;

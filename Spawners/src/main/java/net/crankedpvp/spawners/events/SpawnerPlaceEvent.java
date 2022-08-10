@@ -8,6 +8,7 @@ import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 
 @RequiredArgsConstructor
+@Getter
 public class SpawnerPlaceEvent extends Event implements Cancellable {
 
     private static final HandlerList handlers = new HandlerList();
@@ -27,6 +28,11 @@ public class SpawnerPlaceEvent extends Event implements Cancellable {
 
     @Override
     public HandlerList getHandlers() {
-        return handlers;
+        return SpawnerPlaceEvent.handlers;
     }
+
+    public static HandlerList getHandlerList() {
+        return SpawnerPlaceEvent.handlers;
+    }
+
 }

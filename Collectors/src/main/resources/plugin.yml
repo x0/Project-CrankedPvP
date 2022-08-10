@@ -1,0 +1,17 @@
+name: CrankedCollectors
+main: net.crankedpvp.collectors.CollectorsPlugin
+version: ${git.total.commit.count}.0
+description: "§fCommit ID: §a${git.commit.id.abbrev}"
+website: https://crankedpvp.net/
+depend:
+  - CrankedUtils
+  - CrankedSpawners
+commands:
+  c:
+    aliases: [collector]
+    permission: cranked.admin
+    permission-message: Permission denied
+  removecollector:
+    aliases: [removechunkcollector]
+  creload:
+    permission: astro.admin
