@@ -2,5 +2,5 @@ name: CrankedLootFilter
 version: ${project.version}
 main: net.crankedpvp.lootfilter.LootFilterPlugin
 authors: [CrankedPvP]
-description: AstroCore
+description: GamblingPlugin
 depend: [CrankedUtils, StorageUtil]
