@@ -1,5 +1,10 @@
 package net.crankedpvp.spawners.commands;
 
+import me.mattstudios.mf.annotations.Alias;
+import me.mattstudios.mf.annotations.Command;
+import me.mattstudios.mf.annotations.Default;
+import me.mattstudios.mf.annotations.Optional;
+import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.spawners.SpawnerPlugin;
@@ -8,14 +13,15 @@ import net.crankedpvp.spawners.struct.ftop.FactionsTopManager;
 import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.HoverEvent;
 import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import java.util.Map;
 
-public class CommandFactionsTop implements CommandExecutor {
+@Command("ftop")
+@Alias("ftopp")
+public class CommandFactionsTop extends CommandBase {
 
     private final FactionsTopManager factionsTopManager;
 
@@ -23,9 +29,12 @@ public class CommandFactionsTop implements CommandExecutor {
         this.factionsTopManager = plugin.getFactionsTopManager();
     }
 
-    public boolean onCommand(CommandSender sender, Command arg1, String arg2, String[] args) {
+    @Default
+    public void onCommand(CommandSender sender, @Optional Integer page) {
         Player player = (Player)sender;
-        int page = (args.length >= 1) ? Integer.parseInt(args[0]) : 1;
+        if (page == null) {
+            page = 1;
+        }
         page = Math.min(5, Math.max(1, page));
         player.sendMessage("");
         player.sendMessage(CC.GreenB + "Top Factions (" + CC.WhiteB + page + CC.Green + "/" + CC.WhiteB + "5" + CC.GreenB + ")");
@@ -52,6 +61,5 @@ public class CommandFactionsTop implements CommandExecutor {
             }
         }
         player.sendMessage("");
-        return false;
     }
 }
