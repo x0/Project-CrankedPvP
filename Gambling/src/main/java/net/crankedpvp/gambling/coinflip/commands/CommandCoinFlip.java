@@ -21,7 +21,7 @@ import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.gambling.coinflip.struct.CoinFlipManager;
 import net.crankedpvp.gambling.coinflip.struct.CoinFlipMatch;
-import net.crankedpvp.gambling.coinflip.struct.WinLossStats;
+import net.crankedpvp.gambling.data.GambleUser;
 import org.apache.commons.lang3.StringUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
@@ -38,19 +38,6 @@ implements CommandExecutor {
     private final DecimalFormat decimalFormat = new DecimalFormat("#,###.##");
 
     public boolean onCommand(CommandSender sender, Command command, String s, String[] args) {
-        if (args.length == 2 && sender.isOp() && args[0].equalsIgnoreCase("setmax")) {
-            try {
-                int integer = Integer.parseInt(args[1]);
-                GamblingPlugin.getInstance().getCoinFlipManager().setAlertAmount(integer);
-                GamblingPlugin.getInstance().getConfig().set("alertAmount", integer);
-                GamblingPlugin.getInstance().saveConfig();
-                sender.sendMessage(ChatColor.RED + "Set alert threshold to: " + integer);
-            }
-            catch (Exception e) {
-                sender.sendMessage(ChatColor.RED + "Invalid number!");
-            }
-            return true;
-        }
         if (!(sender instanceof Player)) {
             return true;
         }
@@ -71,34 +58,23 @@ implements CommandExecutor {
                 player.sendMessage(ChatColor.GRAY + "View your current Coin Flip stats.");
                 return true;
             }
-            if (args[0].equalsIgnoreCase("toggle") || args[0].equalsIgnoreCase("off") || args[0].equalsIgnoreCase("stfu") || args[0].equalsIgnoreCase("ignore")) {
-                if (manager.getToggledNotifications().contains(player.getUniqueId())) {
-                    manager.getToggledNotifications().remove(player.getUniqueId());
-                    player.sendMessage(ChatColor.GRAY + "Coin Flip notifications turned " + ChatColor.GREEN + ChatColor.BOLD + "ON.");
-                    manager.saveToggles();
-                    return true;
-                }
-                manager.getToggledNotifications().add(player.getUniqueId());
-                manager.saveToggles();
-                player.sendMessage(ChatColor.GRAY + "Coin Flip notifications turned " + ChatColor.RED + ChatColor.BOLD + "OFF.");
-                return true;
-            }
             if (args[0].equalsIgnoreCase("stats")) {
-                WinLossStats winLossStats = manager.getWinLossStats().get(player.getUniqueId());
-                if (winLossStats == null) {
-                    winLossStats = new WinLossStats();
-                }
+                GambleUser gambleUser = GamblingPlugin.getInstance().getGambleManager().getGambleUser(player.getUniqueId());
                 sender.sendMessage("");
                 sender.sendMessage(ChatColor.YELLOW + ChatColor.BOLD.toString() + "Coin Flip Stats");
                 String format = ChatColor.YELLOW + ChatColor.UNDERLINE.toString() + "%s" + ChatColor.GRAY + " - " + ChatColor.YELLOW + ChatColor.BOLD.toString() + "$%s";
-                sender.sendMessage(ChatColor.YELLOW + "Wins Today: " + String.format(format, winLossStats.getDailyWins(), this.decimalFormat.format(winLossStats.getDailyWinnings())));
-                sender.sendMessage(ChatColor.YELLOW + "Losses Today: " + String.format(format, winLossStats.getDailyLosses(), this.decimalFormat.format(winLossStats.getDailyLosings())));
-                sender.sendMessage(ChatColor.YELLOW + "Total Wins: " + String.format(format, winLossStats.getWins(), this.decimalFormat.format(winLossStats.getWinnings())));
-                sender.sendMessage(ChatColor.YELLOW + "Total Losses: " + String.format(format, winLossStats.getLosses(), this.decimalFormat.format(winLossStats.getLosings())));
-                sender.sendMessage(ChatColor.YELLOW + "Taxes Paid: " + ChatColor.YELLOW + ChatColor.BOLD.toString() + "$" + this.decimalFormat.format(winLossStats.getTaxesPaid()));
+                sender.sendMessage(ChatColor.YELLOW + "Total Wins: " + String.format(format, gambleUser.getCoinflipWins(), this.decimalFormat.format(gambleUser.getCoinflipWinnings())));
+                sender.sendMessage(ChatColor.YELLOW + "Total Losses: " + String.format(format, gambleUser.getCoinflipLosses(), this.decimalFormat.format(gambleUser.getCoinflipLosings())));
+                sender.sendMessage(ChatColor.YELLOW + "Taxes Paid: " + ChatColor.YELLOW + ChatColor.BOLD.toString() + "$" + this.decimalFormat.format(gambleUser.getCoinFlipTaxesPaid()));
                 sender.sendMessage("");
                 return true;
             }
+
+            if (args[0].equalsIgnoreCase("stfu") || args[0].equalsIgnoreCase("toggle") || args[0].equalsIgnoreCase("notifications")) {
+                //toggle notis
+                return true;
+            }
+
             CoinFlipMatch match = manager.getMatch(player);
             if (match != null) {
                 if (args[0].equalsIgnoreCase("cancel")) {
@@ -133,8 +109,10 @@ implements CommandExecutor {
                 player.setMetadata("coinFlipWage", new FixedMetadataValue(GamblingPlugin.getInstance(), val));
                 Inventory flip = manager.getCoinFlipSelectMenu(val, null);
                 player.openInventory(flip);
-                return true;
+            } else {
+                sender.sendMessage(ChatColor.RED + "You must enter a valid amount to bet!");
             }
+            return true;
         } else {
             if (args.length == 0) {
                 ((Player)sender).openInventory(manager.getLobbyInventory((Player)sender));

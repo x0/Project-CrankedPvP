@@ -141,7 +141,7 @@ implements Listener {
                 }
                 if (item.getType() == Material.CHEST) {
                     Long cd;
-                    Long l = cd = player.hasMetadata("cf_refresh") && player.getMetadata("cf_refresh").size() > 0 ? Long.valueOf(player.getMetadata("cf_refresh").get(0).asLong()) : null;
+                    Long l = cd = player.hasMetadata("cf_refresh") && player.getMetadata("cf_refresh").size() > 0 ? player.getMetadata("cf_refresh").get(0).asLong() : null;
                     if (cd != null && cd > System.currentTimeMillis()) {
                         player.sendMessage(ChatColor.RED + "Please wait 3 seconds in between refreshes!");
                         return;
@@ -158,7 +158,7 @@ implements Listener {
                     if (match == null) {
                         event.getInventory().removeItem(item);
                     } else if (match.getMatchState() == CoinFlipMatch.MatchState.WAITING) {
-                        if (manager.getMatch(player) != null && !player.getName().equals("iFamasssxD")) {
+                        if (manager.getMatch(player) != null) {
                             player.sendMessage(ChatColor.RED + "You are already in a Coin Flip Match!");
                             player.closeInventory();
                             return;

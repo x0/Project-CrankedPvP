@@ -55,7 +55,6 @@ public class SpawnerPlugin extends JavaPlugin {
 
         this.commandManager = new CommandManager(this, true);
         registerCommandParameters();
-        registerCommandCompletion();
         commandManager.register(new CommandAdminFactionsTop(this), new CommandFactionsTop(this),new CommandAdminSpawner(), new CommandGiveSpawner(), new CommandSplitSpawners(), new CommandStackSpawners(), new CommandStopSpawnersPlace());
 
         File file = new File(this.getDataFolder() + File.separator + "data");
@@ -95,9 +94,5 @@ public class SpawnerPlugin extends JavaPlugin {
         });
     }
 
-    private void registerCommandCompletion() {
-        this.commandManager.getCompletionHandler().register("#entities", input -> {
-            return Arrays.stream(EntityType.values()).map(EntityType::name).collect(Collectors.toList());
-        });
-    }
+
 }

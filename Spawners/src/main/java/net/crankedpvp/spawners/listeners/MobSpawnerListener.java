@@ -57,7 +57,7 @@ public class MobSpawnerListener implements Listener {
         ItemStack item = event.getPlayer().getItemInHand();
         if (item.getAmount() > 1) {
             event.getPlayer().sendMessage(CC.translate("&c&l(!)&c You cannot place stacked spawners!"));
-            event.getPlayer().sendMessage(CC.translate("&7Combine them by drag and dropping them together or type /stackspawners"));
+            event.getPlayer().sendMessage(CC.translate("&7Combine them by drag and dropping them together or type /stackspawners."));
             event.setCancelled(true);
             return;
         }
@@ -177,7 +177,7 @@ public class MobSpawnerListener implements Listener {
                                             return;
                                         }
 
-                                        boolean allowSpawners = plugin.getConfig().getBoolean("spawners.can-place");
+                                        boolean allowSpawners = configManager.getConfig(ConfigManager.ConfigFile.PRIMARY).getConfigurationSection("spawners").getBoolean("can-place");
 
 
                                         if (!allowSpawners) {
@@ -189,7 +189,7 @@ public class MobSpawnerListener implements Listener {
 
                                         if (event.getItemInHand().getAmount() > 1) {
                                             event.getPlayer().sendMessage(CC.translate("&c&l(!)&c You cannot place stacked spawners!"));
-                                            event.getPlayer().sendMessage(CC.translate("&7Combine them by drag and dropping them together"));
+                                            event.getPlayer().sendMessage(CC.translate("&7Combine them by drag and dropping them together or type /stackspawners."));
                                             event.setCancelled(true);
                                             return;
                                         }

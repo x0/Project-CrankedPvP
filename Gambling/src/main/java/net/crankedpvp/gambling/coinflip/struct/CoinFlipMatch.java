@@ -2,12 +2,15 @@ package net.crankedpvp.gambling.coinflip.struct;
 
 
 import com.google.common.collect.Lists;
+import lombok.Getter;
+import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.crankedutils.utils.FactionUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.gambling.GamblingPlugin;
+import net.crankedpvp.gambling.data.GambleUser;
 import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
@@ -22,6 +25,8 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
+@Getter
+@Setter
 public class CoinFlipMatch {
     private final Player starterPlayer;
     private Player secondPlayer;
@@ -29,7 +34,7 @@ public class CoinFlipMatch {
     private CoinColor secondColor;
     private CoinColor winningColor;
     private MatchState matchState = MatchState.WAITING;
-    private double wager = 0.0;
+    private double wager;
     public static double TAX = 0.05;
     private Inventory coinFlipMenu;
     private boolean gavePrize = false;
@@ -38,7 +43,7 @@ public class CoinFlipMatch {
     private final UUID playerUUID;
     private UUID player2UUID;
     private static final Map<UUID, ItemStack> defaultHeadStacks = new HashMap<UUID, ItemStack>();
-    private CoinColor previousColor = CoinColor.BLUE;
+    private CoinColor previousColor;
     private final DecimalFormat format = new DecimalFormat("#,###");
 
     public CoinFlipMatch(Player starter, double wager, CoinColor firstColor) {
@@ -119,7 +124,7 @@ public class CoinFlipMatch {
                         CoinFlipMatch.this.winningColor = CoinColor.getFromDyeColor(winner.getDurability());
                         CoinFlipMatch.this.endCoinFlip(RemoveReason.WON, (CoinFlipMatch.this.getFirstColor() == CoinFlipMatch.this.winningColor) ? CoinFlipMatch.this.getStarterPlayer() : CoinFlipMatch.this.getSecondPlayer());
                         UUID loser = (CoinFlipMatch.this.getFirstColor() == CoinFlipMatch.this.winningColor) ? CoinFlipMatch.this.getSecondPlayer().getUniqueId() : CoinFlipMatch.this.getStarterPlayer().getUniqueId();
-                        GamblingPlugin.getInstance().getCoinFlipManager().addLoss(loser, CoinFlipMatch.this.playerUUID.equals(loser) ? CoinFlipMatch.this.player2UUID : CoinFlipMatch.this.playerUUID, CoinFlipMatch.this.wager);
+                        GamblingPlugin.getInstance().getCoinFlipManager().addLoss(loser, CoinFlipMatch.this.wager);
                     }
                     return;
                 }
@@ -162,14 +167,13 @@ public class CoinFlipMatch {
         if (reason == RemoveReason.LEAVE) {
             Player loser;
             Player winner;
-            Player player = winner = ThreadLocalRandom.current().nextBoolean() ? this.starterPlayer : this.secondPlayer;
+            winner = ThreadLocalRandom.current().nextBoolean() ? this.starterPlayer : this.secondPlayer;
             if (winner != null) {
-                System.out.println("Winning " + winner.getName() + " due to RNG.");
                 this.givePrize(winner);
             }
-            Player player2 = loser = winner != null && winner.equals(this.starterPlayer) ? this.secondPlayer : this.starterPlayer;
+            loser = winner != null && winner.equals(this.starterPlayer) ? this.secondPlayer : this.starterPlayer;
             if (loser != null && winner != null) {
-                GamblingPlugin.getInstance().getCoinFlipManager().addLoss(loser.getUniqueId(), winner.getUniqueId(), this.getWager());
+                GamblingPlugin.getInstance().getCoinFlipManager().addLoss(loser.getUniqueId(), this.getWager());
             }
         } else if (reason == RemoveReason.WON && forceWinner != null) {
             for (Player player : this.getPlayers()) {
@@ -178,13 +182,6 @@ public class CoinFlipMatch {
             }
             this.givePrize(forceWinner);
         }
-    }
-
-    public CoinColor getCoinColor(Player player) {
-        if (this.starterPlayer.equals(player)) {
-            return this.getFirstColor();
-        }
-        return this.getSecondColor();
     }
 
     public void onAcceptMatch(Player player) {
@@ -212,29 +209,25 @@ public class CoinFlipMatch {
         double totalWines = this.wager * 2.0;
         double taxRate = TAX;
         double win;
-        /*if (HCFOutpostUtils.doesControlOutpost(player, "frozen")) {
-            taxRate = 0.0;
-        }*/
-        if (player.hasPermission("astrocore.apollo") || player.hasPermission("astrocore.nebula")) {
-            win = totalWines;
-            player.sendMessage(CC.translate("&b&lAPOLLO: &fNo CF tax!"));
-        } else {
-            win = totalWines * (1.0 - taxRate);
-        }
+
+        //Here tax is recuced from the win
+        win = totalWines * (1.0 - taxRate);
+
         CoinFlipManager manager = GamblingPlugin.getInstance().getCoinFlipManager();
-        manager.addWin(player.getUniqueId(), loser, win, taxRate * this.wager);
-        double response = EconomyUtils.depositBalanceAndGet(player, win);
+        manager.addWin(player.getUniqueId(), win, taxRate * this.wager);
+        EconomyUtils.depositBalance(player, win);
         player.sendMessage(ChatColor.GREEN.toString() + ChatColor.BOLD + "+ $" + this.format.format(win));
+        GambleUser gambleUserWinner = GamblingPlugin.getInstance().getGambleManager().getGambleUser(playerUUID);
+        GambleUser gambleUserLoser = GamblingPlugin.getInstance().getGambleManager().getGambleUser(loser);
+
         for (Player pl : Bukkit.getOnlinePlayers()) {
-            if (GamblingPlugin.getInstance().getCoinFlipManager().getToggledNotifications().contains(pl.getUniqueId()))
-                continue;
+            //if (GamblingPlugin.getInstance().getCoinFlipManager().getToggledNotifications().contains(pl.getUniqueId()))
+            //continue;
             pl.sendMessage("");
-            pl.sendMessage(ChatColor.GREEN.toString() + ChatColor.BOLD + "Coin Flip " + ChatColor.DARK_GRAY + "➥ " + this.getColorChosen(player.getUniqueId()).getChatColor() + "\u25a0 " + FactionUtils.getFactionTag(pl, player) + ChatColor.GREEN + " " + player.getDisplayName() + ChatColor.GRAY + " (" + manager.getWinLossRatio(player.getUniqueId(), "-") + ") has defeated " + ChatColor.RED + this.getColorChosen(loser).getChatColor() + "\u25a0 " + FactionUtils.getFactionTag(pl, Bukkit.getPlayer(loser)) + " " + ChatColor.RED + (player.getDisplayName().equals(this.playerName) ? this.player2Name : this.playerName) + ChatColor.GRAY + " (" + manager.getWinLossRatio(loser, "-") + ") in a " + ChatColor.GRAY + ChatColor.UNDERLINE + "$" + this.format.format(totalWines) + ChatColor.GRAY + " /coinflip");
+            pl.sendMessage(ChatColor.GREEN.toString() + ChatColor.BOLD + "Coin Flip " + ChatColor.DARK_GRAY + "➥ " + this.getColorChosen(player.getUniqueId()).getChatColor() + "\u25a0 " + FactionUtils.getFactionTag(pl, player) + ChatColor.GREEN + " " + player.getDisplayName() + ChatColor.GRAY + " (" + gambleUserWinner.getCoinflipWinLossRatio("-") + ") has defeated " + ChatColor.RED + this.getColorChosen(loser).getChatColor() + "\u25a0 " + FactionUtils.getFactionTag(pl, Bukkit.getPlayer(loser)) + " " + ChatColor.RED + (player.getDisplayName().equals(this.playerName) ? this.player2Name : this.playerName) + ChatColor.GRAY + " (" + gambleUserLoser.getCoinflipWinLossRatio("-") + ") in a " + ChatColor.GRAY + ChatColor.UNDERLINE + "$" + this.format.format(totalWines) + ChatColor.GRAY + " /coinflip");
             pl.sendMessage("");
         }
 
-        //Bukkit.getPluginManager().callEvent(new CustomCosmicPlayerEvent(player, "CF_WIN", win, this.wager, loser));
-        Bukkit.getLogger().info("Giving " + player.getName() + " $" + win + " for beating " + (this.playerName.equals(player.getName()) ? this.player2Name : this.playerName) + " in a Coin Flip! (transactionSuccess: " + response + ")");
     }
 
     public CoinColor getColorChosen(UUID uuid) {
@@ -257,50 +250,6 @@ public class CoinFlipMatch {
             Bukkit.getLogger().info("Returning wager of " + this.wager + " to " + player.getName());
             GamblingPlugin.getInstance().getCoinFlipManager().getCoinFlipMatches().remove(this);
         }
-    }
-
-    public Player getStarterPlayer() {
-        return this.starterPlayer;
-    }
-
-    public Player getSecondPlayer() {
-        return this.secondPlayer;
-    }
-
-    public CoinColor getFirstColor() {
-        return this.firstColor;
-    }
-
-    public CoinColor getSecondColor() {
-        return this.secondColor;
-    }
-
-    public CoinColor getWinningColor() {
-        return this.winningColor;
-    }
-
-    public void setFirstColor(CoinColor firstColor) {
-        this.firstColor = firstColor;
-    }
-
-    public void setSecondColor(CoinColor secondColor) {
-        this.secondColor = secondColor;
-    }
-
-    public void setWinningColor(CoinColor winningColor) {
-        this.winningColor = winningColor;
-    }
-
-    public MatchState getMatchState() {
-        return this.matchState;
-    }
-
-    public void setMatchState(MatchState matchState) {
-        this.matchState = matchState;
-    }
-
-    public double getWager() {
-        return this.wager;
     }
 
     public enum MatchState {

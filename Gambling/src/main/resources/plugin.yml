@@ -1,11 +1,15 @@
 name: CrankedGambling
-main: net.crankedpvp.crankedenchants.GamblingPlugin
+main: net.crankedpvp.gambling.GamblingPlugin
 version: ${git.total.commit.count}.0
 description: "§fCommit ID: §a${git.commit.id.abbrev}"
 website: https://crankedpvp.net/
 depend:
   - CrankedUtils
+  - StorageUtil
 commands:
   coinflip:
     description: Coin flip command.
     aliases: [ cf, coinflips, rps ]
+  jackpot:
+    description: Jackpot command.
+    aliases: [ jp, jackpots ]

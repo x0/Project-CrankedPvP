@@ -1,7 +1,0 @@
-jackpot:
-  tax: 0.10
-  drawTime: 14400
-
-coinflip:
-  resetStats: false
-  alertAmount: 1000000
