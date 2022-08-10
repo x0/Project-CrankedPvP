@@ -1,4 +1,4 @@
-package net.astropvp.combatlog.language;
+package net.crankedpvp.combatlog.language;
 
 import com.google.common.collect.ImmutableList;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -18,7 +18,9 @@ public enum Language {
     LEFT_COMBAT,
     COMBAT_DURATION,
     BLACKLISTED_COMMAND,
-    COMBAT_WHITELISTED_COMMANDS
+    COMBAT_WHITELISTED_COMMANDS,
+    ADMIN_RELOADING,
+    ADMIN_RELOADED
 
     ;
 

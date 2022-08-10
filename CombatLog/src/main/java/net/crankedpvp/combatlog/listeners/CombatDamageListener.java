@@ -1,7 +1,8 @@
-package net.astropvp.combatlog.listeners;
+package net.crankedpvp.combatlog.listeners;
 
-import net.astropvp.combatlog.language.Language;
-import net.astropvp.combatlog.tasks.CombatTimer;
+import net.crankedpvp.combatlog.language.Language;
+import net.crankedpvp.combatlog.tasks.CombatTimer;
+import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.GameMode;
 import org.bukkit.entity.EnderPearl;
 import org.bukkit.entity.Player;
@@ -69,11 +70,11 @@ public class CombatDamageListener implements Listener {
     private void handleCombatTag(@NotNull Player victim, @Nullable Player attacker) {
 
         if (attacker != null) {
-            Language.ENTER_COMBAT.send(victim);
-            Language.ENTER_COMBAT.send(attacker);
+            victim.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
+            attacker.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
             this.handleTagActions(attacker);
         } else {
-            Language.ENTER_COMBAT.send(victim);
+            victim.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
         }
 
         this.handleTagActions(victim);

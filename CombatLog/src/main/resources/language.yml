@@ -1,0 +1,9 @@
+ENTER_COMBAT: "&c&lCombatLog &8➥ &7You have &aentered &7combat. Do not log out for &a%duration%&7 seconds."
+LEFT_COMBAT: "&c&lCombatLog &8➥ &7You have &cleft&7 combat. You can now safely log out."
+COMBAT_DURATION: 10
+BLACKLISTED_COMMAND: "&c&lCombatLog &8➥ &7That command is &cnot &7allowed while in combat."
+ADMIN_RELOADING: "&c&lCombatLog &8➥ &7Reloading configs now..."
+ADMIN_RELOADED: "&c&lCombatLog &8➥ &7Reloaded configs and other cool stuff. Took &d%took%ms&7."
+COMBAT_WHITELISTED_COMMANDS:
+  - "bless"
+  - "apply"

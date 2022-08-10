@@ -1,6 +1,6 @@
-package net.astropvp.combatlog.language;
+package net.crankedpvp.combatlog.language;
 
-import net.astropvp.combatlog.CombatlogPlugin;
+import net.crankedpvp.combatlog.CombatlogPlugin;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;

@@ -28,7 +28,12 @@ public class PlayerDeathListener implements Listener {
         final List<ItemStack> items =  event.getDrops();
         items.removeIf(itemStack -> itemStack.getType() == Material.POTION);
         if (blockedWorlds.contains(event.getEntity().getLocation().getWorld().getName())) return;
-        ReviveLog reviveLog = new ReviveLog(event.getEntity().getUniqueId(), System.currentTimeMillis(),  items, event.getEntity().getKiller().getName(), event.getEntity().getLastDamage(), event.getEntity().getLocation());
+        ReviveLog reviveLog;
+        if (event.getEntity().getKiller() == null) {
+            reviveLog = new ReviveLog(event.getEntity().getUniqueId(), System.currentTimeMillis(), items, event.getEntity().getLastDamage(), event.getEntity().getLocation());
+        } else {
+            reviveLog = new ReviveLog(event.getEntity().getUniqueId(), System.currentTimeMillis(), items, event.getEntity().getKiller().getName(), event.getEntity().getLastDamage(), event.getEntity().getLocation());
+        }
         reviveManager.addReviveLog(event.getEntity().getUniqueId(), reviveLog);
     }
 

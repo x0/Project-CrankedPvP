@@ -1,9 +1,9 @@
-package net.astropvp.combatlog.listeners;
+package net.crankedpvp.combatlog.listeners;
 
 import java.util.List;
 
-import net.astropvp.combatlog.language.Language;
-import net.astropvp.combatlog.tasks.CombatTimer;
+import net.crankedpvp.combatlog.language.Language;
+import net.crankedpvp.combatlog.tasks.CombatTimer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -18,7 +18,7 @@ public class CombatWhitelistedCommand implements Listener {
 
         if (!CombatTimer.playersInCombat.containsKey(player)) return;
 
-        if (player.hasPermission("cranked.admin")) return;
+        //if (player.hasPermission("cranked.admin")) return;
 
         String command = event.getMessage().replace("/", "");
         List<String> whitelistedCommands = Language.COMBAT_WHITELISTED_COMMANDS.getValuesAsList();

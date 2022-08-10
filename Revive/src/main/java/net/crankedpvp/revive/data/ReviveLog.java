@@ -40,6 +40,15 @@ public class ReviveLog implements Serializable {
         this.location = location;
     }
 
+    public ReviveLog(UUID uuid, long time, List<ItemStack> items , double lastDamage, Location location) {
+        this.uuid = uuid;
+        this.time = time;
+        this.items = items;
+        this.killerName = "none";
+        this.lastDamage = lastDamage;
+        this.location = location;
+    }
+
     public void revivePlayer(Player whoRevived) {
         LocalDateTime localDateTime = LocalDateTime.now(ZoneId.of("America/New_York"));
         DateTimeFormatter DATE_FORMATED = DateTimeFormatter.ofPattern("EEE, MMM dd | HH:mm");
