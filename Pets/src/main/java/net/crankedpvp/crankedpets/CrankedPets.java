@@ -8,6 +8,7 @@ import net.crankedpvp.crankedpets.language.LanguageHandler;
 import net.crankedpvp.crankedpets.listeners.PetListeners;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.PetsRegister;
+import net.crankedpvp.crankedpets.struct.config.PetConfigManager;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -21,6 +22,7 @@ public class CrankedPets extends JavaPlugin {
     public LanguageHandler languageHandler;
     private PetsRegister petRegister;
     private CommandManager commandManager;
+    private PetConfigManager petConfigManager;
 
     @Override
     public void onEnable() {
@@ -29,10 +31,11 @@ public class CrankedPets extends JavaPlugin {
         this.languageHandler = new LanguageHandler(this);
         this.languageHandler.load();
 
-
-
         this.petRegister = new PetsRegister();
         this.petRegister.initialize();
+
+        this.petConfigManager = new PetConfigManager(this);
+        this.petConfigManager.setupFiles();
 
         this.commandManager = new CommandManager(this);
         this.registerCommandParameters();

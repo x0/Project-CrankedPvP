@@ -6,6 +6,7 @@ import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.language.Language;
 import net.crankedpvp.crankedmasks.language.LanguageHandler;
 import net.crankedpvp.crankedmasks.struct.Mask;
+import net.crankedpvp.crankedmasks.struct.config.MaskConfigManager;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -13,9 +14,11 @@ import org.bukkit.entity.Player;
 public class AdminMaskCommand extends CommandBase {
 
     private final LanguageHandler languageHandler;
+    private final MaskConfigManager maskConfigManager;
 
     public AdminMaskCommand(CrankedMasks plugin) {
         this.languageHandler = plugin.getLanguageHandler();
+        this.maskConfigManager = plugin.getMaskConfigManager();
     }
 
     @Default
@@ -51,6 +54,7 @@ public class AdminMaskCommand extends CommandBase {
         long then = System.currentTimeMillis();
 
         this.languageHandler.load();
+        this.maskConfigManager.reloadFiles();
 
         long diff = System.currentTimeMillis() - then;
         Language.ADMIN_RELOADED.send(sender, str -> str.replace("%took%", String.valueOf(diff)));

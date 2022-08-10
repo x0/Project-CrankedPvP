@@ -6,6 +6,7 @@ import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.language.Language;
 import net.crankedpvp.crankedpets.language.LanguageHandler;
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedpets.struct.config.PetConfigManager;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -13,9 +14,11 @@ import org.bukkit.entity.Player;
 public class AdminPetCommand extends CommandBase {
 
     private final LanguageHandler languageHandler;
+    private final PetConfigManager petConfigManager;
 
     public AdminPetCommand(CrankedPets plugin) {
         this.languageHandler = plugin.getLanguageHandler();
+        this.petConfigManager = plugin.getPetConfigManager();
     }
 
     @Default
@@ -25,7 +28,7 @@ public class AdminPetCommand extends CommandBase {
     }
 
     @SubCommand("pet")
-    @WrongUsage("&cUsage: /cm pet <pet> [player]")
+    @WrongUsage("&cUsage: /cp pet <pet> [player]")
     @Permission("cranked.admin")
     public void petCommand(CommandSender sender, @Completion("#pets") Pet pet, @Completion("#players") @Optional Player player) {
         if (pet == null) {
@@ -44,13 +47,14 @@ public class AdminPetCommand extends CommandBase {
     }
 
     @SubCommand("reload")
-    @WrongUsage("&cUsage: /cm reload")
+    @WrongUsage("&cUsage: /cp reload")
     @Permission("cranked.admin")
     public void reloadCommand(Player sender) {
         Language.ADMIN_RELOADING.send(sender);
         long then = System.currentTimeMillis();
 
         this.languageHandler.load();
+        this.petConfigManager.reloadFiles();
 
         long diff = System.currentTimeMillis() - then;
         Language.ADMIN_RELOADED.send(sender, str -> str.replace("%took%", String.valueOf(diff)));
