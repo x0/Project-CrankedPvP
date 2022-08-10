@@ -8,3 +8,5 @@ depend:
   - FactionsKore
   - CrankedEnchants
   - StorageUtil
+  - Essentials
+  - CrankedSpawners

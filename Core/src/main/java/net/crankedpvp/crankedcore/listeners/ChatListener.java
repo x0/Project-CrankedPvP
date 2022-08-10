@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedcore.listeners;
 
+import com.earth2me.essentials.utils.DateUtil;
 import com.golfing8.kore.FactionsKore;
 import com.golfing8.kore.feature.ShieldFeature;
 import com.massivecraft.factions.FPlayer;
@@ -11,6 +12,7 @@ import net.crankedpvp.crankedcore.data.CrankedUserManager;
 import net.crankedpvp.crankedcore.managers.StaffChatManager;
 import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.cache.cooldown.CurrentCooldown;
+import net.crankedpvp.spawners.SpawnerPlugin;
 import net.luckperms.api.LuckPermsProvider;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -121,7 +123,7 @@ public class ChatListener extends CurrentCooldown implements Listener {
                                 "&4* &cPower: &a" + (int) faction.getPower() + "&8/&a" + (int) faction.getPowerMax() + " \n" +
                                 "&4* &cShield: &f" + shieldStatus + "\n" +
                                 "&4* &cOnline: &f" + faction.getOnlinePlayers().size() + " \n" +
-                                //"&4* &cFtop: &f" + FactionsTopAPI.getFactionTop(faction) + " \n" +
+                                "&4* &cFtop: &f" + SpawnerPlugin.getInstance().getFactionsTopManager().getFactionTop(faction) + " \n" +
                                 //"&4* &cFaction Koth Wins: &f" + CosmicKOTHAPI.getFactionKothWins(FactionUtils.getFaction(event.getPlayer())) + " \n\n" +
                                 "&7&oClick to view this faction",
                         "/f who " + player.getName()
@@ -134,7 +136,7 @@ public class ChatListener extends CurrentCooldown implements Listener {
                             "&4* &cNick: &f" + player.getDisplayName() + " \n" +
                             "&4* &cFaction: &f" +faction.getTag() + " \n" +
                             "&4* &cBalance: &a$" + NumberUtils.formatMoney(EconomyUtils.getBalance(player)) + " \n" +
-                            //"&4* &cLogged in: &f" + DateUtil.formatDateDiff(EssentialsUtils.getEssentials().getUser(player).getLastLogin()) + " ago" + " \n" +
+                            "&4* &cLogged in: &f" + DateUtil.formatDateDiff(EssentialsUtils.getEssentials().getUser(player).getLastLogin()) + " ago" + " \n" +
                             "&7&oClick to see when the player logged online",
                     "/stats " + player.getName()
             );
