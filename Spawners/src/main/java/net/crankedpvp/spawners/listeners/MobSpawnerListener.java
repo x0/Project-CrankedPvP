@@ -17,7 +17,6 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.block.CreatureSpawner;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -31,11 +30,11 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 public class MobSpawnerListener implements Listener {
 
-    private final ConfigurationSection config;
+    private final ConfigManager configManager;
     private final SpawnerPlugin plugin;
 
     public MobSpawnerListener(SpawnerPlugin plugin) {
-        this.config = plugin.getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getConfigurationSection("spawners");
+        this.configManager = plugin.getConfigManager();
         this.plugin = plugin;
     }
 
@@ -46,7 +45,7 @@ public class MobSpawnerListener implements Listener {
             return;
         }
 
-        boolean allowSpawners = this.config.getBoolean("can-place");
+        boolean allowSpawners = this.configManager.getConfig(ConfigManager.ConfigFile.PRIMARY).getConfigurationSection("spawners").getBoolean("can-place");
 
         if (!allowSpawners) {
             event.getPlayer().sendMessage(CC.translate("&c&l(!)&c Spawner placement has been disabled!"));
@@ -178,7 +177,7 @@ public class MobSpawnerListener implements Listener {
                                             return;
                                         }
 
-                                        boolean allowSpawners = plugin.getConfig().getBoolean("spawners.allow-spawner-placement");
+                                        boolean allowSpawners = plugin.getConfig().getBoolean("spawners.can-place");
 
 
                                         if (!allowSpawners) {

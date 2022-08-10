@@ -39,6 +39,7 @@ public class CommandStopSpawnersPlace extends CommandBase {
             Bukkit.broadcastMessage(CC.translate(""));
             SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).set("spawners.can-place", false);
         }
-        SpawnerPlugin.getInstance().getConfigManager().reloadFiles();
+        SpawnerPlugin.getInstance().getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY).saveConfig();
+        SpawnerPlugin.getInstance().getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY).reloadConfig();
     }
 }
