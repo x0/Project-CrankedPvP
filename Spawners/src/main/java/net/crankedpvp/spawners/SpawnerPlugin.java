@@ -90,8 +90,8 @@ public class SpawnerPlugin extends JavaPlugin {
 
     private void registerCommandParameters() {
         this.commandManager.getParameterHandler().register(EntityType.class, argument -> {
-            EntityType mask = EntityType.valueOf(String.valueOf(argument));
-            return new TypeResult(mask, argument);
+            EntityType type = EntityType.valueOf(String.valueOf(argument).toUpperCase());
+            return new TypeResult(type, argument);
         });
     }
 

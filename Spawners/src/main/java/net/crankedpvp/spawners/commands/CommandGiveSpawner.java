@@ -22,7 +22,7 @@ public class CommandGiveSpawner extends CommandBase {
     @Permission("cranked.admin")
     @Default
     @WrongUsage("&cUsage: /givespawner [IGN] [Type] [Amount]")
-    public void onCommand(CommandSender sender, @Completion("#players") Player forPlayer, @Completion("#entities") EntityType type, @Optional Integer amount) {
+    public void onCommand(CommandSender sender, @Completion("#players") Player forPlayer, @Completion("#enum") EntityType type, @Optional Integer amount) {
         if (amount == null) {
             amount = 1;
         }
