@@ -64,6 +64,7 @@ public class CrankedCore extends JavaPlugin {
                 , new AntiSlimeSplitListener()
                 , new AntiVillagerTradeListener()
                 , new NoHungerListener()
+                , new AutoFlyListener()
 
         );
 
@@ -76,6 +77,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new StaffChatCommand(this));
         this.commandManager.register(new GodsetCommand(this));
         this.commandManager.register(new ChatColorCommand(this));
+        this.commandManager.register(new AdminCoreCommand());
 
 
     }

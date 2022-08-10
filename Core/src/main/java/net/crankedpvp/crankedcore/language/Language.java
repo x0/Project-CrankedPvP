@@ -23,7 +23,9 @@ public enum Language {
     STAFF_CHAT_JOIN,
     STAFF_CHAT_LEAVE,
     FULL_INVENTORY,
-    GODSET_SUCCESS
+    GODSET_SUCCESS,
+    ADMIN_RELOADING,
+    ADMIN_RELOADED
 
     ;
 

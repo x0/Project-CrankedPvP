@@ -13,7 +13,6 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 @Command("chatcolor")
-@Alias({"cc"})
 public class ChatColorCommand extends CommandBase {
     private final CrankedUserManager crankedUserManager;
     private final CrankedCore plugin;
