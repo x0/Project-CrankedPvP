@@ -23,7 +23,6 @@ import com.drtshock.playervaults.config.Loader;
 import com.drtshock.playervaults.config.file.Config;
 import com.drtshock.playervaults.config.file.Translation;
 import com.drtshock.playervaults.listeners.Listeners;
-import com.drtshock.playervaults.listeners.PvSearchListener;
 import com.drtshock.playervaults.listeners.SignListener;
 import com.drtshock.playervaults.listeners.VaultPreloadListener;
 import com.drtshock.playervaults.tasks.Cleanup;
@@ -142,7 +141,6 @@ public class PlayerVaults extends JavaPlugin {
         getCommand("pvconvert").setExecutor(new ConvertCommand(this));
         getCommand("pvsign").setExecutor(new SignCommand(this));
         this.getCommand("pvsearch").setExecutor(new SearchCommand());
-        this.getServer().getPluginManager().registerEvents(new PvSearchListener(), this);
         debug("registered commands", time);
         time = System.currentTimeMillis();
         useVault = EconomyOperations.setup();

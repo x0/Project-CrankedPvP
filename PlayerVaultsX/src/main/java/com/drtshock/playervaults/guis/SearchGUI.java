@@ -55,13 +55,12 @@ import java.util.Map;
                 event.setCancelled(true);
             }));
 
-            for (Integer integer : hashMap.keySet()) {
-                int key = integer;
-
-                for (Object o : hashMap.get(key)) {
-                    ItemStack itemStack = (ItemStack) o;
+            for (Map.Entry<Integer, ArrayList<ItemStack>> entry : hashMap.entrySet()) {
+                int key = entry.getKey();
+                List<ItemStack> items = entry.getValue();
+                for (ItemStack itemStack : items) {
                     ItemMeta meta = itemStack.getItemMeta();
-                    meta.setDisplayName(CC.translate(meta.getDisplayName() + " &f&a&lVault &f#" + key));
+                    meta.setDisplayName(CC.translate(meta.getDisplayName() + " &f&c&lVault &f#" + key));
                     Object lore;
                     if (meta.getLore() == null) {
                         lore = new ArrayList<>();
@@ -85,7 +84,7 @@ import java.util.Map;
         }
 
         public ItemStack createFillerItem() {
-            ItemStack item = new ItemStack(Material.valueOf("STAINED_GLASS_PANE"), 1, (short)DyeColor.GRAY.getDyeData());
+            ItemStack item = new ItemStack(Material.valueOf("STAINED_GLASS_PANE"), 1, (short)7);
             ItemMeta meta = item.getItemMeta();
             meta.setDisplayName(CC.translate("&f"));
             item.setItemMeta(meta);
