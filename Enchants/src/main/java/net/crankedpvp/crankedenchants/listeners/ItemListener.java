@@ -295,10 +295,11 @@ public class ItemListener implements Listener {
     public void onPlayerDeathUpdateSoulTracker(PlayerDeathEvent event) {
         Player killer = event.getEntity().getKiller();
 
-        if (killer.getItemInHand() == null) return;
+        if (killer == null) return;
 
         ItemStack itemStack = killer.getItemInHand();
 
+        if (killer.getItemInHand() == null) return;
         if (!ItemUtils.isWeapon(itemStack)) return;
 
         EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
