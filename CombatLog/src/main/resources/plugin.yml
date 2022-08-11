@@ -1,0 +1,5 @@
+name: CrankedCombatLog
+version: 1.1
+main: net.crankedpvp.combatlog.CombatlogPlugin
+depend:
+  - CrankedUtils

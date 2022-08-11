@@ -1,8 +1,11 @@
 package net.crankedpvp.shards.guis;
 
+import com.earth2me.essentials.utils.DateUtil;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.StringUtils;
+import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.shards.ShardsPlugin;
 import net.crankedpvp.shards.managers.ShardsManager;
 import net.crankedpvp.shards.data.ShardsUser;
@@ -10,6 +13,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import net.crankedpvp.shards.struct.ShardTransaction;
 import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
@@ -32,6 +36,13 @@ public class MainShardsGUI {
             ShardsShopGUI shardsShopGUI = new ShardsShopGUI(player);
             shardsShopGUI.getShardsGUI().open(player);
         }));
+        this.shardsGUI.setItem(3, 7, new GuiItem(createRecentTransactions()));
+        Bukkit.getScheduler().scheduleSyncRepeatingTask(ShardsPlugin.getInstance(), ()-> {
+            this.shardsGUI.updateItem(3, 7, new GuiItem(createRecentTransactions()));
+        }, 20L, 20L);
+        Bukkit.getScheduler().scheduleSyncRepeatingTask(ShardsPlugin.getInstance(), ()-> {
+            this.shardsGUI.updateItem(6, 5, new GuiItem(createUserInfoItem(player.getUniqueId())));
+        }, 20L, 20L);
     }
 
     public ItemStack createUserInfoItem(UUID uuid) {
@@ -53,6 +64,18 @@ public class MainShardsGUI {
                 .colorize()
                 .build();
     }
+
+    public ItemStack createRecentTransactions() {
+        ShardsManager shardsManager = ShardsPlugin.getInstance().getShardsManager();
+        ItemBuilder builder = new ItemBuilder(Material.PAPER, "&b&lRecent Transactions").addLore("&7This will show the 10 most recent transactions.").addLore("").colorize();
+        for (ShardTransaction transaction : shardsManager.getRecentTransactionsList()) {
+            builder.addLore("&b&l * &f" + Bukkit.getOfflinePlayer(transaction.getBuyer()).getName() + "&7 purchased " +  (transaction.getItem().getItemMeta().getDisplayName() == null ? StringUtils.getProperCase(transaction.getItem().getType().name()) : transaction.getItem().getItemMeta().getDisplayName()) + "&7 for &3♦&b" + NumberUtils.formatMoney(transaction.getPrice()) +"&7. &8(&f" +  TimeUtils.formatSeconds(((System.currentTimeMillis() - transaction.getTime())/1000)) + " ago&8)");
+        }
+
+        return builder.colorize().build();
+    }
+
+
 
     public ItemStack createPreviousItem() {
         return new ItemBuilder(Material.ARROW, CC.translate("&c<- Previous Page"), "&7Right-Click&7 to go to the previous page.").colorize().build();

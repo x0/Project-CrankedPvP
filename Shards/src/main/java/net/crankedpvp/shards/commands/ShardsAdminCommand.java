@@ -5,6 +5,8 @@ import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Permission;
 import me.mattstudios.mf.annotations.SubCommand;
 import me.mattstudios.mf.base.CommandBase;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.shards.ShardsPlugin;
 import net.crankedpvp.shards.language.Language;
 import org.bukkit.Material;
@@ -33,10 +35,40 @@ public class ShardsAdminCommand extends CommandBase {
     public void onAddItem(CommandSender sender, Double price) {
         Player player = ((Player)sender);
         if (player.getItemInHand() == null || player.getItemInHand().getType() == Material.AIR) {
-            player.sendMessage("Hold something!");
+            Language.EMPTY_HAND.send(player);
             return;
         }
         ShardsPlugin.getInstance().getShardsShopManager().getShopItems().put(player.getItemInHand(), price);
+        Language.ADDED_ITEM_SHOP.send(player);
+
+    }
+
+    @SubCommand("give")
+    @Permission("cranked.admin")
+    public void onGiveShards(CommandSender sender, Player toPlayer, Double amount) {
+        Player player = ((Player)sender);
+        ShardsPlugin.getInstance().getShardsManager().getShardsUser(toPlayer.getUniqueId()).addShards(amount);
+        toPlayer.sendMessage(CC.translate(Language.SHARDS_ADDED.getMessage().replace("%amount%", NumberUtils.formatMoney(amount))));
+        String giving = Language.SHARDS_GIVING.getMessage().replace("%amount%", NumberUtils.formatMoney(amount));
+        giving = giving.replace("%player%", toPlayer.getName());
+        player.sendMessage(CC.translate(giving));
+    }
+
+    @SubCommand("removeitem")
+    @Permission("cranked.admin")
+    public void onRemoveItem(CommandSender sender) {
+        Player player = ((Player)sender);
+        if (player.getItemInHand() == null || player.getItemInHand().getType() == Material.AIR) {
+            Language.EMPTY_HAND.send(player);
+            return;
+        }
+        if (!ShardsPlugin.getInstance().getShardsShopManager().getShopItems().containsKey(player.getItemInHand())) {
+            Language.NOT_IN_SHOP.send(player);
+            return;
+        }
+        ShardsPlugin.getInstance().getShardsShopManager().getShopItems().remove(player.getItemInHand());
+        Language.REMOVED_ITEM_SHOP.send(player);
+
     }
 
 }

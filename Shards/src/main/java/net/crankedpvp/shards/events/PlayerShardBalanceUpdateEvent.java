@@ -15,13 +15,10 @@ public class PlayerShardBalanceUpdateEvent extends Event implements Cancellable 
     private boolean canceled = false;
 
     @Getter
-    private final int oldBalance;
+    private final long oldBalance;
 
     @Getter
-    private final int newBalance;
-
-    @Getter
-    private final int amount;
+    private final long newBalance;
 
     @Getter
     private final ShardBalanceUpdateType shardBalanceUpdateType;

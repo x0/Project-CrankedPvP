@@ -24,8 +24,13 @@ public class ShardsShopManager {
 
     }
     public int getPurchaseAbleItemsAmount(long balance) {
-        //TODO implement
-        return 0;
+        int amount = 0;
+        for (Double price : shopItems.values()) {
+            if (balance >= price) {
+                amount++;
+            }
+        }
+        return amount;
     }
     public void reload(ShardsPlugin plugin) {
         this.shopItems.clear();
@@ -54,4 +59,5 @@ public class ShardsShopManager {
 
         ShardsPlugin.getInstance().getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.SHOP).saveConfig();
     }
+
 }

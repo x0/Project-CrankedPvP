@@ -7,7 +7,6 @@ import net.crankedpvp.shards.struct.ShardTransaction;
 import net.crankedpvp.storageutils.utils.KeyToSave;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
-import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,23 +37,32 @@ public class ShardsUser implements KeyToSave {
         this.uuid = UUID.fromString(s);
     }
 
-    public boolean canAfford(int price) {
+    public boolean canAfford(double price) {
         return balance >= price;
     }
 
-    public void addShards(int amount) {
-        ShardsPlugin.getInstance().getShardsManager().setTotalShards(ShardsPlugin.getInstance().getShardsManager().getTotalShards()+amount);
+    public void addShards(double amount) {
+        ShardsPlugin.getInstance().getShardsManager().setTotalShards((long) (ShardsPlugin.getInstance().getShardsManager().getTotalShards()+amount));
         balance+=amount;
     }
 
-    public void removeShards(int amount) {
-        ShardsPlugin.getInstance().getShardsManager().setTotalShards(ShardsPlugin.getInstance().getShardsManager().getTotalShards()-amount);
+    public void removeShards(double amount) {
+        ShardsPlugin.getInstance().getShardsManager().setTotalShards((long) (ShardsPlugin.getInstance().getShardsManager().getTotalShards()-amount));
         spent+=amount;
         balance-=amount;
     }
 
     public void resetShards() {
         balance = 0;
+    }
+
+    public void addTransation(ShardTransaction shardTransaction) {
+        boolean canOffer = ShardsPlugin.getInstance().getShardsManager().getRecentTransactions().offer(shardTransaction);
+        if (!canOffer) {
+            ShardsPlugin.getInstance().getShardsManager().getRecentTransactions().poll();
+            ShardsPlugin.getInstance().getShardsManager().getRecentTransactions().offer(shardTransaction);
+        }
+        transactions.add(shardTransaction);
     }
 
     public OfflinePlayer getOfflinePlayer() {

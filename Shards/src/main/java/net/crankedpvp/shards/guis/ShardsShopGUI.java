@@ -28,14 +28,21 @@ public class ShardsShopGUI {
         this.shardsGUI = new PaginatedGui(6, 54, "Shards Shop Menu");
         this.shardsGUI.setDefaultClickAction(event -> event.setCancelled(true));
         this.shardsGUI.getFiller().fillBorder(new GuiItem(createFillerItem()));
-        this.shardsGUI.setItem(6, 5, new GuiItem(createUserInfoItem(player.getUniqueId())));
-        this.shardsGUI.setItem(6, 4, new GuiItem(createPreviousItem()));
-        this.shardsGUI.setItem(6, 6, new GuiItem(createNextItem()));
+            this.shardsGUI.setItem(6, 5, new GuiItem(createUserInfoItem(player.getUniqueId())));
+        this.shardsGUI.setItem(6, 1, new GuiItem(createPreviousItem(), event -> {
+            MainShardsGUI mainShardsGUI = new MainShardsGUI(player);
+            mainShardsGUI.getShardsGUI().open(player);
+        }));
+        Bukkit.getScheduler().scheduleSyncRepeatingTask(ShardsPlugin.getInstance(), ()-> {
+            this.shardsGUI.updateItem(6, 5, new GuiItem(createUserInfoItem(player.getUniqueId())));
+        }, 20L, 20L);
 
         for (Map.Entry<ItemStack, Double> entry : ShardsPlugin.getInstance().getShardsShopManager().getShopItems().entrySet()) {
             double price = entry.getValue();
             ItemStack item = new ItemBuilder(entry.getKey().clone()).addLore("").addLore("&b&l* &fPrice: &3♦&b" + price).colorize().build();
-            this.shardsGUI.addItem(new GuiItem(item));
+            this.shardsGUI.addItem(new GuiItem(item, event -> {
+                ShardsPlugin.getInstance().getShardsManager().purchaseItem(player.getUniqueId(), item, price);
+            }));
         }
 
     }
@@ -61,7 +68,7 @@ public class ShardsShopGUI {
     }
 
     public ItemStack createPreviousItem() {
-        return new ItemBuilder(Material.ARROW, CC.translate("&c<- Previous Page"), "&7Right-Click&7 to go to the previous page.").colorize().build();
+        return new ItemBuilder(Material.ARROW, CC.translate("&c<- Go Back"), "&7Right-Click&7 to go to the previous page.").colorize().build();
     }
     public ItemStack createNextItem() {
         return new ItemBuilder(Material.ARROW, CC.translate("&aNext Page ->"), "&7Right-Click&7 to go to the next page.").colorize().build();
