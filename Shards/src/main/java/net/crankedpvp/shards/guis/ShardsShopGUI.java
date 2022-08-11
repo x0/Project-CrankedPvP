@@ -24,35 +24,36 @@ import java.util.UUID;
 public class ShardsShopGUI {
     private PaginatedGui shardsGUI;
 
+    private ShardsManager shardsManager = ShardsPlugin.getInstance().getShardsManager();
+
+
     public ShardsShopGUI(Player player) {
+        ShardsUser shardsUser = shardsManager.getShardsUser(player.getUniqueId());
         this.shardsGUI = new PaginatedGui(6, 54, "Shards Shop Menu");
         this.shardsGUI.setDefaultClickAction(event -> event.setCancelled(true));
         this.shardsGUI.getFiller().fillBorder(new GuiItem(createFillerItem()));
-            this.shardsGUI.setItem(6, 5, new GuiItem(createUserInfoItem(player.getUniqueId())));
+        this.shardsGUI.setItem(6, 5, new GuiItem(createUserInfoItem(shardsUser)));
         this.shardsGUI.setItem(6, 1, new GuiItem(createPreviousItem(), event -> {
             MainShardsGUI mainShardsGUI = new MainShardsGUI(player);
             mainShardsGUI.getShardsGUI().open(player);
         }));
-        Bukkit.getScheduler().scheduleSyncRepeatingTask(ShardsPlugin.getInstance(), ()-> {
-            this.shardsGUI.updateItem(6, 5, new GuiItem(createUserInfoItem(player.getUniqueId())));
+        Bukkit.getScheduler().scheduleSyncRepeatingTask(ShardsPlugin.getInstance(), () -> {
+            this.shardsGUI.updateItem(6, 5, new GuiItem(createUserInfoItem(shardsUser)));
         }, 20L, 20L);
 
         for (Map.Entry<ItemStack, Double> entry : ShardsPlugin.getInstance().getShardsShopManager().getShopItems().entrySet()) {
             double price = entry.getValue();
-            ItemStack item = new ItemBuilder(entry.getKey().clone()).addLore("").addLore("&b&l* &fPrice: &3♦&b" + price).colorize().build();
-            this.shardsGUI.addItem(new GuiItem(item, event -> {
+            ItemStack item = entry.getKey();
+            this.shardsGUI.addItem(new GuiItem(new ItemBuilder(item.clone()).addLore("").addLore("&b&l* &fPrice: &3♦&b" + price).colorize().build(), event -> {
                 ShardsPlugin.getInstance().getShardsManager().purchaseItem(player.getUniqueId(), item, price);
             }));
         }
 
     }
 
-    public ItemStack createUserInfoItem(UUID uuid) {
-        ShardsManager shardsManager = ShardsPlugin.getInstance().getShardsManager();
-        ShardsUser shardsUser = shardsManager.getShardsUser(uuid);
-        Player player = Bukkit.getPlayer(uuid);
-        return new ItemBuilder(SkullUtils.getSkullFromPlayer(Bukkit.getPlayer(uuid)))
-                .setName("&b&l"+player.getName() + "'s Shards Info")
+    public ItemStack createUserInfoItem(ShardsUser shardsUser) {
+        return new ItemBuilder(SkullUtils.getSkullFromPlayer(Bukkit.getPlayer(shardsUser.getOfflinePlayer().getUniqueId())))
+                .setName("&b&l"+shardsUser.getOfflinePlayer().getName() + "'s Shards Info")
                 .addLore("")
                 .addLore("&3&lPlayer Info")
                 .addLore("&b&l * &fBalance&7: &3♦&b" + NumberUtils.formatMoney(shardsUser.getBalance()))
@@ -70,10 +71,12 @@ public class ShardsShopGUI {
     public ItemStack createPreviousItem() {
         return new ItemBuilder(Material.ARROW, CC.translate("&c<- Go Back"), "&7Right-Click&7 to go to the previous page.").colorize().build();
     }
+
     public ItemStack createNextItem() {
         return new ItemBuilder(Material.ARROW, CC.translate("&aNext Page ->"), "&7Right-Click&7 to go to the next page.").colorize().build();
 
     }
+
     public ItemStack createFillerItem() {
         return new ItemBuilder(new ItemStack(Material.STAINED_GLASS_PANE, 1, DyeColor.GRAY.getData())).setName("&7").colorize().build();
     }

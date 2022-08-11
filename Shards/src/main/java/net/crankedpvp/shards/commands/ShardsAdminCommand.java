@@ -12,6 +12,7 @@ import net.crankedpvp.shards.language.Language;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 @Command("ashards")
 @Alias("ashard")
@@ -34,11 +35,14 @@ public class ShardsAdminCommand extends CommandBase {
     @Permission("cranked.admin")
     public void onAddItem(CommandSender sender, Double price) {
         Player player = ((Player)sender);
-        if (player.getItemInHand() == null || player.getItemInHand().getType() == Material.AIR) {
+        ItemStack item = player.getItemInHand().clone();
+        if (item == null || player.getItemInHand().getType() == Material.AIR) {
             Language.EMPTY_HAND.send(player);
             return;
         }
         ShardsPlugin.getInstance().getShardsShopManager().getShopItems().put(player.getItemInHand(), price);
+        ShardsPlugin.getInstance().getShardsShopManager().addItemStack(item, price);
+
         Language.ADDED_ITEM_SHOP.send(player);
 
     }
@@ -58,15 +62,18 @@ public class ShardsAdminCommand extends CommandBase {
     @Permission("cranked.admin")
     public void onRemoveItem(CommandSender sender) {
         Player player = ((Player)sender);
-        if (player.getItemInHand() == null || player.getItemInHand().getType() == Material.AIR) {
+        ItemStack item = player.getItemInHand().clone();
+        if (item == null || item.getType() == Material.AIR) {
             Language.EMPTY_HAND.send(player);
             return;
         }
-        if (!ShardsPlugin.getInstance().getShardsShopManager().getShopItems().containsKey(player.getItemInHand())) {
+        if (!ShardsPlugin.getInstance().getShardsShopManager().getShopItems().containsKey(item)) {
             Language.NOT_IN_SHOP.send(player);
             return;
         }
-        ShardsPlugin.getInstance().getShardsShopManager().getShopItems().remove(player.getItemInHand());
+        ShardsPlugin.getInstance().getShardsShopManager().getShopItems().remove(item);
+        ShardsPlugin.getInstance().getShardsShopManager().deleteItemStack(item);
+
         Language.REMOVED_ITEM_SHOP.send(player);
 
     }

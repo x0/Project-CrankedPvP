@@ -19,12 +19,14 @@ public class ShardsUser implements KeyToSave {
     private long balance;
     private long spent;
     private List<ShardTransaction> transactions;
+    private long lastDailyRewardClaimed;
 
     public ShardsUser(UUID uuid) {
         this.uuid = uuid;
         this.balance = 0;
         this.spent = 0;
         this.transactions = new ArrayList<>();
+        this.lastDailyRewardClaimed = 0;
     }
 
     @Override
@@ -39,6 +41,10 @@ public class ShardsUser implements KeyToSave {
 
     public boolean canAfford(double price) {
         return balance >= price;
+    }
+
+    public boolean canRedeemDailyreward() {
+        return System.currentTimeMillis() >= this.lastDailyRewardClaimed + 86400000;
     }
 
     public void addShards(double amount) {

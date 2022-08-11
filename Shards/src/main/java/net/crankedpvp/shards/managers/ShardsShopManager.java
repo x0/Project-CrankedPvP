@@ -60,4 +60,21 @@ public class ShardsShopManager {
         ShardsPlugin.getInstance().getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.SHOP).saveConfig();
     }
 
+    public void deleteItemStack(ItemStack item) {
+        ConfigManager configmanager = ShardsPlugin.getInstance().getConfigManager();
+        FileConfiguration config = configmanager.getConfig(ConfigManager.ConfigFile.SHOP);
+        ConfigurationSection configurationSection = config.getConfigurationSection("shop.items");
+        configurationSection.set(ItemStackSerializer.serialize(item), null);
+        ShardsPlugin.getInstance().getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.SHOP).saveConfig();
+    }
+
+    public void addItemStack(ItemStack item, double price) {
+        ConfigManager configmanager = ShardsPlugin.getInstance().getConfigManager();
+        FileConfiguration config = configmanager.getConfig(ConfigManager.ConfigFile.SHOP);
+        ConfigurationSection configurationSection = config.getConfigurationSection("shop.items");
+        configurationSection.set(ItemStackSerializer.serialize(item), price);
+        ShardsPlugin.getInstance().getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.SHOP).saveConfig();
+    }
+
+
 }

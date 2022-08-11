@@ -36,6 +36,13 @@ public class ShardsCommand extends CommandBase {
         sender.sendMessage(Language.BALANCE.getMessage().replace("%balance%", String.valueOf(shardsUser.getBalance())));
     }
 
+    @SubCommand("shop")
+    @Alias("itemshop")
+    public void onShop(CommandSender sender) {
+        MainShardsGUI mainShardsGUI = new MainShardsGUI((Player) sender);
+        mainShardsGUI.getShardsGUI().open((Player)sender);
+    }
+
     @SubCommand("help")
     @Alias("info")
     public void onHelp(CommandSender sender) {
