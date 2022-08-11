@@ -1,0 +1,7 @@
+HELP:
+  - "&b&lShards Help"
+  - "&7Add help message here"
+NO_PERMISSION: "&cYou do not have permission to do this"
+BALANCE: "&b&lShards &8➥ &7You have &b%balance%&7 shards."
+ADMIN_RELOADING: "&b&lShards &8➥ &7Reloading configs now..."
+ADMIN_RELOADED: "&b&lShards &8➥ &7Reloaded configs and other cool stuff. Took &d%took%ms&7."

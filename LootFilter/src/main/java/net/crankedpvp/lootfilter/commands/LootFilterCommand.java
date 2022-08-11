@@ -20,7 +20,7 @@ public class LootFilterCommand extends CommandBase {
     }
 
     @Permission("loottable.admin")
-    @SubCommand("update|refresh")
+    @SubCommand("update")
     public void updateCommand(Player player) {
         //LootTable.SPACE.setLoot(AstroSpaceGrindingAPI.getListItems(MonsterType.SPACE_ALIEN));
         player.sendMessage(CC.translate("&a&l(!)&a Force updated all loottable filters!"));

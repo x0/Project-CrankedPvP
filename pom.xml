@@ -35,6 +35,7 @@
         <module>Gambling</module>
         <module>PlayerVaultsX</module>
         <module>LootTable</module>
+        <module>Shards</module>
 
     </modules>
 
