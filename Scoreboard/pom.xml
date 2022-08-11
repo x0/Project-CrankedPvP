@@ -28,5 +28,25 @@
             <groupId>com.massivecraft</groupId>
             <artifactId>Factions</artifactId>
         </dependency>
+        <dependency>
+            <artifactId>Shards</artifactId>
+            <groupId>net.crankedpvp</groupId>
+        </dependency>
+        <dependency>
+            <artifactId>Utils</artifactId>
+            <groupId>net.crankedpvp</groupId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>StorageUtils</artifactId>
+            <version>1.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/../StorageUtils/target/StorageUtils-1.0-shaded.jar</systemPath>
+        </dependency>
+        <dependency>
+            <artifactId>Spawners</artifactId>
+            <groupId>net.crankedpvp</groupId>
+        </dependency>
+
     </dependencies>
 </project>

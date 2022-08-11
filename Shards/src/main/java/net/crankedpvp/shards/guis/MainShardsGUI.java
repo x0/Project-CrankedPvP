@@ -28,7 +28,10 @@ public class MainShardsGUI {
         this.shardsGUI.setDefaultClickAction(event -> event.setCancelled(true));
         this.shardsGUI.getFiller().fillBorder(new GuiItem(createFillerItem()));
         this.shardsGUI.setItem(6, 5, new GuiItem(createUserInfoItem(player.getUniqueId())));
-        this.shardsGUI.setItem(3, 3, new GuiItem(createShopItem(player.getUniqueId())));
+        this.shardsGUI.setItem(3, 3, new GuiItem(createShopItem(player.getUniqueId()), event -> {
+            ShardsShopGUI shardsShopGUI = new ShardsShopGUI(player);
+            shardsShopGUI.getShardsGUI().open(player);
+        }));
     }
 
     public ItemStack createUserInfoItem(UUID uuid) {

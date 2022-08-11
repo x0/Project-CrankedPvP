@@ -3,6 +3,9 @@ package net.crankedpvp.scoreboard;
 import com.massivecraft.factions.FPlayers;
 import lombok.Getter;
 import me.neznamy.tab.api.TabAPI;
+import net.crankedpvp.crankedutils.utils.NumberUtils;
+import net.crankedpvp.shards.ShardsPlugin;
+import net.crankedpvp.spawners.SpawnerPlugin;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -29,10 +32,13 @@ public class CrankedScoreboardPlugin extends JavaPlugin {
 
     public void registerFactionScoreboard() {
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%has-faction%", getMS(1), player -> !FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getFaction().isWilderness());
-        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%kills%", getMS(10), player -> FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getKills());
-        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%deaths%", getMS(10), player -> FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getDeaths());
-        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%kdr%", getMS(10), player -> getPlayerKDR((Player) player.getPlayer()));
-        TabAPI.getInstance().getPlaceholderManager().registerServerPlaceholder("%date%", getMS(86400), this::getDateSuffix);
+        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%kills%", getMS(5), player -> FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getKills());
+        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%deaths%", getMS(5), player -> FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getDeaths());
+        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%kdr%", getMS(5), player -> getPlayerKDR((Player) player.getPlayer()));
+        TabAPI.getInstance().getPlaceholderManager().registerServerPlaceholder("%date%", getMS(60), this::getDateSuffix);
+        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%shards%", getMS(1), player -> NumberUtils.formatMoney(ShardsPlugin.getInstance().getShardsManager().getShardsUser(player.getUniqueId()).getBalance()));
+        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%ftop%", getMS(30), player -> SpawnerPlugin.getInstance().getFactionsTopManager().getFactionTop(FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getFaction()));
+
     }
 
     public int getMS(int seconds) {

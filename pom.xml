@@ -131,6 +131,11 @@
                 <version>${exp4j-version}</version>
             </dependency>
             <dependency>
+                <artifactId>Shards</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
                 <artifactId>Utils</artifactId>
                 <groupId>net.crankedpvp</groupId>
                 <version>${project.version}</version>
