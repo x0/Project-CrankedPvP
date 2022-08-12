@@ -1,0 +1,63 @@
+package net.crankedpvp.adminitems.commands;
+
+import me.mattstudios.mf.annotations.*;
+import me.mattstudios.mf.base.CommandBase;
+
+import net.crankedpvp.adminitems.AdminItemsPlugin;
+import net.crankedpvp.adminitems.language.Language;
+import net.crankedpvp.adminitems.language.LanguageHandler;
+import net.crankedpvp.adminitems.struct.AdminItem;
+import net.crankedpvp.adminitems.struct.config.AdminItemConfigManager;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+
+@Command("cai")
+public class AdminItemCommand extends CommandBase {
+
+    private final LanguageHandler languageHandler;
+    private final AdminItemConfigManager petConfigManager;
+
+    public AdminItemCommand(AdminItemsPlugin plugin) {
+        this.languageHandler = plugin.getLanguageHandler();
+        this.petConfigManager = plugin.getPetConfigManager();
+    }
+
+    @Default
+    @Permission("cranked.admin")
+    public void mainCommand(CommandSender sender) {
+        Language.ADMIN_COMMAND_HELP.send(sender);
+    }
+
+    @SubCommand("item")
+    @WrongUsage("&cUsage: /cp item <adminItem> [player]")
+    @Permission("cranked.admin")
+    public void petCommand(CommandSender sender, @Completion("#adminItems") AdminItem adminItem, @Completion("#players") @Optional Player player) {
+        if (adminItem == null) {
+            Language.INVALID_PET.send(sender);
+            return;
+        }
+
+        if (player != null) {
+            player.getInventory().addItem(adminItem.getItem());
+            return;
+        }
+
+        if (sender instanceof Player) {
+            ((Player) sender).getInventory().addItem(adminItem.getItem());
+        }
+    }
+
+    @SubCommand("reload")
+    @WrongUsage("&cUsage: /cai reload")
+    @Permission("cranked.admin")
+    public void reloadCommand(Player sender) {
+        Language.ADMIN_RELOADING.send(sender);
+        long then = System.currentTimeMillis();
+
+        this.languageHandler.load();
+        this.petConfigManager.reloadFiles();
+
+        long diff = System.currentTimeMillis() - then;
+        Language.ADMIN_RELOADED.send(sender, str -> str.replace("%took%", String.valueOf(diff)));
+    }
+}

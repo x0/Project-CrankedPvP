@@ -37,15 +37,15 @@ public class ShardsShopGUI {
             MainShardsGUI mainShardsGUI = new MainShardsGUI(player);
             mainShardsGUI.getShardsGUI().open(player);
         }));
-        Bukkit.getScheduler().scheduleSyncRepeatingTask(ShardsPlugin.getInstance(), () -> {
             this.shardsGUI.updateItem(6, 5, new GuiItem(createUserInfoItem(shardsUser)));
-        }, 20L, 20L);
 
         for (Map.Entry<ItemStack, Double> entry : ShardsPlugin.getInstance().getShardsShopManager().getShopItems().entrySet()) {
             double price = entry.getValue();
             ItemStack item = entry.getKey();
             this.shardsGUI.addItem(new GuiItem(new ItemBuilder(item.clone()).addLore("").addLore("&b&l* &fPrice: &3♦&b" + price).colorize().build(), event -> {
                 ShardsPlugin.getInstance().getShardsManager().purchaseItem(player.getUniqueId(), item, price);
+                this.shardsGUI.updateItem(6, 5, new GuiItem(createUserInfoItem(shardsUser)));
+
             }));
         }
 
