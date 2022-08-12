@@ -26,9 +26,9 @@ public class AdminItemRegister {
         );
     }
 
-    public void registerAll(AdminItem... Pets) {
-        for (AdminItem set : Pets) {
-            this.register(set);
+    public void registerAll(AdminItem... Adminitems) {
+        for (AdminItem adminItem : Adminitems) {
+            this.register(adminItem);
         }
     }
 
@@ -46,8 +46,8 @@ public class AdminItemRegister {
         this.adminItems.clear();
     }
 
-    public void unregister(AdminItem pet) {
-        this.adminItems.remove(pet.getID());
+    public void unregister(AdminItem adminItem) {
+        this.adminItems.remove(adminItem.getID());
     }
 
     public void reload() {

@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 public enum Language {
 
     ADMIN_COMMAND_HELP,
-    INVALID_PET,
+    INVALID_ADMIN_ITEM,
     ADMIN_RELOADING,
     ADMIN_RELOADED,
     ;

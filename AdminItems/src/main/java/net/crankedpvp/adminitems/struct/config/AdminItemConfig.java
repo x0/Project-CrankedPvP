@@ -108,7 +108,7 @@ public class AdminItemConfig {
                     field.set(this.adminItem, fieldValue);
                 }
             } catch (IllegalAccessException | NullPointerException | IllegalArgumentException e) {
-                Bukkit.getConsoleSender().sendMessage(CC.translate("&c[CrankedAdminItems] - Error invalid config value for pet " + adminItem.getName()));
+                Bukkit.getConsoleSender().sendMessage(CC.translate("&c[CrankedAdminItems] - Error invalid config value for adminItem " + adminItem.getName()));
             }
         }
         if (needSave) {

@@ -15,11 +15,11 @@ import org.bukkit.entity.Player;
 public class AdminItemCommand extends CommandBase {
 
     private final LanguageHandler languageHandler;
-    private final AdminItemConfigManager petConfigManager;
+    private final AdminItemConfigManager adminItemConfigManager;
 
     public AdminItemCommand(AdminItemsPlugin plugin) {
         this.languageHandler = plugin.getLanguageHandler();
-        this.petConfigManager = plugin.getPetConfigManager();
+        this.adminItemConfigManager = plugin.getPetConfigManager();
     }
 
     @Default
@@ -33,7 +33,7 @@ public class AdminItemCommand extends CommandBase {
     @Permission("cranked.admin")
     public void petCommand(CommandSender sender, @Completion("#adminItems") AdminItem adminItem, @Completion("#players") @Optional Player player) {
         if (adminItem == null) {
-            Language.INVALID_PET.send(sender);
+            Language.INVALID_ADMIN_ITEM.send(sender);
             return;
         }
 
@@ -55,7 +55,7 @@ public class AdminItemCommand extends CommandBase {
         long then = System.currentTimeMillis();
 
         this.languageHandler.load();
-        this.petConfigManager.reloadFiles();
+        this.adminItemConfigManager.reloadFiles();
 
         long diff = System.currentTimeMillis() - then;
         Language.ADMIN_RELOADED.send(sender, str -> str.replace("%took%", String.valueOf(diff)));
