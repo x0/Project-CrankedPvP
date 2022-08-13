@@ -121,10 +121,13 @@ public class CrashTask {
         plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
         plugin.getServer().getScheduler().runTaskLater(plugin, this::initializeGame, 100L);
         setupCrashGame();
+
         crashManager.getBets().keySet().forEach(player -> player.sendMessage(CC.translate("&cCrashed at " + crashManager.getFinalCrashX() + "x")));
         crashManager.getBets().clear();
         crashManager.getCashedAt().clear();
 
+        crashManager.getRecentCrashes().add(crashManager.getFinalCrashX());
+        if(crashManager.getRecentCrashes().size() >= 11) crashManager.getRecentCrashes().remove(crashManager.getRecentCrashes().size() - 1);
 
         this.crashManager.setActive(false);
         String crashStarName = "&cA new crash game will start soon...";

@@ -52,6 +52,16 @@ public class CrashInventory {
                 "&7you get &cnothing."
         ).colorize().build();
 
+        ItemBuilder itemBuilder = new ItemBuilder(Material.REDSTONE,
+                "&cRecent Crashes");
+
+        this.crashManager.getRecentCrashes().forEach(crash -> {
+            String line = crash > 1.98 ? "&fCrash: &a" + decimalFormat.format(crash) : "&fCrash: &c" + decimalFormat.format(crash);
+            itemBuilder.addLoreLine(line);
+        });
+
+        this.lootboxMenu.setItem(3, 9, new GuiItem(itemBuilder.colorize().build()));
+
 
         if(crashManager.getPlayerCrashGraphMap().containsKey(player) && !crashManager.getPlayerCrashGraphMap().get(player).getCrashGames().isEmpty()) {
 
@@ -61,9 +71,8 @@ public class CrashInventory {
                     CrashPlayer crashPlayer = CrashAPI.getPlayerFromCrashGame(player, crashGame);
                     double winnings = crashPlayer.getMoney() * crashPlayer.getCashout();
                     double getPlayerCrashX = crashPlayer.getCashout();
-                    loreLines.add("&aCrashed: &f" + crashGame.getCrashX() + "x &7[Cashout: " + getPlayerCrashX + "x] &8- &f$" + moneyFormat.format(crashPlayer.getMoney()) + " &7-> &a$"+ moneyFormat.format(decimalFormat.format(winnings)));
+                    loreLines.add("&aCrashed: &f" + crashGame.getCrashX() + "x &7[Cashout: " + getPlayerCrashX + "x] &8- &f$" + moneyFormat.format(crashPlayer.getMoney()) + " &7-> &a$"+ moneyFormat.format(winnings));
                 } else {
-                    Bukkit.broadcastMessage("error?");
                     loreLines.add("&cCrashed: &f" + crashGame.getCrashX() + "x &7[BUST] &8- &f$" + moneyFormat.format(CrashAPI.getPlayerFromCrashGame(player, crashGame).getMoney()));
                 }
             });
