@@ -50,23 +50,6 @@ public class MainShardsGUI {
             }
         }));
         this.shardsGUI.setItem(3, 7, new GuiItem(createRecentTransactions()));
-        Bukkit.getScheduler().scheduleSyncRepeatingTask(ShardsPlugin.getInstance(), () -> {
-            this.shardsGUI.updateItem(3, 7, new GuiItem(createRecentTransactions()));
-        }, 20L, 20L);
-        Bukkit.getScheduler().scheduleSyncRepeatingTask(ShardsPlugin.getInstance(), () -> {
-            this.shardsGUI.updateItem(6, 5, new GuiItem(createUserInfoItem(shardsUser)));
-        }, 20L, 20L);
-        Bukkit.getScheduler().scheduleSyncRepeatingTask(ShardsPlugin.getInstance(), () -> {
-            this.shardsGUI.updateItem(4, 5, new GuiItem(createDailyRewardItem(shardsUser), event -> {
-                if (shardsUser.canRedeemDailyreward()) {
-                    shardsUser.addShards(Integer.parseInt(Language.DAILY_SHARDS.getValue()));
-                    shardsUser.setLastDailyRewardClaimed(System.currentTimeMillis());
-                    player.sendMessage(CC.translate(Language.SHARDS_ADDED.getMessage().replace("%amount%", Language.DAILY_SHARDS.getValue())));
-                } else {
-                    player.sendMessage(CC.translate(Language.REWARD_ON_COOLDOWN.getMessage().replace("%time%", TimeUtils.formatSeconds(getSecondsTillRewardAvailable(shardsUser)))));
-                }
-            }));
-        }, 20L, 20L);
     }
 
     public ItemStack createUserInfoItem(ShardsUser shardsUser) {

@@ -36,6 +36,7 @@
         <module>PlayerVaultsX</module>
         <module>LootTable</module>
         <module>Shards</module>
+        <module>AdminItems</module>
 
     </modules>
 
