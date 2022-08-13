@@ -21,6 +21,9 @@ public abstract class AdminItem implements Listener {
 
     public abstract List<String> getLore();
 
+    public abstract int getUses();
+
+
     public abstract Material getMaterial();
     public abstract void procAbility(Player player);
 
@@ -40,6 +43,7 @@ public abstract class AdminItem implements Listener {
         wrapper.setString("cosmicType", "adminItem");
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
         cosmicData.setString("adminItemType", this.getID());
+        cosmicData.setInteger("adminItemUses", this.getUses());
         return wrapper.getItem();
     }
 }

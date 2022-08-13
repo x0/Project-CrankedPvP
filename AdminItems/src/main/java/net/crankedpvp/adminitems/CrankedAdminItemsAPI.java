@@ -26,4 +26,22 @@ public class CrankedAdminItemsAPI {
 
         return AdminItemRegister.getInstance().getAdminItemFromID(adminItemType);
     }
+
+    public static int getUsesFromFromItem(ItemStack itemStack) {
+        NBTItem nbtItem = new NBTItem(itemStack);
+
+        NBTCompound compound = nbtItem.getCompound("cosmicData");
+        return compound.getInteger("adminItemUses");
+    }
+
+    public static ItemStack decreaseUsesFromFromItem(ItemStack itemStack) {
+        NBTItem nbtItem = new NBTItem(itemStack);
+
+        NBTCompound compound = nbtItem.getCompound("cosmicData");
+        final int uses = compound.getInteger("adminItemUses");
+        compound.setInteger("adminItemUses", uses-1);
+        return nbtItem.getItem();
+    }
+
+
 }
