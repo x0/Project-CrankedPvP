@@ -35,6 +35,7 @@ public class GambleUser implements KeyToSave {
         this.crashGraph = new CrashGraph(uuid, new ArrayList<>());
     }
 
+
     public void addJackpotWin(double amountWon) {
         this.jackpotWins++;
         this.jackpotWinnings+=amountWon;

@@ -60,6 +60,7 @@ public class GamblingPlugin extends JavaPlugin {
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, ()-> {
             System.out.println("[Gamble] Started auto saving stats");
             gambleManager.saveAll();
+            crashManager.save();
             System.out.println("[Gamble] Finished auto saving stats");
 
         }, 60L, 10*20*60);
@@ -68,6 +69,7 @@ public class GamblingPlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         coinFlipManager.onDisable();
+        crashManager.save();
         gambleManager.saveAll();
         instance = null;
 

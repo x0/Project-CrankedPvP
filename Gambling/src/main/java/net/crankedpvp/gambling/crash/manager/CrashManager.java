@@ -21,7 +21,7 @@ public class CrashManager {
     }
 
     @Getter
-    private Map<Player, CrashGraph> playerCrashGraphMap = new HashMap<>();
+    private final Map<Player, CrashGraph> playerCrashGraphMap = new HashMap<>();
 
     @Getter @Setter
     private boolean active;
@@ -49,6 +49,13 @@ public class CrashManager {
         return bets.containsKey(player);
     }
 
+    public void save() {
+        for (Map.Entry<Player, CrashGraph> entry : playerCrashGraphMap.entrySet()) {
+            Player player = entry.getKey();
+            CrashGraph graph = entry.getValue();
+            plugin.getGambleManager().getGambleUser(player.getUniqueId()).setCrashGraph(graph);
+        }
+    }
 
 
 }
