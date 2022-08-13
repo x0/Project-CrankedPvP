@@ -4,7 +4,6 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.teams.TeamsAPI;
 import net.crankedpvp.teams.struct.Team;
 import net.crankedpvp.tournaments.CrankedTournaments;
-import net.crankedpvp.tournaments.enums.TournamentType;
 import net.crankedpvp.tournaments.objects.TournamentMatch;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -31,7 +30,7 @@ public class TournamentDeathListener implements Listener {
         if(plugin.getTournamentManager().getTournamentMatchList().size() < 1 || plugin.getTournamentManager().getTournamentMatchList().isEmpty()) return;
 
 
-        if(plugin.getTournamentManager().getTournamentType() == TournamentType.ONE_VS_ONE) {
+        if(plugin.getTournamentManager().getTournamentTeamSize() == 1) {
             for(TournamentMatch tournamentMatch : plugin.getTournamentManager().getTournamentMatchList()) {
                 if(TeamsAPI.getTeamLeader(tournamentMatch.getTeamOne()) == victim || TeamsAPI.getTeamLeader(tournamentMatch.getTeamTwo()) == victim) {
 

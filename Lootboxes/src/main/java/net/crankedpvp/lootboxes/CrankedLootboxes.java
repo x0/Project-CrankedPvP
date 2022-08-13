@@ -14,6 +14,9 @@ import org.bukkit.plugin.java.JavaPlugin;
 public class CrankedLootboxes extends JavaPlugin {
 
     @Getter
+    private static CrankedLootboxes instance;
+
+    @Getter
     private LootboxRegister lootboxRegister;
 
     @Getter
@@ -27,6 +30,8 @@ public class CrankedLootboxes extends JavaPlugin {
 
     @Override
     public void onEnable() {
+
+        instance = this;
 
         this.commandManager = new CommandManager(this);
         this.commandManager.register(new LootboxCommand(this));

@@ -15,6 +15,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.Map;
+import java.util.Objects;
 
 public class AdminLootboxInventory {
 
@@ -46,16 +47,22 @@ public class AdminLootboxInventory {
             this.lootboxMenu.next();
             event.setCancelled(true);
         }));
-        for (Lootbox lootbox : lootboxObjectMap.values()) {
-            ItemStack item = lootbox.createLootbox(1);
-            this.lootboxMenu.addItem(new GuiItem(item, event -> {
-                if(player.hasPermission("lootboxes.admin")) {
-                    player.getInventory().addItem(item);
-                    player.sendMessage(CC.translate(Language.PREFIX.getMessage() + "&aYou have been given a " + lootbox.getId() + " lootbox"));
-                    player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
-                }
-            }));
-        }
+
+        lootboxObjectMap.entrySet().stream()
+                .filter(Objects::isNull)
+                .filter(obj -> false)
+                .filter(lootbox -> lootbox.getValue().createLootbox(1).getType() == Material.AIR)
+                .sorted()
+                .forEach(lootbox -> {
+                    ItemStack itemStack = lootbox.getValue().createLootbox(1);
+                    this.lootboxMenu.addItem(new GuiItem(itemStack, event -> {
+                        if(player.hasPermission("lootboxes.admin")) {
+                            player.getInventory().addItem(itemStack);
+                            player.sendMessage(CC.translate(Language.PREFIX.getMessage() + "&aYou have been given a " + lootbox.getKey() + " lootbox"));
+                            player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+                        }
+                    }));
+                });
     }
 
     private ItemStack createFillerItem() {

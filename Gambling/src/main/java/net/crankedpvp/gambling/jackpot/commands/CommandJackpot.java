@@ -1,23 +1,6 @@
-/*
- * Decompiled with CFR 0.150.
- *
- * Could not load the following classes:
- *  com.cosmicpvp.cosmicutils.me.astropvp.cratekeys.net.astropvp.armorsets.utils.CC
- *  org.apache.commons.lang.StringUtils
- *  org.bukkit.ChatColor
- *  org.bukkit.OfflinePlayer
- *  org.bukkit.command.Command
- *  org.bukkit.command.CommandExecutor
- *  org.bukkit.command.CommandSender
- *  org.bukkit.entity.Player
- *  org.bukkit.metadata.FixedMetadataValue
- *  org.bukkit.metadata.MetadataValue
- *  org.bukkit.plugin.Plugin
- */
+
 package net.crankedpvp.gambling.jackpot.commands;
 
-import com.earth2me.essentials.api.NoLoanPermittedException;
-import com.earth2me.essentials.api.UserDoesNotExistException;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.gambling.GamblingPlugin;
@@ -25,15 +8,12 @@ import net.crankedpvp.gambling.data.GambleUser;
 import net.crankedpvp.gambling.jackpot.struct.Jackpot;
 import net.crankedpvp.gambling.jackpot.struct.JackpotManager;
 import org.apache.commons.lang.StringUtils;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.metadata.FixedMetadataValue;
-
-import java.util.LinkedList;
 
 public class CommandJackpot
         implements CommandExecutor {

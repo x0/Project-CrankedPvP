@@ -87,6 +87,6 @@ public class KothArmorSet extends ArmorSet {
 
     public void onEquip(Player player) {
         PotionEffectUtils.bless(player);
-        PotionEffectUtils.addPotionEffectOnTopOfPotionToPlayer(player, PotionEffectType.SPEED, 4);
+        PotionEffectUtils.addPotionEffectOnTopOfPotionFromPlayer(player, PotionEffectType.SPEED, 4);
     }
 }

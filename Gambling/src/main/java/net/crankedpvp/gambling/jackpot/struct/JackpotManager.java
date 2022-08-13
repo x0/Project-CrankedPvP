@@ -1,29 +1,7 @@
-/*
- * Decompiled with CFR 0.150.
- * 
- * Could not load the following classes:
- *  com.cosmicpvp.cosmicutils.customevents.CustomCosmicPlayerEvent
- *  com.cosmicpvp.cosmicutils.me.astropvp.cratekeys.net.astropvp.armorsets.utils.JSONUtils
- *  com.google.common.collect.Lists
- *  com.google.gson.Gson
- *  com.google.gson.GsonBuilder
- *  com.google.gson.reflect.TypeToken
- *  org.bukkit.Bukkit
- *  org.bukkit.ChatColor
- *  org.bukkit.DyeColor
- *  org.bukkit.Material
- *  org.bukkit.OfflinePlayer
- *  org.bukkit.command.CommandSender
- *  org.bukkit.entity.Player
- *  org.bukkit.event.Event
- *  org.bukkit.me.astropvp.cratekeys.inventory.Inventory
- *  org.bukkit.plugin.java.JavaPlugin
- */
+
 package net.crankedpvp.gambling.jackpot.struct;
 
 
-import com.earth2me.essentials.api.NoLoanPermittedException;
-import com.earth2me.essentials.api.UserDoesNotExistException;
 import com.google.common.collect.Lists;
 import lombok.Getter;
 import lombok.Setter;
@@ -39,8 +17,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 
 import java.text.DecimalFormat;
-import java.util.*;
-import java.util.concurrent.TimeUnit;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.Map;
+import java.util.UUID;
 
 @Getter
 @Setter

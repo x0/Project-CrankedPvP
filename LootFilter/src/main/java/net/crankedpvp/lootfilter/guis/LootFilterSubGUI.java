@@ -10,9 +10,13 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -61,4 +65,5 @@ public class LootFilterSubGUI {
     private ItemStack createBackItem() {
         return new ItemBuilder(Material.ARROW, "&cGo back", "&7Click to go back to the main menu").colorize().build();
     }
+
 }

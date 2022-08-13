@@ -40,7 +40,7 @@ public class TournamentStartTask extends BukkitRunnable {
             plugin.getTournamentManager().setJoinable(false);
 
             Bukkit.broadcastMessage("");
-            Bukkit.broadcastMessage(CC.translate("&c&lCranked Tournaments &f(" + this.plugin.getTournamentManager().getTournamentType().getFixedString() + " Tournament)"));
+            Bukkit.broadcastMessage(CC.translate("&c&lCranked Tournaments &f(" + plugin.getTournamentManager().getTournamentTeamSizeFixedString() + " Tournament)"));
             Bukkit.broadcastMessage(CC.translate("&7&oThe tournament event is now starting..."));
             Bukkit.broadcastMessage(CC.translate("&7&oMay the best Astronaut win :D"));
             Bukkit.broadcastMessage("");
@@ -78,7 +78,7 @@ public class TournamentStartTask extends BukkitRunnable {
 
     private void sendJSONMessage(Player player) {
         player.sendMessage("");
-        player.sendMessage(CC.translate("&c&lCranked Tournaments &f(" + this.plugin.getTournamentManager().getTournamentType().getFixedString() + " Tournament)"));
+        player.sendMessage(CC.translate("&c&lCranked Tournaments &f(" + plugin.getTournamentManager().getTournamentTeamSizeFixedString() + " Tournament)"));
         player.sendMessage(CC.translate("&7&oTournaments are special events where players"));
         player.sendMessage(CC.translate("&7&ofight eachother until only one player remains"));
         player.sendMessage("");

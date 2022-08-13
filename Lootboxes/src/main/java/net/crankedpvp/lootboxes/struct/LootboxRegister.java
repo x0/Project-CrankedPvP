@@ -7,10 +7,9 @@ import lombok.Setter;
 import net.crankedpvp.lootboxes.CrankedLootboxes;
 import org.apache.commons.lang.Validate;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.stream.Collectors;
 
 public class LootboxRegister {
     private final CrankedLootboxes plugin;
@@ -59,6 +58,16 @@ public class LootboxRegister {
 
     public Collection<Lootbox> getLootboxObjects() {
         return Collections.unmodifiableCollection(this.lootboxes.values());
+    }
+
+    public List<Lootbox> getLootboxesAsList() {
+        return new ArrayList<>(this.lootboxes.values());
+    }
+
+    public List<String> getLootboxesAsIDs() {
+        return getLootboxesAsList().stream()
+                .map(Lootbox::getId)
+                .collect(Collectors.toList());
     }
 
     public Lootbox select(Collection<Lootbox> lootboxCollection) {

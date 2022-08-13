@@ -2,9 +2,10 @@ package net.crankedpvp.gambling.data;
 
 import lombok.Getter;
 import lombok.Setter;
+import net.crankedpvp.gambling.crash.struct.CrashGraph;
 import net.crankedpvp.storageutils.utils.KeyToSave;
-import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
 import java.util.UUID;
 
 @Getter
@@ -20,7 +21,7 @@ public class GambleUser implements KeyToSave {
     private double jackpotWins;
     private long jackpotWinnings;
     private double jackpotTicketsPurchased;
-
+    private CrashGraph crashGraph;
 
     public GambleUser(UUID uuid) {
         this.uuid = uuid;
@@ -31,6 +32,7 @@ public class GambleUser implements KeyToSave {
         this.jackpotTicketsPurchased = 0;
         this.jackpotWinnings = 0;
         this.jackpotWins = 0;
+        this.crashGraph = new CrashGraph(uuid, new ArrayList<>());
     }
 
     public void addJackpotWin(double amountWon) {

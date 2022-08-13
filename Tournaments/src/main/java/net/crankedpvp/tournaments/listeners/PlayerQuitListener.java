@@ -4,7 +4,6 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.teams.TeamsAPI;
 import net.crankedpvp.teams.struct.Team;
 import net.crankedpvp.tournaments.CrankedTournaments;
-import net.crankedpvp.tournaments.enums.TournamentType;
 import net.crankedpvp.tournaments.objects.TournamentMatch;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -28,7 +27,7 @@ public class PlayerQuitListener implements Listener {
 
         if(plugin.getTournamentManager().getTournamentMatchList().size() < 1) return;
         for(TournamentMatch tournamentMatch : plugin.getTournamentManager().getTournamentMatchList()) {
-            if(plugin.getTournamentManager().getTournamentType() == TournamentType.ONE_VS_ONE) {
+            if(plugin.getTournamentManager().getTournamentTeamSize() == 1) {
                 if(tournamentMatch.getTeamOne().getLeader().equals(player1) || tournamentMatch.getTeamTwo().getLeader().equals(player1)) {
 
                     player1.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));

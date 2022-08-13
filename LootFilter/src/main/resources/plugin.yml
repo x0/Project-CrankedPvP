@@ -1,6 +1,8 @@
 name: CrankedLootFilter
-version: ${project.version}
 main: net.crankedpvp.lootfilter.LootFilterPlugin
-authors: [CrankedPvP]
-description: GamblingPlugin
-depend: [CrankedUtils, StorageUtil]
+version: ${git.total.commit.count}.0
+description: "§fCommit ID: §a${git.commit.id.abbrev}"
+website: https://crankedpvp.net/
+depend:
+  - CrankedUtils
+  - StorageUtil

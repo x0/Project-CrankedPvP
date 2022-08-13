@@ -1,24 +1,24 @@
 package net.crankedpvp.gambling;
 
-import com.earth2me.essentials.api.NoLoanPermittedException;
-import com.earth2me.essentials.api.UserDoesNotExistException;
 import lombok.Getter;
-import net.crankedpvp.crankedutils.utils.EconomyUtils;
+import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.gambling.coinflip.commands.CommandCoinFlip;
 import net.crankedpvp.gambling.coinflip.listeners.InventoryListener;
 import net.crankedpvp.gambling.coinflip.listeners.PlayerListener;
 import net.crankedpvp.gambling.coinflip.struct.CoinFlipManager;
-import net.crankedpvp.gambling.coinflip.struct.CoinFlipMatch;
+import net.crankedpvp.gambling.crash.commands.CrashCommand;
+import net.crankedpvp.gambling.crash.listeners.CrashListener;
+import net.crankedpvp.gambling.crash.manager.CrashManager;
+import net.crankedpvp.gambling.crash.tasks.CrashTask;
 import net.crankedpvp.gambling.data.GambleManager;
 import net.crankedpvp.gambling.jackpot.commands.CommandJackpot;
 import net.crankedpvp.gambling.jackpot.listeners.JackpotListener;
-import net.crankedpvp.gambling.jackpot.struct.Jackpot;
 import net.crankedpvp.gambling.jackpot.struct.JackpotManager;
 import org.bukkit.Bukkit;
+import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
-
-import java.io.IOException;
+import org.bukkit.scheduler.BukkitTask;
 
 @Getter
 public class GamblingPlugin extends JavaPlugin {
@@ -29,22 +29,34 @@ public class GamblingPlugin extends JavaPlugin {
     private GambleManager gambleManager;
     private CoinFlipManager coinFlipManager;
     private JackpotManager jackpotManager;
+    private CrashManager crashManager;
+
+    private CommandManager commandManager;
 
     @Override
     public void onEnable() {
         instance = this;
+        this.commandManager = new CommandManager(this);
+        this.commandManager.register(new CrashCommand(this));
         this.gambleManager = new GambleManager(this);
         this.coinFlipManager = new CoinFlipManager();
         this.jackpotManager = new JackpotManager();
+        this.crashManager = new CrashManager(this);
         jackpotManager.startNewJackpot();
         gambleManager.loadAll();
         PluginUtils.registerListeners(this, new InventoryListener(), new PlayerListener(), new JackpotListener());
         getCommand("coinflip").setExecutor(new CommandCoinFlip());
         getCommand("jackpot").setExecutor(new CommandJackpot());
 
+        getServer().getPluginManager().registerEvents(new CrashListener(this), this);
         this.getServer().getScheduler().scheduleAsyncRepeatingTask(this, () -> {
             this.jackpotManager.onJackpotTick();
         }, 20L, 20L);
+
+        this.crashManager.randomizeFinalCrashX();
+        this.getServer().getScheduler().runTaskLater(this, () -> {
+            new CrashTask(this).initializeGame();
+        }, 20L);
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, ()-> {
             System.out.println("[Gamble] Started auto saving stats");
             gambleManager.saveAll();
@@ -60,4 +72,6 @@ public class GamblingPlugin extends JavaPlugin {
         instance = null;
 
     }
+
+
 }

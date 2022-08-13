@@ -10,7 +10,6 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.teams.TeamsAPI;
 import net.crankedpvp.teams.struct.Team;
 import net.crankedpvp.tournaments.CrankedTournaments;
-import net.crankedpvp.tournaments.enums.TournamentType;
 import net.crankedpvp.tournaments.objects.TournamentMatch;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -41,7 +40,11 @@ public class TournamentManager {
     private boolean joinable;
 
     @Getter @Setter
-    private TournamentType tournamentType;
+    private int tournamentTeamSize;
+
+    public String  getTournamentTeamSizeFixedString() {
+        return tournamentTeamSize + "v" + tournamentTeamSize;
+    }
 
 
     @Getter @Setter
@@ -73,7 +76,7 @@ public class TournamentManager {
 
         this.plugin.getArenaRegister().getArenas().values().forEach(arena -> {
 
-            if(plugin.getTournamentManager().getTournamentParticipants().size() == plugin.getTournamentManager().getTournamentType().getMaxPlayersInTeam()) {
+            if(plugin.getTournamentManager().getTournamentParticipants().size() == plugin.getTournamentManager().getTournamentTeamSize()) {
                 Team winningTeam = plugin.getTournamentManager().getTeamParticipants().get(0);
                 List<Player> winners = TeamsAPI.getAllPlayersInTeam(winningTeam);
                 Player winner = plugin.getTournamentManager().getTeamParticipants().get(0).getLeader();
@@ -82,7 +85,7 @@ public class TournamentManager {
                 Bukkit.broadcastMessage("");
                 Bukkit.broadcastMessage(CC.translate("&c&lCranked&f&lPvP &8| &c&lTournaments"));
                 Bukkit.broadcastMessage(CC.translate(" &f&l* &fWinning Team: &c" + winner.getName()));
-                if(plugin.getTournamentManager().getTournamentType() != TournamentType.ONE_VS_ONE) {
+                if(plugin.getTournamentManager().getTournamentTeamSize() != 1) {
                     Bukkit.broadcastMessage(CC.translate(" &f* Team Members: &c" + stringJoiner));
                 }
                 Bukkit.broadcastMessage("");
@@ -99,7 +102,7 @@ public class TournamentManager {
             }
 
             if(!arena.isInUse() && teamsInTournament.size() >= 2) {
-                if(plugin.getTournamentManager().getTournamentType() == TournamentType.ONE_VS_ONE) {
+                if(plugin.getTournamentManager().getTournamentTeamSize() == 1) {
 
                     Player player1 = teamsInTournament.dequeue().getLeader();
                     Player player2 = teamsInTournament.dequeue().getLeader();
@@ -110,7 +113,7 @@ public class TournamentManager {
                     arena.setCurrentlyFighting(new Pair<>(TeamsAPI.getTeamFromPlayer(player1), TeamsAPI.getTeamFromPlayer(player2)));
                     arena.setInUse(true);
 
-                    this.plugin.getTournamentManager().getTournamentMatchList().add(new TournamentMatch(TeamsAPI.getTeamFromPlayer(player1), TeamsAPI.getTeamFromPlayer(player2), arena, plugin.getTournamentManager().getTournamentType().getMaxPlayersInTeam(),  plugin.getTournamentManager().getTournamentType().getMaxPlayersInTeam()));
+                    this.plugin.getTournamentManager().getTournamentMatchList().add(new TournamentMatch(TeamsAPI.getTeamFromPlayer(player1), TeamsAPI.getTeamFromPlayer(player2), arena, plugin.getTournamentManager().getTournamentTeamSize(), plugin.getTournamentManager().getTournamentTeamSize()));
                     return;
                 }
 
@@ -127,9 +130,8 @@ public class TournamentManager {
                 arena.setCurrentlyFighting(new Pair<>(teamOne, teamTwo));
                 arena.setInUse(true);
 
-                this.plugin.getTournamentManager().getTournamentMatchList().add(new TournamentMatch(teamOne, teamTwo, arena, plugin.getTournamentManager().getTournamentType().getMaxPlayersInTeam(), plugin.getTournamentManager().getTournamentType().getMaxPlayersInTeam()));
-                return;
-            }
+                this.plugin.getTournamentManager().getTournamentMatchList().add(new TournamentMatch(teamOne, teamTwo, arena, plugin.getTournamentManager().getTournamentTeamSize(), plugin.getTournamentManager().getTournamentTeamSize()));
+           }
 
 
         });
