@@ -31,7 +31,7 @@ public class AdminItemCommand extends CommandBase {
     @SubCommand("item")
     @WrongUsage("&cUsage: /cp item <adminItem> [player]")
     @Permission("cranked.admin")
-    public void petCommand(CommandSender sender, @Completion("#adminItems") AdminItem adminItem, @Completion("#players") @Optional Player player) {
+    public void itemCommand(CommandSender sender,  @Completion("#adminItems") AdminItem adminItem, @Completion("#players") @Optional Player player) {
         if (adminItem == null) {
             Language.INVALID_ADMIN_ITEM.send(sender);
             return;

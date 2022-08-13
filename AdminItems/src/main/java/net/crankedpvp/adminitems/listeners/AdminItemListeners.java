@@ -13,7 +13,14 @@ public class AdminItemListeners implements Listener {
         if (!CrankedAdminItemsAPI.isAdminItem(event.getItem())) return;
 
         AdminItem pet = CrankedAdminItemsAPI.getAdminItemFromItem(event.getItem());
-
+        int uses = CrankedAdminItemsAPI.getUsesFromFromItem(event.getItem());
+        if (uses != -1) {
+            if (uses -1 == 0) {
+                event.getItem().setType(null);
+            } else {
+                event.getPlayer().setItemInHand(CrankedAdminItemsAPI.decreaseUsesFromFromItem(event.getItem()));
+            }
+        }
         pet.procAbility(event.getPlayer());
         event.setCancelled(true);
         //Remove from hand
