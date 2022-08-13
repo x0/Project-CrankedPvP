@@ -47,7 +47,7 @@ public class Jackpot {
         }
         UUID uuid = player.getUniqueId();
         Integer current = this.entries.get(uuid);
-        Bukkit.getLogger().info("(CosmicJackpot) Purchasing " + tickets + " ticket(s) for " + player.getName() + (current != null ? " with " + current + " current total." : "0 current") + " adjusted=" + adjustedTickets);
+        Bukkit.getLogger().info("(CrankedJackpot) Purchasing " + tickets + " ticket(s) for " + player.getName() + (current != null ? " with " + current + " current total." : "0 current") + " adjusted=" + adjustedTickets);
         if (adjustedTickets != tickets) {
             tickets = adjustedTickets;
         }

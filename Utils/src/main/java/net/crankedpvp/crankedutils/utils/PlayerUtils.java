@@ -1,8 +1,5 @@
 package net.crankedpvp.crankedutils.utils;
 
-import net.crankedpvp.lootfilter.LootFilterPlugin;
-import net.crankedpvp.lootfilter.data.LootFilterData;
-import net.crankedpvp.lootfilter.struct.LootTable;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;

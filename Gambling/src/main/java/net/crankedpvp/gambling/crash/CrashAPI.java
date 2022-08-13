@@ -3,34 +3,48 @@ package net.crankedpvp.gambling.crash;
 import net.crankedpvp.gambling.crash.struct.CrashGame;
 import net.crankedpvp.gambling.crash.struct.CrashGraph;
 import net.crankedpvp.gambling.crash.struct.CrashPlayer;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.Objects;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 public class CrashAPI {
 
     public static boolean didPlayerWin(Player player, CrashGame crashGame) {
-        if(getPlayerFromCrashGame(player, crashGame).getCashout() == null) return false;
-        return getPlayerFromCrashGame(player, crashGame).getCashout() <= crashGame.getCrashX();
+        if(Objects.requireNonNull(getPlayerFromCrashGame(player, crashGame)).getCashout() == null) return false;
+        return Objects.requireNonNull(getPlayerFromCrashGame(player, crashGame)).getCashout() <= crashGame.getCrashX();
+    }
+
+    public static boolean isPlayerInCrashGame(Player player, CrashGame crashGame) {
+        return crashGame.getPlayers().stream().map(CrashPlayer::getPlayerUUID).collect(Collectors.toList()).contains(player.getUniqueId());
+    }
+
+    public static boolean isPlayerInCrashGame(UUID uuid, CrashGame crashGame) {
+        return crashGame.getPlayers().stream().map(CrashPlayer::getPlayerUUID).collect(Collectors.toList()).contains(uuid);
     }
 
     public static CrashPlayer getPlayerFromCrashGame(Player player, CrashGame crashGame) {
-        return crashGame.getPlayers()
-                .stream()
-                .filter(loopPlayer -> !Objects.equals(loopPlayer, player))
-                .collect(Collectors.toList())
-                .get(0);
+        if(!isPlayerInCrashGame(player, crashGame)) return  new CrashPlayer(player.getUniqueId(), 0D, null);
+        for(CrashPlayer crashPlayer : crashGame.getPlayers()) {
+            if(crashPlayer.getPlayerUUID() == player.getUniqueId()) return crashPlayer;
+        }
+        return new CrashPlayer(player.getUniqueId(), 0D, null);
     }
 
+    public static CrashPlayer getPlayerFromCrashGame(UUID uuid, CrashGame crashGame) {
+        if(!isPlayerInCrashGame(uuid, crashGame)) return new CrashPlayer(uuid, 0D, null);;
+        for(CrashPlayer crashPlayer : crashGame.getPlayers()) {
+            if(crashPlayer.getPlayerUUID() == uuid) return crashPlayer;
+        }
+        return new CrashPlayer(uuid, 0D, null);
+    }
 
     public static int getCrashWins(CrashGraph crashGraph) {
         int amountOfWins = 0;
         for(CrashGame crashGame : crashGraph.getCrashGames()) {
-            if(crashGame.getPlayers().stream()
-                    .filter(crashPlayer -> crashPlayer.getPlayerUUID() != crashGraph.getPlayerUUID())
-                    .collect(Collectors.toList())
-                    .get(0).isWinner()) {
+            if(getPlayerFromCrashGame(crashGraph.getPlayerUUID(), crashGame).isWinner()) {
                 amountOfWins++;
             }
         }
@@ -40,10 +54,7 @@ public class CrashAPI {
     public static int getCrashLosses(CrashGraph crashGraph) {
         int amountOfLosses = 0;
         for(CrashGame crashGame : crashGraph.getCrashGames()) {
-            if(!crashGame.getPlayers().stream()
-                    .filter(crashPlayer -> crashPlayer.getPlayerUUID() != crashGraph.getPlayerUUID())
-                    .collect(Collectors.toList())
-                    .get(0).isWinner()) {
+            if(!getPlayerFromCrashGame(Bukkit.getPlayer(crashGraph.getPlayerUUID()), crashGame).isWinner()) {
                 amountOfLosses++;
             }
         }
@@ -54,10 +65,7 @@ public class CrashAPI {
         double amountOfCashWinnings = 0.0D;
         for(CrashGame crashGame : crashGraph.getCrashGames()) {
 
-            CrashPlayer finalCrashPlayer = crashGame.getPlayers().stream()
-                    .filter(crashPlayer -> crashPlayer.getPlayerUUID() != crashGraph.getPlayerUUID())
-                    .collect(Collectors.toList())
-                    .get(0);
+            CrashPlayer finalCrashPlayer = getPlayerFromCrashGame(Bukkit.getPlayer(crashGraph.getPlayerUUID()), crashGame);
 
             if(finalCrashPlayer.isWinner())
                 amountOfCashWinnings = amountOfCashWinnings + ((finalCrashPlayer.getMoney() * finalCrashPlayer.getCashout()) - finalCrashPlayer.getMoney());
@@ -70,10 +78,7 @@ public class CrashAPI {
         double amountOfCashLosings = 0.0D;
         for(CrashGame crashGame : crashGraph.getCrashGames()) {
 
-            CrashPlayer finalCrashPlayer = crashGame.getPlayers().stream()
-                    .filter(crashPlayer -> crashPlayer.getPlayerUUID() != crashGraph.getPlayerUUID())
-                    .collect(Collectors.toList())
-                    .get(0);
+            CrashPlayer finalCrashPlayer = getPlayerFromCrashGame(Bukkit.getPlayer(crashGraph.getPlayerUUID()), crashGame);
 
             if(!finalCrashPlayer.isWinner())
                 amountOfCashLosings = amountOfCashLosings + finalCrashPlayer.getMoney();
@@ -82,7 +87,7 @@ public class CrashAPI {
         return amountOfCashLosings;
     }
 
-    public double getCrashNetProfit(CrashGraph crashGraph) {
+    public static double getCrashNetProfit(CrashGraph crashGraph) {
         return getCrashWinnings(crashGraph) - getCrashLosings(crashGraph);
     }
 }

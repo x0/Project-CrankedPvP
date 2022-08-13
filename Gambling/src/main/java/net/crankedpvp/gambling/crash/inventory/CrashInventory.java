@@ -5,9 +5,7 @@ import dev.triumphteam.gui.guis.GuiItem;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.gambling.GamblingPlugin;
-import net.crankedpvp.gambling.crash.CrashAPI;
 import net.crankedpvp.gambling.crash.manager.CrashManager;
-import net.crankedpvp.gambling.crash.struct.CrashPlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
@@ -16,8 +14,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedList;
 
 public class CrashInventory {
 
@@ -53,34 +50,48 @@ public class CrashInventory {
         ).colorize().build();
 
         ItemBuilder itemBuilder = new ItemBuilder(Material.REDSTONE,
-                "&cRecent Crashes");
+                "&cLast 10 Crashes");
 
-        this.crashManager.getRecentCrashes().forEach(crash -> {
-            String line = crash > 1.98 ? "&fCrash: &a" + decimalFormat.format(crash) : "&fCrash: &c" + decimalFormat.format(crash);
+        for (int crashNumber = this.crashManager.getRecentCrashes().size(); crashNumber > 1; crashNumber--) {
+            double crash = this.crashManager.getRecentCrashes().get(crashNumber-1);
+            String line = crash > 1.98 ? "&fCrash #" + (crashNumber-1) + ": &a" + decimalFormat.format(crash) + "x" : "&fCrash #" + (crashNumber-1) + ": &c" + decimalFormat.format(crash) + "x";
             itemBuilder.addLoreLine(line);
-        });
+        }
 
         this.lootboxMenu.setItem(3, 9, new GuiItem(itemBuilder.colorize().build()));
 
 
-        if(crashManager.getPlayerCrashGraphMap().containsKey(player) && !crashManager.getPlayerCrashGraphMap().get(player).getCrashGames().isEmpty()) {
+        if(crashManager.getPlayerCrashGraphMap().containsKey(player.getUniqueId()) && !crashManager.getPlayerCrashGraphMap().get(player.getUniqueId()).getCrashGames().isEmpty()) {
+
+            ItemStack stats = new ItemBuilder(Material.SIGN,
+                    "&cCrash Statistics",
+                    "&7Click to view stats").colorize().build();
+            this.lootboxMenu.setItem(3, 1, new GuiItem(stats, event -> {
+                player.closeInventory();
+                crashManager.getPlayersWithCrashInventoryGUIOpen().remove(player);
+                StatsInventory statsInventory = new StatsInventory(player);
+                statsInventory.getUI().open(player);
+            }));
+
+            /*
 
             List<String> loreLines = new ArrayList<>();
-            crashManager.getPlayerCrashGraphMap().get(player).getCrashGames().forEach(crashGame -> {
+            crashManager.getPlayerCrashGraphMap().get(player.getUniqueId()).getCrashGames().forEach(crashGame -> {
                 if(CrashAPI.didPlayerWin(player, crashGame)) {
                     CrashPlayer crashPlayer = CrashAPI.getPlayerFromCrashGame(player, crashGame);
                     double winnings = crashPlayer.getMoney() * crashPlayer.getCashout();
                     double getPlayerCrashX = crashPlayer.getCashout();
-                    loreLines.add("&aCrashed: &f" + crashGame.getCrashX() + "x &7[Cashout: " + getPlayerCrashX + "x] &8- &f$" + moneyFormat.format(crashPlayer.getMoney()) + " &7-> &a$"+ moneyFormat.format(winnings));
+                    loreLines.add("&aCrashed: &f" + decimalFormat.format(crashGame.getCrashX()) + "x &7[Cashout: " + getPlayerCrashX + "x] &8- &f$" + moneyFormat.format(crashPlayer.getMoney()) + " &7-> &a$"+ moneyFormat.format(winnings));
                 } else {
-                    loreLines.add("&cCrashed: &f" + crashGame.getCrashX() + "x &7[BUST] &8- &f$" + moneyFormat.format(CrashAPI.getPlayerFromCrashGame(player, crashGame).getMoney()));
+                    loreLines.add("&cCrashed: &f" + decimalFormat.format(crashGame.getCrashX()) + "x &7[BUST] &8- &f$" + moneyFormat.format(CrashAPI.getPlayerFromCrashGame(player, crashGame).getMoney()));
                 }
             });
             ItemStack stats = new ItemBuilder(Material.SIGN,
                     "&cCrash Statistics").setLore(loreLines).colorize().build();
             this.lootboxMenu.setItem(3, 1, new GuiItem(stats));
+            */
         }
-        this.lootboxMenu.setItem(1, 5, new GuiItem(info));
+        this.lootboxMenu.updateItem(1, 5, new GuiItem(info));
 
         updateCrashStar(this.crashManager.getCurrentCrashX());
     }
@@ -93,7 +104,7 @@ public class CrashInventory {
             ItemStack crashStar = new ItemBuilder(Material.BARRIER,
                     crashStarName).colorize().build();
 
-            this.lootboxMenu.setItem(49, new GuiItem(crashStar));
+            this.lootboxMenu.updateItem(49, new GuiItem(crashStar));
             return;
         }
 
@@ -104,7 +115,7 @@ public class CrashInventory {
 
         ItemStack crashStar = new ItemBuilder(Material.NETHER_STAR,
                 crashStarName).colorize().build();
-        this.lootboxMenu.setItem(49, new GuiItem(crashStar));
+        this.lootboxMenu.updateItem(49, new GuiItem(crashStar));
     }
 
     private ItemStack createFillerItem() {

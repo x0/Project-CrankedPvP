@@ -13,6 +13,7 @@ public class CrashPlayer {
     private Double cashout;
 
     public boolean isWinner() {
+        if(cashout == null) return false;
         return cashout <= GamblingPlugin.getInstance().getCrashManager().getCurrentCrashX();
     }
 }
