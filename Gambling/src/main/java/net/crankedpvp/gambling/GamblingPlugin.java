@@ -44,6 +44,7 @@ public class GamblingPlugin extends JavaPlugin {
         this.crashManager = new CrashManager(this);
         jackpotManager.startNewJackpot();
         gambleManager.loadAll();
+        crashManager.load();
         PluginUtils.registerListeners(this, new InventoryListener(), new PlayerListener(), new JackpotListener());
         getCommand("coinflip").setExecutor(new CommandCoinFlip());
         getCommand("jackpot").setExecutor(new CommandJackpot());

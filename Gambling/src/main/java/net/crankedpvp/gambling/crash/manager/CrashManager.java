@@ -7,6 +7,7 @@ import net.crankedpvp.crankedutils.utils.Queue;
 import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.gambling.crash.struct.CrashGame;
 import net.crankedpvp.gambling.crash.struct.CrashGraph;
+import net.crankedpvp.gambling.data.GambleUser;
 import org.bukkit.entity.Player;
 
 import java.util.*;
@@ -20,6 +21,7 @@ public class CrashManager {
 
     @Getter
     private final Map<Player, CrashGraph> playerCrashGraphMap = new HashMap<>();
+    //TODO change to uuid
 
     @Getter @Setter
     private boolean active;
@@ -57,6 +59,13 @@ public class CrashManager {
             plugin.getGambleManager().getGambleUser(player.getUniqueId()).setCrashGraph(graph);
         }
     }
+
+    public void load() {
+        for (GambleUser gambleUser : plugin.getGambleManager().getCacheValues()) {
+            playerCrashGraphMap.put(gambleUser.getUuid(), gambleUser.getCrashGraph());
+        }
+    }
+
 
 
 }
