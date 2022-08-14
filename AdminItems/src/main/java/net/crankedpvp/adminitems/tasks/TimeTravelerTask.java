@@ -1,6 +1,9 @@
 package net.crankedpvp.adminitems.tasks;
 
+import lombok.Getter;
+import net.crankedpvp.adminitems.AdminItemsPlugin;
 import net.crankedpvp.adminitems.language.Language;
+import net.crankedpvp.adminitems.managers.AdminItemAbilityManager;
 import net.crankedpvp.crankedutils.struct.Hologram;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
@@ -12,7 +15,9 @@ import org.bukkit.scheduler.BukkitRunnable;
 import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 
+@Getter
 public class TimeTravelerTask extends BukkitRunnable {
+    private AdminItemAbilityManager abilityManager = AdminItemsPlugin.getInstance().getAbilityManager();
     private int duration;
     private Hologram hologram;
     private Player player;
@@ -34,14 +39,15 @@ public class TimeTravelerTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        if (!player.isOnline()) {
+        if (player == null) {
             hologram.remove();
+            abilityManager.getTimeTravellers().remove(player.getUniqueId());
             this.cancel();
             return;
         }
-        if (player.isDead()) {
-            Language.TIME_TRAVEL_DIED.send(player);
+        if (!player.isOnline()) {
             hologram.remove();
+            abilityManager.getTimeTravellers().remove(player.getUniqueId());
             this.cancel();
             return;
         }
@@ -50,6 +56,7 @@ public class TimeTravelerTask extends BukkitRunnable {
             player.teleport(spawnLocation);
             player.playSound(player.getLocation(), Sound.PORTAL_TRIGGER, 10f, 1.4f);
             hologram.remove();
+            abilityManager.getTimeTravellers().remove(player.getUniqueId());
             this.cancel();
             return;
         }

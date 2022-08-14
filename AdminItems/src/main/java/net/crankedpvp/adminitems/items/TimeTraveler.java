@@ -3,6 +3,7 @@ package net.crankedpvp.adminitems.items;
 import net.crankedpvp.adminitems.AdminItemsPlugin;
 import net.crankedpvp.adminitems.cooldowns.AbilityCooldown;
 import net.crankedpvp.adminitems.language.Language;
+import net.crankedpvp.adminitems.managers.AdminItemAbilityManager;
 import net.crankedpvp.adminitems.struct.AdminItem;
 import net.crankedpvp.adminitems.struct.annotations.ConfigValue;
 import net.crankedpvp.adminitems.tasks.TimeTravelerTask;
@@ -18,6 +19,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class TimeTraveler extends AdminItem {
 
+    private AdminItemAbilityManager abilityManager = AdminItemsPlugin.getInstance().getAbilityManager();
 
     @ConfigValue()
     private int time = 30;
@@ -88,6 +90,9 @@ public class TimeTraveler extends AdminItem {
 
         TimeTravelerTask timeTravelerTask = new TimeTravelerTask(time, hologram, player, spawnLocation);
         timeTravelerTask.runTaskTimer(AdminItemsPlugin.getInstance(), 0L, 20L);
+
+        abilityManager.getTimeTravellers().put(player.getUniqueId(), timeTravelerTask);
+
 
         return true;
 
