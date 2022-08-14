@@ -40,7 +40,6 @@ public class MinesCommand extends CommandBase {
         }
 
         if(EconomyUtils.hasBalance(player, bet)) {
-            EconomyUtils.withdrawBalance(player, bet);
             MinesDifficultySelectionInventory minesDifficultySelectionInventory = new MinesDifficultySelectionInventory(player, bet);
             minesDifficultySelectionInventory.getUI().open(player);
             return;

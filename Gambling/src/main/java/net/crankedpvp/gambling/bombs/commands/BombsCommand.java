@@ -38,7 +38,6 @@ public class BombsCommand extends CommandBase {
         }
 
         if(EconomyUtils.hasBalance(player, bet)) {
-            EconomyUtils.withdrawBalance(player, bet);
             BombsDifficultySelectionInventory bombsDifficultySelectionInventory = new BombsDifficultySelectionInventory(player, bet);
             bombsDifficultySelectionInventory.getUI().open(player);
             return;

@@ -9,7 +9,6 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.gambling.data.GambleUser;
 import net.crankedpvp.gambling.mines.enums.DifficultyType;
-import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -76,12 +75,12 @@ public class MinesGameInventory {
                 "&7Click this button to cashout");
         List<String> lore = new ArrayList<>();
         lore.add("&fBet: &a$" + moneyFormat.format(bet));
-        lore.add("&fMultiplier: &a" + difficultyType.getTimes()[currentCashout] + "x");
-        lore.add("&fCashout: &a$" + moneyFormat.format(bet * difficultyType.getTimes()[currentCashout]));
+        lore.add("&fMultiplier: &a" + difficultyType.getMultiplier()[currentCashout] + "x");
+        lore.add("&fCashout: &a$" + moneyFormat.format(bet * difficultyType.getMultiplier()[currentCashout]));
         middleButton.setLore(lore);
         middleButton.setGlowing();
         this.mineInventory.updateItem(1, 5, new GuiItem(middleButton.colorize().build(), event -> {
-            double moneyGain = bet * difficultyType.getTimes()[currentCashout];
+            double moneyGain = bet * difficultyType.getMultiplier()[currentCashout];
             EconomyUtils.depositBalance(player, moneyGain - bet);
             this.gambleUser.addMinesWin(moneyGain);
             player.closeInventory();

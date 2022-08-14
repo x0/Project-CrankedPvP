@@ -25,6 +25,7 @@ public class BombsDifficultySelectionInventory {
         this.mineInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.mineInventory.setCloseGuiAction(inventoryCloseEvent -> EconomyUtils.depositBalance(player, bet));
 
+
         ItemBuilder easyBuilder = new ItemBuilder(Material.WOOL, 1, (short) 5,
                 "&a&lEASY",
                 "&7An easy landfield...",
@@ -38,14 +39,17 @@ public class BombsDifficultySelectionInventory {
                 "&7A difficult landfield...",
                 "&7A 6x9 grid with 49 bombs!");
         this.mineInventory.setItem(1, new GuiItem(easyBuilder.colorize().build(), event -> {
+            if(! EconomyUtils.hasBalance(player, bet)) player.closeInventory();
             BombsGameInventory minesGameInventory = new BombsGameInventory(player, DifficultyType.EASY, bet);
             minesGameInventory.getUI().open(player);
         }));
         this.mineInventory.setItem(2, new GuiItem(mediumBuilder.colorize().build(), event -> {
+            if(! EconomyUtils.hasBalance(player, bet)) player.closeInventory();
             BombsGameInventory minesGameInventory = new BombsGameInventory(player, DifficultyType.MEDIUM, bet);
             minesGameInventory.getUI().open(player);
         }));
         this.mineInventory.setItem(3, new GuiItem(hardBuilder.colorize().build(), event -> {
+            if(! EconomyUtils.hasBalance(player, bet)) player.closeInventory();
             BombsGameInventory minesGameInventory = new BombsGameInventory(player, DifficultyType.HARD, bet);
             minesGameInventory.getUI().open(player);
         }));

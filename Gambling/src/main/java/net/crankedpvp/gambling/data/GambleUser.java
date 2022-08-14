@@ -33,6 +33,11 @@ public class GambleUser implements KeyToSave {
     private int minesWinnings;
     private int minesLosings;
 
+    private int towerWins;
+    private int towerLosses;
+    private int towerWinnings;
+    private int towerLosings;
+
     private CrashGraph crashGraph;
 
     public GambleUser(UUID uuid) {
@@ -47,6 +52,12 @@ public class GambleUser implements KeyToSave {
         this.minesWinnings = 0;
         this.minesLosings = 0;
         this.minesLosses = 0;
+
+        this.towerWins = 0;
+        this.towerWinnings = 0;
+        this.towerLosings = 0;
+        this.towerLosses = 0;
+
 
         this.bombsWins = 0;
         this.bombsWinnings = 0;
@@ -93,6 +104,16 @@ public class GambleUser implements KeyToSave {
         this.bombsLosings +=amountLost;
     }
 
+    public void addTowerWin(double amountWon) {
+        this.towerWins++;
+        this.towerWinnings +=amountWon;
+    }
+
+    public void addTowerLoss(double amountLost) {
+        this.towerLosses++;
+        this.towerLosings +=amountLost;
+    }
+
     public void addMinesWin(double amountWon) {
         this.minesWins++;
         this.minesWinnings +=amountWon;
@@ -103,8 +124,16 @@ public class GambleUser implements KeyToSave {
         this.minesLosings +=amountLost;
     }
 
-    public String getMinesWinLossRatio(String delimeter) {
+    public String getBombsWinLossRatio(String delimeter) {
         return this.getBombsWins() + delimeter + this.getBombsLosses();
+    }
+
+    public String getMinesWinLossRatio(String delimeter) {
+        return this.getMinesWins() + delimeter + this.getMinesLosses();
+    }
+
+    public String getTowerWinLossRatio(String delimeter) {
+        return this.getTowerWins() + delimeter + this.getTowerLosses();
     }
 
 

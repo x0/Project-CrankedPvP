@@ -12,5 +12,5 @@ public enum DifficultyType {
     ;
 
     private final int mines;
-    private final double[] times;
+    private final double[] multiplier;
 }

@@ -150,7 +150,7 @@ public class CrashTask {
 
     private void setGameFinished() {
 
-        if(crashManager.getFinalCrashX() >= 100) Bukkit.broadcastMessage("&6Crash &8| &eThe crash game just crashed at &6" + crashManager.getFinalCrashX());
+        if(crashManager.getFinalCrashX() >= 10) Bukkit.broadcastMessage("&6Crash &8| &eThe crash game just crashed at &6" + crashManager.getFinalCrashX());
 
 
         plugin.getServer().getScheduler().cancelTask(this.crashTaskID);

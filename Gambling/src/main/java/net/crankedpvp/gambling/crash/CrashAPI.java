@@ -83,10 +83,10 @@ public class CrashAPI {
         double amountOfCashWinnings = 0.0D;
         for(CrashGame crashGame : crashGraph.getCrashGames()) {
 
-            CrashPlayer finalCrashPlayer = getPlayerFromCrashGame(Bukkit.getPlayer(crashGraph.getPlayerUUID()), crashGame);
+            CrashPlayer finalCrashPlayer = getPlayerFromCrashGame(crashGraph.getPlayerUUID(), crashGame);
 
             if(finalCrashPlayer.isWinner())
-                amountOfCashWinnings = amountOfCashWinnings + ((finalCrashPlayer.getMoney() * finalCrashPlayer.getCashout()) - finalCrashPlayer.getMoney());
+                amountOfCashWinnings += (finalCrashPlayer.getMoney() * finalCrashPlayer.getCashout());
 
         }
         return amountOfCashWinnings;
@@ -96,7 +96,7 @@ public class CrashAPI {
         double amountOfCashLosings = 0.0D;
         for(CrashGame crashGame : crashGraph.getCrashGames()) {
 
-            CrashPlayer finalCrashPlayer = getPlayerFromCrashGame(Bukkit.getPlayer(crashGraph.getPlayerUUID()), crashGame);
+            CrashPlayer finalCrashPlayer = getPlayerFromCrashGame(crashGraph.getPlayerUUID(), crashGame);
 
             if(!finalCrashPlayer.isWinner())
                 amountOfCashLosings = amountOfCashLosings + finalCrashPlayer.getMoney();

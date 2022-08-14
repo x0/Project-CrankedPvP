@@ -3,10 +3,11 @@ package net.crankedpvp.gambling.crash.struct;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
+import java.io.Serializable;
 import java.util.UUID;
 
 @Getter @AllArgsConstructor
-public class CrashPlayer {
+public class CrashPlayer implements Serializable {
     private UUID playerUUID;
     private Double money;
     private Double cashout;

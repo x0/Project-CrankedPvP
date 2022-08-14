@@ -23,7 +23,6 @@ public class MinesDifficultySelectionInventory {
     public MinesDifficultySelectionInventory(Player player, double bet) {
         this.mineInventory = new Gui(GuiType.HOPPER, "Cranked Mines Difficulty");
         this.mineInventory.setDefaultClickAction(event -> event.setCancelled(true));
-        this.mineInventory.setCloseGuiAction(inventoryCloseEvent -> EconomyUtils.depositBalance(player, bet));
 
         ItemBuilder easyBuilder = new ItemBuilder(Material.WOOL, 1, (short) 5,
                 "&a&lEASY",
@@ -38,14 +37,17 @@ public class MinesDifficultySelectionInventory {
                 "&7A difficult mine...",
                 "&7lots of bombs");
         this.mineInventory.setItem(1, new GuiItem(easyBuilder.colorize().build(), event -> {
+            if(! EconomyUtils.hasBalance(player, bet)) player.closeInventory();
             MinesGameInventory minesGameInventory = new MinesGameInventory(player, DifficultyType.EASY, bet);
             minesGameInventory.getUI().open(player);
         }));
         this.mineInventory.setItem(2, new GuiItem(mediumBuilder.colorize().build(), event -> {
+            if(! EconomyUtils.hasBalance(player, bet)) player.closeInventory();
             MinesGameInventory minesGameInventory = new MinesGameInventory(player, DifficultyType.MEDIUM, bet);
             minesGameInventory.getUI().open(player);
         }));
         this.mineInventory.setItem(3, new GuiItem(hardBuilder.colorize().build(), event -> {
+            if(! EconomyUtils.hasBalance(player, bet)) player.closeInventory();
             MinesGameInventory minesGameInventory = new MinesGameInventory(player, DifficultyType.HARD, bet);
             minesGameInventory.getUI().open(player);
         }));

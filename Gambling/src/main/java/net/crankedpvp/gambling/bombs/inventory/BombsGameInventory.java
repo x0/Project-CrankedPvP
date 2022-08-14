@@ -29,6 +29,8 @@ public class BombsGameInventory {
 
     public BombsGameInventory(Player player, DifficultyType difficultyType, double bet) {
 
+        EconomyUtils.withdrawBalance(player, bet);
+
         this.gambleUser = GamblingPlugin.getInstance().getGambleManager().getGambleUser(player.getUniqueId());
 
 
