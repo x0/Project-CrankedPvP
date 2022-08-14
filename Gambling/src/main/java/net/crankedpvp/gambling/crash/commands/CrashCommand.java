@@ -6,7 +6,6 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.gambling.GamblingPlugin;
-import net.crankedpvp.gambling.crash.CrashAPI;
 import net.crankedpvp.gambling.crash.inventory.CrashInventory;
 import net.crankedpvp.gambling.crash.inventory.StatsInventory;
 import net.crankedpvp.gambling.crash.manager.CrashManager;
