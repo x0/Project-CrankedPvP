@@ -290,6 +290,7 @@ public class Hologram {
                         spawnHologram(text, current);
                     } else {
                         configureHologram(entities.get(i), text, current);
+
                     }
 
                     current.subtract(0, offset, 0);

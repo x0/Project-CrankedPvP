@@ -101,7 +101,7 @@ public class TrapBlocker extends AdminItem {
             Player enemy = Bukkit.getPlayer(uuid);
             abilityManager.trapBlock(enemy.getUniqueId());
             CooldownUtils.registerCooldown(enemy, new AbilityCooldown("trapBlocker", cooldown));
-            String msg = Language.TRAP_BLOCKED_BY.getMessage().replace("%time%", Integer.toString(time));
+            String msg = Language.TRAP_BLOCKED_BY.getMessage().replace("%time%", Integer.toString(this.time));
             msg = msg.replace("%enemy%", player.getName());
             enemy.sendMessage(CC.translate(msg));
             listFormatted.append(enemy.getName()).append(", ");

@@ -42,7 +42,7 @@ public class TimeTraveler extends AdminItem {
     public List<String> getPerks() {
         return Arrays.asList(
                 "&7Upon use, your current location will be",
-                "&7saved and after " + time + "seconds you will",
+                "&7saved and after &f" + time +  "&7 seconds you will",
                 "&7be teleported back to that location."
         );
     }
@@ -88,7 +88,7 @@ public class TimeTraveler extends AdminItem {
         hologram.spawn();
         player.sendMessage(CC.translate(Language.TIME_TRAVEL_USED.getMessage().replace("%time%", String.valueOf(time))));
 
-        TimeTravelerTask timeTravelerTask = new TimeTravelerTask(time, hologram, player, spawnLocation);
+        TimeTravelerTask timeTravelerTask = new TimeTravelerTask(this.time, hologram, player, spawnLocation);
         timeTravelerTask.runTaskTimer(AdminItemsPlugin.getInstance(), 0L, 20L);
 
         abilityManager.getTimeTravellers().put(player.getUniqueId(), timeTravelerTask);

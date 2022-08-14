@@ -73,5 +73,14 @@ public class SkullUtils {
         return item;
     }
 
+    public static ItemStack getSkullFromPlayer(Player player) {
+        ItemStack item = new ItemStack(Material.SKULL_ITEM, 1, (short) 3);
+        SkullMeta skull = (SkullMeta) item.getItemMeta();
+        skull.setDisplayName(player.getName());
+        skull.setOwner(player.getName());
+        item.setItemMeta(skull);
+        return item;
+    }
+
 
 }
