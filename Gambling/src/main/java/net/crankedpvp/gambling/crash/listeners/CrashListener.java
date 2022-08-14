@@ -3,21 +3,30 @@ package net.crankedpvp.gambling.crash.listeners;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.crankedutils.utils.Pair;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.gambling.crash.manager.CrashManager;
 import org.apache.commons.lang.StringUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemFlag;
 
 import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class CrashListener implements Listener {
 
     private static final DecimalFormat decimalFormat = new DecimalFormat("#.##");
+    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###.00");
 
     private final GamblingPlugin plugin;
     private final CrashManager crashManager;
@@ -42,6 +51,29 @@ public class CrashListener implements Listener {
             EconomyUtils.depositBalance(player, cashedOutAmount);
             player.sendMessage(CC.translate("&6Crash &8| &eYou have cashed out for &a$" + decimalFormat.format(cashedOutAmount)));
             crashManager.getCashedAt().put(player, new Pair<>(amount, moneyBetted));
+
+            List<String> lore = new ArrayList<>();
+            lore.add("&fBet: &a$" + moneyFormat.format(moneyBetted));
+            lore.add("&fCashed Out: &a" + decimalFormat.format(amount) + "x");
+            lore.add("&fCashed Amount: &a$" + moneyFormat.format(cashedOutAmount));
+            ItemBuilder itemBuilder = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, (short) 5,
+                    "&fPlayer: &a" + player.getName());
+            itemBuilder.setLore(lore);
+            itemBuilder.setGlowing();
+
+            crashManager.getPlayersWithCrashInventoryGUIOpen().forEach(loopPlayer -> {
+                Inventory inventory = loopPlayer.getOpenInventory().getTopInventory();
+                for(int i = 0; i < 50; i++) {
+                    if(inventory.getItem(i) == null || inventory.getItem(i).getType() == Material.AIR) continue;
+                    String toLookIn = ChatColor.stripColor(inventory.getItem(i).getItemMeta().getDisplayName());
+                    if(!toLookIn.contains(":")) continue;
+                    toLookIn = toLookIn.split(": ")[1];
+                    if(Objects.equals(toLookIn, player.getName())) {
+                        inventory.setItem(i, itemBuilder.colorize().build());
+                        loopPlayer.updateInventory();
+                    }
+                }
+            });
         }
     }
 }

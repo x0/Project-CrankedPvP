@@ -15,10 +15,11 @@ import net.crankedpvp.gambling.data.GambleManager;
 import net.crankedpvp.gambling.jackpot.commands.CommandJackpot;
 import net.crankedpvp.gambling.jackpot.listeners.JackpotListener;
 import net.crankedpvp.gambling.jackpot.struct.JackpotManager;
+import net.crankedpvp.gambling.bombs.commands.BombsCommand;
+import net.crankedpvp.gambling.mines.commands.MinesCommand;
+import net.crankedpvp.gambling.tower.commands.TowerCommand;
 import org.bukkit.Bukkit;
-import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitTask;
 
 @Getter
 public class GamblingPlugin extends JavaPlugin {
@@ -38,6 +39,10 @@ public class GamblingPlugin extends JavaPlugin {
         instance = this;
         this.commandManager = new CommandManager(this);
         this.commandManager.register(new CrashCommand(this));
+        this.commandManager.register(new BombsCommand(this));
+        this.commandManager.register(new MinesCommand(this));
+        this.commandManager.register(new GamblingCommand(this));
+        this.commandManager.register(new TowerCommand(this));
         this.gambleManager = new GambleManager(this);
         this.coinFlipManager = new CoinFlipManager();
         this.jackpotManager = new JackpotManager();

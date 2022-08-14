@@ -4,7 +4,9 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
+import org.apache.commons.codec.binary.Base64;
 import org.bukkit.Material;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
@@ -62,7 +64,7 @@ public class SkullUtils {
         return getSkull(DEFAULT_SKULL, skullTexture);
     }
 
-    public static ItemStack getSkullFromPlayer(Player player) {
+    public static ItemStack getSkullFromPlayer(OfflinePlayer player) {
         ItemStack item = new ItemStack(Material.SKULL_ITEM, 1, (short) 3);
         SkullMeta skull = (SkullMeta) item.getItemMeta();
         skull.setDisplayName(player.getName());
@@ -70,5 +72,6 @@ public class SkullUtils {
         item.setItemMeta(skull);
         return item;
     }
+
 
 }

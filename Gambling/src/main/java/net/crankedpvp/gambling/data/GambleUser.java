@@ -18,17 +18,52 @@ public class GambleUser implements KeyToSave {
     private int coinflipLosses;
     private long coinflipLosings;
     private long coinFlipTaxesPaid;
+
     private double jackpotWins;
     private long jackpotWinnings;
     private double jackpotTicketsPurchased;
+
+    private int bombsWins;
+    private int bombsLosses;
+    private int bombsWinnings;
+    private int bombsLosings;
+
+    private int minesWins;
+    private int minesLosses;
+    private int minesWinnings;
+    private int minesLosings;
+
+    private int towerWins;
+    private int towerLosses;
+    private int towerWinnings;
+    private int towerLosings;
+
     private CrashGraph crashGraph;
 
     public GambleUser(UUID uuid) {
         this.uuid = uuid;
+
         this.coinflipWins = 0;
         this.coinflipWinnings = 0;
         this.coinflipLosses = 0;
         this.coinflipLosings = 0;
+
+        this.minesWins = 0;
+        this.minesWinnings = 0;
+        this.minesLosings = 0;
+        this.minesLosses = 0;
+
+        this.towerWins = 0;
+        this.towerWinnings = 0;
+        this.towerLosings = 0;
+        this.towerLosses = 0;
+
+
+        this.bombsWins = 0;
+        this.bombsWinnings = 0;
+        this.bombsLosings = 0;
+        this.bombsLosses = 0;
+
         this.jackpotTicketsPurchased = 0;
         this.jackpotWinnings = 0;
         this.jackpotWins = 0;
@@ -58,6 +93,49 @@ public class GambleUser implements KeyToSave {
     public String getCoinflipWinLossRatio(String delimeter) {
         return getCoinflipWins() + delimeter + getCoinflipLosses();
     }
+
+    public void addBombsWin(double amountWon) {
+        this.bombsWins++;
+        this.bombsWinnings +=amountWon;
+    }
+
+    public void addBombsLoss(double amountLost) {
+        this.bombsLosses++;
+        this.bombsLosings +=amountLost;
+    }
+
+    public void addTowerWin(double amountWon) {
+        this.towerWins++;
+        this.towerWinnings +=amountWon;
+    }
+
+    public void addTowerLoss(double amountLost) {
+        this.towerLosses++;
+        this.towerLosings +=amountLost;
+    }
+
+    public void addMinesWin(double amountWon) {
+        this.minesWins++;
+        this.minesWinnings +=amountWon;
+    }
+
+    public void addMinesLoss(double amountLost) {
+        this.minesLosses++;
+        this.minesLosings +=amountLost;
+    }
+
+    public String getBombsWinLossRatio(String delimeter) {
+        return this.getBombsWins() + delimeter + this.getBombsLosses();
+    }
+
+    public String getMinesWinLossRatio(String delimeter) {
+        return this.getMinesWins() + delimeter + this.getMinesLosses();
+    }
+
+    public String getTowerWinLossRatio(String delimeter) {
+        return this.getTowerWins() + delimeter + this.getTowerLosses();
+    }
+
 
     public void addCoinflipTax(double tax) {
         this.coinFlipTaxesPaid+=tax;

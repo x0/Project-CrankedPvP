@@ -93,7 +93,7 @@ public class JackpotManager {
     }
 
     public void startNewJackpot() {
-        Bukkit.getLogger().info("(CosmicJackpot) Starting new JackPot" + (this.currentJackpot == null ? "!" : ", previous Jackpot: $" + this.currentJackpot.getTotalWinnings()));
+        Bukkit.getLogger().info("(CrankedJackpot) Starting new JackPot" + (this.currentJackpot == null ? "!" : ", previous Jackpot: $" + this.currentJackpot.getTotalWinnings()));
         this.currentJackpot = new Jackpot(this.defaultDrawTime);
     }
 

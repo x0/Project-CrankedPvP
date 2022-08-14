@@ -3,14 +3,13 @@ package net.crankedpvp.gambling.crash.manager;
 import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.Pair;
-import net.crankedpvp.crankedutils.utils.Queue;
 import net.crankedpvp.gambling.GamblingPlugin;
-import net.crankedpvp.gambling.crash.struct.CrashGame;
 import net.crankedpvp.gambling.crash.struct.CrashGraph;
 import net.crankedpvp.gambling.data.GambleUser;
 import org.bukkit.entity.Player;
 
 import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class CrashManager {
 
@@ -20,8 +19,7 @@ public class CrashManager {
     }
 
     @Getter
-    private final Map<Player, CrashGraph> playerCrashGraphMap = new HashMap<>();
-    //TODO change to uuid
+    private final Map<UUID, CrashGraph> playerCrashGraphMap = new HashMap<>();
 
     @Getter @Setter
     private boolean active;
@@ -42,10 +40,59 @@ public class CrashManager {
     private final Map<Player, Pair<Double, Double>> cashedAt = new HashMap<>();
 
     @Getter
-    private final LinkedList<Double> recentCrashes = new LinkedList<>();
+    private LinkedList<Double> recentCrashes = new LinkedList<>();
 
     public void randomizeFinalCrashX() {
-        this.setFinalCrashX(5D);
+        if(Math.random() > 0.97) {
+            this.setFinalCrashX(1.0D);
+            return;
+        }
+        if(ThreadLocalRandom.current().nextInt(100) > 75) {
+            this.setFinalCrashX(1 + (Math.random() / 4));
+            return;
+        }
+
+        if(ThreadLocalRandom.current().nextInt(100) > 70) {
+            this.setFinalCrashX(1 + Math.random());
+            return;
+        }
+
+        if(ThreadLocalRandom.current().nextInt(100) > 51) {
+            this.setFinalCrashX(2 + Math.random());
+            return;
+        }
+
+        if(ThreadLocalRandom.current().nextInt(100) > 30) {
+            this.setFinalCrashX(3 + Math.random());
+            return;
+        }
+
+        if(ThreadLocalRandom.current().nextInt(100) > 40) {
+            this.setFinalCrashX(ThreadLocalRandom.current().nextInt(4, 6) + Math.random());
+            return;
+        }
+
+        if(ThreadLocalRandom.current().nextInt(100) > 30) {
+            this.setFinalCrashX(ThreadLocalRandom.current().nextInt(7, 11) + Math.random());
+            return;
+        }
+
+        if(ThreadLocalRandom.current().nextInt(100) > 11) {
+            this.setFinalCrashX(ThreadLocalRandom.current().nextInt(12, 16) + Math.random());
+            return;
+        }
+
+        if(ThreadLocalRandom.current().nextInt(100) > 30) {
+            this.setFinalCrashX(ThreadLocalRandom.current().nextInt(17, 100) + Math.random());
+            return;
+        }
+
+        if(ThreadLocalRandom.current().nextInt(100) > 5) {
+            this.setFinalCrashX(ThreadLocalRandom.current().nextInt(101, 350) + Math.random());
+            return;
+        }
+
+        this.setFinalCrashX(ThreadLocalRandom.current().nextInt(351, 1250));
     }
 
     public boolean hasBetted(Player player) {
@@ -53,10 +100,10 @@ public class CrashManager {
     }
 
     public void save() {
-        for (Map.Entry<Player, CrashGraph> entry : playerCrashGraphMap.entrySet()) {
-            Player player = entry.getKey();
+        for (Map.Entry<UUID, CrashGraph> entry : playerCrashGraphMap.entrySet()) {
+            UUID uuid = entry.getKey();
             CrashGraph graph = entry.getValue();
-            plugin.getGambleManager().getGambleUser(player.getUniqueId()).setCrashGraph(graph);
+            plugin.getGambleManager().getGambleUser(uuid).setCrashGraph(graph);
         }
     }
 
