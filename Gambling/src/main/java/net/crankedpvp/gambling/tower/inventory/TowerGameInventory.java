@@ -42,7 +42,6 @@ public class TowerGameInventory {
         this.gambleUser = GamblingPlugin.getInstance().getGambleManager().getGambleUser(player.getUniqueId());
 
         this.towerGameInventory = new Gui(6, "Tower Game: " + difficultyType.name());
-        this.towerGameInventory.setCloseGuiAction(inventoryCloseEvent -> EconomyUtils.depositBalance(player, bet));
         this.towerGameInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.towerGameInventory.getFiller().fill(new GuiItem(createFillerItem()));
 
@@ -75,10 +74,11 @@ public class TowerGameInventory {
                             currentCashout++;
                             ItemStack correctItemStack = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, (short) 5, "&a&lCORRECT").colorize().build();
                             this.towerGameInventory.updateItem(event.getSlot(), new GuiItem(correctItemStack));
+                            setCashoutButton(player, bet, DifficultyType.MEDIUM);
                         } else {
                             this.gambleUser.addTowerLoss(bet);
-                            EconomyUtils.withdrawBalance(player, bet);
                             player.closeInventory();
+                            EconomyUtils.withdrawBalance(player, bet);
                             player.playSound(player.getLocation(), Sound.ITEM_BREAK, 3.0F, 2.0F);
                             TitleUtils.sendTitle(player, CC.translate("&c&lTOWER CRASHED"), CC.translate("&fYour tower crashed..."), 1, 3, 1);
                         }
@@ -106,10 +106,11 @@ public class TowerGameInventory {
                             currentCashout++;
                             ItemStack correctItemStack = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, (short) 5, "&a&lCORRECT").colorize().build();
                             this.towerGameInventory.updateItem(event.getSlot(), new GuiItem(correctItemStack));
+                            setCashoutButton(player, bet, DifficultyType.EASY);
                         } else {
                             this.gambleUser.addTowerLoss(bet);
-                            EconomyUtils.withdrawBalance(player, bet);
                             player.closeInventory();
+                            EconomyUtils.withdrawBalance(player, bet);
                             player.playSound(player.getLocation(), Sound.ITEM_BREAK, 3.0F, 2.0F);
                             TitleUtils.sendTitle(player, CC.translate("&c&lTOWER CRASHED"), CC.translate("&fYour tower crashed..."), 1, 3, 1);
                         }
@@ -137,10 +138,11 @@ public class TowerGameInventory {
                             currentCashout++;
                             ItemStack correctItemStack = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, (short) 5, "&a&lCORRECT").colorize().build();
                             this.towerGameInventory.updateItem(event.getSlot(), new GuiItem(correctItemStack));
+                            setCashoutButton(player, bet, DifficultyType.HARD);
                         } else {
                             this.gambleUser.addTowerLoss(bet);
-                            EconomyUtils.withdrawBalance(player, bet);
                             player.closeInventory();
+                            EconomyUtils.withdrawBalance(player, bet);
                             player.playSound(player.getLocation(), Sound.ITEM_BREAK, 3.0F, 2.0F);
                             TitleUtils.sendTitle(player, CC.translate("&c&lTOWER CRASHED"), CC.translate("&fYour tower crashed..."), 1, 3, 1);
                         }
@@ -164,7 +166,7 @@ public class TowerGameInventory {
         cashoutButton.setGlowing();
         this.towerGameInventory.updateItem(3, 9, new GuiItem(cashoutButton.colorize().build(), event -> {
             double moneyGain = bet * difficultyType.getMultiplier()[currentCashout];
-            EconomyUtils.depositBalance(player, moneyGain - bet);
+            EconomyUtils.depositBalance(player, moneyGain);
             this.gambleUser.addTowerWin(moneyGain);
             player.closeInventory();
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 5.0F, 2.0F);

@@ -39,7 +39,6 @@ public class MinesGameInventory {
         this.gambleUser = GamblingPlugin.getInstance().getGambleManager().getGambleUser(player.getUniqueId());
 
         this.mineInventory = new Gui(6, "Mine Game: " + difficultyType.name());
-        this.mineInventory.setCloseGuiAction(inventoryCloseEvent -> EconomyUtils.depositBalance(player, bet));
         this.mineInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.mineInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
 
@@ -54,7 +53,6 @@ public class MinesGameInventory {
             this.mineInventory.addItem(new GuiItem(unknownBuilder.colorize().build(), event -> {
                 double chance = amountOfBombs / 45;
                 if(Math.random() < chance) {
-                    EconomyUtils.withdrawBalance(player, bet);
                     this.gambleUser.addMinesLoss(bet);
                     player.closeInventory();
                     player.playSound(player.getLocation(), Sound.EXPLODE, 5.0F, 2.0F);
@@ -81,7 +79,7 @@ public class MinesGameInventory {
         middleButton.setGlowing();
         this.mineInventory.updateItem(1, 5, new GuiItem(middleButton.colorize().build(), event -> {
             double moneyGain = bet * difficultyType.getMultiplier()[currentCashout];
-            EconomyUtils.depositBalance(player, moneyGain - bet);
+            EconomyUtils.depositBalance(player, moneyGain);
             this.gambleUser.addMinesWin(moneyGain);
             player.closeInventory();
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 5.0F, 2.0F);

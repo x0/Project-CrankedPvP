@@ -35,7 +35,6 @@ public class BombsGameInventory {
 
 
         this.mineInventory = new Gui(GuiType.CHEST, difficultyType.name());
-        this.mineInventory.setCloseGuiAction(inventoryCloseEvent -> EconomyUtils.depositBalance(player, bet));
 
         switch(difficultyType) {
             case EASY:
@@ -61,7 +60,6 @@ public class BombsGameInventory {
                 if(Math.random() >= 0.44) {
                     this.gambleUser.addBombsLoss(bet);
                     player.closeInventory();
-                    EconomyUtils.withdrawBalance(player, bet);
                     player.playSound(player.getLocation(), Sound.EXPLODE, 5.0F, 2.0F);
                     TitleUtils.sendTitle(player, CC.translate("&c&lBOOM!"), CC.translate("&7You clicked a bomb!"), 1, 3, 1);
                 } else {
@@ -69,7 +67,7 @@ public class BombsGameInventory {
                     player.closeInventory();
                     player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
                     TitleUtils.sendTitle(player, CC.translate("&a&lSAFE!"), CC.translate("&7You're safe from exploding..."), 1, 3, 1);
-                    EconomyUtils.depositBalance(player, bet);
+                    EconomyUtils.depositBalance(player, bet*2);
                 }
             }));
         }
@@ -82,7 +80,6 @@ public class BombsGameInventory {
         for(int i = 0; i < 28; i++) {
             this.mineInventory.addItem(new GuiItem(unknownBuilder.colorize().build(), event -> {
                 if(Math.random() >= 0.29) {
-                    EconomyUtils.withdrawBalance(player, bet);
                     this.gambleUser.addBombsLoss(bet);
                     player.closeInventory();
                     player.playSound(player.getLocation(), Sound.EXPLODE, 5.0F, 2.0F);
@@ -92,7 +89,7 @@ public class BombsGameInventory {
                     player.closeInventory();
                     player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
                     TitleUtils.sendTitle(player, CC.translate("&a&lSAFE!"), CC.translate("&7You're safe from exploding..."), 1, 3, 1);
-                    EconomyUtils.depositBalance(player, bet*2);
+                    EconomyUtils.depositBalance(player, bet*3);
                 }
             }));
         }
@@ -104,7 +101,6 @@ public class BombsGameInventory {
         for(int i = 0; i < 54; i++) {
             this.mineInventory.addItem(new GuiItem(unknownBuilder.colorize().build(), event -> {
                 if(Math.random() >= 0.15) {
-                    EconomyUtils.withdrawBalance(player, bet);
                     this.gambleUser.addBombsLoss(bet);
                     player.closeInventory();
                     player.playSound(player.getLocation(), Sound.EXPLODE, 5.0F, 2.0F);
@@ -114,7 +110,7 @@ public class BombsGameInventory {
                     player.closeInventory();
                     player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
                     TitleUtils.sendTitle(player, CC.translate("&a&lSAFE!"), CC.translate("&7You're safe from exploding..."), 1, 3, 1);
-                    EconomyUtils.depositBalance(player, bet*4);
+                    EconomyUtils.depositBalance(player, bet*5);
                 }
             }));
         }
