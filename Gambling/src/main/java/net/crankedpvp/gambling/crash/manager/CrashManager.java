@@ -47,12 +47,12 @@ public class CrashManager {
             this.setFinalCrashX(1.0D);
             return;
         }
-        if(ThreadLocalRandom.current().nextInt(100) > 55) {
+        if(ThreadLocalRandom.current().nextInt(100) > 75) {
             this.setFinalCrashX(1 + (Math.random() / 4));
             return;
         }
 
-        if(ThreadLocalRandom.current().nextInt(100) > 65) {
+        if(ThreadLocalRandom.current().nextInt(100) > 70) {
             this.setFinalCrashX(1 + Math.random());
             return;
         }

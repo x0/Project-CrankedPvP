@@ -1,6 +1,7 @@
 package net.crankedpvp.gambling.crash.tasks;
 
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.TitleUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.gambling.crash.manager.CrashManager;
@@ -9,13 +10,11 @@ import net.crankedpvp.gambling.crash.struct.CrashGraph;
 import net.crankedpvp.gambling.crash.struct.CrashPlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.inventory.ItemStack;
 
 import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
 
 public class CrashTask {
 
@@ -143,7 +142,7 @@ public class CrashTask {
 
         crashManager.getPlayersWithCrashInventoryGUIOpen().forEach(player -> {
             if(crashManager.hasBetted(player))
-                itemBuilder.setLore(Arrays.asList("&aProfit: $" + decimalFormat.format(((crashManager.getCurrentCrashX() * crashManager.getBets().get(player)) - crashManager.getBets().get(player)))));
+                itemBuilder.setLore(Arrays.asList("&aCashout: $" + decimalFormat.format(crashManager.getCurrentCrashX() * crashManager.getBets().get(player))));
             player.getOpenInventory().setItem(49, itemBuilder.colorize().build());
             player.updateInventory();
         });
@@ -151,22 +150,22 @@ public class CrashTask {
 
     private void setGameFinished() {
 
+        if(crashManager.getFinalCrashX() >= 100) Bukkit.broadcastMessage("&6Crash &8| &eThe crash game just crashed at &6" + crashManager.getFinalCrashX());
+
+
         plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
         plugin.getServer().getScheduler().runTaskLater(plugin, this::initializeGame, 20 * 7L); // 7 seconds
         setupCrashGame();
-
-        crashManager.getBets().keySet().forEach(player -> player.sendMessage(CC.translate("&cCrashed at " + decimalFormat.format(crashManager.getFinalCrashX()) + "x")));
-        crashManager.getBets().clear();
-        crashManager.getCashedAt().clear();
 
         crashManager.getRecentCrashes().add(crashManager.getFinalCrashX());
         if(crashManager.getRecentCrashes().size() >= 12) crashManager.getRecentCrashes().remove(0);
 
         this.crashManager.setActive(false);
-        String crashStarName = "&cA new crash game will start soon...";
+        String crashStarName = "&c&lCRASH @ " + decimalFormat.format(crashManager.getFinalCrashX()) + "x";
 
         ItemStack crashStar = new ItemBuilder(Material.BARRIER,
-                crashStarName).colorize().build();
+                crashStarName,
+                "&7&oA new game will be starting soon...").colorize().build();
 
         ItemBuilder itemBuilder = new ItemBuilder(Material.REDSTONE,
                 "&cLast 10 Crashes");
@@ -180,28 +179,32 @@ public class CrashTask {
         crashManager.getPlayersWithCrashInventoryGUIOpen().forEach(player -> {
             player.getOpenInventory().setItem(49, crashStar);
             player.getOpenInventory().setItem(26, itemBuilder.colorize().build());
+            int[] test = new int[] {10, 11, 12, 13, 14, 15, 16,
+            19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43};
+            for(int test2 : test) {
+                player.getOpenInventory().setItem(test2, null);
+            }
             player.updateInventory();
         });
+
     }
 
     private void setupCrashGame() {
         List<CrashPlayer> crashPlayers = new ArrayList<>();
-        crashManager.getCashedAt().forEach(((player, pair) -> {
-            crashPlayers.add(new CrashPlayer(
-                    player.getUniqueId(),
-                    pair.getRight(),
-                    pair.getLeft()
-            ));
-        }));
-        crashManager.getBets().forEach((player, aDouble) -> {
-            crashPlayers.add(new CrashPlayer(player.getUniqueId(), aDouble, null));
-        });
+        crashManager.getCashedAt().forEach(((player, pair) -> crashPlayers.add(new CrashPlayer(
+                player.getUniqueId(),
+                pair.getRight(),
+                pair.getLeft(),
+                crashManager.getFinalCrashX()
+        ))));
+        crashManager.getBets().forEach((player, aDouble) -> crashPlayers.add(new CrashPlayer(player.getUniqueId(), aDouble, null, crashManager.getFinalCrashX())));
 
-        CrashGame crashGame = new CrashGame(crashPlayers, crashManager.getFinalCrashX());
         List<CrashGame> crashGames = new ArrayList<>();
+        CrashGame crashGame = new CrashGame(UUID.randomUUID(), crashPlayers, crashManager.getFinalCrashX());
         crashGames.add(crashGame);
 
         crashPlayers.stream()
+                .filter(crashPlayer -> crashPlayer.getMoney() != null)
                 .map(CrashPlayer::getPlayerUUID)
                 .forEach(playerUUID -> {
 
@@ -215,6 +218,15 @@ public class CrashTask {
                     }
                     crashManager.getPlayerCrashGraphMap().put(playerUUID, new CrashGraph(playerUUID, crashGames));
                 });
+
+        crashManager.getBets().keySet().forEach(player -> {
+            crashManager.getPlayersWithCrashInventoryGUIOpen().remove(player);
+            player.closeInventory();
+            player.playSound(player.getLocation(), Sound.ITEM_BREAK, 4.0F, 4.0F);
+            TitleUtils.sendTitle(player, CC.translate("&c&lCRASHED @ " + decimalFormat.format(crashManager.getFinalCrashX()) + "x"), CC.translate("&7&oBetter luck next time..."), 1, 3, 1);
+        });
+        crashManager.getBets().clear();
+        crashManager.getCashedAt().clear();
     }
 
 

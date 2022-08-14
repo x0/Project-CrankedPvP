@@ -16,9 +16,7 @@ import net.crankedpvp.gambling.jackpot.commands.CommandJackpot;
 import net.crankedpvp.gambling.jackpot.listeners.JackpotListener;
 import net.crankedpvp.gambling.jackpot.struct.JackpotManager;
 import org.bukkit.Bukkit;
-import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitTask;
 
 @Getter
 public class GamblingPlugin extends JavaPlugin {
