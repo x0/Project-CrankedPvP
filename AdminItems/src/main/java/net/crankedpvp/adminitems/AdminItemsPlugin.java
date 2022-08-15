@@ -6,8 +6,7 @@ import me.mattstudios.mf.base.components.TypeResult;
 
 import net.crankedpvp.adminitems.commands.AdminItemCommand;
 import net.crankedpvp.adminitems.language.LanguageHandler;
-import net.crankedpvp.adminitems.listeners.AdminItemAbilityListener;
-import net.crankedpvp.adminitems.listeners.AdminItemListeners;
+
 import net.crankedpvp.adminitems.managers.AdminItemAbilityManager;
 import net.crankedpvp.adminitems.struct.AdminItem;
 import net.crankedpvp.adminitems.struct.AdminItemRegister;
@@ -50,7 +49,6 @@ public class AdminItemsPlugin extends JavaPlugin {
         this.commandManager.register(new AdminItemCommand(this));
 
 
-        PluginUtils.registerListeners(this, new AdminItemListeners(), new AdminItemAbilityListener(this));
     }
 
     private void registerCommandParameters() {

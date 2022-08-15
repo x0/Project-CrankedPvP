@@ -1,6 +1,7 @@
 package net.crankedpvp.adminitems.items;
 
 import net.crankedpvp.adminitems.AdminItemsPlugin;
+import net.crankedpvp.adminitems.CrankedAdminItemsAPI;
 import net.crankedpvp.adminitems.cooldowns.AbilityCooldown;
 import net.crankedpvp.adminitems.language.Language;
 import net.crankedpvp.adminitems.managers.AdminItemAbilityManager;
@@ -11,7 +12,12 @@ import net.crankedpvp.crankedutils.utils.*;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 
 import java.util.*;
 
@@ -74,12 +80,8 @@ public class TrapBlocker extends AdminItem implements Interactable {
         return Material.STICK;
     }
 
-    @Override
     public boolean procOnClickAbility(Player player) {
-
         List<Player> nearbyPlayers = PVPUtils.getNearbyEnemyPlayersExceptPlayer(player, radius);
-
-
         List<UUID> trapBlocked = new ArrayList<>();
         for (Player enemy : nearbyPlayers) {
             if (CooldownUtils.isCooldownActive(enemy, "trapBlocker")) {
@@ -91,7 +93,6 @@ public class TrapBlocker extends AdminItem implements Interactable {
                 trapBlocked.add(enemy.getUniqueId());
             }
         }
-
         if (trapBlocked.isEmpty()) {
             Language.TRAP_BLOCKER_NO_NEARBY.send(player);
             return false;
@@ -115,5 +116,56 @@ public class TrapBlocker extends AdminItem implements Interactable {
         player.sendMessage(CC.translate(msgPlayer));
         return true;
 
+    }
+
+    @EventHandler
+    public void onPlayerInteractWithAdminItem(PlayerInteractEvent event) {
+        if (!CrankedAdminItemsAPI.isAdminItem(event.getItem())) return;
+        if (CrankedAdminItemsAPI.getAdminItemFromItem(event.getItem()) != AdminItemsPlugin.getInstance().getAdminItemRegister().getAdminItemFromID("TrapBlocker")) return;
+
+        if (event.getItem().getAmount() != 1) {
+            Language.USE_STACKED_ADMIN_ITEM.send(event.getPlayer());
+            event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.VILLAGER_NO, 10f, 1.1f);
+            return;
+        }
+            if (procOnClickAbility(event.getPlayer())) {
+                int uses = CrankedAdminItemsAPI.getUsesFromFromItem(event.getItem());
+                if (uses != -1) {
+                    if (uses - 1 == 0) {
+                        event.getPlayer().setItemInHand(null);
+                    } else {
+                        event.getPlayer().setItemInHand(CrankedAdminItemsAPI.decreaseUsesFromFromItem(event.getItem()));
+                    }
+                }
+            } else {
+                event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.VILLAGER_NO, 10f, 1.1f);
+            }
+    }
+
+    @EventHandler
+    public void onBuild(BlockPlaceEvent event) {
+        if (abilityManager.isTrapBlockered(event.getPlayer().getUniqueId())) {
+            Language.TRAP_BLOCKER_CANNOT_INTERACT.send(event.getPlayer());
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onBreak(BlockBreakEvent event) {
+        if (abilityManager.isTrapBlockered(event.getPlayer().getUniqueId())) {
+            Language.TRAP_BLOCKER_CANNOT_INTERACT.send(event.getPlayer());
+
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onInteract(PlayerInteractEvent event) {
+        if (event.getClickedBlock() == null) return;
+        if (!event.getClickedBlock().getType().name().endsWith("_DOOR")) return;
+        if (abilityManager.isTrapBlockered(event.getPlayer().getUniqueId())) {
+            Language.TRAP_BLOCKER_CANNOT_INTERACT.send(event.getPlayer());
+            event.setCancelled(true);
+        }
     }
 }

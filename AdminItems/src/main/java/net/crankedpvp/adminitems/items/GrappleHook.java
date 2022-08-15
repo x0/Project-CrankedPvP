@@ -1,5 +1,7 @@
 package net.crankedpvp.adminitems.items;
 
+import net.crankedpvp.adminitems.AdminItemsPlugin;
+import net.crankedpvp.adminitems.CrankedAdminItemsAPI;
 import net.crankedpvp.adminitems.cooldowns.AbilityCooldown;
 import net.crankedpvp.adminitems.language.Language;
 import net.crankedpvp.adminitems.struct.AdminItem;
@@ -8,19 +10,28 @@ import net.crankedpvp.adminitems.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import org.apache.commons.codec.language.bm.Lang;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.player.PlayerFishEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.Vector;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 
-public class GrappleHook extends AdminItem implements Fishable {
+public class GrappleHook extends AdminItem {
 
     @ConfigValue()
     private int cooldown = 10;
+
+    private final HashMap<Player, Vector> grapple = new HashMap<>();
 
 
     @Override
@@ -67,39 +78,72 @@ public class GrappleHook extends AdminItem implements Fishable {
         return Material.FISHING_ROD;
     }
 
-    @Override
-    public boolean procOnFishAbility(Player player, PlayerFishEvent e) {
-        if (CooldownUtils.isCooldownActive(player, "grappleHook")) {
-            player.sendMessage(CC.translate(Language.ADMIN_ITEM_ABILITY_COOLDOWN.getMessage().replace("%time%", CooldownUtils.getFormattedCooldown(player, "grappleHook"))));
-            return false;
+    @EventHandler
+    public void onGrappleLaunch(final ProjectileLaunchEvent e) {
+        if (!(e.getEntity().getShooter() instanceof Player)) {
+            return;
+        }
+        final Player shooter = (Player) e.getEntity().getShooter();
+        if (!CrankedAdminItemsAPI.isAdminItem(shooter.getItemInHand())) {
+            return;
+        }
+        if (CrankedAdminItemsAPI.getAdminItemFromItem(shooter.getItemInHand()) != AdminItemsPlugin.getInstance().getAdminItemRegister().getAdminItemFromID("GrappleHook"))
+            return;
+
+        this.grapple.put(shooter, e.getEntity().getVelocity());
+    }
+
+    @EventHandler
+    public void onPlayerFish(PlayerFishEvent e) {
+        final ItemStack item = e.getPlayer().getItemInHand();
+        if (!CrankedAdminItemsAPI.isAdminItem(item)) return;
+
+        if (CrankedAdminItemsAPI.getAdminItemFromItem(item) != AdminItemsPlugin.getInstance().getAdminItemRegister().getAdminItemFromID("GrappleHook"))
+            return;
+
+        if (e.getState() == PlayerFishEvent.State.FISHING) return;
+        final Player p = e.getPlayer();
+        if (!this.grapple.containsKey(p)) {
+            return;
+        }
+        if (CooldownUtils.isCooldownActive(p, "grappleHook")) {
+            p.sendMessage(CC.translate(Language.ADMIN_ITEM_ABILITY_COOLDOWN.getMessage().replace("%time%", CooldownUtils.getFormattedCooldown(p, "grappleHook"))));
+            return;
         }
 
-        if (e.getState() == PlayerFishEvent.State.CAUGHT_ENTITY && e.getCaught() instanceof Player) {
-            final Location to = player.getLocation().subtract(e.getCaught().getLocation());
-            final double yDiff = Math.abs(to.getY() - e.getCaught().getLocation().getY());
-            double distance = player.getLocation().distance(e.getCaught().getLocation());
-            distance /= 20.0 + yDiff * 2.0;
-            to.getDirection().normalize().multiply(-1);
-            to.multiply(distance * -1.0);
-            e.getCaught().setVelocity(player.getLocation().toVector());
-            CooldownUtils.registerCooldown(player, new AbilityCooldown("grappleHook", cooldown));
-            player.sendMessage();
-            e.getCaught().sendMessage(CC.translate(Language.GRAPPLED_BY_PLAYER.getMessage().replace("%player%", player.getName())));
-            player.sendMessage(CC.translate(Language.GRAPPLED_ENEMY.getMessage().replace("%enemy%", e.getCaught().getName())));
-            return true;
+        if (e.getCaught() instanceof Player) {
+            final Location loc = e.getCaught().getLocation();
+            final Location hookLoc = p.getLocation();
+            final double dis = loc.distance(hookLoc);
+            Vector direction = e.getCaught().getLocation().toVector().subtract(p.getLocation().toVector()).normalize();
+            final double Y = (1.0 + 0.12 * dis) * (hookLoc.getY() - loc.getY()) / dis - -0.04 * dis;
+            direction.setY(Y);
+            direction.setX(direction.getX() * -1 * (0.11 * dis));
+            direction.setZ(direction.getZ() * -1 * (0.11 * dis));
+            e.getCaught().setVelocity(direction);
+            p.sendMessage(CC.translate(Language.GRAPPLED_ENEMY.getMessage()).replace("%enemy%", e.getCaught().getName()));
+            e.getCaught().sendMessage(CC.translate(Language.GRAPPLED_BY_PLAYER.getMessage()).replace("%player%", p.getName()));
+
+        } else {
+            final double distance = p.getLocation().distance(e.getHook().getLocation());
+            final Location loc = p.getLocation();
+            final Location hookLoc = e.getHook().getLocation();
+            final double dis = loc.distance(hookLoc);
+            final double X = (1.0 + 0.24 * dis) * (hookLoc.getX() - loc.getX()) / dis;
+            final double Y = (1.0 + 0.12 * dis) * (hookLoc.getY() - loc.getY()) / dis - -0.04 * dis;
+            final double Z = (1.0 + 0.24 * dis) * (hookLoc.getZ() - loc.getZ()) / dis;
+            final Vector v = p.getVelocity();
+            v.setX(X);
+            v.setY(Y);
+            v.setZ(Z);
+            p.setVelocity(v);
+            p.setVelocity(this.grapple.get(p).multiply(distance * 0.3).setY((distance * 0.1 > 1.0) ? 1.0 : ((p.getLocation().getPitch() < -70.0f) ? 1.25 : ((p.getLocation().getPitch() < -50.0f) ? 1.125 : 1.0))));
+            Language.GRAPPLED.send(p);
         }
-
-        final Location to = player.getLocation().subtract(e.getHook().getLocation());
-        final double yDiff = Math.abs(to.getY() - e.getHook().getLocation().getY());
-        double distance = player.getLocation().distance(e.getHook().getLocation());
-        distance /= 20.0 + yDiff * 2.0;
-        to.getDirection().normalize().multiply(-1);
-        to.multiply(distance * -1.0);
-        player.setVelocity(to.toVector());
-        Language.GRAPPLED.send(player);
-        CooldownUtils.registerCooldown(player, new AbilityCooldown("grappleHook", cooldown));
-        return true;
-
+        this.grapple.remove(p);
+        item.setDurability((short) 0);
+        p.setItemInHand(item);
+        CooldownUtils.registerCooldown(p, new AbilityCooldown("grappleHook", cooldown));
     }
 
 }

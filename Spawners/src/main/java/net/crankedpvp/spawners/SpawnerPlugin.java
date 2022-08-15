@@ -83,7 +83,8 @@ public class SpawnerPlugin extends JavaPlugin {
                 new CombineSpawnersInventoryListener(),
                 new EntityStackerListener(this),
                 new MobSpawnerListener(this),
-                new FtopCommandListener(this)
+                new FtopCommandListener(this),
+                new SpawnerSpawnListener(this)
         );
     }
 

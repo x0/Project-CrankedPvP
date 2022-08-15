@@ -26,6 +26,6 @@ GRAPPLED_BY_PLAYER: "&b&lGRAPPLING HOOK:&b You have been grappled towards %playe
 GRAPPLED: "&b&lGRAPPLING HOOK: &bYou have grappled away!"
 
 SWITCHERED: "&d&lSWITCHER BALL: &dYou have switched positions with &7%shot%!"
-SWITCHERED_PLAYER: "&d&lSWITCHER BALL: &dYou have been hit with a switcher ball by &7%player%&d!"
+SWITCHERED_BY_PLAYER: "&d&lSWITCHER BALL: &dYou have been hit with a switcher ball by &7%player%&d!"
 
 

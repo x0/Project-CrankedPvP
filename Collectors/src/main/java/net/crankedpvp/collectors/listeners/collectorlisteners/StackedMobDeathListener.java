@@ -46,11 +46,7 @@ public class StackedMobDeathListener implements Listener {
 
  */
     }
-    @EventHandler
-    public void stopMobSpawn(SpawnerSpawnEvent e) {
-        if (e.getEntityType() == EntityType.BLAZE) return;
-        e.setCancelled(true);
-    }
+
 }
 
 

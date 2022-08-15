@@ -4,6 +4,7 @@ import java.util.List;
 
 import net.crankedpvp.combatlog.language.Language;
 import net.crankedpvp.combatlog.tasks.CombatTimer;
+import org.apache.commons.codec.language.bm.Lang;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -18,7 +19,10 @@ public class CombatWhitelistedCommand implements Listener {
 
         if (!CombatTimer.playersInCombat.containsKey(player)) return;
 
-        //if (player.hasPermission("cranked.admin")) return;
+        if (player.hasPermission("cranked.admin")) {
+            Language.BYPASSING_COMMAND_BLACKLIST.send(player);
+            return;
+        }
 
         String command = event.getMessage().replace("/", "");
         List<String> whitelistedCommands = Language.COMBAT_WHITELISTED_COMMANDS.getValuesAsList();

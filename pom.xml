@@ -57,6 +57,7 @@
         <luckperms-version>5.4</luckperms-version>
         <essentials-version>2.17.2</essentials-version>
         <protocol-lib-version>4.7.0</protocol-lib-version>
+
     </properties>
 
     <repositories>
@@ -130,6 +131,11 @@
                 <groupId>net.objecthunter</groupId>
                 <artifactId>exp4j</artifactId>
                 <version>${exp4j-version}</version>
+            </dependency>
+            <dependency>
+                <artifactId>Shop</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>${project.version}</version>
             </dependency>
             <dependency>
                 <artifactId>Shards</artifactId>

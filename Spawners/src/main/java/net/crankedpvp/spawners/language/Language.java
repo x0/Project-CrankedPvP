@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 
 public enum Language {
 
-
+        GRINDING_MONEY_GIVE
     ;
 
     private String value;

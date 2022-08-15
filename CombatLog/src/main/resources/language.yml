@@ -4,6 +4,7 @@ COMBAT_DURATION: 10
 BLACKLISTED_COMMAND: "&c&lCombatLog &8➥ &7That command is &cnot &7allowed while in combat."
 ADMIN_RELOADING: "&c&lCombatLog &8➥ &7Reloading configs now..."
 ADMIN_RELOADED: "&c&lCombatLog &8➥ &7Reloaded configs and other cool stuff. Took &d%took%ms&7."
+BYPASSING_COMMAND_BLACKLIST: "&c&lCombatLog &8➥ &7You have bypassed blocked commands during combat"
 COMBAT_WHITELISTED_COMMANDS:
   - "bless"
   - "apply"

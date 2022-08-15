@@ -10,23 +10,6 @@
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>Spawners</artifactId>
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <configuration>
-                    <source>17</source>
-                    <target>17</target>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
-
-    <properties>
-        <maven.compiler.source>8</maven.compiler.source>
-        <maven.compiler.target>8</maven.compiler.target>
-    </properties>
 
     <dependencies>
         <!--you need to compile Storage utils for this to stop being red -->
@@ -44,6 +27,7 @@
             <scope>system</scope>
             <systemPath>${project.basedir}/../.lib/WineSpigot-V1.4.4.3.jar</systemPath>
         </dependency>
+
         <dependency>
             <artifactId>Collectors</artifactId>
             <groupId>net.crankedpvp</groupId>
@@ -55,6 +39,10 @@
         <dependency>
             <groupId>com.massivecraft</groupId>
             <artifactId>Factions</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Shop</artifactId>
         </dependency>
     </dependencies>
 </project>
