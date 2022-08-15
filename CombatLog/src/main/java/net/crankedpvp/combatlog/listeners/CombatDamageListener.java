@@ -70,11 +70,14 @@ public class CombatDamageListener implements Listener {
     private void handleCombatTag(@NotNull Player victim, @Nullable Player attacker) {
 
         if (attacker != null) {
-            victim.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
+            if(!CombatTimer.playersInCombat.containsKey(victim))
+                victim.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
+            if(!CombatTimer.playersInCombat.containsKey(attacker))
             attacker.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
             this.handleTagActions(attacker);
         } else {
-            victim.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
+            if(!CombatTimer.playersInCombat.containsKey(victim))
+                victim.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
         }
 
         this.handleTagActions(victim);

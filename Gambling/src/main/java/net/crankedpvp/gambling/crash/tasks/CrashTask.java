@@ -2,6 +2,7 @@ package net.crankedpvp.gambling.crash.tasks;
 
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
+import net.crankedpvp.crankedutils.utils.Pair;
 import net.crankedpvp.crankedutils.utils.TitleUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.gambling.GamblingPlugin;
@@ -13,9 +14,11 @@ import net.crankedpvp.gambling.crash.struct.CrashGraph;
 import net.crankedpvp.gambling.crash.struct.CrashPlayer;
 import net.crankedpvp.gambling.data.GambleUser;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
 import java.text.DecimalFormat;
@@ -99,12 +102,12 @@ public class CrashTask {
                 setGameFinished();
                 return;
             }
-            if(crashManager.getCurrentCrashX() >= 8.8D) {
+            if(crashManager.getCurrentCrashX() >= 7.8D) {
                 plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
                 startMegaCounter();
                 return;
             }
-            finalizeCounter(0.03D);
+            finalizeCounter(0.02D);
         }, 0L, 1L);
     }
 
@@ -115,7 +118,7 @@ public class CrashTask {
                 return;
             }
 
-            if(crashManager.getCurrentCrashX() >= 15D) {
+            if(crashManager.getCurrentCrashX() >= 13D) {
                 plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
                 startInsaneCounter();
                 return;
@@ -132,13 +135,13 @@ public class CrashTask {
                 return;
             }
 
-            if(crashManager.getCurrentCrashX() >= 60D) {
+            if(crashManager.getCurrentCrashX() >= 23D) {
                 plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
                 startNutsCounter();
                 return;
             }
 
-            finalizeCounter(0.05D);
+            finalizeCounter(0.07D);
         }, 0L, 1L);
     }
 
@@ -149,13 +152,13 @@ public class CrashTask {
                 return;
             }
 
-            if(crashManager.getCurrentCrashX() >= 150D) {
+            if(crashManager.getCurrentCrashX() >= 41D) {
                 plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
                 startWTFCounter();
                 return;
             }
 
-            finalizeCounter(0.125D);
+            finalizeCounter(0.105D);
         }, 0L, 1L);
     }
 
@@ -166,7 +169,24 @@ public class CrashTask {
                 return;
             }
 
-            finalizeCounter(0.324D);
+            if(crashManager.getCurrentCrashX() >= 83D) {
+                plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
+                startLastCounter();
+                return;
+            }
+
+            finalizeCounter(0.153D);
+        }, 0L, 1L);
+    }
+
+    private void startLastCounter() {
+        this.crashTaskID = GamblingPlugin.getInstance().getServer().getScheduler().scheduleAsyncRepeatingTask(GamblingPlugin.getInstance(), () -> {
+            if(crashManager.getCurrentCrashX() >= crashManager.getFinalCrashX()) {
+                setGameFinished();
+                return;
+            }
+
+            finalizeCounter(0.291D);
         }, 0L, 1L);
     }
 
@@ -185,6 +205,55 @@ public class CrashTask {
                 itemBuilder.setLore(Collections.singletonList("&aCashout: $" + moneyFormat.format(crashManager.getCurrentCrashX() * crashManager.getBets().get(player))));
             player.getOpenInventory().setItem(49, itemBuilder.colorize().build());
             player.updateInventory();
+        });
+
+        List<Player> toRemove = new ArrayList<>();
+
+        crashManager.getBets().forEach((player, bet) -> {
+            GambleUser gamblePlayer = plugin.getGambleManager().getGambleUser(player.getUniqueId());
+            if(crashManager.getCurrentCrashX() >= gamblePlayer.getCrashAutoPayout()) {
+
+
+                double moneyBetted = crashManager.getBets().get(player);
+                double cashedOutAmount = moneyBetted * gamblePlayer.getCrashAutoPayout();
+                toRemove.add(player);
+                EconomyUtils.depositBalance(player, cashedOutAmount);
+                player.sendMessage(CC.translate("&6Crash &8| &eYou have cashed out for &a$" + decimalFormat.format(cashedOutAmount) + " &eusing auto payout"));
+                crashManager.getCashedAt().put(player, new Pair<>(gamblePlayer.getCrashAutoPayout(), moneyBetted));
+
+                List<String> lore = new ArrayList<>();
+                lore.add("&fBet: &a$" + moneyFormat.format(moneyBetted));
+                lore.add("&fCashed Out: &a" + decimalFormat.format(gamblePlayer.getCrashAutoPayout()) + "x");
+                lore.add("&fCashed Amount: &a$" + moneyFormat.format(cashedOutAmount));
+                ItemBuilder cashedOutBuilder = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, (short) 5,
+                        "&fPlayer: &a" + player.getName());
+                cashedOutBuilder.setLore(lore);
+                cashedOutBuilder.setGlowing();
+
+                setPlayerCashedOutInGUI(player, cashedOutBuilder.colorize().build());
+
+
+            }
+        });
+
+        toRemove.forEach(player -> crashManager.getBets().remove(player));
+    }
+
+    private void setPlayerCashedOutInGUI(Player player, ItemStack itemStack) {
+        crashManager.getPlayersWithCrashInventoryGUIOpen().forEach(loopPlayer -> {
+            if(CrashAPI.playerHasCrashGUIOpen(loopPlayer)) {
+                Inventory inventory = loopPlayer.getOpenInventory().getTopInventory();
+                for(int i = 0; i < 50; i++) {
+                    if(inventory.getItem(i) == null || inventory.getItem(i).getType() == Material.AIR) continue;
+                    String toLookIn = ChatColor.stripColor(inventory.getItem(i).getItemMeta().getDisplayName());
+                    if(!toLookIn.contains(":")) continue;
+                    toLookIn = toLookIn.split(": ")[1];
+                    if(Objects.equals(toLookIn, player.getName())) {
+                        inventory.setItem(i, itemStack);
+                        loopPlayer.updateInventory();
+                    }
+                }
+            }
         });
     }
 
@@ -215,6 +284,12 @@ public class CrashTask {
         if(crashManager.getRecentCrashes().size() >= 12) crashManager.getRecentCrashes().remove(0);
 
         this.crashManager.setActive(false);
+
+        crashedGUI();
+
+    }
+
+    private void crashedGUI() {
         String crashStarName = "&c&lCRASH @ " + decimalFormat.format(crashManager.getFinalCrashX()) + "x";
 
         ItemStack crashStar = new ItemBuilder(Material.BARRIER,
@@ -223,7 +298,6 @@ public class CrashTask {
 
         ItemBuilder itemBuilder = new ItemBuilder(Material.REDSTONE,
                 "&cLast 10 Crashes");
-
         for (int crashNumber = this.crashManager.getRecentCrashes().size(); crashNumber > 1; crashNumber--) {
             double crash = this.crashManager.getRecentCrashes().get(crashNumber-1);
             String line = crash > 1.98 ? "&fCrash #" + (crashNumber-1) + ": &a" + decimalFormat.format(crash) + "x" : "&fCrash #" + (crashNumber-1) + ": &c" + decimalFormat.format(crash) + "x";
@@ -242,7 +316,6 @@ public class CrashTask {
                 player.updateInventory();
             }
         });
-
     }
 
     private void setupCrashGame() {

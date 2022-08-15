@@ -5,7 +5,6 @@ import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.Pair;
 import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.gambling.crash.struct.CrashGraph;
-import net.crankedpvp.gambling.data.GambleUser;
 import org.bukkit.entity.Player;
 
 import java.util.*;
@@ -43,7 +42,10 @@ public class CrashManager {
     private final Map<Player, Pair<Double, Double>> cashedAt = new HashMap<>();
 
     @Getter
-    private LinkedList<Double> recentCrashes = new LinkedList<>();
+    private final LinkedList<Double> recentCrashes = new LinkedList<>();
+
+    @Getter
+    private final Map<Player, Double> lastBets = new HashMap<>();
 
     public void randomizeFinalCrashX() {
         if(Math.random() > 0.97) {
@@ -102,6 +104,7 @@ public class CrashManager {
     public boolean hasBetted(Player player) {
         return bets.containsKey(player);
     }
+
 
     /*
     public void save() {

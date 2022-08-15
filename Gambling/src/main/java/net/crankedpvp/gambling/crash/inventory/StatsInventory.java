@@ -46,7 +46,6 @@ public class StatsInventory {
 
         List<String> statsLore = new ArrayList<>();
         GamblingPlugin gamblingPlugin = GamblingPlugin.getInstance();
-        CrashGraph crashGraph = gamblingPlugin.getCrashManager().getPlayerCrashGraphMap().get(statsOf.getUniqueId());
         GambleUser gambleUser = gamblingPlugin.getGambleManager().getGambleUser(statsOf.getUniqueId());
         statsLore.add("&fOverall Wins: &a" + gambleUser.getCrashWins());
         statsLore.add("&fOverall Losses: &c" + gambleUser.getCrashLosses());
@@ -79,34 +78,36 @@ public class StatsInventory {
 
         this.statsMenu.setItem(4, new GuiItem(info));
         CrashManager crashManager = GamblingPlugin.getInstance().getCrashManager();
-        crashManager.getPlayerCrashGraphMap().get(statsOf.getUniqueId()).getCrashGames().forEach(crashGame -> {
-            ItemStack itemStack;
-            List<String> lore = new ArrayList<>();
-            CrashPlayer crashPlayer = CrashAPI.getPlayerFromCrashGame(statsOf, crashGame);
-            String line = crashGame.getCrashX() >= 1.98D ? "&fCrashed: &a" + decimalFormat.format(crashGame.getCrashX()) + "x" : "&fCrashed: &c" + decimalFormat.format(crashGame.getCrashX()) + "x";
-            lore.add(line);
-            if(crashPlayer.isWinner()) {
-                ItemBuilder itemBuilder = new ItemBuilder(Material.SUGAR, "&aCrash Win");
-                lore.add("&fCashout: &a" + decimalFormat.format(crashPlayer.getCashout()) + "x");
-                lore.add("&fBet: &a$" + moneyFormat.format(crashPlayer.getMoney()));
-                lore.add("&fProfit: &a$" + moneyFormat.format((crashPlayer.getCashout() * crashPlayer.getMoney()) - crashPlayer.getMoney()));
-                itemBuilder.setLore(lore);
-                itemStack = itemBuilder.colorize().build();
-            } else {
-                ItemBuilder itemBuilder = new ItemBuilder(Material.REDSTONE, "&cCrash Lose");
-                lore.add("&fCashout: &cBUST");
-                lore.add("&fBet: &a$" + moneyFormat.format(crashPlayer.getMoney()));
-                lore.add("&fProfit: &c$0.0");
-                itemBuilder.setLore(lore);
-                itemStack = itemBuilder.colorize().build();
-            }
+        if(crashManager.getPlayerCrashGraphMap().containsKey(player.getUniqueId()) && !crashManager.getPlayerCrashGraphMap().get(player.getUniqueId()).getCrashGames().isEmpty()) {
+            crashManager.getPlayerCrashGraphMap().get(statsOf.getUniqueId()).getCrashGames().forEach(crashGame -> {
+                ItemStack itemStack;
+                List<String> lore = new ArrayList<>();
+                CrashPlayer crashPlayer = CrashAPI.getPlayerFromCrashGame(statsOf, crashGame);
+                String line = crashGame.getCrashX() >= 1.98D ? "&fCrashed: &a" + decimalFormat.format(crashGame.getCrashX()) + "x" : "&fCrashed: &c" + decimalFormat.format(crashGame.getCrashX()) + "x";
+                lore.add(line);
+                if(crashPlayer.isWinner()) {
+                    ItemBuilder itemBuilder = new ItemBuilder(Material.SUGAR, "&aCrash Win");
+                    lore.add("&fCashout: &a" + decimalFormat.format(crashPlayer.getCashout()) + "x");
+                    lore.add("&fBet: &a$" + moneyFormat.format(crashPlayer.getMoney()));
+                    lore.add("&fProfit: &a$" + moneyFormat.format((crashPlayer.getCashout() * crashPlayer.getMoney()) - crashPlayer.getMoney()));
+                    itemBuilder.setLore(lore);
+                    itemStack = itemBuilder.colorize().build();
+                } else {
+                    ItemBuilder itemBuilder = new ItemBuilder(Material.REDSTONE, "&cCrash Lose");
+                    lore.add("&fCashout: &cBUST");
+                    lore.add("&fBet: &a$" + moneyFormat.format(crashPlayer.getMoney()));
+                    lore.add("&fProfit: &c$0.0");
+                    itemBuilder.setLore(lore);
+                    itemStack = itemBuilder.colorize().build();
+                }
 
-            this.statsMenu.addItem(new GuiItem(itemStack, event -> {
-                CrashGameInventory crashGameInventory = new CrashGameInventory(player, crashGame);
-                crashGameInventory.getUI().open(player);
-            }));
+                this.statsMenu.addItem(new GuiItem(itemStack, event -> {
+                    CrashGameInventory crashGameInventory = new CrashGameInventory(player, crashGame);
+                    crashGameInventory.getUI().open(player);
+                }));
 
-        });
+            });
+        }
 
     }
 

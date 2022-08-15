@@ -9,6 +9,8 @@ import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.gambling.mines.inventory.MinesDifficultySelectionInventory;
 import net.crankedpvp.gambling.mines.inventory.MinesInformationInventory;
+import net.crankedpvp.gambling.roulette.inventory.RouletteColourSelectionInventory;
+import net.crankedpvp.gambling.roulette.inventory.RouletteInformationInventory;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -24,8 +26,8 @@ public class RouletteCommand extends CommandBase {
     public void defaultCommand(CommandSender commandSender, @Optional Double bet) {
         Player player = (Player) commandSender;
         if(bet == null) {
-            MinesInformationInventory minesInformationInventory = new MinesInformationInventory(player);
-            minesInformationInventory.getUI().open(player);
+            RouletteInformationInventory rouletteInformationInventory = new RouletteInformationInventory(player);
+            rouletteInformationInventory.getUI().open(player);
             player.playSound(player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
             return;
         }
@@ -37,8 +39,8 @@ public class RouletteCommand extends CommandBase {
         }
 
         if(EconomyUtils.hasBalance(player, bet)) {
-            MinesDifficultySelectionInventory minesDifficultySelectionInventory = new MinesDifficultySelectionInventory(player, bet);
-            minesDifficultySelectionInventory.getUI().open(player);
+            RouletteColourSelectionInventory rouletteColourSelectionInventory = new RouletteColourSelectionInventory(player, bet);
+            rouletteColourSelectionInventory.getUI().open(player);
             return;
         }
 

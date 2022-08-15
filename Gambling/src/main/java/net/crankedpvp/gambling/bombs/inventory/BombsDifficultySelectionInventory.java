@@ -23,8 +23,6 @@ public class BombsDifficultySelectionInventory {
     public BombsDifficultySelectionInventory(Player player, double bet) {
         this.mineInventory = new Gui(GuiType.HOPPER, "Cranked Bombs Difficulty");
         this.mineInventory.setDefaultClickAction(event -> event.setCancelled(true));
-        this.mineInventory.setCloseGuiAction(inventoryCloseEvent -> EconomyUtils.depositBalance(player, bet));
-
 
         ItemBuilder easyBuilder = new ItemBuilder(Material.WOOL, 1, (short) 5,
                 "&a&lEASY",
