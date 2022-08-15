@@ -5,6 +5,7 @@ import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.crankedutils.utils.Pair;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.gambling.GamblingPlugin;
+import net.crankedpvp.gambling.crash.CrashAPI;
 import net.crankedpvp.gambling.crash.manager.CrashManager;
 import org.apache.commons.lang.StringUtils;
 import org.bukkit.Bukkit;
@@ -62,15 +63,17 @@ public class CrashListener implements Listener {
             itemBuilder.setGlowing();
 
             crashManager.getPlayersWithCrashInventoryGUIOpen().forEach(loopPlayer -> {
-                Inventory inventory = loopPlayer.getOpenInventory().getTopInventory();
-                for(int i = 0; i < 50; i++) {
-                    if(inventory.getItem(i) == null || inventory.getItem(i).getType() == Material.AIR) continue;
-                    String toLookIn = ChatColor.stripColor(inventory.getItem(i).getItemMeta().getDisplayName());
-                    if(!toLookIn.contains(":")) continue;
-                    toLookIn = toLookIn.split(": ")[1];
-                    if(Objects.equals(toLookIn, player.getName())) {
-                        inventory.setItem(i, itemBuilder.colorize().build());
-                        loopPlayer.updateInventory();
+                if(CrashAPI.playerHasCrashGUIOpen(player)) {
+                    Inventory inventory = loopPlayer.getOpenInventory().getTopInventory();
+                    for(int i = 0; i < 50; i++) {
+                        if(inventory.getItem(i) == null || inventory.getItem(i).getType() == Material.AIR) continue;
+                        String toLookIn = ChatColor.stripColor(inventory.getItem(i).getItemMeta().getDisplayName());
+                        if(!toLookIn.contains(":")) continue;
+                        toLookIn = toLookIn.split(": ")[1];
+                        if(Objects.equals(toLookIn, player.getName())) {
+                            inventory.setItem(i, itemBuilder.colorize().build());
+                            loopPlayer.updateInventory();
+                        }
                     }
                 }
             });

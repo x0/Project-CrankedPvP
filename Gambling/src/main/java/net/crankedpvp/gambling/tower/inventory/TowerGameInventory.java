@@ -78,7 +78,6 @@ public class TowerGameInventory {
                         } else {
                             this.gambleUser.addTowerLoss(bet);
                             player.closeInventory();
-                            EconomyUtils.withdrawBalance(player, bet);
                             player.playSound(player.getLocation(), Sound.ITEM_BREAK, 3.0F, 2.0F);
                             TitleUtils.sendTitle(player, CC.translate("&c&lTOWER CRASHED"), CC.translate("&fYour tower crashed..."), 1, 3, 1);
                         }
@@ -110,7 +109,6 @@ public class TowerGameInventory {
                         } else {
                             this.gambleUser.addTowerLoss(bet);
                             player.closeInventory();
-                            EconomyUtils.withdrawBalance(player, bet);
                             player.playSound(player.getLocation(), Sound.ITEM_BREAK, 3.0F, 2.0F);
                             TitleUtils.sendTitle(player, CC.translate("&c&lTOWER CRASHED"), CC.translate("&fYour tower crashed..."), 1, 3, 1);
                         }
@@ -142,7 +140,6 @@ public class TowerGameInventory {
                         } else {
                             this.gambleUser.addTowerLoss(bet);
                             player.closeInventory();
-                            EconomyUtils.withdrawBalance(player, bet);
                             player.playSound(player.getLocation(), Sound.ITEM_BREAK, 3.0F, 2.0F);
                             TitleUtils.sendTitle(player, CC.translate("&c&lTOWER CRASHED"), CC.translate("&fYour tower crashed..."), 1, 3, 1);
                         }

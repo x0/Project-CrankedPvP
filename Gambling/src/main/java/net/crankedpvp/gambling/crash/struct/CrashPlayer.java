@@ -17,4 +17,9 @@ public class CrashPlayer implements Serializable {
         if(cashout == null) return false;
         return cashout <= crashGameCrashX;
     }
+
+    public Double getWinnings() {
+        if(!isWinner()) return null;
+        return money * cashout;
+    }
 }
