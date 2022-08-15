@@ -1,10 +1,11 @@
 package net.crankedpvp.adminitems.tasks;
 
+import com.gmail.filoghost.holographicdisplays.api.Hologram;
+import com.gmail.filoghost.holographicdisplays.api.line.TextLine;
 import lombok.Getter;
 import net.crankedpvp.adminitems.AdminItemsPlugin;
 import net.crankedpvp.adminitems.language.Language;
 import net.crankedpvp.adminitems.managers.AdminItemAbilityManager;
-import net.crankedpvp.crankedutils.struct.Hologram;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.ChunkUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
@@ -41,13 +42,13 @@ public class TimeTravelerTask extends BukkitRunnable {
     @Override
     public void run() {
         if (player == null) {
-            hologram.remove();
+            hologram.delete();
             abilityManager.getTimeTravellers().remove(player.getUniqueId());
             this.cancel();
             return;
         }
         if (!player.isOnline()) {
-            hologram.remove();
+            hologram.delete();
             abilityManager.getTimeTravellers().remove(player.getUniqueId());
             this.cancel();
             return;
@@ -56,16 +57,21 @@ public class TimeTravelerTask extends BukkitRunnable {
             Language.TIME_TRAVEL_ENDED.send(player);
             player.teleport(spawnLocation);
             player.playSound(player.getLocation(), Sound.PORTAL_TRIGGER, 10f, 1.4f);
-            hologram.remove();
+            hologram.delete();
             abilityManager.getTimeTravellers().remove(player.getUniqueId());
             this.cancel();
             return;
         }
 
-        hologram.setLine(1, "&d&l * &fTime: &d" + duration + "s &7left");
+        updateHologram(CC.translate("&d&l * &fTime: &d" + duration + "s &7left"));
         this.particle.setLocation(player.getLocation()).display(PVPUtils.getNearbyPlayers(player, 30));
         player.sendMessage(CC.translate(Language.TIME_TRAVEL_TIME.getMessage().replace("%time%", String.valueOf(duration))));
         duration--;
 
     }
+
+    private void updateHologram(String newText) {
+            final TextLine textLine = (TextLine)this.hologram.getLine(1);
+                textLine.setText(newText);
+            }
 }

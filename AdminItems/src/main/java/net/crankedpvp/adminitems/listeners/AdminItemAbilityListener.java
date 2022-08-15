@@ -52,7 +52,7 @@ public class AdminItemAbilityListener implements Listener {
         if (abilityManager.getTimeTravellers().containsKey(event.getEntity().getUniqueId())) {
             TimeTravelerTask timeTravelerTask = (TimeTravelerTask) abilityManager.getTimeTravellers().get(event.getEntity().getUniqueId());
             Language.TIME_TRAVEL_DIED.send(event.getEntity());
-            timeTravelerTask.getHologram().remove();
+            timeTravelerTask.getHologram().delete();
             timeTravelerTask.cancel();
             abilityManager.getTimeTravellers().remove(event.getEntity().getUniqueId());
         }

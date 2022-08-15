@@ -1,5 +1,7 @@
 package net.crankedpvp.adminitems.items;
 
+import com.gmail.filoghost.holographicdisplays.api.Hologram;
+import com.gmail.filoghost.holographicdisplays.api.HologramsAPI;
 import net.crankedpvp.adminitems.AdminItemsPlugin;
 import net.crankedpvp.adminitems.cooldowns.AbilityCooldown;
 import net.crankedpvp.adminitems.language.Language;
@@ -7,7 +9,6 @@ import net.crankedpvp.adminitems.managers.AdminItemAbilityManager;
 import net.crankedpvp.adminitems.struct.AdminItem;
 import net.crankedpvp.adminitems.struct.annotations.ConfigValue;
 import net.crankedpvp.adminitems.tasks.TimeTravelerTask;
-import net.crankedpvp.crankedutils.struct.Hologram;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import org.bukkit.*;
@@ -80,10 +81,10 @@ public class TimeTraveler extends AdminItem {
 
         final Location spawnLocation = player.getLocation();
         CooldownUtils.registerCooldown(player, new AbilityCooldown("timeTraveler", cooldown));
-        Hologram hologram = new Hologram(spawnLocation.clone().add(0, 0.5, 0), "&d&l✰ &5&lTime Travelling &d&l✰");
-        hologram.addLine("&d&l * &fTime: &d" + 0 + "s &fleft");
-        hologram.addLine("&d&l * &fTraveler: &d" + player.getName());
-        hologram.spawn();
+        Hologram hologram = HologramsAPI.createHologram(AdminItemsPlugin.getInstance(), spawnLocation.clone().add(0,0.5,0));
+        hologram.appendTextLine(CC.translate("&d&l✰ &5&lTime Travelling &d&l✰"));
+        hologram.appendTextLine(CC.translate("&d&l * &fTime: &d" + 0 + "s &fleft"));
+        hologram.appendTextLine(CC.translate("&d&l * &fTraveler: &d" + player.getName()));
         player.sendMessage(CC.translate(Language.TIME_TRAVEL_USED.getMessage().replace("%time%", String.valueOf(time))));
 
         TimeTravelerTask timeTravelerTask = new TimeTravelerTask(this.time, hologram, player, spawnLocation);
