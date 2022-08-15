@@ -2,6 +2,8 @@ package net.crankedpvp.adminitems.struct;
 
 import lombok.Getter;
 import net.crankedpvp.adminitems.AdminItemsPlugin;
+import net.crankedpvp.adminitems.items.GrappleHook;
+import net.crankedpvp.adminitems.items.SwitcherBall;
 import net.crankedpvp.adminitems.items.TimeTraveler;
 import net.crankedpvp.adminitems.items.TrapBlocker;
 import org.apache.commons.lang.Validate;
@@ -24,7 +26,9 @@ public class AdminItemRegister {
     public void initialize() {
         this.registerAll(
             new TrapBlocker(),
-                new TimeTraveler()
+                new TimeTraveler(),
+                new GrappleHook(),
+                new SwitcherBall()
         );
     }
 
