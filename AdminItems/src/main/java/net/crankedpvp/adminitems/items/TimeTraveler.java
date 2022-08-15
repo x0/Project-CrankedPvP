@@ -80,9 +80,7 @@ public class TimeTraveler extends AdminItem {
 
         final Location spawnLocation = player.getLocation();
         CooldownUtils.registerCooldown(player, new AbilityCooldown("timeTraveler", cooldown));
-        Location holoLoc = spawnLocation.clone();
-        holoLoc.setY(holoLoc.getY() + 1);
-        Hologram hologram = new Hologram(holoLoc, "&d&l✰ &5&lTime Travelling &d&l✰");
+        Hologram hologram = new Hologram(spawnLocation.clone().add(0, 0.5, 0), "&d&l✰ &5&lTime Travelling &d&l✰");
         hologram.addLine("&d&l * &fTime: &d" + 0 + "s &fleft");
         hologram.addLine("&d&l * &fTraveler: &d" + player.getName());
         hologram.spawn();

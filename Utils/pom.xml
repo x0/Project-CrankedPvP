@@ -26,6 +26,10 @@
             <id>sk89q-repo</id>
             <url>https://maven.enginehub.org/repo/</url>
         </repository>
+        <repository>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
+        </repository>
     </repositories>
 
     <dependencies>
@@ -67,38 +71,45 @@
             <groupId>net.ess3</groupId>
             <artifactId>EssentialsX</artifactId>
         </dependency>
+
+
         <dependency>
             <groupId>net.luckperms</groupId>
             <artifactId>api</artifactId>
         </dependency>
         <dependency>
-            <groupId>net.crankedpvp</groupId>
-            <artifactId>StorageUtils</artifactId>
-            <version>1.0</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/../StorageUtils/target/StorageUtils-1.0-shaded.jar</systemPath>
-        </dependency>
-    </dependencies>
+        <groupId>com.github.daslixou</groupId>
+        <artifactId>PacketWrapper</artifactId>
+        <version>1.2</version>
+    </dependency>
+    <dependency>
+        <groupId>net.crankedpvp</groupId>
+        <artifactId>StorageUtils</artifactId>
+        <version>1.0</version>
+        <scope>system</scope>
+        <systemPath>${project.basedir}/../StorageUtils/target/StorageUtils-1.0-shaded.jar</systemPath>
+    </dependency>
+</dependencies>
 
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-shade-plugin</artifactId>
-                <version>3.2.4</version>
-                <executions>
-                    <execution>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>shade</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <shadedArtifactAttached>false</shadedArtifactAttached>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
+<build>
+<plugins>
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.2.4</version>
+        <executions>
+            <execution>
+                <phase>package</phase>
+                <goals>
+                    <goal>shade</goal>
+                </goals>
+            </execution>
+        </executions>
+        <configuration>
+            <shadedArtifactAttached>false</shadedArtifactAttached>
+        </configuration>
+    </plugin>
+</plugins>
+</build>
 
-</project>
+        </project>

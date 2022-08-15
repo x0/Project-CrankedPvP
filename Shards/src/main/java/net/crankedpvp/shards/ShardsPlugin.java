@@ -22,6 +22,7 @@ public class ShardsPlugin extends JavaPlugin {
     private CommandManager commandManager;
     private ShardsShopManager shardsShopManager;
     private ConfigManager configManager;
+    private ShardsAPI shardsAPI;
 
 
 

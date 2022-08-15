@@ -1,14 +1,18 @@
 package net.crankedpvp.crankedutils.struct;
 
+import net.minecraft.server.v1_8_R3.EntityLiving;
+import net.minecraft.server.v1_8_R3.PacketPlayOutSpawnEntityLiving;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
+import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 
 public class Hologram {
@@ -98,7 +102,8 @@ public class Hologram {
 
     public void setLine(int line, String text) {
         if (lines.get(line) == null) {
-            throw new NullPointerException("[CrankedUtils] Cannot edit line " + line + " in hologram bacause this line does not exist");
+            System.out.println("[CrankedUtils] Cannot edit line " + line + " in hologram bacause this line does not exist");
+            return;
         }
         lines.set(line, text);
         update();
@@ -151,45 +156,20 @@ public class Hologram {
      *
      * @param players - The players to show the hologram to.
      */
-    public void displayTo(Player... players) {
+    public void displayTo(Collection<? extends Player> players) {
         Location current = location.clone().add(0, (offset * lines.size()) - 1.97D, 0);
-
         for (String str : lines) {
-            Object[] packet = getCreatePacket(location, ChatColor.translateAlternateColorCodes('&', str));
+            Object[] packet = getCreatePacket(current, ChatColor.translateAlternateColorCodes('&', str));
             ids.add((Integer) packet[1]);
 
-            for (Player player : players)
+            for (Player player : players) {
                 sendPacket(player, packet[0]);
+            }
 
             current.subtract(0, offset, 0);
         }
     }
 
-    /**
-     * Delete a hologram from a player or multiple.
-     *
-     * @param players
-     */
-    public void removeFrom(Player... players) {
-        Object packet = null;
-
-        for (int id : ids)
-            packet = getRemovePacket(id);
-
-        for (Player player : players)
-            if (packet != null)
-                sendPacket(player, packet);
-    }
-
-    /**
-     * Spawn the hologram for everyone to see.
-     */
-    public void spawn() {
-        Location current = location.clone().add(0, (offset * lines.size()) - 1.97D, 0).add(0, offset, 0);
-
-        for (String str : lines)
-            spawnHologram(ChatColor.translateAlternateColorCodes('&', str), current.subtract(0, offset, 0));
-    }
 
     /**
      * Spawns a hologram with -text- at -location-
@@ -208,6 +188,33 @@ public class Hologram {
         } catch (Exception ex) {
             ex.printStackTrace();
         }
+    }
+
+    /**
+     * Spawn the hologram for everyone to see.
+     */
+    public void spawn() {
+        Location current = location.clone().add(0, (offset * lines.size()) - 1.97D, 0).add(0, offset, 0);
+
+        for (String str : lines)
+            spawnHologram(ChatColor.translateAlternateColorCodes('&', str), current.subtract(0, offset, 0));
+    }
+
+
+    /**
+     * Delete a hologram from a player or multiple.
+     *
+     * @param players
+     */
+    public void removeFrom(Collection<? extends Player> players) {
+        Object packet = null;
+
+        for (int id : ids)
+            packet = getRemovePacket(id);
+
+        for (Player player : players)
+            if (packet != null)
+                sendPacket(player, packet);
     }
 
     /**
