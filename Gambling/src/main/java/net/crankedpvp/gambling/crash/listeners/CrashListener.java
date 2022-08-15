@@ -63,7 +63,7 @@ public class CrashListener implements Listener {
             itemBuilder.setGlowing();
 
             crashManager.getPlayersWithCrashInventoryGUIOpen().forEach(loopPlayer -> {
-                if(CrashAPI.playerHasCrashGUIOpen(player)) {
+                if(CrashAPI.playerHasCrashGUIOpen(loopPlayer)) {
                     Inventory inventory = loopPlayer.getOpenInventory().getTopInventory();
                     for(int i = 0; i < 50; i++) {
                         if(inventory.getItem(i) == null || inventory.getItem(i).getType() == Material.AIR) continue;

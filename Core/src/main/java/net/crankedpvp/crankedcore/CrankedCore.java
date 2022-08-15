@@ -7,11 +7,13 @@ import net.crankedpvp.crankedcore.data.CrankedUserManager;
 import net.crankedpvp.crankedcore.language.LanguageHandler;
 import net.crankedpvp.crankedcore.listeners.*;
 import net.crankedpvp.crankedcore.managers.StaffChatManager;
+import net.crankedpvp.crankedcore.tasks.AutoBroadcastTask;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitRunnable;
 
 @Getter
 public class CrankedCore extends JavaPlugin {
@@ -38,6 +40,9 @@ public class CrankedCore extends JavaPlugin {
         registerListeners();
         crankedUserManager.loadAll();
 
+        AutoBroadcastTask autoBroadcastTask = new AutoBroadcastTask(this);
+        autoBroadcastTask.setupMessages();
+        this.getServer().getScheduler().scheduleAsyncRepeatingTask(this, () -> autoBroadcastTask.runTaskAsynchronously(this), 20L, 7 * 20L);
 
     }
 

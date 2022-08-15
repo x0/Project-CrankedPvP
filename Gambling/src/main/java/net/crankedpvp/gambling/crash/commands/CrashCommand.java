@@ -3,24 +3,17 @@ package net.crankedpvp.gambling.crash.commands;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.EconomyUtils;
-import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.gambling.crash.CrashAPI;
 import net.crankedpvp.gambling.crash.inventory.CrashInventory;
 import net.crankedpvp.gambling.crash.inventory.StatsInventory;
-import org.bukkit.Material;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import java.text.DecimalFormat;
-import java.util.Objects;
-
 @Command("crash")
 public class CrashCommand extends CommandBase {
-
-    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###.00");
 
     private final GamblingPlugin plugin;
     public CrashCommand(GamblingPlugin plugin) {
@@ -28,79 +21,35 @@ public class CrashCommand extends CommandBase {
     }
 
     @Default
-    public void defaultCommand(CommandSender commandSender) {
+        public void defaultCommand(CommandSender commandSender, @Optional Double bet) {
         Player player = (Player)commandSender;
-        CrashInventory crashInventory = new CrashInventory(player);
-        crashInventory.getUI().open(player);
-        player.playSound(player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
+        if(bet == null) {
+            CrashInventory crashInventory = new CrashInventory(player);
+            crashInventory.getUI().open(player);
+            player.playSound(player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
+            return;
+        }
+
+        CrashAPI.tryBet(player, bet);
+    }
+
+    @SubCommand("setpayout")
+    @Alias({"payout", "autopayout", "setautopayout"})
+    public void setAutoPayoutCommand(CommandSender commandSender, Double autoPayout) {
+        Player player = (Player) commandSender;
+        plugin.getGambleManager().getGambleUser(player.getUniqueId()).setCrashAutoPayout(autoPayout);
+        player.sendMessage(CC.translate("&6Crash &8| &7Your new auto payout is: " + autoPayout));
+        player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
     }
 
 
     @SubCommand("stats")
     @WrongUsage("/crash stats <player>")
-    public void statsCommand(CommandSender commandSender, @Completion("#players")Player player) {
+    public void statsCommand(CommandSender commandSender, OfflinePlayer player) {
         Player sender = (Player) commandSender;
-        if(this.plugin.getCrashManager().getPlayerCrashGraphMap().containsKey(player.getUniqueId())) {
-            StatsInventory statsInventory = new StatsInventory(sender, player);
-            statsInventory.getUI().open(sender);
-            sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
-            return;
-        }
-        sender.sendMessage(CC.translate("&cThat player does not have a crash graph"));
-        sender.playSound(sender.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+        StatsInventory statsInventory = new StatsInventory(sender, player);
+        statsInventory.getUI().open(sender);
+        sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
     }
 
-    @SubCommand("bet")
-    public void betCommand(CommandSender commandSender, @Optional String string) {
-        Player player = (Player) commandSender;
-
-        if(Objects.equals(string, "cancel")) {
-            if(!plugin.getCrashManager().hasBetted(player)) {
-                player.sendMessage(CC.translate("&cYou have not entered in this round"));
-                player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
-                return;
-            }
-        }
-
-        double bet = Double.parseDouble(string);
-
-        if(plugin.getCrashManager().hasBetted(player) || plugin.getCrashManager().getWaitingToJoinCrash().containsKey(player)) {
-            player.sendMessage(CC.translate("&cYou have already betted for that round"));
-            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
-            return;
-        }
-
-        if(plugin.getCrashManager().isActive()) {
-            plugin.getCrashManager().getWaitingToJoinCrash().put(player, bet);
-            player.sendMessage(CC.translate("&aYou will be entered into next game if you have enough money"));
-            player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
-            return;
-        }
-
-        if(!EconomyUtils.hasBalance(player, bet)) {
-            player.sendMessage(CC.translate("&cYou do not have sufficient funds for that"));
-            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
-            return;
-        }
-
-        EconomyUtils.withdrawBalance(player, bet);
-        plugin.getCrashManager().getBets().put(player, bet);
-        player.sendMessage(CC.translate("&aYou have joined the crash game with $" + bet));
-        player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
-
-        plugin.getCrashManager().getPlayersWithCrashInventoryGUIOpen().forEach(player1 -> {
-            if(CrashAPI.playerHasCrashGUIOpen(player)) updateInventoryWithNewPlayer(player1, player, bet);
-        });
-        CrashInventory crashInventory = new CrashInventory(player);
-        crashInventory.getUI().open(player);
-
-    }
-
-    private void updateInventoryWithNewPlayer(Player updateFor, Player toUpdateWith, double bet) {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.SKULL_ITEM, 1, (short) 3,
-                "&fPlayer: &a" + toUpdateWith.getName(),
-                "&fBet: &a$" + moneyFormat.format(bet)).setSkullOwner(toUpdateWith.getName());
-        updateFor.getOpenInventory().getTopInventory().addItem(itemBuilder.colorize().build());
-
-    }
 }

@@ -42,7 +42,7 @@ public class MinesGameInventory {
         this.mineInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.mineInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
 
-        double amountOfBombs = difficultyType.getMines();
+        double amountOfMines = difficultyType.getMines();
 
         ItemBuilder unknownBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&l???");
         ItemBuilder safeBuilder = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, (short)5, "&a&lSAFE",
@@ -51,7 +51,7 @@ public class MinesGameInventory {
 
         for(int i = 0; i < 45; i++) {
             this.mineInventory.addItem(new GuiItem(unknownBuilder.colorize().build(), event -> {
-                double chance = amountOfBombs / 45;
+                double chance = amountOfMines / 45;
                 if(Math.random() < chance) {
                     this.gambleUser.addMinesLoss(bet);
                     player.closeInventory();

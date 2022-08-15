@@ -2,6 +2,7 @@ package net.crankedpvp.gambling;
 
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
+import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.gambling.coinflip.commands.CommandCoinFlip;
 import net.crankedpvp.gambling.coinflip.listeners.InventoryListener;
@@ -20,6 +21,7 @@ import net.crankedpvp.gambling.mines.commands.MinesCommand;
 import net.crankedpvp.gambling.roulette.commands.RouletteCommand;
 import net.crankedpvp.gambling.tower.commands.TowerCommand;
 import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.plugin.java.JavaPlugin;
 
 @Getter
@@ -39,6 +41,7 @@ public class GamblingPlugin extends JavaPlugin {
     public void onEnable() {
         instance = this;
         this.commandManager = new CommandManager(this);
+        this.registerCommandParameters();
         this.commandManager.register(new CrashCommand(this));
         this.commandManager.register(new BombsCommand(this));
         this.commandManager.register(new MinesCommand(this));
@@ -70,6 +73,14 @@ public class GamblingPlugin extends JavaPlugin {
             System.out.println("[Gamble] Finished auto saving stats");
 
         }, 60L, 10*20*60);
+    }
+
+    private void registerCommandParameters() {
+        this.commandManager.getParameterHandler().register(OfflinePlayer.class, argument -> {
+            OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(argument.toString());
+            if(offlinePlayer == null) return new TypeResult(argument);
+            return new TypeResult(offlinePlayer, argument);
+        });
     }
 
     @Override
