@@ -2,10 +2,8 @@ package net.crankedpvp.gambling.data;
 
 import lombok.Getter;
 import lombok.Setter;
-import net.crankedpvp.gambling.crash.struct.CrashGraph;
 import net.crankedpvp.storageutils.utils.KeyToSave;
 
-import java.util.ArrayList;
 import java.util.UUID;
 
 @Getter
@@ -25,20 +23,30 @@ public class GambleUser implements KeyToSave {
 
     private int bombsWins;
     private int bombsLosses;
-    private int bombsWinnings;
-    private int bombsLosings;
+    private double bombsWinnings;
+    private double bombsLosings;
 
     private int minesWins;
     private int minesLosses;
-    private int minesWinnings;
-    private int minesLosings;
+    private double minesWinnings;
+    private double minesLosings;
+
+    private int rouletteWins;
+    private int rouletteLosses;
+    private double rouletteWinnings;
+    private double rouletteLosings;
 
     private int towerWins;
     private int towerLosses;
-    private int towerWinnings;
-    private int towerLosings;
+    private double towerWinnings;
+    private double towerLosings;
 
-    private CrashGraph crashGraph;
+    private int crashWins;
+    private int crashLosses;
+    private double crashWinnings;
+    private double crashLosings;
+
+    //private CrashGraph crashGraph;
 
     public GambleUser(UUID uuid) {
         this.uuid = uuid;
@@ -64,10 +72,20 @@ public class GambleUser implements KeyToSave {
         this.bombsLosings = 0;
         this.bombsLosses = 0;
 
+        this.crashWins = 0;
+        this.crashWinnings = 0;
+        this.crashLosings = 0;
+        this.crashLosses = 0;
+
+        this.rouletteWins = 0;
+        this.rouletteWinnings = 0;
+        this.rouletteLosings = 0;
+        this.rouletteLosses = 0;
+
         this.jackpotTicketsPurchased = 0;
         this.jackpotWinnings = 0;
         this.jackpotWins = 0;
-        this.crashGraph = new CrashGraph(uuid, new ArrayList<>());
+        //this.crashGraph = new CrashGraph(uuid, new ArrayList<>());
     }
 
 
@@ -94,6 +112,9 @@ public class GambleUser implements KeyToSave {
         return getCoinflipWins() + delimeter + getCoinflipLosses();
     }
 
+
+
+
     public void addBombsWin(double amountWon) {
         this.bombsWins++;
         this.bombsWinnings +=amountWon;
@@ -103,6 +124,15 @@ public class GambleUser implements KeyToSave {
         this.bombsLosses++;
         this.bombsLosings +=amountLost;
     }
+
+    public String getBombsWinLossRatio(String delimeter) {
+        return this.getBombsWins() + delimeter + this.getBombsLosses();
+    }
+
+
+
+
+
 
     public void addTowerWin(double amountWon) {
         this.towerWins++;
@@ -114,6 +144,16 @@ public class GambleUser implements KeyToSave {
         this.towerLosings +=amountLost;
     }
 
+    public String getTowerWinLossRatio(String delimeter) {
+        return this.getTowerWins() + delimeter + this.getTowerLosses();
+    }
+
+
+
+
+
+
+
     public void addMinesWin(double amountWon) {
         this.minesWins++;
         this.minesWinnings +=amountWon;
@@ -124,17 +164,46 @@ public class GambleUser implements KeyToSave {
         this.minesLosings +=amountLost;
     }
 
-    public String getBombsWinLossRatio(String delimeter) {
-        return this.getBombsWins() + delimeter + this.getBombsLosses();
-    }
-
     public String getMinesWinLossRatio(String delimeter) {
         return this.getMinesWins() + delimeter + this.getMinesLosses();
     }
 
-    public String getTowerWinLossRatio(String delimeter) {
-        return this.getTowerWins() + delimeter + this.getTowerLosses();
+
+
+
+    public void addCrashWin(double amountWon) {
+        this.crashWins++;
+        this.crashWinnings += amountWon;
     }
+
+    public void addCrashLoss(double amountLost) {
+        this.crashLosses++;
+        this.crashLosings += amountLost;
+    }
+
+    public String getCrashWinLossRatio(String delimeter) {
+        return this.getCrashWins() + delimeter + this.getCrashLosses();
+    }
+
+
+
+    public void addRouletteWin(double amountWon) {
+        this.rouletteWins++;
+        this.rouletteWinnings += amountWon;
+    }
+
+    public void addRouletteLoss(double amountLost) {
+        this.rouletteLosses++;
+        this.rouletteLosings += amountLost;
+    }
+
+    public String getRouletteWinLossRatio(String delimeter) {
+        return this.getRouletteWins() + delimeter + this.getRouletteLosses();
+    }
+
+
+
+
 
 
     public void addCoinflipTax(double tax) {

@@ -17,6 +17,7 @@ import net.crankedpvp.gambling.jackpot.listeners.JackpotListener;
 import net.crankedpvp.gambling.jackpot.struct.JackpotManager;
 import net.crankedpvp.gambling.bombs.commands.BombsCommand;
 import net.crankedpvp.gambling.mines.commands.MinesCommand;
+import net.crankedpvp.gambling.roulette.commands.RouletteCommand;
 import net.crankedpvp.gambling.tower.commands.TowerCommand;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -43,13 +44,13 @@ public class GamblingPlugin extends JavaPlugin {
         this.commandManager.register(new MinesCommand(this));
         this.commandManager.register(new GamblingCommand(this));
         this.commandManager.register(new TowerCommand(this));
+        this.commandManager.register(new RouletteCommand(this));
         this.gambleManager = new GambleManager(this);
         this.coinFlipManager = new CoinFlipManager();
         this.jackpotManager = new JackpotManager();
         this.crashManager = new CrashManager(this);
         jackpotManager.startNewJackpot();
         gambleManager.loadAll();
-        crashManager.load();
         PluginUtils.registerListeners(this, new InventoryListener(), new PlayerListener(), new JackpotListener());
         getCommand("coinflip").setExecutor(new CommandCoinFlip());
         getCommand("jackpot").setExecutor(new CommandJackpot());
@@ -66,7 +67,6 @@ public class GamblingPlugin extends JavaPlugin {
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, ()-> {
             System.out.println("[Gamble] Started auto saving stats");
             gambleManager.saveAll();
-            crashManager.save();
             System.out.println("[Gamble] Finished auto saving stats");
 
         }, 60L, 10*20*60);
@@ -75,7 +75,6 @@ public class GamblingPlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         coinFlipManager.onDisable();
-        crashManager.save();
         gambleManager.saveAll();
         instance = null;
 

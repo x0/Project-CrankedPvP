@@ -12,6 +12,8 @@ import net.crankedpvp.gambling.crash.CrashAPI;
 import net.crankedpvp.gambling.crash.manager.CrashManager;
 import net.crankedpvp.gambling.crash.struct.CrashGraph;
 import net.crankedpvp.gambling.crash.struct.CrashPlayer;
+import net.crankedpvp.gambling.data.GambleManager;
+import net.crankedpvp.gambling.data.GambleUser;
 import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
@@ -29,8 +31,6 @@ public class StatsInventory {
     private static final DecimalFormat decimalFormat = new DecimalFormat("#.##");
     private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###.00");
 
-    private final CrashManager crashManager = GamblingPlugin.getInstance().getCrashManager();
-
 
     private final PaginatedGui statsMenu;
 
@@ -45,12 +45,14 @@ public class StatsInventory {
         this.statsMenu.getFiller().fillBorder(new GuiItem(createFillerItem()));
 
         List<String> statsLore = new ArrayList<>();
-        CrashGraph crashGraph = GamblingPlugin.getInstance().getCrashManager().getPlayerCrashGraphMap().get(statsOf.getUniqueId());
-        statsLore.add("&fOverall Wins: &a" + CrashAPI.getCrashWins(crashGraph));
-        statsLore.add("&fOverall Losses: &c" + CrashAPI.getCrashLosses(crashGraph));
-        statsLore.add("&fMoney Won: &a$" + NumberUtils.coolFormat(CrashAPI.getCrashWinnings(crashGraph)));
-        statsLore.add("&fMoney Lost: &c$" + NumberUtils.coolFormat( CrashAPI.getCrashLosings(crashGraph)));
-        double profit = CrashAPI.getCrashNetProfit(crashGraph);
+        GamblingPlugin gamblingPlugin = GamblingPlugin.getInstance();
+        CrashGraph crashGraph = gamblingPlugin.getCrashManager().getPlayerCrashGraphMap().get(statsOf.getUniqueId());
+        GambleUser gambleUser = gamblingPlugin.getGambleManager().getGambleUser(statsOf.getUniqueId());
+        statsLore.add("&fOverall Wins: &a" + gambleUser.getCrashWins());
+        statsLore.add("&fOverall Losses: &c" + gambleUser.getCrashLosses());
+        statsLore.add("&fMoney Won: &a$" + NumberUtils.coolFormat(gambleUser.getCrashWinnings()));
+        statsLore.add("&fMoney Lost: &c$" + NumberUtils.coolFormat(gambleUser.getCrashLosings()));
+        double profit = gambleUser.getCrashWinnings() - gambleUser.getCrashLosings();
         String netProfit = profit >= 0 ? "&fNet Profit: &a$" + NumberUtils.coolFormat(profit) :  "&fNet Profit: &c$" +  NumberUtils.coolFormat(profit);
         statsLore.add(netProfit);
 
@@ -76,6 +78,7 @@ public class StatsInventory {
         }));
 
         this.statsMenu.setItem(4, new GuiItem(info));
+        CrashManager crashManager = GamblingPlugin.getInstance().getCrashManager();
         crashManager.getPlayerCrashGraphMap().get(statsOf.getUniqueId()).getCrashGames().forEach(crashGame -> {
             ItemStack itemStack;
             List<String> lore = new ArrayList<>();

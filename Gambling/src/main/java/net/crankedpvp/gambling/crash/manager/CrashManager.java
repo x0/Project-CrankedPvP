@@ -103,6 +103,7 @@ public class CrashManager {
         return bets.containsKey(player);
     }
 
+    /*
     public void save() {
         for (Map.Entry<UUID, CrashGraph> entry : playerCrashGraphMap.entrySet()) {
             UUID uuid = entry.getKey();
@@ -116,6 +117,7 @@ public class CrashManager {
             playerCrashGraphMap.put(gambleUser.getUuid(), gambleUser.getCrashGraph());
         }
     }
+     */
 
 
 

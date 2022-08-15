@@ -19,18 +19,31 @@ public class StackedMobDeathEvent extends Event implements Cancellable {
     private final Entity damager;
 
     private static final HandlerList handlers;
-    private static final Map<EntityType, ItemStack> drops = new EnumMap<>(EntityType.class);
+    private static final Map<EntityType, ItemStack> itemDrops = new EnumMap<>(EntityType.class);
+    private static final Map<EntityType, Double> xpDrops = new EnumMap<>(EntityType.class);
 
     static {
         Random random = new Random();
-        drops.put(EntityType.VILLAGER, new ItemStack(Material.EMERALD, random.nextInt((3 - 1)+1) + 1));
-        drops.put(EntityType.CREEPER, new ItemStack(Material.TNT, 1));
-        drops.put(EntityType.WITCH, new ItemStack(Material.DIAMOND,random.nextInt((3 - 1)+1) + 1));
-        drops.put(EntityType.IRON_GOLEM, new ItemStack(Material.IRON_INGOT,random.nextInt((3 - 1)+1) + 1));
-        drops.put(EntityType.PIG_ZOMBIE, new ItemStack(Material.GOLD_INGOT,1));
-        drops.put(EntityType.SKELETON, new ItemStack(Material.BONE));
-        drops.put(EntityType.ZOMBIE, new ItemStack(Material.ROTTEN_FLESH));
-        drops.put(EntityType.BLAZE, new ItemStack(Material.BLAZE_ROD, 1));
+        itemDrops.put(EntityType.VILLAGER, new ItemStack(Material.EMERALD, random.nextInt((3 - 1)+1) + 1));
+        itemDrops.put(EntityType.CREEPER, new ItemStack(Material.TNT, 1));
+        itemDrops.put(EntityType.WITCH, new ItemStack(Material.DIAMOND,random.nextInt((3 - 1)+1) + 1));
+        itemDrops.put(EntityType.IRON_GOLEM, new ItemStack(Material.IRON_INGOT,random.nextInt((3 - 1)+1) + 1));
+        itemDrops.put(EntityType.PIG_ZOMBIE, new ItemStack(Material.GOLD_INGOT,1));
+        itemDrops.put(EntityType.SKELETON, new ItemStack(Material.BONE));
+        itemDrops.put(EntityType.ZOMBIE, new ItemStack(Material.ROTTEN_FLESH));
+        itemDrops.put(EntityType.BLAZE, new ItemStack(Material.BLAZE_ROD, 1));
+    }
+
+    static {
+        Random random = new Random();
+        xpDrops.put(EntityType.VILLAGER, random.nextDouble(20, 40));
+        xpDrops.put(EntityType.CREEPER, random.nextDouble(12, 18));
+        xpDrops.put(EntityType.WITCH, random.nextDouble(15, 22));
+        xpDrops.put(EntityType.IRON_GOLEM, random.nextDouble(12, 19));
+        xpDrops.put(EntityType.PIG_ZOMBIE, random.nextDouble(12, 17));
+        xpDrops.put(EntityType.SKELETON, random.nextDouble(10, 15));
+        xpDrops.put(EntityType.ZOMBIE, random.nextDouble(10, 15));
+        xpDrops.put(EntityType.BLAZE, random.nextDouble(20, 30));
     }
 
     public StackedMobDeathEvent(Entity entity, Entity damager) {
@@ -42,8 +55,12 @@ public class StackedMobDeathEvent extends Event implements Cancellable {
         return StackedMobDeathEvent.handlers;
     }
 
-    public ItemStack getDrops(EntityType entityType) {
-        return drops.get(entityType);
+    public ItemStack getITEMDrops(EntityType entityType) {
+        return itemDrops.get(entityType);
+    }
+
+        public Double getExpDrops(EntityType entityType) {
+        return xpDrops.get(entityType);
     }
 
     public Entity getDamager() {

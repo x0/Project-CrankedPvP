@@ -1,10 +1,8 @@
 package net.crankedpvp.gambling.data;
 
-import com.google.gson.Gson;
 import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.utils.SaveLoadManager;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.UUID;
 

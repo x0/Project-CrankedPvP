@@ -11,6 +11,7 @@ import net.crankedpvp.gambling.crash.manager.CrashManager;
 import net.crankedpvp.gambling.crash.struct.CrashGame;
 import net.crankedpvp.gambling.crash.struct.CrashGraph;
 import net.crankedpvp.gambling.crash.struct.CrashPlayer;
+import net.crankedpvp.gambling.data.GambleUser;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -246,13 +247,24 @@ public class CrashTask {
 
     private void setupCrashGame() {
         List<CrashPlayer> crashPlayers = new ArrayList<>();
-        crashManager.getCashedAt().forEach(((player, pair) -> crashPlayers.add(new CrashPlayer(
-                player.getUniqueId(),
-                pair.getRight(),
-                pair.getLeft(),
-                crashManager.getFinalCrashX()
-        ))));
-        crashManager.getBets().forEach((player, aDouble) -> crashPlayers.add(new CrashPlayer(player.getUniqueId(), aDouble, null, crashManager.getFinalCrashX())));
+        crashManager.getCashedAt().forEach((player, pair) -> {
+            CrashPlayer crashPlayer = new CrashPlayer(
+                    player.getUniqueId(),
+                    pair.getRight(),
+                    pair.getLeft(),
+                    crashManager.getFinalCrashX());
+            crashPlayers.add(crashPlayer);
+
+            GambleUser gambleUser = plugin.getGambleManager().getGambleUser(player.getUniqueId());
+            gambleUser.addCrashWin(crashPlayer.getWinnings());
+        });
+
+        crashManager.getBets().forEach((player, bet) -> {
+            CrashPlayer crashPlayer =  new CrashPlayer(player.getUniqueId(), bet, null, crashManager.getFinalCrashX());
+            crashPlayers.add(crashPlayer);
+            GambleUser gambleUser = plugin.getGambleManager().getGambleUser(player.getUniqueId());
+            gambleUser.addCrashLoss(crashPlayer.getMoney());
+        });
 
         List<CrashGame> crashGames = new ArrayList<>();
         CrashGame crashGame = new CrashGame(UUID.randomUUID(), crashPlayers, crashManager.getFinalCrashX());
