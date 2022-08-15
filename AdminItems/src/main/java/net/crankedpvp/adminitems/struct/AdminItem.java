@@ -8,6 +8,7 @@ import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
@@ -28,7 +29,6 @@ public abstract class AdminItem implements Listener {
     public abstract ChatColor getColor();
 
     public abstract Material getMaterial();
-    public abstract boolean procAbility(Player player);
 
     public String getID() {
         return this.getName().toLowerCase(Locale.ROOT).replace(" ", "");

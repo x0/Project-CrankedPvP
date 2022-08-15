@@ -5,6 +5,7 @@ import net.crankedpvp.adminitems.cooldowns.AbilityCooldown;
 import net.crankedpvp.adminitems.language.Language;
 import net.crankedpvp.adminitems.managers.AdminItemAbilityManager;
 import net.crankedpvp.adminitems.struct.AdminItem;
+import net.crankedpvp.adminitems.struct.Interactable;
 import net.crankedpvp.adminitems.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.*;
 import org.bukkit.Bukkit;
@@ -14,7 +15,7 @@ import org.bukkit.entity.Player;
 
 import java.util.*;
 
-public class TrapBlocker extends AdminItem {
+public class TrapBlocker extends AdminItem implements Interactable {
 
     private AdminItemAbilityManager abilityManager = AdminItemsPlugin.getInstance().getAbilityManager();
 
@@ -74,7 +75,7 @@ public class TrapBlocker extends AdminItem {
     }
 
     @Override
-    public boolean procAbility(Player player) {
+    public boolean procOnClickAbility(Player player) {
 
         List<Player> nearbyPlayers = PVPUtils.getNearbyEnemyPlayersExceptPlayer(player, radius);
 

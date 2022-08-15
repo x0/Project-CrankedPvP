@@ -7,6 +7,7 @@ import net.crankedpvp.adminitems.cooldowns.AbilityCooldown;
 import net.crankedpvp.adminitems.language.Language;
 import net.crankedpvp.adminitems.managers.AdminItemAbilityManager;
 import net.crankedpvp.adminitems.struct.AdminItem;
+import net.crankedpvp.adminitems.struct.Interactable;
 import net.crankedpvp.adminitems.struct.annotations.ConfigValue;
 import net.crankedpvp.adminitems.tasks.TimeTravelerTask;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -18,7 +19,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class TimeTraveler extends AdminItem {
+public class TimeTraveler extends AdminItem implements Interactable {
 
     private AdminItemAbilityManager abilityManager = AdminItemsPlugin.getInstance().getAbilityManager();
 
@@ -73,7 +74,7 @@ public class TimeTraveler extends AdminItem {
     }
 
     @Override
-    public boolean procAbility(Player player) {
+    public boolean procOnClickAbility(Player player) {
         if (CooldownUtils.isCooldownActive(player, "timeTraveler")) {
             player.sendMessage(CC.translate(Language.ADMIN_ITEM_ABILITY_COOLDOWN.getMessage().replace("%time%", CooldownUtils.getFormattedCooldown(player, "timeTraveler"))));
             return false;
