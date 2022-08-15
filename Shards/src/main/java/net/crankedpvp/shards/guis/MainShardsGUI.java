@@ -48,6 +48,16 @@ public class MainShardsGUI {
             } else {
                 player.sendMessage(CC.translate(Language.REWARD_ON_COOLDOWN.getMessage().replace("%time%", TimeUtils.formatSeconds(getSecondsTillRewardAvailable(shardsUser)))));
             }
+            this.shardsGUI.updateItem(4, 5, new GuiItem(createDailyRewardItem(shardsUser), e -> {
+                if (shardsUser.canRedeemDailyreward()) {
+                    shardsUser.addShards(Integer.parseInt(Language.DAILY_SHARDS.getValue()));
+                    shardsUser.setLastDailyRewardClaimed(System.currentTimeMillis());
+                    player.sendMessage(CC.translate(Language.SHARDS_ADDED.getMessage().replace("%amount%", Language.DAILY_SHARDS.getValue())));
+                } else {
+                    player.sendMessage(CC.translate(Language.REWARD_ON_COOLDOWN.getMessage().replace("%time%", TimeUtils.formatSeconds(getSecondsTillRewardAvailable(shardsUser)))));
+                }
+
+            }));
         }));
         this.shardsGUI.setItem(3, 7, new GuiItem(createRecentTransactions()));
     }
@@ -107,8 +117,7 @@ public class MainShardsGUI {
         long currentTimeStamp = System.currentTimeMillis();
         long difference = currentTimeStamp - claimedTimeStamp;
         long cooldown = 86400000;
-        return difference >= cooldown ? 0L :
-                TimeUnit.MILLISECONDS.toSeconds(cooldown-difference);
+        return TimeUnit.MILLISECONDS.toSeconds(cooldown-difference);
     }
 
     public ItemStack createShopItem(UUID uuid) {

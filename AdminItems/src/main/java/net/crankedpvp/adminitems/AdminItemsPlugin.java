@@ -6,7 +6,9 @@ import me.mattstudios.mf.base.components.TypeResult;
 
 import net.crankedpvp.adminitems.commands.AdminItemCommand;
 import net.crankedpvp.adminitems.language.LanguageHandler;
+import net.crankedpvp.adminitems.listeners.AdminItemAbilityListener;
 import net.crankedpvp.adminitems.listeners.AdminItemListeners;
+import net.crankedpvp.adminitems.managers.AdminItemAbilityManager;
 import net.crankedpvp.adminitems.struct.AdminItem;
 import net.crankedpvp.adminitems.struct.AdminItemRegister;
 import net.crankedpvp.adminitems.struct.config.AdminItemConfigManager;
@@ -24,10 +26,14 @@ public class AdminItemsPlugin extends JavaPlugin {
     private AdminItemRegister adminItemRegister;
     private CommandManager commandManager;
     private AdminItemConfigManager petConfigManager;
+    private AdminItemAbilityManager abilityManager;
 
     @Override
     public void onEnable() {
         instance = this;
+
+        this.abilityManager = new AdminItemAbilityManager();
+
 
         this.languageHandler = new LanguageHandler(this);
         this.languageHandler.load();
@@ -43,7 +49,8 @@ public class AdminItemsPlugin extends JavaPlugin {
         this.registerCommandCompletion();
         this.commandManager.register(new AdminItemCommand(this));
 
-        PluginUtils.registerListeners(this, new AdminItemListeners());
+
+        PluginUtils.registerListeners(this, new AdminItemListeners(), new AdminItemAbilityListener(this));
     }
 
     private void registerCommandParameters() {

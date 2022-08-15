@@ -2,7 +2,8 @@ package net.crankedpvp.adminitems.struct;
 
 import lombok.Getter;
 import net.crankedpvp.adminitems.AdminItemsPlugin;
-import net.crankedpvp.adminitems.items.ValentinePet;
+import net.crankedpvp.adminitems.items.TimeTraveler;
+import net.crankedpvp.adminitems.items.TrapBlocker;
 import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
 
@@ -22,7 +23,8 @@ public class AdminItemRegister {
 
     public void initialize() {
         this.registerAll(
-            new ValentinePet()
+            new TrapBlocker(),
+                new TimeTraveler()
         );
     }
 

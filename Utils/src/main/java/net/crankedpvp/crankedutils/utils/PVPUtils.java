@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedutils.utils;
 
+import com.massivecraft.factions.FPlayer;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
@@ -45,6 +46,28 @@ public final class PVPUtils {
         for (Entity nearbyEntity : player.getNearbyEntities(radius, radius, radius)) {
             if (nearbyEntity instanceof Player)
                 nearbyPlayers.add((Player) nearbyEntity);
+        }
+        return nearbyPlayers;
+    }
+
+    public static List<Player> getNearbyEnemyPlayers(Player player, int radius) {
+        List<Player> nearbyPlayers = new ArrayList<>();
+        nearbyPlayers.add(player);
+        for (Entity nearbyEntity : player.getNearbyEntities(radius, radius, radius)) {
+            if (nearbyEntity instanceof Player)
+                nearbyPlayers.add((Player) nearbyEntity);
+        }
+        return nearbyPlayers;
+    }
+
+    public static List<Player> getNearbyEnemyPlayersExceptPlayer(Player player, int radius) {
+        List<Player> nearbyPlayers = new ArrayList<>();
+        for (Entity nearbyEntity : player.getNearbyEntities(radius, radius, radius)) {
+            if (nearbyEntity instanceof Player) {
+                if (canPVP(player, (LivingEntity) nearbyEntity)) {
+                    nearbyPlayers.add((Player) nearbyEntity);
+                }
+            }
         }
         return nearbyPlayers;
     }

@@ -54,7 +54,6 @@ public class CrankedCore extends JavaPlugin {
                 , new AntiBookEnchantListener()
                 , new AlwaysSunnyListener()
                 , new AntiBedListener()
-                , new AntiBlockCraftListener()
                 , new AntiBlockGlitchListener()
                 , new AntiDroppedItemRemoveListener()
                 , new AntiDrownListener()
@@ -62,7 +61,6 @@ public class CrankedCore extends JavaPlugin {
                 , new AntiHopperListener()
                 , new AntiMinecartListener()
                 , new AntiSlimeSplitListener()
-                , new AntiVillagerTradeListener()
                 , new NoHungerListener()
                 , new AutoFlyListener()
 
@@ -73,7 +71,6 @@ public class CrankedCore extends JavaPlugin {
     private void registerCommands() {
         this.commandManager.register(new BlessCommand(this));
         this.commandManager.register(new InvseeCommand(this));
-        this.commandManager.register(new PotsCommand(this));
         this.commandManager.register(new StaffChatCommand(this));
         this.commandManager.register(new GodsetCommand(this));
         this.commandManager.register(new ChatColorCommand(this));

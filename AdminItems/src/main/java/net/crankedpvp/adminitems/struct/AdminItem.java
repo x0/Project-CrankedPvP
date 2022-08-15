@@ -3,7 +3,9 @@ package net.crankedpvp.adminitems.struct;
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
@@ -23,9 +25,10 @@ public abstract class AdminItem implements Listener {
 
     public abstract int getUses();
 
+    public abstract ChatColor getColor();
 
     public abstract Material getMaterial();
-    public abstract void procAbility(Player player);
+    public abstract boolean procAbility(Player player);
 
     public String getID() {
         return this.getName().toLowerCase(Locale.ROOT).replace(" ", "");
@@ -35,9 +38,13 @@ public abstract class AdminItem implements Listener {
         ItemStack item  = new ItemBuilder(getMaterial()).setName(this.getDisplayName())
                 .addLore(this.getLore())
                 .addLore("")
-                .addLore("&f&lAbility:")
+                .addLore(this.getColor() + "&l" + "Ability")
                 .addLore(this.getPerks())
+                .addLore("")
+                .addLore(this.getColor() + "&l" + "Uses")
+                .addLore("&f" +(this.getUses() == -1? "Unlimited": Integer.toString(this.getUses())))
                 .colorize()
+                .setGlowing()
                 .build();
         NBTItem wrapper = new NBTItem(item);
         wrapper.setString("cosmicType", "adminItem");

@@ -1,5 +1,5 @@
 name: CrankedAdminItems
-main: net.crankedpvp.adminitems.CrankedAdminItems
+main: net.crankedpvp.adminitems.AdminItemsPlugin
 version: ${git.total.commit.count}.0
 description: "§fCommit ID: §a${git.commit.id.abbrev}"
 website: https://crankedpvp.net/

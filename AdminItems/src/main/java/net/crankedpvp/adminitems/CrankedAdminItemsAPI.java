@@ -4,14 +4,12 @@ import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.adminitems.struct.AdminItem;
 import net.crankedpvp.adminitems.struct.AdminItemRegister;
-import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.inventory.ItemStack;
 
 public class CrankedAdminItemsAPI {
 
     public static boolean isAdminItem(ItemStack itemStack) {
-        if (!ItemUtils.isSkull(itemStack)) return false;
-
+        if (itemStack == null) return false;
         NBTItem nbtItem = new NBTItem(itemStack);
 
         if (!nbtItem.hasKey("cosmicType")) return false;
