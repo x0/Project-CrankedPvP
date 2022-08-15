@@ -40,7 +40,7 @@ public class StatsInventory {
 
 
     public StatsInventory(Player player, OfflinePlayer statsOf) {
-        this.statsMenu = new PaginatedGui(6, 28, "Crash Stats");
+        this.statsMenu = new PaginatedGui(6, 28, "Crash Stats: " + statsOf.getName());
         this.statsMenu.setDefaultClickAction(event -> event.setCancelled(true));
         this.statsMenu.getFiller().fillBorder(new GuiItem(createFillerItem()));
 
@@ -53,8 +53,9 @@ public class StatsInventory {
         double profit = CrashAPI.getCrashNetProfit(crashGraph);
         String netProfit = profit >= 0 ? "&fNet Profit: &a$" + NumberUtils.coolFormat(profit) :  "&fNet Profit: &c$" +  NumberUtils.coolFormat(profit);
         statsLore.add(netProfit);
-        ItemStack info = new ItemBuilder(Material.BOOK_AND_QUILL, "&cCrash Stats")
-                .setLore(statsLore).colorize().build();
+
+        ItemStack info = new ItemBuilder(Material.SKULL_ITEM, 1, (short) 3, "&c" + statsOf.getName() + " Stats")
+                .setSkullOwner(statsOf.getName()).setLore(statsLore).colorize().build();
 
         ItemStack prevPage = new ItemBuilder(Material.ARROW, "&c<- Previous Page", "&7Right-Click&7 to go to the previous page.").colorize().build();
         ItemStack nextPage = new ItemBuilder(Material.ARROW, "&aNext Page ->", "&7Right-Click&7 to go to the next page.").colorize().build();
@@ -81,7 +82,7 @@ public class StatsInventory {
             CrashPlayer crashPlayer = CrashAPI.getPlayerFromCrashGame(statsOf, crashGame);
             String line = crashGame.getCrashX() >= 1.98D ? "&fCrashed: &a" + decimalFormat.format(crashGame.getCrashX()) + "x" : "&fCrashed: &c" + decimalFormat.format(crashGame.getCrashX()) + "x";
             lore.add(line);
-            if(CrashAPI.didPlayerWin(statsOf, crashGame)) {
+            if(crashPlayer.isWinner()) {
                 ItemBuilder itemBuilder = new ItemBuilder(Material.SUGAR, "&aCrash Win");
                 lore.add("&fCashout: &a" + decimalFormat.format(crashPlayer.getCashout()) + "x");
                 lore.add("&fBet: &a$" + moneyFormat.format(crashPlayer.getMoney()));
@@ -97,9 +98,7 @@ public class StatsInventory {
                 itemStack = itemBuilder.colorize().build();
             }
 
-            NBTItem nbtItem = new NBTItem(itemStack);
-            nbtItem.setString("crashGameID", String.valueOf(crashGame.getCrashGameID()));
-            this.statsMenu.addItem(new GuiItem(nbtItem.getItem(), event -> {
+            this.statsMenu.addItem(new GuiItem(itemStack, event -> {
                 CrashGameInventory crashGameInventory = new CrashGameInventory(player, crashGame);
                 crashGameInventory.getUI().open(player);
             }));

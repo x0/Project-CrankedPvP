@@ -54,7 +54,7 @@ public class CrashGameInventory {
 
             ItemBuilder itemBuilder = new ItemBuilder(Material.SKULL_ITEM, 1, (short) 3).setSkullOwner(crashPlayerAsPlayer.getName());
 
-            if(CrashAPI.didPlayerWin(crashPlayerAsPlayer, crashGame)) {
+            if(crashPlayer.isWinner()) {
                 itemBuilder.setName("&fCrash Win: &a" + crashPlayerAsPlayer.getName());
                 lore.add("&fCashout: &a" + decimalFormat.format(crashPlayer.getCashout()) + "x");
                 lore.add("&fBet: &a$" + moneyFormat.format(crashPlayer.getMoney()));
