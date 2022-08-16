@@ -20,7 +20,7 @@ import java.util.UUID;
 
 public class CrashAPI {
 
-    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###.00");
+    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###");
 
     public static boolean playerHasCrashGUIOpen(Player player) {
         CrashManager crashManager = GamblingPlugin.getInstance().getCrashManager();

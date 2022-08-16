@@ -16,7 +16,7 @@ import java.util.List;
 
 public class TowerInformationInventory {
 
-    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###.00");
+    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###");
 
 
     private final Gui towerInformationInventory;

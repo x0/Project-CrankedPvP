@@ -35,7 +35,7 @@ public class CrashTask {
     }
 
     private static final DecimalFormat decimalFormat = new DecimalFormat("#.##");
-    private static final DecimalFormat moneyFormat = new DecimalFormat("#,###.00");
+    private static final DecimalFormat moneyFormat = new DecimalFormat("#,###");
 
     private int crashTaskID;
 

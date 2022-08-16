@@ -23,7 +23,7 @@ import java.util.List;
 
 public class TowerGameInventory {
 
-    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###.00");
+    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###");
 
     private final GambleUser gambleUser;
 

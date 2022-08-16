@@ -19,7 +19,7 @@ import java.text.DecimalFormat;
 public class CrashInventory {
 
     private static final DecimalFormat decimalFormat = new DecimalFormat("#.##");
-    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###.00");
+    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###");
 
     private final GamblingPlugin plugin = GamblingPlugin.getInstance();
     private final CrashManager crashManager = GamblingPlugin.getInstance().getCrashManager();

@@ -1,20 +1,10 @@
 package net.crankedpvp.gambling.crash.inventory;
 
-import de.tr7zw.nbtapi.NBTItem;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
-import dev.triumphteam.gui.guis.PaginatedGui;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.crankedutils.utils.items.SkullUtils;
-import net.crankedpvp.gambling.GamblingPlugin;
-import net.crankedpvp.gambling.crash.CrashAPI;
-import net.crankedpvp.gambling.crash.manager.CrashManager;
 import net.crankedpvp.gambling.crash.struct.CrashGame;
-import net.crankedpvp.gambling.crash.struct.CrashGraph;
-import net.crankedpvp.gambling.crash.struct.CrashPlayer;
-import net.crankedpvp.gambling.data.GambleManager;
 import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
@@ -31,7 +21,7 @@ public class CrashGameInventory {
 
 
     private static final DecimalFormat decimalFormat = new DecimalFormat("#.##");
-    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###.00");
+    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###");
 
     private final Gui crashGameInventory;
 
