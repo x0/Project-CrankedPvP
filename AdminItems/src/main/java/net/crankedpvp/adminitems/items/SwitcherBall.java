@@ -65,10 +65,6 @@ public class SwitcherBall extends AdminItem implements Throwable {
         );
     }
 
-    @Override
-    public int getUses() {
-        return 1;
-    }
 
     @Override
     public ChatColor getColor() {
@@ -146,7 +142,7 @@ public class SwitcherBall extends AdminItem implements Throwable {
             if (snowballPlayers.containsKey(event.getEntity().getUniqueId())) {
                 Player shooter = snowballPlayers.get(event.getEntity().getUniqueId());
                 Language.SWITCHER_HIT_NONE.send(shooter);
-                shooter.setItemInHand(AdminItemsPlugin.getInstance().getAdminItemRegister().getAdminItemFromID("SwitcherBall").getItem());
+                //shooter.setItemInHand(AdminItemsPlugin.getInstance().getAdminItemRegister().getAdminItemFromID("SwitcherBall").getItem(1));
                 snowballPlayers.remove(event.getEntity().getUniqueId());
             }
         }

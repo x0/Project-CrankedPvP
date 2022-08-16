@@ -9,6 +9,7 @@ import net.crankedpvp.adminitems.struct.Interactable;
 import net.crankedpvp.adminitems.struct.Throwable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -36,19 +37,11 @@ public class CrankedAdminItemsAPI {
 
     public static int getUsesFromFromItem(ItemStack itemStack) {
         NBTItem nbtItem = new NBTItem(itemStack);
-
         NBTCompound compound = nbtItem.getCompound("cosmicData");
         return compound.getInteger("adminItemUses");
     }
 
-    public static ItemStack decreaseUsesFromFromItem(ItemStack itemStack) {
-        NBTItem nbtItem = new NBTItem(itemStack);
 
-        NBTCompound compound = nbtItem.getCompound("cosmicData");
-        final int uses = compound.getInteger("adminItemUses");
-        compound.setInteger("adminItemUses", uses - 1);
-        return nbtItem.getItem();
-    }
 
     public static boolean canUseAdminItem(Player player, ItemStack itemStack, String cooldownID, AdminItem adminItem) {
         if (!CrankedAdminItemsAPI.getAdminItemFromItem(itemStack).getID().equals(adminItem.getID())) {
@@ -59,7 +52,9 @@ public class CrankedAdminItemsAPI {
             player.playSound(player.getLocation(), Sound.VILLAGER_NO, 10f, 1.1f);
             if (adminItem instanceof Throwable) {
                 int amount = itemStack.getAmount();
-                ItemStack item = adminItem.getItem().clone();
+                int uses = CrankedAdminItemsAPI.getUsesFromFromItem(itemStack);
+
+                ItemStack item = adminItem.getItem(uses).clone();
                 item.setAmount(amount);
                 player.setItemInHand(item);
             }
@@ -69,23 +64,27 @@ public class CrankedAdminItemsAPI {
             player.sendMessage(CC.translate(Language.ADMIN_ITEM_ABILITY_COOLDOWN.getMessage().replace("%time%", CooldownUtils.getFormattedCooldown(player, cooldownID))));
             player.playSound(player.getLocation(), Sound.VILLAGER_NO, 10f, 1.1f);
             if (adminItem instanceof Throwable) {
-                player.setItemInHand(adminItem.getItem());
+                int uses = CrankedAdminItemsAPI.getUsesFromFromItem(itemStack);
+                player.setItemInHand(adminItem.getItem(uses));
             }
             return false;
         }
 
-        if (adminItem instanceof Interactable) {
-            int uses = CrankedAdminItemsAPI.getUsesFromFromItem(itemStack);
+
+        return true;
+    }
+
+
+    public static void decreaseUses(Player player, AdminItem adminItem) {
+            int uses = CrankedAdminItemsAPI.getUsesFromFromItem(player.getItemInHand());
             if (uses != -1) {
                 if (uses - 1 == 0) {
                     player.setItemInHand(null);
                 } else {
-                    player.setItemInHand(CrankedAdminItemsAPI.decreaseUsesFromFromItem(itemStack));
+                    player.setItemInHand(adminItem.getItem(uses-1));
                 }
             }
-        }
-        return true;
-    }
 
+    }
 
 }

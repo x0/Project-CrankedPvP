@@ -31,19 +31,19 @@ public class AdminItemCommand extends CommandBase {
     @SubCommand("item")
     @WrongUsage("&cUsage: /cp item <adminItem> [player]")
     @Permission("cranked.admin")
-    public void itemCommand(CommandSender sender,  @Completion("#adminItems") AdminItem adminItem, @Completion("#players") @Optional Player player) {
+    public void itemCommand(CommandSender sender,  @Completion("#adminItems") AdminItem adminItem, Integer uses ,@Completion("#players") @Optional Player player) {
         if (adminItem == null) {
             Language.INVALID_ADMIN_ITEM.send(sender);
             return;
         }
 
         if (player != null) {
-            player.getInventory().addItem(adminItem.getItem());
+            player.getInventory().addItem(adminItem.getItem(uses));
             return;
         }
 
         if (sender instanceof Player) {
-            ((Player) sender).getInventory().addItem(adminItem.getItem());
+            ((Player) sender).getInventory().addItem(adminItem.getItem(uses));
         }
     }
 

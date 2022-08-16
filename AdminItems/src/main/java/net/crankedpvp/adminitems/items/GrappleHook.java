@@ -63,10 +63,6 @@ public class GrappleHook extends AdminItem implements Interactable {
         );
     }
 
-    @Override
-    public int getUses() {
-        return 50;
-    }
 
     @Override
     public ChatColor getColor() {
@@ -146,6 +142,7 @@ public class GrappleHook extends AdminItem implements Interactable {
         this.grapple.remove(p);
         item.setDurability((short) 0);
         p.setItemInHand(item);
+        CrankedAdminItemsAPI.decreaseUses(p, this);
         CooldownUtils.registerCooldown(p, new AbilityCooldown(getCooldownID(), cooldown));
     }
 

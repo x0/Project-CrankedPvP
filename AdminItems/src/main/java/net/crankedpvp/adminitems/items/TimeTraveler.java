@@ -61,10 +61,7 @@ public class TimeTraveler extends AdminItem implements Interactable {
         );
     }
 
-    @Override
-    public int getUses() {
-        return 1;
-    }
+
 
     @Override
     public ChatColor getColor() {
@@ -104,6 +101,7 @@ public class TimeTraveler extends AdminItem implements Interactable {
         hologram.appendTextLine(CC.translate("&d&l * &fTime: &d" + 0 + "s &fleft"));
         hologram.appendTextLine(CC.translate("&d&l * &fTraveler: &d" + player.getName()));
         player.sendMessage(CC.translate(Language.TIME_TRAVEL_USED.getMessage().replace("%time%", String.valueOf(time))));
+        CrankedAdminItemsAPI.decreaseUses(player, this);
 
         TimeTravelerTask timeTravelerTask = new TimeTravelerTask(this.time, hologram, player, spawnLocation);
         timeTravelerTask.runTaskTimer(AdminItemsPlugin.getInstance(), 0L, 20L);

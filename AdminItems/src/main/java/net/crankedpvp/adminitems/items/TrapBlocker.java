@@ -64,10 +64,6 @@ public class TrapBlocker extends AdminItem implements Interactable {
         );
     }
 
-    @Override
-    public int getUses() {
-        return 1;
-    }
 
     @Override
     public ChatColor getColor() {
@@ -98,7 +94,8 @@ public class TrapBlocker extends AdminItem implements Interactable {
             }
         }
         if (trapBlocked.isEmpty()) {
-            player.setItemInHand(super.getItem());
+            int uses = CrankedAdminItemsAPI.getUsesFromFromItem(player.getItemInHand());
+            player.setItemInHand(super.getItem(uses));
             Language.TRAP_BLOCKER_NO_NEARBY.send(player);
             return;
         }
@@ -119,6 +116,8 @@ public class TrapBlocker extends AdminItem implements Interactable {
         String msgPlayer = Language.TRAP_BLOCKED.getMessage().replace("%blockedList%", listFormatted.toString());
         msgPlayer = msgPlayer.replace("%amount%", Integer.toString(trapBlocked.size()));
         player.sendMessage(CC.translate(msgPlayer));
+        CrankedAdminItemsAPI.decreaseUses(player, this);
+
     }
 
     @EventHandler
