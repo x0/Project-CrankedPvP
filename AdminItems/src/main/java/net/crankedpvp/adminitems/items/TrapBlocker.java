@@ -84,15 +84,6 @@ public class TrapBlocker extends AdminItem implements Interactable {
         return "trapBlocker";
     }
 
-    @EventHandler
-    public void onPlayerInteractWithAdminItem(PlayerInteractEvent event) {
-        if (!CrankedAdminItemsAPI.isAdminItem(event.getItem())) return;
-        if (!CrankedAdminItemsAPI.canUseAdminItem(event.getPlayer(), event.getItem(), getCooldownID(), this)) {
-            return;
-        }
-        procOnClickAbility(event.getPlayer());
-    }
-
     public void procOnClickAbility(Player player) {
         List<Player> nearbyPlayers = PVPUtils.getNearbyEnemyPlayersExceptPlayer(player, radius);
         List<UUID> trapBlocked = new ArrayList<>();
@@ -128,7 +119,15 @@ public class TrapBlocker extends AdminItem implements Interactable {
         String msgPlayer = Language.TRAP_BLOCKED.getMessage().replace("%blockedList%", listFormatted.toString());
         msgPlayer = msgPlayer.replace("%amount%", Integer.toString(trapBlocked.size()));
         player.sendMessage(CC.translate(msgPlayer));
+    }
 
+    @EventHandler
+    public void onPlayerInteractWithAdminItem(PlayerInteractEvent event) {
+        if (!CrankedAdminItemsAPI.isAdminItem(event.getItem())) return;
+        if (!CrankedAdminItemsAPI.canUseAdminItem(event.getPlayer(), event.getItem(), getCooldownID(), this)) {
+            return;
+        }
+        procOnClickAbility(event.getPlayer());
     }
 
     @EventHandler
