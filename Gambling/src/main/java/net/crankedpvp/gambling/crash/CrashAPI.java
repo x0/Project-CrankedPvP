@@ -20,7 +20,7 @@ import java.util.UUID;
 
 public class CrashAPI {
 
-    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###.00");
+    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###");
 
     public static boolean playerHasCrashGUIOpen(Player player) {
         CrashManager crashManager = GamblingPlugin.getInstance().getCrashManager();
@@ -81,7 +81,7 @@ public class CrashAPI {
         CrashManager crashManager = plugin.getCrashManager();
         crashManager.getBets().put(player, bet);
         crashManager.getLastBets().put(player, bet);
-        player.sendMessage(CC.translate("&aYou have joined the crash game with $" + bet));
+        player.sendMessage(CC.translate("&aYou have joined the crash game with $" + moneyFormat.format(bet)));
         player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
 
         plugin.getCrashManager().getPlayersWithCrashInventoryGUIOpen().forEach(player1 -> {

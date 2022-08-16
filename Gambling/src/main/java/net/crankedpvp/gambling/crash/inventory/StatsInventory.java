@@ -29,7 +29,7 @@ import java.util.List;
 public class StatsInventory {
 
     private static final DecimalFormat decimalFormat = new DecimalFormat("#.##");
-    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###.00");
+    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###");
 
 
     private final PaginatedGui statsMenu;

@@ -58,12 +58,12 @@ public class CrashManager {
             return;
         }
 
-        if(ThreadLocalRandom.current().nextInt(100) > 75) {
-            this.setFinalCrashX(1 + (Math.random() / 4));
+        if(ThreadLocalRandom.current().nextInt(100) > 85) {
+            this.setFinalCrashX(1 + (Math.random() / 3));
             return;
         }
 
-        if(ThreadLocalRandom.current().nextInt(100) > 70) {
+        if(ThreadLocalRandom.current().nextInt(100) > 60) {
             this.setFinalCrashX(1 + Math.random());
             return;
         }
@@ -73,28 +73,28 @@ public class CrashManager {
             return;
         }
 
-        if(ThreadLocalRandom.current().nextInt(100) > 30) {
+        if(ThreadLocalRandom.current().nextInt(100) > 40) {
             this.setFinalCrashX(3 + Math.random());
             return;
         }
 
         if(ThreadLocalRandom.current().nextInt(100) > 60) {
-            this.setFinalCrashX(ThreadLocalRandom.current().nextInt(4, 6) + Math.random());
+            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(4, 6));
             return;
         }
 
         if(ThreadLocalRandom.current().nextInt(100) > 50) {
-            this.setFinalCrashX(ThreadLocalRandom.current().nextInt(7, 16) + Math.random());
+            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(7, 16));
             return;
         }
 
         if(ThreadLocalRandom.current().nextInt(100) > 50) {
-            this.setFinalCrashX(ThreadLocalRandom.current().nextInt(17, 100) + Math.random());
+            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(17, 100));
             return;
         }
 
         if(ThreadLocalRandom.current().nextInt(100) > 5) {
-            this.setFinalCrashX(ThreadLocalRandom.current().nextInt(101, 350) + Math.random());
+            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(101, 350) + Math.random());
             return;
         }
 

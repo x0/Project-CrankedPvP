@@ -27,7 +27,7 @@ import java.util.Objects;
 public class CrashListener implements Listener {
 
     private static final DecimalFormat decimalFormat = new DecimalFormat("#.##");
-    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###.00");
+    private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###");
 
     private final GamblingPlugin plugin;
     private final CrashManager crashManager;
@@ -50,7 +50,7 @@ public class CrashListener implements Listener {
             double cashedOutAmount = moneyBetted * amount;
             crashManager.getBets().remove(player);
             EconomyUtils.depositBalance(player, cashedOutAmount);
-            player.sendMessage(CC.translate("&6Crash &8| &eYou have cashed out for &a$" + decimalFormat.format(cashedOutAmount)));
+            player.sendMessage(CC.translate("&6Crash &8| &eYou have cashed out for &a$" + moneyFormat.format(cashedOutAmount)));
             crashManager.getCashedAt().put(player, new Pair<>(amount, moneyBetted));
 
             List<String> lore = new ArrayList<>();
