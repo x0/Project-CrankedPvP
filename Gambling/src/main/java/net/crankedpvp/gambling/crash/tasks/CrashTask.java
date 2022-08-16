@@ -218,7 +218,7 @@ public class CrashTask {
                 double cashedOutAmount = moneyBetted * gamblePlayer.getCrashAutoPayout();
                 toRemove.add(player);
                 EconomyUtils.depositBalance(player, cashedOutAmount);
-                player.sendMessage(CC.translate("&6Crash &8| &eYou have cashed out for &a$" + decimalFormat.format(cashedOutAmount) + " &eusing auto payout"));
+                player.sendMessage(CC.translate("&6Crash &8| &eYou have cashed out for &a$" + moneyFormat.format(cashedOutAmount) + " &eusing auto payout"));
                 crashManager.getCashedAt().put(player, new Pair<>(gamblePlayer.getCrashAutoPayout(), moneyBetted));
 
                 List<String> lore = new ArrayList<>();
@@ -377,7 +377,7 @@ public class CrashTask {
                         CrashInventory crashInventory = new CrashInventory(player);
                         crashInventory.getUI().open(player);
                     }
-                    player.sendMessage(CC.translate("&aYou have joined the crash game with $" + bet));
+                    player.sendMessage(CC.translate("&aYou have joined the crash game with $" + moneyFormat.format(bet)));
                     player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
 
                     plugin.getCrashManager().getPlayersWithCrashInventoryGUIOpen().forEach(player1 -> {
