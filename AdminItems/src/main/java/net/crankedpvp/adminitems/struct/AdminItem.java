@@ -30,6 +30,9 @@ public abstract class AdminItem implements Listener {
 
     public abstract Material getMaterial();
 
+    public abstract String getCooldownID();
+
+
     public String getID() {
         return this.getName().toLowerCase(Locale.ROOT).replace(" ", "");
     }

@@ -5,7 +5,7 @@ import net.crankedpvp.adminitems.CrankedAdminItemsAPI;
 import net.crankedpvp.adminitems.cooldowns.AbilityCooldown;
 import net.crankedpvp.adminitems.language.Language;
 import net.crankedpvp.adminitems.struct.AdminItem;
-import net.crankedpvp.adminitems.struct.Fishable;
+import net.crankedpvp.adminitems.struct.Interactable;
 import net.crankedpvp.adminitems.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
@@ -26,7 +26,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
-public class GrappleHook extends AdminItem {
+public class GrappleHook extends AdminItem implements Interactable {
 
     @ConfigValue()
     private int cooldown = 10;
@@ -78,8 +78,13 @@ public class GrappleHook extends AdminItem {
         return Material.FISHING_ROD;
     }
 
+    @Override
+    public String getCooldownID() {
+        return "grappleHook";
+    }
+
     @EventHandler
-    public void onGrappleLaunch(final ProjectileLaunchEvent e) {
+    public void onGrappleLaunch(ProjectileLaunchEvent e) {
         if (!(e.getEntity().getShooter() instanceof Player)) {
             return;
         }
@@ -87,8 +92,9 @@ public class GrappleHook extends AdminItem {
         if (!CrankedAdminItemsAPI.isAdminItem(shooter.getItemInHand())) {
             return;
         }
-        if (CrankedAdminItemsAPI.getAdminItemFromItem(shooter.getItemInHand()) != AdminItemsPlugin.getInstance().getAdminItemRegister().getAdminItemFromID("GrappleHook"))
+        if (CrankedAdminItemsAPI.getAdminItemFromItem(shooter.getItemInHand()) != this) {
             return;
+        }
 
         this.grapple.put(shooter, e.getEntity().getVelocity());
     }
@@ -98,16 +104,13 @@ public class GrappleHook extends AdminItem {
         final ItemStack item = e.getPlayer().getItemInHand();
         if (!CrankedAdminItemsAPI.isAdminItem(item)) return;
 
-        if (CrankedAdminItemsAPI.getAdminItemFromItem(item) != AdminItemsPlugin.getInstance().getAdminItemRegister().getAdminItemFromID("GrappleHook"))
+        if (!CrankedAdminItemsAPI.canUseAdminItem(e.getPlayer(), item, getCooldownID(), this)) {
             return;
+        }
 
         if (e.getState() == PlayerFishEvent.State.FISHING) return;
         final Player p = e.getPlayer();
         if (!this.grapple.containsKey(p)) {
-            return;
-        }
-        if (CooldownUtils.isCooldownActive(p, "grappleHook")) {
-            p.sendMessage(CC.translate(Language.ADMIN_ITEM_ABILITY_COOLDOWN.getMessage().replace("%time%", CooldownUtils.getFormattedCooldown(p, "grappleHook"))));
             return;
         }
 
@@ -143,7 +146,7 @@ public class GrappleHook extends AdminItem {
         this.grapple.remove(p);
         item.setDurability((short) 0);
         p.setItemInHand(item);
-        CooldownUtils.registerCooldown(p, new AbilityCooldown("grappleHook", cooldown));
+        CooldownUtils.registerCooldown(p, new AbilityCooldown(getCooldownID(), cooldown));
     }
 
 }

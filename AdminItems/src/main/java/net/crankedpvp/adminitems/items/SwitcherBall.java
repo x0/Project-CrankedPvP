@@ -5,11 +5,14 @@ import net.crankedpvp.adminitems.CrankedAdminItemsAPI;
 import net.crankedpvp.adminitems.cooldowns.AbilityCooldown;
 import net.crankedpvp.adminitems.language.Language;
 import net.crankedpvp.adminitems.struct.AdminItem;
+import net.crankedpvp.adminitems.struct.Throwable;
 import net.crankedpvp.adminitems.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import org.apache.commons.codec.language.bm.Lang;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 
@@ -26,12 +29,12 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
-public class SwitcherBall extends AdminItem {
+public class SwitcherBall extends AdminItem implements Throwable {
 
     @ConfigValue()
     private int cooldown = 60;
 
-    private List<Player> snowballPlayers = new ArrayList<Player>();
+    private Map<UUID, Player> snowballPlayers = new HashMap<>();
 
 
     @Override
@@ -77,9 +80,14 @@ public class SwitcherBall extends AdminItem {
         return Material.SNOW_BALL;
     }
 
+    @Override
+    public String getCooldownID() {
+        return "switcherBall";
+    }
+
 
     @EventHandler
-    public void onPlayerLaunchEgg(final ProjectileLaunchEvent e) {
+    public void onPlayerLaunchEgg(ProjectileLaunchEvent e) {
         if (!(e.getEntity() instanceof Snowball)) {
             return;
         }
@@ -91,18 +99,13 @@ public class SwitcherBall extends AdminItem {
             return;
         }
 
-        if (CrankedAdminItemsAPI.getAdminItemFromItem(shooter.getItemInHand()) != AdminItemsPlugin.getInstance().getAdminItemRegister().getAdminItemFromID("SwitcherBall")) {
-            return;
-        }
-        if (CooldownUtils.isCooldownActive(shooter, "switcherBall")) {
-            shooter.sendMessage(CC.translate(Language.ADMIN_ITEM_ABILITY_COOLDOWN.getMessage().replace("%time%", CooldownUtils.getFormattedCooldown(shooter, "switcherBall"))));
-            e.setCancelled(true);
+        if (!CrankedAdminItemsAPI.canUseAdminItem(shooter, shooter.getItemInHand(), getCooldownID(), this)) {
             return;
         }
 
-        this.snowballPlayers.add(shooter);
-        //TODO on cancel give back snowball
+        this.snowballPlayers.put(e.getEntity().getUniqueId(), ((Player) e.getEntity().getShooter()).getPlayer());
     }
+
 
     @EventHandler
     public void onPlayerHitBySnowball(EntityDamageByEntityEvent e) {
@@ -119,19 +122,35 @@ public class SwitcherBall extends AdminItem {
             return;
         }
         final Player shooter = (Player) snowball.getShooter();
-        if (!this.snowballPlayers.contains(shooter)) {
+        if (!this.snowballPlayers.containsKey(snowball.getUniqueId())) {
             return;
         }
-        if (shooter == hit) {
+
+        if (this.snowballPlayers.get(snowball.getUniqueId()) != shooter) {
             return;
         }
-        this.snowballPlayers.remove(shooter);
+
+        this.snowballPlayers.remove(snowball.getUniqueId());
         final Location loc = shooter.getLocation();
         shooter.teleport(hit);
         hit.teleport(loc);
         shooter.sendMessage(CC.translate(Language.SWITCHERED.getMessage().replace("%shot%", hit.getName())));
         hit.sendMessage(CC.translate(Language.SWITCHERED_BY_PLAYER.getMessage().replace("%player%", shooter.getName())));
-        CooldownUtils.registerCooldown(shooter, new AbilityCooldown("switcherBall", cooldown));
+        CooldownUtils.registerCooldown(shooter, new AbilityCooldown(getCooldownID(), cooldown));
+
+    }
+
+    @EventHandler
+    public void onHit(ProjectileHitEvent event) {
+        if (event.getEntity() instanceof Snowball) {
+            if (snowballPlayers.containsKey(event.getEntity().getUniqueId())) {
+                Player shooter = snowballPlayers.get(event.getEntity().getUniqueId());
+                Language.SWITCHER_HIT_NONE.send(shooter);
+                shooter.setItemInHand(AdminItemsPlugin.getInstance().getAdminItemRegister().getAdminItemFromID("SwitcherBall").getItem());
+                snowballPlayers.remove(event.getEntity().getUniqueId());
+            }
+        }
+
 
     }
 

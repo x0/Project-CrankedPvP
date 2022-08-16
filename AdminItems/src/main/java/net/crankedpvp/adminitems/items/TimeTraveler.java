@@ -21,7 +21,6 @@ import org.bukkit.event.player.PlayerInteractEvent;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
 
 public class TimeTraveler extends AdminItem implements Interactable {
 
@@ -77,40 +76,30 @@ public class TimeTraveler extends AdminItem implements Interactable {
         return Material.WATCH;
     }
 
+    @Override
+    public String getCooldownID() {
+        return "timeTraveler";
+    }
+
 
     @EventHandler
     public void onPlayerInteractWithAdminItem(PlayerInteractEvent event) {
         if (!CrankedAdminItemsAPI.isAdminItem(event.getItem())) return;
-        if (CrankedAdminItemsAPI.getAdminItemFromItem(event.getItem()) != AdminItemsPlugin.getInstance().getAdminItemRegister().getAdminItemFromID("TimeTraveler")) return;
-        if (event.getItem().getAmount() != 1) {
-            Language.USE_STACKED_ADMIN_ITEM.send(event.getPlayer());
-            event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.VILLAGER_NO, 10f, 1.1f);
+
+        if (!CrankedAdminItemsAPI.canUseAdminItem(event.getPlayer(), event.getItem(), getCooldownID(), this)) {
             return;
         }
-        if (procOnClickAbility(event.getPlayer())) {
-            int uses = CrankedAdminItemsAPI.getUsesFromFromItem(event.getItem());
-            if (uses != -1) {
-                if (uses - 1 == 0) {
-                    event.getPlayer().setItemInHand(null);
-                } else {
-                    event.getPlayer().setItemInHand(CrankedAdminItemsAPI.decreaseUsesFromFromItem(event.getItem()));
-                }
-            }
-        } else {
-            event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.VILLAGER_NO, 10f, 1.1f);
-        }
+
+        procOnClickAbility(event.getPlayer());
+
     }
 
 
-    public boolean procOnClickAbility(Player player) {
-        if (CooldownUtils.isCooldownActive(player, "timeTraveler")) {
-            player.sendMessage(CC.translate(Language.ADMIN_ITEM_ABILITY_COOLDOWN.getMessage().replace("%time%", CooldownUtils.getFormattedCooldown(player, "timeTraveler"))));
-            return false;
-        }
+    public void procOnClickAbility(Player player) {
 
-        final Location spawnLocation = player.getLocation();
-        CooldownUtils.registerCooldown(player, new AbilityCooldown("timeTraveler", cooldown));
-        Hologram hologram = HologramsAPI.createHologram(AdminItemsPlugin.getInstance(), spawnLocation.clone().add(0,0.5,0));
+        final Location spawnLocation = player.getEyeLocation();
+        CooldownUtils.registerCooldown(player, new AbilityCooldown(getCooldownID(), cooldown));
+        Hologram hologram = HologramsAPI.createHologram(AdminItemsPlugin.getInstance(), spawnLocation.clone());
         hologram.appendTextLine(CC.translate("&d&l✰ &5&lTime Travelling &d&l✰"));
         hologram.appendTextLine(CC.translate("&d&l * &fTime: &d" + 0 + "s &fleft"));
         hologram.appendTextLine(CC.translate("&d&l * &fTraveler: &d" + player.getName()));
@@ -121,8 +110,6 @@ public class TimeTraveler extends AdminItem implements Interactable {
 
         abilityManager.getTimeTravellers().put(player.getUniqueId(), timeTravelerTask);
 
-
-        return true;
 
     }
 
