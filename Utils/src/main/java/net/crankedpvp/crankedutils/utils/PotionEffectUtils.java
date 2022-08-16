@@ -57,6 +57,21 @@ public final class PotionEffectUtils {
         }
     }
 
+    public static void addPotionEffectToPlayer(Player player, PotionEffectType effectType, int level) {
+        final int effectLevel = PotionEffectUtils.getPlayerEffectLevel(player, effectType);
+        if (effectLevel == -1) {
+            player.addPotionEffect(new PotionEffect(effectType, Integer.MAX_VALUE, level - 1), true);
+        } else {
+            player.removePotionEffect(effectType);
+            player.addPotionEffect(new PotionEffect(effectType, Integer.MAX_VALUE, level-1, true));
+            Bukkit.getScheduler().runTaskLater(CrankedUtils.getInstance(), ()-> player.addPotionEffect(new PotionEffect(effectType, Integer.MAX_VALUE, effectLevel), true),Integer.MAX_VALUE);
+        }
+    }
+
+    public static void removePotionEffectFromPlayer(Player player, PotionEffectType effectType) {
+        player.removePotionEffect(effectType);
+    }
+
     public static void addPotionEffectOnTopOfPotionFromPlayer(Player player, PotionEffectType effectType, int level) {
         int effectLevel = PotionEffectUtils.getPlayerEffectLevel(player, effectType);
 
