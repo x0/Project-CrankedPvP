@@ -10,6 +10,7 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.gambling.data.GambleUser;
 import net.crankedpvp.gambling.mines.enums.DifficultyType;
+import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -59,9 +60,9 @@ public class MinesGameInventory {
                 "&7This tile was safe!").setGlowing();
 
 
+        double chance = amountOfMines / (45 - (currentCashout * 2.5));
         for(int i = 0; i < 45; i++) {
             this.mineInventory.addItem(new GuiItem(unknownBuilder.colorize().build(), event -> {
-                double chance = amountOfMines / 45;
                 if(Math.random() < chance) {
                     setHasLost(true);
                     this.gambleUser.addMinesLoss(bet);
