@@ -4,26 +4,36 @@ import net.crankedpvp.loottable.data.LootTable;
 import net.crankedpvp.loottable.data.LootTableManager;
 import net.crankedpvp.loottable.struct.LootRarity;
 import net.crankedpvp.loottable.struct.LootTableType;
+import org.bukkit.Bukkit;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class LootTableAPI {
 
-    public static ItemStack giveRandomLootItem(LootTableType lootTableType) {
+    private static LootTableManager lootTableManager = LootTablePlugin.getInstance().getLootTableManager();
+
+    public static ItemStack getRandomLootItem(LootTableType lootTableType) {
         int chance = ThreadLocalRandom.current().nextInt(100);
-
         LootTable lootTable = LootTablePlugin.getInstance().getLootTableManager().getLootTable(lootTableType);
-        Map<LootRarity, List<ItemStack>> lootRarityMap = lootTable.getLootRarityMap();
-
-        for(LootRarity lootRarity : LootRarity.values()) {
-            if(chance < lootRarity.getChance()) {
-                return lootRarityMap.get(lootRarity).get(ThreadLocalRandom.current().nextInt(0, lootTable.getLootRarityMap().get(lootRarity).size()));
+        for(LootRarity lootRarity : LootRarity.getReversed()) {
+            if(chance <= lootRarity.getChance()) {
+                Random rand = new Random();
+                return lootTable.getLootRarityMap().get(lootRarity).get(rand.nextInt(lootTable.getLootRarityMap().get(lootRarity).size()));
             }
         }
-        return null;
+        return lootTable.getLootRarityMap().get(LootRarity.COMMON).get(ThreadLocalRandom.current().nextInt(0, lootTable.getLootRarityMap().get(LootRarity.COMMON).size()));
     }
+
+    public static List<ItemStack> getAllLootFromLootTable(LootTableType type) {
+        List<ItemStack> items = new ArrayList<>();
+        for (List<ItemStack> itemStackList : lootTableManager.getLootTable(type).getLootRarityMap().values()) {
+            items.addAll(itemStackList);
+        }
+        return items;
+
+    }
+
+
 }

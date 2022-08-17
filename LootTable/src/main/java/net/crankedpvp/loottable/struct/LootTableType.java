@@ -19,7 +19,7 @@ public enum LootTableType {
     ;
 
     public String getFancy() {
-        return StringUtils.getProperCase(this.name());
+        return StringUtils.getProperCase(this.name()).replace("_", " ");
     }
     private final Material material;
     private final ChatColor color;

@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedutils.utils.items;
 
+import org.apache.commons.lang.StringUtils;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
@@ -9,6 +10,9 @@ public final class ItemUtils {
 
     }
 
+    public static String getDisplayName(ItemStack is) {
+        return is.hasItemMeta() && is.getItemMeta().hasDisplayName() ? is.getItemMeta().getDisplayName() : StringUtils.capitaliseAllWords(is.getType().name().toLowerCase().replace("_", " "));
+    }
     public static boolean isBoots(ItemStack itemStack) {
         return (!isAirOrNull(itemStack) && (itemStack.getType().name().contains("_BOOTS")));
     }

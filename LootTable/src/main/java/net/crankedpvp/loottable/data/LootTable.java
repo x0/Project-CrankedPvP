@@ -26,9 +26,13 @@ public class LootTable implements KeyToSave {
     }
 
     public void addItem(LootRarity lootRarity, ItemStack item) {
-
         lootRarityMap.get(lootRarity).add(item);
     }
+
+    public void removeItem(LootRarity lootRarity, ItemStack item) {
+        lootRarityMap.get(lootRarity).remove(item);
+    }
+
 
     @Override
     public String getKey() {
