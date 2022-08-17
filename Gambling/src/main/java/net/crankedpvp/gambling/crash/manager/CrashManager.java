@@ -29,8 +29,8 @@ public class CrashManager {
     @Getter @Setter
     private double finalCrashX;
 
-    @Getter
-    private final List<Player> playersWithCrashInventoryGUIOpen = new ArrayList<>();
+    @Getter @Setter
+    private List<Player> playersWithCrashInventoryGUIOpen = new ArrayList<>();
 
     @Getter
     private final Map<Player, Double> bets = new HashMap<>();
@@ -78,7 +78,7 @@ public class CrashManager {
             return;
         }
 
-        if(ThreadLocalRandom.current().nextInt(100) > 60) {
+        if(ThreadLocalRandom.current().nextInt(100) > 50) {
             this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(4, 6));
             return;
         }
@@ -93,7 +93,7 @@ public class CrashManager {
             return;
         }
 
-        if(ThreadLocalRandom.current().nextInt(100) > 5) {
+        if(ThreadLocalRandom.current().nextInt(100) > 10) {
             this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(101, 350) + Math.random());
             return;
         }

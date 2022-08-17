@@ -37,6 +37,11 @@ public class CrashCommand extends CommandBase {
     @Alias({"payout", "autopayout", "setautopayout"})
     public void setAutoPayoutCommand(CommandSender commandSender, Double autoPayout) {
         Player player = (Player) commandSender;
+        if(autoPayout < 1) {
+            player.sendMessage(CC.translate("&cYou cannot set your auto payout below 1x"));
+            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            return;
+        }
         plugin.getGambleManager().getGambleUser(player.getUniqueId()).setCrashAutoPayout(autoPayout);
         player.sendMessage(CC.translate("&6Crash &8| &7Your new auto payout is: " + autoPayout));
         player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);

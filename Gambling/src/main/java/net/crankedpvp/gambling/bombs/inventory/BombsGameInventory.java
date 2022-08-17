@@ -3,6 +3,7 @@ package net.crankedpvp.gambling.bombs.inventory;
 import dev.triumphteam.gui.components.GuiType;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
+import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.crankedutils.utils.TitleUtils;
@@ -21,9 +22,12 @@ public class BombsGameInventory {
 
     private GambleUser gambleUser;
 
-    private Gui mineInventory;
+    @Setter
+    private boolean hasLost = false;
+
+    private Gui bombInventory;
     public Gui getUI() {
-        return this.mineInventory;
+        return this.bombInventory;
     }
 
 
@@ -34,7 +38,13 @@ public class BombsGameInventory {
         this.gambleUser = GamblingPlugin.getInstance().getGambleManager().getGambleUser(player.getUniqueId());
 
 
-        this.mineInventory = new Gui(GuiType.CHEST, difficultyType.name());
+        this.bombInventory = new Gui(GuiType.CHEST, difficultyType.name());
+        this.bombInventory.setCloseGuiAction(inventoryCloseEvent -> {
+            if(!hasLost) {
+                EconomyUtils.depositBalance(player, bet);
+                player.sendMessage(CC.translate("&aYour money has been returned to you as you closed the GUI"));
+            }
+        });
 
         switch(difficultyType) {
             case EASY:
@@ -48,21 +58,23 @@ public class BombsGameInventory {
                 break;
         }
 
-        this.mineInventory.setDefaultClickAction(event -> event.setCancelled(true));
+        this.bombInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
     }
 
     private void openEasyMinesGame(Player player, double bet) {
-        this.mineInventory = new Gui(GuiType.DISPENSER, "Easy Bomb Game");
+        this.bombInventory = new Gui(GuiType.DISPENSER, "Easy Bomb Game");
         ItemBuilder unknownBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&l???");
         for(int i = 0; i < 9; i++) {
-            this.mineInventory.setItem(i, new GuiItem(unknownBuilder.colorize().build(), event -> {
+            this.bombInventory.setItem(i, new GuiItem(unknownBuilder.colorize().build(), event -> {
                 if(Math.random() >= 0.44) {
+                    setHasLost(true);
                     this.gambleUser.addBombsLoss(bet);
                     player.closeInventory();
                     player.playSound(player.getLocation(), Sound.EXPLODE, 5.0F, 2.0F);
                     TitleUtils.sendTitle(player, CC.translate("&c&lBOOM!"), CC.translate("&7You clicked a bomb!"), 1, 3, 1);
                 } else {
+                    setHasLost(true);
                     this.gambleUser.addBombsWin(bet*2);
                     player.closeInventory();
                     player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
@@ -74,17 +86,19 @@ public class BombsGameInventory {
     }
 
     private void openMediumMinesGame(Player player, double bet) {
-        this.mineInventory = new Gui(6, "Medium Bomb Game");
-        this.mineInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
+        this.bombInventory = new Gui(6, "Medium Bomb Game");
+        this.bombInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
         ItemBuilder unknownBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&l???");
         for(int i = 0; i < 28; i++) {
-            this.mineInventory.addItem(new GuiItem(unknownBuilder.colorize().build(), event -> {
+            this.bombInventory.addItem(new GuiItem(unknownBuilder.colorize().build(), event -> {
                 if(Math.random() >= 0.29) {
+                    setHasLost(true);
                     this.gambleUser.addBombsLoss(bet);
                     player.closeInventory();
                     player.playSound(player.getLocation(), Sound.EXPLODE, 5.0F, 2.0F);
                     TitleUtils.sendTitle(player, CC.translate("&c&lBOOM!"), CC.translate("&7You clicked a bomb!"), 1, 3, 1);
                 } else {
+                    setHasLost(true);
                     this.gambleUser.addBombsWin(bet*3);
                     player.closeInventory();
                     player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
@@ -96,16 +110,18 @@ public class BombsGameInventory {
     }
 
     private void openHardMinesGame(Player player, double bet) {
-        this.mineInventory = new Gui(6, "Medium Bomb Game");
+        this.bombInventory = new Gui(6, "Medium Bomb Game");
         ItemBuilder unknownBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&l???");
         for(int i = 0; i < 54; i++) {
-            this.mineInventory.addItem(new GuiItem(unknownBuilder.colorize().build(), event -> {
+            this.bombInventory.addItem(new GuiItem(unknownBuilder.colorize().build(), event -> {
                 if(Math.random() >= 0.15) {
+                    setHasLost(true);
                     this.gambleUser.addBombsLoss(bet);
                     player.closeInventory();
                     player.playSound(player.getLocation(), Sound.EXPLODE, 5.0F, 2.0F);
                     TitleUtils.sendTitle(player, CC.translate("&c&lBOOM!"), CC.translate("&7You clicked a bomb!"), 1, 3, 1);
                 } else {
+                    setHasLost(true);
                     this.gambleUser.addBombsWin(bet*5);
                     player.closeInventory();
                     player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);

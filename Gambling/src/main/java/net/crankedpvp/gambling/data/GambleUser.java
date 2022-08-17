@@ -46,6 +46,7 @@ public class GambleUser implements KeyToSave {
     private double crashWinnings;
     private double crashLosings;
     private double crashAutoPayout;
+    private boolean crashSound;
 
     //private CrashGraph crashGraph;
 
@@ -78,6 +79,7 @@ public class GambleUser implements KeyToSave {
         this.crashLosings = 0;
         this.crashLosses = 0;
         this.crashAutoPayout = 2;
+        this.crashSound = true;
 
         this.rouletteWins = 0;
         this.rouletteWinnings = 0;

@@ -11,6 +11,7 @@ import org.apache.commons.lang.StringUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -42,6 +43,7 @@ public class CrashListener implements Listener {
         if(!Objects.equals(event.getInventory().getTitle(), "Cranked Crash")) return;
         if(event.getSlot() != 49) return;
 
+        if(!crashManager.isActive()) return;
         Player player = (Player) event.getWhoClicked();
         if(!crashManager.hasBetted(player)) return;
         double amount = Double.parseDouble(StringUtils.chop(ChatColor.stripColor(event.getCurrentItem().getItemMeta().getDisplayName()).split("Cashout: ")[1]));
@@ -51,6 +53,7 @@ public class CrashListener implements Listener {
             crashManager.getBets().remove(player);
             EconomyUtils.depositBalance(player, cashedOutAmount);
             player.sendMessage(CC.translate("&6Crash &8| &eYou have cashed out for &a$" + moneyFormat.format(cashedOutAmount)));
+            player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 3.0F, 3.0F);
             crashManager.getCashedAt().put(player, new Pair<>(amount, moneyBetted));
 
             List<String> lore = new ArrayList<>();
@@ -62,18 +65,16 @@ public class CrashListener implements Listener {
             itemBuilder.setLore(lore);
             itemBuilder.setGlowing();
 
-            crashManager.getPlayersWithCrashInventoryGUIOpen().forEach(loopPlayer -> {
-                if(CrashAPI.playerHasCrashGUIOpen(loopPlayer)) {
-                    Inventory inventory = loopPlayer.getOpenInventory().getTopInventory();
-                    for(int i = 0; i < 50; i++) {
-                        if(inventory.getItem(i) == null || inventory.getItem(i).getType() == Material.AIR) continue;
-                        String toLookIn = ChatColor.stripColor(inventory.getItem(i).getItemMeta().getDisplayName());
-                        if(!toLookIn.contains(":")) continue;
-                        toLookIn = toLookIn.split(": ")[1];
-                        if(Objects.equals(toLookIn, player.getName())) {
-                            inventory.setItem(i, itemBuilder.colorize().build());
-                            loopPlayer.updateInventory();
-                        }
+            CrashAPI.getFixedCrashOpenInventoryList().forEach(loopPlayer -> {
+                Inventory inventory = loopPlayer.getOpenInventory().getTopInventory();
+                for(int i = 0; i < 50; i++) {
+                    if(inventory.getItem(i) == null || inventory.getItem(i).getType() == Material.AIR) continue;
+                    String toLookIn = ChatColor.stripColor(inventory.getItem(i).getItemMeta().getDisplayName());
+                    if(!toLookIn.contains(":")) continue;
+                    toLookIn = toLookIn.split(": ")[1];
+                    if(Objects.equals(toLookIn, player.getName())) {
+                        inventory.setItem(i, itemBuilder.colorize().build());
+                        loopPlayer.updateInventory();
                     }
                 }
             });

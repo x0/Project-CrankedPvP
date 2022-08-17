@@ -15,16 +15,37 @@ import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
 import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class CrashAPI {
 
     private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###");
 
+    public static List<Player> getFixedCrashOpenInventoryList() {
+        CrashManager crashManager = GamblingPlugin.getInstance().getCrashManager();
+        List<Player> players = new ArrayList<>();
+        crashManager.getPlayersWithCrashInventoryGUIOpen().forEach(player -> {
+            if(playerHasCrashGUIOpen(player)) players.add(player);
+        });
+        List<Player> finals = players.stream().distinct().collect(Collectors.toList());
+        crashManager.setPlayersWithCrashInventoryGUIOpen(finals);
+        return finals;
+    }
+
     public static boolean playerHasCrashGUIOpen(Player player) {
         CrashManager crashManager = GamblingPlugin.getInstance().getCrashManager();
-        return crashManager.getPlayersWithCrashInventoryGUIOpen().contains(player) && player.getOpenInventory().getTopInventory().getTitle().contains("Crash");
+        if(crashManager.getPlayersWithCrashInventoryGUIOpen().contains(player)) {
+            if(!player.getOpenInventory().getTopInventory().getTitle().contains("Crash")) {
+                crashManager.getPlayersWithCrashInventoryGUIOpen().remove(player);
+                return false;
+            }
+            return true;
+        }
+        return false;
     }
 
     public static CrashPlayer getPlayerFromCrashGame(OfflinePlayer player, CrashGame crashGame) {
@@ -57,6 +78,12 @@ public class CrashAPI {
 
     public static void tryBet(Player player, double bet) {
 
+        if(bet < 100) {
+            player.sendMessage(CC.translate("&cYou cannot bet less than $100"));
+            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            return;
+        }
+
         GamblingPlugin plugin = GamblingPlugin.getInstance();
         if(plugin.getCrashManager().hasBetted(player) || plugin.getCrashManager().getWaitingToJoinCrash().containsKey(player)) {
             player.sendMessage(CC.translate("&cYou have already betted for that round"));
@@ -84,11 +111,22 @@ public class CrashAPI {
         player.sendMessage(CC.translate("&aYou have joined the crash game with $" + moneyFormat.format(bet)));
         player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
 
-        plugin.getCrashManager().getPlayersWithCrashInventoryGUIOpen().forEach(player1 -> {
-            if(CrashAPI.playerHasCrashGUIOpen(player)) updateInventoryWithNewPlayer(player1, player, bet);
-        });
         CrashInventory crashInventory = new CrashInventory(player);
         crashInventory.getUI().open(player);
+
+        List<Player> playersWithCrashGUIOpen = new ArrayList<>();
+        crashManager.getBets().keySet().forEach(bettedPlayer -> {
+            if(CrashAPI.playerHasCrashGUIOpen(bettedPlayer)) playersWithCrashGUIOpen.add(bettedPlayer);
+        });
+
+        playersWithCrashGUIOpen.remove(player);
+
+        plugin.getServer().getScheduler().runTaskLater(plugin, () -> playersWithCrashGUIOpen.forEach(loopPlayer -> {
+            if(CrashAPI.playerHasCrashGUIOpen(loopPlayer)) updateInventoryWithNewPlayer(loopPlayer, player, bet);
+        }), 1L);
+
+
+
     }
 
     private static void updateInventoryWithNewPlayer(Player updateFor, Player toUpdateWith, double bet) {
