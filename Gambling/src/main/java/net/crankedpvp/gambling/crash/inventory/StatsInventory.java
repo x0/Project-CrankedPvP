@@ -78,7 +78,7 @@ public class StatsInventory {
 
         this.statsMenu.setItem(4, new GuiItem(info));
         CrashManager crashManager = GamblingPlugin.getInstance().getCrashManager();
-        if(crashManager.getPlayerCrashGraphMap().containsKey(player.getUniqueId()) && !crashManager.getPlayerCrashGraphMap().get(player.getUniqueId()).getCrashGames().isEmpty()) {
+        if(crashManager.getPlayerCrashGraphMap().containsKey(statsOf.getUniqueId()) && !crashManager.getPlayerCrashGraphMap().get(statsOf.getUniqueId()).getCrashGames().isEmpty()) {
             crashManager.getPlayerCrashGraphMap().get(statsOf.getUniqueId()).getCrashGames().forEach(crashGame -> {
                 ItemStack itemStack;
                 List<String> lore = new ArrayList<>();

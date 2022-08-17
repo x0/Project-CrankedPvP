@@ -2,6 +2,7 @@ package net.crankedpvp.gambling.mines.inventory;
 
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
+import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.crankedutils.utils.TitleUtils;
@@ -26,6 +27,9 @@ public class MinesGameInventory {
 
     private final GambleUser gambleUser;
 
+    @Setter
+    private boolean hasLost = false;
+
     private int currentCashout = 0;
 
     private final Gui mineInventory;
@@ -41,6 +45,12 @@ public class MinesGameInventory {
         this.mineInventory = new Gui(6, "Mine Game: " + difficultyType.name());
         this.mineInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.mineInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
+        this.mineInventory.setCloseGuiAction(inventoryCloseEvent -> {
+            if(!hasLost) {
+                EconomyUtils.depositBalance(player, bet);
+                player.sendMessage(CC.translate("&aYour money has been returned to you as you closed the GUI"));
+            }
+        });
 
         double amountOfMines = difficultyType.getMines();
 
@@ -53,10 +63,12 @@ public class MinesGameInventory {
             this.mineInventory.addItem(new GuiItem(unknownBuilder.colorize().build(), event -> {
                 double chance = amountOfMines / 45;
                 if(Math.random() < chance) {
+                    setHasLost(true);
                     this.gambleUser.addMinesLoss(bet);
                     player.closeInventory();
                     player.playSound(player.getLocation(), Sound.EXPLODE, 5.0F, 2.0F);
                     TitleUtils.sendTitle(player, CC.translate("&c&lBOOM!"), CC.translate("&7You clicked a mine!"), 1, 3, 1);
+                    setHasLost(true);
                 } else {
                     currentCashout++;
                     event.setCurrentItem(safeBuilder.colorize().build());
@@ -78,12 +90,13 @@ public class MinesGameInventory {
         middleButton.setLore(lore);
         middleButton.setGlowing();
         this.mineInventory.updateItem(1, 5, new GuiItem(middleButton.colorize().build(), event -> {
+            setHasLost(true);
             double moneyGain = bet * difficultyType.getMultiplier()[currentCashout];
             EconomyUtils.depositBalance(player, moneyGain);
             this.gambleUser.addMinesWin(moneyGain);
             player.closeInventory();
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 5.0F, 2.0F);
-            TitleUtils.sendTitle(player, CC.translate("&a&lCASHOUT"), CC.translate("&7You cashed out for " + moneyFormat.format(moneyGain)), 1, 3, 1);
+            TitleUtils.sendTitle(player, CC.translate("&a&lCASHOUT"), CC.translate("&7You cashed out for $" + moneyFormat.format(moneyGain)), 1, 3, 1);
         }));
         player.updateInventory();
     }

@@ -7,7 +7,7 @@ import java.io.Serializable;
 import java.util.UUID;
 
 @Getter @AllArgsConstructor
-public class CrashPlayer implements Serializable {
+public class CrashPlayer {
     private UUID playerUUID;
     private Double money;
     private Double cashout;

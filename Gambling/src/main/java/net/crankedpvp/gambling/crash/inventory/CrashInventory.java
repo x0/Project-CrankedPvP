@@ -8,13 +8,17 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.gambling.crash.CrashAPI;
 import net.crankedpvp.gambling.crash.manager.CrashManager;
+import net.crankedpvp.gambling.data.GambleUser;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CrashInventory {
 
@@ -31,82 +35,48 @@ public class CrashInventory {
         return this.crashInventory;
     }
 
-
     public CrashInventory(Player player) {
         crashManager.getPlayersWithCrashInventoryGUIOpen().add(player);
         this.crashInventory = new Gui(6, "Cranked Crash");
         this.crashInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.crashInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
         this.crashInventory.setCloseGuiAction(inventoryCloseEvent -> crashManager.getPlayersWithCrashInventoryGUIOpen().remove(player));
-        ItemStack info = new ItemBuilder(Material.BOOK_AND_QUILL,
-                "&cCrash Gambling",
-                "&7Crash is a gambling game where",
-                "&7a crash &cmultiplier &7quickly &fincreases",
-                "&7starting at &c1.00x. &7The multiplier (if you cash",
-                "&7out), determines how much &aprofit &7you make!",
-                "",
-                "&cBe careful, &7the game can &cend &7at any time,",
-                "&7and if you haven't &fcashed out &7by then",
-                "&7you get &cnothing.",
-                "",
-                "&fUse &c/crash <amount> &fto enter the game"
-        ).colorize().build();
 
-        ItemBuilder itemBuilder = new ItemBuilder(Material.REDSTONE,
-                "&cLast 10 Crashes");
-        itemBuilder.addLoreLine("&7The most recent crash is at the top");
-
-        for (int crashNumber = this.crashManager.getRecentCrashes().size(); crashNumber > 1; crashNumber--) {
-            double crash = this.crashManager.getRecentCrashes().get(crashNumber-1);
-            String line = crash > 1.98 ? "&fCrash #" + (crashNumber-1) + ": &a" + decimalFormat.format(crash) + "x" : "&fCrash #" + (crashNumber-1) + ": &c" + decimalFormat.format(crash) + "x";
-            itemBuilder.addLoreLine(line);
-        }
-
-        this.crashInventory.setItem(3, 9, new GuiItem(itemBuilder.colorize().build()));
-
-
-        ItemStack stats = new ItemBuilder(Material.SIGN,
-                "&cCrash Statistics",
-                "&7Click to view stats").colorize().build();
-        this.crashInventory.setItem(3, 1, new GuiItem(stats, event -> {
-            player.closeInventory();
-            crashManager.getPlayersWithCrashInventoryGUIOpen().remove(player);
-            StatsInventory statsInventory = new StatsInventory(player, player);
-            statsInventory.getUI().open(player);
-        }));
-
-        String lastBet = crashManager.getLastBets().containsKey(player) ? "&a$" + moneyFormat.format(crashManager.getLastBets().get(player)) : "&cNot Entered";
-        ItemBuilder reenterBuilder = new ItemBuilder(Material.MINECART, "&c&lRe Enter Bet",
-                "&fLast Bet: " + lastBet,
-                "&fBalance: &a$" + moneyFormat.format(EconomyUtils.getBalance(player)));
-
-
-        ItemBuilder autoCashOut = new ItemBuilder(Material.GOLD_INGOT, "&c&lAuto Cash Out",
-                "&7The value set here will be the",
-                "&7multiplier that is automatically cashed",
-                "&7out at when you join the crash game",
-                "",
-                "&fAuto Payout: &c" + plugin.getGambleManager().getGambleUser(player.getUniqueId()).getCrashAutoPayout() + "x");
-
-        this.crashInventory.updateItem(1, 5, new GuiItem(info));
-        this.crashInventory.updateItem(6, 1, new GuiItem(autoCashOut.colorize().build()));
-        this.crashInventory.updateItem(6, 9, new GuiItem(reenterBuilder.colorize().setGlowing().build(), event -> {
-            if(crashManager.getLastBets().containsKey(player)) CrashAPI.tryBet(player, crashManager.getLastBets().get(player));
-        }));
+        addLast10CrashesToGui();
+        addStatsToGui(player);
+        addInfoToGui();
+        addAutoCashOutToGui(player);
+        addReEnterBetToGui(player);
+        addSoundToggleToGui(player);
 
         updateCrashStar(this.crashManager.getCurrentCrashX());
 
-        this.crashManager.getBets().forEach(this::updateInventoryWithNewPlayer);
+        addPlayersToInventory();
 
     }
 
-    private void updateInventoryWithNewPlayer(Player toUpdateWith, double bet) {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.SKULL_ITEM, 1, (short) 3,
-                "&fPlayer: &a" + toUpdateWith.getName(),
-                "&fBet: &a$" + moneyFormat.format(bet)).setSkullOwner(toUpdateWith.getName());
-        this.crashInventory.addItem(new GuiItem(itemBuilder.colorize().build()));
+    private void addPlayersToInventory() {
+        this.crashManager.getBets().forEach((player, bet) -> {
+            ItemBuilder itemBuilder = new ItemBuilder(Material.SKULL_ITEM, 1, (short) 3,
+                    "&fPlayer: &a" + player.getName(),
+                    "&fBet: &a$" + moneyFormat.format(bet)).setSkullOwner(player.getName());
+            this.crashInventory.addItem(new GuiItem(itemBuilder.colorize().build()));
+        });
 
+        this.crashManager.getCashedAt().forEach((player, pair) -> {
+            List<String> lore = new ArrayList<>();
+            lore.add("&fBet: &a$" + moneyFormat.format(pair.getRight()));
+            lore.add("&fCashed Out: &a" + decimalFormat.format(pair.getLeft()) + "x");
+            lore.add("&fCashed Amount: &a$" + moneyFormat.format(pair.getLeft() * pair.getRight()));
+            ItemBuilder cashedOutBuilder = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, (short) 5,
+                    "&fPlayer: &a" + player.getName());
+            cashedOutBuilder.setLore(lore);
+            cashedOutBuilder.setGlowing();
+
+            this.crashInventory.addItem(new GuiItem(cashedOutBuilder.colorize().build()));
+        });
     }
+
 
     public void updateCrashStar(double newCrashAmount) {
         if(!crashManager.isActive()) {
@@ -139,5 +109,105 @@ public class CrashInventory {
         return item;
     }
 
+    private void addInfoToGui() {
+        ItemStack info = new ItemBuilder(Material.BOOK_AND_QUILL,
+                "&cCrash Gambling",
+                "&7Crash is a gambling game where",
+                "&7a crash &cmultiplier &7quickly &fincreases",
+                "&7starting at &c1.00x. &7The multiplier (if you cash",
+                "&7out), determines how much &aprofit &7you make!",
+                "",
+                "&cBe careful, &7the game can &cend &7at any time,",
+                "&7and if you haven't &fcashed out &7by then",
+                "&7you get &cnothing.",
+                "",
+                "&fUse &c/crash <amount> &fto enter the game"
+        ).colorize().build();
+
+        this.crashInventory.updateItem(1, 5, new GuiItem(info));
+    }
+
+    private void addLast10CrashesToGui() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.REDSTONE,
+                "&cLast 10 Crashes");
+        itemBuilder.addLoreLine("&7The most recent crash is at the top");
+
+        for (int crashNumber = this.crashManager.getRecentCrashes().size(); crashNumber > 1; crashNumber--) {
+            double crash = this.crashManager.getRecentCrashes().get(crashNumber-1);
+            String line = crash > 1.98 ? "&fCrash #" + (crashNumber-1) + ": &a" + decimalFormat.format(crash) + "x" : "&fCrash #" + (crashNumber-1) + ": &c" + decimalFormat.format(crash) + "x";
+            itemBuilder.addLoreLine(line);
+        }
+
+        this.crashInventory.setItem(3, 9, new GuiItem(itemBuilder.colorize().build()));
+    }
+
+    private void addStatsToGui(Player player) {
+        ItemStack stats = new ItemBuilder(Material.SIGN,
+                "&cCrash Statistics",
+                "&7Click to view stats").colorize().build();
+        this.crashInventory.setItem(3, 1, new GuiItem(stats, event -> {
+            player.closeInventory();
+            crashManager.getPlayersWithCrashInventoryGUIOpen().remove(player);
+            StatsInventory statsInventory = new StatsInventory(player, player);
+            statsInventory.getUI().open(player);
+        }));
+    }
+
+    private void addReEnterBetToGui(Player player) {
+        String lastBet = crashManager.getLastBets().containsKey(player) ? "&a$" + moneyFormat.format(crashManager.getLastBets().get(player)) : "&cNot Entered";
+        ItemBuilder reenterBuilder = new ItemBuilder(Material.MINECART, "&c&lRe Enter Bet",
+                "&fLast Bet: " + lastBet,
+                "&fBalance: &a$" + moneyFormat.format(EconomyUtils.getBalance(player)));
+        this.crashInventory.updateItem(6, 9, new GuiItem(reenterBuilder.colorize().setGlowing().build(), event -> {
+            if(crashManager.getLastBets().containsKey(player)) CrashAPI.tryBet(player, crashManager.getLastBets().get(player));
+        }));
+
+    }
+
+    private void addAutoCashOutToGui(Player player) {
+        GambleUser gambleUser = plugin.getGambleManager().getGambleUser(player.getUniqueId());
+        this.crashInventory.updateItem(6, 1, new GuiItem(buildtest(gambleUser), event -> {
+
+            if(event.isLeftClick())
+                gambleUser.setCrashAutoPayout(gambleUser.getCrashAutoPayout() + 1);
+
+            if(event.isRightClick())
+                gambleUser.setCrashAutoPayout(gambleUser.getCrashAutoPayout() + - 1);
+
+            addAutoCashOutToGui(player);
+
+        }));
+    }
+
+    private ItemStack buildtest(GambleUser gambleUser) {
+        ItemBuilder autoCashOut = new ItemBuilder(Material.GOLD_INGOT, "&c&lAuto Cash Out",
+                "&7The value set here will be the",
+                "&7multiplier that is automatically cashed",
+                "&7out at when you join the crash game",
+                "",
+                "&fAuto Payout: &c" + gambleUser.getCrashAutoPayout() + "x");
+
+        return autoCashOut.colorize().build();
+    }
+
+    private void addSoundToggleToGui(Player player) {
+        GambleUser gambleUser = this.plugin.getGambleManager().getGambleUser(player.getUniqueId());
+        this.crashInventory.updateItem(1, 1, new GuiItem(getSoundToggleItem(gambleUser), event -> {
+            player.playSound(player.getLocation(), Sound.CLICK, 2.0F, 2.0F);
+            gambleUser.setCrashSound(!gambleUser.isCrashSound());
+            this.crashInventory.updateItem(1, 1, getSoundToggleItem(gambleUser));
+        }));
+
+    }
+
+    private ItemStack getSoundToggleItem(GambleUser gambleUser) {
+        boolean hasSound = gambleUser.isCrashSound();
+        String sound = hasSound ? "&a&lON" : "&c&lOFF";
+
+        ItemBuilder soundToggleBuilder = new ItemBuilder(Material.REDSTONE_TORCH_ON, "&dToggle Crash Sounds",
+                "&fToggled: " + sound);
+
+        return soundToggleBuilder.colorize().build();
+    }
 
 }

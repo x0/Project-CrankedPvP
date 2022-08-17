@@ -3,6 +3,7 @@ package net.crankedpvp.gambling.tower.inventory;
 import de.tr7zw.nbtapi.NBTItem;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
+import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.crankedutils.utils.TitleUtils;
@@ -29,6 +30,9 @@ public class TowerGameInventory {
 
     private int currentCashout = 0;
 
+    @Setter
+    private boolean hasLost = false;
+
     private int row = 6;
 
     private final Gui towerGameInventory;
@@ -44,6 +48,12 @@ public class TowerGameInventory {
         this.towerGameInventory = new Gui(6, "Tower Game: " + difficultyType.name());
         this.towerGameInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.towerGameInventory.getFiller().fill(new GuiItem(createFillerItem()));
+        this.towerGameInventory.setCloseGuiAction(inventoryCloseEvent -> {
+            if(!hasLost) {
+                EconomyUtils.depositBalance(player, bet);
+                player.sendMessage(CC.translate("&aYour money has been returned to you as you closed the GUI"));
+            }
+        });
 
         switch(difficultyType) {
             case EASY:
@@ -76,6 +86,7 @@ public class TowerGameInventory {
                             this.towerGameInventory.updateItem(event.getSlot(), new GuiItem(correctItemStack));
                             setCashoutButton(player, bet, DifficultyType.MEDIUM);
                         } else {
+                            setHasLost(true);
                             this.gambleUser.addTowerLoss(bet);
                             player.closeInventory();
                             player.playSound(player.getLocation(), Sound.ITEM_BREAK, 3.0F, 2.0F);
@@ -107,6 +118,7 @@ public class TowerGameInventory {
                             this.towerGameInventory.updateItem(event.getSlot(), new GuiItem(correctItemStack));
                             setCashoutButton(player, bet, DifficultyType.EASY);
                         } else {
+                            setHasLost(true);
                             this.gambleUser.addTowerLoss(bet);
                             player.closeInventory();
                             player.playSound(player.getLocation(), Sound.ITEM_BREAK, 3.0F, 2.0F);
@@ -138,6 +150,7 @@ public class TowerGameInventory {
                             this.towerGameInventory.updateItem(event.getSlot(), new GuiItem(correctItemStack));
                             setCashoutButton(player, bet, DifficultyType.HARD);
                         } else {
+                            setHasLost(true);
                             this.gambleUser.addTowerLoss(bet);
                             player.closeInventory();
                             player.playSound(player.getLocation(), Sound.ITEM_BREAK, 3.0F, 2.0F);
@@ -162,6 +175,7 @@ public class TowerGameInventory {
         cashoutButton.setLore(lore);
         cashoutButton.setGlowing();
         this.towerGameInventory.updateItem(3, 9, new GuiItem(cashoutButton.colorize().build(), event -> {
+            setHasLost(true);
             double moneyGain = bet * difficultyType.getMultiplier()[currentCashout];
             EconomyUtils.depositBalance(player, moneyGain);
             this.gambleUser.addTowerWin(moneyGain);
