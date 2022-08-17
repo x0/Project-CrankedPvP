@@ -24,17 +24,18 @@ public abstract class AdminItem implements Listener {
 
     public abstract List<String> getLore();
 
-    public abstract int getUses();
-
     public abstract ChatColor getColor();
 
     public abstract Material getMaterial();
+
+    public abstract String getCooldownID();
+
 
     public String getID() {
         return this.getName().toLowerCase(Locale.ROOT).replace(" ", "");
     }
 
-    public ItemStack getItem() {
+    public ItemStack getItem(int uses) {
         ItemStack item  = new ItemBuilder(getMaterial()).setName(this.getDisplayName())
                 .addLore(this.getLore())
                 .addLore("")
@@ -42,7 +43,7 @@ public abstract class AdminItem implements Listener {
                 .addLore(this.getPerks())
                 .addLore("")
                 .addLore(this.getColor() + "&l" + "Uses")
-                .addLore("&f" +(this.getUses() == -1? "Unlimited": Integer.toString(this.getUses())))
+                .addLore("&f" +(uses == -1? "Unlimited": Integer.toString(uses)))
                 .colorize()
                 .setGlowing()
                 .build();
@@ -50,7 +51,7 @@ public abstract class AdminItem implements Listener {
         wrapper.setString("cosmicType", "adminItem");
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
         cosmicData.setString("adminItemType", this.getID());
-        cosmicData.setInteger("adminItemUses", this.getUses());
+        cosmicData.setInteger("adminItemUses", uses);
         return wrapper.getItem();
     }
 }

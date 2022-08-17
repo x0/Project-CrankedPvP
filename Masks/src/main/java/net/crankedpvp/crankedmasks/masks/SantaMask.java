@@ -4,6 +4,7 @@ package net.crankedpvp.crankedmasks.masks;
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
@@ -14,12 +15,12 @@ import java.util.List;
 public class SantaMask extends Mask {
     @Override
     public String getName() {
-        return "Santa Mask";
+        return "Santa";
     }
 
     @Override
     public String getDisplayName() {
-        return CC.translate("&cSanta Mask");
+        return CC.translate("&c&lSanta Mask");
     }
 
     @Override
@@ -29,12 +30,15 @@ public class SantaMask extends Mask {
 
     @Override
     public List<String> getPerks() {
-        return Collections.singletonList("&c+2 Max Hearts");
+        return Arrays.asList(
+                "&cAbilities:",
+                "&8 ● &c+2 Max Hearts"
+        );
     }
 
     @Override
     public List<String> getLore() {
-        return Arrays.asList("&7An eerie mask imbued with", "&7Christmas Joy that knows", "&7who is naughty or nice.");
+        return Arrays.asList("&7&oAn eerie mask imbued with", "&7&oChristmas Joy that knows", "&7&owho is naughty or nice.");
     }
 
     @Override

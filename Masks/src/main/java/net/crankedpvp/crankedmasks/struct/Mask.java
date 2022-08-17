@@ -5,6 +5,7 @@ import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import org.bukkit.ChatColor;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
@@ -21,6 +22,7 @@ public abstract class Mask implements Listener {
     public abstract String getDisplayName();
 
     public abstract String getTexture();
+
 
     public abstract List<String> getPerks();
 
@@ -41,7 +43,7 @@ public abstract class Mask implements Listener {
     public ItemStack apply(ItemStack item) {
         short durability = item.getDurability();
         short maxDurability = item.getType().getMaxDurability();
-        item = new ItemBuilder(item).addLore("&7&lATTACHED: " + this.getDisplayName() + " &f(" + String.join(", ", this.getPerks()) + "&f)").colorize().build();
+        item = new ItemBuilder(item).addLore("&7ATTACHED: " + this.getDisplayName()).colorize().build();
 
         NBTItem wrapper = new NBTItem(item);
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
@@ -56,7 +58,7 @@ public abstract class Mask implements Listener {
         item = nbt.getItem();
         List<String> lore = item.getItemMeta().getLore();
         if(lore != null) {
-            lore.removeIf(string -> string.startsWith(CC.translate("&7&lATTACHED:")));
+            lore.removeIf(string -> string.startsWith(CC.translate("&7ATTACHED:")));
             item = new ItemBuilder(item).setLore(lore).build();
         }
 
@@ -66,14 +68,15 @@ public abstract class Mask implements Listener {
     public ItemStack getItem() {
         ItemStack skull = SkullUtils.getSkull(this.getTexture());
         skull = new ItemBuilder(skull).setName(this.getDisplayName())
-                .addLore(this.getPerks())
                 .addLore(this.getLore())
+                .addLore("")
+                .addLore(this.getPerks())
                 .addLore("")
                 .addLore("&7&oAttach this mask to any helmet")
                 .addLore("&7&oto give it a visual override!")
                 .addLore("")
-                .addLore("&7To equip, place this mask on a helmet.")
-                .addLore("&7To remove, right-click helmet while attached.")
+                .addLore("&7To attach, place this mask on a helmet.")
+                .addLore("&7To unattach, right-click helmet while attached.")
                 .colorize()
                 .build();
         NBTItem wrapper = new NBTItem(skull);

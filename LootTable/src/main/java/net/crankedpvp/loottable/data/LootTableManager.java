@@ -1,11 +1,9 @@
-package net.astropvp.loottable.data;
+package net.crankedpvp.loottable.data;
 
-import com.google.gson.Gson;
-import net.astropvp.loottable.LootTablePlugin;
-import net.astropvp.loottable.struct.LootTableType;
+import net.crankedpvp.loottable.LootTablePlugin;
+import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.utils.SaveLoadManager;
-import org.bukkit.plugin.java.JavaPlugin;
 
 public class LootTableManager extends SaveLoadManager<LootTable> {
     public LootTableManager(LootTablePlugin plugin) {

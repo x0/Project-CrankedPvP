@@ -12,7 +12,6 @@ import net.crankedpvp.crankedutils.utils.*;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
-import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.BlockBreakEvent;
@@ -23,7 +22,7 @@ import java.util.*;
 
 public class TrapBlocker extends AdminItem implements Interactable {
 
-    private AdminItemAbilityManager abilityManager = AdminItemsPlugin.getInstance().getAbilityManager();
+    private final AdminItemAbilityManager abilityManager = AdminItemsPlugin.getInstance().getAbilityManager();
 
 
     @ConfigValue()
@@ -65,10 +64,6 @@ public class TrapBlocker extends AdminItem implements Interactable {
         );
     }
 
-    @Override
-    public int getUses() {
-        return 1;
-    }
 
     @Override
     public ChatColor getColor() {
@@ -80,12 +75,17 @@ public class TrapBlocker extends AdminItem implements Interactable {
         return Material.STICK;
     }
 
-    public boolean procOnClickAbility(Player player) {
+    @Override
+    public String getCooldownID() {
+        return "trapBlocker";
+    }
+
+    public void procOnClickAbility(Player player) {
         List<Player> nearbyPlayers = PVPUtils.getNearbyEnemyPlayersExceptPlayer(player, radius);
         List<UUID> trapBlocked = new ArrayList<>();
         for (Player enemy : nearbyPlayers) {
-            if (CooldownUtils.isCooldownActive(enemy, "trapBlocker")) {
-                String cd = CooldownUtils.getFormattedCooldown(enemy, "trapBlocker");
+            if (CooldownUtils.isCooldownActive(enemy, getCooldownID())) {
+                String cd = CooldownUtils.getFormattedCooldown(enemy, getCooldownID());
                 String msg = Language.TRAP_BLOCKER_ENEMY_ON_COOLDOWN.getMessage().replace("%time%", cd);
                 msg = msg.replace("%enemy%", enemy.getName());
                 player.sendMessage(CC.translate(msg));
@@ -94,15 +94,17 @@ public class TrapBlocker extends AdminItem implements Interactable {
             }
         }
         if (trapBlocked.isEmpty()) {
+            int uses = CrankedAdminItemsAPI.getUsesFromFromItem(player.getItemInHand());
+            player.setItemInHand(super.getItem(uses));
             Language.TRAP_BLOCKER_NO_NEARBY.send(player);
-            return false;
+            return;
         }
 
         StringBuilder listFormatted = new StringBuilder(new StringBuilder());
         for (UUID uuid : trapBlocked) {
             Player enemy = Bukkit.getPlayer(uuid);
             abilityManager.trapBlock(enemy.getUniqueId());
-            CooldownUtils.registerCooldown(enemy, new AbilityCooldown("trapBlocker", cooldown));
+            CooldownUtils.registerCooldown(enemy, new AbilityCooldown(getCooldownID(), cooldown));
             String msg = Language.TRAP_BLOCKED_BY.getMessage().replace("%time%", Integer.toString(this.time));
             msg = msg.replace("%enemy%", player.getName());
             enemy.sendMessage(CC.translate(msg));
@@ -114,32 +116,17 @@ public class TrapBlocker extends AdminItem implements Interactable {
         String msgPlayer = Language.TRAP_BLOCKED.getMessage().replace("%blockedList%", listFormatted.toString());
         msgPlayer = msgPlayer.replace("%amount%", Integer.toString(trapBlocked.size()));
         player.sendMessage(CC.translate(msgPlayer));
-        return true;
+        CrankedAdminItemsAPI.decreaseUses(player, this);
 
     }
 
     @EventHandler
     public void onPlayerInteractWithAdminItem(PlayerInteractEvent event) {
         if (!CrankedAdminItemsAPI.isAdminItem(event.getItem())) return;
-        if (CrankedAdminItemsAPI.getAdminItemFromItem(event.getItem()) != AdminItemsPlugin.getInstance().getAdminItemRegister().getAdminItemFromID("TrapBlocker")) return;
-
-        if (event.getItem().getAmount() != 1) {
-            Language.USE_STACKED_ADMIN_ITEM.send(event.getPlayer());
-            event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.VILLAGER_NO, 10f, 1.1f);
+        if (!CrankedAdminItemsAPI.canUseAdminItem(event.getPlayer(), event.getItem(), getCooldownID(), this)) {
             return;
         }
-            if (procOnClickAbility(event.getPlayer())) {
-                int uses = CrankedAdminItemsAPI.getUsesFromFromItem(event.getItem());
-                if (uses != -1) {
-                    if (uses - 1 == 0) {
-                        event.getPlayer().setItemInHand(null);
-                    } else {
-                        event.getPlayer().setItemInHand(CrankedAdminItemsAPI.decreaseUsesFromFromItem(event.getItem()));
-                    }
-                }
-            } else {
-                event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.VILLAGER_NO, 10f, 1.1f);
-            }
+        procOnClickAbility(event.getPlayer());
     }
 
     @EventHandler

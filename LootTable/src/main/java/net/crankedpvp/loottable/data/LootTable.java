@@ -1,9 +1,9 @@
-package net.astropvp.loottable.data;
+package net.crankedpvp.loottable.data;
 
 
 import lombok.Getter;
-import net.astropvp.loottable.struct.LootRarity;
-import net.astropvp.loottable.struct.LootTableType;
+import net.crankedpvp.loottable.struct.LootRarity;
+import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.storageutils.utils.KeyToSave;
 import org.bukkit.inventory.ItemStack;
 
@@ -20,12 +20,13 @@ public class LootTable implements KeyToSave {
     public LootTable(LootTableType lootTableType) {
         this.lootTableType = lootTableType;
         this.lootRarityMap = new HashMap<>();
+        for (LootRarity rarity : LootRarity.values()) {
+            lootRarityMap.put(rarity, new ArrayList<>());
+        }
     }
 
     public void addItem(LootRarity lootRarity, ItemStack item) {
-        if (!lootRarityMap.containsKey(lootRarity)) {
-            lootRarityMap.put(lootRarity, new ArrayList<>());
-        }
+
         lootRarityMap.get(lootRarity).add(item);
     }
 
