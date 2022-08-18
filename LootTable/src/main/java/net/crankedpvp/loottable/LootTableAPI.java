@@ -4,15 +4,16 @@ import net.crankedpvp.loottable.data.LootTable;
 import net.crankedpvp.loottable.data.LootTableManager;
 import net.crankedpvp.loottable.struct.LootRarity;
 import net.crankedpvp.loottable.struct.LootTableType;
-import org.bukkit.Bukkit;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class LootTableAPI {
 
-    private static LootTableManager lootTableManager = LootTablePlugin.getInstance().getLootTableManager();
+    private static final LootTableManager lootTableManager = LootTablePlugin.getInstance().getLootTableManager();
 
     public static ItemStack getRandomLootItem(LootTableType lootTableType) {
         int chance = ThreadLocalRandom.current().nextInt(100);
