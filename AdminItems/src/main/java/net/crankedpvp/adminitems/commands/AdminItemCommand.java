@@ -29,7 +29,7 @@ public class AdminItemCommand extends CommandBase {
     }
 
     @SubCommand("item")
-    @WrongUsage("&cUsage: /cp item <adminItem> [player]")
+    @WrongUsage("&cUsage: /cp item <adminItem> <uses> [player]")
     @Permission("cranked.admin")
     public void itemCommand(CommandSender sender,  @Completion("#adminItems") AdminItem adminItem, Integer uses ,@Completion("#players") @Optional Player player) {
         if (adminItem == null) {

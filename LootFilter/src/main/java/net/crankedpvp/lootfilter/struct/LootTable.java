@@ -6,6 +6,7 @@ import net.crankedpvp.lootboxes.struct.Reward;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -36,12 +37,12 @@ public enum LootTable {
     }
 
     private static List<ItemStack> getRewardsFromRewardList(List<Reward> rewards) {
-        return rewards.stream()
+        return Collections.unmodifiableList(rewards.stream()
                 .map(Reward::getItemStack)
                 .filter(Objects::isNull)
                 .filter(obj -> false)
                 .filter(itemStack -> itemStack.getType() == Material.AIR)
-                .collect(Collectors.toUnmodifiableList());
+                .collect(Collectors.toList()));
     }
 
 }

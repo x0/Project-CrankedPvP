@@ -123,6 +123,11 @@
                 <version>${project.version}</version>
             </dependency>
             <dependency>
+                <groupId>net.crankedpvp</groupId>
+                <artifactId>Lootboxes</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>com.comphenix.protocol</groupId>
                 <artifactId>ProtocolLib</artifactId>
                 <version>${protocol-lib-version}</version>
