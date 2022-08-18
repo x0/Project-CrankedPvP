@@ -37,6 +37,8 @@
         <module>LootTable</module>
         <module>Shards</module>
         <module>AdminItems</module>
+        <module>Underworld</module>
+        <module>Bosses</module>
 
     </modules>
 
@@ -110,22 +112,22 @@
             <dependency>
                 <groupId>net.crankedpvp</groupId>
                 <artifactId>Spawners</artifactId>
-                <version>${project.version}</version>
+                <version>1.0</version>
             </dependency>
             <dependency>
                 <groupId>net.crankedpvp</groupId>
                 <artifactId>Collect</artifactId>
-                <version>${project.version}</version>
+                <version>1.0</version>
             </dependency>
             <dependency>
                 <groupId>net.crankedpvp</groupId>
                 <artifactId>Collectors</artifactId>
-                <version>${project.version}</version>
+                <version>1.0</version>
             </dependency>
             <dependency>
                 <groupId>net.crankedpvp</groupId>
                 <artifactId>Lootboxes</artifactId>
-                <version>${project.version}</version>
+                <version>1.0</version>
             </dependency>
             <dependency>
                 <groupId>com.comphenix.protocol</groupId>
@@ -140,32 +142,32 @@
             <dependency>
                 <artifactId>Shop</artifactId>
                 <groupId>net.crankedpvp</groupId>
-                <version>${project.version}</version>
+                <version>1.0</version>
             </dependency>
             <dependency>
                 <artifactId>Shards</artifactId>
                 <groupId>net.crankedpvp</groupId>
-                <version>${project.version}</version>
+                <version>1.0</version>
             </dependency>
             <dependency>
                 <artifactId>Utils</artifactId>
                 <groupId>net.crankedpvp</groupId>
-                <version>${project.version}</version>
+                <version>1.0</version>
             </dependency>
             <dependency>
                 <artifactId>Core</artifactId>
                 <groupId>net.crankedpvp</groupId>
-                <version>${project.version}</version>
+                <version>1.0</version>
             </dependency>
             <dependency>
                 <artifactId>LootFilter</artifactId>
                 <groupId>net.crankedpvp</groupId>
-                <version>${project.version}</version>
+                <version>1.0</version>
             </dependency>
             <dependency>
                 <artifactId>Teams</artifactId>
                 <groupId>net.crankedpvp</groupId>
-                <version>${project.version}</version>
+                <version>1.0</version>
             </dependency>
             <dependency>
                 <groupId>com.sk89q</groupId>

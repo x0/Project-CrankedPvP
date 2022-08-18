@@ -46,6 +46,7 @@
         <dependency>
             <artifactId>Spawners</artifactId>
             <groupId>net.crankedpvp</groupId>
+            <version>1.0</version>
         </dependency>
 
     </dependencies>
