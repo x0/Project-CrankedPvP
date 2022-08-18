@@ -1,4 +1,7 @@
 Messages:
   Example:
-    - "test"
-    - "test2"
+    - "auto bc 1"
+  Example2:
+    - "auto bc 2"
+  Example3:
+    - "auto bc 3"

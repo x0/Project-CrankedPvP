@@ -19,6 +19,8 @@ public class AdminCoreCommand extends CommandBase {
         long then = System.currentTimeMillis();
 
         CrankedCore.getInstance().getLanguageHandler().load();
+        CrankedCore.getInstance().getAutoBroadcastTask().reload();
+
 
         long diff = System.currentTimeMillis() - then;
         Language.ADMIN_RELOADED.send(sender, str -> str.replace("%took%", String.valueOf(diff)));
