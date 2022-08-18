@@ -23,6 +23,7 @@ public class CrankedCore extends JavaPlugin {
     private StaffChatManager staffChatManager;
     private CommandManager commandManager;
     private CrankedUserManager crankedUserManager;
+    private AutoBroadcastTask autoBroadcastTask;
 
 
     @Getter
@@ -40,10 +41,9 @@ public class CrankedCore extends JavaPlugin {
         registerListeners();
         crankedUserManager.loadAll();
 
-        AutoBroadcastTask autoBroadcastTask = new AutoBroadcastTask(this);
+        autoBroadcastTask = new AutoBroadcastTask(this);
         autoBroadcastTask.setupMessages();
-        this.getServer().getScheduler().scheduleAsyncRepeatingTask(this, () -> autoBroadcastTask.runTaskAsynchronously(this), 20L, 7 * 20L);
-
+        autoBroadcastTask.runTaskTimerAsynchronously(this, 20, 90*20);
     }
 
     public void onDisable() {
