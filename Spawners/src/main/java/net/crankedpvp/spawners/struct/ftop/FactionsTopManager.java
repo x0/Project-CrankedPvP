@@ -85,6 +85,6 @@ public class FactionsTopManager {
     }
 
     public long getValueOfSpawner(EntityType type) {
-        return this.spawnerWorth.get(type);
+        return this.spawnerWorth.getOrDefault(type, 0);
     }
 }

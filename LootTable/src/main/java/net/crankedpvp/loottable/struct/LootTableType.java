@@ -16,6 +16,7 @@ public enum LootTableType {
     RARE_KEY(Material.TRIPWIRE_HOOK,  ChatColor.AQUA),
     MYTHIC_KEY(Material.TRIPWIRE_HOOK,  ChatColor.YELLOW),
     SEASON_KEY(Material.TRIPWIRE_HOOK,  ChatColor.GOLD),
+    BOSS_TIER_ONE_DEMON(Material.MONSTER_EGG,  ChatColor.RED),
     ;
 
     public String getFancy() {

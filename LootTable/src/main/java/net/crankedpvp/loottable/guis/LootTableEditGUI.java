@@ -15,7 +15,7 @@ import org.bukkit.inventory.ItemStack;
 
 @Getter
 public class LootTableEditGUI {
-    private PaginatedGui lootEditGUI;
+    private final PaginatedGui lootEditGUI;
 
     public LootTableEditGUI(LootTable lootTable, LootRarity lootRarity) {
         this.lootEditGUI = new PaginatedGui(6, 54, lootTable.getLootTableType().getFancy() + " - " + lootRarity.getFancy());
