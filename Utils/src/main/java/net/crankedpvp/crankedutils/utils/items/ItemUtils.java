@@ -75,4 +75,11 @@ public final class ItemUtils {
     public static boolean isAirOrNull(ItemStack item){
         return item == null || item.getType().equals(Material.AIR);
     }
+
+    public static ItemStack decreaseItemStackAmountByOne(ItemStack itemStack) {
+        if (itemStack.getAmount() == 1) return null;
+
+        itemStack.setAmount(itemStack.getAmount() - 1);
+        return itemStack;
+    }
 }

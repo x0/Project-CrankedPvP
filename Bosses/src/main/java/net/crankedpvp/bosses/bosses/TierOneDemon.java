@@ -1,23 +1,20 @@
 package net.crankedpvp.bosses.bosses;
 
 import net.crankedpvp.bosses.struct.Boss;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.loottable.LootTablePlugin;
-import net.crankedpvp.loottable.data.LootTable;
 import net.crankedpvp.loottable.struct.LootTableType;
-import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Skeleton;
+import org.bukkit.potion.PotionEffect;
 
 import java.util.Arrays;
 import java.util.List;
 
 public class TierOneDemon extends Boss {
 
-    public TierOneDemon(Location spawnLocation) {
-        super(spawnLocation);
+    @Override
+    public String getName() {
+        return "Tier One Demon";
     }
 
     @Override
@@ -43,6 +40,11 @@ public class TierOneDemon extends Boss {
     @Override
     public Sound getSpawnSound() {
         return Sound.ANVIL_BREAK;
+    }
+
+    @Override
+    public List<PotionEffect> getEffects() {
+        return null;
     }
 
     @Override
