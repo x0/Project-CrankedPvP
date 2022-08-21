@@ -2,8 +2,10 @@ package net.crankedpvp.bosses.commands;
 
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
+import net.crankedpvp.bosses.BossPlugin;
 import net.crankedpvp.bosses.language.Language;
 import net.crankedpvp.bosses.struct.Boss;
+import net.crankedpvp.bosses.struct.BossManager;
 import net.crankedpvp.bosses.struct.BossRegister;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import org.bukkit.command.CommandSender;
@@ -12,6 +14,12 @@ import org.bukkit.inventory.ItemStack;
 
 @Command("cbo")
 public class AdminCommand extends CommandBase {
+
+    private final BossManager bossManager;
+
+    public AdminCommand(BossPlugin plugin) {
+        this.bossManager = plugin.getBossManager();
+    }
 
     @Default
     @Permission("cranked.admin")
@@ -36,5 +44,11 @@ public class AdminCommand extends CommandBase {
         if (sender instanceof Player) {
             InventoryUtils.giveItemToPlayer(((Player) sender), spawnEgg);
         }
+    }
+
+    @SubCommand("clear")
+    @Permission("cranked.admin")
+    public void clearCommand(CommandSender sender)  {
+        this.bossManager.killAllAliveBosses();
     }
 }

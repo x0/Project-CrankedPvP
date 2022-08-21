@@ -77,12 +77,7 @@ public abstract class Boss implements Listener {
         return nbtItem.getItem();
     }
 
-    public void spawnBoss(Location spawnLocation) {
-        if (!this.getEntityType().isAlive()) {
-            Bukkit.getLogger().warning("Invalid entity type for boss, entity must be a living entity");
-            return;
-        }
-
+    public LivingEntity spawnBoss(Location spawnLocation) {
         LivingEntity boss = (LivingEntity) spawnLocation.getWorld().spawnEntity(spawnLocation, this.getEntityType());
         boss.setRemoveWhenFarAway(false);
         boss.setMaxHealth(this.getMaxHealth());
@@ -98,5 +93,6 @@ public abstract class Boss implements Listener {
         Bukkit.getLogger().log(Level.INFO, "spawning boss " + this.getID() + " at location: " + spawnLocation);
         spawnLocation.getWorld().playSound(spawnLocation, this.getSpawnSound(), 1, 1);
         this.afterSpawn(boss);
+        return boss;
     }
 }

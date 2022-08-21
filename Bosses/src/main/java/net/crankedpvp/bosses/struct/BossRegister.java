@@ -18,13 +18,13 @@ public class BossRegister {
     @Getter
     private static BossRegister instance;
     private final BossPlugin plugin;
-    private final Map<String, Boss> bosses;
+    private final Map<String, Boss> registeredBosses;
 
 
     public BossRegister(BossPlugin plugin) {
         instance = this;
         this.plugin = plugin;
-        this.bosses = new HashMap<>();
+        this.registeredBosses = new HashMap<>();
     }
 
     public void initialize() {
@@ -41,7 +41,7 @@ public class BossRegister {
 
     private void register(Boss boss) {
         try {
-            this.bosses.put(boss.getID(), boss);
+            this.registeredBosses.put(boss.getID(), boss);
             this.plugin.getServer().getPluginManager().registerEvents(boss, plugin);
         } catch (Exception e) {
             Bukkit.getLogger().warning("Failed to register boss " + boss.getName());
@@ -50,13 +50,13 @@ public class BossRegister {
     }
 
     public void unregisterAll() {
-        this.bosses.forEach(((enchantName, boss) -> HandlerList.unregisterAll(boss)));
-        this.bosses.clear();
+        this.registeredBosses.forEach(((enchantName, boss) -> HandlerList.unregisterAll(boss)));
+        this.registeredBosses.clear();
     }
 
     private void unregister(Boss boss) {
         HandlerList.unregisterAll(boss);
-        this.bosses.remove(boss.getName());
+        this.registeredBosses.remove(boss.getName());
     }
 
     public void reload() {
@@ -71,6 +71,6 @@ public class BossRegister {
     public Boss getBossFromID(String name) {
         Validate.notNull(name);
         Validate.notEmpty(name);
-        return this.bosses.get(name.toLowerCase());
+        return this.registeredBosses.get(name.toLowerCase());
     }
 }
