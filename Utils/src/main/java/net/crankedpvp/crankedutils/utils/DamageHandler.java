@@ -26,19 +26,19 @@ public class DamageHandler {
 
     public void cancelDamage(EntityDamageEvent event, String reason) {
         event.setDamage(0);
-        if (this.config.getBoolean("debug-enabled") && event.getEntity() instanceof Player) {
+        if (this.config.getBoolean("debug-enabled") && event.getEntity() instanceof LivingEntity) {
             this.sendDebugMessage(event.getEntity(), "&c&lDMG Canceled &7(Reason: " + reason + "&7)");
         }
     }
 
     public void setDamage(EntityDamageEvent event, double amount, String reason) {
         event.setDamage(amount);
-        if (this.config.getBoolean("debug-enabled") && event.getEntity() instanceof Player) {
+        if (this.config.getBoolean("debug-enabled") && event.getEntity() instanceof LivingEntity) {
             this.sendDebugMessage(event.getEntity(), "&c&lDMG &7(&b=" + this.formatDamageAmount(amount) + " DMG&7) &7(Reason: " + reason + "&7)");
         }
     }
 
-    public void damage(Player victim, double amount, String reason) {
+    public void damage(LivingEntity victim, double amount, String reason) {
         victim.damage(amount);
 
         if (this.config.getBoolean("debug-enabled")) {
@@ -84,11 +84,11 @@ public class DamageHandler {
     }
 
     private void increaseDamage(double amountInPercentage, EntityDamageByEntityEvent event, String damageCause, double increaseAmount) {
-        if (!(event.getEntity() instanceof Player)) return;
-        if (!(event.getDamager() instanceof Player)) return;
+        if (!(event.getEntity() instanceof LivingEntity)) return;
+        if (!(event.getDamager() instanceof LivingEntity)) return;
 
-        Player victim = ((Player) event.getEntity());
-        Player attacker = ((Player) event.getDamager());
+        LivingEntity victim = ((LivingEntity) event.getEntity());
+        LivingEntity attacker = ((LivingEntity) event.getDamager());
 
         if (!WorldGuardUtils.canPvPInRegion(attacker) || !WorldGuardUtils.canPvPInRegion(victim)) return;
         double oldDamage = event.getDamage();

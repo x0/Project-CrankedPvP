@@ -11,7 +11,7 @@ import org.bukkit.event.HandlerList;
 
 @Getter
 @RequiredArgsConstructor
-public class BossSpawnEvent  extends Event implements Cancellable {
+public class BossSpawnEvent extends Event implements Cancellable {
 
     private final Boss boss;
     private final LivingEntity entity;

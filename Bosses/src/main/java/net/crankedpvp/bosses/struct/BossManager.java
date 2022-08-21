@@ -1,32 +1,29 @@
 package net.crankedpvp.bosses.struct;
 
 import org.bukkit.Bukkit;
-import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.List;
-import java.util.stream.Collectors;
 
 public class BossManager {
 
-    private final HashMap<Integer, Boss> aliveBosses;
+    private final HashMap<Integer, BossInfo> aliveBosses;
 
     public BossManager() {
         this.aliveBosses = new HashMap<>();
     }
 
-    public void addBossToCache(Entity entity, Boss boss) {
-        this.aliveBosses.put(entity.getEntityId(), boss);
+    public void addBossToCache(LivingEntity entity, Boss boss) {
+        this.aliveBosses.put(entity.getEntityId(), new BossInfo(boss, entity, BossPhase.PHASE_ONE));
     }
 
-    public void removeBossFromCache(Entity entity, Boss boss) {
-        this.aliveBosses.remove(entity.getEntityId(), boss);
+    public void removeBossFromCache(Entity entity) {
+        this.aliveBosses.remove(entity.getEntityId());
     }
 
-    public Collection<Boss> getAllAliveBosses() {
+    public Collection<BossInfo> getAllAliveBossesInfo() {
         return this.aliveBosses.values();
     }
 
@@ -40,6 +37,18 @@ public class BossManager {
     }
 
     public Boss getBoss(Entity entity) {
+        return this.aliveBosses.get(entity.getEntityId()).getBoss();
+    }
+
+    public BossPhase getBossPhase(Entity entity) {
+        return this.aliveBosses.get(entity.getEntityId()).getBossPhase();
+    }
+
+    public void setBossPhase(Entity entity, BossPhase bossPhase) {
+        this.aliveBosses.get(entity.getEntityId()).setBossPhase(bossPhase);
+    }
+
+    public BossInfo getBossInfo(Entity entity) {
         return this.aliveBosses.get(entity.getEntityId());
     }
 
@@ -48,10 +57,9 @@ public class BossManager {
     }
 
     public void killAllAliveBosses() {
-        Bukkit.getServer().getWorlds()
-                .stream()
-                .flatMap(world -> world.getLivingEntities().stream())
-                .filter(entity -> getAllAliveBossesIds().contains(entity.getEntityId()))
-                .forEach(Entity::remove);
+        for (BossInfo bossInfo : this.getAllAliveBossesInfo()) {
+            bossInfo.getLivingEntity().remove();
+        }
+        this.clearCache();
     }
 }

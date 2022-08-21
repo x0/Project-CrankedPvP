@@ -1,9 +1,9 @@
 package net.crankedpvp.bosses.bosses;
 
 import net.crankedpvp.bosses.struct.Boss;
+import net.crankedpvp.bosses.struct.BossAttributes;
 import net.crankedpvp.bosses.struct.BossGear;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Color;
 import org.bukkit.Material;
@@ -11,6 +11,7 @@ import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -27,7 +28,7 @@ public class TierOneDemon extends Boss {
 
     @Override
     public String getBossDisplayName() {
-        return "&7Tier &4I &8| &7Demon";
+        return "&7Tier &4I &8| &7Demon {health}";
     }
 
     @Override
@@ -52,8 +53,18 @@ public class TierOneDemon extends Boss {
     }
 
     @Override
+    public BossAttributes getAttributes() {
+        return BossAttributes.builder()
+                .immuneToMagicDamage(true)
+                .immuneToFireDamage(true)
+                .immuneToFallDamage(true)
+                .immuneToProjectileDamage(true)
+                .build();
+    }
+
+    @Override
     public Short getSpawnEggId() {
-        return 55;
+        return 60;
     }
 
     @Override
@@ -78,22 +89,22 @@ public class TierOneDemon extends Boss {
 
     @Override
     public float getSpeed() {
-        return 1.1f;
+        return 0.5f;
     }
 
     @Override
     public double getMaxHealth() {
-        return 150.0;
+        return 100.0;
     }
 
     @Override
-    public void onDamageTakenByPlayer(LivingEntity boss, Player player) {
+    public void onIncomingDamage(EntityDamageByEntityEvent event, LivingEntity boss, Player player) {
 
     }
 
     @Override
-    public void onDamageDealtToPlayer(LivingEntity boss, Player player) {
-
+    public void onOutgoingDamage(EntityDamageByEntityEvent event, LivingEntity boss, Player player) {
+        super.getDamageHandler().increaseDamage(5, event, this.getName());
     }
 
     @Override

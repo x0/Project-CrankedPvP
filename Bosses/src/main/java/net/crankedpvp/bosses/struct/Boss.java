@@ -3,22 +3,21 @@ package net.crankedpvp.bosses.struct;
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
 import lombok.Setter;
+import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.InventoryUtils;
+import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.LootTablePlugin;
 import net.crankedpvp.loottable.struct.LootRarity;
 import net.crankedpvp.loottable.struct.LootTableType;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.Sound;
+import org.bukkit.*;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 
@@ -31,6 +30,7 @@ public abstract class Boss implements Listener {
 
     @Setter
     private BossPhase bossPhase = BossPhase.PHASE_ONE;
+    private final DamageHandler damageHandler = CrankedUtils.instance.getDamageHandler();
 
     public abstract String getName();
 
@@ -41,6 +41,8 @@ public abstract class Boss implements Listener {
     public abstract BossGear getBossGear();
 
     public abstract List<String> getSpawnEggLore();
+
+    public abstract BossAttributes getAttributes();
 
     public abstract Short getSpawnEggId();
 
@@ -56,9 +58,9 @@ public abstract class Boss implements Listener {
 
     public abstract double getMaxHealth();
 
-    public abstract void onDamageTakenByPlayer(LivingEntity boss, Player player);
+    public abstract void onIncomingDamage(EntityDamageByEntityEvent event, LivingEntity boss, Player player);
 
-    public abstract void onDamageDealtToPlayer(LivingEntity boss, Player player);
+    public abstract void onOutgoingDamage(EntityDamageByEntityEvent event, LivingEntity boss, Player player);
 
     protected abstract void afterSpawn(LivingEntity livingEntity);
 
@@ -92,7 +94,7 @@ public abstract class Boss implements Listener {
         boss.setHealth(this.getMaxHealth());
         boss.setCanPickupItems(false);
         boss.setCustomNameVisible(true);
-        boss.setCustomName(CC.translate(this.getBossDisplayName()));
+        this.updateBossDisplayNameAndHealthDisplay(boss);
         this.getBossGear().applyArmorToBoss(boss);
 
         if (this.getEffects() != null)
@@ -106,5 +108,16 @@ public abstract class Boss implements Listener {
 
     public void giveLootToPlayer(Player player) {
         PlayerUtils.giveOrDropProtectedItem(player, LootTableAPI.getRandomLootItem(this.getLootTableType()), 5);
+    }
+
+    public void updateBossDisplayNameAndHealthDisplay(LivingEntity entity) {
+        entity.setCustomName(CC.translate(this.getBossDisplayName().replace("{health}", this.getHealthString(entity))));
+    }
+
+    private String getHealthString(LivingEntity entity) {
+        double entityHealth = entity.getHealth();
+        double entityMaxHealth = entity.getMaxHealth();
+        ChatColor color = entityHealth > entityMaxHealth / 2 ? ChatColor.GREEN : entityHealth > entityMaxHealth / 4 ? ChatColor.GOLD : ChatColor.RED;
+        return color + "" + (int) entityHealth + "&8/&a" + (int) entityMaxHealth + "&r";
     }
 }
