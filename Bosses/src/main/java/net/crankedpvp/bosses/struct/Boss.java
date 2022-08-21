@@ -34,6 +34,8 @@ public abstract class Boss implements Listener {
 
     public abstract String getSpawnEggName();
 
+    public abstract BossGear getBossGear();
+
     public abstract List<String> getSpawnEggLore();
 
     public abstract Short getSpawnEggId();
@@ -88,11 +90,13 @@ public abstract class Boss implements Listener {
         boss.setCanPickupItems(false);
         boss.setCustomNameVisible(true);
         boss.setCustomName(CC.translate(this.getBossDisplayName()));
+        this.getBossGear().applyArmorToBoss(boss);
 
         if (this.getEffects() != null)
             this.getEffects().forEach(boss::addPotionEffect);
 
-        Bukkit.getLogger().log(Level.INFO, "spawning boss " + this.getID() + " at location: " + spawnLocation.toString());
+        Bukkit.getLogger().log(Level.INFO, "spawning boss " + this.getID() + " at location: " + spawnLocation);
+        spawnLocation.getWorld().playSound(spawnLocation, this.getSpawnSound(), 1, 1);
         this.afterSpawn(boss);
     }
 }
