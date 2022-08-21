@@ -15,14 +15,10 @@ import java.text.DecimalFormat;
 
 public class DamageHandler {
 
-    private final CrankedUtils plugin;
-    private final WorldGuardUtils worldGuardUtils;
     private final FileConfiguration config;
     private final DecimalFormat df;
 
     public DamageHandler(CrankedUtils plugin) {
-        this.plugin = plugin;
-        this.worldGuardUtils = plugin.getWorldGuardUtils();
         AbstractConfig abstractConfig = plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY);
         this.config = abstractConfig.getConfig();
         this.df = new DecimalFormat("#.##");
@@ -62,7 +58,7 @@ public class DamageHandler {
     }
 
     public void removeHealth(LivingEntity to, double amount, String damageCause) {
-        if (!this.worldGuardUtils.canPvPInRegion(to.getLocation())) return;
+        if (!WorldGuardUtils.canPvPInRegion(to.getLocation())) return;
 
         double getNewHealth = Math.max(to.getHealth() - amount, 0);
 
@@ -94,7 +90,7 @@ public class DamageHandler {
         Player victim = ((Player) event.getEntity());
         Player attacker = ((Player) event.getDamager());
 
-        if (!this.worldGuardUtils.canPvPInRegion(attacker) || !this.worldGuardUtils.canPvPInRegion(victim)) return;
+        if (!WorldGuardUtils.canPvPInRegion(attacker) || !WorldGuardUtils.canPvPInRegion(victim)) return;
         double oldDamage = event.getDamage();
         double newDamage = oldDamage * increaseAmount;
         if (this.config.getBoolean("debug-enabled")) {
@@ -108,7 +104,7 @@ public class DamageHandler {
     }
 
     private void reduceDamage(double amountInPercentage, EntityDamageEvent event, String damageCause, double decreaseAmount) {
-        if (!this.worldGuardUtils.canPvPInRegion(event.getEntity().getLocation())) return;
+        if (!WorldGuardUtils.canPvPInRegion(event.getEntity().getLocation())) return;
 
         double oldDamage = event.getDamage();
         double newDamage = event.getDamage() * decreaseAmount;

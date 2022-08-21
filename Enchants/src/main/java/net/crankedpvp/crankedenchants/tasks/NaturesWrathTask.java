@@ -5,6 +5,7 @@ import net.crankedpvp.crankedenchants.struct.cache.enchantscache.NaturesWrathCac
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -40,7 +41,7 @@ public class NaturesWrathTask extends BukkitRunnable {
         for (Player victim : this.affectedPlayers) {
             if (victim != null && !victim.isDead()) {
 
-                if (!CrankedUtils.getInstance().getWorldGuardUtils().canPvPInRegion(victim)) {
+                if (!WorldGuardUtils.canPvPInRegion(victim)) {
                     continue;
                 }
 

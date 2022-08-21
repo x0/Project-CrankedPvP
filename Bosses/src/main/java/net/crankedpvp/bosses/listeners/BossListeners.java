@@ -6,6 +6,7 @@ import net.crankedpvp.bosses.events.BossDeathEvent;
 import net.crankedpvp.bosses.events.BossSpawnEvent;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossManager;
+import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.LivingEntity;

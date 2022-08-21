@@ -17,18 +17,18 @@ public final class PVPUtils {
     }
 
     public static boolean canPVP(Player firstPlayer, LivingEntity secondPlayer) {
-        if (!CrankedUtils.getInstance().getWorldGuardUtils().canPvPInRegion(firstPlayer.getLocation())) return false;
-        if (!CrankedUtils.getInstance().getWorldGuardUtils().canPvPInRegion(secondPlayer.getLocation())) return false;
+        if (!WorldGuardUtils.canPvPInRegion(firstPlayer.getLocation())) return false;
+        if (!WorldGuardUtils.canPvPInRegion(secondPlayer.getLocation())) return false;
         if (!(secondPlayer instanceof Player)) return true;
         return !FactionUtils.cantPvPFaction(firstPlayer, (Player) secondPlayer);
     }
 
     public static boolean canPvPInRegion(Player player) {
-        return CrankedUtils.getInstance().getWorldGuardUtils().canPvPInRegion(player.getLocation());
+        return WorldGuardUtils.canPvPInRegion(player.getLocation());
     }
 
     public static boolean canPvPInRegion(Location location) {
-        return CrankedUtils.getInstance().getWorldGuardUtils().canPvPInRegion(location);
+        return WorldGuardUtils.canPvPInRegion(location);
     }
 
     public static List<Player> getNearbyPlayers(Player player, int radius) {

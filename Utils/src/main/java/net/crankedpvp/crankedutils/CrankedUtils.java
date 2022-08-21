@@ -22,7 +22,6 @@ public class CrankedUtils extends JavaPlugin {
 
     private CacheManager cacheManager;
     private ConfigManager configManager;
-    private WorldGuardUtils worldGuardUtils;
     private DamageHandler damageHandler;
     private CommandManager commandManager;
 
@@ -36,7 +35,6 @@ public class CrankedUtils extends JavaPlugin {
 
         this.cacheManager = new CacheManager();
 
-        this.worldGuardUtils = new WorldGuardUtils();
         this.damageHandler = new DamageHandler(this);
 
         PluginManager pm = Bukkit.getPluginManager();
