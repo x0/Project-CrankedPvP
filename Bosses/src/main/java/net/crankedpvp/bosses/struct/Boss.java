@@ -4,7 +4,10 @@ import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.InventoryUtils;
+import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.LootTablePlugin;
 import net.crankedpvp.loottable.struct.LootRarity;
 import net.crankedpvp.loottable.struct.LootTableType;
@@ -14,6 +17,7 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
@@ -51,6 +55,10 @@ public abstract class Boss implements Listener {
     public abstract float getSpeed();
 
     public abstract double getMaxHealth();
+
+    public abstract void onDamageTakenByPlayer(LivingEntity boss, Player player);
+
+    public abstract void onDamageDealtToPlayer(LivingEntity boss, Player player);
 
     protected abstract void afterSpawn(LivingEntity livingEntity);
 
@@ -94,5 +102,9 @@ public abstract class Boss implements Listener {
         spawnLocation.getWorld().playSound(spawnLocation, this.getSpawnSound(), 1, 1);
         this.afterSpawn(boss);
         return boss;
+    }
+
+    public void giveLootToPlayer(Player player) {
+        PlayerUtils.giveOrDropProtectedItem(player, LootTableAPI.getRandomLootItem(this.getLootTableType()), 5);
     }
 }

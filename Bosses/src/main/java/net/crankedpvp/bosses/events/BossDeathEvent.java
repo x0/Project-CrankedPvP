@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import net.crankedpvp.bosses.struct.Boss;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
@@ -15,6 +16,7 @@ public class BossDeathEvent extends Event implements Cancellable {
 
     private final Boss boss;
     private final LivingEntity entity;
+    private final Player Killer;
 
     @Setter
     private boolean cancelled;

@@ -3,12 +3,14 @@ package net.crankedpvp.bosses.bosses;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossGear;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -82,6 +84,16 @@ public class TierOneDemon extends Boss {
     @Override
     public double getMaxHealth() {
         return 150.0;
+    }
+
+    @Override
+    public void onDamageTakenByPlayer(LivingEntity boss, Player player) {
+
+    }
+
+    @Override
+    public void onDamageDealtToPlayer(LivingEntity boss, Player player) {
+
     }
 
     @Override

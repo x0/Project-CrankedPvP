@@ -34,6 +34,15 @@ public class BossManager {
         return this.aliveBosses.keySet();
     }
 
+    public boolean isBoss(Entity entity) {
+        if (!(entity instanceof LivingEntity)) return false;
+        return this.aliveBosses.containsKey(entity.getEntityId());
+    }
+
+    public Boss getBoss(Entity entity) {
+        return this.aliveBosses.get(entity.getEntityId());
+    }
+
     private void clearCache() {
         this.aliveBosses.clear();
     }
