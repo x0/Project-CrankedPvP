@@ -17,13 +17,13 @@ import java.util.List;
 public class EnchantsUI {
     private final PaginatedGui enchantsGUI;
 
-    public EnchantsUI(List<Enchantment> enchants) {
+    public EnchantsUI(PaginatedGui previousGUI,List<Enchantment> enchants) {
         this.enchantsGUI = new PaginatedGui(6, 54, "Enchants");
 
         this.enchantsGUI.setDefaultClickAction(event -> event.setCancelled(true));
 
         this.enchantsGUI.setCloseGuiAction(event -> Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {
-            PaginatedGui gui = new MainEnchantsUI().getEnchantsGUI();
+            PaginatedGui gui = previousGUI.g;
             gui.open(event.getPlayer());
         }, 1L));
 
