@@ -3,9 +3,11 @@ package net.crankedpvp.crankedenchants.inventories;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
+import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.items.BookBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
@@ -19,11 +21,11 @@ public class EnchantsUI {
         this.enchantsGUI = new PaginatedGui(6, 54, "Enchants");
 
         this.enchantsGUI.setDefaultClickAction(event -> event.setCancelled(true));
-        this.enchantsGUI.setCloseGuiAction(event -> {
+        this.enchantsGUI.setCloseGuiAction(event -> Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {
             event.getPlayer().closeInventory();
             PaginatedGui gui = new MainEnchantsUI().getEnchantsGUI();
             gui.open(event.getPlayer());
-        });
+        }, 1L));
 
         ItemStack prevPage = (new ItemBuilder(Material.ARROW, "&c<- Previous Page", "&7Right-Click&7 to go to the previous page.")).colorize().build();
         ItemStack nextPage = (new ItemBuilder(Material.ARROW, "&aNext Page ->", "&7Right-Click&7 to go to the next page.")).colorize().build();
