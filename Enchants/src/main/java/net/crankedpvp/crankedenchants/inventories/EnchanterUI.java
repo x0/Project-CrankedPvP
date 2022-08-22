@@ -61,7 +61,7 @@ public class EnchanterUI {
                     }
                 }
                 if (event.getClick() == ClickType.RIGHT) {
-                    PaginatedGui enchantsUI = new EnchantsUI(EnchantRegister.getInstance().getOrderedEnchantments(enchantTier)).getEnchantsGUI();
+                    PaginatedGui enchantsUI = new EnchantsUI(this.getEnchantersUI(), EnchantRegister.getInstance().getOrderedEnchantments(enchantTier)).getEnchantsGUI();
                     enchantsUI.open(event.getWhoClicked());
                 }
             });

@@ -28,7 +28,9 @@ public final class ConfigParser {
             itemBuilder.setName(itemSection.getString("name"));
         }
 
-
+        if (itemSection.contains("lore")) {
+            itemBuilder.setLore(itemSection.getStringList("lore"));
+        }
 
         itemBuilder.addUnsafeEnchantments(parseEnchants(itemSection.getStringList("enchants")));
         itemBuilder.addItemFlags(itemSection.getStringList("flags"));

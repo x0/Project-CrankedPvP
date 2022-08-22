@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedenchants.inventories;
 
+import dev.triumphteam.gui.guis.BaseGui;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
@@ -17,7 +18,7 @@ import java.util.List;
 public class EnchantsUI {
     private final PaginatedGui enchantsGUI;
 
-    public EnchantsUI(PaginatedGui previousGUI,List<Enchantment> enchants) {
+    public EnchantsUI(BaseGui previousGUI, List<Enchantment> enchants) {
         this.enchantsGUI = new PaginatedGui(6, 54, "Enchants");
 
         this.enchantsGUI.setDefaultClickAction(event -> event.setCancelled(true));

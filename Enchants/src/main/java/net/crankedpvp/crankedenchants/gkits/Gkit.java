@@ -1,10 +1,14 @@
 package net.crankedpvp.crankedenchants.gkits;
 
+import net.crankedpvp.crankedenchants.CrankedEnchants;
+import net.crankedpvp.crankedenchants.gkits.users.User;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.crankedutils.utils.Pair;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import net.crankedpvp.crankedutils.utils.TimeUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -26,7 +30,6 @@ public class Gkit {
     private final Map<Pair<ItemStack, Double>, ConfigEnchants> lootList;
     @Getter
     private final List<Pair<String, Double>> commandsList;
-    @Getter
     private final ItemStack guiItem;
     @Getter
     private final boolean showInUI;
@@ -82,6 +85,17 @@ public class Gkit {
 
         });
         return items;
+    }
+
+    public ItemStack getGuiItem(Player player) {
+        User user = CrankedEnchants.getInstance().getUserManager().getUserOrCreate(player.getUniqueId());
+        List<String> newLore = new ArrayList<>();
+        for (String lore : this.guiItem.getItemMeta().getLore()) {
+            lore = lore.replace("{unlocked}", player.hasPermission(getPermission()) ? "&a&lUNLOCKED": "&c&lLOCKED");
+            lore = lore.replace("{time}", TimeUtils.formatSeconds(user.getSecondsTillKitAvailable(this)));
+            newLore.add(lore);
+        }
+        return new ItemBuilder(guiItem.clone()).setLore(newLore).colorize().build();
     }
 
 }
