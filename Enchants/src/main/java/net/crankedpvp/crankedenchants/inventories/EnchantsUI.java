@@ -23,8 +23,7 @@ public class EnchantsUI {
         this.enchantsGUI.setDefaultClickAction(event -> event.setCancelled(true));
 
         this.enchantsGUI.setCloseGuiAction(event -> Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {
-            PaginatedGui gui = previousGUI.g;
-            gui.open(event.getPlayer());
+            previousGUI.open(event.getPlayer());
         }, 1L));
 
         ItemStack prevPage = (new ItemBuilder(Material.ARROW, "&c<- Previous Page", "&7Right-Click&7 to go to the previous page.")).colorize().build();
@@ -33,8 +32,7 @@ public class EnchantsUI {
         this.enchantsGUI.setItem(6, 7, new GuiItem(nextPage, event -> enchantsGUI.next()));
         this.enchantsGUI.setItem(6, 5, new GuiItem(new ItemBuilder(Material.BARRIER).setName("&cGo Back").colorize().build(), event -> {
             event.getWhoClicked().closeInventory();
-            PaginatedGui gui = new MainEnchantsUI().getEnchantsGUI();
-            gui.open(event.getWhoClicked());
+            previousGUI.open(event.getWhoClicked());
         }));
         this.enchantsGUI.getFiller().fillBottom(new GuiItem(new ItemBuilder(Material.STAINED_GLASS_PANE).setName("&7").colorize().setDurability((short) 7).build()));
 
