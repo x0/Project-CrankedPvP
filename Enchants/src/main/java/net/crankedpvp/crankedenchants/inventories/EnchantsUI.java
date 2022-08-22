@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedenchants.inventories;
 
-import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
@@ -13,11 +12,19 @@ import org.bukkit.inventory.ItemStack;
 import java.util.List;
 
 @Getter
-public class EnchantsGUI {
-    private PaginatedGui enchantsGUI;
-    public EnchantsGUI(List<Enchantment> enchants) {
+public class EnchantsUI {
+    private final PaginatedGui enchantsGUI;
+
+    public EnchantsUI(List<Enchantment> enchants) {
         this.enchantsGUI = new PaginatedGui(6, 54, "Enchants");
+
         this.enchantsGUI.setDefaultClickAction(event -> event.setCancelled(true));
+        this.enchantsGUI.setCloseGuiAction(event -> {
+            event.getPlayer().closeInventory();
+            PaginatedGui gui = new MainEnchantsUI().getEnchantsGUI();
+            gui.open(event.getPlayer());
+        });
+
         ItemStack prevPage = (new ItemBuilder(Material.ARROW, "&c<- Previous Page", "&7Right-Click&7 to go to the previous page.")).colorize().build();
         ItemStack nextPage = (new ItemBuilder(Material.ARROW, "&aNext Page ->", "&7Right-Click&7 to go to the next page.")).colorize().build();
         this.enchantsGUI.setItem(6, 3, new GuiItem(prevPage, event -> enchantsGUI.previous()));

@@ -12,10 +12,7 @@ import org.bukkit.inventory.ItemStack;
 @Getter
 public class EnchantsRarityUI {
 
-
-
-
-    private PaginatedGui enchantsTypeUI;
+    private final PaginatedGui enchantsTypeUI;
 
     public EnchantsRarityUI() {
         this.enchantsTypeUI = new PaginatedGui(3, 27, "Enchants based on rarity");
@@ -23,8 +20,8 @@ public class EnchantsRarityUI {
 
         for (EnchantTier tier : EnchantTier.values()) {
                 enchantsTypeUI.addItem(new GuiItem(getDisplayItem(tier), event -> {
-                    EnchantsGUI enchantsGUI = new EnchantsGUI(EnchantRegister.getInstance().getOrderedEnchantments(tier));
-                    enchantsGUI.getEnchantsGUI().open(event.getWhoClicked());
+                    EnchantsUI enchantsUI = new EnchantsUI(EnchantRegister.getInstance().getOrderedEnchantments(tier));
+                    enchantsUI.getEnchantsGUI().open(event.getWhoClicked());
                 }));
         }
     }

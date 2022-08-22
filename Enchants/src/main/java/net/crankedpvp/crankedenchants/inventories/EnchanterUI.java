@@ -10,9 +10,7 @@ import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
-import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.kyori.adventure.text.Component;
-import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -63,7 +61,7 @@ public class EnchanterUI {
                     }
                 }
                 if (event.getClick() == ClickType.RIGHT) {
-                    PaginatedGui enchantsUI = new EnchantsGUI(EnchantRegister.getInstance().getOrderedEnchantments(enchantTier)).getEnchantsGUI();
+                    PaginatedGui enchantsUI = new EnchantsUI(EnchantRegister.getInstance().getOrderedEnchantments(enchantTier)).getEnchantsGUI();
                     enchantsUI.open(event.getWhoClicked());
                 }
             });

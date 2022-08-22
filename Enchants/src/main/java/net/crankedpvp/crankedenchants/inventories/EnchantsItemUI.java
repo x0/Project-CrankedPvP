@@ -13,7 +13,7 @@ import java.util.List;
 
 @Getter
 public class EnchantsItemUI {
-    private PaginatedGui enchantsItemUI;
+    private final PaginatedGui enchantsItemUI;
 
     public EnchantsItemUI() {
         this.enchantsItemUI = new PaginatedGui(3, 27, "Enchants based on item");
@@ -22,8 +22,8 @@ public class EnchantsItemUI {
         for (EnchantType enchantType : EnchantType.values()) {
             if (enchantType.isDisplayInGUI()) {
                 enchantsItemUI.addItem(new GuiItem(getDisplayItem(enchantType), event -> {
-                    EnchantsGUI enchantsGUI = new EnchantsGUI((List<Enchantment>) EnchantRegister.getInstance().getOrderedEnchantments(enchantType));
-                    enchantsGUI.getEnchantsGUI().open(event.getWhoClicked());
+                    EnchantsUI enchantsUI = new EnchantsUI((List<Enchantment>) EnchantRegister.getInstance().getOrderedEnchantments(enchantType));
+                    enchantsUI.getEnchantsGUI().open(event.getWhoClicked());
                 }));
             }
         }
