@@ -10,6 +10,8 @@ import net.crankedpvp.crankedenchants.struct.items.BookBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
@@ -23,9 +25,12 @@ public class EnchantsUI {
 
         this.enchantsGUI.setDefaultClickAction(event -> event.setCancelled(true));
 
-        this.enchantsGUI.setCloseGuiAction(event -> Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {
-            previousGUI.open(event.getPlayer());
-        }, 1L));
+        this.enchantsGUI.setCloseGuiAction(event -> {
+                    Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {
+                        previousGUI.open(event.getPlayer());
+                    }, 3L);
+                }
+        );
 
         ItemStack prevPage = (new ItemBuilder(Material.ARROW, "&c<- Previous Page", "&7Right-Click&7 to go to the previous page.")).colorize().build();
         ItemStack nextPage = (new ItemBuilder(Material.ARROW, "&aNext Page ->", "&7Right-Click&7 to go to the next page.")).colorize().build();
@@ -34,6 +39,7 @@ public class EnchantsUI {
         this.enchantsGUI.setItem(6, 5, new GuiItem(new ItemBuilder(Material.BARRIER).setName("&cGo Back").colorize().build(), event -> {
             event.getWhoClicked().closeInventory();
             previousGUI.open(event.getWhoClicked());
+            event.setCancelled(true);
         }));
         this.enchantsGUI.getFiller().fillBottom(new GuiItem(new ItemBuilder(Material.STAINED_GLASS_PANE).setName("&7").colorize().setDurability((short) 7).build()));
 
