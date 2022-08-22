@@ -1,5 +1,7 @@
 package net.crankedpvp.crankedutils.utils;
 
+import org.bukkit.ChatColor;
+
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
@@ -43,5 +45,24 @@ public class NumberUtils {
             r = r.substring(0, r.length()-2) + r.substring(r.length() - 1);
         }
         return r;
+    }
+
+    public static double getValueFromFormat(String formatted_value) {
+        String numb_val = ChatColor.stripColor((String)formatted_value.replaceAll(",", "").replace("$", "")).toLowerCase();
+        numb_val = numb_val.replace("k", "000");
+        numb_val = numb_val.replace("million", "000000");
+        numb_val = numb_val.replace("billion", "000000000");
+        numb_val = numb_val.replace("trillion", "000000000000");
+        numb_val = numb_val.replace("mil", "000000");
+        numb_val = numb_val.replace("bil", "000000000");
+        numb_val = numb_val.replace("tril", "000000000000");
+        numb_val = numb_val.replace("m", "000000");
+        numb_val = numb_val.replace("b", "000000000");
+        numb_val = numb_val.replace("t", "000000000000");
+        try {
+            return Long.parseLong(numb_val);
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 }
