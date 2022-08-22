@@ -2,7 +2,6 @@ package net.crankedpvp.bosses.struct;
 
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
-import lombok.Setter;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
@@ -21,16 +20,25 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.logging.Level;
 
-@Getter
+
 public abstract class Boss implements Listener {
 
-    @Setter
-    private BossPhase bossPhase = BossPhase.PHASE_ONE;
-    private final DamageHandler damageHandler = CrankedUtils.instance.getDamageHandler();
+    @Getter
+    private final DamageHandler damageHandler;
+    private final EnumMap<BossPhase, BossPhaseInfo> fightPhases;
+
+    protected Boss() {
+        this.damageHandler = CrankedUtils.instance.getDamageHandler();
+        this.fightPhases = new EnumMap<>(BossPhase.class);
+        this.fightPhases.put(BossPhase.PHASE_ONE, this.getPhaseOne());
+        this.fightPhases.put(BossPhase.PHASE_TWO, this.getPhaseTwo());
+        this.fightPhases.put(BossPhase.PHASE_THREE, this.getPhaseThree());
+    }
 
     public abstract String getName();
 
@@ -48,21 +56,40 @@ public abstract class Boss implements Listener {
 
     public abstract Sound getSpawnSound();
 
+    public abstract Sound getDeathSound();
+
     public abstract List<PotionEffect> getEffects();
 
     public abstract EntityType getEntityType();
 
     public abstract LootTableType getLootTableType();
 
-    public abstract float getSpeed();
-
     public abstract double getMaxHealth();
 
-    public abstract void onIncomingDamage(EntityDamageByEntityEvent event, LivingEntity boss, Player player);
+    protected abstract BossPhaseInfo getPhaseOne();
 
-    public abstract void onOutgoingDamage(EntityDamageByEntityEvent event, LivingEntity boss, Player player);
+    protected abstract BossPhaseInfo getPhaseTwo();
+
+    protected abstract BossPhaseInfo getPhaseThree();
 
     protected abstract void afterSpawn(LivingEntity livingEntity);
+
+    public void onIncomingDamage(EntityDamageByEntityEvent event, LivingEntity bossEntity, Player player) {
+        BossPhaseInfo bossPhaseInfo = this.fightPhases.get(this.getBossPhase(bossEntity));
+
+        this.getDamageHandler().reduceDamage(bossPhaseInfo.getIncomingDamageDecrease(), event, this.getName());
+        this.updateBossDisplayNameAndHealthDisplay(bossEntity);
+
+        for (BossAbility ability : bossPhaseInfo.getAbilities()) {
+            ability.procAbility(this, bossEntity, player);
+        }
+    }
+
+    public void onOutgoingDamage(EntityDamageByEntityEvent event, LivingEntity bossEntity, Player player) {
+        BossPhaseInfo bossPhaseInfo = this.fightPhases.get(this.getBossPhase(bossEntity));
+
+        this.getDamageHandler().increaseDamage(bossPhaseInfo.getOutgoingDamageIncrease(), event, this.getName());
+    }
 
     protected List<ItemStack> getLootForRarity(LootRarity lootRarity) {
         return LootTablePlugin.getInstance().getLootTableManager().getLootTable(this.getLootTableType()).getLootRarityMap().get(lootRarity);
@@ -108,10 +135,17 @@ public abstract class Boss implements Listener {
 
     public void giveLootToPlayer(Player player) {
         PlayerUtils.giveOrDropProtectedItem(player, LootTableAPI.getRandomLootItem(this.getLootTableType()), 5);
+        player.getLocation().getWorld().playSound(player.getLocation(), this.getDeathSound(), 1, 1);
     }
 
     public void updateBossDisplayNameAndHealthDisplay(LivingEntity entity) {
         entity.setCustomName(CC.translate(this.getBossDisplayName().replace("{health}", this.getHealthString(entity))));
+    }
+
+    public BossPhase getBossPhase(LivingEntity entity) {
+        double entityHealth = entity.getHealth();
+        double entityMaxHealth = entity.getMaxHealth();
+        return entityHealth > entityMaxHealth / 2 ? BossPhase.PHASE_ONE : entityHealth > entityMaxHealth / 4 ? BossPhase.PHASE_TWO : BossPhase.PHASE_THREE;
     }
 
     private String getHealthString(LivingEntity entity) {

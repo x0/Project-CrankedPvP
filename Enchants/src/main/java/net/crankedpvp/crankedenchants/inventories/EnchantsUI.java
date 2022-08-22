@@ -10,8 +10,6 @@ import net.crankedpvp.crankedenchants.struct.items.BookBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.event.inventory.InventoryType;
-import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;

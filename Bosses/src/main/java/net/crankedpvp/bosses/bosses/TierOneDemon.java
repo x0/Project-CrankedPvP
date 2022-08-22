@@ -1,8 +1,10 @@
 package net.crankedpvp.bosses.bosses;
 
+import net.crankedpvp.bosses.abilities.LightningStrike;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossAttributes;
 import net.crankedpvp.bosses.struct.BossGear;
+import net.crankedpvp.bosses.struct.BossPhaseInfo;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Color;
@@ -73,6 +75,11 @@ public class TierOneDemon extends Boss {
     }
 
     @Override
+    public Sound getDeathSound() {
+        return Sound.ITEM_PICKUP;
+    }
+
+    @Override
     public List<PotionEffect> getEffects() {
         return Collections.singletonList(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, Integer.MAX_VALUE, 0, true, false));
     }
@@ -88,23 +95,35 @@ public class TierOneDemon extends Boss {
     }
 
     @Override
-    public float getSpeed() {
-        return 0.5f;
-    }
-
-    @Override
     public double getMaxHealth() {
         return 100.0;
     }
 
     @Override
-    public void onIncomingDamage(EntityDamageByEntityEvent event, LivingEntity boss, Player player) {
-
+    protected BossPhaseInfo getPhaseOne() {
+        return BossPhaseInfo.builder()
+                .incomingDamageDecrease(5)
+                .outgoingDamageIncrease(5)
+                .abilities(Arrays.asList(new LightningStrike()))
+                .build();
     }
 
     @Override
-    public void onOutgoingDamage(EntityDamageByEntityEvent event, LivingEntity boss, Player player) {
-        super.getDamageHandler().increaseDamage(5, event, this.getName());
+    protected BossPhaseInfo getPhaseTwo() {
+        return BossPhaseInfo.builder()
+                .incomingDamageDecrease(6)
+                .outgoingDamageIncrease(6)
+                .abilities(Arrays.asList(new LightningStrike()))
+                .build();
+    }
+
+    @Override
+    protected BossPhaseInfo getPhaseThree() {
+        return BossPhaseInfo.builder()
+                .incomingDamageDecrease(8)
+                .outgoingDamageIncrease(8)
+                .abilities(Arrays.asList(new LightningStrike()))
+                .build();
     }
 
     @Override

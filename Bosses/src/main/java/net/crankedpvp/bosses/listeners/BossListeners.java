@@ -8,6 +8,7 @@ import net.crankedpvp.bosses.events.BossOutgoingPlayerDamageEvent;
 import net.crankedpvp.bosses.events.BossSpawnEvent;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossAttributes;
+import net.crankedpvp.bosses.struct.BossInfo;
 import net.crankedpvp.bosses.struct.BossManager;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
@@ -16,6 +17,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
@@ -32,7 +34,8 @@ public class BossListeners implements Listener {
     @EventHandler(priority = EventPriority.HIGH)
     public void onBossIncomingDamage(BossIncomingPlayerDamageEvent event) {
         event.getBoss().onIncomingDamage(event.getDamageEvent(), event.getVictim(), event.getAttacker());
-        event.getBoss().updateBossDisplayNameAndHealthDisplay(event.getVictim());
+        this.bossManager.updateDamageDealtToBossByPlayer(event.getVictim(), event.getAttacker(), event.getDamageEvent().getDamage());
+
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -47,13 +50,20 @@ public class BossListeners implements Listener {
 
     @EventHandler
     public void onBossDeath(BossDeathEvent event) {
+        BossInfo bossInfo = this.bossManager.getBossInfo(event.getEntity());
+        for (Player player : bossInfo.getTop3HighestDamage()) {
+            System.out.println("player: " + player.getName() + " Damage: " + bossInfo.getDamageDealtByPlayer(player));
+        }
+
         this.bossManager.removeBossFromCache(event.getEntity());
-        if (event.getKiller() != null)
+        if (event.getKiller() != null) {
             event.getBoss().giveLootToPlayer(event.getKiller());
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onBossEggClick(PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         BossAPI.getBossFromEgg(event.getItem()).ifPresent(boss -> {
             event.setCancelled(true);
             event.getPlayer().setItemInHand(ItemUtils.decreaseItemStackAmountByOne(event.getItem()));

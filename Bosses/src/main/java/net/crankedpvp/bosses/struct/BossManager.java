@@ -3,6 +3,7 @@ package net.crankedpvp.bosses.struct;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -16,7 +17,7 @@ public class BossManager {
     }
 
     public void addBossToCache(LivingEntity entity, Boss boss) {
-        this.aliveBosses.put(entity.getEntityId(), new BossInfo(boss, entity, BossPhase.PHASE_ONE));
+        this.aliveBosses.put(entity.getEntityId(), new BossInfo(boss, entity));
     }
 
     public void removeBossFromCache(Entity entity) {
@@ -40,14 +41,6 @@ public class BossManager {
         return this.aliveBosses.get(entity.getEntityId()).getBoss();
     }
 
-    public BossPhase getBossPhase(Entity entity) {
-        return this.aliveBosses.get(entity.getEntityId()).getBossPhase();
-    }
-
-    public void setBossPhase(Entity entity, BossPhase bossPhase) {
-        this.aliveBosses.get(entity.getEntityId()).setBossPhase(bossPhase);
-    }
-
     public BossInfo getBossInfo(Entity entity) {
         return this.aliveBosses.get(entity.getEntityId());
     }
@@ -61,5 +54,9 @@ public class BossManager {
             bossInfo.getLivingEntity().remove();
         }
         this.clearCache();
+    }
+
+    public void updateDamageDealtToBossByPlayer(Entity boss, Player player, double damage) {
+        this.getBossInfo(boss).updatePlayerDamage(player, damage);
     }
 }

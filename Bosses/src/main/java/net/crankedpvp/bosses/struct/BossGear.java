@@ -1,17 +1,25 @@
 package net.crankedpvp.bosses.struct;
 
 import lombok.Builder;
+import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
 
+@Getter
 @Builder
 public class BossGear {
 
-    private ItemBuilder helmet;
-    private ItemBuilder chestplate;
-    private ItemBuilder leggings;
-    private ItemBuilder boots;
-    private ItemBuilder weapon;
+    @Builder.Default
+    private ItemBuilder helmet = new ItemBuilder(Material.AIR);
+    @Builder.Default
+    private ItemBuilder chestplate = new ItemBuilder(Material.AIR);
+    @Builder.Default
+    private ItemBuilder leggings = new ItemBuilder(Material.AIR);
+    @Builder.Default
+    private ItemBuilder boots = new ItemBuilder(Material.AIR);
+    @Builder.Default
+    private ItemBuilder weapon = new ItemBuilder(Material.AIR);
 
     public void applyArmorToBoss(LivingEntity entity) {
         this.setHelmet(this.helmet, entity);
