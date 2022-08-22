@@ -21,8 +21,8 @@ public class EnchantsUI {
         this.enchantsGUI = new PaginatedGui(6, 54, "Enchants");
 
         this.enchantsGUI.setDefaultClickAction(event -> event.setCancelled(true));
+
         this.enchantsGUI.setCloseGuiAction(event -> Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {
-            event.getPlayer().closeInventory();
             PaginatedGui gui = new MainEnchantsUI().getEnchantsGUI();
             gui.open(event.getPlayer());
         }, 1L));
