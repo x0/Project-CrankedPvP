@@ -1,10 +1,12 @@
 package net.crankedpvp.bosses;
 
+import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.bosses.commands.AdminCommand;
 import net.crankedpvp.bosses.listeners.BossListeners;
 import net.crankedpvp.bosses.struct.Boss;
+import net.crankedpvp.bosses.struct.BossManager;
 import net.crankedpvp.bosses.struct.BossRegister;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -12,26 +14,31 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
+@Getter
 public class BossPlugin extends JavaPlugin {
 
     private CommandManager commandManager;
     private BossRegister bossRegister;
+    private BossManager bossManager;
 
     @Override
     public void onEnable() {
         this.bossRegister = new BossRegister(this);
         this.bossRegister.initialize();
 
-        PluginUtils.registerListeners(this, new BossListeners());
+        this.bossManager = new BossManager();
+
+        PluginUtils.registerListeners(this, new BossListeners(this));
 
         this.commandManager = new CommandManager(this);
         this.registerCommandParameters();
         this.registerCommandCompletion();
-        this.commandManager.register(new AdminCommand());
+        this.commandManager.register(new AdminCommand(this));
     }
 
     @Override
     public void onDisable() {
+        this.getBossManager().killAllAliveBosses();
         this.bossRegister.unregisterAll();
     }
 
@@ -44,7 +51,7 @@ public class BossPlugin extends JavaPlugin {
 
     private void registerCommandCompletion() {
         this.commandManager.getCompletionHandler().register("#bosses", input -> {
-            return BossRegister.getInstance().getBosses().values().stream().map(Boss::getID).collect(Collectors.toList());
+            return BossRegister.getInstance().getRegisteredBosses().values().stream().map(Boss::getID).collect(Collectors.toList());
         });
     }
 }

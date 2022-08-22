@@ -7,6 +7,7 @@ import com.sk89q.worldguard.protection.flags.StateFlag;
 import com.sk89q.worldguard.protection.managers.RegionManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
@@ -18,6 +19,10 @@ public class WorldGuardUtils {
 
     public static boolean canPvPInRegion(Player player) {
         return canPvPInRegion(player.getLocation());
+    }
+
+    public static boolean canPvPInRegion(LivingEntity entity) {
+        return canPvPInRegion(entity.getLocation());
     }
 
     public static boolean canPvPInRegion(Location location) {

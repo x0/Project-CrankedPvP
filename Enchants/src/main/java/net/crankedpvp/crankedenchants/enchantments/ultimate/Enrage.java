@@ -24,6 +24,8 @@ public class Enrage extends WeaponDamageEventEnchant {
             multi += 10;
         if (hpPercent <= 0.25D)
             multi += 10;
+
+        if (multi == 0) return;
         super.getDamageHandler().increaseDamage(multi, event, this.getName());
     }
 }
