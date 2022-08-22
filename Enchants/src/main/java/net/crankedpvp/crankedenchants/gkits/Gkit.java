@@ -63,4 +63,24 @@ public class Gkit {
 
         InventoryUtils.giveItemToPlayer(player, items);
     }
+
+    public List<ItemStack> getItems() {
+        List<ItemStack> items = new ArrayList<>();
+
+        this.lootList.forEach((itemStackChancePair, configEnchants) -> {
+            if (Math.random() < itemStackChancePair.getRight()) {
+                if (configEnchants == null) {
+                    items.add(itemStackChancePair.getLeft());
+                    return;
+                }
+
+                EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStackChancePair.getLeft());
+
+                configEnchants.getEnchants().forEach((enchantment, minMaxValue) -> enchantedItemBuilder.addEnchantment(enchantment, enchantment.getMax()));
+
+                items.add(enchantedItemBuilder.build());
+            }
+        });
+        return items;
+    }
 }

@@ -26,6 +26,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
@@ -35,8 +36,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class NaturesWrath extends ArmorIncomingPVPDamageEventEnchant implements SoulEnchant {
-
-    //TODO: message
 
     @ConfigValue
     private double procChance = 0.02;
@@ -135,6 +134,14 @@ public class NaturesWrath extends ArmorIncomingPVPDamageEventEnchant implements 
         NaturesWrathCache naturesWrathCache = CacheUtils.getNaturesWrathCache(event.getEntity());
         if (naturesWrathCache.isAffected()) {
             naturesWrathCache.removeNaturesWrathEffect(event.getEntity());
+        }
+    }
+
+    @EventHandler
+    public void onPlayerLeaveWhileNatured(PlayerKickEvent event) {
+        NaturesWrathCache naturesWrathCache = CacheUtils.getNaturesWrathCache(event.getPlayer());
+        if (naturesWrathCache.isAffected()) {
+            naturesWrathCache.removeNaturesWrathEffect(event.getPlayer());
         }
     }
 

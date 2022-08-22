@@ -16,6 +16,7 @@ import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
@@ -169,6 +170,11 @@ public class SoulListener implements Listener {
 
     @EventHandler
     public void onDisconnectWhileInSoulMode(PlayerQuitEvent event) {
+        this.soulManager.disableSoulMode(event.getPlayer());
+    }
+
+    @EventHandler
+    public void onDisconnectWhileInSoulMode(PlayerKickEvent event) {
         this.soulManager.disableSoulMode(event.getPlayer());
     }
 

@@ -67,6 +67,14 @@ public final class CacheUtils {
         return (NaturesWrathCache) CacheManager.getInstance().getCachedPlayer(player).getCache("natures-wrath");
     }
 
+    public static AbyssCache getAbyssCache(Player player) {
+        AbyssCache abyssCache = (AbyssCache) CacheManager.getInstance().getCachedPlayer(player).getCache("abyss");
+
+        if (abyssCache == null) CacheManager.getInstance().getCachedPlayer(player).registerCache(new AbyssCache());
+
+        return (AbyssCache) CacheManager.getInstance().getCachedPlayer(player).getCache("abyss");
+    }
+
     public static DivineCache getDivineCache(Player player) {
         DivineCache divineCache = (DivineCache) CacheManager.getInstance().getCachedPlayer(player).getCache("divine_proc_time");
 

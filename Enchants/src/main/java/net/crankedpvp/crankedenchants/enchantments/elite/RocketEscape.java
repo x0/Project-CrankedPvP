@@ -15,6 +15,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -80,6 +81,11 @@ public class RocketEscape extends ArmorIncomingPVPDamageEventEnchant implements 
 
     @EventHandler
     public void onLeaveWhileInNoFallDamageList(PlayerQuitEvent event) {
+        this.noFallDamage.remove(event.getPlayer());
+    }
+
+    @EventHandler
+    public void onLeaveWhileInNoFallDamageList(PlayerKickEvent event) {
         this.noFallDamage.remove(event.getPlayer());
     }
 

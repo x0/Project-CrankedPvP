@@ -12,6 +12,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 
@@ -24,6 +25,11 @@ public class EnchantmentListener implements Listener {
 
     @EventHandler
     public void onPlayerLeave(PlayerQuitEvent event) {
+        CrankedEnchantsAPI.clearEnchantsFromCache(event.getPlayer());
+    }
+
+    @EventHandler
+    public void onPlayerLeave(PlayerKickEvent event) {
         CrankedEnchantsAPI.clearEnchantsFromCache(event.getPlayer());
     }
 

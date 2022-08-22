@@ -26,6 +26,7 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 
@@ -269,6 +270,11 @@ public class ItemListener implements Listener {
 
     @EventHandler
     public void onLeave(PlayerQuitEvent event) {
+        this.renameTagList.remove(event.getPlayer());
+    }
+
+    @EventHandler
+    public void onLeave(PlayerKickEvent event) {
         this.renameTagList.remove(event.getPlayer());
     }
 

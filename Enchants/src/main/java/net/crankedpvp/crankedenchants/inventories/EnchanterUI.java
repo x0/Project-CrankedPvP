@@ -2,6 +2,7 @@ package net.crankedpvp.crankedenchants.inventories;
 
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.language.Language;
+import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.config.ConfigManager;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedutils.utils.XPUtils;
@@ -9,7 +10,9 @@ import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.kyori.adventure.text.Component;
+import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -60,7 +63,7 @@ public class EnchanterUI {
                     }
                 }
                 if (event.getClick() == ClickType.RIGHT) {
-                    PaginatedGui enchantsUI = new EnchantsUI(enchantTier).getEnchantsUI();
+                    PaginatedGui enchantsUI = new EnchantsGUI(EnchantRegister.getInstance().getOrderedEnchantments(enchantTier)).getEnchantsGUI();
                     enchantsUI.open(event.getWhoClicked());
                 }
             });
