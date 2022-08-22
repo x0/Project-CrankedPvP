@@ -6,6 +6,7 @@ import lombok.Getter;
 import net.crankedpvp.crankedenchants.gkits.Gkit;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 public class GkitPreviewUI {
@@ -13,12 +14,12 @@ public class GkitPreviewUI {
     @Getter
     public PaginatedGui gKitPreviewUI;
 
-    public GkitPreviewUI(Gkit gkit) {
+    public GkitPreviewUI(Gkit gkit, Player player) {
         this.gKitPreviewUI = new PaginatedGui(4, 36, gkit.getName() + " Gkit Preview");
         this.gKitPreviewUI.setDefaultClickAction(event -> event.setCancelled(true));
-        this.gKitPreviewUI.setItem(3, 6, new GuiItem(new ItemBuilder(Material.BARRIER).setName("&cGo Back").colorize().build(), event -> {
+        this.gKitPreviewUI.setItem(4, 5, new GuiItem(new ItemBuilder(Material.BARRIER).setName("&cGo Back").colorize().build(), event -> {
             event.getWhoClicked().closeInventory();
-            PaginatedGui gui = new GkitsUI().getGkitsUI();
+            PaginatedGui gui = new GkitsUI(player).getGkitsUI();
             gui.open(event.getWhoClicked());
         }));
         for (ItemStack item : gkit.getItems()) {

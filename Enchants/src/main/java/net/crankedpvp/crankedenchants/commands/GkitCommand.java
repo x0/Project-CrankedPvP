@@ -26,7 +26,7 @@ public class GkitCommand extends CommandBase {
     @Default
     public void mainCommand(Player sender, @Optional @Completion("#gkits") Gkit gkit)  {
         if (gkit == null) {
-            GkitsUI gkitsUI = new GkitsUI();
+            GkitsUI gkitsUI = new GkitsUI(sender);
             gkitsUI.getGkitsUI().open(sender);
             return;
         }

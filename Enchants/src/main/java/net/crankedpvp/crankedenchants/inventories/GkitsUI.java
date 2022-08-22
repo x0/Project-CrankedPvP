@@ -15,32 +15,33 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class GkitsUI {
 
     @Getter
     private final PaginatedGui gkitsUI;
 
-    public GkitsUI() {
+    public GkitsUI(Player player) {
         this.gkitsUI = Gui.paginated().
                 title(Component.text("Gkits Menu"))
                 .rows(4)
                 .disableAllInteractions()
                 .create();
 
-        ItemStack prevPage = (new ItemBuilder(Material.ARROW, "&c<- Previous Page", "&7Right-Click&7 to go to the previous page.")).colorize().build();
-        ItemStack nextPage = (new ItemBuilder(Material.ARROW, "&aNext Page ->", "&7Right-Click&7 to go to the next page.")).colorize().build();
-        this.gkitsUI.setItem(4, 3, new GuiItem(prevPage, event -> gkitsUI.previous()));
-        this.gkitsUI.setItem(4, 7, new GuiItem(nextPage, event -> gkitsUI.next()));
 
         this.gkitsUI.getFiller().fillBottom(new GuiItem(new ItemBuilder(Material.STAINED_GLASS_PANE).setName("").setDurability((short) 7).build()));
 
         for (Gkit gkit : CrankedEnchants.getInstance().getGkitManager().getGkits()) {
             if (!gkit.isShowInUI()) continue;
-            this.gkitsUI.addItem(new GuiItem(gkit.getGuiItem(), event -> {
-                Player player = (Player) event.getWhoClicked();
+            User user = CrankedEnchants.getInstance().getUserManager().getUserOrCreate(player.getUniqueId());
+
+
+            this.gkitsUI.addItem(new GuiItem(gkit.getGuiItem(player), event -> {
 
                 if (event.isRightClick()) {
-                    GkitPreviewUI gkitPreviewUI = new GkitPreviewUI(gkit);
+                    GkitPreviewUI gkitPreviewUI = new GkitPreviewUI(gkit, player);
                     gkitPreviewUI.getGKitPreviewUI().open(player);
                     return;
                 }
@@ -50,7 +51,6 @@ public class GkitsUI {
                     return;
                 }
 
-                User user = CrankedEnchants.getInstance().getUserManager().getUserOrCreate(player.getUniqueId());
 
                 if (user.hasCooldownOnKit(gkit)) {
                     Language.KIT_COOLDOWN.send(player, string -> string.replace(
