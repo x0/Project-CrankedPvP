@@ -7,10 +7,7 @@ import net.crankedpvp.bosses.events.BossIncomingPlayerDamageEvent;
 import net.crankedpvp.bosses.events.BossOutgoingPlayerDamageEvent;
 import net.crankedpvp.bosses.events.BossSpawnEvent;
 import net.crankedpvp.bosses.language.Language;
-import net.crankedpvp.bosses.struct.Boss;
-import net.crankedpvp.bosses.struct.BossAttributes;
-import net.crankedpvp.bosses.struct.BossInfo;
-import net.crankedpvp.bosses.struct.BossManager;
+import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.LivingEntity;
@@ -59,6 +56,9 @@ public class BossListeners implements Listener {
         BossInfo bossInfo = this.bossManager.getBossInfo(event.getEntity());
         bossInfo.getBoss().handleBossDeath(event, bossInfo);
         this.bossManager.removeBossFromCache(event.getEntity());
+        for (BossAbility bossAbility : bossInfo.getBoss().getBossAbilities()) {
+            bossAbility.removeFromCooldownCache(event.getEntity());
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH)

@@ -4,14 +4,15 @@ import net.crankedpvp.crankedutils.utils.StringUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 
+import java.util.HashMap;
 import java.util.Locale;
 
 public abstract class BossAbility {
 
-    private BossAbilityCooldown bossAbilityCooldown;
+    private final HashMap<Integer, Long> bossAbilityCooldowns;
 
     protected BossAbility() {
-        this.bossAbilityCooldown = new BossAbilityCooldown(this, this.getCooldownLength());
+        this.bossAbilityCooldowns = new HashMap<>();
     }
 
     public abstract String getName();
@@ -22,19 +23,24 @@ public abstract class BossAbility {
 
     public abstract double procChance();
 
-    public void updateAbilityCooldown() {
-        this.bossAbilityCooldown = new BossAbilityCooldown(this, this.getCooldownLength());
+    public void updateAbilityCooldown(LivingEntity entity) {
+        this.bossAbilityCooldowns.put(entity.getEntityId(), System.currentTimeMillis());
     }
 
-    public boolean isAbilityOnCooldown() {
-        return this.bossAbilityCooldown.isActive();
+    public boolean isAbilityOnCooldown(LivingEntity entity) {
+        return this.getCooldownLength() + this.bossAbilityCooldowns.get(entity.getEntityId()) > System.currentTimeMillis();
     }
 
-    public void procAbility(Boss boss, LivingEntity BossEntity, Player player) {
-        if (this.isAbilityOnCooldown()) return;
+    public void removeFromCooldownCache(LivingEntity entity) {
+        this.bossAbilityCooldowns.remove(entity.getEntityId());
+    }
+
+    public void procAbility(Boss boss, LivingEntity bossEntity, Player player) {
+        if (this.isAbilityOnCooldown(bossEntity)) return;
         if (Math.random() < this.procChance()) return;
 
-        this.abilityEffect(boss, BossEntity, player);
+        this.updateAbilityCooldown(bossEntity);
+        this.abilityEffect(boss, bossEntity, player);
     }
 
     public String getID() {

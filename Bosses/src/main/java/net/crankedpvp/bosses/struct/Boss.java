@@ -22,10 +22,10 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 
-import java.util.EnumMap;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 import java.util.logging.Level;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 
 public abstract class Boss implements Listener {
@@ -187,5 +187,13 @@ public abstract class Boss implements Listener {
         if (!this.showDeathMessage()) return;
         Language.BOSS_DAMAGE_TITLE.sendPlayers(Bukkit.getOnlinePlayers(), s -> s.replace("{boss}", event.getBoss().getName()));
         Language.BOSS_DAMAGE_LINE.sendPlayers(Bukkit.getOnlinePlayers(), s -> s.replace("{rank}", String.valueOf(rank)).replace("{player}", player.getName()).replace("{damage}", String.valueOf(damage)));
+    }
+
+    public Set<BossAbility> getBossAbilities() {
+        Set<BossAbilities> bossAbilities = new HashSet<>();
+            Stream.of(this.getPhaseOne().getAbilities(), this.getPhaseTwo().getAbilities(), this.getPhaseThree().getAbilities())
+            .forEach(bossAbilities::addAll);
+
+        return bossAbilities.stream().map(BossAbilities::getAbilityInstance).collect(Collectors.toSet());
     }
 }
