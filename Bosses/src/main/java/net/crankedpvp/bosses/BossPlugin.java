@@ -4,6 +4,7 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.bosses.commands.AdminCommand;
+import net.crankedpvp.bosses.language.LanguageHandler;
 import net.crankedpvp.bosses.listeners.BossListeners;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossManager;
@@ -20,9 +21,13 @@ public class BossPlugin extends JavaPlugin {
     private CommandManager commandManager;
     private BossRegister bossRegister;
     private BossManager bossManager;
+    private LanguageHandler languageHandler;
 
     @Override
     public void onEnable() {
+        this.languageHandler = new LanguageHandler(this);
+        this.languageHandler.load();
+
         this.bossRegister = new BossRegister(this);
         this.bossRegister.initialize();
 

@@ -14,7 +14,7 @@ public abstract class BossAbility {
         this.bossAbilityCooldown = new BossAbilityCooldown(this, this.getCooldownLength());
     }
 
-    public abstract String getAbilityName();
+    public abstract String getName();
 
     protected abstract void abilityEffect(Boss boos, LivingEntity BossEntity, Player player);
 
@@ -37,7 +37,7 @@ public abstract class BossAbility {
         this.abilityEffect(boss, BossEntity, player);
     }
 
-    public String getAbilityId() {
-        return StringUtils.toNiceString(this.getAbilityName()).toLowerCase(Locale.ROOT);
+    public String getID() {
+        return StringUtils.toNiceString(this.getName()).toLowerCase(Locale.ROOT);
     }
 }

@@ -11,7 +11,7 @@ import java.util.List;
 public class BossPhaseInfo {
 
     @Builder.Default
-    private List<BossAbility> abilities = Collections.emptyList();
+    private List<BossAbilities> abilities = Collections.emptyList();
     @Builder.Default
     private double outgoingDamageIncrease = 0;
     @Builder.Default

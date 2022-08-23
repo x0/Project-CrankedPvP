@@ -7,7 +7,7 @@ import org.bukkit.entity.Player;
 
 public class LightningStrike extends BossAbility {
     @Override
-    public String getAbilityName() {
+    public String getName() {
         return "Lightning Strike";
     }
 

@@ -1,5 +1,9 @@
 CBO_COMMAND_HELP:
   - "&8--- &4Cranked &cBosses &8---"
   - "&4/cbo &cegg &7<boss> [player]"
-  - ADMIN_RELOADING: "&c&l(!) &7Reloading configs now..."
+ADMIN_RELOADING: "&c&l(!) &7Reloading configs now..."
 ADMIN_RELOADED: "&c&l(!) &7Reloaded configs and other cool stuff. Took &4%took%ms&7."
+BOSS_DAMAGE_TITLE:
+  - "&c&l(!) &7The {boss} was successfully killed"
+  - "&7Top Damage:"
+BOSS_DAMAGE_LINE: "&6Rank: #{rank} &8- &7{player} &4Damage: &c{damage}%"

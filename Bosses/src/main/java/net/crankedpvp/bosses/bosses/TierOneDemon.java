@@ -1,10 +1,7 @@
 package net.crankedpvp.bosses.bosses;
 
 import net.crankedpvp.bosses.abilities.LightningStrike;
-import net.crankedpvp.bosses.struct.Boss;
-import net.crankedpvp.bosses.struct.BossAttributes;
-import net.crankedpvp.bosses.struct.BossGear;
-import net.crankedpvp.bosses.struct.BossPhaseInfo;
+import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Color;
@@ -12,8 +9,6 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -100,11 +95,21 @@ public class TierOneDemon extends Boss {
     }
 
     @Override
+    public boolean showDeathMessage() {
+        return true;
+    }
+
+    @Override
+    public BossRewardSystem getBossRewardSystem() {
+        return BossRewardSystem.GIVE_TO_TOP_3_PLAYERS;
+    }
+
+    @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
                 .incomingDamageDecrease(5)
                 .outgoingDamageIncrease(5)
-                .abilities(Arrays.asList(new LightningStrike()))
+                .abilities(Collections.singletonList(BossAbilities.LIGHTNING_STRIKE))
                 .build();
     }
 
@@ -113,7 +118,7 @@ public class TierOneDemon extends Boss {
         return BossPhaseInfo.builder()
                 .incomingDamageDecrease(6)
                 .outgoingDamageIncrease(6)
-                .abilities(Arrays.asList(new LightningStrike()))
+                .abilities(Collections.singletonList(BossAbilities.LIGHTNING_STRIKE))
                 .build();
     }
 
@@ -122,7 +127,7 @@ public class TierOneDemon extends Boss {
         return BossPhaseInfo.builder()
                 .incomingDamageDecrease(8)
                 .outgoingDamageIncrease(8)
-                .abilities(Arrays.asList(new LightningStrike()))
+                .abilities(Collections.singletonList(BossAbilities.LIGHTNING_STRIKE))
                 .build();
     }
 

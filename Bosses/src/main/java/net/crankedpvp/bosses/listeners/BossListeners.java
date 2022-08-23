@@ -6,6 +6,7 @@ import net.crankedpvp.bosses.events.BossDeathEvent;
 import net.crankedpvp.bosses.events.BossIncomingPlayerDamageEvent;
 import net.crankedpvp.bosses.events.BossOutgoingPlayerDamageEvent;
 import net.crankedpvp.bosses.events.BossSpawnEvent;
+import net.crankedpvp.bosses.language.Language;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossAttributes;
 import net.crankedpvp.bosses.struct.BossInfo;
@@ -33,9 +34,14 @@ public class BossListeners implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onBossIncomingDamage(BossIncomingPlayerDamageEvent event) {
-        event.getBoss().onIncomingDamage(event.getDamageEvent(), event.getVictim(), event.getAttacker());
-        this.bossManager.updateDamageDealtToBossByPlayer(event.getVictim(), event.getAttacker(), event.getDamageEvent().getDamage());
+        LivingEntity bossEntity = event.getVictim();
 
+        event.getBoss().onIncomingDamage(event.getDamageEvent(), bossEntity, event.getAttacker());
+
+        double baseDamage = event.getDamageEvent().getFinalDamage();
+        double damage = bossEntity.getHealth() - baseDamage >= 0 ? baseDamage : bossEntity.getHealth();
+
+        this.bossManager.updateDamageDealtToBossByPlayer(event.getVictim(), event.getAttacker(), damage);
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -51,14 +57,8 @@ public class BossListeners implements Listener {
     @EventHandler
     public void onBossDeath(BossDeathEvent event) {
         BossInfo bossInfo = this.bossManager.getBossInfo(event.getEntity());
-        for (Player player : bossInfo.getTop3HighestDamage()) {
-            System.out.println("player: " + player.getName() + " Damage: " + bossInfo.getDamageDealtByPlayer(player));
-        }
-
+        bossInfo.getBoss().handleBossDeath(event, bossInfo);
         this.bossManager.removeBossFromCache(event.getEntity());
-        if (event.getKiller() != null) {
-            event.getBoss().giveLootToPlayer(event.getKiller());
-        }
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -110,7 +110,7 @@ public class BossListeners implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onBossDamagedByPlayer(EntityDamageByEntityEvent event) {
         if (!this.bossManager.isBoss(event.getEntity())) return;
         if (!(event.getDamager() instanceof Player)) return;

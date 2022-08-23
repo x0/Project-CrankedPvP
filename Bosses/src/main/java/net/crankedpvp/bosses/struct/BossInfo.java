@@ -38,4 +38,14 @@ public class BossInfo {
                 .map(Bukkit::getPlayer)
                 .collect(Collectors.toList());
     }
+
+    public Player getHighestDamage() {
+        return this.damageDealtToBossByPlayers.entrySet().stream()
+                .sorted(Map.Entry.<UUID, Double>comparingByValue().reversed())
+                .map(Map.Entry::getKey)
+                .map(Bukkit::getPlayer)
+                .findFirst()
+                .orElse(null)
+                ;
+    }
 }

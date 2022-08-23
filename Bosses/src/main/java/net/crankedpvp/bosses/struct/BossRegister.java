@@ -33,8 +33,8 @@ public class BossRegister {
         );
     }
 
-    private void registerAll(Boss... bosss) {
-        for (Boss boss : bosss) {
+    private void registerAll(Boss... bosses) {
+        for (Boss boss : bosses) {
             register(boss);
         }
     }

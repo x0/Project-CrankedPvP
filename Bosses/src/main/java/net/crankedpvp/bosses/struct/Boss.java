@@ -2,6 +2,8 @@ package net.crankedpvp.bosses.struct;
 
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
+import net.crankedpvp.bosses.events.BossDeathEvent;
+import net.crankedpvp.bosses.language.Language;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
@@ -66,6 +68,10 @@ public abstract class Boss implements Listener {
 
     public abstract double getMaxHealth();
 
+    public abstract boolean showDeathMessage();
+
+    public abstract BossRewardSystem getBossRewardSystem();
+
     protected abstract BossPhaseInfo getPhaseOne();
 
     protected abstract BossPhaseInfo getPhaseTwo();
@@ -80,8 +86,8 @@ public abstract class Boss implements Listener {
         this.getDamageHandler().reduceDamage(bossPhaseInfo.getIncomingDamageDecrease(), event, this.getName());
         this.updateBossDisplayNameAndHealthDisplay(bossEntity);
 
-        for (BossAbility ability : bossPhaseInfo.getAbilities()) {
-            ability.procAbility(this, bossEntity, player);
+        for (BossAbilities ability : bossPhaseInfo.getAbilities()) {
+            ability.getAbilityInstance().procAbility(this, bossEntity, player);
         }
     }
 
@@ -153,5 +159,33 @@ public abstract class Boss implements Listener {
         double entityMaxHealth = entity.getMaxHealth();
         ChatColor color = entityHealth > entityMaxHealth / 2 ? ChatColor.GREEN : entityHealth > entityMaxHealth / 4 ? ChatColor.GOLD : ChatColor.RED;
         return color + "" + (int) entityHealth + "&8/&a" + (int) entityMaxHealth + "&r";
+    }
+
+    //TODO: get players who want to receive the message
+    public void handleBossDeath(BossDeathEvent event, BossInfo bossInfo) {
+
+        switch (this.getBossRewardSystem()) {
+            case GIVE_TO_TOP_PLAYER:
+                this.giveRewardsToOnePlayer(event, bossInfo, 1, bossInfo.getHighestDamage());
+                break;
+            case GIVE_TO_TOP_3_PLAYERS:
+                int i = 1;
+                for (Player player : bossInfo.getTop3HighestDamage()) {
+                    this.giveRewardsToOnePlayer(event, bossInfo, i, player);
+                    i++;
+                }
+                break;
+        }
+
+
+    }
+
+    private void giveRewardsToOnePlayer(BossDeathEvent event, BossInfo bossInfo, int rank, Player player) {
+        event.getBoss().giveLootToPlayer(event.getKiller());
+        int damage = (int) bossInfo.getDamageDealtByPlayer(player) / (int) bossInfo.getBoss().getMaxHealth() * 100;
+
+        if (!this.showDeathMessage()) return;
+        Language.BOSS_DAMAGE_TITLE.sendPlayers(Bukkit.getOnlinePlayers(), s -> s.replace("{boss}", event.getBoss().getName()));
+        Language.BOSS_DAMAGE_LINE.sendPlayers(Bukkit.getOnlinePlayers(), s -> s.replace("{rank}", String.valueOf(rank)).replace("{player}", player.getName()).replace("{damage}", String.valueOf(damage)));
     }
 }
