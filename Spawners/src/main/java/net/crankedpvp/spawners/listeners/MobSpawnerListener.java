@@ -2,10 +2,8 @@ package net.crankedpvp.spawners.listeners;
 
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
-import net.crankedpvp.collectors.CollectorsPlugin;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EntityUtils;
-import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.configs.MakeSpawner;
 import net.crankedpvp.spawners.data.spawners.SpawnerData;
@@ -26,7 +24,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockPlaceEvent;
-import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -146,7 +143,7 @@ public class MobSpawnerListener implements Listener {
             player.sendMessage(CC.translate("&4&lSpawner Info"));
             player.sendMessage(CC.RedB + " * " + CC.White + "Type: " + CC.Red + EntityUtils.getEntityName(type));
             player.sendMessage(CC.RedB + " * " + CC.White + "Amount: " + CC.Red + amount);
-            player.sendMessage(CC.RedB + " * " + CC.White + "Income: " + CC.Red +"$" + NumberUtils.formatMoney(CollectorsPlugin.INSTANCE.getSpawnerUtil().getMoneyPerMinute(type)*60) + "/h");
+            //player.sendMessage(CC.RedB + " * " + CC.White + "Income: " + CC.Red +"$" + NumberUtils.formatMoney(CollectorsPlugin.INSTANCE.getSpawnerUtil().getMoneyPerMinute(type)*60) + "/h");
             player.sendMessage(CC.translate(""));
 
         }

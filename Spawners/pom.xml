@@ -27,11 +27,6 @@
             <scope>system</scope>
             <systemPath>${project.basedir}/../.lib/WineSpigot-V1.4.4.3.jar</systemPath>
         </dependency>
-
-        <dependency>
-            <artifactId>Collectors</artifactId>
-            <groupId>net.crankedpvp</groupId>
-        </dependency>
         <dependency>
             <artifactId>Utils</artifactId>
             <groupId>net.crankedpvp</groupId>
