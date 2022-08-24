@@ -7,6 +7,7 @@ import net.crankedpvp.bosses.language.Language;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
+import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.loottable.LootTableAPI;
@@ -22,6 +23,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 
+import java.text.DecimalFormat;
 import java.util.*;
 import java.util.logging.Level;
 import java.util.stream.Collectors;
@@ -166,12 +168,17 @@ public abstract class Boss implements Listener {
 
         switch (this.getBossRewardSystem()) {
             case GIVE_TO_TOP_PLAYER:
+                if (this.showDeathMessage())
+                    Language.BOSS_DAMAGE_TITLE.sendPlayers(Bukkit.getOnlinePlayers(), s -> s.replace("{boss}", event.getBoss().getName()));
                 this.giveRewardsToOnePlayer(event, bossInfo, 1, bossInfo.getHighestDamage());
                 break;
             case GIVE_TO_TOP_3_PLAYERS:
                 int i = 1;
+                if (this.showDeathMessage())
+                    Language.BOSS_DAMAGE_TITLE.sendPlayers(Bukkit.getOnlinePlayers(), s -> s.replace("{boss}", event.getBoss().getName()));
                 for (Player player : bossInfo.getTop3HighestDamage()) {
                     this.giveRewardsToOnePlayer(event, bossInfo, i, player);
+                    System.out.println(player + " damage: " + (int) bossInfo.getDamageDealtByPlayer(player));
                     i++;
                 }
                 break;
@@ -181,12 +188,11 @@ public abstract class Boss implements Listener {
     }
 
     private void giveRewardsToOnePlayer(BossDeathEvent event, BossInfo bossInfo, int rank, Player player) {
-        event.getBoss().giveLootToPlayer(event.getKiller());
-        int damage = (int) bossInfo.getDamageDealtByPlayer(player) / (int) bossInfo.getBoss().getMaxHealth() * 100;
+        //event.getBoss().giveLootToPlayer(event.getKiller());
+        double damage = ( bossInfo.getDamageDealtByPlayer(player) / bossInfo.getBoss().getMaxHealth()) * 100;
 
         if (!this.showDeathMessage()) return;
-        Language.BOSS_DAMAGE_TITLE.sendPlayers(Bukkit.getOnlinePlayers(), s -> s.replace("{boss}", event.getBoss().getName()));
-        Language.BOSS_DAMAGE_LINE.sendPlayers(Bukkit.getOnlinePlayers(), s -> s.replace("{rank}", String.valueOf(rank)).replace("{player}", player.getName()).replace("{damage}", String.valueOf(damage)));
+        Language.BOSS_DAMAGE_LINE.sendPlayers(Bukkit.getOnlinePlayers(), s -> s.replace("{rank}", String.valueOf(rank)).replace("{player}", player.getName()).replace("{damage}", NumberUtils.formatMoney(damage)));
     }
 
     public Set<BossAbility> getBossAbilities() {
