@@ -19,6 +19,10 @@ public class Angelic extends ArmorIncomingPVPDamageEventEnchant {
     private double procChance = 0.004;
     @ConfigValue
     private int cooldown = 25;
+    @ConfigValue
+    private int healAmount = 1;
+    @ConfigValue
+    private long timesItHeals = 4;
 
     public Angelic() {
         super("Angelic", EnchantTier.ULTIMATE, true, 5, EnchantType.ARMOR, "Heals health over time whenever", "damaged by an enemy.");
@@ -29,8 +33,7 @@ public class Angelic extends ArmorIncomingPVPDamageEventEnchant {
         if (super.isOnCooldown(victim)) return;
 
         if (Math.random() < procChance * enchantInfo.getLevel()) {
-            BukkitTask task = new AngelicTask(victim).runTaskTimer(CrankedEnchants.getInstance(), 20L, 20L);
-            Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), task::cancel, 100L);
+            new AngelicTask(victim, this.healAmount, this.timesItHeals).runTaskTimer(CrankedEnchants.getInstance(), 0L, 20L);
             super.registerCooldown(victim, cooldown);
         }
     }

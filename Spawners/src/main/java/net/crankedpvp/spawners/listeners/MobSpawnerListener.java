@@ -115,6 +115,8 @@ public class MobSpawnerListener implements Listener {
                 ((CreatureSpawner) location.getBlock().getState()).setSpawnedType(type);
                 SpawnerPlaceEvent spawnerPlaceEvent = new SpawnerPlaceEvent(location);
                 Bukkit.getPluginManager().callEvent(spawnerPlaceEvent);
+
+                //TODO: look into fixing this
 /*                if (CollectorManager.DELEGATE.isCollectorContained(event.getBlock().getLocation())) {
                     Collector collector = CollectorManager.DELEGATE.getCollector(event.getBlock().getLocation());
                     collector.clearSpawners();

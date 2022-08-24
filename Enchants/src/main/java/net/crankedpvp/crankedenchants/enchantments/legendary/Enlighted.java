@@ -13,6 +13,8 @@ public class Enlighted extends ArmorIncomingPVPDamageEventEnchant {
 
     @ConfigValue
     private double procChance = 0.075;
+    @ConfigValue
+    private int cooldown = 20;
 
     public Enlighted() {
         super("Enlighted", EnchantTier.LEGENDARY, true, 3, EnchantType.ARMOR, "Has a chance to heal you", "while taking damage");
@@ -24,7 +26,7 @@ public class Enlighted extends ArmorIncomingPVPDamageEventEnchant {
 
         if (Math.random() < procChance * enchantInfo.getLevel()) {
             super.getDamageHandler().healEntity(victim, enchantInfo.getAmount(), this.getName());
-            super.registerCooldown(victim, 10);
+            super.registerCooldown(victim, cooldown);
         }
     }
 }
