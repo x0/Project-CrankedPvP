@@ -16,4 +16,26 @@
         <maven.compiler.target>8</maven.compiler.target>
     </properties>
 
+    <dependencies>
+        <dependency>
+            <artifactId>Utils</artifactId>
+            <groupId>net.crankedpvp</groupId>
+        </dependency>
+        <dependency>
+            <artifactId>LootTable</artifactId>
+            <groupId>net.crankedpvp</groupId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>StorageUtils</artifactId>
+            <version>1.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/../StorageUtils/target/StorageUtils-1.0-shaded.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Bosses</artifactId>
+        </dependency>
+    </dependencies>
+
 </project>

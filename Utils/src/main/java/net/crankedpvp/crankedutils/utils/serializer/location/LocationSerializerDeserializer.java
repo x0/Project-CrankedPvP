@@ -1,11 +1,10 @@
 package net.crankedpvp.crankedutils.utils.serializer.location;
 
-import net.crankedpvp.crankedutils.utils.serializer.VariableSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 
-public class LocationSerializer {
+public class LocationSerializerDeserializer {
 
     public static String serialize(Location obj) {
         if (obj == null) {

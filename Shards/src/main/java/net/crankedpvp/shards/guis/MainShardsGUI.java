@@ -1,19 +1,18 @@
 package net.crankedpvp.shards.guis;
 
-import com.earth2me.essentials.utils.DateUtil;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
-import net.crankedpvp.crankedutils.utils.StringUtils;
-import net.crankedpvp.crankedutils.utils.TimeUtils;
-import net.crankedpvp.shards.ShardsPlugin;
-import net.crankedpvp.shards.language.Language;
-import net.crankedpvp.shards.managers.ShardsManager;
-import net.crankedpvp.shards.data.ShardsUser;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
+import net.crankedpvp.crankedutils.utils.StringUtils;
+import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import net.crankedpvp.shards.ShardsPlugin;
+import net.crankedpvp.shards.data.ShardsUser;
+import net.crankedpvp.shards.language.Language;
+import net.crankedpvp.shards.managers.ShardsManager;
 import net.crankedpvp.shards.struct.ShardTransaction;
 import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
@@ -27,8 +26,9 @@ import java.util.concurrent.TimeUnit;
 
 @Getter
 public class MainShardsGUI {
-    private PaginatedGui shardsGUI;
-    private ShardsManager shardsManager = ShardsPlugin.getInstance().getShardsManager();
+
+    private final PaginatedGui shardsGUI;
+    private final ShardsManager shardsManager = ShardsPlugin.getInstance().getShardsManager();
 
     public MainShardsGUI(Player player) {
         ShardsUser shardsUser = shardsManager.getShardsUser(player.getUniqueId());
