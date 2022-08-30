@@ -10,6 +10,7 @@ import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.items.WaveSpawnerItem;
@@ -83,7 +84,7 @@ public class WaveSpawnerSettingsUI {
 
     private GuiAction<InventoryClickEvent> getEditMaterialAction() {
         return event -> {
-            if (event.getCursor() == null) return;
+            if (ItemUtils.isAirOrNull(event.getCursor())) return;
             if (!event.getCursor().getType().isBlock()) return;
             this.material = event.getCursor().getType();
 
