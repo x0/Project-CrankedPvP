@@ -17,13 +17,21 @@ FULL_INVENTORY: "&cClear some inventory space and try again"
 
 GODSET_SUCCESS: "&eYou have successfully enchanted this item"
 
-EXP_BOTTLE_WITHDRAW: "&c&l- &c%amount%"
-EXP_BOTTLE_DEPOSIT: "&a&l+ &a%amount%"
+EXP_BOTTLE_WITHDRAW: "&c&l- &c%amount% XP"
+EXP_BOTTLE_DEPOSIT: "&a&l+ &a%amount% XP"
 EXP_BOTTLE_HELP:
   - "&a/xpbottle <amount/all>"
   - "&7Converts <amount> xp into bottle form."
   - "&7Use &e/xp&7 to view your current exp points."
 EXP_BOTTLE_NOT_ENOUGH: "&a&lCore &8➥ &7You do not have have enough exp to bottle this amount."
+
+NOTE_WITHDRAW: "&c&l- &c$%amount%"
+NOTE_DEPOSIT: "&a&l+ &a$%amount%"
+NOTE_HELP:
+  - "&e/withdraw <amount/all>"
+  - "&7Converts <amount> into a bank note."
+  - "&7Use &6/bal&7 to view your current balance."
+NOTE_NOT_ENOUGH: "&a&lCore &8➥ &7You do not have have enough money to withdraw this amount."
 
 WITHDRAW_DECIMAL: "&a&lCore &8➥ &7You cannot withdraw decimal numbers!"
 INVALID_NUMBER: "&a&lCore &8➥ &7This is not a valid number, try again!"

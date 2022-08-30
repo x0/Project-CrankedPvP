@@ -16,6 +16,8 @@ import org.bukkit.entity.Player;
 @Command("xpbottle")
 @Alias("expbottle")
 public class ExpBottleCommand extends CommandBase {
+    private final int MAX_WITHDRAW = 10000000;
+    private final int MIN_WITHDRAW = 25;
 
     @Default
     public void onDefault(CommandSender sender, @Optional String amount) {
@@ -26,7 +28,7 @@ public class ExpBottleCommand extends CommandBase {
             }
             return;
         }
-        if (amount.contains(".")) {
+        if (amount.contains(".") || amount.contains(",")) {
             Language.WITHDRAW_DECIMAL.send(p);
             return;
         }
@@ -38,6 +40,8 @@ public class ExpBottleCommand extends CommandBase {
             amountInt = (int) NumberUtils.getValueFromFormat(amount);
 
         }
+
+
 
 
         withdrawExp(p, amountInt);
@@ -55,10 +59,15 @@ public class ExpBottleCommand extends CommandBase {
 
 
     public void withdrawExp(Player p, int amount) {
-        if (amount < 25) {
-            p.sendMessage(ChatColor.RED + "You must withdraw at least 25XP points per bottle.");
+        if (amount < MIN_WITHDRAW) {
+            p.sendMessage(ChatColor.RED + "You must withdraw at least " + NumberUtils.formatMoney(MIN_WITHDRAW) + " XP points per bottle.");
             return;
         }
+        if (amount > MAX_WITHDRAW) {
+            p.sendMessage(ChatColor.RED + "You can only withdraw a max of " + NumberUtils.formatMoney(MAX_WITHDRAW) + " XP points per bottle.");
+            return;
+        }
+
         float currentXp = p.getTotalExperience();
         if (currentXp < amount) {
             Language.EXP_BOTTLE_NOT_ENOUGH.send(p);
