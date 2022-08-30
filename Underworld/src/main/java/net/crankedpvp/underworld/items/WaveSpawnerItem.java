@@ -15,7 +15,7 @@ public class WaveSpawnerItem {
                 .setName("&6The Wave Spawner Placer")
                 .setLore(
                         "&7&oAdmin item used to place",
-                        "&7&wave spawners in the underworld",
+                        "&7&owave spawners in the underworld",
                         "",
                         "&6&lUsage",
                         "&7Right-Click on the ground to",

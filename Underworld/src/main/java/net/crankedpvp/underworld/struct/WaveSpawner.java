@@ -8,16 +8,15 @@ import lombok.Setter;
 import net.crankedpvp.bosses.struct.BossRegister;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
-import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
 import net.crankedpvp.loottable.struct.LootTableType;
-import net.crankedpvp.storageutils.utils.KeyToSave;
+import net.crankedpvp.storageutils.struct.NewKeyToSave;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import org.bukkit.Location;
 import org.bukkit.Material;
 
 @Getter
 @Setter
-public class WaveSpawner implements KeyToSave {
+public class WaveSpawner implements NewKeyToSave<Location> {
 
     private Location location;
     private Material blockMaterial;
@@ -43,6 +42,7 @@ public class WaveSpawner implements KeyToSave {
     }
 
     public void removeHologram() {
+        if (hologram.isDeleted()) return;
         this.hologram.delete();
     }
 
@@ -56,12 +56,12 @@ public class WaveSpawner implements KeyToSave {
     }
 
     @Override
-    public String getKey() {
-        return LocationSerializerDeserializer.serialize(location);
+    public Location getKey() {
+        return this.location;
     }
 
     @Override
-    public void setKey(String key) {
-        this.location = LocationSerializerDeserializer.deserialize(key);
+    public void setKey(Location key) {
+        this.location = key;
     }
 }
