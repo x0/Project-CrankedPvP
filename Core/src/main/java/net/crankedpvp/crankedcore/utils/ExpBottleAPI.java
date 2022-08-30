@@ -14,8 +14,8 @@ public class ExpBottleAPI {
 
     public static ItemStack getXpBottle(int xpAmount, Player player) {
         ItemStack expBottle = new ItemBuilder(Material.EXP_BOTTLE, "&a&lExperience Bottle")
-                .addLore("&aAmount: &f" + NumberUtils.formatMoney(xpAmount))
-                .addLore("&aEnchanter: &f" + player.getName())
+                .addLore("&2Amount: &f" + NumberUtils.formatMoney(xpAmount) + " XP")
+                .addLore("&2Enchanter: &f" + player.getName())
                 .colorize()
                 .build();
         NBTItem item = new NBTItem(expBottle);

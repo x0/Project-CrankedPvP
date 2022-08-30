@@ -69,6 +69,7 @@ public class CrankedCore extends JavaPlugin {
                 , new NoHungerListener()
                 , new AutoFlyListener()
                 , new ExpBottleListener()
+                , new MoneyNoteListener()
 
         );
 
@@ -82,6 +83,8 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new ChatColorCommand(this));
         this.commandManager.register(new AdminCoreCommand());
         this.commandManager.register(new ExpBottleCommand());
+        this.commandManager.register(new WithdrawCommand());
+
 
 
     }
