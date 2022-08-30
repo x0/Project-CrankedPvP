@@ -230,6 +230,11 @@ public class ItemBuilder {
         return this;
     }
 
+    public ItemBuilder setAmount(int amount) {
+        itemStack.setAmount(amount);
+        return this;
+    }
+
     public ItemBuilder addItemFlag(ItemFlag itemFlag) {
         itemMeta.addItemFlags(itemFlag);
         return this;
