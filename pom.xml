@@ -39,6 +39,7 @@
         <module>AdminItems</module>
         <module>Underworld</module>
         <module>Bosses</module>
+        <module>MonthlyCrates</module>
         <module>ItemFlip</module>
 
     </modules>

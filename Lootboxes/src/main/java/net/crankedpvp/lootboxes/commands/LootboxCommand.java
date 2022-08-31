@@ -14,7 +14,7 @@ import org.bukkit.entity.Player;
 import java.io.File;
 
 @Command("lootbox")
-@Alias({"lootboxes", "mc", "lb", "monthlycrate", "crankedlootbox"})
+@Alias({"lootboxes", "lb", "crankedlootbox"})
 public class LootboxCommand extends CommandBase {
 
     private final CrankedLootboxes plugin;

@@ -3,13 +3,17 @@ package net.crankedpvp.crankedcore.commands;
 import me.mattstudios.mf.annotations.Alias;
 import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
+import me.mattstudios.mf.annotations.Permission;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.language.Language;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
+import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
+import net.crankedpvp.crankedenchants.struct.items.SoulTrackerBuilder;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.apache.commons.codec.language.bm.Lang;
 import org.bukkit.Sound;
@@ -39,13 +43,14 @@ public class GodsetCommand extends CommandBase {
 
 
     @Default
+    @Permission("cc.*")
     public void defaultCommand(CommandSender commandSender) {
         Player player = (Player) commandSender;
 
         ItemStack itemStack = player.getItemInHand();
 
         if(!ItemUtils.isArmor(itemStack) && !ItemUtils.isWeapon(itemStack)) {
-            player.sendMessage("not armor or weapon");
+            player.sendMessage(CC.translate("&cThis is not an armor piece or a weapon"));
             player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
             return;
         }
@@ -57,6 +62,9 @@ public class GodsetCommand extends CommandBase {
             Enchantment enchantment = this.enchantRegister.getEnchantmentFromID(enchantName);
             enchantedItemBuilder.addEnchantment(enchantment, enchantment.getMax());
         }
+
+        enchantedItemBuilder.sortEnchantLore();
+        enchantedItemBuilder.setProtected(true);
 
         Language.GODSET_SUCCESS.send(player);
         player.getInventory().setItemInHand(enchantedItemBuilder.build());
@@ -75,7 +83,9 @@ public class GodsetCommand extends CommandBase {
                 "valor",
                 "angelic",
                 "tank",
-                "armored"
+                "armored",
+                "poisoned",
+                "metaphysical"
         ));
 
         this.enchantments.put("leggings", Arrays.asList(
@@ -86,7 +96,8 @@ public class GodsetCommand extends CommandBase {
                 "armored",
                 "cactus",
                 "voodoo",
-                "obsidianshield"
+                "obsidianshield",
+                "wither"
         ));
 
         this.enchantments.put("chestplate", Arrays.asList(
@@ -96,7 +107,8 @@ public class GodsetCommand extends CommandBase {
                 "tank",
                 "armored",
                 "overload",
-                "deathbringer"
+                "deathbringer",
+                "curse"
         ));
 
         this.enchantments.put("helmet", Arrays.asList(
@@ -107,7 +119,10 @@ public class GodsetCommand extends CommandBase {
                 "armored",
                 "smokebomb",
                 "drunk",
-                "deathgod"
+                "deathgod",
+                "dodge",
+                "implants",
+                "endershift"
         ));
 
         this.enchantments.put("sword", Arrays.asList(
@@ -118,8 +133,13 @@ public class GodsetCommand extends CommandBase {
                 "iceaspect",
                 "dominate",
                 "block",
+                "assassin",
                 "execute",
-                "silence"
+                "silence",
+                "solitude",
+                "lifesteal",
+                "paralyze",
+                "inversion"
         ));
 
         this.enchantments.put("axe", Arrays.asList(
@@ -130,3 +150,7 @@ public class GodsetCommand extends CommandBase {
         ));
     }
 }
+
+
+
+

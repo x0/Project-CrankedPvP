@@ -47,6 +47,21 @@ public class CrashManager {
     @Getter
     private final Map<Player, Double> lastBets = new HashMap<>();
 
+    @Getter
+    private final Map<Integer, Integer> lastBigCrashes = new HashMap<>();
+
+
+    public void setupLastBigCrashes() {
+        this.lastBigCrashes.put(1000, 0);
+        this.lastBigCrashes.put(500, 0);
+        this.lastBigCrashes.put(250, 0);
+        this.lastBigCrashes.put(100, 0);
+        this.lastBigCrashes.put(50, 0);
+        this.lastBigCrashes.put(25, 0);
+        this.lastBigCrashes.put(10, 0);
+        this.lastBigCrashes.put(5, 0);
+    }
+
     public void randomizeFinalCrashX() {
         if(Math.random() > 0.97) {
             this.setFinalCrashX(1.0D);
@@ -73,18 +88,13 @@ public class CrashManager {
             return;
         }
 
-        if(ThreadLocalRandom.current().nextInt(100) > 40) {
+        if(ThreadLocalRandom.current().nextInt(100) > 50) {
             this.setFinalCrashX(3 + Math.random());
             return;
         }
 
         if(ThreadLocalRandom.current().nextInt(100) > 50) {
-            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(4, 6));
-            return;
-        }
-
-        if(ThreadLocalRandom.current().nextInt(100) > 50) {
-            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(7, 16));
+            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(4, 16));
             return;
         }
 
