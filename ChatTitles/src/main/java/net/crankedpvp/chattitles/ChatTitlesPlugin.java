@@ -26,6 +26,7 @@ public class ChatTitlesPlugin extends JavaPlugin {
         this.titleRegister = new TitleRegister(this);
         this.titleRegister.loadTitles();
         this.titlePlayerManager = new TitlePlayerManager(this);
+        this.titlePlayerManager.loadAll();
         this.commandManager = new CommandManager(this);
         this.commandManager.register(new TitleCommand(this));
 
