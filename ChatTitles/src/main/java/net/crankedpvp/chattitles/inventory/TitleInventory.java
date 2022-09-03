@@ -56,16 +56,18 @@ public class TitleInventory {
             if(ChatTitlesAPI.playerHasTitleUnlocked(player, title)) itemBuilder.setGlowing();
 
             this.titleInventory.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
+
+                if(player.hasPermission("titles.*") && event.getClick() == ClickType.RIGHT) {
+                    player.getInventory().addItem(ChatTitlesAPI.buildVoucher(id));
+                    player.sendMessage(CC.translate("&aSuccessfully received voucher for title: " + title.getFancyName()));
+                    return;
+                }
+
                 if(ChatTitlesAPI.playerHasTitleUnlocked(player, title) && !onCooldown) {
 
                     this.onCooldown = true;
                     plugin.getServer().getScheduler().runTaskLaterAsynchronously(plugin, () -> this.onCooldown = false, 15L);
 
-                    if(player.hasPermission("titles.*") && event.getClick() == ClickType.RIGHT) {
-                        player.getInventory().addItem(ChatTitlesAPI.buildVoucher(id));
-                        player.sendMessage(CC.translate("&aSuccessfully received voucher for title: " + title.getFancyName()));
-                        return;
-                    }
                     ChatTitlesAPI.setPlayerTitleEquipped(player, title);
                     addRemoveTitleItem(player);
                     player.sendMessage(CC.translate("&aEquipped title: " + title.getFancyName()));
