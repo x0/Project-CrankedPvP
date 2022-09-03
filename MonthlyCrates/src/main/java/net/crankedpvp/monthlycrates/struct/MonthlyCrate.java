@@ -1,7 +1,6 @@
 package net.crankedpvp.monthlycrates.struct;
 
 import de.tr7zw.nbtapi.NBTItem;
-import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import net.crankedpvp.monthlycrates.utils.ItemBuilder;
@@ -63,9 +62,20 @@ public class MonthlyCrate {
         return createMonthlyCrate(1);
     }
 
-    public ItemStack getRandomItem(List<LootType> blacklistedLootTypes) {
+    public ItemStack getRandomItemWithBlacklist(List<LootType> blacklistedLootTypes) {
         List<ItemStack> items = this.rewards.stream()
                 .filter(reward -> !blacklistedLootTypes.contains(reward.getLootType()))
+                .map(Reward::getItemStack)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toList());
+
+        return items.get(ThreadLocalRandom.current().nextInt(items.size()));
+
+    }
+
+    public ItemStack getRandomItemWithWhitelist(List<LootType> whitelistedLootTypes) {
+        List<ItemStack> items = this.rewards.stream()
+                .filter(reward -> whitelistedLootTypes.contains(reward.getLootType()))
                 .map(Reward::getItemStack)
                 .filter(Objects::nonNull)
                 .collect(Collectors.toList());

@@ -40,8 +40,8 @@ public class MonthlyCrateInventory {
 
     public MonthlyCrateInventory(Player player, MonthlyCrate monthlyCrate) {
         for(int i = 0; i < 9; i++)
-            this.preDefinedRewards[i] = (monthlyCrate.getRandomItem(Collections.singletonList(LootType.BONUS)));
-        this.preDefinedBonusReward = monthlyCrate.getRandomItem(Arrays.asList(LootType.ADMIN, LootType.TREASURE, LootType.COSMETIC));
+            this.preDefinedRewards[i] = (monthlyCrate.getRandomItemWithBlacklist(Collections.singletonList(LootType.BONUS)));
+        this.preDefinedBonusReward = monthlyCrate.getRandomItemWithBlacklist(Arrays.asList(LootType.ADMIN, LootType.TREASURE, LootType.COSMETIC));
         this.adminInventory = new Gui(6, "Monthly Crate: " + monthlyCrate.getId());
         this.adminInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
@@ -72,7 +72,7 @@ public class MonthlyCrateInventory {
                     plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
                         for(int j = 48; j < 51; j++) {
                             if(j != finalI)
-                                this.adminInventory.updateItem(j, new GuiItem(monthlyCrate.getRandomItem(Arrays.asList(LootType.ADMIN, LootType.TREASURE, LootType.COSMETIC))));
+                                this.adminInventory.updateItem(j, new GuiItem(monthlyCrate.getRandomItemWithBlacklist(Arrays.asList(LootType.ADMIN, LootType.TREASURE, LootType.COSMETIC))));
                         }
                     }, 20L);
                     plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
@@ -97,7 +97,7 @@ public class MonthlyCrateInventory {
         AtomicInteger counter = new AtomicInteger();
         this.taskBySlot.put(slot, plugin.getServer().getScheduler().scheduleAsyncRepeatingTask(plugin, () -> {
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 1.0F, 1.0F);
-            this.adminInventory.updateItem(slot, new GuiItem(monthlyCrate.getRandomItem(Collections.singletonList(LootType.BONUS))));
+            this.adminInventory.updateItem(slot, new GuiItem(monthlyCrate.getRandomItemWithBlacklist(Collections.singletonList(LootType.BONUS))));
             counter.getAndIncrement();
             if(counter.get() == 30) {
                 plugin.getServer().getScheduler().cancelTask(this.taskBySlot.get(slot));

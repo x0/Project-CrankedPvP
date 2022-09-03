@@ -155,4 +155,10 @@ public class MonthlyCrateManager {
         }
         return false;
     }
+
+    public void deleteConfig(String name) {
+        File file = new File(this.plugin.getDataFolder(), "MonthlyCrates/" + name + ".yml");
+        if (file.exists())
+            file.delete();
+    }
 }

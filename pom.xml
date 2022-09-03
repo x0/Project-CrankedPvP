@@ -41,6 +41,7 @@
         <module>Bosses</module>
         <module>MonthlyCrates</module>
         <module>ItemFlip</module>
+        <module>ChatTitles</module>
 
     </modules>
 
