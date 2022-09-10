@@ -15,8 +15,8 @@ import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-@Command("na")
-@Alias({"ca, crankedarmor", "armorset"})
+@Command("ca")
+@Alias({"na, crankedarmor", "armorset"})
 public class AdminArmorSetCommand extends CommandBase {
 
     private final ArmorConfigManager armorConfigManager;
@@ -34,7 +34,7 @@ public class AdminArmorSetCommand extends CommandBase {
     }
 
     @SubCommand("set")
-    @WrongUsage("&cUsage: /na set <armorset> [player]")
+    @WrongUsage("&cUsage: /ca set <armorset> [player]")
     @Permission("cranked.admin")
     public void setCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#players") @Optional Player player) {
 
@@ -54,7 +54,7 @@ public class AdminArmorSetCommand extends CommandBase {
     }
 
     @SubCommand("lootbox")
-    @WrongUsage("&cUsage: /na lootbox <armorset> [player]")
+    @WrongUsage("&cUsage: /ca lootbox <armorset> [player]")
     @Permission("cranked.admin")
     public void lootboxCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#players") @Optional Player player) {
 
@@ -74,7 +74,7 @@ public class AdminArmorSetCommand extends CommandBase {
     }
 
     @SubCommand("reload")
-    @WrongUsage("&cUsage: /na reload")
+    @WrongUsage("&cUsage: /ca reload")
     @Permission("cranked.admin")
     public void reloadCommand(Player sender) {
         Language.ADMIN_RELOADING.send(sender);
@@ -88,7 +88,7 @@ public class AdminArmorSetCommand extends CommandBase {
     }
 
     @SubCommand("debug")
-    @WrongUsage("&cUsage: /na debug")
+    @WrongUsage("&cUsage: /ca debug")
     @Permission("cranked.admin")
     public void debugCommand(Player sender) {
         ArmorSetCache armorSetCache = (ArmorSetCache) CacheManager.getInstance().getCachedPlayer(sender).getCache("armor_set");
