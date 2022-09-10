@@ -59,9 +59,7 @@ public class CrankedMasks extends JavaPlugin {
     }
 
     private void registerCommandCompletion() {
-        this.commandManager.getCompletionHandler().register("#masks", input -> {
-            return this.masksRegister.getMasks().stream().map(Mask::getID).collect(Collectors.toList());
-        });
+        this.commandManager.getCompletionHandler().register("#masks", input -> this.masksRegister.getMasks().stream().map(Mask::getID).collect(Collectors.toList()));
     }
 
     @Override

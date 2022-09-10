@@ -15,6 +15,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 public abstract class ArmorSet implements Listener {
 
@@ -58,9 +59,11 @@ public abstract class ArmorSet implements Listener {
     }
 
     public void givePlayerArmorSet(Player player) {
-        for (ItemStack itemStack : this.getArmorSet()) {
-            player.getInventory().addItem(this.applyData(itemStack));
-        }
+        getSetItemsWithData().forEach(itemStack -> player.getInventory().addItem(itemStack));
+    }
+
+    public List<ItemStack> getSetItemsWithData() {
+        return this.getArmorSet().stream().map(this::applyData).collect(Collectors.toList());
     }
 
     public ItemStack applyData(ItemStack itemStack) {

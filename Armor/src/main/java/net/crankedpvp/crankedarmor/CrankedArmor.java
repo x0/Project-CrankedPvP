@@ -68,9 +68,7 @@ public class CrankedArmor extends JavaPlugin {
     }
 
     private void registerCommandCompletion() {
-        this.commandManager.getCompletionHandler().register("#sets", input -> {
-            return this.armorSetRegister.getArmorSets().stream().map(ArmorSet::getID).collect(Collectors.toList());
-        });
+        this.commandManager.getCompletionHandler().register("#sets", input -> this.armorSetRegister.getArmorSets().stream().map(ArmorSet::getID).collect(Collectors.toList()));
     }
 
 }

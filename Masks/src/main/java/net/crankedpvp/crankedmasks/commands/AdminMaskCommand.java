@@ -6,9 +6,14 @@ import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.language.Language;
 import net.crankedpvp.crankedmasks.language.LanguageHandler;
 import net.crankedpvp.crankedmasks.struct.Mask;
+import net.crankedpvp.crankedmasks.struct.MasksRegister;
 import net.crankedpvp.crankedmasks.struct.config.MaskConfigManager;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Command("cm")
 public class AdminMaskCommand extends CommandBase {
@@ -28,23 +33,27 @@ public class AdminMaskCommand extends CommandBase {
     }
 
     @SubCommand("mask")
-    @WrongUsage("&cUsage: /cm mask <mask> [player]")
+    @WrongUsage("&cUsage: /cm mask <player> <mask(s)>")
     @Permission("cranked.admin")
-    public void maskCommand(CommandSender sender, @Completion("#masks") Mask mask, @Completion("#players") @Optional Player player) {
-        if (mask == null) {
+    public void maskCommand(CommandSender sender, @Completion("#players") Player player, @Completion("#masks") String[] masks) {
+        if (masks == null) {
             Language.INVALID_MASK.send(sender);
             return;
         }
 
-        if (player != null) {
+        Mask mask = MasksRegister.getInstance().getMaskFromID(masks[0]);
+
+        if (masks.length == 1) {
             player.getInventory().addItem(mask.getItem());
             return;
         }
 
-        if (sender instanceof Player) {
-            ((Player) sender).getInventory().addItem(mask.getItem());
-        }
+        List<Mask> multiMasks = Arrays.stream(masks).map(id -> MasksRegister.getInstance().getMaskFromID(id)).collect(Collectors.toList());
+        multiMasks.remove(mask);
+        player.getInventory().addItem(mask.buildMultiMask(multiMasks));
+
     }
+
 
     @SubCommand("reload")
     @WrongUsage("&cUsage: /cm reload")
