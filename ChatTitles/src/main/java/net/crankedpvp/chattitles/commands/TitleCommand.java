@@ -33,8 +33,8 @@ public class TitleCommand extends CommandBase {
 
     @SubCommand("create")
     @Permission("chattitles.*")
-    @WrongUsage("&eUsage: &f/title create <id> <fancy string>")
-    public void createCommand(CommandSender commandSender, String title, String[] fancyName) {
+    @WrongUsage("&eUsage: &f/title create <id> <hidden> <fancy string>")
+    public void createCommand(CommandSender commandSender, String title, Boolean hidden, String[] fancyName) {
         Player player = ((Player) commandSender);
         if(plugin.getTitleRegister().isTitle(title)) {
             player.sendMessage(CC.translate("&cThis is already a registered title"));
@@ -42,8 +42,15 @@ public class TitleCommand extends CommandBase {
             return;
         }
 
-        plugin.getTitleRegister().register(new Title(title, String.join(" ", fancyName)));
-        player.sendMessage(CC.translate("&cSuccessfully registered title named " + title));
+        if(hidden == null || !hidden) {
+            plugin.getTitleRegister().register(new Title(title, String.join(" ", fancyName)));
+            player.getInventory().addItem(ChatTitlesAPI.buildVoucher(title));
+            player.sendMessage(CC.translate("&cSuccessfully registered title named " + title));
+        } else {
+            plugin.getTitleRegister().registerHidden(new Title(title, String.join(" ", fancyName)));
+            player.getInventory().addItem(ChatTitlesAPI.buildVoucher(title+"-hidden"));
+            player.sendMessage(CC.translate("&cSuccessfully registered a hidden title named " + title+"-hidden"));
+        }
         player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
     }
 
@@ -77,6 +84,27 @@ public class TitleCommand extends CommandBase {
         sender.sendMessage(CC.translate("&cSuccessfully given a title voucher of " + title));
         sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
         player.getInventory().addItem(ChatTitlesAPI.buildVoucher(title));
+    }
+
+    @SubCommand("search")
+    public void searchCommand(CommandSender commandSender, String toSearch) {
+        Player player = ((Player) commandSender);
+        TitleInventory titleInventory = new TitleInventory(player, false, toSearch);
+        titleInventory.getUI().open(player);
+        player.playSound(player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
+    }
+
+    @SubCommand("help")
+    public void helpCommand(CommandSender commandSender) {
+        Player sender = ((Player) commandSender);
+        if(sender.hasPermission("chattitles.*")) {
+            sender.sendMessage(CC.translate("&bChat Titles &7(Tags)"));
+            sender.sendMessage(CC.translate(" &f/tag create <name> <hidden> <fancy string>"));
+            sender.sendMessage(CC.translate(" &f/tag edit <name> <fancy string>"));
+            sender.sendMessage(CC.translate(" &f/tag delete <name> <hidden>"));
+            sender.sendMessage(CC.translate(" &f/tag voucher <player> <id>"));
+            sender.sendMessage("");
+        }
     }
 
 

@@ -1,19 +1,17 @@
 package net.crankedpvp.crankedarmor;
 
 import net.crankedpvp.crankedarmor.commands.AdminArmorSetCommand;
+import net.crankedpvp.crankedarmor.listeners.LootboxListener;
 import net.crankedpvp.crankedarmor.language.LanguageHandler;
 import net.crankedpvp.crankedarmor.listeners.PlayerListener;
-import net.crankedpvp.crankedarmor.listeners.KothSetListener;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedarmor.struct.config.ArmorConfigManager;
-import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.logging.Level;
 import java.util.stream.Collectors;
 
 @Getter
@@ -57,6 +55,7 @@ public class CrankedArmor extends JavaPlugin {
 
     private void registerListeners() {
         this.getServer().getPluginManager().registerEvents(new PlayerListener(), this);
+        this.getServer().getPluginManager().registerEvents(new LootboxListener(this), this);
     }
 
 

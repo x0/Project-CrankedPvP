@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
+import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -99,5 +100,22 @@ public class SacredArmorSet extends ArmorSet {
         if (attacker instanceof Player) {
             super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "SacredSet");
         }
+    }
+
+    @Override
+    public void givePlayerArmorSetLootbox(Player player) {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&lArmor Lootbox (&b&lSacred&f&l)", "&7Right-Click this armor set lootbox",
+                "&7to receive a random armor piece",
+                "&7from the &bsacred &7set collection",
+                "");
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getBoots().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getChestplate().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getHelmet().getItemMeta().getDisplayName());
+
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        nbtItem.setString("crankedCustomItem", "armorSetLootbox");
+        nbtItem.setString("armorSetLootboxType", getID());
+        player.getInventory().addItem(nbtItem.getItem());
     }
 }

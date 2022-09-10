@@ -39,6 +39,8 @@ public abstract class ArmorSet implements Listener {
 
     public abstract List<String> getArmorLore();
 
+    public abstract void givePlayerArmorSetLootbox(Player player);
+
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {}
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {}
@@ -47,7 +49,7 @@ public abstract class ArmorSet implements Listener {
 
     public void onUnequip(Player player) {}
 
-    protected List<ItemStack> getArmorSet() {
+    public List<ItemStack> getArmorSet() {
         return Arrays.asList(this.getHelmet(), this.getChestplate(), this.getLeggings(), this.getBoots());
     }
 
@@ -61,7 +63,7 @@ public abstract class ArmorSet implements Listener {
         }
     }
 
-    protected ItemStack applyData(ItemStack itemStack) {
+    public ItemStack applyData(ItemStack itemStack) {
         ItemBuilder itemBuilder = new ItemBuilder(itemStack).addLore(this.getArmorLore());
         NBTItem wrapper = new NBTItem(itemBuilder.build());
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");

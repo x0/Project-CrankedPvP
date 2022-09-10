@@ -68,8 +68,8 @@ public class CrashManager {
             return;
         }
 
-        if(Math.random() > 0.9995) {
-            this.setFinalCrashX(ThreadLocalRandom.current().nextInt(351, 1250) + Math.random());
+        if(Math.random() > 0.9997) {
+            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(351, 1250));
             return;
         }
 
@@ -83,32 +83,47 @@ public class CrashManager {
             return;
         }
 
-        if(ThreadLocalRandom.current().nextInt(100) > 51) {
+        if(ThreadLocalRandom.current().nextInt(100) > 50) {
             this.setFinalCrashX(2 + Math.random());
             return;
         }
 
-        if(ThreadLocalRandom.current().nextInt(100) > 50) {
+        if(ThreadLocalRandom.current().nextInt(100) > 45) {
             this.setFinalCrashX(3 + Math.random());
             return;
         }
 
-        if(ThreadLocalRandom.current().nextInt(100) > 50) {
-            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(4, 16));
+        if(ThreadLocalRandom.current().nextInt(100) > 40) {
+            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(4, 7));
             return;
         }
 
-        if(ThreadLocalRandom.current().nextInt(100) > 50) {
-            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(17, 100));
+        if(ThreadLocalRandom.current().nextInt(100) > 35) {
+            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(8, 17));
             return;
         }
 
-        if(ThreadLocalRandom.current().nextInt(100) > 10) {
-            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(101, 350) + Math.random());
+        if(ThreadLocalRandom.current().nextInt(100) > 30) {
+            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(18, 41) + Math.random());
             return;
         }
 
-        this.setFinalCrashX(ThreadLocalRandom.current().nextInt(351, 1250) + Math.random());
+        if(ThreadLocalRandom.current().nextInt(100) > 25) {
+            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(42, 101) + Math.random());
+            return;
+        }
+
+        if(ThreadLocalRandom.current().nextInt(100) > 20) {
+            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(102, 254) + Math.random());
+            return;
+        }
+
+        if(ThreadLocalRandom.current().nextInt(100) > 15) {
+            this.setFinalCrashX(ThreadLocalRandom.current().nextDouble(255, 498) + Math.random());
+            return;
+        }
+
+        this.setFinalCrashX(ThreadLocalRandom.current().nextInt(499, 1250) + Math.random());
     }
 
     public boolean hasBetted(Player player) {

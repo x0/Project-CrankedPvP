@@ -41,6 +41,22 @@ public class TitleRegister {
     }
 
     @SneakyThrows
+    public void loadHiddenTitles() {
+        File file = new File(this.plugin.getDataFolder(), "hidden-titles.yml");
+        checkExists(file);
+        YamlConfiguration yamlConfiguration = new YamlConfiguration();
+        try {
+            yamlConfiguration.load(file);
+        } catch (IOException |org.bukkit.configuration.InvalidConfigurationException e) {
+            e.printStackTrace();
+        }
+        if(!yamlConfiguration.contains("Titles"))
+            yamlConfiguration.createSection("Titles");
+
+        yamlConfiguration.getConfigurationSection("Titles").getKeys(false).forEach(title -> registerHidden(new Title(title, yamlConfiguration.getString("Titles."+title))));
+    }
+
+    @SneakyThrows
     public void saveTitles() {
         File file = new File(this.plugin.getDataFolder(), "titles.yml");
         checkExists(file);
@@ -50,7 +66,27 @@ public class TitleRegister {
         } catch (IOException |org.bukkit.configuration.InvalidConfigurationException e) {
             e.printStackTrace();
         }
-        this.titles.forEach((id, title) -> yamlConfiguration.set("Titles."+id, title.getFancyName()));
+        this.titles.forEach((id, title) -> {
+            if(!id.contains("hidden"))
+                yamlConfiguration.set("Titles."+id, title.getFancyName());
+        });
+        yamlConfiguration.save(file);
+    }
+
+    @SneakyThrows
+    public void saveHiddenTitles() {
+        File file = new File(this.plugin.getDataFolder(), "hidden-titles.yml");
+        checkExists(file);
+        YamlConfiguration yamlConfiguration = new YamlConfiguration();
+        try {
+            yamlConfiguration.load(file);
+        } catch (IOException |org.bukkit.configuration.InvalidConfigurationException e) {
+            e.printStackTrace();
+        }
+        this.titles.forEach((id, title) ->  {
+            if(id.contains("hidden"))
+                yamlConfiguration.set(("Titles."+id).replace("-hidden", ""), title.getFancyName());
+        });
         yamlConfiguration.save(file);
     }
 
@@ -70,6 +106,15 @@ public class TitleRegister {
             this.plugin.getLogger().info("Successfully registered title: " + title.getId());
         } catch (Exception var3) {
             System.err.println("&8(&c!&8) Failed to register title, " + title.getId());
+        }
+    }
+
+    public void registerHidden(Title title) {
+        try {
+            this.titles.put(title.getId() + "-hidden", title);
+            this.plugin.getLogger().info("Successfully registered hidden title: " + title.getId());
+        } catch (Exception var3) {
+            System.err.println("&8(&c!&8) Failed to register hidden title, " + title.getId());
         }
     }
 

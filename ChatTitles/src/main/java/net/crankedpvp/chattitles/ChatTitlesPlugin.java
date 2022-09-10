@@ -25,6 +25,7 @@ public class ChatTitlesPlugin extends JavaPlugin {
         instance = this;
         this.titleRegister = new TitleRegister(this);
         this.titleRegister.loadTitles();
+        this.titleRegister.loadHiddenTitles();
         this.titlePlayerManager = new TitlePlayerManager(this);
         this.titlePlayerManager.loadAll();
         this.commandManager = new CommandManager(this);
@@ -41,6 +42,7 @@ public class ChatTitlesPlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         this.titleRegister.saveTitles();
+        this.titleRegister.saveHiddenTitles();
         this.titlePlayerManager.saveAll();
     }
 }

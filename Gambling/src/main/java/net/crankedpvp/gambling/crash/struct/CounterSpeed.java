@@ -8,8 +8,8 @@ public enum CounterSpeed {
 
 
     LAST(null, 3.84D, 1L, 5000D),
-    TWELTH(CounterSpeed.LAST, 2.14D, 1L, 500D),
-    ELEVENTH(CounterSpeed.TWELTH, 1.3D, 1L, 250D),
+    TWELTH(CounterSpeed.LAST, 1.34D, 1L, 500D),
+    ELEVENTH(CounterSpeed.TWELTH, 0.53D, 1L, 250D),
     TENTH(CounterSpeed.ELEVENTH, 0.242D, 1L, 88D),
     NINTH(CounterSpeed.LAST, 0.162D, 1L, 43D),
     EIGTH(CounterSpeed.NINTH, 0.098D, 1L, 28D),

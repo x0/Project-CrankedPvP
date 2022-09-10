@@ -10,10 +10,13 @@ import net.crankedpvp.crankedarmor.struct.config.ArmorConfigManager;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 @Command("na")
+@Alias({"ca, crankedarmor", "armorset"})
 public class AdminArmorSetCommand extends CommandBase {
 
     private final ArmorConfigManager armorConfigManager;
@@ -47,6 +50,26 @@ public class AdminArmorSetCommand extends CommandBase {
 
         if (sender instanceof Player) {
             armorSet.givePlayerArmorSet((Player) sender);
+        }
+    }
+
+    @SubCommand("lootbox")
+    @WrongUsage("&cUsage: /na lootbox <armorset> [player]")
+    @Permission("cranked.admin")
+    public void lootboxCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#players") @Optional Player player) {
+
+        if (armorSet == null) {
+            Language.INVALID_ARMOR_SET.send(sender);
+            return;
+        }
+
+        if (player != null) {
+            armorSet.givePlayerArmorSetLootbox(player);
+            return;
+        }
+
+        if (sender instanceof Player) {
+            armorSet.givePlayerArmorSetLootbox((Player) sender);
         }
     }
 

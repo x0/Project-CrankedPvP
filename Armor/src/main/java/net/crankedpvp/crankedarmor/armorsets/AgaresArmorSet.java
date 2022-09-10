@@ -1,10 +1,12 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
+import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
@@ -77,5 +79,22 @@ public class AgaresArmorSet extends ArmorSet {
         lore.add(CC.translate("&8 ● &aPermanent Jump Boost IV."));
         lore.add(CC.translate("&7(&oRequires all 4 agares set items.&7)"));
         return lore;
+    }
+
+    @Override
+    public void givePlayerArmorSetLootbox(Player player) {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&lArmor Lootbox (&a&lAgares&f&l)", "&7Right-Click this armor set lootbox",
+                "&7to receive a random armor piece",
+                "&7from the &aagares &7set collection",
+                "");
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getBoots().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getChestplate().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getHelmet().getItemMeta().getDisplayName());
+
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        nbtItem.setString("crankedCustomItem", "armorSetLootbox");
+        nbtItem.setString("armorSetLootboxType", getID());
+        player.getInventory().addItem(nbtItem.getItem());
     }
 }
