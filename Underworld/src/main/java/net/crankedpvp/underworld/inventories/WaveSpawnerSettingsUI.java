@@ -18,7 +18,6 @@ import net.crankedpvp.underworld.struct.WaveSpawner;
 import net.crankedpvp.underworld.struct.WaveSpawnerManager;
 import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
 import net.kyori.adventure.text.Component;
-import org.bukkit.DyeColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -34,15 +33,15 @@ public class WaveSpawnerSettingsUI {
     private int time;
     private final Player player;
     private final Location location;
-    private final String boss;
+    private final Boss boss;
     private final LootTableType loot;
     private final WaveSpawnerManager waveSpawnerManager;
 
     public WaveSpawnerSettingsUI(Player player, Location location, WaveSpawner waveSpawner) {
-        this(player, location, waveSpawner.getTimeBetweenEachWaves(), waveSpawner.getBlockMaterial(), waveSpawner.getBossName(), waveSpawner.getLootTableType());
+        this(player, location, waveSpawner.getTimeBetweenEachWaves(), waveSpawner.getBlockMaterial(), waveSpawner.getBoss(), waveSpawner.getLootTableType());
     }
 
-    public WaveSpawnerSettingsUI(Player player, Location location, int time, Material material, String boss, LootTableType loot) {
+    public WaveSpawnerSettingsUI(Player player, Location location, int time, Material material, Boss boss, LootTableType loot) {
         this.waveSpawnerManager = UnderworldPlugin.getInstance().getWaveSpawnerManager();
         this.player = player;
         this.location = location;
@@ -79,7 +78,7 @@ public class WaveSpawnerSettingsUI {
             if (this.waveSpawnerManager.containsKey(location)) {
                 this.waveSpawnerManager.getFromCache(location).setBlockMaterial(material);
                 this.waveSpawnerManager.getFromCache(location).setTimeUntilNextWave(time);
-                this.waveSpawnerManager.getFromCache(location).setBossName(boss);
+                this.waveSpawnerManager.getFromCache(location).setBoss(boss);
                 this.waveSpawnerManager.getFromCache(location).setLootTableType(loot);
             } else {
                 this.waveSpawnerManager.addToCache(new WaveSpawner(
@@ -138,7 +137,7 @@ public class WaveSpawnerSettingsUI {
                         "&7Left-Click to choose which",
                         "&7boss will be spawned every wave",
                         "",
-                        "&cCurrent Boss: &7" + StringUtils.toNiceString(this.boss)
+                        "&cCurrent Boss: &7" + this.boss.getName()
                 )
                 .colorize()
                 .build();

@@ -19,7 +19,7 @@
     <dependencies>
         <dependency>
             <groupId>net.crankedpvp</groupId>
-            <artifactId>StorageUtils</artifactId>
+            <artifactId>StorageUtilsShaded</artifactId>
             <version>1.0</version>
             <scope>system</scope>
             <systemPath>${project.basedir}/../StorageUtils/target/StorageUtils-1.0-shaded.jar</systemPath>

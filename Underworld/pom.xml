@@ -18,23 +18,41 @@
 
     <dependencies>
         <dependency>
-            <artifactId>Utils</artifactId>
             <groupId>net.crankedpvp</groupId>
-        </dependency>
-        <dependency>
-            <artifactId>LootTable</artifactId>
-            <groupId>net.crankedpvp</groupId>
-        </dependency>
-        <dependency>
-            <groupId>net.crankedpvp</groupId>
-            <artifactId>StorageUtils</artifactId>
+            <artifactId>StorageUtilsShaded</artifactId>
             <version>1.0</version>
             <scope>system</scope>
             <systemPath>${project.basedir}/../StorageUtils/target/StorageUtils-1.0-shaded.jar</systemPath>
         </dependency>
         <dependency>
+            <artifactId>Utils</artifactId>
+            <groupId>net.crankedpvp</groupId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>gson</artifactId>
+                    <groupId>com.google.code.gson</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <artifactId>LootTable</artifactId>
+            <groupId>net.crankedpvp</groupId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>gson</artifactId>
+                    <groupId>com.google.code.gson</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
             <groupId>net.crankedpvp</groupId>
             <artifactId>Bosses</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>gson</artifactId>
+                    <groupId>com.google.code.gson</groupId>
+                </exclusion>
+            </exclusions>
         </dependency>
     </dependencies>
 

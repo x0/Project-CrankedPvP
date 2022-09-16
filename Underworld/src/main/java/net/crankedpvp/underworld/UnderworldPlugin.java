@@ -2,10 +2,19 @@ package net.crankedpvp.underworld;
 
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
+import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
+import net.crankedpvp.storageutils.StorageUtils;
+import net.crankedpvp.storageutils.gson.Gson;
+import net.crankedpvp.storageutils.utils.LocationDeserializer;
+import net.crankedpvp.storageutils.utils.LocationSerializer;
 import net.crankedpvp.underworld.commands.AdminCommand;
 import net.crankedpvp.underworld.listeners.WaveSpawnerListeners;
 import net.crankedpvp.underworld.struct.WaveSpawnerManager;
+import net.crankedpvp.underworld.struct.typeadapters.BossDeserializer;
+import net.crankedpvp.underworld.struct.typeadapters.BossSerializer;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.plugin.java.JavaPlugin;
 
 @Getter
@@ -17,9 +26,20 @@ public class UnderworldPlugin extends JavaPlugin {
     private WaveSpawnerManager waveSpawnerManager;
     private CommandManager commandManager;
 
+    private Gson gson;
+
     @Override
     public void onEnable() {
         instance = this;
+
+        this.gson = StorageUtils.getInstance()
+                .getGson()
+                .newBuilder()
+                .registerTypeAdapter(Boss.class, new BossSerializer()).setLenient()
+                .registerTypeAdapter(Boss.class, new BossDeserializer()).setLenient()
+                .registerTypeAdapter(Location.class, new LocationSerializer()).setLenient()
+                .registerTypeAdapter(Location.class, new LocationDeserializer()).setLenient()
+                .create();
 
         this.waveSpawnerManager = new WaveSpawnerManager(this);
         this.waveSpawnerManager.loadAll();

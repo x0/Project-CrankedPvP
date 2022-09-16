@@ -1,5 +1,6 @@
 package net.crankedpvp.underworld.listeners;
 
+import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.inventories.WaveSpawnerSettingsUI;
@@ -33,7 +34,7 @@ public class WaveSpawnerListeners implements Listener {
         ItemStack itemStack = event.getItemInHand();
         int time = WaveSpawnerUtils.getWaveSpawnerTimeFromWaveSpawnerPlacer(itemStack);
         Material material = WaveSpawnerUtils.getWaveSpawnerMaterialFromWaveSpawnerPlacer(itemStack);
-        String boos = WaveSpawnerUtils.getWaveSpawnerBossFromWaveSpawnerPlacer(itemStack);
+        Boss boos = WaveSpawnerUtils.getWaveSpawnerBossFromWaveSpawnerPlacer(itemStack);
         LootTableType loot = WaveSpawnerUtils.getWaveSpawnerLootFromWaveSpawnerPlacer(itemStack);
 
         WaveSpawnerSettingsUI waveSpawnerSettingsUI = new WaveSpawnerSettingsUI(event.getPlayer(), event.getBlock().getLocation(), time, material, boos, loot);
