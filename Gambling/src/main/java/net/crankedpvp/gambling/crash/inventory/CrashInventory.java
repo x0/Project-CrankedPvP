@@ -48,11 +48,22 @@ public class CrashInventory {
         addAutoCashOutToGui(player);
         addReEnterBetToGui(player);
         addSoundToggleToGui(player);
+        addLast100XToGui();
 
         updateCrashStar(this.crashManager.getCurrentCrashX());
 
         addPlayersToInventory();
 
+    }
+
+    private void addLast100XToGui() {
+        ItemBuilder lastX = new ItemBuilder(Material.DIAMOND, "&c&lRecent High Crashes");
+        lastX.addLoreLine("&fThe following lines show the last time");
+        lastX.addLoreLine("&feach crash multiplier has crashed at");
+        for(int bigX : new int[] {5, 10, 25, 50, 100, 250, 500, 1000})
+            lastX.addLoreLine(" &f" + moneyFormat.format(bigX) + "x: &c" + moneyFormat.format(this.crashManager.getLastBigCrashes().get(bigX)) + " &fGames ago");
+        lastX.setGlowing();
+        this.crashInventory.setItem(1, 9, new GuiItem(lastX.colorize().build()));
     }
 
     private void addPlayersToInventory() {

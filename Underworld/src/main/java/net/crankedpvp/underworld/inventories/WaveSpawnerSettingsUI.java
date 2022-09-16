@@ -15,6 +15,7 @@ import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.items.WaveSpawnerItem;
 import net.crankedpvp.underworld.struct.WaveSpawner;
+import net.crankedpvp.underworld.struct.WaveSpawnerManager;
 import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.DyeColor;
@@ -35,12 +36,14 @@ public class WaveSpawnerSettingsUI {
     private final Location location;
     private final String boss;
     private final LootTableType loot;
+    private final WaveSpawnerManager waveSpawnerManager;
 
     public WaveSpawnerSettingsUI(Player player, Location location, WaveSpawner waveSpawner) {
         this(player, location, waveSpawner.getTimeBetweenEachWaves(), waveSpawner.getBlockMaterial(), waveSpawner.getBossName(), waveSpawner.getLootTableType());
     }
 
     public WaveSpawnerSettingsUI(Player player, Location location, int time, Material material, String boss, LootTableType loot) {
+        this.waveSpawnerManager = UnderworldPlugin.getInstance().getWaveSpawnerManager();
         this.player = player;
         this.location = location;
         this.time = time;
@@ -72,13 +75,21 @@ public class WaveSpawnerSettingsUI {
     private GuiAction<InventoryCloseEvent> getCloseInventoryAction() {
         return event -> {
             this.location.getBlock().setType(this.material);
-            UnderworldPlugin.getInstance().getWaveSpawnerManager().addToCache(new WaveSpawner(
-                    this.location,
-                    this.material,
-                    this.time,
-                    this.boss,
-                    this.loot
-            ));
+
+            if (this.waveSpawnerManager.containsKey(location)) {
+                this.waveSpawnerManager.getFromCache(location).setBlockMaterial(material);
+                this.waveSpawnerManager.getFromCache(location).setTimeUntilNextWave(time);
+                this.waveSpawnerManager.getFromCache(location).setBossName(boss);
+                this.waveSpawnerManager.getFromCache(location).setLootTableType(loot);
+            } else {
+                this.waveSpawnerManager.addToCache(new WaveSpawner(
+                        this.location,
+                        this.material,
+                        this.time,
+                        this.boss,
+                        this.loot
+                ));
+            }
         };
     }
 

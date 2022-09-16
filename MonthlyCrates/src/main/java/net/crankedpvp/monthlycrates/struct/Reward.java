@@ -1,0 +1,15 @@
+package net.crankedpvp.monthlycrates.struct;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import org.bukkit.inventory.ItemStack;
+
+@AllArgsConstructor
+@Getter
+public class Reward {
+
+    private final ItemStack itemStack;
+    private final int chance;
+    private final LootType lootType;
+
+}

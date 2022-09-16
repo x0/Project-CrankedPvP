@@ -1,6 +1,7 @@
 package net.crankedpvp.itemflip.listeners;
 
 
+import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.itemflip.CrankedItemFlipPlugin;
 import net.crankedpvp.itemflip.data.ItemFlipData;
@@ -98,8 +99,8 @@ public class ItemFlipLogicListener implements Listener {
             data.getData().get(1).getPlayer().updateInventory();
             return;
         }
-        if (item != null && item.getType() != Material.AIR && (new NBTWrapper(item)).hasKey("item_flip_color")) {
-            Color color = Color.valueOf((new NBTWrapper(item)).getString("item_flip_color"));
+        if (item != null && item.getType() != Material.AIR && (new NBTItem(item)).hasKey("item_flip_color")) {
+            Color color = Color.valueOf((new NBTItem(item)).getString("item_flip_color"));
             ItemFlipPlayerData flip_data = (player == data.getData().get(0).getPlayer()) ? data.getData().get(0) : data.getData().get(1);
             if (color == data.getData().get(0).getColor() || color == data.getData().get(1).getColor())
                 return;

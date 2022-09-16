@@ -7,9 +7,9 @@ import com.massivecraft.factions.FactionsPlugin;
 import com.massivecraft.factions.event.FPlayerJoinEvent;
 import com.massivecraft.factions.perms.Role;
 import com.massivecraft.factions.struct.Permission;
+import com.massivecraft.factions.util.CC;
 import com.massivecraft.factions.util.TL;
 import com.massivecraft.factions.util.UpgradeType;
-import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.Bukkit;
 
 public class CmdJoin extends FCommand {

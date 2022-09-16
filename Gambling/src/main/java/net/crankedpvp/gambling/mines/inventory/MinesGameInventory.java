@@ -60,7 +60,7 @@ public class MinesGameInventory {
                 "&7This tile was safe!").setGlowing();
 
 
-        double chance = amountOfMines / (45 - (currentCashout * 2.5));
+        double chance = amountOfMines / (45 - (currentCashout * 3.5));
         for(int i = 0; i < 45; i++) {
             this.mineInventory.addItem(new GuiItem(unknownBuilder.colorize().build(), event -> {
                 if(Math.random() < chance) {

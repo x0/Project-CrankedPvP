@@ -35,20 +35,21 @@ public class WaveSpawner implements NewKeyToSave<Location> {
         this.bossName = bossName;
         this.lootTableType = lootTableType;
 
-        this.hologram = HologramsAPI.createHologram(UnderworldPlugin.getInstance(), this.location.clone().add(0.5, 1.5, 0.5));
+        this.hologram = HologramsAPI.createHologram(UnderworldPlugin.getInstance(), this.location.clone().add(0.5, 2.5, 0.5));
         this.hologram.appendTextLine(CC.translate("&4&l▷ &c&lWave Spawner &4&l◁"));
         this.hologram.appendTextLine(CC.translate("&4&l * &fMob: &c" + BossRegister.getInstance().getBossFromID(bossName).getName()));
         this.hologram.appendTextLine(CC.translate("&4&l * &fTime: &c" + TimeUtils.formatSeconds(timeUntilNextWave) + " &fleft"));
     }
 
     public void removeHologram() {
-        if (hologram.isDeleted()) return;
+        if (this.hologram == null) return;
+        if (this.hologram.isDeleted()) return;
         this.hologram.delete();
     }
 
     public void updateHologramAndTimeLeft() {
         final TextLine textLine = (TextLine) this.hologram.getLine(2);
-        textLine.setText(CC.translate("&4&l * &fTime: &c" + TimeUtils.formatSeconds(timeUntilNextWave) + " &fleft"));
+        textLine.setText(CC.translate("&4&l * &fTime: &c" + TimeUtils.formatSeconds(this.timeUntilNextWave) + " &fleft"));
     }
 
     private void updateTimeLeft() {

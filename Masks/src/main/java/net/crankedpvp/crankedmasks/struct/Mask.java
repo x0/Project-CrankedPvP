@@ -14,6 +14,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 public abstract class Mask implements Listener {
 
@@ -83,6 +84,39 @@ public abstract class Mask implements Listener {
         wrapper.setString("cosmicType", "mask");
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
         cosmicData.setString("maskType", this.getID());
+        return wrapper.getItem();
+    }
+
+    public ItemStack buildMultiMask(List<Mask> masks) {
+        masks.add(this);
+        ItemStack skull = SkullUtils.getSkull("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjM4YzUzZTY2ZjI4Y2YyYzdmYjE1MjNjOWU1ZGUxYWUwY2Y0ZDdhMWZhZjU1M2U3NTI0OTRhOGQ2ZDJlMzIifX19");
+        String multiMaskNames = masks.stream().map(Mask::getDisplayName).collect(Collectors.joining("&f&l, "));
+        ItemBuilder itemBuilder = new ItemBuilder(skull).setName("&f&lMulti-Mask (" + multiMaskNames + "&f&l)").setLore("");
+
+        masks.forEach(mask -> {
+            itemBuilder.addLoreLine(mask.getDisplayName());
+            mask.getPerks().forEach(itemBuilder::addLoreLine);
+            itemBuilder.addLore("");
+        });
+
+
+        itemBuilder
+            .addLore("&7&oAttach this mask to any helmet")
+            .addLore("&7&oto give it a visual override!")
+            .addLore("")
+            .addLore("&7To attach, place this mask on a helmet.")
+            .addLore("&7To unattach, right-click helmet while attached.");
+
+        List<String> lore = itemBuilder.getLore();
+        lore.removeIf(line -> line.contains(ChatColor.stripColor("Abilities:")));
+        itemBuilder.setLore(lore);
+        itemBuilder.colorize().build();
+
+        NBTItem wrapper = new NBTItem(skull);
+        wrapper.setString("cosmicType", "mask");
+        NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
+        String maskIds = masks.stream().map(Mask::getID).collect(Collectors.joining(","));
+        cosmicData.setString("maskType", maskIds);
         return wrapper.getItem();
     }
 }

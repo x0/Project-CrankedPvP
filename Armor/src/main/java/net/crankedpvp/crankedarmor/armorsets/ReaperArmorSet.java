@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import com.google.common.collect.Lists;
+import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
@@ -89,8 +90,8 @@ public class ReaperArmorSet extends ArmorSet {
         message.add(CC.translate("&4&lREAPER SET BONUS"));
         message.add(CC.translate("&8 ● &4+20% Outgoing Damage."));
         message.add(CC.translate("&8 ● &4-15% Incoming Damage."));
-        message.add(CC.translate("&8 ● &4Reaper Hell Trap Ability."));
         message.add(CC.translate("&8 ● &4+10% Outgoing Damage Behind your enemy."));
+        message.add(CC.translate("&8 ● &4Reaper Hell Trap Ability."));
         message.add("");
         return message;
     }
@@ -105,8 +106,8 @@ public class ReaperArmorSet extends ArmorSet {
         lore.add(CC.translate("&4&lREAPER SET BONUS"));
         lore.add(CC.translate("&8 ● &4+20% Outgoing Damage."));
         lore.add(CC.translate("&8 ● &4-15% Incoming Damage."));
-        lore.add(CC.translate("&8 ● &4Reaper Hell Trap Ability."));
         lore.add(CC.translate("&8 ● &4+10% Outgoing Damage Behind your enemy."));
+        lore.add(CC.translate("&8 ● &4Reaper Hell Trap Ability."));
         lore.add(CC.translate("&7(&oRequires all 4 reaper set items.&7)"));
         return lore;
     }
@@ -231,4 +232,21 @@ public class ReaperArmorSet extends ArmorSet {
 
 
     }
+
+    @Override
+    public void givePlayerArmorSetLootbox(Player player) {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&lArmor Lootbox (&4&lReaper&f&l)", "&7Right-Click this armor set lootbox",
+                "&7to receive a random armor piece",
+                "&7from the &4reaper &7set collection",
+                "");
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getBoots().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getChestplate().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getHelmet().getItemMeta().getDisplayName());
+
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        nbtItem.setString("crankedCustomItem", "armorSetLootbox");
+        nbtItem.setString("armorSetLootboxType", getID());
+        player.getInventory().addItem(nbtItem.getItem());
     }
+}

@@ -7,6 +7,7 @@ import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
 import com.massivecraft.factions.Faction;
 import com.massivecraft.factions.struct.ChatMode;
+import net.crankedpvp.chattitles.ChatTitlesAPI;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.data.CrankedUserManager;
 import net.crankedpvp.crankedcore.managers.StaffChatManager;
@@ -141,6 +142,10 @@ public class ChatListener extends CurrentCooldown implements Listener {
                     "/stats " + player.getName()
             );
 
+            if(ChatTitlesAPI.playerHasTitleEquipped(player))
+                clickable.add(" &8[" + ChatTitlesAPI.getEquippedTitle(player) + "&r&8]");
+
+
 
             ChatColor chatcolor = crankedUserManager.getCrankedUser(player.getUniqueId()).getChatColor();
 
@@ -166,6 +171,7 @@ public class ChatListener extends CurrentCooldown implements Listener {
                 clickable.add(String.format("&d&o%s's Inventory", playerName), String.format("&7View %s's Inventory", playerName), "/invsee " + playerName);
                 message = message.replace("[brag]", "").replace("[BRAG]", "");
             }
+
 
             clickable.add(chatcolor +  message);
             clickable.sendToPlayer(recipient);

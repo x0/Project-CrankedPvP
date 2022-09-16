@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
+import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.listeners.KothSetListener;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
@@ -88,5 +89,22 @@ public class KothArmorSet extends ArmorSet {
     public void onEquip(Player player) {
         PotionEffectUtils.bless(player);
         PotionEffectUtils.addPotionEffectOnTopOfPotionFromPlayer(player, PotionEffectType.SPEED, 4);
+    }
+
+    @Override
+    public void givePlayerArmorSetLootbox(Player player) {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&lArmor Lootbox (&c&lK&6&l&e&lo&a&l&b&lt&5&l&d&lh&f&l)", "&7Right-Click this armor set lootbox",
+                "&7to receive a random armor piece",
+                "&7from the &cK&6&eo&a&bt&5&dh&f &7set collection",
+                "");
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getBoots().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getChestplate().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getHelmet().getItemMeta().getDisplayName());
+
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        nbtItem.setString("crankedCustomItem", "armorSetLootbox");
+        nbtItem.setString("armorSetLootboxType", getID());
+        player.getInventory().addItem(nbtItem.getItem());
     }
 }

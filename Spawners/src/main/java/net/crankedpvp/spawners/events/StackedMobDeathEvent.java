@@ -1,6 +1,5 @@
 package net.crankedpvp.spawners.events;
 
-import net.crankedpvp.crankedutils.utils.EssentialsUtils;
 import net.crankedpvp.shop.ShopPlugin;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;

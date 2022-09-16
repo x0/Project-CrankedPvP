@@ -113,13 +113,9 @@ public class CrankedEnchants extends JavaPlugin {
     }
 
     private void registerCommandCompletion() {
-        this.commandManager.getCompletionHandler().register("#enchants", input -> {
-            return this.enchantRegister.getEnchantments().stream().map(Enchantment::getID).collect(Collectors.toList());
-        });
+        this.commandManager.getCompletionHandler().register("#enchants", input -> this.enchantRegister.getEnchantments().stream().map(Enchantment::getID).collect(Collectors.toList()));
 
-        this.commandManager.getCompletionHandler().register("#gkits", input -> {
-            return this.gkitManager.getGkits().stream().map(Gkit::getID).collect(Collectors.toList());
-        });
+        this.commandManager.getCompletionHandler().register("#gkits", input -> this.gkitManager.getGkits().stream().map(Gkit::getID).collect(Collectors.toList()));
     }
 
     private void registerListeners() {

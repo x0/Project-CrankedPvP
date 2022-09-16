@@ -1,5 +1,7 @@
 package net.crankedpvp.crankedarmor.commands;
 
+import me.mattstudios.mf.annotations.*;
+import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.language.Language;
@@ -7,13 +9,20 @@ import net.crankedpvp.crankedarmor.language.LanguageHandler;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.cache.ArmorSetCache;
 import net.crankedpvp.crankedarmor.struct.config.ArmorConfigManager;
+import net.crankedpvp.crankedenchants.CrankedEnchants;
+import net.crankedpvp.crankedenchants.struct.EnchantRegister;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
+import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
+import net.crankedpvp.crankedutils.utils.GodsetUtils;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
-import me.mattstudios.mf.annotations.*;
-import me.mattstudios.mf.base.CommandBase;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
-@Command("na")
+import java.util.stream.Collectors;
+
+@Command("ca")
+@Alias({"na, crankedarmor", "armorset"})
 public class AdminArmorSetCommand extends CommandBase {
 
     private final ArmorConfigManager armorConfigManager;
@@ -31,7 +40,7 @@ public class AdminArmorSetCommand extends CommandBase {
     }
 
     @SubCommand("set")
-    @WrongUsage("&cUsage: /na set <armorset> [player]")
+    @WrongUsage("&cUsage: /ca set <armorset> [player]")
     @Permission("cranked.admin")
     public void setCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#players") @Optional Player player) {
 
@@ -50,8 +59,53 @@ public class AdminArmorSetCommand extends CommandBase {
         }
     }
 
+    @SubCommand("eset")
+    @Alias("enchantedset")
+    @WrongUsage("&cUsage: /ca eset <armorset> [player]")
+    @Permission("cranked.admin")
+    public void enchantedSetCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#players") @Optional Player player) {
+
+        if (armorSet == null) {
+            Language.INVALID_ARMOR_SET.send(sender);
+            return;
+        }
+
+        if (player != null) {
+            armorSet.getSetItemsWithData()
+                    .stream()
+                    .map(this::applyEnchants)
+                    .collect(Collectors.toList())
+                    .forEach(itemStack -> player.getInventory().addItem(itemStack));
+            return;
+        }
+
+        if (sender instanceof Player) {
+            armorSet.givePlayerArmorSet((Player) sender);
+        }
+    }
+
+    @SubCommand("lootbox")
+    @WrongUsage("&cUsage: /ca lootbox <armorset> [player]")
+    @Permission("cranked.admin")
+    public void lootboxCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#players") @Optional Player player) {
+
+        if (armorSet == null) {
+            Language.INVALID_ARMOR_SET.send(sender);
+            return;
+        }
+
+        if (player != null) {
+            armorSet.givePlayerArmorSetLootbox(player);
+            return;
+        }
+
+        if (sender instanceof Player) {
+            armorSet.givePlayerArmorSetLootbox((Player) sender);
+        }
+    }
+
     @SubCommand("reload")
-    @WrongUsage("&cUsage: /na reload")
+    @WrongUsage("&cUsage: /ca reload")
     @Permission("cranked.admin")
     public void reloadCommand(Player sender) {
         Language.ADMIN_RELOADING.send(sender);
@@ -65,7 +119,7 @@ public class AdminArmorSetCommand extends CommandBase {
     }
 
     @SubCommand("debug")
-    @WrongUsage("&cUsage: /na debug")
+    @WrongUsage("&cUsage: /ca debug")
     @Permission("cranked.admin")
     public void debugCommand(Player sender) {
         ArmorSetCache armorSetCache = (ArmorSetCache) CacheManager.getInstance().getCachedPlayer(sender).getCache("armor_set");
@@ -77,5 +131,22 @@ public class AdminArmorSetCommand extends CommandBase {
         } catch(Exception e) {
             System.out.println("No Armor Set");
         }
+    }
+
+
+
+    private ItemStack applyEnchants(ItemStack itemStack) {
+        EnchantRegister enchantRegister = CrankedEnchants.getInstance().getEnchantRegister();
+        EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
+
+        for(String enchantName : GodsetUtils.enchantments.get(itemStack.getType().name().split("_")[1].toLowerCase())) {
+            Enchantment enchantment = enchantRegister.getEnchantmentFromID(enchantName);
+            enchantedItemBuilder.addEnchantment(enchantment, enchantment.getMax());
+        }
+
+        enchantedItemBuilder.sortEnchantLore();
+        enchantedItemBuilder.setProtected(true);
+
+        return enchantedItemBuilder.build();
     }
 }

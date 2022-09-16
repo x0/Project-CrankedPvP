@@ -9,14 +9,12 @@ import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.gambling.crash.CrashAPI;
 import net.crankedpvp.gambling.crash.inventory.CrashInventory;
 import net.crankedpvp.gambling.crash.manager.CrashManager;
+import net.crankedpvp.gambling.crash.struct.CounterSpeed;
 import net.crankedpvp.gambling.crash.struct.CrashGame;
 import net.crankedpvp.gambling.crash.struct.CrashGraph;
 import net.crankedpvp.gambling.crash.struct.CrashPlayer;
 import net.crankedpvp.gambling.data.GambleUser;
-import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
-import org.bukkit.Material;
-import org.bukkit.Sound;
+import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
@@ -44,168 +42,27 @@ public class CrashTask {
         this.crashManager.randomizeFinalCrashX();
         crashManager.setCurrentCrashX(1.0D);
         plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
-        this.startSlowCounter();
+        this.startCounter(CounterSpeed.FIRST);
     }
 
 
-    private void startSlowCounter() {
+    private void startCounter(CounterSpeed counterSpeed) {
         this.crashTaskID = plugin.getServer().getScheduler().scheduleAsyncRepeatingTask(plugin, () -> {
             if(crashManager.getCurrentCrashX() >= crashManager.getFinalCrashX()) {
                 setGameFinished();
                 return;
             }
-            if(crashManager.getCurrentCrashX() >= 1.35D) {
+
+            if(crashManager.getCurrentCrashX() >= counterSpeed.getThreshold()) {
                 plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
-                startMediumCounter();
+                startCounter(counterSpeed.getNextCounterSpeed());
                 return;
             }
 
-            finalizeCounter(0.01D);
-        }, 0L, 3L);
+            finalizeCounter(counterSpeed.getMultiplier());
+        }, 0L, counterSpeed.getTicks());
     }
 
-    private void startMediumCounter() {
-        this.crashTaskID = GamblingPlugin.getInstance().getServer().getScheduler().scheduleAsyncRepeatingTask(GamblingPlugin.getInstance(), () -> {
-            if(crashManager.getCurrentCrashX() >= crashManager.getFinalCrashX()) {
-                setGameFinished();
-                return;
-            }
-            if(crashManager.getCurrentCrashX() >= 2.5D) {
-                plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
-                startFastCounter();
-                return;
-            }
-
-            finalizeCounter(0.01D);
-        }, 0L, 2L);
-    }
-
-    private void startFastCounter() {
-        this.crashTaskID = GamblingPlugin.getInstance().getServer().getScheduler().scheduleAsyncRepeatingTask(GamblingPlugin.getInstance(), () -> {
-            if(crashManager.getCurrentCrashX() >= crashManager.getFinalCrashX()) {
-                setGameFinished();
-                return;
-            }
-            if(crashManager.getCurrentCrashX() >= 5.2D) {
-                plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
-                startUltraCounter();
-                return;
-            }
-
-            finalizeCounter(0.02D);
-        }, 0L, 2L);
-    }
-
-    private void startUltraCounter() {
-        this.crashTaskID = GamblingPlugin.getInstance().getServer().getScheduler().scheduleAsyncRepeatingTask(GamblingPlugin.getInstance(), () -> {
-            if(crashManager.getCurrentCrashX() >= crashManager.getFinalCrashX()) {
-                setGameFinished();
-                return;
-            }
-            if(crashManager.getCurrentCrashX() >= 7.8D) {
-                plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
-                startMegaCounter();
-                return;
-            }
-            finalizeCounter(0.02D);
-        }, 0L, 1L);
-    }
-
-    private void startMegaCounter() {
-        this.crashTaskID = GamblingPlugin.getInstance().getServer().getScheduler().scheduleAsyncRepeatingTask(GamblingPlugin.getInstance(), () -> {
-            if(crashManager.getCurrentCrashX() >= crashManager.getFinalCrashX()) {
-                setGameFinished();
-                return;
-            }
-
-            if(crashManager.getCurrentCrashX() >= 13D) {
-                plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
-                startInsaneCounter();
-                return;
-            }
-
-            finalizeCounter(0.04D);
-        }, 0L, 1L);
-    }
-
-    private void startInsaneCounter() {
-        this.crashTaskID = GamblingPlugin.getInstance().getServer().getScheduler().scheduleAsyncRepeatingTask(GamblingPlugin.getInstance(), () -> {
-            if(crashManager.getCurrentCrashX() >= crashManager.getFinalCrashX()) {
-                setGameFinished();
-                return;
-            }
-
-            if(crashManager.getCurrentCrashX() >= 23D) {
-                plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
-                startNutsCounter();
-                return;
-            }
-
-            finalizeCounter(0.07D);
-        }, 0L, 1L);
-    }
-
-    private void startNutsCounter() {
-        this.crashTaskID = GamblingPlugin.getInstance().getServer().getScheduler().scheduleAsyncRepeatingTask(GamblingPlugin.getInstance(), () -> {
-            if(crashManager.getCurrentCrashX() >= crashManager.getFinalCrashX()) {
-                setGameFinished();
-                return;
-            }
-
-            if(crashManager.getCurrentCrashX() >= 41D) {
-                plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
-                startWTFCounter();
-                return;
-            }
-
-            finalizeCounter(0.105D);
-        }, 0L, 1L);
-    }
-
-    private void startWTFCounter() {
-        this.crashTaskID = GamblingPlugin.getInstance().getServer().getScheduler().scheduleAsyncRepeatingTask(GamblingPlugin.getInstance(), () -> {
-            if(crashManager.getCurrentCrashX() >= crashManager.getFinalCrashX()) {
-                setGameFinished();
-                return;
-            }
-
-            if(crashManager.getCurrentCrashX() >= 83D) {
-                plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
-                startDemonCounter();
-                return;
-            }
-
-            finalizeCounter(0.153D);
-        }, 0L, 1L);
-    }
-
-    private void startDemonCounter() {
-        this.crashTaskID = GamblingPlugin.getInstance().getServer().getScheduler().scheduleAsyncRepeatingTask(GamblingPlugin.getInstance(), () -> {
-            if(crashManager.getCurrentCrashX() >= crashManager.getFinalCrashX()) {
-                setGameFinished();
-                return;
-            }
-
-            if(crashManager.getCurrentCrashX() >= 150D) {
-                plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
-                startLastCounter();
-                return;
-            }
-
-            finalizeCounter(0.312D);
-        }, 0L, 1L);
-    }
-
-    private void startLastCounter() {
-        this.crashTaskID = GamblingPlugin.getInstance().getServer().getScheduler().scheduleAsyncRepeatingTask(GamblingPlugin.getInstance(), () -> {
-            if(crashManager.getCurrentCrashX() >= crashManager.getFinalCrashX()) {
-                setGameFinished();
-                return;
-            }
-
-            finalizeCounter(0.793D);
-        }, 0L, 1L);
-    }
 
     private void finalizeCounter(double multiplier) {
         crashManager.setCurrentCrashX(crashManager.getCurrentCrashX() + multiplier);
@@ -278,7 +135,37 @@ public class CrashTask {
         });
     }
 
+    private void check(int[] checks) {
+        for(int check : checks) {
+            if(crashManager.getFinalCrashX() >= check) {
+                this.crashManager.getLastBigCrashes().put(check, 0);
+            } else {
+                this.crashManager.getLastBigCrashes().put(check, this.crashManager.getLastBigCrashes().get(check) + 1);
+            }
+        }
+    }
+
+    private void addLast100XToGui() {
+        ItemBuilder lastX = new ItemBuilder(Material.DIAMOND, "&c&lRecent High Crashes");
+        lastX.addLoreLine("&fThe following lines show the last time");
+        lastX.addLoreLine("&feach crash multiplier has crashed at");
+        for(int bigX : new int[] {5, 10, 25, 50, 100, 250, 500, 1000})
+            lastX.addLoreLine(" &f" + moneyFormat.format(bigX) + "x: &c" + moneyFormat.format(this.crashManager.getLastBigCrashes().get(bigX)) + " &fGames ago");
+        lastX.setGlowing();
+
+        Color.fromRGB(255, 255, 255);
+        crashManager.getPlayersWithCrashInventoryGUIOpen().forEach(player -> {
+            if(CrashAPI.playerHasCrashGUIOpen(player)) {
+                player.getOpenInventory().setItem(8, lastX.colorize().build());
+                player.updateInventory();
+            }
+        });
+    }
+
     private void setGameFinished() {
+
+        check(new int[] {5, 10, 25, 50, 100, 250, 500, 1000});
+
 
         if(crashManager.getFinalCrashX() >= 10) {
             int playersEntered = 0;
@@ -299,6 +186,7 @@ public class CrashTask {
 
         plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
         plugin.getServer().getScheduler().runTaskLater(plugin, this::initializeGame, 20 * 7L); // 7 seconds
+        addLast100XToGui();
         setupCrashGame();
 
         crashManager.getRecentCrashes().add(crashManager.getFinalCrashX());

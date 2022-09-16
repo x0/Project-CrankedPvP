@@ -1,19 +1,14 @@
 package net.crankedpvp.underworld.listeners;
 
-import net.crankedpvp.bosses.struct.Boss;
-import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.inventories.WaveSpawnerSettingsUI;
-import net.crankedpvp.underworld.struct.WaveSpawner;
 import net.crankedpvp.underworld.struct.WaveSpawnerManager;
 import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockPlaceEvent;
-import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 
 public class WaveSpawnerListeners implements Listener {

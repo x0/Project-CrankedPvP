@@ -1,0 +1,141 @@
+package net.crankedpvp.monthlycrates.inventory;
+
+import dev.triumphteam.gui.guis.Gui;
+import dev.triumphteam.gui.guis.GuiItem;
+import lombok.Getter;
+import net.crankedpvp.monthlycrates.MonthlyCratesPlugin;
+import net.crankedpvp.monthlycrates.struct.LootType;
+import net.crankedpvp.monthlycrates.struct.MonthlyCrate;
+import net.crankedpvp.monthlycrates.utils.Utils;
+import org.bukkit.DyeColor;
+import org.bukkit.Material;
+import org.bukkit.Sound;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+
+import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class MonthlyCrateInventory {
+
+    private final MonthlyCratesPlugin plugin = MonthlyCratesPlugin.getInstance();
+
+    private final Gui adminInventory;
+
+    public Gui getUI() {
+        return this.adminInventory;
+    }
+
+    @Getter
+    private final Map<Integer, Integer> taskBySlot = new HashMap<>();
+
+    private int spinningItems = 0;
+    private int spunItems = 0;
+
+    private boolean openedMystery = false;
+
+    private final ItemStack[] preDefinedRewards = new ItemStack[9];
+    private final ItemStack preDefinedBonusReward;
+
+    public MonthlyCrateInventory(Player player, MonthlyCrate monthlyCrate) {
+        for(int i = 0; i < 9; i++)
+            this.preDefinedRewards[i] = (monthlyCrate.getRandomItemWithBlacklist(Collections.singletonList(LootType.BONUS)));
+        this.preDefinedBonusReward = monthlyCrate.getRandomItemWithBlacklist(Arrays.asList(LootType.ADMIN, LootType.TREASURE, LootType.COSMETIC));
+        this.adminInventory = new Gui(6, "Monthly Crate: " + monthlyCrate.getId());
+        this.adminInventory.setDefaultClickAction(event -> event.setCancelled(true));
+
+        this.adminInventory.setCloseGuiAction(inventoryCloseEvent -> {
+            player.getInventory().addItem(preDefinedBonusReward);
+            Arrays.stream(preDefinedRewards).forEach(reward -> player.getInventory().addItem(reward));
+        });
+        this.adminInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
+        this.adminInventory.getFiller().fillBetweenPoints(5, 1, 5, 9, new GuiItem(createFillerItem()));
+        this.adminInventory.getFiller().fill(new GuiItem(createMysteryItem(), event -> {
+            if(spinningItems >= 9) return;
+            updateItemTask(event.getSlot(), monthlyCrate, spinningItems, player);
+            spinningItems++;
+        }));
+
+        for(int i = 48; i < 51; i++) {
+            this.adminInventory.updateItem(i, new GuiItem(createBlockedItem()));
+        }
+    }
+
+    private void allowOpeningOfBonusItems(MonthlyCrate monthlyCrate, Player player) {
+        for(int i = 48; i < 51; i++) {
+            int finalI = i;
+            this.adminInventory.updateItem(i, new GuiItem(createMysteryBonusItem(), event -> {
+                if(!openedMystery) {
+                    this.adminInventory.updateItem(finalI, new GuiItem(this.preDefinedBonusReward));
+                    player.playSound(player.getLocation(), Sound.FIREWORK_LARGE_BLAST, 2.0F, 2.0F);
+                    plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+                        for(int j = 48; j < 51; j++) {
+                            if(j != finalI)
+                                this.adminInventory.updateItem(j, new GuiItem(monthlyCrate.getRandomItemWithBlacklist(Arrays.asList(LootType.ADMIN, LootType.TREASURE, LootType.COSMETIC))));
+                        }
+                    }, 20L);
+                    plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+                        player.playSound(player.getLocation(), Sound.CHEST_CLOSE, 2.0F, 2.0F);
+                        player.closeInventory();
+                    }, 80L);
+                }
+                openedMystery = true;
+            }));
+        }
+    }
+
+    private ItemStack createMysteryBonusItem() {
+        ItemStack item = new ItemStack(Material.ENDER_CHEST);
+        ItemMeta meta = item.getItemMeta();
+        meta.setDisplayName(Utils.fixColor("&d&l???"));
+        item.setItemMeta(meta);
+        return item;
+    }
+
+    private void updateItemTask(int slot, MonthlyCrate monthlyCrate, int index, Player player) {
+        AtomicInteger counter = new AtomicInteger();
+        this.taskBySlot.put(slot, plugin.getServer().getScheduler().scheduleAsyncRepeatingTask(plugin, () -> {
+            player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 1.0F, 1.0F);
+            this.adminInventory.updateItem(slot, new GuiItem(monthlyCrate.getRandomItemWithBlacklist(Collections.singletonList(LootType.BONUS))));
+            counter.getAndIncrement();
+            if(counter.get() == 30) {
+                plugin.getServer().getScheduler().cancelTask(this.taskBySlot.get(slot));
+                this.plugin.getServer().getScheduler().runTaskLater(plugin, () -> this.adminInventory.updateItem(slot, new GuiItem(this.preDefinedRewards[index])), 5L);
+                spunItems++;
+                if(spunItems == 9) {
+                    player.playSound(player.getLocation(), Sound.FIREWORK_LAUNCH, 2.0F, 2.0F);
+                    this.plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+                        allowOpeningOfBonusItems(monthlyCrate, player);
+                        player.playSound(player.getLocation(), Sound.CLICK, 1.0F, 1.0F);
+                    }, 20L);
+                }
+            }
+        }, 0L, 3L));
+    }
+
+    private ItemStack createBlockedItem() {
+        ItemStack item = new ItemStack(Material.BARRIER);
+        ItemMeta meta = item.getItemMeta();
+        meta.setDisplayName(Utils.fixColor("&c&lWAIT"));
+        meta.setLore(Collections.singletonList(Utils.fixColor("&7Open " + (9-spinningItems) + " mystery items first")));
+        item.setItemMeta(meta);
+        return item;
+    }
+
+    private ItemStack createMysteryItem() {
+        ItemStack item = new ItemStack(Material.ENDER_CHEST);
+        ItemMeta meta = item.getItemMeta();
+        meta.setDisplayName(Utils.fixColor("&f&l???"));
+        item.setItemMeta(meta);
+        return item;
+    }
+
+    private ItemStack createFillerItem() {
+        ItemStack item = new ItemStack(Material.STAINED_GLASS_PANE, 1, DyeColor.GRAY.getData());
+        ItemMeta meta = item.getItemMeta();
+        meta.setDisplayName(Utils.fixColor("&cCranked&fPvP"));
+        item.setItemMeta(meta);
+        return item;
+    }
+}

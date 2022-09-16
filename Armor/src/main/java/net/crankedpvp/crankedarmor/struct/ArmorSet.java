@@ -15,6 +15,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 public abstract class ArmorSet implements Listener {
 
@@ -39,6 +40,8 @@ public abstract class ArmorSet implements Listener {
 
     public abstract List<String> getArmorLore();
 
+    public abstract void givePlayerArmorSetLootbox(Player player);
+
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {}
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {}
@@ -47,7 +50,7 @@ public abstract class ArmorSet implements Listener {
 
     public void onUnequip(Player player) {}
 
-    protected List<ItemStack> getArmorSet() {
+    public List<ItemStack> getArmorSet() {
         return Arrays.asList(this.getHelmet(), this.getChestplate(), this.getLeggings(), this.getBoots());
     }
 
@@ -56,12 +59,14 @@ public abstract class ArmorSet implements Listener {
     }
 
     public void givePlayerArmorSet(Player player) {
-        for (ItemStack itemStack : this.getArmorSet()) {
-            player.getInventory().addItem(this.applyData(itemStack));
-        }
+        getSetItemsWithData().forEach(itemStack -> player.getInventory().addItem(itemStack));
     }
 
-    protected ItemStack applyData(ItemStack itemStack) {
+    public List<ItemStack> getSetItemsWithData() {
+        return this.getArmorSet().stream().map(this::applyData).collect(Collectors.toList());
+    }
+
+    public ItemStack applyData(ItemStack itemStack) {
         ItemBuilder itemBuilder = new ItemBuilder(itemStack).addLore(this.getArmorLore());
         NBTItem wrapper = new NBTItem(itemBuilder.build());
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");

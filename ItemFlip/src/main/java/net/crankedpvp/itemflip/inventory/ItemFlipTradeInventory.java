@@ -73,5 +73,10 @@ public class ItemFlipTradeInventory {
         return item;
     }
 
-
+    public static ItemStack addGlow(ItemStack item) {
+        ItemMeta meta = item.getItemMeta();
+        meta.addEnchant(Enchantment.DURABILITY, 10, true);
+        item.setItemMeta(meta);
+        return item;
+    }
 }
