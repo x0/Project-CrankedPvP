@@ -10,12 +10,11 @@ public class CollectorUtils {
 
     public static ItemStack createCollector(int amount) {
         ItemStack itemStack = new ItemBuilder(Material.BEACON, amount, (short) 0,
-                ("&a&lChunk Collector"),
+                ("&b&lChunk Collector"),
 
-                ("&7This collector will automatically pick up"),
-                ("&7mob loot in the same chunk as it's placed in."),
-                (""),
-                ("&aUsage: &fPlace down in your claims")).colorize().build();
+                ("&7This collector will automatically generate"),
+                ("&7money in the same chunk as it's placed in"),("&7based on the spawners placed in this chunk."))
+                        .colorize().build();
         NBTItem nbtItem = new NBTItem(itemStack);
         nbtItem.setString("crankedCustomItem", "chunkCollector");
         return nbtItem.getItem();
