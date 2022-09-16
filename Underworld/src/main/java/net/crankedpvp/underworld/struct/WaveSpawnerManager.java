@@ -9,7 +9,7 @@ import org.bukkit.Location;
 public class WaveSpawnerManager extends NewSaveLoadManager<Location, WaveSpawner> {
 
     public WaveSpawnerManager(UnderworldPlugin plugin) {
-        super(plugin, StorageUtils.getInstance().getGson(), "data/", WaveSpawner.class);
+        super(plugin, plugin.getGson(), "data/", WaveSpawner.class);
     }
 
     public boolean containsKey(Location location) {

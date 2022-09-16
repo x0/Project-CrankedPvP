@@ -33,8 +33,8 @@ import java.util.stream.Stream;
 public abstract class Boss implements Listener {
 
     @Getter
-    private final DamageHandler damageHandler;
-    private final EnumMap<BossPhase, BossPhaseInfo> fightPhases;
+    private final transient DamageHandler damageHandler;
+    private final transient EnumMap<BossPhase, BossPhaseInfo> fightPhases;
 
     protected Boss() {
         this.damageHandler = CrankedUtils.instance.getDamageHandler();

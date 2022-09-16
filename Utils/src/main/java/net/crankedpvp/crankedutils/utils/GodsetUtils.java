@@ -15,7 +15,6 @@ public class GodsetUtils {
         enchantments.put("boots", Arrays.asList(
                 "enlighted",
                 "gears",
-                "springs",
                 "rocketescape",
                 "valor",
                 "angelic",
@@ -34,7 +33,7 @@ public class GodsetUtils {
                 "cactus",
                 "voodoo",
                 "obsidianshield",
-                "wither"
+                "lucky"
         ));
 
         enchantments.put("chestplate", Arrays.asList(
@@ -45,7 +44,8 @@ public class GodsetUtils {
                 "armored",
                 "overload",
                 "deathbringer",
-                "curse"
+                "leadership",
+                "wither"
         ));
 
         enchantments.put("helmet", Arrays.asList(
@@ -54,10 +54,8 @@ public class GodsetUtils {
                 "angelic",
                 "tank",
                 "armored",
-                "smokebomb",
                 "drunk",
                 "deathgod",
-                "dodge",
                 "implants",
                 "endershift"
         ));
@@ -67,16 +65,11 @@ public class GodsetUtils {
                 "doublestrike",
                 "divineimmolation",
                 "enrage",
-                "iceaspect",
-                "dominate",
-                "block",
-                "assassin",
                 "execute",
                 "silence",
                 "solitude",
                 "lifesteal",
-                "paralyze",
-                "inversion"
+                "assassin"
         ));
 
         enchantments.put("axe", Arrays.asList(

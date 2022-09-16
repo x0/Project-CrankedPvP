@@ -92,8 +92,19 @@ public class KothArmorSet extends ArmorSet {
     }
 
     @Override
-    public void givePlayerArmorSetLootbox(Player player) {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&lArmor Lootbox (&c&lK&6&l&e&lo&a&l&b&lt&5&l&d&lh&f&l)", "&7Right-Click this armor set lootbox",
+    public Material getDisplayMaterial() {
+        return Material.EMERALD;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH";
+    }
+
+    @Override
+    public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
+        String name = enchanted ? "&d&lEnchanted Lootbox (&c&lK&6&l&e&lo&a&l&b&lt&5&l&d&lh&d&l)" : "&f&lArmor Lootbox (&c&lK&6&l&e&lo&a&l&b&lt&5&l&d&lh&f&l)";
+        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
                 "&7to receive a random armor piece",
                 "&7from the &cK&6&eo&a&bt&5&dh&f &7set collection",
                 "");
@@ -105,6 +116,8 @@ public class KothArmorSet extends ArmorSet {
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("crankedCustomItem", "armorSetLootbox");
         nbtItem.setString("armorSetLootboxType", getID());
+        nbtItem.setBoolean("enchanted", enchanted);
+        nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
     }
 }

@@ -34,7 +34,7 @@ public class MonthlyCrate {
                 newLore.addAll(getRewards().stream()
                         .filter(reward -> reward.getLootType() == lootType)
                         .map(Reward::getItemStack)
-                        .filter(itemStack -> itemStack.hasItemMeta() || itemStack.getItemMeta().hasDisplayName())
+                        .filter(itemStack -> (itemStack.hasItemMeta() && itemStack.getItemMeta().hasDisplayName()))
                         .map(itemStack -> color + " * " + itemStack.getItemMeta().getDisplayName()).collect(Collectors.toList()));
             } else {
                 newLore.add(line.replace("%player%", playerName));

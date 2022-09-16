@@ -70,6 +70,7 @@ public class CrankedCore extends JavaPlugin {
                 , new AutoFlyListener()
                 , new ExpBottleListener()
                 , new MoneyNoteListener()
+                , new EnderpearlStackListener()
 
         );
 

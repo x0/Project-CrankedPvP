@@ -99,8 +99,19 @@ public class LucidArmorSet extends ArmorSet {
     }
 
     @Override
-    public void givePlayerArmorSetLootbox(Player player) {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&lArmor Lootbox (&5&lLucid&f&l)", "&7Right-Click this armor set lootbox",
+    public Material getDisplayMaterial() {
+        return Material.MAGMA_CREAM;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "&5&lLucid";
+    }
+
+    @Override
+    public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
+        String name = enchanted ? "&d&lEnchanted Lootbox (&5&lLucid&d&l)" : "&f&lArmor Lootbox (&5&lLucid&f&l)";
+        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
                 "&7to receive a random armor piece",
                 "&7from the &5lucid &7set collection",
                 "");
@@ -112,6 +123,8 @@ public class LucidArmorSet extends ArmorSet {
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("crankedCustomItem", "armorSetLootbox");
         nbtItem.setString("armorSetLootboxType", getID());
+        nbtItem.setBoolean("enchanted", enchanted);
+        nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
     }
 

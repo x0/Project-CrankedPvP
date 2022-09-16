@@ -30,9 +30,9 @@ public class WaveSpawnerUtils {
         return Material.valueOf(nbtItem.getString("wave-spawner-material"));
     }
 
-    public static String getWaveSpawnerBossFromWaveSpawnerPlacer(ItemStack itemStack) {
+    public static Boss getWaveSpawnerBossFromWaveSpawnerPlacer(ItemStack itemStack) {
         NBTItem nbtItem = new NBTItem(itemStack);
-        return nbtItem.getString("wave-spawner-boss");
+        return BossRegister.getInstance().getBossFromID(nbtItem.getString("wave-spawner-boss"));
     }
 
     public static LootTableType getWaveSpawnerLootFromWaveSpawnerPlacer(ItemStack itemStack) {

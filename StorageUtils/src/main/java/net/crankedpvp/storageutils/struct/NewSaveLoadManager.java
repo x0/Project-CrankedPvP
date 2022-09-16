@@ -80,6 +80,9 @@ public abstract class NewSaveLoadManager<K, V extends NewKeyToSave<K>> {
                 e.printStackTrace();
             }
         }
+
+        System.out.println(v.toString());
+
         String jsonString = this.gson.toJson(v);
         try (FileWriter writer = new FileWriter(file)) {
             writer.write(jsonString);

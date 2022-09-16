@@ -1,16 +1,14 @@
 package net.crankedpvp.monthlycrates;
 
 import lombok.Getter;
-import me.mattstudios.mf.base.CommandManager;
-import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.monthlycrates.commands.MonthlyCrateCommand;
 import net.crankedpvp.monthlycrates.listeners.MonthlyCrateListener;
 import net.crankedpvp.monthlycrates.managers.MonthlyCrateManager;
 import net.crankedpvp.monthlycrates.struct.LootType;
+import me.mattstudios.mf.base.CommandManager;
+import me.mattstudios.mf.base.components.TypeResult;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
-
-import java.util.Locale;
 
 public class MonthlyCratesPlugin extends JavaPlugin {
 
@@ -28,6 +26,8 @@ public class MonthlyCratesPlugin extends JavaPlugin {
 
         instance = this;
         this.monthlyCrateManager = new MonthlyCrateManager(this);
+        this.monthlyCrateManager.createDefaultConfig("-example");
+        this.monthlyCrateManager.initializeAll();
 
         this.commandManager = new CommandManager(this);
         this.registerCommandParameters();

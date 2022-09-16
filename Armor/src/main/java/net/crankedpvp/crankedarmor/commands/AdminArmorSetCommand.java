@@ -1,9 +1,11 @@
 package net.crankedpvp.crankedarmor.commands;
 
+import com.sun.org.apache.xpath.internal.operations.Bool;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedarmor.inventory.ArmorSetsInventory;
 import net.crankedpvp.crankedarmor.language.Language;
 import net.crankedpvp.crankedarmor.language.LanguageHandler;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
@@ -19,10 +21,11 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.List;
 import java.util.stream.Collectors;
 
 @Command("ca")
-@Alias({"na, crankedarmor", "armorset"})
+@Alias({"sets", "na", "crankedarmor", "armorset"})
 public class AdminArmorSetCommand extends CommandBase {
 
     private final ArmorConfigManager armorConfigManager;
@@ -34,9 +37,25 @@ public class AdminArmorSetCommand extends CommandBase {
     }
 
     @Default
-    @Permission("cranked.admin")
     public void mainCommand(CommandSender sender)  {
-        Language.ADMIN_COMMAND_HELP.send(sender);
+        if(sender.hasPermission("cranked.admin")) {
+            Language.ADMIN_COMMAND_HELP.send(sender);
+            return;
+        }
+
+        Player player = (Player)sender;
+
+        ArmorSetsInventory armorSetsInventory = new ArmorSetsInventory(player);
+        armorSetsInventory.getUI().open(player);
+    }
+
+    @SubCommand("sets")
+    @Alias("view")
+    public void setsCommand(CommandSender sender) {
+        if(!(sender instanceof Player)) return;
+        Player player = (Player)sender;
+        ArmorSetsInventory armorSetsInventory = new ArmorSetsInventory(player);
+        armorSetsInventory.getUI().open(player);
     }
 
     @SubCommand("set")
@@ -61,33 +80,39 @@ public class AdminArmorSetCommand extends CommandBase {
 
     @SubCommand("eset")
     @Alias("enchantedset")
-    @WrongUsage("&cUsage: /ca eset <armorset> [player]")
+    @WrongUsage("&cUsage: /ca eset <armorset> <player> [random]")
     @Permission("cranked.admin")
-    public void enchantedSetCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#players") @Optional Player player) {
+    public void enchantedSetCommand(CommandSender commandSender, @Completion("#sets") ArmorSet armorSet, @Completion("#players") Player player, @Completion("#boolean") @Optional Boolean random) {
 
         if (armorSet == null) {
-            Language.INVALID_ARMOR_SET.send(sender);
+            Language.INVALID_ARMOR_SET.send(commandSender);
             return;
         }
+
+        boolean finalRandom = random != null && random;
+
+        List<ItemStack> items = armorSet.getSetItemsWithData()
+                .stream()
+                .map(item -> applyEnchants(item, finalRandom))
+                .collect(Collectors.toList());
 
         if (player != null) {
-            armorSet.getSetItemsWithData()
-                    .stream()
-                    .map(this::applyEnchants)
-                    .collect(Collectors.toList())
-                    .forEach(itemStack -> player.getInventory().addItem(itemStack));
+            items.forEach(itemStack -> player.getInventory().addItem(itemStack));
             return;
         }
 
-        if (sender instanceof Player) {
-            armorSet.givePlayerArmorSet((Player) sender);
+        if (commandSender instanceof Player) {
+            Player sender = (Player) commandSender;
+            items.forEach(itemStack -> sender.getInventory().addItem(itemStack));
         }
     }
 
     @SubCommand("lootbox")
-    @WrongUsage("&cUsage: /ca lootbox <armorset> [player]")
+    @WrongUsage("&cUsage: /ca lootbox <armorset> <player> <enchanted> [random]")
     @Permission("cranked.admin")
-    public void lootboxCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#players") @Optional Player player) {
+    public void lootboxCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#players") Player player, @Completion("#boolean") Boolean enchanted, @Completion("#boolean") @Optional Boolean random) {
+
+        if(random == null) random = false;
 
         if (armorSet == null) {
             Language.INVALID_ARMOR_SET.send(sender);
@@ -95,12 +120,12 @@ public class AdminArmorSetCommand extends CommandBase {
         }
 
         if (player != null) {
-            armorSet.givePlayerArmorSetLootbox(player);
+            armorSet.givePlayerArmorSetLootbox(player, enchanted, random);
             return;
         }
 
         if (sender instanceof Player) {
-            armorSet.givePlayerArmorSetLootbox((Player) sender);
+            armorSet.givePlayerArmorSetLootbox((Player) sender, enchanted, random);
         }
     }
 
@@ -135,13 +160,14 @@ public class AdminArmorSetCommand extends CommandBase {
 
 
 
-    private ItemStack applyEnchants(ItemStack itemStack) {
+    private ItemStack applyEnchants(ItemStack itemStack, boolean random) {
         EnchantRegister enchantRegister = CrankedEnchants.getInstance().getEnchantRegister();
         EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
 
         for(String enchantName : GodsetUtils.enchantments.get(itemStack.getType().name().split("_")[1].toLowerCase())) {
             Enchantment enchantment = enchantRegister.getEnchantmentFromID(enchantName);
-            enchantedItemBuilder.addEnchantment(enchantment, enchantment.getMax());
+            int level = random ? enchantment.getRandomLevel() : enchantment.getMax();
+            enchantedItemBuilder.addEnchantment(enchantment, level);
         }
 
         enchantedItemBuilder.sortEnchantLore();

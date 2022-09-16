@@ -12,6 +12,7 @@ import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedarmor.struct.config.ArmorConfigManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.Arrays;
 import java.util.stream.Collectors;
 
 @Getter
@@ -69,6 +70,7 @@ public class CrankedArmor extends JavaPlugin {
 
     private void registerCommandCompletion() {
         this.commandManager.getCompletionHandler().register("#sets", input -> this.armorSetRegister.getArmorSets().stream().map(ArmorSet::getID).collect(Collectors.toList()));
+        this.commandManager.getCompletionHandler().register("#boolean", input -> Arrays.asList("true", "false"));
     }
 
 }

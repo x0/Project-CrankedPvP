@@ -26,7 +26,6 @@ public class MonthlyCrateManager {
     public MonthlyCrateManager(MonthlyCratesPlugin plugin) {
         this.plugin = plugin;
         this.monthlyCrates = Maps.newConcurrentMap();
-        this.initializeAll();
     }
 
     @Getter
@@ -73,7 +72,7 @@ public class MonthlyCrateManager {
             } catch (IOException|ClassNotFoundException e) {
                 e.printStackTrace();
             }
-            Reward reward = new Reward(itemStack, fileConfiguration.getConfigurationSection("rewards." + key).getInt("chance"), LootType.valueOf(fileConfiguration.getConfigurationSection("rewards." + key).getString("loot-type").toUpperCase()));
+            Reward reward = new Reward(itemStack, fileConfiguration.getConfigurationSection("rewards." + key).getDouble("chance"), LootType.valueOf(fileConfiguration.getConfigurationSection("rewards." + key).getString("loot-type").toUpperCase()));
             rewards.add(reward);
         });
         return rewards;

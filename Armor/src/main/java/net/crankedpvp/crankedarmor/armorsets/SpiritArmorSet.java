@@ -36,6 +36,11 @@ public class SpiritArmorSet extends ArmorSet {
     }
 
     @Override
+    public String getDisplayName() {
+        return "&e&lSpirit";
+    }
+
+    @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
                 .setName(CC.translate("&8✧ &e&lSpirit Cap &8✧"))
@@ -82,8 +87,8 @@ public class SpiritArmorSet extends ArmorSet {
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add("&7&oLife without liberty is");
-        lore.add("&7&olike a body without spirit.");
+        lore.add(CC.translate("&7&oLife without liberty is"));
+        lore.add(CC.translate("&7&olike a body without spirit."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&e&lSPIRIT SET BONUS"));
         lore.add(CC.translate("&8 ● &e+5% Outgoing Damage."));
@@ -106,8 +111,14 @@ public class SpiritArmorSet extends ArmorSet {
     }
 
     @Override
-    public void givePlayerArmorSetLootbox(Player player) {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&lArmor Lootbox (&e&lSpirit&f&l)", "&7Right-Click this armor set lootbox",
+    public Material getDisplayMaterial() {
+        return Material.GOLD_INGOT;
+    }
+
+    @Override
+    public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
+        String name = enchanted ? "&d&lEnchanted Lootbox (&e&lSpirit&d&l)" : "&f&lArmor Lootbox (&e&lSpirit&f&l)";
+        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
                 "&7to receive a random armor piece",
                 "&7from the &espirit &7set collection",
                 "");
@@ -119,6 +130,8 @@ public class SpiritArmorSet extends ArmorSet {
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("crankedCustomItem", "armorSetLootbox");
         nbtItem.setString("armorSetLootboxType", getID());
+        nbtItem.setBoolean("enchanted", enchanted);
+        nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
     }
 
