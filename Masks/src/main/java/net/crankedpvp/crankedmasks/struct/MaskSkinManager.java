@@ -28,6 +28,7 @@ import org.bukkit.inventory.meta.SkullMeta;
 import java.lang.reflect.Field;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class MaskSkinManager {
 
@@ -141,14 +142,14 @@ public class MaskSkinManager {
     public ItemStack getMaskedItem(ItemStack item) {
         if (!CrankedMasksAPI.itemHasMaskEquipped(item)) return null;
 
-        Mask mask = CrankedMasksAPI.getMaskOnItem(item);
+        List<Mask> masks = CrankedMasksAPI.getMasksOnItem(item);
 
-        if (mask == null) return null;
+        if (masks == null) return null;
 
-        return copyItemStackNewSkull(item.clone(), mask);
+        return copyItemStackNewSkull(item.clone(), masks);
     }
 
-    public static ItemStack copyItemStackNewSkull(ItemStack itemStack, Mask mask) {
+    public static ItemStack copyItemStackNewSkull(ItemStack itemStack, List<Mask> masks) {
         double durability = itemStack.getDurability();
         double maxDurability = itemStack.getType().getMaxDurability();
         double durabilityLeft = maxDurability - durability;
@@ -159,7 +160,8 @@ public class MaskSkinManager {
 
         SkullMeta skullMeta = (SkullMeta) itemStack.getItemMeta();
         GameProfile profile = new GameProfile(UUID.randomUUID(), null);
-        profile.getProperties().put("textures", new Property("textures", mask.getTexture()));
+        String texture = masks.size() == 1 ? masks.get(0).getTexture() : "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjM4YzUzZTY2ZjI4Y2YyYzdmYjE1MjNjOWU1ZGUxYWUwY2Y0ZDdhMWZhZjU1M2U3NTI0OTRhOGQ2ZDJlMzIifX19";
+        profile.getProperties().put("textures", new Property("textures", texture));
         Field profileField = null;
         try {
             profileField = skullMeta.getClass().getDeclaredField("profile");
@@ -175,7 +177,8 @@ public class MaskSkinManager {
         }
 
         if (!skullMeta.hasDisplayName()) {
-            skullMeta.setDisplayName(mask.getDisplayName());
+            String multiMaskNames = masks.stream().map(Mask::getDisplayName).collect(Collectors.joining("&f&l, "));
+            skullMeta.setDisplayName(CC.translate("&f&lMulti-Mask (" + multiMaskNames + "&f&l)"));
         }
 
         List<String> lore = skullMeta.hasLore() ? skullMeta.getLore() : Lists.newArrayList();

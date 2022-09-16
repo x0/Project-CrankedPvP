@@ -4,7 +4,12 @@ import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
+import net.crankedpvp.crankedenchants.CrankedEnchants;
+import net.crankedpvp.crankedenchants.struct.EnchantRegister;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
+import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.GodsetUtils;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -40,13 +45,6 @@ public class LootboxListener implements Listener {
                 nbtItem.hasKey("armorSetLootboxType")) {
 
             event.setCancelled(true);
-
-            if(!hasAvaliableSlot(event.getPlayer(), 1)) {
-                event.getPlayer().sendMessage(CC.translate("&cYour inventory does not have enough open slots to open this"));
-                event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.LAVA_POP, 1.0F, 1.0F);
-                return;
-            }
-
             int amount = itemStack.getAmount();
             if (amount <= 1) {
                 event.getPlayer().setItemInHand(null);
@@ -54,9 +52,17 @@ public class LootboxListener implements Listener {
                 itemStack.setAmount(amount - 1);
                 event.getPlayer().setItemInHand(itemStack);
             }
+
+            if(!hasAvaliableSlot(event.getPlayer())) {
+                event.getPlayer().sendMessage(CC.translate("&cYour inventory does not have enough open slots to open this"));
+                event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.LAVA_POP, 1.0F, 1.0F);
+                return;
+            }
+
             String armorSetType = nbtItem.getString("armorSetLootboxType");
             ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID(armorSetType);
             ItemStack randomPiece = armorSet.applyData(armorSet.getArmorSet().get(ThreadLocalRandom.current().nextInt(4)));
+            randomPiece = nbtItem.getBoolean("enchanted") ? applyEnchants(randomPiece, nbtItem.getBoolean("random")) : randomPiece;
             player.getInventory().addItem(randomPiece);
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
 
@@ -64,7 +70,7 @@ public class LootboxListener implements Listener {
 
     }
 
-    private boolean hasAvaliableSlot(Player player, int amount){
+    private boolean hasAvaliableSlot(Player player){
         int amountOpen = 0;
         Inventory inv = player.getInventory();
         for (ItemStack item : inv.getContents()) {
@@ -72,7 +78,24 @@ public class LootboxListener implements Listener {
                 amountOpen += 1;
             }
         }
-        return amountOpen >= amount;
+        return amountOpen >= 1;
+    }
+
+
+    private ItemStack applyEnchants(ItemStack itemStack, boolean random) {
+        EnchantRegister enchantRegister = CrankedEnchants.getInstance().getEnchantRegister();
+        EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
+
+        for(String enchantName : GodsetUtils.enchantments.get(itemStack.getType().name().split("_")[1].toLowerCase())) {
+            Enchantment enchantment = enchantRegister.getEnchantmentFromID(enchantName);
+            int level = random ? enchantment.getRandomLevel() : enchantment.getMax();
+            enchantedItemBuilder.addEnchantment(enchantment, level);
+        }
+
+        enchantedItemBuilder.sortEnchantLore();
+        enchantedItemBuilder.setProtected(true);
+
+        return enchantedItemBuilder.build();
     }
 
 }

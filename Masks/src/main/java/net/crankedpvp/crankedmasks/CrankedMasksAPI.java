@@ -8,9 +8,12 @@ import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class CrankedMasksAPI {
 
-    public static Mask getMaskFromItem(ItemStack item) {
+    public static List<Mask> getMaskFromItem(ItemStack item) {
         if (!ItemUtils.isSkull(item)) return null;
 
         NBTItem wrapper = new NBTItem(item);
@@ -19,7 +22,11 @@ public class CrankedMasksAPI {
         NBTCompound compound = wrapper.getOrCreateCompound("cosmicData");
         if(!compound.hasKey("maskType"))
             return null;
-        return MasksRegister.getInstance().getMaskFromID(compound.getString("maskType"));
+        List<Mask> masks = new ArrayList<>();
+        for(String string : compound.getString("maskType").split(",")) {
+            masks.add(MasksRegister.getInstance().getMaskFromID(string));
+        }
+        return masks;
     }
 
     public static boolean itemHasMaskEquipped(ItemStack item) {
@@ -33,9 +40,13 @@ public class CrankedMasksAPI {
         return cosmicData.hasKey("maskType");
     }
 
-    public static Mask getMaskOnItem(ItemStack item) {
+    public static List<Mask> getMasksOnItem(ItemStack item) {
         if (!ItemUtils.isHelmet(item)) return null;
-        return MasksRegister.getInstance().getMaskFromID(new NBTItem(item).getOrCreateCompound("cosmicData").getString("maskType"));
+        List<Mask> masks = new ArrayList<>();
+        for(String string : new NBTItem(item).getOrCreateCompound("cosmicData").getString("maskType").split(",")) {
+            masks.add(MasksRegister.getInstance().getMaskFromID(string));
+        }
+        return masks;
     }
 
     public static boolean isMask(ItemStack item) {

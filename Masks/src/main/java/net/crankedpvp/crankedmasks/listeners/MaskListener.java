@@ -22,6 +22,9 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class MaskListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -31,11 +34,11 @@ public class MaskListener implements Listener {
 
         if (!CrankedMasksAPI.itemHasMaskEquipped(helmet)) return;
 
-        Mask mask = CrankedMasksAPI.getMaskOnItem(helmet);
+        List<Mask> masks = CrankedMasksAPI.getMasksOnItem(helmet);
 
-        if (mask == null) return;
+        if (masks == null) return;
 
-        mask.onEquip(player);
+        for(Mask mask : masks) mask.onEquip(player);
     }
 
     @EventHandler
@@ -45,11 +48,11 @@ public class MaskListener implements Listener {
 
         if (!CrankedMasksAPI.itemHasMaskEquipped(helmet)) return;
 
-        Mask mask = CrankedMasksAPI.getMaskOnItem(helmet);
+        List<Mask> masks = CrankedMasksAPI.getMasksOnItem(helmet);
 
-        if (mask == null) return;
+        if (masks == null) return;
 
-        mask.onUnequip(player);
+        for(Mask mask : masks) mask.onUnequip(player);
     }
 
     @EventHandler
@@ -71,18 +74,22 @@ public class MaskListener implements Listener {
         if (!CrankedMasksAPI.itemHasMaskEquipped(clicked)) return;
         if (!ItemUtils.isAirOrNull(event.getCursor())) return;
 
-        Mask mask = CrankedMasksAPI.getMaskOnItem(clicked);
+        List<Mask> masks = CrankedMasksAPI.getMasksOnItem(clicked);
 
-        if (mask == null) return;
+        if (masks == null) return;
 
         Player player = ((Player) event.getWhoClicked());
 
         event.setCancelled(true);
-        event.setCursor(mask.getItem());
-        event.setCurrentItem(mask.remove(clicked));
+        event.setCurrentItem(masks.get(0).remove(clicked));
+        if(masks.size() == 1) {
+            event.setCursor(masks.get(0).getItem());
+        } else {
+            event.setCursor(masks.get(0).buildMultiMask(masks));
+        }
 
         if (event.getSlotType() == InventoryType.SlotType.ARMOR && event.getRawSlot() == 5)
-            mask.onUnequip(player);
+            for(Mask mask : masks) mask.onUnequip(player);
     }
 
     @EventHandler
@@ -99,11 +106,11 @@ public class MaskListener implements Listener {
 
         if (!CrankedMasksAPI.itemHasMaskEquipped(helmet)) return;
 
-        Mask mask = CrankedMasksAPI.getMaskOnItem(helmet);
+        List<Mask> masks = CrankedMasksAPI.getMasksOnItem(helmet);
 
-        if (mask == null) return;
+        if (masks == null) return;
 
-        mask.onAttack(attacker, victim, event);
+        for(Mask mask : masks) mask.onAttack(attacker, victim, event);
     }
 
     @EventHandler
@@ -120,30 +127,29 @@ public class MaskListener implements Listener {
 
         if (!CrankedMasksAPI.itemHasMaskEquipped(helmet)) return;
 
-        Mask mask = CrankedMasksAPI.getMaskOnItem(helmet);
+        List<Mask> masks = CrankedMasksAPI.getMasksOnItem(helmet);
 
-        if (mask == null) return;
+        if (masks == null) return;
 
-        mask.onAttacked(victim, attacker, event);
+        for(Mask mask : masks) mask.onAttacked(victim, attacker, event);
     }
 
     @EventHandler
     public void onMaskEquip(ArmorEquipEvent event) {
         if (ItemUtils.isHelmet(event.getOldArmorPiece())) {
             if (CrankedMasksAPI.itemHasMaskEquipped(event.getOldArmorPiece())) {
-                Mask mask = CrankedMasksAPI.getMaskOnItem(event.getOldArmorPiece());
-                if (mask != null)
-                    mask.onUnequip(event.getPlayer());
+                List<Mask> masks = CrankedMasksAPI.getMasksOnItem(event.getOldArmorPiece());
+                if (masks != null)
+                    for(Mask mask : masks) mask.onUnequip(event.getPlayer());
             }
         }
         if (ItemUtils.isHelmet(event.getNewArmorPiece())) {
             if (CrankedMasksAPI.itemHasMaskEquipped(event.getNewArmorPiece())) {
-                Mask mask = CrankedMasksAPI.getMaskOnItem(event.getNewArmorPiece());
-                if (mask != null) {
-                    MaskedItemEquipEvent maskedItemEquipEvent = new MaskedItemEquipEvent(event.getPlayer(), mask, event);
+                List<Mask> masks = CrankedMasksAPI.getMasksOnItem(event.getNewArmorPiece());
+                if (masks != null) {
+                    MaskedItemEquipEvent maskedItemEquipEvent = new MaskedItemEquipEvent(event.getPlayer(), masks, event);
                     Bukkit.getPluginManager().callEvent(maskedItemEquipEvent);
-                    if (!maskedItemEquipEvent.isCancelled())
-                        mask.onEquip(event.getPlayer());
+                    if (!maskedItemEquipEvent.isCancelled()) for(Mask mask : masks) mask.onEquip(event.getPlayer());
                 }
             }
         }
@@ -159,18 +165,23 @@ public class MaskListener implements Listener {
         if (CrankedMasksAPI.itemHasMaskEquipped(clicked)) return;
         if (!CrankedMasksAPI.isMask(cursor)) return;
 
-        Mask mask = CrankedMasksAPI.getMaskFromItem(cursor);
+        List<Mask> masks = CrankedMasksAPI.getMaskFromItem(cursor);
 
-        if (mask == null) return;
+        if (masks == null) return;
 
         Player player = ((Player) event.getWhoClicked());
 
         event.setCancelled(true);
         event.setCursor(null);
-        event.setCurrentItem(mask.apply(clicked));
+        if(masks.size() == 1) {
+            event.setCurrentItem(masks.get(0).apply(clicked));
+        } else {
+            event.setCurrentItem(masks.get(0).applyMulti(clicked, masks));
+        }
         player.updateInventory();
 
         if (event.getSlotType() == InventoryType.SlotType.ARMOR && event.getRawSlot() == 5)
-            mask.onEquip(player);
+            for(Mask mask : masks) mask.onEquip(player);
+
     }
 }

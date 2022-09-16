@@ -14,7 +14,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class MonthlyCrateInventory {
@@ -41,7 +44,7 @@ public class MonthlyCrateInventory {
     public MonthlyCrateInventory(Player player, MonthlyCrate monthlyCrate) {
         for(int i = 0; i < 9; i++)
             this.preDefinedRewards[i] = (monthlyCrate.getRandomItemWithBlacklist(Collections.singletonList(LootType.BONUS)));
-        this.preDefinedBonusReward = monthlyCrate.getRandomItemWithBlacklist(Arrays.asList(LootType.ADMIN, LootType.TREASURE, LootType.COSMETIC));
+        this.preDefinedBonusReward = monthlyCrate.getRandomItemWithWhitelist(Collections.singletonList(LootType.BONUS));
         this.adminInventory = new Gui(6, "Monthly Crate: " + monthlyCrate.getId());
         this.adminInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
@@ -96,10 +99,11 @@ public class MonthlyCrateInventory {
     private void updateItemTask(int slot, MonthlyCrate monthlyCrate, int index, Player player) {
         AtomicInteger counter = new AtomicInteger();
         this.taskBySlot.put(slot, plugin.getServer().getScheduler().scheduleAsyncRepeatingTask(plugin, () -> {
+            if(!player.getOpenInventory().getTopInventory().getTitle().contains("Monthly Crate")) plugin.getServer().getScheduler().cancelTask(this.taskBySlot.get(slot));;
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 1.0F, 1.0F);
             this.adminInventory.updateItem(slot, new GuiItem(monthlyCrate.getRandomItemWithBlacklist(Collections.singletonList(LootType.BONUS))));
             counter.getAndIncrement();
-            if(counter.get() == 30) {
+            if(counter.get() == 35) {
                 plugin.getServer().getScheduler().cancelTask(this.taskBySlot.get(slot));
                 this.plugin.getServer().getScheduler().runTaskLater(plugin, () -> this.adminInventory.updateItem(slot, new GuiItem(this.preDefinedRewards[index])), 5L);
                 spunItems++;

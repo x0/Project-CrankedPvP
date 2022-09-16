@@ -39,7 +39,7 @@ public class AgaresArmorSet extends ArmorSet {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &a&lAgares Cammo Pants &8✧"))
+                .setName(CC.translate("&8✧ &a&lAgares Camo Pants &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -82,8 +82,9 @@ public class AgaresArmorSet extends ArmorSet {
     }
 
     @Override
-    public void givePlayerArmorSetLootbox(Player player) {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&lArmor Lootbox (&a&lAgares&f&l)", "&7Right-Click this armor set lootbox",
+    public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
+        String name = enchanted ? "&d&lEnchanted Lootbox (&a&lAgares&d&l)" : "&f&lArmor Lootbox (&a&lAgares&f&l)";
+        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
                 "&7to receive a random armor piece",
                 "&7from the &aagares &7set collection",
                 "");
@@ -95,6 +96,18 @@ public class AgaresArmorSet extends ArmorSet {
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("crankedCustomItem", "armorSetLootbox");
         nbtItem.setString("armorSetLootboxType", getID());
+        nbtItem.setBoolean("enchanted", enchanted);
+        nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
+    }
+
+    @Override
+    public Material getDisplayMaterial() {
+        return Material.SPONGE;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "&a&lAgares";
     }
 }

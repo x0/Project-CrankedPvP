@@ -16,6 +16,7 @@ import org.bukkit.event.Listener;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.UnaryOperator;
 
 @Getter
@@ -77,5 +78,9 @@ public abstract class Enchantment implements Listener {
                 .map(function)
                 .map(CC::translate)
                 .forEach(player::sendMessage);
+    }
+
+    public int getRandomLevel() {
+        return ThreadLocalRandom.current().nextInt(1, this.max + 1);
     }
 }

@@ -12,8 +12,12 @@ import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
+import java.text.DecimalFormat;
+
 @Command("crash")
 public class CrashCommand extends CommandBase {
+
+    private static final DecimalFormat moneyFormat = new DecimalFormat("#,###");
 
     private final GamblingPlugin plugin;
     public CrashCommand(GamblingPlugin plugin) {
@@ -55,6 +59,14 @@ public class CrashCommand extends CommandBase {
         StatsInventory statsInventory = new StatsInventory(sender, player);
         statsInventory.getUI().open(sender);
         sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+    }
+
+    @SubCommand("adminstats")
+    @Alias({"as", "adminstats"})
+    @Permission("cranked.admin")
+    public void adminStatsCommand(CommandSender commandSender) {
+        commandSender.sendMessage("Overall Winnings: " + moneyFormat.format(this.plugin.getOverallCrashWinnings()));
+        commandSender.sendMessage("Overall Losings: " + moneyFormat.format(this.plugin.getOverallCrashLosings()));
     }
 
 }
