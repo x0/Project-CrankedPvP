@@ -11,14 +11,9 @@
 
     <modules>
         <module>Utils</module>
-        <module>Factions</module>
-        <module>Enchants</module>
-        <module>Armor</module>
-        <module>Masks</module>
-        <module>Pets</module>
-        <module>Core</module>
-        <module>Scoreboard</module>
         <module>StorageUtils</module>
+        <module>Factions</module>
+        <module>Scoreboard</module>
         <module>Spawners</module>
         <module>Collectors</module>
         <module>Teams</module>
@@ -42,6 +37,11 @@
         <module>MonthlyCrates</module>
         <module>ItemFlip</module>
         <module>ChatTitles</module>
+        <module>Armor</module>
+        <module>Masks</module>
+        <module>Pets</module>
+        <module>Core</module>
+        <module>Enchants</module>
     </modules>
 
     <properties>

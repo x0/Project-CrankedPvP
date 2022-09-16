@@ -1,6 +1,7 @@
 package net.crankedpvp.gambling;
 
 import lombok.Getter;
+import lombok.Setter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
@@ -37,6 +38,11 @@ public class GamblingPlugin extends JavaPlugin {
 
     private CommandManager commandManager;
 
+    @Getter @Setter
+    private long overallCrashLosings;
+    @Getter @Setter
+    private long overallCrashWinnings;
+
     @Override
     public void onEnable() {
         instance = this;
@@ -68,12 +74,16 @@ public class GamblingPlugin extends JavaPlugin {
         this.getServer().getScheduler().runTaskLater(this, () -> {
             new CrashTask(this).initializeGame();
         }, 20L);
+
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, ()-> {
             System.out.println("[Gamble] Started auto saving stats");
             gambleManager.saveAll();
             System.out.println("[Gamble] Finished auto saving stats");
 
         }, 60L, 10*20*60);
+
+        this.setOverallCrashLosings(getConfig().getLong("LOSINGS"));
+        this.setOverallCrashWinnings(getConfig().getLong("WINNINGS"));
     }
 
     private void registerCommandParameters() {
@@ -86,6 +96,8 @@ public class GamblingPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        this.getConfig().set("WINNINGS", this.overallCrashWinnings);
+        this.getConfig().set("LOSINGS", this.overallCrashLosings);
         coinFlipManager.onDisable();
         gambleManager.saveAll();
         instance = null;

@@ -7,5 +7,6 @@ depend:
   - CrankedUtils
   - FactionsKore
   - CrankedEnchants
+  - CrankedArmor
   - StorageUtil
   - Essentials

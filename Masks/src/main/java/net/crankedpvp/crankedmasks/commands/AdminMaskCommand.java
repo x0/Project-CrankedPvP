@@ -48,8 +48,10 @@ public class AdminMaskCommand extends CommandBase {
             return;
         }
 
-        List<Mask> multiMasks = Arrays.stream(masks).map(id -> MasksRegister.getInstance().getMaskFromID(id)).collect(Collectors.toList());
-        multiMasks.remove(mask);
+        List<Mask> multiMasks = Arrays.stream(masks)
+                .map(id -> MasksRegister.getInstance().getMaskFromID(id))
+                .distinct()
+                .collect(Collectors.toList());
         player.getInventory().addItem(mask.buildMultiMask(multiMasks));
 
     }

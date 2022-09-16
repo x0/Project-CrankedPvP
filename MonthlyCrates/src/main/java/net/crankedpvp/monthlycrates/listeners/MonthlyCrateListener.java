@@ -7,12 +7,10 @@ import net.crankedpvp.monthlycrates.managers.MonthlyCrateManager;
 import net.crankedpvp.monthlycrates.struct.MonthlyCrate;
 import net.crankedpvp.monthlycrates.utils.Utils;
 import org.bukkit.Sound;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
 public class MonthlyCrateListener implements Listener {

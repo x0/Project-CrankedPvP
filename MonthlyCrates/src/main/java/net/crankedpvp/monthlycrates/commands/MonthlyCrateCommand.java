@@ -1,15 +1,14 @@
 package net.crankedpvp.monthlycrates.commands;
 
 import lombok.SneakyThrows;
-import me.mattstudios.mf.annotations.*;
-import me.mattstudios.mf.base.CommandBase;
-import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.monthlycrates.MonthlyCratesPlugin;
 import net.crankedpvp.monthlycrates.inventory.AdminInventory;
 import net.crankedpvp.monthlycrates.managers.MonthlyCrateManager;
 import net.crankedpvp.monthlycrates.struct.LootType;
 import net.crankedpvp.monthlycrates.utils.Base64;
 import net.crankedpvp.monthlycrates.utils.Utils;
+import me.mattstudios.mf.annotations.*;
+import me.mattstudios.mf.base.CommandBase;
 import org.bukkit.ChatColor;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
@@ -21,7 +20,7 @@ import java.io.File;
 import java.io.IOException;
 
 @Command("monthlycrate")
-@Alias({"monthlycrates", "crankedcrate", "crankedcrates", "mc", "cc"})
+@Alias({"monthlycrates", "crankedcrate", "mc", "cc"})
 public class MonthlyCrateCommand extends CommandBase {
 
     private final MonthlyCratesPlugin plugin;
@@ -71,14 +70,14 @@ public class MonthlyCrateCommand extends CommandBase {
     public void createCommand(CommandSender commandSender, String name) {
         Player sender = (Player)commandSender;
         if (this.monthlyCrateManager.isMonthlyCrate(name)) {
-            sender.sendMessage(CC.translate("&cThis is already a registered monthly crate"));
+            sender.sendMessage(Utils.fixColor("&cThis is already a registered monthly crate"));
             sender.playSound(sender.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
             return;
         }
 
         this.monthlyCrateManager.createDefaultConfig(name);
         this.monthlyCrateManager.initialize(name);
-        sender.sendMessage(CC.translate("&aSuccessfully created the monthlycrate of name: " + name));
+        sender.sendMessage(Utils.fixColor("&aSuccessfully created the monthlycrate of name: " + name));
         sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
     }
 
@@ -107,7 +106,7 @@ public class MonthlyCrateCommand extends CommandBase {
         File file = new File(this.plugin.getDataFolder() + "/MonthlyCrates/" + name + ".yml");
         if(file.exists()) {
             YamlConfiguration yamlConfiguration = YamlConfiguration.loadConfiguration(file);
-            String itemName = ChatColor.stripColor(player.getItemInHand().getItemMeta().getDisplayName());
+            String itemName = ChatColor.stripColor(player.getItemInHand().getItemMeta().getDisplayName()).replace(".", "").replace(" ", "");
             String toBase64 = Base64.serialize(player.getItemInHand());
             if(!yamlConfiguration.contains("rewards") || !yamlConfiguration.getConfigurationSection("rewards").getKeys(true).contains(itemName + player.getItemInHand().getAmount())) {
                 yamlConfiguration.set("rewards." + itemName + player.getItemInHand().getAmount() + ".item", toBase64);
@@ -135,7 +134,7 @@ public class MonthlyCrateCommand extends CommandBase {
         File file = new File(this.plugin.getDataFolder() + "/MonthlyCrates/" + name + ".yml");
         if (file.exists()) {
             YamlConfiguration yamlConfiguration = YamlConfiguration.loadConfiguration(file);
-            String itemName = ChatColor.stripColor(itemStack.getItemMeta().getDisplayName());
+            String itemName = ChatColor.stripColor(itemStack.getItemMeta().getDisplayName()).replace(".", "").replace(" ", "");
             if (!yamlConfiguration.contains("rewards")) {
                 player.sendMessage(Utils.fixColor("&cThis monthlycrate does not have this reward in"));
                 player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);

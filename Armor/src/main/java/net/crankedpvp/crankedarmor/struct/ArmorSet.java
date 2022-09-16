@@ -6,6 +6,7 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
+import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
@@ -40,7 +41,11 @@ public abstract class ArmorSet implements Listener {
 
     public abstract List<String> getArmorLore();
 
-    public abstract void givePlayerArmorSetLootbox(Player player);
+    public abstract Material getDisplayMaterial();
+
+    public abstract String getDisplayName();
+
+    public abstract void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random);
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {}
 
@@ -72,5 +77,12 @@ public abstract class ArmorSet implements Listener {
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
         cosmicData.setString("armorSetType", this.getName());
         return wrapper.getItem();
+    }
+
+
+    public ItemStack getDisplayItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(getDisplayMaterial(), "&f&lArmor Set: &r" + this.getDisplayName(), this.getArmorLore());
+        itemBuilder.addLore("", "&7&oClick to view this armor set category");
+        return itemBuilder.colorize().build();
     }
 }

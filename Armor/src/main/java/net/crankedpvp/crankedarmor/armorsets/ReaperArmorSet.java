@@ -131,6 +131,16 @@ public class ReaperArmorSet extends ArmorSet {
         }
     }
 
+    @Override
+    public Material getDisplayMaterial() {
+        return Material.BLAZE_POWDER;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "&4&lReaper";
+    }
+
     public boolean isPlayerBehind(Player player, Entity theEntity) {
         Location playerLoc = player.getLocation();
         Location targetLoc = theEntity.getLocation();
@@ -234,8 +244,9 @@ public class ReaperArmorSet extends ArmorSet {
     }
 
     @Override
-    public void givePlayerArmorSetLootbox(Player player) {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&lArmor Lootbox (&4&lReaper&f&l)", "&7Right-Click this armor set lootbox",
+    public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
+        String name = enchanted ? "&d&lEnchanted Lootbox (&4&lReaper&d&l)" : "&f&lArmor Lootbox (&4&lReaper&f&l)";
+        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
                 "&7to receive a random armor piece",
                 "&7from the &4reaper &7set collection",
                 "");
@@ -247,6 +258,8 @@ public class ReaperArmorSet extends ArmorSet {
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("crankedCustomItem", "armorSetLootbox");
         nbtItem.setString("armorSetLootboxType", getID());
+        nbtItem.setBoolean("enchanted", enchanted);
+        nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
     }
 }

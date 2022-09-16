@@ -80,8 +80,9 @@ public class GoblinArmorSet extends ArmorSet {
     }
 
     @Override
-    public void givePlayerArmorSetLootbox(Player player) {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&lArmor Lootbox (&6&lGoblin&f&l)", "&7Right-Click this armor set lootbox",
+    public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
+        String name = enchanted ? "&d&lEnchanted Lootbox (&6&lGoblin&d&l)" : "&f&lArmor Lootbox (&6&lGoblin&f&l)";
+        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
                 "&7to receive a random armor piece",
                 "&7from the &6goblin &7set collection",
                 "");
@@ -93,6 +94,18 @@ public class GoblinArmorSet extends ArmorSet {
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("crankedCustomItem", "armorSetLootbox");
         nbtItem.setString("armorSetLootboxType", getID());
+        nbtItem.setBoolean("enchanted", enchanted);
+        nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
+    }
+
+    @Override
+    public Material getDisplayMaterial() {
+        return Material.GOLD_NUGGET;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "&6&lGoblin";
     }
 }

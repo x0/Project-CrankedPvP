@@ -49,6 +49,16 @@ public class SpectreArmorSet extends ArmorSet {
     }
 
     @Override
+    public String getDisplayName() {
+        return "&d&lSpectre";
+    }
+
+    @Override
+    public Material getDisplayMaterial() {
+        return Material.WATCH;
+    }
+
+    @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
                 .setName(CC.translate("&8✧ &d&lSpectre Crown &8✧"))
@@ -122,6 +132,7 @@ public class SpectreArmorSet extends ArmorSet {
         }
     }
 
+
     public void procSpectreAbility(Player player) {
         player.sendMessage(CC.translate("&d&l* SPECTRE VANISHING ABILITY [&7" + this.spectreAbilityDurationInSeconds + "s&d&l] *"));
         player.sendMessage(CC.translate("&7&o(Immune to all incoming damage)"));
@@ -137,8 +148,9 @@ public class SpectreArmorSet extends ArmorSet {
 
 
     @Override
-    public void givePlayerArmorSetLootbox(Player player) {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&lArmor Lootbox (&d&lSpectre&f&l)", "&7Right-Click this armor set lootbox",
+    public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
+        String name = enchanted ? "&d&lEnchanted Lootbox (&d&lSpectre&d&l)" : "&f&lArmor Lootbox (&d&lSpectre&f&l)";
+        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
                 "&7to receive a random armor piece",
                 "&7from the &dspectre &7set collection",
                 "");
@@ -150,6 +162,8 @@ public class SpectreArmorSet extends ArmorSet {
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("crankedCustomItem", "armorSetLootbox");
         nbtItem.setString("armorSetLootboxType", getID());
+        nbtItem.setBoolean("enchanted", enchanted);
+        nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
     }
 }

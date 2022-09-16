@@ -8,18 +8,20 @@ import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 
+import java.util.List;
+
 @Getter
 public class MaskedItemEquipEvent extends Event implements Cancellable {
 
     private boolean cancelled;
     private final Player player;
-    private final Mask maskType;
+    private final List<Mask> maskTypes;
     private final ArmorEquipEvent armorEquipEvent;
     private final HandlerList handlers;
 
-    public MaskedItemEquipEvent(Player player, Mask type, ArmorEquipEvent event) {
+    public MaskedItemEquipEvent(Player player, List<Mask> types, ArmorEquipEvent event) {
         this.player = player;
-        this.maskType = type;
+        this.maskTypes = types;
         this.armorEquipEvent = event;
         this.cancelled = false;
         this.handlers = new HandlerList();

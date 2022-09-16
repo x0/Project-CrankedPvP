@@ -75,8 +75,8 @@ public class SacredArmorSet extends ArmorSet {
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add("&7&oYour sacred space is where you");
-        lore.add("&7&ocan find yourself again and again.");
+        lore.add(CC.translate("&7&oYour sacred space is where you"));
+        lore.add(CC.translate("&7&ocan find yourself again and again."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&b&lSACRED SET BONUS"));
         lore.add(CC.translate("&8 ● &b+5% Outgoing Damage."));
@@ -103,8 +103,19 @@ public class SacredArmorSet extends ArmorSet {
     }
 
     @Override
-    public void givePlayerArmorSetLootbox(Player player) {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&lArmor Lootbox (&b&lSacred&f&l)", "&7Right-Click this armor set lootbox",
+    public Material getDisplayMaterial() {
+        return Material.SNOW_BALL;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "&b&lSacred";
+    }
+
+    @Override
+    public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
+        String name = enchanted ? "&d&lEnchanted Lootbox (&b&lSacred&d&l)" : "&f&lArmor Lootbox (&b&lSacred&f&l)";
+        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
                 "&7to receive a random armor piece",
                 "&7from the &bsacred &7set collection",
                 "");
@@ -116,6 +127,8 @@ public class SacredArmorSet extends ArmorSet {
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("crankedCustomItem", "armorSetLootbox");
         nbtItem.setString("armorSetLootboxType", getID());
+        nbtItem.setBoolean("enchanted", enchanted);
+        nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
     }
 }

@@ -96,6 +96,7 @@ public class CrashTask {
             double moneyBetted = crashManager.getBets().get(player);
             double cashedOutAmount = moneyBetted * gamblePlayer.getCrashAutoPayout();
             EconomyUtils.depositBalance(player, cashedOutAmount);
+            plugin.setOverallCrashWinnings(Math.round(plugin.getOverallCrashWinnings() + cashedOutAmount));
             player.sendMessage(CC.translate("&6Crash &8| &eYou have cashed out for &a$" + moneyFormat.format(cashedOutAmount) + " &eusing auto payout"));
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 3.0F, 3.0F);
             crashManager.getCashedAt().put(player, new Pair<>(gamblePlayer.getCrashAutoPayout(), moneyBetted));

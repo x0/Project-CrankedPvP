@@ -52,6 +52,19 @@ public abstract class Mask implements Listener {
         return wrapper.getItem();
     }
 
+    public ItemStack applyMulti(ItemStack item, List<Mask> masks) {
+        short durability = item.getDurability();
+        short maxDurability = item.getType().getMaxDurability();
+        String multiMaskNames = masks.stream().map(Mask::getDisplayName).collect(Collectors.joining("&f&l, "));
+        item = new ItemBuilder(item).addLore("&7ATTACHED: " + multiMaskNames).colorize().build();
+
+        NBTItem wrapper = new NBTItem(item);
+        NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
+        String maskIds = masks.stream().map(Mask::getID).collect(Collectors.joining(","));
+        cosmicData.setString("maskType", maskIds);
+        return wrapper.getItem();
+    }
+
     public ItemStack remove(ItemStack item) {
         NBTItem nbt = new NBTItem(item);
         NBTCompound cosmicData = nbt.getOrCreateCompound("cosmicData");
@@ -88,7 +101,6 @@ public abstract class Mask implements Listener {
     }
 
     public ItemStack buildMultiMask(List<Mask> masks) {
-        masks.add(this);
         ItemStack skull = SkullUtils.getSkull("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjM4YzUzZTY2ZjI4Y2YyYzdmYjE1MjNjOWU1ZGUxYWUwY2Y0ZDdhMWZhZjU1M2U3NTI0OTRhOGQ2ZDJlMzIifX19");
         String multiMaskNames = masks.stream().map(Mask::getDisplayName).collect(Collectors.joining("&f&l, "));
         ItemBuilder itemBuilder = new ItemBuilder(skull).setName("&f&lMulti-Mask (" + multiMaskNames + "&f&l)").setLore("");
