@@ -13,6 +13,7 @@ import net.crankedpvp.underworld.listeners.WaveSpawnerListeners;
 import net.crankedpvp.underworld.struct.WaveSpawnerManager;
 import net.crankedpvp.underworld.struct.typeadapters.BossDeserializer;
 import net.crankedpvp.underworld.struct.typeadapters.BossSerializer;
+import net.crankedpvp.underworld.tasks.WaveSpawnerHologramUpdateTask;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -41,13 +42,17 @@ public class UnderworldPlugin extends JavaPlugin {
                 .registerTypeAdapter(Location.class, new LocationDeserializer()).setLenient()
                 .create();
 
+
         this.waveSpawnerManager = new WaveSpawnerManager(this);
         this.waveSpawnerManager.loadAll();
+        this.waveSpawnerManager.loadAllHolograms();
 
         this.commandManager = new CommandManager(this);
         this.commandManager.register(new AdminCommand(this));
 
         PluginUtils.registerListeners(this, new WaveSpawnerListeners(this));
+
+        Bukkit.getScheduler().runTaskTimer(this, new WaveSpawnerHologramUpdateTask(this), 20L, 20L);
     }
 
     @Override

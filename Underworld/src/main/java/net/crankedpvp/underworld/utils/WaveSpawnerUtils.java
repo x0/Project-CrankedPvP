@@ -1,13 +1,14 @@
 package net.crankedpvp.underworld.utils;
 
 import de.tr7zw.nbtapi.NBTItem;
-import net.crankedpvp.bosses.struct.Boss;
-import net.crankedpvp.bosses.struct.BossRegister;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.loottable.struct.LootTableType;
+import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
 import org.bukkit.DyeColor;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
+
+import static net.crankedpvp.underworld.struct.WaveSpawnerStrings.*;
 
 public class WaveSpawnerUtils {
 
@@ -16,28 +17,18 @@ public class WaveSpawnerUtils {
         if (itemStack.getType() != Material.JUKEBOX) return false;
 
         NBTItem nbtItem = new NBTItem(itemStack);
-        if (!nbtItem.hasKey("cosmicData")) return false;
-        return nbtItem.getString("cosmicData").equals("wave-spawner-placer");
+        if (!nbtItem.hasKey(COSMIC_DATA)) return false;
+        return nbtItem.getString(COSMIC_DATA).equals(WAVE_SPAWNER_ITEM_ID);
     }
 
-    public static int getWaveSpawnerTimeFromWaveSpawnerPlacer(ItemStack itemStack) {
+    public static boolean hasWaveSpawnerLinkLocation(ItemStack itemStack) {
         NBTItem nbtItem = new NBTItem(itemStack);
-        return nbtItem.getInteger("wave-spawner-time");
+        return nbtItem.hasKey(WAVE_SPAWNER_ITEM_LINKED_LOCATION);
     }
 
-    public static Material getWaveSpawnerMaterialFromWaveSpawnerPlacer(ItemStack itemStack) {
+    public static Location getWaveSpawnerLinkLocation(ItemStack itemStack) {
         NBTItem nbtItem = new NBTItem(itemStack);
-        return Material.valueOf(nbtItem.getString("wave-spawner-material"));
-    }
-
-    public static Boss getWaveSpawnerBossFromWaveSpawnerPlacer(ItemStack itemStack) {
-        NBTItem nbtItem = new NBTItem(itemStack);
-        return BossRegister.getInstance().getBossFromID(nbtItem.getString("wave-spawner-boss"));
-    }
-
-    public static LootTableType getWaveSpawnerLootFromWaveSpawnerPlacer(ItemStack itemStack) {
-        NBTItem nbtItem = new NBTItem(itemStack);
-        return LootTableType.valueOf(nbtItem.getString("wave-spawner-loot"));
+        return LocationSerializerDeserializer.deserialize(nbtItem.getString(WAVE_SPAWNER_ITEM_LINKED_LOCATION));
     }
 
     public static ItemStack createFillerItem() {

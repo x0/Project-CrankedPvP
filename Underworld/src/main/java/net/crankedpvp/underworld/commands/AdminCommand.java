@@ -34,7 +34,6 @@ public class AdminCommand extends CommandBase {
 
     @SubCommand("item")
     public void onWaveSpawnerPlacerCommand(CommandSender sender, @Optional Player player) {
-
         if (player != null) {
             PlayerUtils.giveOrDropProtectedItem(player, WaveSpawnerItem.getWaveSpawnerItem(), 10);
             return;
@@ -61,7 +60,6 @@ public class AdminCommand extends CommandBase {
         Location location = player.getTargetBlock((Set<Material>) null, 5).getLocation();
         if (!this.waveSpawnerManager.containsKey(location)) return;
 
-        this.waveSpawnerManager.removeFromCache(location);
-        location.getBlock().setType(Material.AIR);
+        this.waveSpawnerManager.removeWaveSpawner(location);
     }
 }

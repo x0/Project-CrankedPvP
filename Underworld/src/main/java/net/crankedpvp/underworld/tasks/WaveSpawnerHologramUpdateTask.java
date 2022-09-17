@@ -9,8 +9,8 @@ public class WaveSpawnerHologramUpdateTask extends BukkitRunnable {
 
     private final WaveSpawnerManager waveSpawnerManager;
 
-    public WaveSpawnerHologramUpdateTask() {
-        this.waveSpawnerManager = UnderworldPlugin.getInstance().getWaveSpawnerManager();
+    public WaveSpawnerHologramUpdateTask(UnderworldPlugin plugin) {
+        this.waveSpawnerManager = plugin.getWaveSpawnerManager();
     }
 
     @Override

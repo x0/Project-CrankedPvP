@@ -5,6 +5,7 @@ import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.struct.NewSaveLoadManager;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import org.bukkit.Location;
+import org.bukkit.Material;
 
 public class WaveSpawnerManager extends NewSaveLoadManager<Location, WaveSpawner> {
 
@@ -38,5 +39,19 @@ public class WaveSpawnerManager extends NewSaveLoadManager<Location, WaveSpawner
         for (WaveSpawner waveSpawner : this.getCacheValues()) {
             waveSpawner.removeHologram();
         }
+    }
+
+    public void loadAllHolograms() {
+        for (WaveSpawner waveSpawner : this.getCacheValues()) {
+            waveSpawner.initialiseHologram();
+        }
+    }
+
+    public void removeWaveSpawner(Location location) {
+        if (!this.containsKey(location)) return;
+
+        this.getFromCache(location).removeHologram();
+        this.removeFromCache(location);
+        location.getBlock().setType(Material.AIR);
     }
 }
