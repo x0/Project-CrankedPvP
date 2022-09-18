@@ -23,7 +23,10 @@ import net.crankedpvp.gambling.roulette.commands.RouletteCommand;
 import net.crankedpvp.gambling.tower.commands.TowerCommand;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.io.IOException;
 
 @Getter
 public class GamblingPlugin extends JavaPlugin {
@@ -42,6 +45,18 @@ public class GamblingPlugin extends JavaPlugin {
     private long overallCrashLosings;
     @Getter @Setter
     private long overallCrashWinnings;
+    @Getter @Setter
+    private long overallTowerLosings;
+    @Getter @Setter
+    private long overallTowerWinnings;
+    @Getter @Setter
+    private long overallMinesLosings;
+    @Getter @Setter
+    private long overallMinesWinnings;
+    @Getter @Setter
+    private long overallBombsLosings;
+    @Getter @Setter
+    private long overallBombsWinnings;
 
     @Override
     public void onEnable() {
@@ -82,8 +97,14 @@ public class GamblingPlugin extends JavaPlugin {
 
         }, 60L, 10*20*60);
 
-        this.setOverallCrashLosings(getConfig().getLong("LOSINGS"));
-        this.setOverallCrashWinnings(getConfig().getLong("WINNINGS"));
+        this.setOverallCrashLosings(getConfig().getLong("CRASH-LOSINGS"));
+        this.setOverallCrashWinnings(getConfig().getLong("CRASH-WINNINGS"));
+        this.setOverallTowerLosings(getConfig().getLong("TOWER-LOSINGS"));
+        this.setOverallTowerWinnings(getConfig().getLong("TOWER-WINNINGS"));
+        this.setOverallBombsLosings(getConfig().getLong("BOMBS-LOSINGS"));
+        this.setOverallBombsWinnings(getConfig().getLong("BOMBS-WINNINGS"));
+        this.setOverallMinesLosings(getConfig().getLong("MINES-LOSINGS"));
+        this.setOverallMinesWinnings(getConfig().getLong("MINES-WINNINGS"));
     }
 
     private void registerCommandParameters() {
@@ -96,8 +117,19 @@ public class GamblingPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        this.getConfig().set("WINNINGS", this.overallCrashWinnings);
-        this.getConfig().set("LOSINGS", this.overallCrashLosings);
+        this.getConfig().set("CRASH-WINNINGS", this.overallCrashWinnings);
+        this.getConfig().set("CRASH-LOSINGS", this.overallCrashLosings);
+        this.getConfig().set("TOWER-WINNINGS", this.overallTowerWinnings);
+        this.getConfig().set("TOWER-LOSINGS", this.overallTowerLosings);
+        this.getConfig().set("BOMBS-WINNINGS", this.overallBombsWinnings);
+        this.getConfig().set("BOMBS-LOSINGS", this.overallBombsLosings);
+        this.getConfig().set("MINES-WINNINGS", this.overallMinesWinnings);
+        this.getConfig().set("MINES-LOSINGS", this.overallMinesLosings);
+        try {
+            this.getConfig().save(this.getDataFolder() + "/config.yml");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         coinFlipManager.onDisable();
         gambleManager.saveAll();
         instance = null;

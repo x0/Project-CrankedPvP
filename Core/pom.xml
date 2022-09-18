@@ -55,11 +55,6 @@
             <version>1.0</version>
         </dependency>
         <dependency>
-            <groupId>net.crankedpvp</groupId>
-            <artifactId>Armor</artifactId>
-            <version>1.0</version>
-        </dependency>
-        <dependency>
             <groupId>net.astropvp</groupId>
             <artifactId>FactionsKore</artifactId>
             <version>0.1</version>

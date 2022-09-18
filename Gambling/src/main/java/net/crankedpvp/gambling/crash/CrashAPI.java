@@ -125,8 +125,6 @@ public class CrashAPI {
             if(CrashAPI.playerHasCrashGUIOpen(loopPlayer)) updateInventoryWithNewPlayer(loopPlayer, player, bet);
         }), 1L);
 
-        plugin.setOverallCrashLosings(Math.round(plugin.getOverallCrashLosings() + bet));
-
 
 
     }

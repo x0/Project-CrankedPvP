@@ -20,7 +20,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 public class BombsGameInventory {
 
-    private GambleUser gambleUser;
+    private final GambleUser gambleUser;
 
     @Setter
     private boolean hasLost = false;
@@ -34,7 +34,6 @@ public class BombsGameInventory {
     public BombsGameInventory(Player player, DifficultyType difficultyType, double bet) {
 
         EconomyUtils.withdrawBalance(player, bet);
-
         this.gambleUser = GamblingPlugin.getInstance().getGambleManager().getGambleUser(player.getUniqueId());
 
 

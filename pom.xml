@@ -42,6 +42,8 @@
         <module>Pets</module>
         <module>Core</module>
         <module>Enchants</module>
+        <module>Vouchers</module>
+        <module>Envoys</module>
     </modules>
 
     <properties>

@@ -96,7 +96,6 @@ public class CrashTask {
             double moneyBetted = crashManager.getBets().get(player);
             double cashedOutAmount = moneyBetted * gamblePlayer.getCrashAutoPayout();
             EconomyUtils.depositBalance(player, cashedOutAmount);
-            plugin.setOverallCrashWinnings(Math.round(plugin.getOverallCrashWinnings() + cashedOutAmount));
             player.sendMessage(CC.translate("&6Crash &8| &eYou have cashed out for &a$" + moneyFormat.format(cashedOutAmount) + " &eusing auto payout"));
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 3.0F, 3.0F);
             crashManager.getCashedAt().put(player, new Pair<>(gamblePlayer.getCrashAutoPayout(), moneyBetted));
@@ -154,7 +153,6 @@ public class CrashTask {
             lastX.addLoreLine(" &f" + moneyFormat.format(bigX) + "x: &c" + moneyFormat.format(this.crashManager.getLastBigCrashes().get(bigX)) + " &fGames ago");
         lastX.setGlowing();
 
-        Color.fromRGB(255, 255, 255);
         crashManager.getPlayersWithCrashInventoryGUIOpen().forEach(player -> {
             if(CrashAPI.playerHasCrashGUIOpen(player)) {
                 player.getOpenInventory().setItem(8, lastX.colorize().build());
@@ -218,10 +216,10 @@ public class CrashTask {
             if(CrashAPI.playerHasCrashGUIOpen(player)) {
                 player.getOpenInventory().setItem(49, crashStar);
                 player.getOpenInventory().setItem(26, itemBuilder.colorize().build());
-                int[] test = new int[]{10, 11, 12, 13, 14, 15, 16,
+                int[] toEmptySlot = new int[]{10, 11, 12, 13, 14, 15, 16,
                         19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43};
-                for(int test2 : test) {
-                    player.getOpenInventory().setItem(test2, null);
+                for(int emptySlot : toEmptySlot) {
+                    player.getOpenInventory().setItem(emptySlot, null);
                 }
                 player.updateInventory();
             }
@@ -239,7 +237,7 @@ public class CrashTask {
             crashPlayers.add(crashPlayer);
 
             GambleUser gambleUser = plugin.getGambleManager().getGambleUser(player.getUniqueId());
-            gambleUser.addCrashWin(crashPlayer.getWinnings());
+            gambleUser.addCrashWin(crashPlayer.getWinnings() - crashPlayer.getMoney());
         });
 
         crashManager.getBets().forEach((player, bet) -> {
@@ -296,17 +294,11 @@ public class CrashTask {
 
                     plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
 
-                        List<Player> playersWithCrashGUIOpen = new ArrayList<>();
-                        crashManager.getBets().keySet().forEach(bettedPlayer -> {
-                            if(CrashAPI.playerHasCrashGUIOpen(bettedPlayer)) playersWithCrashGUIOpen.add(bettedPlayer);
-                        });
+                        player.closeInventory();
+                        CrashInventory crashInventory = new CrashInventory(player);
+                        crashInventory.getUI().open(player);
 
-                        playersWithCrashGUIOpen.remove(player);
-
-                        if(!playersWithCrashGUIOpen.contains(player)) {
-                            CrashInventory crashInventory = new CrashInventory(player);
-                            crashInventory.getUI().open(player);
-                        }
+                        List<Player> playersWithCrashGUIOpen = CrashAPI.getFixedCrashOpenInventoryList();
 
                         playersWithCrashGUIOpen.forEach(loopPlayer -> updateInventoryWithNewPlayer(loopPlayer, player, bet));
                     }, 1L);

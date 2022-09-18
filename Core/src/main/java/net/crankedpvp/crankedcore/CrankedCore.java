@@ -85,6 +85,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new AdminCoreCommand());
         this.commandManager.register(new ExpBottleCommand());
         this.commandManager.register(new WithdrawCommand());
+        this.commandManager.register(new NearCommand(this));
 
 
 

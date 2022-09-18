@@ -2,6 +2,7 @@ package net.crankedpvp.gambling.data;
 
 import lombok.Getter;
 import lombok.Setter;
+import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.storageutils.utils.KeyToSave;
 
 import java.util.UUID;
@@ -122,11 +123,13 @@ public class GambleUser implements KeyToSave {
     public void addBombsWin(double amountWon) {
         this.bombsWins++;
         this.bombsWinnings +=amountWon;
+        GamblingPlugin.getInstance().setOverallBombsWinnings(Math.round(GamblingPlugin.getInstance().getOverallBombsWinnings() + amountWon));
     }
 
     public void addBombsLoss(double amountLost) {
         this.bombsLosses++;
         this.bombsLosings +=amountLost;
+        GamblingPlugin.getInstance().setOverallBombsLosings(Math.round(GamblingPlugin.getInstance().getOverallBombsLosings() + amountLost));
     }
 
     public String getBombsWinLossRatio(String delimeter) {
@@ -141,11 +144,13 @@ public class GambleUser implements KeyToSave {
     public void addTowerWin(double amountWon) {
         this.towerWins++;
         this.towerWinnings +=amountWon;
+        GamblingPlugin.getInstance().setOverallTowerWinnings(Math.round(GamblingPlugin.getInstance().getOverallTowerWinnings() + amountWon));
     }
 
     public void addTowerLoss(double amountLost) {
         this.towerLosses++;
         this.towerLosings +=amountLost;
+        GamblingPlugin.getInstance().setOverallTowerLosings(Math.round(GamblingPlugin.getInstance().getOverallTowerLosings() + amountLost));
     }
 
     public String getTowerWinLossRatio(String delimeter) {
@@ -161,11 +166,13 @@ public class GambleUser implements KeyToSave {
     public void addMinesWin(double amountWon) {
         this.minesWins++;
         this.minesWinnings +=amountWon;
+        GamblingPlugin.getInstance().setOverallMinesWinnings(Math.round(GamblingPlugin.getInstance().getOverallMinesWinnings() + amountWon));
     }
 
     public void addMinesLoss(double amountLost) {
         this.minesLosses++;
         this.minesLosings +=amountLost;
+        GamblingPlugin.getInstance().setOverallMinesWinnings(Math.round(GamblingPlugin.getInstance().getOverallMinesWinnings() + amountLost));
     }
 
     public String getMinesWinLossRatio(String delimeter) {
@@ -181,11 +188,13 @@ public class GambleUser implements KeyToSave {
     public void addCrashWin(double amountWon) {
         this.crashWins++;
         this.crashWinnings += amountWon;
+        GamblingPlugin.getInstance().setOverallCrashWinnings(Math.round(GamblingPlugin.getInstance().getOverallCrashWinnings() + amountWon));
     }
 
     public void addCrashLoss(double amountLost) {
         this.crashLosses++;
         this.crashLosings += amountLost;
+        GamblingPlugin.getInstance().setOverallCrashLosings(Math.round(GamblingPlugin.getInstance().getOverallCrashLosings() + amountLost));
     }
 
     public String getCrashWinLossRatio(String delimeter) {

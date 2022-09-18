@@ -67,6 +67,7 @@ public class CrashCommand extends CommandBase {
     public void adminStatsCommand(CommandSender commandSender) {
         commandSender.sendMessage("Overall Winnings: " + moneyFormat.format(this.plugin.getOverallCrashWinnings()));
         commandSender.sendMessage("Overall Losings: " + moneyFormat.format(this.plugin.getOverallCrashLosings()));
+        commandSender.sendMessage("Overall Server Profit: ");
     }
 
 }
