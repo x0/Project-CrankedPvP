@@ -40,7 +40,7 @@ public class ShardsAdminCommand extends CommandBase {
             Language.EMPTY_HAND.send(player);
             return;
         }
-        ShardsPlugin.getInstance().getShardsShopManager().getShopItems().put(player.getItemInHand(), price);
+        ShardsPlugin.getInstance().getShardsShopManager().getShopItems().put(item, price);
         ShardsPlugin.getInstance().getShardsShopManager().addItemStack(item, price);
 
         Language.ADDED_ITEM_SHOP.send(player);
