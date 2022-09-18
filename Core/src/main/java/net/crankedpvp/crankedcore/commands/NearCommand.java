@@ -4,6 +4,9 @@ import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedcore.CrankedCore;
+import net.crankedpvp.crankedcore.language.Language;
+import net.crankedpvp.crankedmasks.CrankedMasks;
+import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.SortUtils;
@@ -21,25 +24,29 @@ import java.util.stream.Collectors;
 public class NearCommand extends CommandBase {
 
     private final CrankedCore plugin;
+
     public NearCommand(CrankedCore plugin) {
         this.plugin = plugin;
     }
 
     @Default
     public void defaultCommand(final CommandSender commandSender) {
-        if(!(commandSender instanceof Player)) return;
-        Player player = (Player)commandSender;
+        if (!(commandSender instanceof Player)) return;
+        Player player = (Player) commandSender;
 
         Map<Player, Double> nearbyPlayers = new HashMap<>();
         player.getNearbyEntities(200, 200, 200)
                 .stream()
                 .filter(entity -> entity instanceof Player)
-                .map(entity -> (Player)entity)
+                .filter(entity -> !CrankedMasksAPI.hasMaskEquipped((Player) entity, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("ghost")))
+                .map(entity -> (Player) entity)
                 .forEach(nearbyPlayer -> nearbyPlayers.put(nearbyPlayer, player.getLocation().distance(nearbyPlayer.getLocation())));
 
         Map<Player, Double> effectiveFinalNearbyPlayers = SortUtils.sort(nearbyPlayers);
-        System.out.println(effectiveFinalNearbyPlayers.size());
-        if(effectiveFinalNearbyPlayers.size() > 20) return;
+        if (effectiveFinalNearbyPlayers.size() > 30) {
+            Language.NEAR_TOO_MANY_PLAYERS.send(commandSender);
+            return;
+        }
 
         List<String> playersAndDistances = effectiveFinalNearbyPlayers
                 .entrySet()
@@ -57,9 +64,9 @@ public class NearCommand extends CommandBase {
     private String getStringByRadius(Map.Entry<Player, Double> entry) {
         String name = "&e" + entry.getKey().getName();
         String color = "&f";
-        if(entry.getValue() < 150) color = "&e";
-        if(entry.getValue() < 100) color = "&c";
-        if(entry.getValue() < 50) color = "&4";
+        if (entry.getValue() < 150) color = "&e";
+        if (entry.getValue() < 100) color = "&c";
+        if (entry.getValue() < 50) color = "&4";
         String distance = "&f(" + color + NumberUtils.formatNum(entry.getValue()) + "m&f)";
         return name + distance;
     }

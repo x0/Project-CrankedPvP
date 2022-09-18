@@ -38,6 +38,11 @@
             <version>1.0</version>
         </dependency>
         <dependency>
+            <artifactId>Masks</artifactId>
+            <groupId>net.crankedpvp</groupId>
+            <version>1.0</version>
+        </dependency>
+        <dependency>
             <groupId>com.massivecraft</groupId>
             <artifactId>Factions</artifactId>
         </dependency>

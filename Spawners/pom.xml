@@ -32,6 +32,10 @@
             <groupId>net.crankedpvp</groupId>
         </dependency>
         <dependency>
+            <artifactId>Masks</artifactId>
+            <groupId>net.crankedpvp</groupId>
+        </dependency>
+        <dependency>
             <groupId>com.massivecraft</groupId>
             <artifactId>Factions</artifactId>
         </dependency>
