@@ -16,6 +16,7 @@ public enum Language {
 
     ADMIN_COMMAND_HELP,
     INVALID_PET,
+    PASSIVE_PET,
     ADMIN_RELOADING,
     ADMIN_RELOADED,
     ;

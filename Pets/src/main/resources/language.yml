@@ -3,7 +3,10 @@ INVALID_PET: "&c&l(!)&c Invalid pet name."
 ADMIN_COMMAND_HELP:
   - "&8--- &3Cranked &fPets &8---"
   - "&3/cp &fpet &7<pet> [player]"
-
+  -
+PASSIVE_PET:
+  - "&eWrite some stuff"
+  - "&7About how passive pets work"
 
 ADMIN_RELOADING: "&3&l(!) &7Reloading configs now..."
 ADMIN_RELOADED: "&3&l(!) &7Reloaded configs and other cool stuff. Took &3%took%ms&7."

@@ -24,15 +24,42 @@ public abstract class Pet implements Listener {
 
     public abstract List<String> getLore();
 
+    public abstract boolean isActivePet();
+
     public abstract int getCooldownInSeconds();
 
     public abstract void procAbility(Player player);
+
+    public abstract void passiveAbility(Player player);
+
 
     public String getID() {
         return this.getName().toLowerCase(Locale.ROOT).replace(" ", "");
     }
 
     public ItemStack getItem() {
+        if (isActivePet()) {
+
+            ItemStack skull = SkullUtils.getSkull(this.getTexture());
+            skull = new ItemBuilder(skull).setName(this.getDisplayName())
+                    .addLore(this.getLore())
+                    .addLore("")
+                    .addLore("&f&lAbility:")
+                    .addLore(this.getPerks())
+                    .addLore("")
+                    .addLore("&f&lCooldown:")
+                    .addLore("&7" + TimeUtils.formatSeconds(this.getCooldownInSeconds()))
+                    .addLore("")
+                    .addLore("&a&lACTIVE")
+
+                    .colorize()
+                    .build();
+            NBTItem wrapper = new NBTItem(skull);
+            wrapper.setString("cosmicType", "pet");
+            NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
+            cosmicData.setString("petType", this.getID());
+            return wrapper.getItem();
+        }
         ItemStack skull = SkullUtils.getSkull(this.getTexture());
         skull = new ItemBuilder(skull).setName(this.getDisplayName())
                 .addLore(this.getLore())
@@ -40,8 +67,7 @@ public abstract class Pet implements Listener {
                 .addLore("&f&lAbility:")
                 .addLore(this.getPerks())
                 .addLore("")
-                .addLore("&f&lCooldown:")
-                .addLore("&7" + TimeUtils.formatSeconds(this.getCooldownInSeconds()))
+                .addLore("&c&lPASSIVE")
                 .colorize()
                 .build();
         NBTItem wrapper = new NBTItem(skull);
@@ -49,5 +75,6 @@ public abstract class Pet implements Listener {
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
         cosmicData.setString("petType", this.getID());
         return wrapper.getItem();
+
     }
 }
