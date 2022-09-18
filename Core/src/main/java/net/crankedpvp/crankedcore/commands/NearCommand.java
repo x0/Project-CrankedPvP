@@ -50,7 +50,7 @@ public class NearCommand extends CommandBase {
         Collections.reverse(playersAndDistances);
 
         String nearbyString = String.join(", ", playersAndDistances);
-        commandSender.sendMessage(CC.translate("&fNearby Players: " + nearbyString));
+        commandSender.sendMessage(CC.translate("&c&l(!)&c Nearby Players: " + nearbyString));
 
     }
 
