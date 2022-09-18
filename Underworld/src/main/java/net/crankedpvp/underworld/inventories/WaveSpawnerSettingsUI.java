@@ -5,17 +5,17 @@ import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
 import lombok.Setter;
-import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.items.WaveSpawnerItem;
+import net.crankedpvp.underworld.struct.BossToSpawn;
 import net.crankedpvp.underworld.struct.WaveSpawner;
 import net.crankedpvp.underworld.struct.WaveSpawnerManager;
+import net.crankedpvp.underworld.struct.WaveSpawnerDifficulty;
 import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
@@ -25,30 +25,38 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Getter @Setter
 public class WaveSpawnerSettingsUI {
 
     private Gui waveSpawnerInventory;
-    private Material material;
+    private WaveSpawnerDifficulty waveSpawnerDifficulty;
     private int time;
     private final Player player;
     private final Location location;
-    private final Boss boss;
+    private List<BossToSpawn> bossesToSpawn;
     private final LootTableType loot;
     private final WaveSpawnerManager waveSpawnerManager;
 
     public WaveSpawnerSettingsUI(Player player, Location location, WaveSpawner waveSpawner) {
-        this(player, location, waveSpawner.getTimeBetweenEachWaves(), waveSpawner.getBlockMaterial(), waveSpawner.getBoss(), waveSpawner.getLootTableType());
+        this(player, location, waveSpawner.getTimeBetweenEachWaves(), waveSpawner.getWaveSpawnerDifficulty(), waveSpawner.getLootTableType(), waveSpawner.getBossesToSpawns());
     }
 
-    public WaveSpawnerSettingsUI(Player player, Location location, int time, Material material, Boss boss, LootTableType loot) {
+    public WaveSpawnerSettingsUI(Player player, Location location, int time, WaveSpawnerDifficulty waveSpawnerDifficulty, LootTableType lootList, BossToSpawn... bossesToSpawn) {
+        this(player, location, time, waveSpawnerDifficulty, lootList, Arrays.stream(bossesToSpawn).collect(Collectors.toList()));
+    }
+
+    public WaveSpawnerSettingsUI(Player player, Location location, int time, WaveSpawnerDifficulty waveSpawnerDifficulty, LootTableType lootList, List<BossToSpawn> bossesToSpawn) {
         this.waveSpawnerManager = UnderworldPlugin.getInstance().getWaveSpawnerManager();
         this.player = player;
         this.location = location;
         this.time = time;
-        this.material = material;
-        this.boss = boss;
-        this.loot = loot;
+        this.waveSpawnerDifficulty = waveSpawnerDifficulty;
+        this.bossesToSpawn = bossesToSpawn;
+        this.loot = lootList;
 
         this.initialiseInventory();
     }
@@ -64,7 +72,7 @@ public class WaveSpawnerSettingsUI {
 
         this.waveSpawnerInventory.setItem(3, 3, new GuiItem(this.createEditBossItem()));
         this.waveSpawnerInventory.setItem(3, 5, new GuiItem(this.createEditTimeBetweenWavesItem(), this.getEditTimeAction()));
-        this.waveSpawnerInventory.setItem(3, 7, new GuiItem(this.createEditBlockMaterialItem(), this.getEditMaterialAction()));
+        this.waveSpawnerInventory.setItem(3, 7, new GuiItem(this.createEditBlockDifficultyItem(), this.getEditDifficultyAction()));
         this.waveSpawnerInventory.setItem(5, 3, new GuiItem(this.createEditLootItem()));
         this.waveSpawnerInventory.setItem(5, 7, new GuiItem(this.createGetNewWavePlacerItem(), this.getNewWavePlacerItemAction()));
 
@@ -73,32 +81,35 @@ public class WaveSpawnerSettingsUI {
 
     private GuiAction<InventoryCloseEvent> getCloseInventoryAction() {
         return event -> {
-            this.location.getBlock().setType(this.material);
+            this.location.getBlock().setType(this.waveSpawnerDifficulty.getMaterial());
 
             if (this.waveSpawnerManager.containsKey(location)) {
-                this.waveSpawnerManager.getFromCache(location).setBlockMaterial(material);
-                this.waveSpawnerManager.getFromCache(location).setTimeUntilNextWave(time);
-                this.waveSpawnerManager.getFromCache(location).setBoss(boss);
-                this.waveSpawnerManager.getFromCache(location).setLootTableType(loot);
+                WaveSpawner waveSpawner = this.waveSpawnerManager.getFromCache(location);
+
+                waveSpawner.setWaveSpawnerDifficulty(waveSpawnerDifficulty);
+                waveSpawner.setTimeUntilNextWave(time);
+                waveSpawner.setBossesToSpawns(bossesToSpawn);
+                waveSpawner.setLootTableType(loot);
+
+                waveSpawner.spawnWaveSpawnerBlock();
+                waveSpawner.updateHologram();
             } else {
                 this.waveSpawnerManager.addToCache(new WaveSpawner(
                         this.location,
-                        this.material,
+                        this.waveSpawnerDifficulty,
                         this.time,
-                        this.boss,
-                        this.loot
+                        this.loot,
+                        this.bossesToSpawn
                 ));
             }
         };
     }
 
-    private GuiAction<InventoryClickEvent> getEditMaterialAction() {
+    private GuiAction<InventoryClickEvent> getEditDifficultyAction() {
         return event -> {
-            if (ItemUtils.isAirOrNull(event.getCursor())) return;
-            if (!event.getCursor().getType().isBlock()) return;
-            this.material = event.getCursor().getType();
+            this.waveSpawnerDifficulty = this.waveSpawnerDifficulty.next();
 
-            this.waveSpawnerInventory.updateItem(3, 7, this.createEditBlockMaterialItem());
+            this.waveSpawnerInventory.updateItem(3, 7, this.createEditBlockDifficultyItem());
         };
     }
 
@@ -125,7 +136,7 @@ public class WaveSpawnerSettingsUI {
 
     private GuiAction<InventoryClickEvent> getNewWavePlacerItemAction() {
         return event -> {
-            PlayerUtils.giveOrDropProtectedItem(player, WaveSpawnerItem.getWaveSpawnerItem(time, material, boss, loot), 10);
+            PlayerUtils.giveOrDropProtectedItem(player, WaveSpawnerItem.getWaveSpawnerItem(this.getLocation()), 10);
         };
     }
 
@@ -137,7 +148,7 @@ public class WaveSpawnerSettingsUI {
                         "&7Left-Click to choose which",
                         "&7boss will be spawned every wave",
                         "",
-                        "&cCurrent Boss: &7" + this.boss.getName()
+                        "&cCurrent Boss: &7"
                 )
                 .colorize()
                 .build();
@@ -157,16 +168,15 @@ public class WaveSpawnerSettingsUI {
                 .build();
     }
 
-    private ItemStack createEditBlockMaterialItem() {
-        return new ItemBuilder(new ItemStack(this.material))
-                .setName("&4Edit Block Material")
+    private ItemStack createEditBlockDifficultyItem() {
+        return new ItemBuilder(new ItemStack(Material.CHEST))
+                .setName("&4Edit Spawner Difficulty")
                 .setLore(
                         "",
-                        "&7Left-Click with a block on your cursor",
-                        "&7to choose what the wave block material",
-                        "&7will be once placed",
+                        "&7Left-Click to cycle through",
+                        "&7the different difficulties",
                         "",
-                        "&cCurrent Material: &7" + StringUtils.toNiceString(this.material.name())
+                        "&cCurrent Difficulty: &7" + this.waveSpawnerDifficulty.getFormatedName()
                 )
                 .colorize()
                 .build();
