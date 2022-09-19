@@ -16,6 +16,8 @@ import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
 import net.crankedpvp.crankedenchants.struct.souls.SoulManager;
 import net.crankedpvp.crankedenchants.tasks.NaturesWrathTask;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
+import net.crankedpvp.crankedmasks.CrankedMasks;
+import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.GameMode;
 import org.bukkit.Sound;
@@ -43,7 +45,8 @@ public class NaturesWrath extends ArmorIncomingPVPDamageEventEnchant implements 
     private int cooldown = 200;
     @ConfigValue
     private List<String> procMessage = Arrays.asList("&r ", "&c&l** NATURE'S WRATH **", "&c&l- 75 Soul Gems", "&7&n{souls-left}&7 souls left.", "&r ");
-
+    @ConfigValue
+    private String zeusBlockedMessage = "&b&l* ZEUS MASK [&7Blocked Nature Wrath&b&l] *";
     private final SoulManager soulManager;
 
     private final ParticleBuilder spellParticle;
@@ -105,6 +108,10 @@ public class NaturesWrath extends ArmorIncomingPVPDamageEventEnchant implements 
                 FPlayer fPlayerNearby = FPlayers.getInstance().getByPlayer(nearbyPlayer);
 
                 if (fPlayer.getRelationTo(fPlayerNearby).isAtLeast(Relation.TRUCE)) continue;
+                if (CrankedMasksAPI.hasMaskEquipped( fPlayerNearby.getPlayer(), CrankedMasks.getInstance().getMasksRegister().getMaskFromID("zeus"))) {
+                    fPlayerNearby.getPlayer().sendMessage(zeusBlockedMessage);
+                    continue;
+                }
 
                 affectedPlayers.add(nearbyPlayer);
                 this.spellParticle.setLocation(nearbyPlayer.getLocation()).display(PVPUtils.getNearbyPlayers(nearbyPlayer, 30));

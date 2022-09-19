@@ -6,10 +6,12 @@ import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedmasks.struct.MasksRegister;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Material;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class CrankedMasksAPI {
 
@@ -27,6 +29,13 @@ public class CrankedMasksAPI {
             masks.add(MasksRegister.getInstance().getMaskFromID(string));
         }
         return masks;
+    }
+
+    public static boolean hasMaskEquipped(Player player, Mask mask) {
+        if (player.getInventory().getHelmet() == null) return false;
+        ItemStack helmet = player.getInventory().getHelmet();
+        if (!itemHasMaskEquipped(helmet)) return false;
+        return getMasksOnItem(helmet).contains(mask);
     }
 
     public static boolean itemHasMaskEquipped(ItemStack item) {

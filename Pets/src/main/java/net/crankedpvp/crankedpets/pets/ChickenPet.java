@@ -44,12 +44,21 @@ public class ChickenPet extends Pet {
     }
 
     @Override
+    public boolean isActivePet() {
+        return false;
+    }
+
+    @Override
     public int getCooldownInSeconds() {
         return 300;
     }
 
     @Override
     public void procAbility(Player player) {
-        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.SPEED, 5, 10);
+    }
+
+    @Override
+    public void passiveAbility(Player player) {
+        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.SPEED, 5, 1);
     }
 }

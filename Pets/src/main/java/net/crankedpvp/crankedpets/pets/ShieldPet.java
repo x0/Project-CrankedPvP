@@ -42,6 +42,16 @@ public class ShieldPet extends Pet {
     }
 
     @Override
+    public boolean isActivePet() {
+        return true;
+    }
+
+    @Override
+    public void passiveAbility(Player player) {
+
+    }
+
+    @Override
     public int getCooldownInSeconds() {
         return 300;
     }

@@ -44,8 +44,18 @@ public class ValentinePet extends Pet {
     }
 
     @Override
+    public boolean isActivePet() {
+        return true;
+    }
+
+    @Override
     public int getCooldownInSeconds() {
         return 600;
+    }
+
+    @Override
+    public void passiveAbility(Player player) {
+
     }
 
     @Override

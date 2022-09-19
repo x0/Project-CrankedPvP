@@ -1,5 +1,7 @@
 package net.crankedpvp.spawners.listeners;
 
+import net.crankedpvp.crankedmasks.CrankedMasks;
+import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
@@ -75,6 +77,10 @@ public class EntityStackerListener implements Listener {
             Player p = (Player) e.getDamager();
 
             addMoney(p, e.getMoney(entity.getType()));
+
+            if (CrankedMasksAPI.hasMaskEquipped((Player) entity, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("tinker"))) {
+                exp*=1.5;
+            }
             XPUtils.addExperience(p, (int) exp);
         }
 

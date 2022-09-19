@@ -4,8 +4,8 @@ BLESS:
   -
 NO_PERMISSION: "&cYou do not have permission to do this"
 
-INVSEE: "&eYou are now viewing the inventory of the player &7%player%"
-CANNOT_INVSEE_YOURSELF: "&eYou cannot view your own inventory"
+CANNOT_INVSEE_YOURSELF: "&a&lCore &8➥ &7You cannot /invsee yourself!"
+CANNOT_INVSEE_GHOST_MASK: "&a&lCore &8➥ &7You cannot invsee this player because he is wearing a Ghost Mask!"
 
 POTS_RECEIVED: "&eYou have purchased &7%amount%x &epotions for &a$%price%"
 POTS_TOO_EXPENSIVE: "&cYou require &a$%price% &cto purchase &7%amount%x &epotions"
@@ -35,6 +35,8 @@ NOTE_NOT_ENOUGH: "&a&lCore &8➥ &7You do not have have enough money to withdraw
 
 WITHDRAW_DECIMAL: "&a&lCore &8➥ &7You cannot withdraw decimal numbers!"
 INVALID_NUMBER: "&a&lCore &8➥ &7This is not a valid number, try again!"
+
+NEAR_TOO_MANY_PLAYERS: "&a&lCore &8➥ &7There are too many nearby players!"
 
 ADMIN_RELOADING: "&a&lCore &8➥ &7Reloading configs now..."
 ADMIN_RELOADED: "&a&lCore &8➥ &7Reloaded configs and other cool stuff. Took &d%took%ms&7."

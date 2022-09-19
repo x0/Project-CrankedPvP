@@ -6,10 +6,13 @@ import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedpets.commands.AdminPetCommand;
 import net.crankedpvp.crankedpets.language.LanguageHandler;
 import net.crankedpvp.crankedpets.listeners.PetListeners;
+import net.crankedpvp.crankedpets.managers.PassivePetManager;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.PetsRegister;
 import net.crankedpvp.crankedpets.struct.config.PetConfigManager;
+import net.crankedpvp.crankedpets.tasks.PassivePetTask;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.stream.Collectors;
@@ -23,6 +26,7 @@ public class CrankedPets extends JavaPlugin {
     private PetsRegister petRegister;
     private CommandManager commandManager;
     private PetConfigManager petConfigManager;
+    private PassivePetManager passivePetManager;
 
     @Override
     public void onEnable() {
@@ -42,7 +46,9 @@ public class CrankedPets extends JavaPlugin {
         this.registerCommandCompletion();
         this.commandManager.register(new AdminPetCommand(this));
 
+        this.passivePetManager = new PassivePetManager();
         PluginUtils.registerListeners(this, new PetListeners());
+        Bukkit.getScheduler().scheduleSyncRepeatingTask(this, new PassivePetTask(), 60L, 20L);
     }
 
     private void registerCommandParameters() {
