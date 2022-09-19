@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
 @Setter
 public class WaveSpawner implements NewKeyToSave<Location> {
 
-    private List<BossToSpawn> bossesToSpawns;
+    private List<BossToSpawn> bossesToSpawn;
     private Location location;
     private WaveSpawnerDifficulty waveSpawnerDifficulty;
     private int timeBetweenEachWaves;
@@ -41,7 +41,7 @@ public class WaveSpawner implements NewKeyToSave<Location> {
         this.waveSpawnerDifficulty = waveSpawnerDifficulty;
         this.timeBetweenEachWaves = timeBetweenEachWaves;
         this.timeUntilNextWave = timeBetweenEachWaves;
-        this.bossesToSpawns = bossesToSpawn;
+        this.bossesToSpawn = bossesToSpawn;
         this.lootTableType = lootTableType;
 
         this.mobsFromWave = new ArrayList<>();
@@ -145,7 +145,7 @@ public class WaveSpawner implements NewKeyToSave<Location> {
     }
 
     private void spawnWave() {
-        for (BossToSpawn bossesToSpawn : this.getBossesToSpawns()) {
+        for (BossToSpawn bossesToSpawn : this.getBossesToSpawn()) {
             Entity entity = bossesToSpawn.getBoss().spawnBoss(this.getMobSpawnLocation());
             this.mobsFromWave.add(entity);
         }
