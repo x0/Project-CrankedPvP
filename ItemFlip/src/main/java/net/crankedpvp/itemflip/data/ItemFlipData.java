@@ -5,6 +5,9 @@ import com.google.common.collect.Lists;
 
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.perms.Relation;
+import net.crankedpvp.collect.CollectPlugin;
+import net.crankedpvp.collect.struct.CollectCategory;
+import net.crankedpvp.collect.struct.CollectType;
 import net.crankedpvp.crankedutils.HoverText;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.FactionUtils;
@@ -21,9 +24,9 @@ import java.util.Iterator;
 import java.util.List;
 
 public class ItemFlipData {
-    private static List<ItemFlipData> flips = Lists.newArrayList();
+    private static final List<ItemFlipData> flips = Lists.newArrayList();
     private int countdown = -1;
-    private List<ItemFlipPlayerData> data = Lists.newArrayList();
+    private final List<ItemFlipPlayerData> data = Lists.newArrayList();
     private boolean active;
     private Color active_color;
 
@@ -75,16 +78,14 @@ public class ItemFlipData {
     public void remove() {
         if (this.isActive()) {
             Color color = this.getActiveColor();
-            Color other_color = ((ItemFlipPlayerData) this.getData().get(0)).getColor() == color ? ((ItemFlipPlayerData) this.getData().get(1)).getColor() : ((ItemFlipPlayerData) this.getData().get(0)).getColor();
-            Player winner = color == ((ItemFlipPlayerData) this.getData().get(0)).getColor() ? ((ItemFlipPlayerData) this.getData().get(0)).getPlayer() : ((ItemFlipPlayerData) this.getData().get(1)).getPlayer();
-            Player loser = winner == ((ItemFlipPlayerData) this.getData().get(0)).getPlayer() ? ((ItemFlipPlayerData) this.getData().get(1)).getPlayer() : ((ItemFlipPlayerData) this.getData().get(0)).getPlayer();
+            Color other_color = this.getData().get(0).getColor() == color ? this.getData().get(1).getColor() : this.getData().get(0).getColor();
+            Player winner = color == this.getData().get(0).getColor() ? this.getData().get(0).getPlayer() : this.getData().get(1).getPlayer();
+            Player loser = winner == this.getData().get(0).getPlayer() ? this.getData().get(1).getPlayer() : this.getData().get(0).getPlayer();
             List<ItemStack> items = Lists.newArrayList();
-            items.addAll(((ItemFlipPlayerData) this.getData().get(0)).getItems());
-            items.addAll(((ItemFlipPlayerData) this.getData().get(1)).getItems());
+            items.addAll(this.getData().get(0).getItems());
+            items.addAll(this.getData().get(1).getItems());
 
-            //CollectPlugin.getInstance().getCollectManager().getOrCreate(winner.getUniqueId().toString()).add(new CollectCategory(CollectType.ITEMFLIP, items.toArray(new ItemStack[items.size() - 1]), CC.RedB + loser.getName() + "'s ItemFlip Items", System.currentTimeMillis()));
-
-
+            CollectPlugin.getInstance().getCollectManager().getOrCreate(winner.getUniqueId().toString()).add(new CollectCategory(CollectType.ITEMFLIP, items.toArray(new ItemStack[items.size() - 1]), CC.RedB + loser.getName() + "'s ItemFlip Items", System.currentTimeMillis()));
 
             loser.sendMessage(color.getPrefix() + CC.Bold + "(!) " + color.getPrefix() + winner.getName() + " has won the item flip with " + CC.Bold + color.getName() + "!");
             winner.sendMessage(color.getPrefix() + CC.Bold + "(!) " + color.getPrefix() + "You have won the item flip!");
@@ -99,10 +100,8 @@ public class ItemFlipData {
                 Relation rel_one = fp.getRelationTo(f_winner);
                 Relation rel_two = fp.getRelationTo(f_loser);
                 player.sendMessage(CC.GrayB + "** " + color.getPrefix() + "■ " + rel_one.getColor() + winner.getName() + CC.Gray + " has defeated " + other_color.getPrefix() + "■ " + rel_two.getColor() + loser.getName() + CC.Gray + " in an /itemflip:");
-                Iterator var14 = items.iterator();
 
-                while (var14.hasNext()) {
-                    ItemStack item = (ItemStack) var14.next();
+                for(ItemStack item : items) {
                     JSONMessage msg = addItemToMessage(new JSONMessage(CC.GrayB + "* "), item);
                     msg.sendToPlayer(player);
                 }
@@ -120,20 +119,12 @@ public class ItemFlipData {
     }
 
     public static ItemFlipData findItemFlipData(Player player) {
-        Iterator var1 = flips.iterator();
-
-        ItemFlipData flip;
         ItemFlipPlayerData data;
-        do {
-            if (!var1.hasNext()) {
-                return null;
-            }
-
-            flip = (ItemFlipData) var1.next();
-            data = flip.findPlayer(player);
-        } while (data == null);
-
-        return flip;
+        for(ItemFlipData itemFlipData : flips) {
+            data = itemFlipData.findPlayer(player);
+            if(data != null) return itemFlipData;
+        }
+        return null;
     }
 
     public static boolean isInMemory(ItemFlipData data) {
@@ -147,7 +138,7 @@ public class ItemFlipData {
 
     private static JSONMessage addItemToMessage(JSONMessage msg, ItemStack is) {
         HoverText text = is.hasItemMeta() && is.getItemMeta().hasDisplayName() ? formatColors(is.getItemMeta().getDisplayName()) : null;
-        msg.addItem(is, "" + ChatColor.WHITE + is.getAmount() + "x " + "" + (text != null ? ChatColor.RESET + text.getText() : StringUtils.capitalize(is.getType().name().toLowerCase().replace("_", " "))) + ChatColor.WHITE + " ", text != null && !text.getLastColors().isEmpty() ? (ChatColor) text.getLastColors().get(0) : ChatColor.WHITE);
+        msg.addItem(is, "" + ChatColor.WHITE + is.getAmount() + "x " + "" + (text != null ? ChatColor.RESET + text.getText() : StringUtils.capitalize(is.getType().name().toLowerCase().replace("_", " "))) + ChatColor.WHITE + " ", text != null && !text.getLastColors().isEmpty() ? text.getLastColors().get(0) : ChatColor.WHITE);
         return msg;
     }
 
@@ -157,38 +148,32 @@ public class ItemFlipData {
         if (s.contains(" ")) {
             List<ChatColor> letterColors = new ArrayList();
             String[] var4 = s.split(" ");
-            int var5 = var4.length;
 
-            for (int var6 = 0; var6 < var5; ++var6) {
-                String word = var4[var6];
+            for(String word : var4) {
                 boolean foundColorChar = false;
                 boolean lastLetterLegit = true;
                 StringBuilder newWord = new StringBuilder();
                 char[] var11 = word.toCharArray();
-                int var12 = var11.length;
 
-                for (int var13 = 0; var13 < var12; ++var13) {
-                    char c = var11[var13];
-                    if (c == 167) {
+                for(char c : var11) {
+                    if(c == 167) {
                         foundColorChar = true;
-                        if (lastLetterLegit) {
+                        if(lastLetterLegit) {
                             letterColors.clear();
                             lastLetterLegit = false;
                         }
-                    } else if (foundColorChar) {
+                    } else if(foundColorChar) {
                         ChatColor color = ChatColor.getByChar(c);
-                        if (color != null) {
+                        if(color != null) {
                             letterColors.add(color);
                         }
 
                         foundColorChar = false;
                     } else {
-                        Iterator var15 = letterColors.iterator();
 
-                        while (var15.hasNext()) {
-                            ChatColor color = (ChatColor) var15.next();
-                            if (color != null) {
-                                newWord.append(color.toString());
+                        for(ChatColor color : letterColors) {
+                            if(color != null) {
+                                newWord.append(color);
                             }
                         }
 
@@ -198,7 +183,7 @@ public class ItemFlipData {
                 }
 
                 newWord.append(" ");
-                main.append(newWord.toString());
+                main.append(newWord);
             }
         } else {
             main.append(s);

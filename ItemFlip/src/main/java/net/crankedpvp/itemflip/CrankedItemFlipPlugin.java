@@ -24,11 +24,11 @@ public class CrankedItemFlipPlugin
     public void onDisable() {
         for (int i = ItemFlipData.getFlipData().size() - 1; i >= 0; i--) {
             ItemFlipData data = ItemFlipData.getFlipData().get(i);
-            if (((ItemFlipPlayerData) data.getData().get(0)).getPlayer().isOnline()) {
-                ((ItemFlipPlayerData) data.getData().get(0)).getPlayer().closeInventory();
+            if (data.getData().get(0).getPlayer().isOnline()) {
+                data.getData().get(0).getPlayer().closeInventory();
             }
-            if (((ItemFlipPlayerData) data.getData().get(1)).getPlayer().isOnline()) {
-                ((ItemFlipPlayerData) data.getData().get(1)).getPlayer().closeInventory();
+            if (data.getData().get(1).getPlayer().isOnline()) {
+                data.getData().get(1).getPlayer().closeInventory();
             }
             data.remove();
         }
@@ -36,11 +36,11 @@ public class CrankedItemFlipPlugin
     }
 
     private void registerListeners() {
-        registerListener((Listener) new ItemFlipLogicListener());
+        registerListener(new ItemFlipLogicListener());
     }
 
     private void registerCommands() {
-        getCommand("itemflip").setExecutor((CommandExecutor) new CommandItemFlip());
+        getCommand("itemflip").setExecutor(new CommandItemFlip());
     }
 
     public static CrankedItemFlipPlugin getInstance() {
@@ -48,6 +48,6 @@ public class CrankedItemFlipPlugin
     }
 
     public static void registerListener(Listener listener) {
-        Bukkit.getPluginManager().registerEvents(listener, (Plugin) GalacticItemFlipPlugin);
+        Bukkit.getPluginManager().registerEvents(listener, GalacticItemFlipPlugin);
     }
 }

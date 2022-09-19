@@ -26,6 +26,17 @@
             <groupId>com.massivecraft</groupId>
             <artifactId>Factions</artifactId>
         </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Collect</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>StorageUtilsShaded</artifactId>
+            <version>1.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/../StorageUtils/target/StorageUtils-1.0-shaded.jar</systemPath>
+        </dependency>
     </dependencies>
 
 </project>

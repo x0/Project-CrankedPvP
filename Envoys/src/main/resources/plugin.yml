@@ -1,7 +1,8 @@
 name: CrankedEnvoys
-main: net.crankedpvp.envoys.EnvoysPlugin
+main: net.crankedpvp.envoys.EnvoyPlugin
 version: ${git.total.commit.count}.0
 description: "§fCommit ID: §a${git.commit.id.abbrev}"
 website: https://crankedpvp.net/
 depend:
   - CrankedUtils
+

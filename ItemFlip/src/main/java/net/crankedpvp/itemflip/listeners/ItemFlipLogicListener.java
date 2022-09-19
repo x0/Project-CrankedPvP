@@ -50,20 +50,20 @@ public class ItemFlipLogicListener implements Listener {
         Inventory inventory = event.getInventory();
         ItemStack item = event.getCurrentItem();
         if (data.getData().get(0).getPlayer() == player) {
-            slots = Arrays.asList(1, Integer.valueOf(2), Integer.valueOf(3), Integer.valueOf(9), Integer.valueOf(10), Integer.valueOf(11), Integer.valueOf(12), Integer.valueOf(18), Integer.valueOf(19), Integer.valueOf(20),
-                    Integer.valueOf(21), 27, Integer.valueOf(28), Integer.valueOf(29), Integer.valueOf(30));
+            slots = Arrays.asList(1, 2, 3, 9, 10, 11, 12, 18, 19, 20,
+                    21, 27, 28, 29, 30);
             items = data.getData().get(0).getItems();
         } else {
-            slots = Arrays.asList(Integer.valueOf(5), Integer.valueOf(6), Integer.valueOf(7), Integer.valueOf(14), Integer.valueOf(15), Integer.valueOf(16), Integer.valueOf(17), Integer.valueOf(23), Integer.valueOf(24), Integer.valueOf(25),
-                    Integer.valueOf(26), Integer.valueOf(32), Integer.valueOf(33), Integer.valueOf(34), Integer.valueOf(35));
+            slots = Arrays.asList(5, 6, 7, 14, 15, 16, 17, 23, 24, 25,
+                    26, 32, 33, 34, 35);
             items = data.getData().get(1).getItems();
         }
         if (inventory != event.getClickedInventory()) {
             if (item == null || item.getType() == Material.AIR)
                 return;
-            for (Iterator<Integer> iterator = slots.iterator(); iterator.hasNext(); ) {
-                int pos = iterator.next().intValue();
-                if (inventory.getItem(pos) == null || inventory.getItem(pos).getType() == Material.AIR) {
+            for(Integer integer : slots) {
+                int pos = integer;
+                if(inventory.getItem(pos) == null || inventory.getItem(pos).getType() == Material.AIR) {
                     player.playSound(player.getLocation(), Sound.ORB_PICKUP, 50.0F, 50.0F);
                     items.add(event.getCurrentItem().clone());
                     event.setCurrentItem(null);
@@ -71,7 +71,7 @@ public class ItemFlipLogicListener implements Listener {
                     flip_data.setAccepted(false);
                     data.setCountdown(-1);
                     Inventory refresh_inventory = ItemFlipTradeInventory.getInventory(data);
-                    for (int i = 0; i < refresh_inventory.getSize(); i++) {
+                    for(int i = 0; i < refresh_inventory.getSize(); i++) {
                         ItemStack new_item = refresh_inventory.getItem(i);
                         inventory.setItem(i, new_item);
                     }
@@ -82,7 +82,7 @@ public class ItemFlipLogicListener implements Listener {
             }
             return;
         }
-        if (item != null && item.getType() != Material.AIR && slots.contains(Integer.valueOf(slot))) {
+        if (item != null && item.getType() != Material.AIR && slots.contains(slot)) {
             items.remove(item);
             event.setCurrentItem(null);
             Inventory refresh_inventory = ItemFlipTradeInventory.getInventory(data);
@@ -160,8 +160,8 @@ public class ItemFlipLogicListener implements Listener {
         other.sendMessage(CC.RedB + "(!) " + CC.Red + player.getName() + " has closed out of the Item Flip Inventory!");
         player.sendMessage(CC.RedB + "(!) " + CC.Red + "You have closed out of the item flip inventory!");
         other.closeInventory();
-        data.getData().get(0).getItems().stream().forEach(item -> data.getData().get(0).getPlayer().getInventory().addItem(new ItemStack[] { item }));
-        data.getData().get(1).getItems().stream().forEach(item -> data.getData().get(1).getPlayer().getInventory().addItem(new ItemStack[] { item }));
+        data.getData().get(0).getItems().forEach(item -> data.getData().get(0).getPlayer().getInventory().addItem(new ItemStack[] { item }));
+        data.getData().get(1).getItems().forEach(item -> data.getData().get(1).getPlayer().getInventory().addItem(new ItemStack[] { item }));
     }
 
     @EventHandler

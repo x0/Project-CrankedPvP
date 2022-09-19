@@ -1,7 +1,6 @@
 package net.crankedpvp.collect.struct;
 
 
-import com.google.gson.Gson;
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.utils.SaveLoadManager;
 import org.bukkit.plugin.java.JavaPlugin;
