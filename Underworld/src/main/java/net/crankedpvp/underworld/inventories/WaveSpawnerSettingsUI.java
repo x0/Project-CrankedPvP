@@ -58,6 +58,8 @@ public class WaveSpawnerSettingsUI {
         this.bossesToSpawn = bossesToSpawn;
         this.loot = lootList;
 
+        System.out.println("time: " + this.time);
+
         this.initialiseInventory();
     }
 
@@ -87,12 +89,12 @@ public class WaveSpawnerSettingsUI {
                 WaveSpawner waveSpawner = this.waveSpawnerManager.getFromCache(location);
 
                 waveSpawner.setWaveSpawnerDifficulty(waveSpawnerDifficulty);
-                waveSpawner.setTimeUntilNextWave(time);
+                waveSpawner.setTimeBetweenEachWaves(time);
                 waveSpawner.setBossesToSpawns(bossesToSpawn);
                 waveSpawner.setLootTableType(loot);
 
                 waveSpawner.spawnWaveSpawnerBlock();
-                waveSpawner.updateHologram();
+                waveSpawner.updateHologramDifficulty();
             } else {
                 this.waveSpawnerManager.addToCache(new WaveSpawner(
                         this.location,

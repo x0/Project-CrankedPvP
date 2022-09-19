@@ -7,6 +7,8 @@ import net.crankedpvp.underworld.UnderworldPlugin;
 import org.bukkit.Location;
 import org.bukkit.Material;
 
+import java.util.ArrayList;
+
 public class WaveSpawnerManager extends NewSaveLoadManager<Location, WaveSpawner> {
 
     public WaveSpawnerManager(UnderworldPlugin plugin) {
@@ -44,6 +46,14 @@ public class WaveSpawnerManager extends NewSaveLoadManager<Location, WaveSpawner
     public void loadAllHolograms() {
         for (WaveSpawner waveSpawner : this.getCacheValues()) {
             waveSpawner.initialiseHologram();
+        }
+    }
+
+    public void loadDefaultWaveSpawnerValues() {
+        for (WaveSpawner waveSpawner : this.getCacheValues()) {
+            waveSpawner.setMobsFromWave(new ArrayList<>());
+            waveSpawner.setSpawnerStatus(WaveSpawner.SpawnerStatus.COUNTDOWN);
+            waveSpawner.setRewardAvailable(false);
         }
     }
 

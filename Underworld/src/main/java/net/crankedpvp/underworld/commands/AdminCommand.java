@@ -50,6 +50,7 @@ public class AdminCommand extends CommandBase {
         if (!this.waveSpawnerManager.containsKey(location)) return;
 
         WaveSpawner waveSpawner = this.waveSpawnerManager.getFromCache(location);
+
         WaveSpawnerSettingsUI waveSpawnerSettingsUI = new WaveSpawnerSettingsUI(player, location, waveSpawner);
 
         waveSpawnerSettingsUI.getWaveSpawnerInventory().open(player);
@@ -62,4 +63,15 @@ public class AdminCommand extends CommandBase {
 
         this.waveSpawnerManager.removeWaveSpawner(location);
     }
+
+    @SubCommand("debug")
+    public void debug(Player player) {
+        Location location = player.getTargetBlock((Set<Material>) null, 5).getLocation();
+        if (!this.waveSpawnerManager.containsKey(location)) return;
+
+        WaveSpawner waveSpawner = this.waveSpawnerManager.getFromCache(location);
+
+        System.out.println(waveSpawner);
+    }
+
 }

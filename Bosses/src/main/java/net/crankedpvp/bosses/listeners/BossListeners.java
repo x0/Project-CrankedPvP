@@ -67,10 +67,7 @@ public class BossListeners implements Listener {
         BossAPI.getBossFromEgg(event.getItem()).ifPresent(boss -> {
             event.setCancelled(true);
             event.getPlayer().setItemInHand(ItemUtils.decreaseItemStackAmountByOne(event.getItem()));
-            LivingEntity bossEntity = boss.spawnBoss(event.getClickedBlock().getLocation().add(0.5, 1, 0.5));
-
-            BossSpawnEvent bossSpawnEvent = new BossSpawnEvent(boss, bossEntity);
-            Bukkit.getPluginManager().callEvent(bossSpawnEvent);
+            boss.spawnBoss(event.getClickedBlock().getLocation().add(0.5, 1, 0.5));
         });
     }
 
