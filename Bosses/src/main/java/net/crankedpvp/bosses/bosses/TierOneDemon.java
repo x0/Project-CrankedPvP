@@ -66,7 +66,7 @@ public class TierOneDemon extends Boss {
 
     @Override
     public Sound getSpawnSound() {
-        return Sound.ANVIL_BREAK;
+        return null;
     }
 
     @Override
@@ -96,7 +96,7 @@ public class TierOneDemon extends Boss {
 
     @Override
     public boolean showDeathMessage() {
-        return true;
+        return false;
     }
 
     @Override
@@ -109,7 +109,6 @@ public class TierOneDemon extends Boss {
         return BossPhaseInfo.builder()
                 .incomingDamageDecrease(5)
                 .outgoingDamageIncrease(5)
-                .abilities(Collections.singletonList(BossAbilities.LIGHTNING_STRIKE))
                 .build();
     }
 
@@ -118,7 +117,6 @@ public class TierOneDemon extends Boss {
         return BossPhaseInfo.builder()
                 .incomingDamageDecrease(6)
                 .outgoingDamageIncrease(6)
-                .abilities(Collections.singletonList(BossAbilities.LIGHTNING_STRIKE))
                 .build();
     }
 
@@ -127,7 +125,6 @@ public class TierOneDemon extends Boss {
         return BossPhaseInfo.builder()
                 .incomingDamageDecrease(8)
                 .outgoingDamageIncrease(8)
-                .abilities(Collections.singletonList(BossAbilities.LIGHTNING_STRIKE))
                 .build();
     }
 

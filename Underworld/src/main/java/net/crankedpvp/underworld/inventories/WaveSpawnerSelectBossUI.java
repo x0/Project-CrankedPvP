@@ -1,0 +1,55 @@
+package net.crankedpvp.underworld.inventories;
+
+import dev.triumphteam.gui.guis.Gui;
+import dev.triumphteam.gui.guis.GuiItem;
+import dev.triumphteam.gui.guis.PaginatedGui;
+import lombok.Getter;
+import net.crankedpvp.bosses.struct.Boss;
+import net.crankedpvp.bosses.struct.BossRegister;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.underworld.struct.BossToSpawn;
+import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
+import net.kyori.adventure.text.Component;
+
+import java.util.List;
+
+@Getter
+public class WaveSpawnerSelectBossUI {
+
+    private final List<BossToSpawn> bossesToSpawn;
+    private PaginatedGui waveSpawnerBossInventory;
+
+    public WaveSpawnerSelectBossUI(List<BossToSpawn> bossesToSpawn) {
+        this.bossesToSpawn = bossesToSpawn;
+        this.initialiseInventory();
+    }
+
+    private void initialiseInventory() {
+        this.waveSpawnerBossInventory = Gui.paginated()
+                .title(Component.text("Wave Spawner Boss Settings"))
+                .rows(6)
+                .disableAllInteractions()
+                .create();
+
+        this.waveSpawnerBossInventory.getFiller().fillBorder(new GuiItem(WaveSpawnerUtils.createFillerItem()));
+
+        for (Boss boss : BossRegister.getInstance().getRegisteredBosses().values()) {
+            ItemBuilder itemBuilder = new ItemBuilder(boss.getSpawnEgg());
+            boolean selected = this.containsBoss(boss);
+
+            if (selected) itemBuilder.addLore("", "&aSELECTED").setGlowing().colorize();
+
+            this.waveSpawnerBossInventory.addItem(new GuiItem(itemBuilder.build(), event -> {
+                if (!selected) {
+                    WaveSpawnerChooseAmount waveSpawnerChooseAmount = new WaveSpawnerChooseAmount(this.bossesToSpawn, boss);
+                    waveSpawnerChooseAmount.getWaveSpawnerBossInventory().open(event.getWhoClicked());
+                }
+            }));
+        }
+    }
+
+    public boolean containsBoss(Boss boss) {
+        return this.bossesToSpawn.stream().anyMatch(bossesToSpawn -> boss.getID().equals(bossesToSpawn.getBoss().getID()));
+    }
+
+}

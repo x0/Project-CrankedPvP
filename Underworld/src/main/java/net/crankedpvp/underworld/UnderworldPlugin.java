@@ -46,6 +46,7 @@ public class UnderworldPlugin extends JavaPlugin {
         this.waveSpawnerManager = new WaveSpawnerManager(this);
         this.waveSpawnerManager.loadAll();
         this.waveSpawnerManager.loadAllHolograms();
+        this.waveSpawnerManager.loadDefaultWaveSpawnerValues();
 
         this.commandManager = new CommandManager(this);
         this.commandManager.register(new AdminCommand(this));
@@ -59,5 +60,6 @@ public class UnderworldPlugin extends JavaPlugin {
     public void onDisable() {
         this.waveSpawnerManager.removeAllHolograms();
         this.waveSpawnerManager.saveAll();
+        this.waveSpawnerManager.purge();
     }
 }

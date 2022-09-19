@@ -42,7 +42,7 @@ public class WaveSpawnerSettingsUI {
     private final WaveSpawnerManager waveSpawnerManager;
 
     public WaveSpawnerSettingsUI(Player player, Location location, WaveSpawner waveSpawner) {
-        this(player, location, waveSpawner.getTimeBetweenEachWaves(), waveSpawner.getWaveSpawnerDifficulty(), waveSpawner.getLootTableType(), waveSpawner.getBossesToSpawns());
+        this(player, location, waveSpawner.getTimeBetweenEachWaves(), waveSpawner.getWaveSpawnerDifficulty(), waveSpawner.getLootTableType(), waveSpawner.getBossesToSpawn());
     }
 
     public WaveSpawnerSettingsUI(Player player, Location location, int time, WaveSpawnerDifficulty waveSpawnerDifficulty, LootTableType lootList, BossToSpawn... bossesToSpawn) {
@@ -58,6 +58,8 @@ public class WaveSpawnerSettingsUI {
         this.bossesToSpawn = bossesToSpawn;
         this.loot = lootList;
 
+        System.out.println("time: " + this.time);
+
         this.initialiseInventory();
     }
 
@@ -70,7 +72,7 @@ public class WaveSpawnerSettingsUI {
 
         this.waveSpawnerInventory.getFiller().fillBorder(new GuiItem(WaveSpawnerUtils.createFillerItem()));
 
-        this.waveSpawnerInventory.setItem(3, 3, new GuiItem(this.createEditBossItem()));
+        this.waveSpawnerInventory.setItem(3, 3, new GuiItem(this.createEditBossItem(), this.getEditBossAction()));
         this.waveSpawnerInventory.setItem(3, 5, new GuiItem(this.createEditTimeBetweenWavesItem(), this.getEditTimeAction()));
         this.waveSpawnerInventory.setItem(3, 7, new GuiItem(this.createEditBlockDifficultyItem(), this.getEditDifficultyAction()));
         this.waveSpawnerInventory.setItem(5, 3, new GuiItem(this.createEditLootItem()));
@@ -87,12 +89,12 @@ public class WaveSpawnerSettingsUI {
                 WaveSpawner waveSpawner = this.waveSpawnerManager.getFromCache(location);
 
                 waveSpawner.setWaveSpawnerDifficulty(waveSpawnerDifficulty);
-                waveSpawner.setTimeUntilNextWave(time);
-                waveSpawner.setBossesToSpawns(bossesToSpawn);
+                waveSpawner.setTimeBetweenEachWaves(time);
+                waveSpawner.setBossesToSpawn(bossesToSpawn);
                 waveSpawner.setLootTableType(loot);
 
                 waveSpawner.spawnWaveSpawnerBlock();
-                waveSpawner.updateHologram();
+                waveSpawner.updateHologramDifficulty();
             } else {
                 this.waveSpawnerManager.addToCache(new WaveSpawner(
                         this.location,
@@ -104,6 +106,14 @@ public class WaveSpawnerSettingsUI {
             }
         };
     }
+
+    private GuiAction<InventoryClickEvent> getEditBossAction() {
+        return event -> {
+            WaveSpawnerSelectBossUI waveSpawnerSelectBossUI = new WaveSpawnerSelectBossUI(this.bossesToSpawn);
+            waveSpawnerSelectBossUI.getWaveSpawnerBossInventory().open(event.getWhoClicked());
+        };
+    }
+
 
     private GuiAction<InventoryClickEvent> getEditDifficultyAction() {
         return event -> {

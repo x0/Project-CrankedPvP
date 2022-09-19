@@ -16,7 +16,7 @@ public class WaveSpawnerHologramUpdateTask extends BukkitRunnable {
     @Override
     public void run() {
         for (WaveSpawner cacheValue : this.waveSpawnerManager.getCacheValues()) {
-            cacheValue.updateHologramAndTimeLeft();
+            cacheValue.checkAndUpdateWaveSpawnerStatus();
         }
     }
 }

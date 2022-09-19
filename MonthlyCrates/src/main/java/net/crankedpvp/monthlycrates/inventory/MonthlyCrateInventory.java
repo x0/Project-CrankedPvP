@@ -81,7 +81,7 @@ public class MonthlyCrateInventory {
                     plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
                         player.playSound(player.getLocation(), Sound.CHEST_CLOSE, 2.0F, 2.0F);
                         player.closeInventory();
-                    }, 80L);
+                    }, 40L);
                 }
                 openedMystery = true;
             }));

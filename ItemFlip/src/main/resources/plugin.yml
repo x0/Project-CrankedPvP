@@ -1,7 +1,13 @@
-main: me.astropvp.itemflip.AstroItemFlipPlugin
-name: AstroItemFlip
-version: 1.0
+name: CrankedItemFlip
+main: net.crankedpvp.itemflip.CrankedItemFlipPlugin
+version: ${git.total.commit.count}.0
 commands:
   itemflip:
     description: /itemflip
     aliases: [iflip, icf]
+description: "§fCommit ID: §a${git.commit.id.abbrev}"
+website: https://crankedpvp.net/
+depend:
+  - CrankedUtils
+  - StorageUtil
+  - CrankedCollect

@@ -3,6 +3,7 @@ package net.crankedpvp.bosses.struct;
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
 import net.crankedpvp.bosses.events.BossDeathEvent;
+import net.crankedpvp.bosses.events.BossSpawnEvent;
 import net.crankedpvp.bosses.language.Language;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -136,7 +137,14 @@ public abstract class Boss implements Listener {
             this.getEffects().forEach(boss::addPotionEffect);
 
         Bukkit.getLogger().log(Level.INFO, "spawning boss " + this.getID() + " at location: " + spawnLocation);
-        spawnLocation.getWorld().playSound(spawnLocation, this.getSpawnSound(), 1, 1);
+
+        if (this.getSpawnSound() != null)
+            spawnLocation.getWorld().playSound(spawnLocation, this.getSpawnSound(), 1, 1);
+
+
+        BossSpawnEvent bossSpawnEvent = new BossSpawnEvent(this, boss);
+        Bukkit.getPluginManager().callEvent(bossSpawnEvent);
+
         this.afterSpawn(boss);
         return boss;
     }

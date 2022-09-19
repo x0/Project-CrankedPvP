@@ -41,6 +41,16 @@ public final class PVPUtils {
         return nearbyPlayers;
     }
 
+    public static List<Player> getNearbyPlayers(Location location, int radius) {
+        List<Player> nearbyPlayers = new ArrayList<>();
+        for (Entity nearbyEntity : location.getWorld().getNearbyEntities(location, radius, radius, radius)) {
+            if (nearbyEntity instanceof Player)
+                nearbyPlayers.add((Player) nearbyEntity);
+        }
+        return nearbyPlayers;
+    }
+
+
     public static List<Player> getNearbyPlayersExceptPlayer(Player player, int radius) {
         List<Player> nearbyPlayers = new ArrayList<>();
         for (Entity nearbyEntity : player.getNearbyEntities(radius, radius, radius)) {

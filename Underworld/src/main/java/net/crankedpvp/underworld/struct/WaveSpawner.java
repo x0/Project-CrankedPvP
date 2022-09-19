@@ -6,12 +6,15 @@ import com.gmail.filoghost.holographicdisplays.api.line.TextLine;
 import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import org.bukkit.Location;
+import org.bukkit.entity.Entity;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -20,7 +23,7 @@ import java.util.stream.Collectors;
 @Setter
 public class WaveSpawner implements NewKeyToSave<Location> {
 
-    private List<BossToSpawn> bossesToSpawns;
+    private List<BossToSpawn> bossesToSpawn;
     private Location location;
     private WaveSpawnerDifficulty waveSpawnerDifficulty;
     private int timeBetweenEachWaves;
@@ -29,13 +32,21 @@ public class WaveSpawner implements NewKeyToSave<Location> {
     private transient Hologram hologram;
     private transient int timeUntilNextWave;
 
+    private transient List<Entity> mobsFromWave;
+    private transient SpawnerStatus spawnerStatus;
+    private transient boolean rewardAvailable;
+
     public WaveSpawner(Location location, WaveSpawnerDifficulty waveSpawnerDifficulty, int timeBetweenEachWaves, LootTableType lootTableType, List<BossToSpawn> bossesToSpawn) {
         this.location = location;
         this.waveSpawnerDifficulty = waveSpawnerDifficulty;
         this.timeBetweenEachWaves = timeBetweenEachWaves;
         this.timeUntilNextWave = timeBetweenEachWaves;
-        this.bossesToSpawns = bossesToSpawn;
+        this.bossesToSpawn = bossesToSpawn;
         this.lootTableType = lootTableType;
+
+        this.mobsFromWave = new ArrayList<>();
+        this.spawnerStatus = SpawnerStatus.COUNTDOWN;
+        this.rewardAvailable = false;
 
         this.initialiseHologram();
     }
@@ -46,23 +57,20 @@ public class WaveSpawner implements NewKeyToSave<Location> {
 
     public void initialiseHologram() {
         if (this.hologram != null) return;
-        this.hologram = HologramsAPI.createHologram(UnderworldPlugin.getInstance(), this.location.clone().add(0.5, 2.5, 0.5));
+        this.hologram = HologramsAPI.createHologram(UnderworldPlugin.getInstance(), this.location.clone().add(0.5, 2, 0.5));
         this.hologram.appendTextLine(CC.translate("&4&l▷ &c&lWave Spawner &4&l◁"));
         this.hologram.appendTextLine(CC.translate("&4&l * &fTime: &c" + TimeUtils.formatSeconds(this.timeUntilNextWave) + " &fleft"));
         this.hologram.appendTextLine(CC.translate("&4&l * &fDifficulty: &c" + this.waveSpawnerDifficulty.getFormatedName()));
-        this.hologram.appendTextLine(CC.translate("&4&l * &fMobs:"));
-
-        System.out.println(this.bossesToSpawns == null);
-        System.out.println(this.bossesToSpawns.size());
-
-        for (BossToSpawn bossToSpawn : this.bossesToSpawns) {
-            System.out.println(bossToSpawn.getBoss().getBossDisplayName());
-            this.hologram.appendTextLine(CC.translate("&8- &c" + bossToSpawn.getBoss().getName()));
-        }
     }
 
-    public void spawnWaveSpawnerBlock() {
-        this.location.getBlock().setType(this.waveSpawnerDifficulty.getMaterial());
+    public void waveInProgressHologram() {
+        if (this.hologram == null) return;
+        ((TextLine) this.hologram.getLine(1)).setText(CC.translate("&4&l * &fStatus: &cWave In Progress"));
+    }
+
+    public void CollectRewardHologram() {
+        if (this.hologram == null) return;
+        ((TextLine) this.hologram.getLine(1)).setText(CC.translate("&4&l * &fStatus: &cReward Available"));
     }
 
     public void removeHologram() {
@@ -71,27 +79,87 @@ public class WaveSpawner implements NewKeyToSave<Location> {
         this.hologram.delete();
     }
 
-    public void updateHologramAndTimeLeft() {
-        this.decrementTimeLeft();
-        this.updateHologramTime();
+    public void checkAndUpdateWaveSpawnerStatus() {
+        if (this.spawnerStatus == null) return;
+        switch (this.spawnerStatus) {
+            case COUNTDOWN:
+                if (this.timeUntilNextWave == 0) {
+                    if (PVPUtils.getNearbyPlayers(location, 20).isEmpty()) {
+                        this.resetCountdownTime();
+                        return;
+                    }
+                    this.waveInProgressHologram();
+                    this.spawnerStatus = SpawnerStatus.WAVE_IN_PROGRESS;
+                    this.spawnWave();
+                    return;
+                }
+
+                this.decrementTimeLeft();
+                this.updateHologramTime();
+                return;
+            case WAVE_IN_PROGRESS:
+                if (this.checkIfMobsAreDead()) {
+                    this.spawnerStatus = SpawnerStatus.COLLECT_REWARD;
+                    this.rewardAvailable = true;
+                    this.CollectRewardHologram();
+                }
+                return;
+            case COLLECT_REWARD:
+                if (!rewardAvailable) {
+                    this.spawnerStatus = SpawnerStatus.COUNTDOWN;
+                    this.resetCountdownTime();
+                    this.updateHologramTime();
+                }
+        }
     }
 
-    public void updateHologram() {
+    public boolean checkIfMobsAreDead() {
+        this.mobsFromWave.removeIf(Entity::isDead);
+        return this.mobsFromWave.isEmpty();
+    }
+
+    public void updateHologramDifficulty() {
         ((TextLine) this.hologram.getLine(2)).setText(CC.translate("&4&l * &fDifficulty: &c" + this.waveSpawnerDifficulty.getFormatedName()));
     }
 
     private void decrementTimeLeft() {
         if (this.timeUntilNextWave <= 0) {
-            this.timeUntilNextWave = this.timeBetweenEachWaves;
+            this.resetCountdownTime();
             return;
         }
 
         this.timeUntilNextWave--;
     }
 
+    private void resetCountdownTime() {
+        this.timeUntilNextWave = this.timeBetweenEachWaves;
+    }
+
     private void updateHologramTime() {
         if (this.hologram == null) return;
         ((TextLine) this.hologram.getLine(1)).setText(CC.translate("&4&l * &fTime: &c" + TimeUtils.formatSeconds(this.timeUntilNextWave) + " &fleft"));
+    }
+
+    public void spawnWaveSpawnerBlock() {
+        this.location.getBlock().setType(this.waveSpawnerDifficulty.getMaterial());
+    }
+
+    private void spawnWave() {
+        for (BossToSpawn bossesToSpawn : this.getBossesToSpawn()) {
+            Entity entity = bossesToSpawn.getBoss().spawnBoss(this.getMobSpawnLocation());
+            this.mobsFromWave.add(entity);
+        }
+    }
+
+    private Location getMobSpawnLocation() {
+        Location cornerOne = this.getLocation().clone().add(3, 1, 3);
+        Location cornerTwo = this.getLocation().clone().add(-3, 1, -3);
+        return randomLocation(cornerOne, cornerTwo);
+    }
+
+    private Location randomLocation(Location min, Location max) {
+        Location range = new Location(min.getWorld(), Math.abs(max.getX() - min.getX()), min.getY(), Math.abs(max.getZ() - min.getZ()));
+        return new Location(min.getWorld(), (Math.random() * range.getX()) + (Math.min(min.getX(), max.getX())), range.getY(), (Math.random() * range.getZ()) + (Math.min(min.getZ(), max.getZ())));
     }
 
     @Override
@@ -112,5 +180,9 @@ public class WaveSpawner implements NewKeyToSave<Location> {
                 ", timeBetweenEachWaves=" + timeBetweenEachWaves +
                 ", lootTableType=" + lootTableType.name() +
                 '}';
+    }
+
+    public enum SpawnerStatus {
+        WAVE_IN_PROGRESS, COLLECT_REWARD, COUNTDOWN
     }
 }

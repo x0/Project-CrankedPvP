@@ -16,38 +16,38 @@
 
  public class ItemFlipTask
    extends BukkitRunnable {
-   private ItemFlipData data;
+   private final ItemFlipData data;
 
    public ItemFlipTask(final ItemFlipData data) {
      this.data = data;
      this.ticks = 0;
      this.inventory = ItemFlipActiveInventory.getInventory(this.data);
      this.data.setActive(true);
-     ((ItemFlipPlayerData)this.data.getData().get(0)).getPlayer().closeInventory();
-     ((ItemFlipPlayerData)this.data.getData().get(1)).getPlayer().closeInventory();
-     Bukkit.getScheduler().runTaskLater((Plugin) CrankedItemFlipPlugin.getInstance(), (Runnable)new BukkitRunnable()
+     this.data.getData().get(0).getPlayer().closeInventory();
+     this.data.getData().get(1).getPlayer().closeInventory();
+     Bukkit.getScheduler().runTaskLater(CrankedItemFlipPlugin.getInstance(), (Runnable)new BukkitRunnable()
          {
            public void run() {
              if (!ItemFlipData.isInMemory(data)) {
                return;
              }
-             ((ItemFlipPlayerData)data.getData().get(0)).getPlayer().openInventory(ItemFlipTask.this.inventory);
-             ((ItemFlipPlayerData)data.getData().get(1)).getPlayer().openInventory(ItemFlipTask.this.inventory);
+             data.getData().get(0).getPlayer().openInventory(ItemFlipTask.this.inventory);
+             data.getData().get(1).getPlayer().openInventory(ItemFlipTask.this.inventory);
            }
          },  1L);
    }
-   private int ticks; private Inventory inventory;
+   private int ticks; private final Inventory inventory;
 
    public void run() {
      if (!ItemFlipData.isInMemory(this.data)) {
        return;
      }
-     Color color_one = ((ItemFlipPlayerData)this.data.getData().get(0)).getColor();
-     Color color_two = ((ItemFlipPlayerData)this.data.getData().get(1)).getColor();
+     Color color_one = this.data.getData().get(0).getColor();
+     Color color_two = this.data.getData().get(1).getColor();
      Color new_color = (Math.random() < 0.5D) ? color_one : color_two;
      this.data.setActiveColor(new_color);
-     Player sender = ((ItemFlipPlayerData)this.data.getData().get(0)).getPlayer();
-     Player receiver = ((ItemFlipPlayerData)this.data.getData().get(1)).getPlayer();
+     Player sender = this.data.getData().get(0).getPlayer();
+     Player receiver = this.data.getData().get(1).getPlayer();
      sender.playSound(sender.getLocation(), Sound.ORB_PICKUP, 25.0F, 25.0F);
      receiver.playSound(receiver.getLocation(), Sound.ORB_PICKUP, 25.0F, 25.0F);
      Inventory refresh_inventory = ItemFlipActiveInventory.getInventory(this.data);

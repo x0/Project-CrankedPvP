@@ -7,10 +7,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 public abstract class NewSaveLoadManager<K, V extends NewKeyToSave<K>> {
 
@@ -52,6 +49,19 @@ public abstract class NewSaveLoadManager<K, V extends NewKeyToSave<K>> {
             this.save(this.serialize(entry.getKey()), entry.getValue());
         }
 
+    }
+
+    public void purge() {
+        if (!dataDirectory.exists()) {
+            dataDirectory.mkdirs();
+        }
+
+        for (File file : Objects.requireNonNull(dataDirectory.listFiles())) {
+            K deserialize = this.deserialize(file.getName().substring(0,file.getName().length()-5));
+            if (!this.containsKey(deserialize)) {
+                file.deleteOnExit();
+            }
+        }
     }
 
     private void load(File file) {

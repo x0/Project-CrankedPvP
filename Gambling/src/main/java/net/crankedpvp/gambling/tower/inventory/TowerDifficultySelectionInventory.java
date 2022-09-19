@@ -25,16 +25,16 @@ public class TowerDifficultySelectionInventory {
 
         ItemBuilder easyBuilder = new ItemBuilder(Material.WOOL, 1, (short) 5,
                 "&a&lEASY",
-                "&7Example lore",
-                "&7line 2");
+                "&7There are three towers in easy mode",
+                "&7Only one row of the tower is bad");
         ItemBuilder mediumBuilder = new ItemBuilder(Material.WOOL, 1, (short) 4,
                 "&e&lMEDIUM",
-                "&7sadas.",
-                "&7sadasd");
+                "&7There are two towers in medium mode",
+                "&7One row is good, the other is bad");
         ItemBuilder hardBuilder = new ItemBuilder(Material.WOOL, 1, (short) 14,
                 "&c&lHARD",
-                "&7sdas.",
-                "&7asdas");
+                "&7There are three towers in hard mode",
+                "&7Two of the rows of the tower are bad");
         this.towerDifficultySelectionInventory.setItem(1, new GuiItem(easyBuilder.colorize().build(), event -> {
             if(! EconomyUtils.hasBalance(player, bet)) player.closeInventory();
             TowerGameInventory towerGameInventory = new TowerGameInventory(player, DifficultyType.EASY, bet);
