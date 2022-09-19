@@ -16,7 +16,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerKickEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.util.*;
 
@@ -82,18 +85,19 @@ public class TrapBlocker extends AdminItem implements Interactable {
 
     public void procOnClickAbility(Player player) {
         List<Player> nearbyPlayers = PVPUtils.getNearbyEnemyPlayersExceptPlayer(player, radius);
-        List<UUID> trapBlocked = new ArrayList<>();
+        List<UUID> trapBlockedPossibleList = new ArrayList<>();
         for (Player enemy : nearbyPlayers) {
+            final UUID uuid = enemy.getUniqueId();
             if (CooldownUtils.isCooldownActive(enemy, getCooldownID())) {
                 String cd = CooldownUtils.getFormattedCooldown(enemy, getCooldownID());
                 String msg = Language.TRAP_BLOCKER_ENEMY_ON_COOLDOWN.getMessage().replace("%time%", cd);
                 msg = msg.replace("%enemy%", enemy.getName());
                 player.sendMessage(CC.translate(msg));
             } else {
-                trapBlocked.add(enemy.getUniqueId());
+                trapBlockedPossibleList.add(uuid);
             }
         }
-        if (trapBlocked.isEmpty()) {
+        if (trapBlockedPossibleList.isEmpty()) {
             int uses = CrankedAdminItemsAPI.getUsesFromFromItem(player.getItemInHand());
             player.setItemInHand(super.getItem(uses));
             Language.TRAP_BLOCKER_NO_NEARBY.send(player);
@@ -101,9 +105,14 @@ public class TrapBlocker extends AdminItem implements Interactable {
         }
 
         StringBuilder listFormatted = new StringBuilder(new StringBuilder());
-        for (UUID uuid : trapBlocked) {
+        for (UUID uuid : trapBlockedPossibleList) {
             Player enemy = Bukkit.getPlayer(uuid);
-            abilityManager.trapBlock(enemy.getUniqueId());
+            if (enemy == null) continue;
+            abilityManager.trapBlock(uuid);
+            Bukkit.getScheduler().runTaskLaterAsynchronously(AdminItemsPlugin.getInstance(), ()-> {
+                Language.TRAP_BLOCKER_ENDED.send(Bukkit.getPlayer(uuid));
+                abilityManager.getTrapBlockered().remove(uuid);
+            }, time* 20L);
             CooldownUtils.registerCooldown(enemy, new AbilityCooldown(getCooldownID(), cooldown));
             String msg = Language.TRAP_BLOCKED_BY.getMessage().replace("%time%", Integer.toString(this.time));
             msg = msg.replace("%enemy%", player.getName());
@@ -114,7 +123,7 @@ public class TrapBlocker extends AdminItem implements Interactable {
         }
 
         String msgPlayer = Language.TRAP_BLOCKED.getMessage().replace("%blockedList%", listFormatted.toString());
-        msgPlayer = msgPlayer.replace("%amount%", Integer.toString(trapBlocked.size()));
+        msgPlayer = msgPlayer.replace("%amount%", Integer.toString(trapBlockedPossibleList.size()));
         player.sendMessage(CC.translate(msgPlayer));
         CrankedAdminItemsAPI.decreaseUses(player, this);
 
@@ -134,6 +143,27 @@ public class TrapBlocker extends AdminItem implements Interactable {
         if (abilityManager.isTrapBlockered(event.getPlayer().getUniqueId())) {
             Language.TRAP_BLOCKER_CANNOT_INTERACT.send(event.getPlayer());
             event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onLogout(PlayerQuitEvent event) {
+        if (abilityManager.isTrapBlockered(event.getPlayer().getUniqueId())) {
+            abilityManager.getTrapBlockered().remove(event.getPlayer().getUniqueId());
+        }
+    }
+
+    @EventHandler
+    public void onKick(PlayerKickEvent event) {
+        if (abilityManager.isTrapBlockered(event.getPlayer().getUniqueId())) {
+            abilityManager.getTrapBlockered().remove(event.getPlayer().getUniqueId());
+        }
+    }
+
+    @EventHandler
+    public void onDeath(PlayerDeathEvent event) {
+        if (abilityManager.isTrapBlockered(event.getEntity().getUniqueId())) {
+            abilityManager.getTrapBlockered().remove(event.getEntity().getUniqueId());
         }
     }
 

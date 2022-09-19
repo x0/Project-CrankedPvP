@@ -9,6 +9,7 @@ import net.crankedpvp.adminitems.struct.Throwable;
 import net.crankedpvp.adminitems.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import org.apache.commons.codec.language.bm.Lang;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -125,6 +126,9 @@ public class SwitcherBall extends AdminItem implements Throwable {
         if (this.snowballPlayers.get(snowball.getUniqueId()) != shooter) {
             return;
         }
+
+        if (!WorldGuardUtils.canPvPInRegion(shooter.getLocation()) || !WorldGuardUtils.canPvPInRegion(hit.getLocation())) return;
+
 
         this.snowballPlayers.remove(snowball.getUniqueId());
         final Location loc = shooter.getLocation();
