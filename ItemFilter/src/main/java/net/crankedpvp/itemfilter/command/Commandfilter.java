@@ -41,7 +41,6 @@ public class Commandfilter
         if (filterUser.isEnabled()) {
 
             filterUser.setEnabled(false);
-
             for (localObject1 = ItemFilterPlugin.getInstance().getConfig().getStringList("messages.item-filter-disable").iterator(); localObject1.hasNext(); ) {
                 localObject2 = (localObject1).next();
                 sender.sendMessage(ItemFilterPlugin.color(localObject2));
