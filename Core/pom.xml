@@ -43,6 +43,11 @@
             <version>1.0</version>
         </dependency>
         <dependency>
+            <artifactId>ItemFilter</artifactId>
+            <groupId>net.crankedpvp</groupId>
+            <version>1.0</version>
+        </dependency>
+        <dependency>
             <groupId>com.massivecraft</groupId>
             <artifactId>Factions</artifactId>
         </dependency>
@@ -72,6 +77,7 @@
             <version>1.0</version>
             <scope>compile</scope>
         </dependency>
+
     </dependencies>
 
 </project>

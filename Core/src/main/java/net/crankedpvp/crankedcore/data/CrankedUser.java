@@ -13,6 +13,9 @@ import java.util.UUID;
 @Setter
 public class CrankedUser implements KeyToSave {
     private ChatColor chatColor;
+    private boolean isLootTableMessageEnabled;
+    private boolean factionLandTitleEnabled;
+    private boolean killTitleEnabled;
     private UUID uuid;
 
 
