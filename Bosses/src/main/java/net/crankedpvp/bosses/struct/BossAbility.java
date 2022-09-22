@@ -17,7 +17,7 @@ public abstract class BossAbility {
 
     public abstract String getName();
 
-    protected abstract void abilityEffect(Boss boos, LivingEntity BossEntity, Player player);
+    protected abstract void abilityEffect(Boss boss, LivingEntity BossEntity, Player player);
 
     public abstract int getCooldownLength();
 
@@ -37,7 +37,7 @@ public abstract class BossAbility {
 
     public void procAbility(Boss boss, LivingEntity bossEntity, Player player) {
         if (this.isAbilityOnCooldown(bossEntity)) return;
-        if (Math.random() < this.procChance()) return;
+        if (Math.random() * 100 > this.procChance()) return;
 
         this.updateAbilityCooldown(bossEntity);
         this.abilityEffect(boss, bossEntity, player);

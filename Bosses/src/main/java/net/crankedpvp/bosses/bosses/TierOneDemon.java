@@ -1,6 +1,5 @@
 package net.crankedpvp.bosses.bosses;
 
-import net.crankedpvp.bosses.abilities.LightningStrike;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.loottable.struct.LootTableType;
@@ -82,6 +81,11 @@ public class TierOneDemon extends Boss {
     @Override
     public EntityType getEntityType() {
         return EntityType.SKELETON;
+    }
+
+    @Override
+    public boolean isBaby() {
+        return false;
     }
 
     @Override

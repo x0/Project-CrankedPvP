@@ -18,6 +18,9 @@ import java.util.stream.Collectors;
 @Getter
 public class BossPlugin extends JavaPlugin {
 
+    @Getter
+    private static BossPlugin instance;
+
     private CommandManager commandManager;
     private BossRegister bossRegister;
     private BossManager bossManager;
@@ -25,6 +28,7 @@ public class BossPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        instance = this;
         this.languageHandler = new LanguageHandler(this);
         this.languageHandler.load();
 

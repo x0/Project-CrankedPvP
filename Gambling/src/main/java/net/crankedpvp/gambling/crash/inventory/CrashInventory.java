@@ -132,7 +132,15 @@ public class CrashInventory {
                 "&7and if you haven't &fcashed out &7by then",
                 "&7you get &cnothing.",
                 "",
-                "&fUse &c/crash <amount> &fto enter the game"
+                "&7This crash game has an &fauto cashout",
+                "&7feature, which &cautomatically &7cashes out",
+                "&7at the multiplier value set by the user",
+                "&7/crash setautopayout <auto payout>",
+                "",
+                "&7You can view the crash &fstats &7of",
+                "&7other players using /crash stats <player>",
+                "",
+                "&c&lTIP: &fUse &c/crash <amount> &fto enter the game"
         ).colorize().build();
 
         this.crashInventory.updateItem(1, 5, new GuiItem(info));

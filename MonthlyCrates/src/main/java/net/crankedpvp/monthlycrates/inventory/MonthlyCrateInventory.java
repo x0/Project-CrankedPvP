@@ -75,7 +75,7 @@ public class MonthlyCrateInventory {
                     plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
                         for(int j = 48; j < 51; j++) {
                             if(j != finalI)
-                                this.adminInventory.updateItem(j, new GuiItem(monthlyCrate.getRandomItemWithBlacklist(Arrays.asList(LootType.ADMIN, LootType.TREASURE, LootType.COSMETIC))));
+                                this.adminInventory.updateItem(j, new GuiItem(monthlyCrate.getRandomItemWithWhitelist(Collections.singletonList(LootType.BONUS))));
                         }
                     }, 20L);
                     plugin.getServer().getScheduler().runTaskLater(plugin, () -> {

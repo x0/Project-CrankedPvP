@@ -2,6 +2,8 @@ package net.crankedpvp.bosses.struct;
 
 import lombok.Builder;
 import lombok.Getter;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.Collections;
 import java.util.List;

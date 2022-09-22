@@ -164,27 +164,10 @@ public class CrashTask {
     private void setGameFinished() {
 
         check(new int[] {5, 10, 25, 50, 100, 250, 500, 1000});
-
-
-        if(crashManager.getFinalCrashX() >= 10) {
-            int playersEntered = 0;
-            int playersCashedOut = 0;
-            playersEntered += crashManager.getBets().size();
-            playersEntered += crashManager.getCashedAt().size();
-            playersCashedOut += crashManager.getCashedAt().size();
-
-            Bukkit.broadcastMessage("");
-            Bukkit.broadcastMessage(CC.translate("&cCranked Crash"));
-            String lastCrash = crashManager.getFinalCrashX() > 100 ? " &fLast Crash: &4" : " &fLast Crash: &c";
-            Bukkit.broadcastMessage(CC.translate( lastCrash + decimalFormat.format(crashManager.getFinalCrashX()) + "x"));
-            Bukkit.broadcastMessage(CC.translate(" &fPlayers Entered: " + playersEntered));
-            Bukkit.broadcastMessage(CC.translate(" &fPlayers Cashed Out: " + playersCashedOut));
-            Bukkit.broadcastMessage("");
-        }
-
+        ifFinalCrashOver(10);
 
         plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
-        plugin.getServer().getScheduler().runTaskLater(plugin, this::initializeGame, 20 * 7L); // 7 seconds
+        plugin.getServer().getScheduler().runTaskLater(plugin, this::initializeGame, 20 * 6L); // 6 seconds
         addLast100XToGui();
         setupCrashGame();
 
@@ -192,9 +175,25 @@ public class CrashTask {
         if(crashManager.getRecentCrashes().size() >= 12) crashManager.getRecentCrashes().remove(0);
 
         this.crashManager.setActive(false);
-
         crashedGUI();
 
+    }
+
+    private void ifFinalCrashOver(int over) {
+        if(crashManager.getFinalCrashX() < over) return;
+        int playersEntered = 0;
+        int playersCashedOut = 0;
+        playersEntered += crashManager.getBets().size();
+        playersEntered += crashManager.getCashedAt().size();
+        playersCashedOut += crashManager.getCashedAt().size();
+
+        Bukkit.broadcastMessage("");
+        Bukkit.broadcastMessage(CC.translate("&cCranked Crash"));
+        String lastCrash = crashManager.getFinalCrashX() > 100 ? " &fLast Crash: &4" : " &fLast Crash: &c";
+        Bukkit.broadcastMessage(CC.translate( lastCrash + decimalFormat.format(crashManager.getFinalCrashX()) + "x"));
+        Bukkit.broadcastMessage(CC.translate(" &fPlayers Entered: " + playersEntered));
+        Bukkit.broadcastMessage(CC.translate(" &fPlayers Cashed Out: " + playersCashedOut));
+        Bukkit.broadcastMessage("");
     }
 
     private void crashedGUI() {
@@ -300,7 +299,7 @@ public class CrashTask {
 
                         List<Player> playersWithCrashGUIOpen = CrashAPI.getFixedCrashOpenInventoryList();
 
-                        playersWithCrashGUIOpen.forEach(loopPlayer -> updateInventoryWithNewPlayer(loopPlayer, player, bet));
+                        playersWithCrashGUIOpen.forEach(loopPlayer -> CrashAPI.updateInventoryWithNewPlayer(loopPlayer, player, bet));
                     }, 1L);
                 }
             }
@@ -308,14 +307,6 @@ public class CrashTask {
         crashManager.getWaitingToJoinCrash().clear();
     }
 
-    private void updateInventoryWithNewPlayer(Player updateFor, Player toUpdateWith, double bet) {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.SKULL_ITEM, 1, (short) 3,
-                "&fPlayer: &a" + toUpdateWith.getName(),
-                "&fBet: &a$" + moneyFormat.format(bet)).setSkullOwner(toUpdateWith.getName());
-        Inventory inventory = updateFor.getOpenInventory().getTopInventory();
-        inventory.addItem(itemBuilder.colorize().build());
-
-    }
 
 
 }

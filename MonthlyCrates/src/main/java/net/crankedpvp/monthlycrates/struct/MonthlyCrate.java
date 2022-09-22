@@ -3,15 +3,16 @@ package net.crankedpvp.monthlycrates.struct;
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.RandomUtils;
 import net.crankedpvp.monthlycrates.utils.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Objects;
-import java.util.concurrent.ThreadLocalRandom;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Getter @AllArgsConstructor
@@ -63,24 +64,19 @@ public class MonthlyCrate {
     }
 
     public ItemStack getRandomItemWithBlacklist(List<LootType> blacklistedLootTypes) {
-        List<ItemStack> items = this.rewards.stream()
+        Map<ItemStack, Double> rewards = new HashMap<>();
+        this.rewards.stream()
                 .filter(reward -> !blacklistedLootTypes.contains(reward.getLootType()))
-                .map(Reward::getItemStack)
-                .filter(Objects::nonNull)
-                .collect(Collectors.toList());
-
-        return items.get(ThreadLocalRandom.current().nextInt(items.size()));
-
+                .forEach(reward -> rewards.put(reward.getItemStack(), reward.getChance()));
+        return RandomUtils.getRandomItem(rewards);
     }
 
     public ItemStack getRandomItemWithWhitelist(List<LootType> whitelistedLootTypes) {
-        List<ItemStack> items = this.rewards.stream()
+        Map<ItemStack, Double> rewards = new HashMap<>();
+        this.rewards.stream()
                 .filter(reward -> whitelistedLootTypes.contains(reward.getLootType()))
-                .map(Reward::getItemStack)
-                .filter(Objects::nonNull)
-                .collect(Collectors.toList());
-
-        return items.get(ThreadLocalRandom.current().nextInt(items.size()));
+                .forEach(reward -> rewards.put(reward.getItemStack(), reward.getChance()));
+        return RandomUtils.getRandomItem(rewards);
 
     }
 }

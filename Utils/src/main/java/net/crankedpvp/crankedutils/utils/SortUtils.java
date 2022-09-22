@@ -1,6 +1,9 @@
 package net.crankedpvp.crankedutils.utils;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 public class SortUtils {
     public static <K, V extends Comparable<? super V>> Map<K, V> sort(Map<K, V> map) {
@@ -13,4 +16,5 @@ public class SortUtils {
         }
         return result;
     }
+
 }

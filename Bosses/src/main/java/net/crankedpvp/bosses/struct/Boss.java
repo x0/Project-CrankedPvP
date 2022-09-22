@@ -16,9 +16,7 @@ import net.crankedpvp.loottable.LootTablePlugin;
 import net.crankedpvp.loottable.struct.LootRarity;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.*;
-import org.bukkit.entity.EntityType;
-import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
@@ -66,6 +64,8 @@ public abstract class Boss implements Listener {
     public abstract List<PotionEffect> getEffects();
 
     public abstract EntityType getEntityType();
+
+    public abstract boolean isBaby();
 
     public abstract LootTableType getLootTableType();
 
@@ -125,13 +125,14 @@ public abstract class Boss implements Listener {
 
     public LivingEntity spawnBoss(Location spawnLocation) {
         LivingEntity boss = (LivingEntity) spawnLocation.getWorld().spawnEntity(spawnLocation, this.getEntityType());
+        if(boss instanceof Zombie) ((Zombie)boss).setBaby(this.isBaby());
         boss.setRemoveWhenFarAway(false);
         boss.setMaxHealth(this.getMaxHealth());
         boss.setHealth(this.getMaxHealth());
         boss.setCanPickupItems(false);
         boss.setCustomNameVisible(true);
         this.updateBossDisplayNameAndHealthDisplay(boss);
-        this.getBossGear().applyArmorToBoss(boss);
+        if(this.getBossGear() != null) this.getBossGear().applyArmorToBoss(boss);
 
         if (this.getEffects() != null)
             this.getEffects().forEach(boss::addPotionEffect);

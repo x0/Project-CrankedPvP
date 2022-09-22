@@ -19,10 +19,6 @@ public class GkitPreviewUI {
     public GkitPreviewUI(Gkit gkit, Player player) {
         this.gKitPreviewUI = new PaginatedGui(4, 36, gkit.getName() + " Gkit Preview");
         this.gKitPreviewUI.setDefaultClickAction(event -> event.setCancelled(true));
-        this.gKitPreviewUI.setCloseGuiAction(event -> Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {
-            GkitsUI gkitsUI = new GkitsUI(player);
-            gkitsUI.getGkitsUI().open(event.getPlayer());
-        }, 1L));
         this.gKitPreviewUI.setItem(4, 5, new GuiItem(new ItemBuilder(Material.BARRIER).setName("&cGo Back").colorize().build(), event -> {
             event.getWhoClicked().closeInventory();
             PaginatedGui gui = new GkitsUI(player).getGkitsUI();

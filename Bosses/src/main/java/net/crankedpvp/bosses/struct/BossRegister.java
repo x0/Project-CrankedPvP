@@ -3,7 +3,7 @@ package net.crankedpvp.bosses.struct;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import net.crankedpvp.bosses.BossPlugin;
-import net.crankedpvp.bosses.bosses.TierOneDemon;
+import net.crankedpvp.bosses.bosses.*;
 import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
 import org.bukkit.event.HandlerList;
@@ -29,7 +29,7 @@ public class BossRegister {
 
     public void initialize() {
         registerAll(
-                new TierOneDemon()
+                new TierOneDemon(), new KingSlime(), new BroodMother(), new Gauntlet(), new PlagueBloater(), new TreasureGoblin()
         );
     }
 

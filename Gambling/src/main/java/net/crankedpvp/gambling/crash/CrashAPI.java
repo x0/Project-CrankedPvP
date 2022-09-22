@@ -13,6 +13,7 @@ import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.Inventory;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -114,12 +115,7 @@ public class CrashAPI {
         CrashInventory crashInventory = new CrashInventory(player);
         crashInventory.getUI().open(player);
 
-        List<Player> playersWithCrashGUIOpen = new ArrayList<>();
-        crashManager.getBets().keySet().forEach(bettedPlayer -> {
-            if(CrashAPI.playerHasCrashGUIOpen(bettedPlayer)) playersWithCrashGUIOpen.add(bettedPlayer);
-        });
-
-        playersWithCrashGUIOpen.remove(player);
+        List<Player> playersWithCrashGUIOpen = getFixedCrashOpenInventoryList();
 
         plugin.getServer().getScheduler().runTaskLater(plugin, () -> playersWithCrashGUIOpen.forEach(loopPlayer -> {
             if(CrashAPI.playerHasCrashGUIOpen(loopPlayer)) updateInventoryWithNewPlayer(loopPlayer, player, bet);
@@ -129,11 +125,12 @@ public class CrashAPI {
 
     }
 
-    private static void updateInventoryWithNewPlayer(Player updateFor, Player toUpdateWith, double bet) {
+    public static void updateInventoryWithNewPlayer(Player updateFor, Player toUpdateWith, double bet) {
         ItemBuilder itemBuilder = new ItemBuilder(Material.SKULL_ITEM, 1, (short) 3,
                 "&fPlayer: &a" + toUpdateWith.getName(),
                 "&fBet: &a$" + moneyFormat.format(bet)).setSkullOwner(toUpdateWith.getName());
         updateFor.getOpenInventory().getTopInventory().addItem(itemBuilder.colorize().build());
 
     }
+
 }
