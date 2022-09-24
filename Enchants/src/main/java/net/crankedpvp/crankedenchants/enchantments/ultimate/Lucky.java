@@ -11,7 +11,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 public class Lucky extends ArmorIncomingPVPDamageEventEnchant {
 
     public Lucky() {
-        super("Lucky", EnchantTier.ULTIMATE, false, 10, EnchantType.ARMOR, "You will find yourself more lucky in all situations.");
+        super("Lucky", EnchantTier.ULTIMATE, true, 10, EnchantType.ARMOR, "You will find yourself more lucky in all situations.");
     }
 
     @Override
