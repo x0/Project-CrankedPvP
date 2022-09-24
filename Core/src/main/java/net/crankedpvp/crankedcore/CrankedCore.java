@@ -40,7 +40,7 @@ public class CrankedCore extends JavaPlugin {
         registerCommands();
         registerListeners();
         crankedUserManager.loadAll();
-
+        
         autoBroadcastTask = new AutoBroadcastTask(this);
         autoBroadcastTask.setupMessages();
         autoBroadcastTask.runTaskTimerAsynchronously(this, 20, 90*20);

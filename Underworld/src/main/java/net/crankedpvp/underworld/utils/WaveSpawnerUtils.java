@@ -8,7 +8,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
-import static net.crankedpvp.underworld.struct.WaveSpawnerStrings.*;
+import static net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerStrings.*;
 
 public class WaveSpawnerUtils {
 
