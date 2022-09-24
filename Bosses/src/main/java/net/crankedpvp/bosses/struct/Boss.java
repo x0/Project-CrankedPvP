@@ -32,6 +32,7 @@ public abstract class Boss implements Listener {
     @Getter
     private final transient DamageHandler damageHandler;
     private final transient EnumMap<BossPhase, BossPhaseInfo> fightPhases;
+    private transient BossPhase previousPhase;
 
     protected Boss() {
         this.damageHandler = CrankedUtils.instance.getDamageHandler();
@@ -39,6 +40,7 @@ public abstract class Boss implements Listener {
         this.fightPhases.put(BossPhase.PHASE_ONE, this.getPhaseOne());
         this.fightPhases.put(BossPhase.PHASE_TWO, this.getPhaseTwo());
         this.fightPhases.put(BossPhase.PHASE_THREE, this.getPhaseThree());
+        this.previousPhase = BossPhase.PHASE_ONE;
     }
 
     public abstract String getName();
@@ -83,6 +85,14 @@ public abstract class Boss implements Listener {
 
     public void onIncomingDamage(EntityDamageByEntityEvent event, LivingEntity bossEntity, Player player) {
         BossPhaseInfo bossPhaseInfo = this.fightPhases.get(this.getBossPhase(bossEntity));
+        BossPhase bossPhase = this.getBossPhase(bossEntity);
+
+        if (this.previousPhase != bossPhase) {
+            this.previousPhase = bossPhase;
+            for (PotionEffect potionEffect : bossPhaseInfo.getPotionEffects()) {
+                bossEntity.addPotionEffect(potionEffect);
+            }
+        }
 
         this.getDamageHandler().reduceDamage(bossPhaseInfo.getIncomingDamageDecrease(), event, this.getName());
         this.updateBossDisplayNameAndHealthDisplay(bossEntity);
