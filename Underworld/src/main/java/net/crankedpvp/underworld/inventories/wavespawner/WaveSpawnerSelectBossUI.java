@@ -1,4 +1,4 @@
-package net.crankedpvp.underworld.inventories;
+package net.crankedpvp.underworld.inventories.wavespawner;
 
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
@@ -7,7 +7,7 @@ import lombok.Getter;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossRegister;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.underworld.struct.BossToSpawn;
+import net.crankedpvp.underworld.struct.wavespawner.BossToSpawn;
 import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
 import net.kyori.adventure.text.Component;
 
@@ -37,13 +37,17 @@ public class WaveSpawnerSelectBossUI {
             ItemBuilder itemBuilder = new ItemBuilder(boss.getSpawnEgg());
             boolean selected = this.containsBoss(boss);
 
-            if (selected) itemBuilder.addLore("", "&aSELECTED").setGlowing().colorize();
+            if (selected) itemBuilder.addLore("", "&a&lSELECTED").setGlowing().colorize();
 
             this.waveSpawnerBossInventory.addItem(new GuiItem(itemBuilder.build(), event -> {
                 if (!selected) {
                     WaveSpawnerChooseAmount waveSpawnerChooseAmount = new WaveSpawnerChooseAmount(this.bossesToSpawn, boss);
                     waveSpawnerChooseAmount.getWaveSpawnerBossInventory().open(event.getWhoClicked());
+                    return;
                 }
+
+                this.waveSpawnerBossInventory.updateItem(event.getSlot(), boss.getSpawnEgg());
+                this.bossesToSpawn.removeIf(bossToSpawn -> bossToSpawn.getBoss().getID().equals(boss.getID()));
             }));
         }
     }

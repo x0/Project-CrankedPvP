@@ -1,4 +1,4 @@
-package net.crankedpvp.underworld.struct;
+package net.crankedpvp.underworld.struct.wavespawner;
 
 import com.gmail.filoghost.holographicdisplays.api.Hologram;
 import com.gmail.filoghost.holographicdisplays.api.HologramsAPI;

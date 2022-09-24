@@ -1,4 +1,4 @@
-package net.crankedpvp.underworld.inventories;
+package net.crankedpvp.underworld.inventories.wavespawner;
 
 import dev.triumphteam.gui.components.GuiAction;
 import dev.triumphteam.gui.guis.Gui;
@@ -12,10 +12,10 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.items.WaveSpawnerItem;
-import net.crankedpvp.underworld.struct.BossToSpawn;
-import net.crankedpvp.underworld.struct.WaveSpawner;
-import net.crankedpvp.underworld.struct.WaveSpawnerManager;
-import net.crankedpvp.underworld.struct.WaveSpawnerDifficulty;
+import net.crankedpvp.underworld.struct.wavespawner.BossToSpawn;
+import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
+import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerManager;
+import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerDifficulty;
 import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;

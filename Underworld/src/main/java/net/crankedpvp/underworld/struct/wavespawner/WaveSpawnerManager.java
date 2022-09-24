@@ -1,7 +1,6 @@
-package net.crankedpvp.underworld.struct;
+package net.crankedpvp.underworld.struct.wavespawner;
 
 import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
-import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.struct.NewSaveLoadManager;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import org.bukkit.Location;
