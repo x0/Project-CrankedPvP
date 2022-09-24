@@ -50,7 +50,7 @@ public class CrankedCrateKeysAPI {
     public static Double getTotalPercentageOfItems(Map<ItemStack, Double> items) {
         double totalPercentage = 0.0D;
         for (Map.Entry<ItemStack, Double> entry : items.entrySet())
-            totalPercentage += (Double) entry.getValue();
+            totalPercentage += entry.getValue();
         return totalPercentage;
     }
 
@@ -59,7 +59,7 @@ public class CrankedCrateKeysAPI {
         double find = ThreadLocalRandom.current().nextDouble(0.0D, totalPercentage);
         double total = 0.0D;
         for (Map.Entry<ItemStack, Double> entry : items.entrySet()) {
-            double value = (Double) entry.getValue();
+            double value = entry.getValue();
             if (value + total >= find)
                 return entry.getKey();
             total += value;
@@ -82,7 +82,7 @@ public class CrankedCrateKeysAPI {
         String loc = toStringLocation(location);
         List<String> crates = file.contains("crates") ? file.getStringList("crates") : Lists.newArrayList();
         for (int i = 0; i < crates.size(); i++) {
-            if (((String) crates.get(i)).split(":")[1].equals(loc)) {
+            if (crates.get(i).split(":")[1].equals(loc)) {
                 crates.remove(i);
                 file.set("crates", crates);
                 CrankedCrateKeysPlugin.getInstance().saveConfig();
@@ -131,7 +131,7 @@ public class CrankedCrateKeysAPI {
         float yaw = location.getYaw();
         float pitch = location.getPitch();
         String world = location.getWorld().getName();
-        String result = String.valueOf(world) + " " + x + " " + y + " " + z + " " + yaw + " " + pitch;
+        String result = world + " " + x + " " + y + " " + z + " " + yaw + " " + pitch;
         return result;
     }
 
@@ -150,7 +150,7 @@ public class CrankedCrateKeysAPI {
     }
 
     public static void setItems(CrateType type, Map<ItemStack, Double> items) {
-        String key = String.valueOf(type.name().toLowerCase()) + ".items";
+        String key = type.name().toLowerCase() + ".items";
         List<String> list = Lists.newArrayList();
         for (Map.Entry<ItemStack, Double> entry : items.entrySet()) {
             list.add(ItemStackSerializer.serialize(entry.getKey()) + ":" + entry.getValue());
@@ -161,7 +161,7 @@ public class CrankedCrateKeysAPI {
     }
 
     public static Map<ItemStack, Double> getItems(CrateType type) {
-        String key = String.valueOf(type.name().toLowerCase()) + ".items";
+        String key = type.name().toLowerCase() + ".items";
         if (!CrankedCrateKeysPlugin.getInstance().getConfig().contains(key))
             return Maps.newLinkedHashMap();
         Map<ItemStack, Double> map = Maps.newLinkedHashMap();

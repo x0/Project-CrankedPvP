@@ -2,8 +2,9 @@ package net.crankedpvp.bosses.abilities;
 
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossAbility;
-import net.crankedpvp.loottable.LootTableAPI;
-import net.crankedpvp.loottable.struct.LootTableType;
+import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
+import net.crankedpvp.cratekeys.CrankedCrateKeysPlugin;
+import net.crankedpvp.cratekeys.enums.CrateType;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.LivingEntity;
@@ -12,7 +13,7 @@ import org.bukkit.inventory.ItemStack;
 
 public class TreasureGoblinLootDrop extends BossAbility {
     @Override
-    public String getName() {
+    public final String getName() {
         return "Treasure Goblin Drop";
     }
 
@@ -20,17 +21,18 @@ public class TreasureGoblinLootDrop extends BossAbility {
     protected void abilityEffect(final Boss boss, final LivingEntity bossEntity, final Player player) {
         final World world = bossEntity.getWorld();
         final Location bossLocation = bossEntity.getLocation();
-        final ItemStack itemStack = LootTableAPI.getRandomLootItem(LootTableType.RARE_KEY);
-        world.dropItemNaturally(bossLocation, itemStack);
+        final ItemStack itemStack = CrankedCrateKeysAPI.getRandomItem(CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(CrateType.RARE));
+        world.dropItem(bossLocation, itemStack);
     }
 
     @Override
-    public int getCooldownLength() {
+    public final int getCooldownLength() {
         return 0;
     }
 
     @Override
-    public double procChance() {
-        return 50;
+    public final double procChance() {
+        return 100;
     }
+
 }

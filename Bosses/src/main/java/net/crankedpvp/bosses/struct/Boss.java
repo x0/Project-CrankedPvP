@@ -11,10 +11,9 @@ import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.loottable.LootTableAPI;
-import net.crankedpvp.loottable.LootTablePlugin;
-import net.crankedpvp.loottable.struct.LootRarity;
-import net.crankedpvp.loottable.struct.LootTableType;
+import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
+import net.crankedpvp.cratekeys.CrankedCrateKeysPlugin;
+import net.crankedpvp.cratekeys.enums.CrateType;
 import org.bukkit.*;
 import org.bukkit.entity.*;
 import org.bukkit.event.Listener;
@@ -22,7 +21,6 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 
-import java.text.DecimalFormat;
 import java.util.*;
 import java.util.logging.Level;
 import java.util.stream.Collectors;
@@ -67,7 +65,7 @@ public abstract class Boss implements Listener {
 
     public abstract boolean isBaby();
 
-    public abstract LootTableType getLootTableType();
+    public abstract CrateType getCrateType();
 
     public abstract double getMaxHealth();
 
@@ -100,8 +98,8 @@ public abstract class Boss implements Listener {
         this.getDamageHandler().increaseDamage(bossPhaseInfo.getOutgoingDamageIncrease(), event, this.getName());
     }
 
-    protected List<ItemStack> getLootForRarity(LootRarity lootRarity) {
-        return LootTablePlugin.getInstance().getLootTableManager().getLootTable(this.getLootTableType()).getLootRarityMap().get(lootRarity);
+    protected List<ItemStack> getLootForRarity(CrateType crateType) {
+        return CrankedCrateKeysAPI.getListItems(crateType);
     }
 
     public String getID() {
@@ -125,7 +123,7 @@ public abstract class Boss implements Listener {
 
     public LivingEntity spawnBoss(Location spawnLocation) {
         LivingEntity boss = (LivingEntity) spawnLocation.getWorld().spawnEntity(spawnLocation, this.getEntityType());
-        if(boss instanceof Zombie) ((Zombie)boss).setBaby(this.isBaby());
+        if(Objects.equals(this.getName(), "Treasure Goblin")) ((PigZombie)boss).setBaby(this.isBaby());
         boss.setRemoveWhenFarAway(false);
         boss.setMaxHealth(this.getMaxHealth());
         boss.setHealth(this.getMaxHealth());
@@ -151,7 +149,8 @@ public abstract class Boss implements Listener {
     }
 
     public void giveLootToPlayer(Player player) {
-        PlayerUtils.giveOrDropProtectedItem(player, LootTableAPI.getRandomLootItem(this.getLootTableType()), 5);
+        final ItemStack itemStack = CrankedCrateKeysAPI.getRandomItem(CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(CrateType.RARE));
+        PlayerUtils.giveOrDropProtectedItem(player, itemStack, 5);
         player.getLocation().getWorld().playSound(player.getLocation(), this.getDeathSound(), 1, 1);
     }
 

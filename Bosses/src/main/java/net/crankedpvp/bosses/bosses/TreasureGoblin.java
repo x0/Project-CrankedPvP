@@ -1,7 +1,9 @@
 package net.crankedpvp.bosses.bosses;
 
 import net.crankedpvp.bosses.struct.*;
-import net.crankedpvp.loottable.struct.LootTableType;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.cratekeys.enums.CrateType;
+import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
@@ -30,7 +32,13 @@ public class TreasureGoblin extends Boss {
 
     @Override
     public BossGear getBossGear() {
-        return null;
+        return BossGear.builder()
+                .boots(new ItemBuilder(Material.GOLD_BOOTS))
+                .leggings(null)
+                .chestplate(null)
+                .helmet(null)
+                .weapon(null).build();
+
     }
 
     @Override
@@ -77,7 +85,7 @@ public class TreasureGoblin extends Boss {
 
     @Override
     public EntityType getEntityType() {
-        return EntityType.ZOMBIE;
+        return EntityType.PIG_ZOMBIE;
     }
 
     @Override
@@ -86,13 +94,13 @@ public class TreasureGoblin extends Boss {
     }
 
     @Override
-    public LootTableType getLootTableType() {
-        return LootTableType.RARE_KEY;
+    public CrateType getCrateType() {
+        return CrateType.MYTHIC;
     }
 
     @Override
     public double getMaxHealth() {
-        return 25.0D;
+        return 15.0D;
     }
 
     @Override
@@ -122,7 +130,7 @@ public class TreasureGoblin extends Boss {
     @Override
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
-                .abilities(Collections.singletonList(BossAbilities.TREASURE_GOBLIN_LOOT))
+                .abilities(Arrays.asList(BossAbilities.TREASURE_GOBLIN_LOOT, BossAbilities.LIGHTNING_STRIKE))
                 .build();
     }
 

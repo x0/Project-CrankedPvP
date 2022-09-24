@@ -132,7 +132,7 @@ public class DamageHandler {
     }
 
     private Double getHealthDifference(double healthBeforeModified, double healthAfterModified) {
-        double health = (double) Math.round(healthBeforeModified - healthAfterModified);
+        double health = healthBeforeModified - healthAfterModified;
         health = Math.abs(health);
         return health;
     }

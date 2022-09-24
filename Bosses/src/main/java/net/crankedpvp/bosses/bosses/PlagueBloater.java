@@ -2,7 +2,7 @@ package net.crankedpvp.bosses.bosses;
 
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.loottable.struct.LootTableType;
+import net.crankedpvp.cratekeys.enums.CrateType;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;
@@ -98,8 +98,8 @@ public class PlagueBloater extends Boss {
     }
 
     @Override
-    public LootTableType getLootTableType() {
-        return LootTableType.MYTHIC_KEY;
+    public CrateType getCrateType() {
+        return CrateType.MYTHIC;
     }
 
     @Override

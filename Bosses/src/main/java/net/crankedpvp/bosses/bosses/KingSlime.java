@@ -1,7 +1,7 @@
 package net.crankedpvp.bosses.bosses;
 
 import net.crankedpvp.bosses.struct.*;
-import net.crankedpvp.loottable.struct.LootTableType;
+import net.crankedpvp.cratekeys.enums.CrateType;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
@@ -86,8 +86,8 @@ public class KingSlime extends Boss {
     }
 
     @Override
-    public LootTableType getLootTableType() {
-        return LootTableType.MYTHIC_KEY;
+    public CrateType getCrateType() {
+        return CrateType.MYTHIC;
     }
 
     @Override

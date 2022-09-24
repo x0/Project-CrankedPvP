@@ -23,7 +23,7 @@
         </dependency>
         <dependency>
             <groupId>net.crankedpvp</groupId>
-            <artifactId>LootTable</artifactId>
+            <artifactId>Keys</artifactId>
         </dependency>
         <dependency>
             <groupId>net.crankedpvp</groupId>
@@ -32,6 +32,7 @@
             <scope>system</scope>
             <systemPath>${project.basedir}/../StorageUtils/target/StorageUtils-1.0-shaded.jar</systemPath>
         </dependency>
+
     </dependencies>
 
 </project>

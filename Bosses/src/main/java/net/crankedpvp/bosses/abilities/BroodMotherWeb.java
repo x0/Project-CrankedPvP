@@ -8,10 +8,14 @@ import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class BroodMotherWeb extends BossAbility {
+
+    private List<Location> locations = new ArrayList<>();
+
     @Override
     public String getName() {
         return "Brood Mother Web";
@@ -20,13 +24,15 @@ public class BroodMotherWeb extends BossAbility {
     @Override
     protected void abilityEffect(Boss boss, LivingEntity BossEntity, Player player) {
         List<Location> locations = Arrays.asList(player.getLocation(), player.getEyeLocation());
-        for(Location location : locations) if(trySetupWebBlock(location)) tryRemoveWebBlock(location);
+        for(Location location : locations) if(trySetupWebBlock(location)) locations.add(location);
+        BossPlugin.getInstance().getServer().getScheduler().runTaskLater(BossPlugin.getInstance(), () -> {
+            for(Location location : locations) tryRemoveWebBlock(location);
+        }, 3 * 20L);
     }
 
     private void tryRemoveWebBlock(Location location) {
-        BossPlugin.getInstance().getServer().getScheduler().runTaskLater(BossPlugin.getInstance(), () -> {
-            if(location.getBlock().getType() == Material.WEB) location.getBlock().setType(Material.AIR);
-        }, 3 * 20L);
+        if(location.getBlock().getType() == Material.WEB)
+            location.getBlock().setType(Material.AIR);
     }
 
     private boolean trySetupWebBlock(Location location) {

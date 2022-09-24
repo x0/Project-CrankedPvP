@@ -1,6 +1,9 @@
 package net.crankedpvp.underworld.listeners;
 
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
+import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
+import net.crankedpvp.cratekeys.CrankedCrateKeysPlugin;
+import net.crankedpvp.cratekeys.enums.CrateType;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.UnderworldPlugin;

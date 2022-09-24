@@ -2,7 +2,7 @@ package net.crankedpvp.bosses.bosses;
 
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.loottable.struct.LootTableType;
+import net.crankedpvp.cratekeys.enums.CrateType;
 import org.bukkit.Color;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
@@ -96,8 +96,8 @@ public class Gauntlet extends Boss {
     }
 
     @Override
-    public LootTableType getLootTableType() {
-        return LootTableType.MYTHIC_KEY;
+    public CrateType getCrateType() {
+        return CrateType.MYTHIC;
     }
 
     @Override
@@ -120,14 +120,16 @@ public class Gauntlet extends Boss {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(45)
                 .incomingDamageDecrease(20)
+                .abilities(Arrays.asList(BossAbilities.LIGHTNING_STRIKE))
+
                 .build();
     }
 
     @Override
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(95)
-                .incomingDamageDecrease(40)
+                .outgoingDamageIncrease(300)
+                .incomingDamageDecrease(25)
                 .abilities(Arrays.asList(BossAbilities.LIGHTNING_STRIKE))
                 .build();
     }
@@ -135,8 +137,9 @@ public class Gauntlet extends Boss {
     @Override
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(175)
-                .incomingDamageDecrease(75)
+                .outgoingDamageIncrease(500)
+                .incomingDamageDecrease(50)
+                .abilities(Arrays.asList(BossAbilities.LIGHTNING_STRIKE))
                 .build();
     }
 
