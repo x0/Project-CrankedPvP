@@ -12,6 +12,7 @@ public enum BossAbilities {
     BROOD_MOTHER_WEB(new BroodMotherWeb()),
     BROOD_MOTHER_MINION(new BroodMotherMinion()),
     TREASURE_GOBLIN_LOOT(new TreasureGoblinLootDrop()),
+    GAUNTLET_TRAP(new GauntletTrap()),
     ;
 
     @Getter

@@ -4,6 +4,7 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedmasks.commands.AdminMaskCommand;
+import net.crankedpvp.crankedmasks.commands.MasksCommand;
 import net.crankedpvp.crankedmasks.language.LanguageHandler;
 import net.crankedpvp.crankedmasks.listeners.MaskListener;
 import net.crankedpvp.crankedmasks.struct.Mask;
@@ -46,6 +47,8 @@ public class CrankedMasks extends JavaPlugin {
         this.registerCommandParameters();
         this.registerCommandCompletion();
         this.commandManager.register(new AdminMaskCommand(this));
+        this.commandManager.register(new MasksCommand());
+
 
 
         PluginUtils.registerListeners(this, new MaskListener());

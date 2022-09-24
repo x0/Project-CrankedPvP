@@ -120,7 +120,7 @@ public class PlagueBloater extends Boss {
     @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(100)
+                .outgoingDamageIncrease(250)
                 .incomingDamageDecrease(10)
                 .build();
     }
@@ -128,7 +128,7 @@ public class PlagueBloater extends Boss {
     @Override
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(100)
+                .outgoingDamageIncrease(500)
                 .incomingDamageDecrease(20)
                 .build();
     }
@@ -136,7 +136,7 @@ public class PlagueBloater extends Boss {
     @Override
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(100)
+                .outgoingDamageIncrease(1000)
                 .incomingDamageDecrease(30)
                 .build();
     }

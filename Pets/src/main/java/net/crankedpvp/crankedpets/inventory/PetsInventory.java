@@ -24,10 +24,10 @@ public class PetsInventory {
     Collection<Pet> pets = CrankedPets.getInstance().getPetRegister().getPets();
 
     public PetsInventory(Player player) {
-        this.petsInventory = new Gui(2, "Cranked Pets");
+        this.petsInventory = new Gui(6, "Cranked Pets");
         this.petsInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.petsInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
-        this.petsInventory.updateItem(6, 5, new GuiItem(createExitItem()));
+        this.petsInventory.updateItem(6, 5, new GuiItem(createExitItem(), event -> player.closeInventory()));
         this.petsInventory.updateItem(1, 5, new GuiItem(createInformationItem()));
 
         for(Pet pet : pets) {

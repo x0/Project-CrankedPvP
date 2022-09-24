@@ -80,7 +80,8 @@ public class TreasureGoblin extends Boss {
 
     @Override
     public List<PotionEffect> getEffects() {
-        return Collections.singletonList(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, Integer.MAX_VALUE, 0, true, false));
+        return Arrays.asList(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, Integer.MAX_VALUE, 0, true, false),
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 4, true, false));
     }
 
     @Override

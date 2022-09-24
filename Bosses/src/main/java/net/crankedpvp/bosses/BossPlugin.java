@@ -4,6 +4,7 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.bosses.commands.AdminCommand;
+import net.crankedpvp.bosses.commands.BossesCommand;
 import net.crankedpvp.bosses.language.LanguageHandler;
 import net.crankedpvp.bosses.listeners.BossListeners;
 import net.crankedpvp.bosses.struct.Boss;
@@ -43,6 +44,7 @@ public class BossPlugin extends JavaPlugin {
         this.registerCommandParameters();
         this.registerCommandCompletion();
         this.commandManager.register(new AdminCommand(this));
+        this.commandManager.register(new BossesCommand());
     }
 
     @Override

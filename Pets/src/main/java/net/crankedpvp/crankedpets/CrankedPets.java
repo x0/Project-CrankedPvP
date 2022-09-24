@@ -4,6 +4,7 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedpets.commands.AdminPetCommand;
+import net.crankedpvp.crankedpets.commands.PetsCommand;
 import net.crankedpvp.crankedpets.language.LanguageHandler;
 import net.crankedpvp.crankedpets.listeners.PetListeners;
 import net.crankedpvp.crankedpets.managers.PassivePetManager;
@@ -45,6 +46,7 @@ public class CrankedPets extends JavaPlugin {
         this.registerCommandParameters();
         this.registerCommandCompletion();
         this.commandManager.register(new AdminPetCommand(this));
+        this.commandManager.register(new PetsCommand());
 
         this.passivePetManager = new PassivePetManager();
         PluginUtils.registerListeners(this, new PetListeners());

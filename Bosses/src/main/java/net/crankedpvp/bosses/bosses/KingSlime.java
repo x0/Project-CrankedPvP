@@ -108,7 +108,7 @@ public class KingSlime extends Boss {
     @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(5)
+                .outgoingDamageIncrease(250)
                 .incomingDamageDecrease(5)
                 .build();
     }
@@ -116,7 +116,7 @@ public class KingSlime extends Boss {
     @Override
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(15)
+                .outgoingDamageIncrease(500)
                 .incomingDamageDecrease(10)
                 .build();
     }
@@ -124,7 +124,7 @@ public class KingSlime extends Boss {
     @Override
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(35)
+                .outgoingDamageIncrease(1000)
                 .incomingDamageDecrease(15)
                 .build();
     }

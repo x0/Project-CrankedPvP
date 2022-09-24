@@ -72,7 +72,8 @@ public class BroodMother extends Boss {
 
     @Override
     public List<PotionEffect> getEffects() {
-        return Collections.singletonList(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, Integer.MAX_VALUE, 0, true, false));
+        return Arrays.asList(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, Integer.MAX_VALUE, 0, true, false),
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 2, true, false));
     }
 
     @Override
@@ -108,7 +109,7 @@ public class BroodMother extends Boss {
     @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(5)
+                .outgoingDamageIncrease(250)
                 .incomingDamageDecrease(5)
                 .abilities(Arrays.asList(BossAbilities.BROOD_MOTHER_BLIND))
                 .build();
@@ -117,7 +118,7 @@ public class BroodMother extends Boss {
     @Override
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(15)
+                .outgoingDamageIncrease(500)
                 .incomingDamageDecrease(10)
                 .abilities(Arrays.asList(BossAbilities.BROOD_MOTHER_BLIND))
                 .build();
@@ -126,7 +127,7 @@ public class BroodMother extends Boss {
     @Override
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(35)
+                .outgoingDamageIncrease(1000)
                 .incomingDamageDecrease(15)
                 .abilities(Arrays.asList(BossAbilities.BROOD_MOTHER_BLIND, BossAbilities.BROOD_MOTHER_WEB))
                 .build();

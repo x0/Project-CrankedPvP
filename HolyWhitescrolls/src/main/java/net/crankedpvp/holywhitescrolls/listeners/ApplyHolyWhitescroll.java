@@ -1,0 +1,58 @@
+package net.crankedpvp.holywhitescrolls.listeners;
+
+import de.tr7zw.nbtapi.NBTItem;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
+import net.crankedpvp.holywhitescrolls.HolyWhitescrollAPI;
+import net.crankedpvp.holywhitescrolls.HolyWhitescrollsPlugin;
+import org.bukkit.Material;
+import org.bukkit.Sound;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.inventory.ItemStack;
+
+public class ApplyHolyWhitescroll implements Listener {
+
+    private HolyWhitescrollsPlugin plugin;
+    public ApplyHolyWhitescroll(HolyWhitescrollsPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    @EventHandler
+    public void applyHolyWhitescroll(InventoryClickEvent event) {
+        if(event.getCurrentItem() == null || event.getCurrentItem().getType() == Material.AIR || event.getCursor() == null || event.getCursor().getType() == Material.AIR) return;
+        Player player = (Player) event.getWhoClicked();
+
+        if(!HolyWhitescrollAPI.isHolyWhitescroll(event.getCursor())) return;
+
+        if(!ItemUtils.isWeapon(event.getCurrentItem()) && !ItemUtils.isArmor(event.getCurrentItem())) {
+            player.sendMessage(CC.translate("&c&l(!) &cYou cannot apply a holy white scroll to this item"));
+            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            return;
+        }
+
+        if(HolyWhitescrollAPI.hasHolyWhitescroll(event.getCurrentItem())) {
+            player.sendMessage(CC.translate("&c&l(!) &cThere is already a holy white scroll equipped on this item"));
+            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            return;
+        }
+
+        event.setCancelled(true);
+
+        ItemStack cursor = event.getCursor();
+        int amount = cursor.getAmount();
+        if (amount <= 1) {
+            event.setCursor(null);
+        } else {
+            cursor.setAmount(amount - 1);
+            event.setCursor(cursor);
+        }
+
+        event.setCurrentItem(HolyWhitescrollAPI.addHolyWhitescrollToItem(event.getCurrentItem()));
+        player.sendMessage(CC.translate("&a&l(!) &aYou have successfully applied a holy white scroll to this item"));
+        player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+    }
+}

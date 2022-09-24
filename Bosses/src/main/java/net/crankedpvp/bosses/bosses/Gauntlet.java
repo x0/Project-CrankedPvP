@@ -1,5 +1,6 @@
 package net.crankedpvp.bosses.bosses;
 
+import net.crankedpvp.bosses.abilities.GauntletTrap;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.cratekeys.enums.CrateType;
@@ -82,7 +83,8 @@ public class Gauntlet extends Boss {
 
     @Override
     public List<PotionEffect> getEffects() {
-        return Collections.singletonList(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, Integer.MAX_VALUE, 0, true, false));
+        return Arrays.asList(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, Integer.MAX_VALUE, 0, true, false),
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 3, true, false));
     }
 
     @Override
@@ -102,7 +104,7 @@ public class Gauntlet extends Boss {
 
     @Override
     public double getMaxHealth() {
-        return 1500.0D;
+        return 1000.0D;
     }
 
     @Override
@@ -118,7 +120,7 @@ public class Gauntlet extends Boss {
     @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(45)
+                .outgoingDamageIncrease(650)
                 .incomingDamageDecrease(20)
                 .abilities(Arrays.asList(BossAbilities.LIGHTNING_STRIKE))
 
@@ -128,18 +130,18 @@ public class Gauntlet extends Boss {
     @Override
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(300)
+                .outgoingDamageIncrease(950)
                 .incomingDamageDecrease(25)
-                .abilities(Arrays.asList(BossAbilities.LIGHTNING_STRIKE))
+                .abilities(Arrays.asList(BossAbilities.LIGHTNING_STRIKE, BossAbilities.GAUNTLET_TRAP))
                 .build();
     }
 
     @Override
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(500)
+                .outgoingDamageIncrease(1400)
                 .incomingDamageDecrease(50)
-                .abilities(Arrays.asList(BossAbilities.LIGHTNING_STRIKE))
+                .abilities(Arrays.asList(BossAbilities.LIGHTNING_STRIKE, BossAbilities.GAUNTLET_TRAP))
                 .build();
     }
 

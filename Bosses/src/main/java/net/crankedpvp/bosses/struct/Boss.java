@@ -158,6 +158,8 @@ public abstract class Boss implements Listener {
         return boss;
     }
 
+
+
     public void giveLootToPlayer(Player player) {
         final ItemStack itemStack = CrankedCrateKeysAPI.getRandomItem(CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(CrateType.RARE));
         PlayerUtils.giveOrDropProtectedItem(player, itemStack, 5);
@@ -196,7 +198,7 @@ public abstract class Boss implements Listener {
                     Language.BOSS_DAMAGE_TITLE.sendPlayers(Bukkit.getOnlinePlayers(), s -> s.replace("{boss}", event.getBoss().getName()));
                 for (Player player : bossInfo.getTop3HighestDamage()) {
                     this.giveRewardsToOnePlayer(event, bossInfo, i, player);
-                    System.out.println(player + " damage: " + (int) bossInfo.getDamageDealtByPlayer(player));
+                    System.out.println(player.getName() + " damage: " + (int) bossInfo.getDamageDealtByPlayer(player));
                     i++;
                 }
                 break;
