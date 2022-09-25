@@ -111,7 +111,7 @@ public class BroodMother extends Boss {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(250)
                 .incomingDamageDecrease(5)
-                .abilities(Arrays.asList(BossAbilities.BROOD_MOTHER_BLIND))
+                .abilities(Arrays.asList(BossAbilities.BROOD_MOTHER_BLIND, BossAbilities.PULL))
                 .build();
     }
 
@@ -120,7 +120,7 @@ public class BroodMother extends Boss {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(500)
                 .incomingDamageDecrease(10)
-                .abilities(Arrays.asList(BossAbilities.BROOD_MOTHER_BLIND))
+                .abilities(Arrays.asList(BossAbilities.BROOD_MOTHER_BLIND, BossAbilities.DAMAGE_TICK))
                 .build();
     }
 
@@ -129,7 +129,7 @@ public class BroodMother extends Boss {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(1000)
                 .incomingDamageDecrease(15)
-                .abilities(Arrays.asList(BossAbilities.BROOD_MOTHER_BLIND, BossAbilities.BROOD_MOTHER_WEB))
+                .abilities(Arrays.asList(BossAbilities.BROOD_MOTHER_BLIND, BossAbilities.BROOD_MOTHER_WEB, BossAbilities.DAMAGE_TICK))
                 .build();
     }
 

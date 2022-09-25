@@ -83,7 +83,7 @@ public class PlagueBloater extends Boss {
     public List<PotionEffect> getEffects() {
         return Arrays.asList(
                 new PotionEffect(PotionEffectType.FIRE_RESISTANCE, Integer.MAX_VALUE, 0, true, false),
-                new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 1, true, false)
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 2, true, false)
         );
     }
 

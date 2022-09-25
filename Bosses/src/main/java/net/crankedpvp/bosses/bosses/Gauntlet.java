@@ -132,7 +132,7 @@ public class Gauntlet extends Boss {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(950)
                 .incomingDamageDecrease(25)
-                .abilities(Arrays.asList(BossAbilities.LIGHTNING_STRIKE, BossAbilities.GAUNTLET_TRAP))
+                .abilities(Arrays.asList(BossAbilities.LIGHTNING_STRIKE, BossAbilities.GAUNTLET_TRAP, BossAbilities.DAMAGE_TICK))
                 .build();
     }
 
@@ -141,7 +141,7 @@ public class Gauntlet extends Boss {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(1400)
                 .incomingDamageDecrease(50)
-                .abilities(Arrays.asList(BossAbilities.LIGHTNING_STRIKE, BossAbilities.GAUNTLET_TRAP))
+                .abilities(Arrays.asList(BossAbilities.LIGHTNING_STRIKE, BossAbilities.GAUNTLET_TRAP, BossAbilities.HEAL, BossAbilities.DAMAGE_TICK))
                 .build();
     }
 

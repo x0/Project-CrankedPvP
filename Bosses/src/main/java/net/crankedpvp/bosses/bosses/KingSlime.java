@@ -110,6 +110,7 @@ public class KingSlime extends Boss {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(250)
                 .incomingDamageDecrease(5)
+                .abilities(Collections.singletonList(BossAbilities.KNOCKBACK))
                 .build();
     }
 
@@ -118,6 +119,7 @@ public class KingSlime extends Boss {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(500)
                 .incomingDamageDecrease(10)
+                .abilities(Arrays.asList(BossAbilities.DAMAGE_TICK))
                 .build();
     }
 
@@ -126,6 +128,7 @@ public class KingSlime extends Boss {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(1000)
                 .incomingDamageDecrease(15)
+                .abilities(Arrays.asList(BossAbilities.HEAL, BossAbilities.DAMAGE_TICK))
                 .build();
     }
 
