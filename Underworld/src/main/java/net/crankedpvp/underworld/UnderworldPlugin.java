@@ -9,10 +9,13 @@ import net.crankedpvp.storageutils.gson.Gson;
 import net.crankedpvp.storageutils.utils.LocationDeserializer;
 import net.crankedpvp.storageutils.utils.LocationSerializer;
 import net.crankedpvp.underworld.commands.AdminCommand;
+import net.crankedpvp.underworld.listeners.UnderworldPlayerListeners;
 import net.crankedpvp.underworld.listeners.WaveSpawnerListeners;
-import net.crankedpvp.underworld.struct.WaveSpawnerManager;
+import net.crankedpvp.underworld.struct.levels.UnderworldPlayerManager;
+import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerManager;
 import net.crankedpvp.underworld.struct.typeadapters.BossDeserializer;
 import net.crankedpvp.underworld.struct.typeadapters.BossSerializer;
+import net.crankedpvp.underworld.tasks.UnderworldPlayersSaveTask;
 import net.crankedpvp.underworld.tasks.WaveSpawnerHologramUpdateTask;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -25,6 +28,7 @@ public class UnderworldPlugin extends JavaPlugin {
     private static UnderworldPlugin instance;
 
     private WaveSpawnerManager waveSpawnerManager;
+    private UnderworldPlayerManager underworldPlayerManager;
     private CommandManager commandManager;
 
     private Gson gson;
@@ -48,12 +52,16 @@ public class UnderworldPlugin extends JavaPlugin {
         this.waveSpawnerManager.loadAllHolograms();
         this.waveSpawnerManager.loadDefaultWaveSpawnerValues();
 
+        this.underworldPlayerManager = new UnderworldPlayerManager();
+        this.underworldPlayerManager.loadAll();
+
         this.commandManager = new CommandManager(this);
         this.commandManager.register(new AdminCommand(this));
 
-        PluginUtils.registerListeners(this, new WaveSpawnerListeners(this));
+        PluginUtils.registerListeners(this, new WaveSpawnerListeners(this), new UnderworldPlayerListeners(this));
 
         Bukkit.getScheduler().runTaskTimer(this, new WaveSpawnerHologramUpdateTask(this), 20L, 20L);
+        Bukkit.getScheduler().runTaskTimerAsynchronously(this, new UnderworldPlayersSaveTask(this), 300L, 300L);
     }
 
     @Override
@@ -61,5 +69,7 @@ public class UnderworldPlugin extends JavaPlugin {
         this.waveSpawnerManager.removeAllHolograms();
         this.waveSpawnerManager.saveAll();
         this.waveSpawnerManager.purge();
+
+        this.underworldPlayerManager.saveAll();
     }
 }

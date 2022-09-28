@@ -42,7 +42,10 @@ public class EnchantsUI {
         this.enchantsGUI.getFiller().fillBottom(new GuiItem(new ItemBuilder(Material.STAINED_GLASS_PANE).setName("&7").colorize().setDurability((short) 7).build()));
 
         for (Enchantment enchantment : enchants) {
-            this.enchantsGUI.addItem(new GuiItem(new BookBuilder(enchantment, enchantment.getMax()).setDestroyRate(100).setSuccessRate(100).build()));
+            ItemStack itemStack = new BookBuilder(enchantment, enchantment.getMax()).setDestroyRate(100).setSuccessRate(100).build();
+            this.enchantsGUI.addItem(new GuiItem(itemStack, event -> {
+                if(event.getWhoClicked().hasPermission("cranked.admin")) event.getWhoClicked().getInventory().addItem(itemStack);
+            }));
         }
     }
 

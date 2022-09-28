@@ -1,22 +1,18 @@
 package net.crankedpvp.crankedenchants.inventories;
 
+import dev.triumphteam.gui.guis.Gui;
+import dev.triumphteam.gui.guis.GuiItem;
+import dev.triumphteam.gui.guis.PaginatedGui;
+import lombok.Getter;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.gkits.Gkit;
 import net.crankedpvp.crankedenchants.gkits.users.User;
 import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import dev.triumphteam.gui.guis.Gui;
-import dev.triumphteam.gui.guis.GuiItem;
-import dev.triumphteam.gui.guis.PaginatedGui;
-import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class GkitsUI {
 
@@ -36,7 +32,6 @@ public class GkitsUI {
         for (Gkit gkit : CrankedEnchants.getInstance().getGkitManager().getGkits()) {
             if (!gkit.isShowInUI()) continue;
             User user = CrankedEnchants.getInstance().getUserManager().getUserOrCreate(player.getUniqueId());
-
 
             this.gkitsUI.addItem(new GuiItem(gkit.getGuiItem(player), event -> {
 

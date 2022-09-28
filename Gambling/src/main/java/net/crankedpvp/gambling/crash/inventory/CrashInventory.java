@@ -36,11 +36,9 @@ public class CrashInventory {
     }
 
     public CrashInventory(Player player) {
-        crashManager.getPlayersWithCrashInventoryGUIOpen().add(player);
         this.crashInventory = new Gui(6, "Cranked Crash");
         this.crashInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.crashInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
-        this.crashInventory.setCloseGuiAction(inventoryCloseEvent -> crashManager.getPlayersWithCrashInventoryGUIOpen().remove(player));
 
         addLast10CrashesToGui();
         addStatsToGui(player);
@@ -73,6 +71,15 @@ public class CrashInventory {
                     "&fBet: &a$" + moneyFormat.format(bet)).setSkullOwner(player.getName());
             this.crashInventory.addItem(new GuiItem(itemBuilder.colorize().build()));
         });
+
+        if(!crashManager.isActive()) {
+            this.crashManager.getWaitingToJoinCrash().forEach((player, bet) -> {
+                ItemBuilder itemBuilder = new ItemBuilder(Material.SKULL_ITEM, 1, (short) 3,
+                        "&fPlayer: &a" + player.getName(),
+                        "&fBet: &a$" + moneyFormat.format(bet)).setSkullOwner(player.getName());
+                this.crashInventory.addItem(new GuiItem(itemBuilder.colorize().build()));
+            });
+        }
 
         this.crashManager.getCashedAt().forEach((player, pair) -> {
             List<String> lore = new ArrayList<>();
@@ -132,7 +139,15 @@ public class CrashInventory {
                 "&7and if you haven't &fcashed out &7by then",
                 "&7you get &cnothing.",
                 "",
-                "&fUse &c/crash <amount> &fto enter the game"
+                "&7This crash game has an &fauto cashout",
+                "&7feature, which &cautomatically &7cashes out",
+                "&7at the multiplier value set by the user",
+                "&7/crash setautopayout <auto payout>",
+                "",
+                "&7You can view the crash &fstats &7of",
+                "&7other players using /crash stats <player>",
+                "",
+                "&c&lTIP: &fUse &c/crash <amount> &fto enter the game"
         ).colorize().build();
 
         this.crashInventory.updateItem(1, 5, new GuiItem(info));
@@ -158,7 +173,6 @@ public class CrashInventory {
                 "&7Click to view stats").colorize().build();
         this.crashInventory.setItem(3, 1, new GuiItem(stats, event -> {
             player.closeInventory();
-            crashManager.getPlayersWithCrashInventoryGUIOpen().remove(player);
             StatsInventory statsInventory = new StatsInventory(player, player);
             statsInventory.getUI().open(player);
         }));

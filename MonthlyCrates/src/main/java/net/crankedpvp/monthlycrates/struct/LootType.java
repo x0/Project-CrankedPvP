@@ -5,6 +5,8 @@ public enum LootType {
     ADMIN,
     COSMETIC,
     TREASURE,
-    BONUS
+    BONUS,
+    RARE,
+    LEGENDARY
 
 }

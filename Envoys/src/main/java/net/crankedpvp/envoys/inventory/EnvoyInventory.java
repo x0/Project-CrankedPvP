@@ -23,7 +23,7 @@ public class EnvoyInventory {
         this.envoyInventory = new Gui(GuiType.HOPPER, "Cranked Envoys");
         this.envoyInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.envoyInventory.setItem(2, new GuiItem(createInformationItem()));
-        this.envoyInventory.setItem(Arrays.asList(0, 4), new GuiItem(createExitItem()));
+        this.envoyInventory.setItem(Arrays.asList(0, 4), new GuiItem(createExitItem(), event -> event.getWhoClicked().closeInventory()));
         this.envoyInventory.setItem(Arrays.asList(1, 3), new GuiItem(createFillerItem()));
 
     }
@@ -45,7 +45,7 @@ public class EnvoyInventory {
     }
 
     private ItemStack createExitItem() {
-        ItemStack item = new ItemStack(Material.BED);
+        ItemStack item = new ItemStack(Material.FENCE_GATE);
         ItemMeta meta = item.getItemMeta();
         meta.setDisplayName(CC.translate("&cExit envoy inventory"));
         item.setItemMeta(meta);

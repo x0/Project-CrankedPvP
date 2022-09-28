@@ -15,21 +15,22 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class LootTableAPI {
 
-    private static LootTableManager lootTableManager = LootTablePlugin.getInstance().getLootTableManager();
+    private static final LootTableManager lootTableManager = LootTablePlugin.getInstance().getLootTableManager();
 
     public static ItemStack getRandomLootItem(LootTableType lootTableType) {
-        int chance = ThreadLocalRandom.current().nextInt(100);
+        double chance = ThreadLocalRandom.current().nextDouble(10.0D);
         LootTable lootTable = LootTablePlugin.getInstance().getLootTableManager().getLootTable(lootTableType);
         for(LootRarity lootRarity : LootRarity.getReversed()) {
             if(chance <= lootRarity.getChance()) {
                 Random rand = new Random();
                 if (lootTable.getLootRarityMap().get(lootRarity).isEmpty()) continue;
-                return lootTable.getLootRarityMap().get(lootRarity).get(rand.nextInt(lootTable.getLootRarityMap().get(lootRarity).size()));
+                List<ItemStack> items = lootTable.getLootRarityMap().get(lootRarity);
+                return items.get(rand.nextInt(items.size() - 1));
             }
         }
         Random rand = new Random();
-
-        return lootTable.getLootRarityMap().get(LootRarity.COMMON).get(rand.nextInt(lootTable.getLootRarityMap().get(LootRarity.COMMON).size()));
+        List<ItemStack> commonItems = lootTable.getLootRarityMap().get(LootRarity.COMMON);
+        return commonItems.get(rand.nextInt(commonItems.size() - 1));
     }
 
     public static List<ItemStack> getAllLootFromLootTable(LootTableType type) {

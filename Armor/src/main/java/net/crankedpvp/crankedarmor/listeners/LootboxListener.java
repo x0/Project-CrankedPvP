@@ -44,6 +44,12 @@ public class LootboxListener implements Listener {
                 nbtItem.getString("crankedCustomItem").equals("armorSetLootbox") &&
                 nbtItem.hasKey("armorSetLootboxType")) {
 
+            if(!hasAvaliableSlot(event.getPlayer())) {
+                event.getPlayer().sendMessage(CC.translate("&cYour inventory does not have enough open slots to open this"));
+                event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.LAVA_POP, 1.0F, 1.0F);
+                return;
+            }
+
             event.setCancelled(true);
             int amount = itemStack.getAmount();
             if (amount <= 1) {
@@ -53,16 +59,11 @@ public class LootboxListener implements Listener {
                 event.getPlayer().setItemInHand(itemStack);
             }
 
-            if(!hasAvaliableSlot(event.getPlayer())) {
-                event.getPlayer().sendMessage(CC.translate("&cYour inventory does not have enough open slots to open this"));
-                event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.LAVA_POP, 1.0F, 1.0F);
-                return;
-            }
 
             String armorSetType = nbtItem.getString("armorSetLootboxType");
             ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID(armorSetType);
             ItemStack randomPiece = armorSet.applyData(armorSet.getArmorSet().get(ThreadLocalRandom.current().nextInt(4)));
-            randomPiece = nbtItem.getBoolean("enchanted") ? applyEnchants(randomPiece, nbtItem.getBoolean("random")) : randomPiece;
+            randomPiece = nbtItem.getBoolean("enchanted") ? nbtItem.getBoolean("random") ? applyRandomEnchants(randomPiece) : applyEnchants(randomPiece) : randomPiece;
             player.getInventory().addItem(randomPiece);
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
 
@@ -82,20 +83,45 @@ public class LootboxListener implements Listener {
     }
 
 
-    private ItemStack applyEnchants(ItemStack itemStack, boolean random) {
+    private ItemStack applyEnchants(ItemStack itemStack) {
         EnchantRegister enchantRegister = CrankedEnchants.getInstance().getEnchantRegister();
         EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
-
+        enchantedItemBuilder.setSlots(10);
+        enchantedItemBuilder.updateSlotsLore(10);
         for(String enchantName : GodsetUtils.enchantments.get(itemStack.getType().name().split("_")[1].toLowerCase())) {
             Enchantment enchantment = enchantRegister.getEnchantmentFromID(enchantName);
-            int level = random ? enchantment.getRandomLevel() : enchantment.getMax();
+            int level = enchantment.getMax();
             enchantedItemBuilder.addEnchantment(enchantment, level);
         }
 
         enchantedItemBuilder.sortEnchantLore();
-        enchantedItemBuilder.setProtected(true);
 
         return enchantedItemBuilder.build();
+    }
+
+    private ItemStack applyRandomEnchants(ItemStack itemStack) {
+        EnchantRegister enchantRegister = CrankedEnchants.getInstance().getEnchantRegister();
+        EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
+
+        for(String enchantName : GodsetUtils.enchantments.get(itemStack.getType().name().split("_")[1].toLowerCase())) {
+            if(chanceOf(0.33)) continue;
+            Enchantment enchantment = enchantRegister.getEnchantmentFromID(enchantName);
+            int level = enchantment.getRandomLevel();
+            enchantedItemBuilder.addEnchantment(enchantment, level);
+        }
+
+        enchantedItemBuilder.sortEnchantLore();
+        if(chanceOf(0.3)) enchantedItemBuilder.setProtected(true);
+        if(chanceOf(0.2)) {
+            enchantedItemBuilder.updateSlotsLore(10);
+            enchantedItemBuilder.setSlots(10);
+        }
+
+        return enchantedItemBuilder.build();
+    }
+
+    private boolean chanceOf(double chance) {
+        return Math.random() < chance;
     }
 
 }

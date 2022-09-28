@@ -108,9 +108,25 @@ public class AdminArmorSetCommand extends CommandBase {
     }
 
     @SubCommand("lootbox")
-    @WrongUsage("&cUsage: /ca lootbox <armorset> <player> <enchanted> [random]")
+    @WrongUsage("&cUsage: /ca lootbox <armorset> [player]")
     @Permission("cranked.admin")
-    public void lootboxCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#players") Player player, @Completion("#boolean") Boolean enchanted, @Completion("#boolean") @Optional Boolean random) {
+    public void lootboxCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Optional @Completion("#players") Player player) {
+
+        if(player == null) player = (Player) sender;
+
+        if (armorSet == null) {
+            Language.INVALID_ARMOR_SET.send(sender);
+            return;
+        }
+
+        armorSet.givePlayerArmorSetLootbox(player, false, false);
+    }
+
+    @SubCommand("elootbox")
+    @Alias("enchantedlootbox")
+    @WrongUsage("&cUsage: /ca elootbox <armorset> <player> [random]")
+    @Permission("cranked.admin")
+    public void lootboxCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#players") Player player, @Completion("#boolean") @Optional Boolean random) {
 
         if(random == null) random = false;
 
@@ -120,12 +136,12 @@ public class AdminArmorSetCommand extends CommandBase {
         }
 
         if (player != null) {
-            armorSet.givePlayerArmorSetLootbox(player, enchanted, random);
+            armorSet.givePlayerArmorSetLootbox(player, true, random);
             return;
         }
 
         if (sender instanceof Player) {
-            armorSet.givePlayerArmorSetLootbox((Player) sender, enchanted, random);
+            armorSet.givePlayerArmorSetLootbox((Player) sender, true, random);
         }
     }
 

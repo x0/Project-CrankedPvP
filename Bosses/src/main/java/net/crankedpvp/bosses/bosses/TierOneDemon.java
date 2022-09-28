@@ -1,9 +1,8 @@
 package net.crankedpvp.bosses.bosses;
 
-import net.crankedpvp.bosses.abilities.LightningStrike;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.loottable.struct.LootTableType;
+import net.crankedpvp.cratekeys.enums.CrateType;
 import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -85,8 +84,18 @@ public class TierOneDemon extends Boss {
     }
 
     @Override
-    public LootTableType getLootTableType() {
-        return LootTableType.BOSS_TIER_ONE_DEMON;
+    public boolean isBaby() {
+        return false;
+    }
+
+    @Override
+    public CrateType getCrateType() {
+        return CrateType.RARE;
+    }
+
+    @Override
+    public int getRewardAmount() {
+        return 1;
     }
 
     @Override

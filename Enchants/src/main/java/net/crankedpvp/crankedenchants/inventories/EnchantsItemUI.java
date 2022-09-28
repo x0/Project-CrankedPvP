@@ -20,11 +20,6 @@ public class EnchantsItemUI {
     public EnchantsItemUI() {
         this.enchantsItemUI = new PaginatedGui(3, 27, "Enchants based on item");
         this.enchantsItemUI.setDefaultClickAction(event -> event.setCancelled(true));
-        this.enchantsItemUI.setCloseGuiAction(event -> Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {
-
-            MainEnchantsUI mainEnchantsUI = new MainEnchantsUI();
-            mainEnchantsUI.getEnchantsGUI().open(event.getPlayer());
-        }, 1L));
         for (EnchantType enchantType : EnchantType.values()) {
             if (enchantType.isDisplayInGUI()) {
                 enchantsItemUI.addItem(new GuiItem(getDisplayItem(enchantType), event -> {

@@ -1,14 +1,17 @@
-package net.crankedpvp.underworld.inventories;
+package net.crankedpvp.underworld.inventories.wavespawner;
 
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
 import net.crankedpvp.bosses.struct.Boss;
-import net.crankedpvp.underworld.struct.BossToSpawn;
-import net.crankedpvp.underworld.struct.WaveSpawner;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import net.crankedpvp.underworld.struct.wavespawner.BossToSpawn;
 import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 
@@ -38,15 +41,26 @@ public class WaveSpawnerChooseAmount {
                 .create();
 
         this.waveSpawnerBossInventory.getFiller().fillBorder(new GuiItem(WaveSpawnerUtils.createFillerItem()));
-        this.waveSpawnerBossInventory.setItem(3, 3, new GuiItem(Material.ARROW, event -> {
-            this.min++;
+
+        this.waveSpawnerBossInventory.setItem(3, 4, new GuiItem(this.getArrow("min", this.min), event -> {
+            if (event.getClick() == ClickType.LEFT)
+                this.min++;
+            else if (event.getClick() == ClickType.RIGHT)
+                this.min--;
+
+            this.waveSpawnerBossInventory.updateItem(3, 4, this.getArrow("min", this.min));
         }));
 
-        this.waveSpawnerBossInventory.setItem(3, 5, new GuiItem(Material.ARROW, event -> {
-            this.max++;
+        this.waveSpawnerBossInventory.setItem(3, 6, new GuiItem(this.getArrow("max", this.max), event -> {
+            if (event.getClick() == ClickType.LEFT)
+                this.max++;
+            else if (event.getClick() == ClickType.RIGHT)
+                this.max--;
+
+            this.waveSpawnerBossInventory.updateItem(3, 6, this.getArrow("max", this.max));
         }));
 
-        this.waveSpawnerBossInventory.setItem(5, 4, new GuiItem(Material.STONE_BUTTON, event -> {
+        this.waveSpawnerBossInventory.setItem(5, 5, new GuiItem(new ItemBuilder(Material.INK_SACK).setDurability((short) 10).setName("&a&lCONFIRM").colorize().build(), event -> {
             this.addBossToSpawn(BossToSpawn
                     .builder()
                     .boss(boss.getID())
@@ -68,5 +82,15 @@ public class WaveSpawnerChooseAmount {
 
     public void removeBossToSpawn(Boss boss) {
         this.bossesToSpawn.removeIf(bossToSpawn -> boss.getID().equals(bossToSpawn.getBoss().getID()));
+    }
+
+    public ItemStack getArrow(String name, int value) {
+        return new ItemBuilder(
+                SkullUtils.getSkull("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTYwYTVhYjBlYjNlYWY0ZTI3NmI4Zjc2M2VlNDdkMjQxYzRhZjAwOTFjYzFiMDQ1ZDk5NGNkNTExNDE3YWY3YyJ9fX0="))
+                .setName("&a&lEdit " + name + " Value")
+                .setLore("", "&7Left Click to add 1", "&7Right Click to remove 1", "", "&7Value: &a" + value)
+                .colorize()
+                .build()
+                ;
     }
 }

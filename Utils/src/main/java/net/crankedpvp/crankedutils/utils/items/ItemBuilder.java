@@ -130,6 +130,15 @@ public class ItemBuilder {
         return addItemFlag(ItemFlag.HIDE_ENCHANTS);
     }
 
+    public ItemBuilder removeGlow() {
+        if (!itemMeta.hasEnchants() && !itemMeta.hasItemFlag(ItemFlag.HIDE_ENCHANTS)) {
+            return this;
+        }
+        itemMeta.getEnchants().forEach((enchantment, integer) -> itemMeta.removeEnchant(enchantment));
+        itemMeta.removeItemFlags(ItemFlag.HIDE_ENCHANTS);
+        return this;
+    }
+
     public ItemBuilder colorize() {
         colorizeName();
         return colorizeLore();

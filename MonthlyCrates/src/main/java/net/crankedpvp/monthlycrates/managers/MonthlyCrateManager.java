@@ -89,8 +89,20 @@ public class MonthlyCrateManager {
             }
         }
         YamlConfiguration yamlConfiguration = new YamlConfiguration();
-        yamlConfiguration.set("Item.Display.Name", "NAME");
-        yamlConfiguration.set("Item.Display.Lore", new ArrayList<>());
+        yamlConfiguration.set("Item.Display.Name", "&f&ki&r&5✧&f&ki&r &f&lCRANKED CRATE: &6&lExample &f&ki&r&5✧&f&ki&r");
+        yamlConfiguration.set("Item.Display.Lore", Arrays.asList("&7&oUnlocked by %player% from &f&nbuy.crankedpvp.org",
+                "",
+                "&f&lADMIN ITEMS",
+                "%admin-rewards% %color-&f&l%",
+                "",
+                "&e&lCOSMETIC ITEMS",
+                "%cosmetic-rewards% %color-&e&l%",
+                "",
+                "&6&lTREASURE ITEMS",
+                "%treasure-rewards% %color-&6&l%",
+                "",
+                "&d&lBONUS ITEMS",
+                "%bonus-rewards% %color-&d&l%"));
         yamlConfiguration.set("Item.Material", Material.ENDER_CHEST.name());
         yamlConfiguration.set("Item.Glowing", true);
         try {

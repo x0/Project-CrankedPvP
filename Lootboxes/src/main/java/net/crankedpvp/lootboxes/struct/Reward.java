@@ -9,7 +9,7 @@ import org.bukkit.inventory.ItemStack;
 public class Reward {
 
     private final ItemStack itemStack;
-    private final int chance;
+    private final double chance;
     private final boolean jackpot;
 
     public boolean isJackpot() {

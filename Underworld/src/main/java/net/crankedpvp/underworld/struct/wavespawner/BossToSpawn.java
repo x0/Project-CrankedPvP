@@ -1,4 +1,4 @@
-package net.crankedpvp.underworld.struct;
+package net.crankedpvp.underworld.struct.wavespawner;
 
 import lombok.Builder;
 import lombok.Getter;

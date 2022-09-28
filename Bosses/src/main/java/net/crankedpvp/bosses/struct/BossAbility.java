@@ -17,7 +17,7 @@ public abstract class BossAbility {
 
     public abstract String getName();
 
-    protected abstract void abilityEffect(Boss boos, LivingEntity BossEntity, Player player);
+    protected abstract void abilityEffect(Boss boss, LivingEntity BossEntity, Player player);
 
     public abstract int getCooldownLength();
 
@@ -28,7 +28,7 @@ public abstract class BossAbility {
     }
 
     public boolean isAbilityOnCooldown(LivingEntity entity) {
-        return this.getCooldownLength() + this.bossAbilityCooldowns.getOrDefault(entity.getEntityId(), 0L) > System.currentTimeMillis();
+        return (this.getCooldownLength() * 1000L) + this.bossAbilityCooldowns.getOrDefault(entity.getEntityId(), 0L) > System.currentTimeMillis();
     }
 
     public void removeFromCooldownCache(LivingEntity entity) {
@@ -37,7 +37,7 @@ public abstract class BossAbility {
 
     public void procAbility(Boss boss, LivingEntity bossEntity, Player player) {
         if (this.isAbilityOnCooldown(bossEntity)) return;
-        if (Math.random() < this.procChance()) return;
+        if (Math.random() * 100 > this.procChance()) return;
 
         this.updateAbilityCooldown(bossEntity);
         this.abilityEffect(boss, bossEntity, player);

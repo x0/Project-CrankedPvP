@@ -29,9 +29,6 @@ public class CrashManager {
     @Getter @Setter
     private double finalCrashX;
 
-    @Getter @Setter
-    private List<Player> playersWithCrashInventoryGUIOpen = new ArrayList<>();
-
     @Getter
     private final Map<Player, Double> bets = new HashMap<>();
 

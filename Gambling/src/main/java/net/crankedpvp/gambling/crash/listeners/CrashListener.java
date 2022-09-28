@@ -52,7 +52,7 @@ public class CrashListener implements Listener {
             double cashedOutAmount = moneyBetted * amount;
             crashManager.getBets().remove(player);
             EconomyUtils.depositBalance(player, cashedOutAmount);
-            player.sendMessage(CC.translate("&6Crash &8| &eYou have cashed out for &a$" + moneyFormat.format(cashedOutAmount)));
+            player.sendMessage(CC.translate(CrashAPI.prefix + "&eYou have cashed out for &a$" + moneyFormat.format(cashedOutAmount)));
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 3.0F, 3.0F);
             crashManager.getCashedAt().put(player, new Pair<>(amount, moneyBetted));
 

@@ -48,12 +48,11 @@ public class PreviewLootboxInventory {
             ItemStack item = reward.getItemStack();
             this.previewInventory.addItem(new GuiItem(item, event -> {
                 if (player.hasPermission("lootboxes.admin")) {
-                    if (event.isRightClick()) {
+                    if (event.isShiftClick() && event.isRightClick()) {
                         plugin.getLootboxManager().removeItemFromLootbox(player, item, name);
-                        ItemStack itemStack = this.previewInventory.getInventory().getItem(event.getSlot());
+                        ItemStack itemStack = item.clone();
                         itemStack.setType(Material.BARRIER);
-                        this.previewInventory.setItem(event.getSlot(), new GuiItem(itemStack));
-                        player.sendMessage(CC.translate(Language.PREFIX.getMessage() + "&cDeleted " + item.getItemMeta().getDisplayName() + "&r &cfrom " + name));
+                        this.previewInventory.updateItem(event.getSlot(), new GuiItem(itemStack));
                         player.playSound(player.getLocation(), Sound.ANVIL_BREAK, 2.0F, 2.0F);
                     }
                     if (event.isLeftClick()) {

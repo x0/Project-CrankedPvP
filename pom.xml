@@ -44,6 +44,7 @@
         <module>Enchants</module>
         <module>Vouchers</module>
         <module>Envoys</module>
+        <module>HolyWhitescrolls</module>
     </modules>
 
     <properties>
@@ -161,6 +162,11 @@
             </dependency>
             <dependency>
                 <groupId>net.crankedpvp</groupId>
+                <artifactId>Keys</artifactId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
+                <groupId>net.crankedpvp</groupId>
                 <artifactId>Masks</artifactId>
                 <version>1.0</version>
             </dependency>
@@ -176,6 +182,11 @@
             </dependency>
             <dependency>
                 <artifactId>Shop</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
+                <artifactId>HolyWhitescrolls</artifactId>
                 <groupId>net.crankedpvp</groupId>
                 <version>1.0</version>
             </dependency>

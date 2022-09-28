@@ -12,8 +12,13 @@ public class LightningStrike extends BossAbility {
     }
 
     @Override
-    protected void abilityEffect(Boss boos, LivingEntity BossEntity, Player player) {
-        player.getLocation().getWorld().strikeLightningEffect(player.getLocation());
+    protected void abilityEffect(Boss boss, LivingEntity bossEntity, Player player) {
+        bossEntity.getNearbyEntities(6D, 6D, 6D).stream()
+                .filter(entity -> entity instanceof Player)
+                .map(entity -> (Player)entity)
+                .forEach(loopPlayer -> {
+                    loopPlayer.getLocation().getWorld().strikeLightningEffect(loopPlayer.getLocation());
+                });
     }
 
     @Override
@@ -23,6 +28,7 @@ public class LightningStrike extends BossAbility {
 
     @Override
     public double procChance() {
-        return 0.5;
+        return 12;
     }
+
 }

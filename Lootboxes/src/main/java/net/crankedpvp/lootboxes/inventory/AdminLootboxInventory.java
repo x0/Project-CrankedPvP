@@ -49,9 +49,7 @@ public class AdminLootboxInventory {
         }));
 
         lootboxObjectMap.entrySet().stream()
-                .filter(Objects::isNull)
-                .filter(obj -> false)
-                .filter(lootbox -> lootbox.getValue().createLootbox(1).getType() == Material.AIR)
+                .filter(Objects::nonNull)
                 .sorted()
                 .forEach(lootbox -> {
                     ItemStack itemStack = lootbox.getValue().createLootbox(1);
