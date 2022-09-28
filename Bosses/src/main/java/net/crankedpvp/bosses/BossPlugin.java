@@ -3,6 +3,8 @@ package net.crankedpvp.bosses;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
+import net.crankedpvp.bosses.abilities.BroodMotherMinion;
+import net.crankedpvp.bosses.abilities.NoPot;
 import net.crankedpvp.bosses.commands.AdminCommand;
 import net.crankedpvp.bosses.commands.BossesCommand;
 import net.crankedpvp.bosses.language.LanguageHandler;
@@ -38,7 +40,10 @@ public class BossPlugin extends JavaPlugin {
 
         this.bossManager = new BossManager();
 
-        PluginUtils.registerListeners(this, new BossListeners(this));
+        PluginUtils.registerListeners(this,
+                new BossListeners(this),
+                new NoPot(),
+                new BroodMotherMinion());
 
         this.commandManager = new CommandManager(this);
         this.registerCommandParameters();

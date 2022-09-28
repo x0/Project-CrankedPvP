@@ -149,7 +149,7 @@ public class LootboxManager {
         return rewards;
     }
 
-    public void addItem(Player player, String lootbox, int chance, boolean jackpot) {
+    public void addItem(Player player, String lootbox, double chance, boolean jackpot) {
         try {
             File file = new File(this.plugin.getDataFolder() + "/Lootboxes/" + lootbox + ".yml");
             if(file.exists()) {
@@ -161,7 +161,7 @@ public class LootboxManager {
                     yamlConfiguration.set("rewards." + itemName + player.getItemInHand().getAmount() + ".chance", chance);
                     yamlConfiguration.set("rewards." + itemName + player.getItemInHand().getAmount() + ".jackpot", jackpot);
                     yamlConfiguration.save(file);
-                    player.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_ADDITEM.getMessage().replace("%lootbox%", lootbox));
+                    player.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_ADDITEM.getMessage().replace("%lootbox%", lootbox).replace("%item%", player.getItemInHand().getItemMeta().getDisplayName()));
                     player.playSound(player.getLocation(), Sound.LEVEL_UP, 2.0F, 2.0F);
                     reloadLootbox(lootbox);
                 } else {
@@ -188,7 +188,7 @@ public class LootboxManager {
                 if (yamlConfiguration.getConfigurationSection("rewards").getKeys(true).contains(itemName + itemStack.getAmount())) {
                     yamlConfiguration.set("rewards." + itemName + itemStack.getAmount(), null);
                     yamlConfiguration.save(file);
-                    player.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_REMOVE_ITEM.getMessage().replace("%lootbox%", lootbox));
+                    player.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_REMOVE_ITEM.getMessage().replace("%lootbox%", lootbox).replace("%item%", itemStack.getItemMeta().getDisplayName()));
                     player.playSound(player.getLocation(), Sound.CHICKEN_EGG_POP, 2.0F, 2.0F);
                     reloadLootbox(lootbox);
                 } else {

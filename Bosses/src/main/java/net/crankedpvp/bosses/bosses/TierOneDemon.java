@@ -90,7 +90,12 @@ public class TierOneDemon extends Boss {
 
     @Override
     public CrateType getCrateType() {
-        return CrateType.SEASON;
+        return CrateType.RARE;
+    }
+
+    @Override
+    public int getRewardAmount() {
+        return 1;
     }
 
     @Override

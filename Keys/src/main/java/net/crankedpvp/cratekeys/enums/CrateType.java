@@ -5,10 +5,11 @@ import net.crankedpvp.crankedutils.utils.CC;
 
 public enum CrateType {
     COMMON("Common", "&7", ""),
-    UNCOMMON("Uncommon", "&a", ""),
     RARE("Rare", "&b", ""),
-    MYTHIC("Mythic", "&e", ""),
-    SEASON("Summer", "&e", "&6");
+    LEGENDARY("Legendary", "&6", ""),
+    MYTHIC("Mythic", "&4", ""),
+    SEASON("Autumn", "&6", "&e"),
+    BOSS("Boss", "&e", "");
     private final String name;
 
     private final String prefix;

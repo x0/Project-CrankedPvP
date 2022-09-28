@@ -28,7 +28,7 @@ public abstract class BossAbility {
     }
 
     public boolean isAbilityOnCooldown(LivingEntity entity) {
-        return (this.getCooldownLength() * 20L) + this.bossAbilityCooldowns.getOrDefault(entity.getEntityId(), 0L) > System.currentTimeMillis();
+        return (this.getCooldownLength() * 1000L) + this.bossAbilityCooldowns.getOrDefault(entity.getEntityId(), 0L) > System.currentTimeMillis();
     }
 
     public void removeFromCooldownCache(LivingEntity entity) {

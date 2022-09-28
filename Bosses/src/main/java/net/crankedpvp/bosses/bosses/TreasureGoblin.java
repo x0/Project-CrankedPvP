@@ -11,7 +11,6 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 public class TreasureGoblin extends Boss {
@@ -65,12 +64,12 @@ public class TreasureGoblin extends Boss {
 
     @Override
     public Short getSpawnEggId() {
-        return 54;
+        return 62;
     }
 
     @Override
     public Sound getSpawnSound() {
-        return Sound.ZOMBIE_PIG_ANGRY;
+        return Sound.ZOMBIE_PIG_IDLE;
     }
 
     @Override
@@ -81,7 +80,7 @@ public class TreasureGoblin extends Boss {
     @Override
     public List<PotionEffect> getEffects() {
         return Arrays.asList(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, Integer.MAX_VALUE, 0, true, false),
-                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 4, true, false));
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 2, true, false));
     }
 
     @Override
@@ -91,12 +90,17 @@ public class TreasureGoblin extends Boss {
 
     @Override
     public boolean isBaby() {
-        return true;
+        return false;
     }
 
     @Override
     public CrateType getCrateType() {
         return CrateType.MYTHIC;
+    }
+
+    @Override
+    public int getRewardAmount() {
+        return 1;
     }
 
     @Override
@@ -106,7 +110,7 @@ public class TreasureGoblin extends Boss {
 
     @Override
     public boolean showDeathMessage() {
-        return false;
+        return true;
     }
 
     @Override
@@ -117,21 +121,21 @@ public class TreasureGoblin extends Boss {
     @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
-                .abilities(Collections.singletonList(BossAbilities.TREASURE_GOBLIN_LOOT))
+                .abilities(Arrays.asList(BossAbilities.TREASURE_GOBLIN_LOOT))
                 .build();
     }
 
     @Override
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
-                .abilities(Collections.singletonList(BossAbilities.TREASURE_GOBLIN_LOOT))
+                .abilities(Arrays.asList(BossAbilities.TREASURE_GOBLIN_LOOT))
                 .build();
     }
 
     @Override
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
-                .abilities(Arrays.asList(BossAbilities.TREASURE_GOBLIN_LOOT, BossAbilities.LIGHTNING_STRIKE))
+                .abilities(Arrays.asList(BossAbilities.TREASURE_GOBLIN_LOOT))
                 .build();
     }
 

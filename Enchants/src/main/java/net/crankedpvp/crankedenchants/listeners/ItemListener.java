@@ -147,6 +147,7 @@ public class ItemListener implements Listener {
         enchantedItemBuilder.updateSlotsLore(slots);
         enchantedItemBuilder.setSlots(slots);
         event.setCurrentItem(enchantedItemBuilder.build());
+        player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
     }
 
     @EventHandler

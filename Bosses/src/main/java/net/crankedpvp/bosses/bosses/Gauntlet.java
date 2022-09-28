@@ -1,6 +1,5 @@
 package net.crankedpvp.bosses.bosses;
 
-import net.crankedpvp.bosses.abilities.GauntletTrap;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.cratekeys.enums.CrateType;
@@ -14,7 +13,6 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 public class Gauntlet extends Boss {
@@ -99,7 +97,12 @@ public class Gauntlet extends Boss {
 
     @Override
     public CrateType getCrateType() {
-        return CrateType.MYTHIC;
+        return CrateType.BOSS;
+    }
+
+    @Override
+    public int getRewardAmount() {
+        return 3;
     }
 
     @Override
@@ -132,7 +135,7 @@ public class Gauntlet extends Boss {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(950)
                 .incomingDamageDecrease(25)
-                .abilities(Arrays.asList(BossAbilities.LIGHTNING_STRIKE, BossAbilities.GAUNTLET_TRAP, BossAbilities.DAMAGE_TICK))
+                .abilities(Arrays.asList(BossAbilities.LIGHTNING_STRIKE, BossAbilities.TRAP, BossAbilities.DAMAGE_TICK))
                 .build();
     }
 
@@ -141,7 +144,7 @@ public class Gauntlet extends Boss {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(1400)
                 .incomingDamageDecrease(50)
-                .abilities(Arrays.asList(BossAbilities.LIGHTNING_STRIKE, BossAbilities.GAUNTLET_TRAP, BossAbilities.HEAL, BossAbilities.DAMAGE_TICK))
+                .abilities(Arrays.asList(BossAbilities.LIGHTNING_STRIKE, BossAbilities.TRAP, BossAbilities.HEAL, BossAbilities.DAMAGE_TICK))
                 .build();
     }
 

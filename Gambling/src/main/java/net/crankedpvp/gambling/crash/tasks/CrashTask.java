@@ -74,14 +74,15 @@ public class CrashTask {
         ItemBuilder itemBuilder = new ItemBuilder(Material.NETHER_STAR,
                 crashStarName);
 
-        crashManager.getPlayersWithCrashInventoryGUIOpen().forEach(player -> {
+        for(Player player : CrashAPI.getFixedCrashOpenInventoryList()) {
             if(CrashAPI.playerHasCrashGUIOpen(player)) {
-                if(crashManager.hasBetted(player))
+                if(crashManager.hasBetted(player) && !crashManager.getCashedAt().containsKey(player)) {
                     itemBuilder.setLore(Collections.singletonList("&aCashout: $" + moneyFormat.format(crashManager.getCurrentCrashX() * crashManager.getBets().get(player))));
+                }
                 player.getOpenInventory().setItem(49, itemBuilder.colorize().build());
                 player.updateInventory();
             }
-        });
+        }
 
         crashManager.getBets().entrySet().removeIf(this::checkIfPlayerIsAtAutoPayout);
 
@@ -118,7 +119,7 @@ public class CrashTask {
     }
 
     private void setPlayerCashedOutInGUI(Player player, ItemStack itemStack) {
-        crashManager.getPlayersWithCrashInventoryGUIOpen().forEach(loopPlayer -> {
+        CrashAPI.getFixedCrashOpenInventoryList().forEach(loopPlayer -> {
             if(CrashAPI.playerHasCrashGUIOpen(loopPlayer)) {
                 Inventory inventory = loopPlayer.getOpenInventory().getTopInventory();
                 for(int i = 0; i < 50; i++) {
@@ -153,11 +154,9 @@ public class CrashTask {
             lastX.addLoreLine(" &f" + moneyFormat.format(bigX) + "x: &c" + moneyFormat.format(this.crashManager.getLastBigCrashes().get(bigX)) + " &fGames ago");
         lastX.setGlowing();
 
-        crashManager.getPlayersWithCrashInventoryGUIOpen().forEach(player -> {
-            if(CrashAPI.playerHasCrashGUIOpen(player)) {
-                player.getOpenInventory().setItem(8, lastX.colorize().build());
-                player.updateInventory();
-            }
+        CrashAPI.getFixedCrashOpenInventoryList().forEach(player -> {
+            player.getOpenInventory().setItem(8, lastX.colorize().build());
+            player.updateInventory();
         });
     }
 
@@ -211,7 +210,7 @@ public class CrashTask {
             itemBuilder.addLoreLine(line);
         }
 
-        crashManager.getPlayersWithCrashInventoryGUIOpen().forEach(player -> {
+        CrashAPI.getFixedCrashOpenInventoryList().forEach(player -> {
             if(CrashAPI.playerHasCrashGUIOpen(player)) {
                 player.getOpenInventory().setItem(49, crashStar);
                 player.getOpenInventory().setItem(26, itemBuilder.colorize().build());
@@ -222,6 +221,15 @@ public class CrashTask {
                 }
                 player.updateInventory();
             }
+        });
+        CrashAPI.getFixedCrashOpenInventoryList().forEach(player -> {
+            crashManager.getBets().forEach((loopPlayer, loopBet) -> {
+                ItemBuilder testBuilder = new ItemBuilder(Material.SKULL_ITEM, 1, (short) 3,
+                        "&fPlayer: &a" + loopPlayer.getName(),
+                        "&fBet: &a$" + moneyFormat.format(loopBet)).setSkullOwner(loopPlayer.getName());
+                player.getOpenInventory().getTopInventory().addItem(testBuilder.colorize().build());
+                player.updateInventory();
+            });
         });
     }
 
@@ -268,7 +276,6 @@ public class CrashTask {
 
         crashManager.getBets().keySet().forEach(player -> {
             if(CrashAPI.playerHasCrashGUIOpen(player)) {
-                crashManager.getPlayersWithCrashInventoryGUIOpen().remove(player);
                 player.closeInventory();
             }
 
@@ -288,19 +295,8 @@ public class CrashTask {
                     crashManager.getBets().put(player, bet);
                     crashManager.getLastBets().put(player, bet);
 
-                    player.sendMessage(CC.translate("&aYou have joined the crash game with $" + moneyFormat.format(bet)));
+                    player.sendMessage(CC.translate(CrashAPI.prefix + "&aYou have joined the crash game with $" + moneyFormat.format(bet)));
                     player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
-
-                    plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
-
-                        player.closeInventory();
-                        CrashInventory crashInventory = new CrashInventory(player);
-                        crashInventory.getUI().open(player);
-
-                        List<Player> playersWithCrashGUIOpen = CrashAPI.getFixedCrashOpenInventoryList();
-
-                        playersWithCrashGUIOpen.forEach(loopPlayer -> CrashAPI.updateInventoryWithNewPlayer(loopPlayer, player, bet));
-                    }, 1L);
                 }
             }
         });

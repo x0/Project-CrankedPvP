@@ -74,13 +74,13 @@ public class BossListeners implements Listener {
     @EventHandler
     public void onBossDeath(EntityDeathEvent event) {
         if (!this.bossManager.isBoss(event.getEntity())) return;
-
         event.getDrops().clear();
         Player killer = event.getEntity().getKiller();
         Boss boss = this.bossManager.getBoss(event.getEntity());
         BossDeathEvent bossDeathEvent = new BossDeathEvent(boss, event.getEntity(), killer);
         Bukkit.getPluginManager().callEvent(bossDeathEvent);
     }
+
 
     @EventHandler
     public void onBossFallDamage(EntityDamageEvent event) {

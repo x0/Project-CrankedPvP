@@ -9,7 +9,6 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 public class BroodMother extends Boss {
@@ -88,7 +87,12 @@ public class BroodMother extends Boss {
 
     @Override
     public CrateType getCrateType() {
-        return CrateType.MYTHIC;
+        return CrateType.BOSS;
+    }
+
+    @Override
+    public int getRewardAmount() {
+        return 1;
     }
 
     @Override
@@ -111,7 +115,7 @@ public class BroodMother extends Boss {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(250)
                 .incomingDamageDecrease(5)
-                .abilities(Arrays.asList(BossAbilities.BROOD_MOTHER_BLIND, BossAbilities.PULL))
+                .abilities(Arrays.asList(BossAbilities.BROOD_MOTHER_BLIND, BossAbilities.BROOD_MOTHER_MINION, BossAbilities.DAMAGE_TICK))
                 .build();
     }
 
@@ -120,7 +124,7 @@ public class BroodMother extends Boss {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(500)
                 .incomingDamageDecrease(10)
-                .abilities(Arrays.asList(BossAbilities.BROOD_MOTHER_BLIND, BossAbilities.DAMAGE_TICK))
+                .abilities(Arrays.asList(BossAbilities.BROOD_MOTHER_BLIND, BossAbilities.PULL, BossAbilities.DAMAGE_TICK, BossAbilities.BROOD_MOTHER_MINION))
                 .build();
     }
 
@@ -129,7 +133,7 @@ public class BroodMother extends Boss {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(1000)
                 .incomingDamageDecrease(15)
-                .abilities(Arrays.asList(BossAbilities.BROOD_MOTHER_BLIND, BossAbilities.BROOD_MOTHER_WEB, BossAbilities.DAMAGE_TICK))
+                .abilities(Arrays.asList(BossAbilities.BROOD_MOTHER_BLIND, BossAbilities.BROOD_MOTHER_WEB, BossAbilities.BROOD_MOTHER_MINION, BossAbilities.DAMAGE_TICK))
                 .build();
     }
 

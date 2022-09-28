@@ -12,11 +12,14 @@ public enum BossAbilities {
     BROOD_MOTHER_WEB(new BroodMotherWeb()),
     BROOD_MOTHER_MINION(new BroodMotherMinion()),
     TREASURE_GOBLIN_LOOT(new TreasureGoblinLootDrop()),
-    GAUNTLET_TRAP(new GauntletTrap()),
+    TRAP(new Trap()),
     DAMAGE_TICK(new DamageTick()),
     HEAL(new Heal()),
     KNOCKBACK(new Knockback()),
     PULL(new Pull()),
+    LAUNCH(new Launch()),
+    SHOOT_ARROW(new ShootArrow()),
+    NOPOT(new NoPot()),
     ;
 
     @Getter

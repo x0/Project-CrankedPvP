@@ -2,6 +2,9 @@ package net.crankedpvp.bosses.struct;
 
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
+import net.crankedpvp.bosses.bosses.Cranker;
+import net.crankedpvp.bosses.bosses.KingSlime;
+import net.crankedpvp.bosses.bosses.Slimicle;
 import net.crankedpvp.bosses.events.BossDeathEvent;
 import net.crankedpvp.bosses.events.BossSpawnEvent;
 import net.crankedpvp.bosses.language.Language;
@@ -14,7 +17,10 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
 import net.crankedpvp.cratekeys.CrankedCrateKeysPlugin;
 import net.crankedpvp.cratekeys.enums.CrateType;
+import net.minecraft.server.v1_8_R3.EntityCreature;
+import net.minecraft.server.v1_8_R3.GenericAttributes;
 import org.bukkit.*;
+import org.bukkit.craftbukkit.v1_8_R3.entity.CraftCreature;
 import org.bukkit.entity.*;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -68,6 +74,8 @@ public abstract class Boss implements Listener {
     public abstract boolean isBaby();
 
     public abstract CrateType getCrateType();
+
+    public abstract int getRewardAmount();
 
     public abstract double getMaxHealth();
 
@@ -133,7 +141,13 @@ public abstract class Boss implements Listener {
 
     public LivingEntity spawnBoss(Location spawnLocation) {
         LivingEntity boss = (LivingEntity) spawnLocation.getWorld().spawnEntity(spawnLocation, this.getEntityType());
-        if(Objects.equals(this.getName(), "Treasure Goblin")) ((PigZombie)boss).setBaby(this.isBaby());
+        if(boss instanceof PigZombie && this.isBaby()) ((PigZombie)boss).setBaby(true);
+        if(boss instanceof Slime) {
+            if(this instanceof KingSlime) ((Slime)boss).setSize(8);
+            if(this instanceof Slimicle) ((Slime)boss).setSize(4);
+        }
+        if(this instanceof Cranker) ((Skeleton) boss).setSkeletonType(Skeleton.SkeletonType.WITHER);
+        if(boss instanceof Wolf) ((Wolf) boss).setAngry(true);
         boss.setRemoveWhenFarAway(false);
         boss.setMaxHealth(this.getMaxHealth());
         boss.setHealth(this.getMaxHealth());
@@ -160,6 +174,7 @@ public abstract class Boss implements Listener {
 
 
 
+
     public void giveLootToPlayer(Player player) {
         final ItemStack itemStack = CrankedCrateKeysAPI.getRandomItem(CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(CrateType.RARE));
         PlayerUtils.giveOrDropProtectedItem(player, itemStack, 5);
@@ -178,7 +193,7 @@ public abstract class Boss implements Listener {
 
     private String getHealthString(LivingEntity entity) {
         double entityHealth = entity.getHealth();
-        double entityMaxHealth = entity.getMaxHealth();
+        double entityMaxHealth = this.getMaxHealth();
         ChatColor color = entityHealth > entityMaxHealth / 2 ? ChatColor.GREEN : entityHealth > entityMaxHealth / 4 ? ChatColor.GOLD : ChatColor.RED;
         return color + "" + (int) entityHealth + "&8/&a" + (int) entityMaxHealth + "&r";
     }
@@ -209,7 +224,7 @@ public abstract class Boss implements Listener {
 
     private void giveRewardsToOnePlayer(BossDeathEvent event, BossInfo bossInfo, int rank, Player player) {
         //event.getBoss().giveLootToPlayer(event.getKiller());
-        double damage = ( bossInfo.getDamageDealtByPlayer(player) / bossInfo.getBoss().getMaxHealth()) * 100;
+        double damage = ( bossInfo.getDamageDealtByPlayer(player) / event.getEntity().getMaxHealth()) * 100;
 
         if (!this.showDeathMessage()) return;
         Language.BOSS_DAMAGE_LINE.sendPlayers(Bukkit.getOnlinePlayers(), s -> s.replace("{rank}", String.valueOf(rank)).replace("{player}", player.getName()).replace("{damage}", NumberUtils.formatMoney(damage)));

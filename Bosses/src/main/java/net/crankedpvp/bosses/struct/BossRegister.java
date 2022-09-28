@@ -29,7 +29,18 @@ public class BossRegister {
 
     public void initialize() {
         registerAll(
-                new TierOneDemon(), new KingSlime(), new BroodMother(), new Gauntlet(), new PlagueBloater(), new TreasureGoblin()
+                new TierOneDemon(),
+                new KingSlime(),
+                new BroodMother(),
+                new Gauntlet(),
+                new PlagueBloater(),
+                new TreasureGoblin(),
+                new CrankedGuardian(),
+                new Cranker(),
+                new Warlord(),
+                new CrazedWerewolf(),
+                new FireLord(),
+                new Slimicle()
         );
     }
 

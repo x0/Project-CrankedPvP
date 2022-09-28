@@ -55,7 +55,7 @@ public class PlagueBloater extends Boss {
                 "&7&ofollows. stay weary..",
                 "",
                 "&2&lDIFFICULTY",
-                "&2Legendary"
+                "&2Ultimate"
         );
     }
 
@@ -99,7 +99,12 @@ public class PlagueBloater extends Boss {
 
     @Override
     public CrateType getCrateType() {
-        return CrateType.MYTHIC;
+        return CrateType.BOSS;
+    }
+
+    @Override
+    public int getRewardAmount() {
+        return 2;
     }
 
     @Override

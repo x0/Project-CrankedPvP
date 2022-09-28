@@ -36,11 +36,9 @@ public class CrashInventory {
     }
 
     public CrashInventory(Player player) {
-        crashManager.getPlayersWithCrashInventoryGUIOpen().add(player);
         this.crashInventory = new Gui(6, "Cranked Crash");
         this.crashInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.crashInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
-        this.crashInventory.setCloseGuiAction(inventoryCloseEvent -> crashManager.getPlayersWithCrashInventoryGUIOpen().remove(player));
 
         addLast10CrashesToGui();
         addStatsToGui(player);
@@ -73,6 +71,15 @@ public class CrashInventory {
                     "&fBet: &a$" + moneyFormat.format(bet)).setSkullOwner(player.getName());
             this.crashInventory.addItem(new GuiItem(itemBuilder.colorize().build()));
         });
+
+        if(!crashManager.isActive()) {
+            this.crashManager.getWaitingToJoinCrash().forEach((player, bet) -> {
+                ItemBuilder itemBuilder = new ItemBuilder(Material.SKULL_ITEM, 1, (short) 3,
+                        "&fPlayer: &a" + player.getName(),
+                        "&fBet: &a$" + moneyFormat.format(bet)).setSkullOwner(player.getName());
+                this.crashInventory.addItem(new GuiItem(itemBuilder.colorize().build()));
+            });
+        }
 
         this.crashManager.getCashedAt().forEach((player, pair) -> {
             List<String> lore = new ArrayList<>();
@@ -166,7 +173,6 @@ public class CrashInventory {
                 "&7Click to view stats").colorize().build();
         this.crashInventory.setItem(3, 1, new GuiItem(stats, event -> {
             player.closeInventory();
-            crashManager.getPlayersWithCrashInventoryGUIOpen().remove(player);
             StatsInventory statsInventory = new StatsInventory(player, player);
             statsInventory.getUI().open(player);
         }));

@@ -26,8 +26,8 @@ public class PreviewLootboxListener implements Listener {
         if(event.getAction() == Action.LEFT_CLICK_BLOCK || event.getAction() == Action.LEFT_CLICK_AIR) {
             if (LootboxManager.isLootbox(event.getItem())) {
                 event.setCancelled(true);
-                NBTItem nbtItem = new NBTItem(event.getItem());
-                String name = nbtItem.getCompound("cosmicData").getString("lootboxID");
+                final NBTItem nbtItem = new NBTItem(event.getItem());
+                final String name = nbtItem.getCompound("cosmicData").getString("lootboxID");
                 PreviewLootboxInventory previewLootInventory = new PreviewLootboxInventory(event.getPlayer(), name, this.plugin);
                 previewLootInventory.getUI().open(event.getPlayer());
                 event.getPlayer().sendMessage(Language.PREFIX.getMessage() + Language.PREVIEW_LOOT.getMessage().replace("%lootbox%", StringUtils.toNiceString(name)));

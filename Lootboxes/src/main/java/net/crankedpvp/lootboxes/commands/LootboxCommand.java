@@ -246,7 +246,7 @@ public class LootboxCommand extends CommandBase {
     @Alias({"additem", "addloot"})
     @Permission("lootboxes.admin")
     @WrongUsage("&eUsage: /lootbox addreward <lootbox> <chance> [jackpot]")
-    public void addItemCommand(CommandSender commandSender, String lootbox, Integer chance, @Optional Boolean jackpot) {
+    public void addItemCommand(CommandSender commandSender, String lootbox, Double chance, @Optional Boolean jackpot) {
         if (jackpot == null)
             jackpot = false;
         this.plugin.getLootboxManager().addItem((Player)commandSender, lootbox, chance, jackpot);

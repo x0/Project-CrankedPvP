@@ -14,8 +14,13 @@ public class BroodMotherBlind extends BossAbility {
     }
 
     @Override
-    protected void abilityEffect(Boss boss, LivingEntity BossEntity, Player player) {
-        player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 3 * 20, 3, true));
+    protected void abilityEffect(Boss boss, LivingEntity bossEntity, Player player) {
+        bossEntity.getNearbyEntities(6D, 6D, 6D).stream()
+                .filter(entity -> entity instanceof Player)
+                .map(entity -> (Player)entity)
+                .forEach(loopPlayer -> {
+                    loopPlayer.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 3 * 20, 9, true));
+                });
     }
 
     @Override
@@ -25,6 +30,6 @@ public class BroodMotherBlind extends BossAbility {
 
     @Override
     public double procChance() {
-        return 5;
+        return 15;
     }
 }

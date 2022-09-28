@@ -87,7 +87,12 @@ public class KingSlime extends Boss {
 
     @Override
     public CrateType getCrateType() {
-        return CrateType.MYTHIC;
+        return CrateType.BOSS;
+    }
+
+    @Override
+    public int getRewardAmount() {
+        return 1;
     }
 
     @Override

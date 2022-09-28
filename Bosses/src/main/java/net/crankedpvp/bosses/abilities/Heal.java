@@ -15,15 +15,16 @@ public class Heal extends BossAbility {
     @Override
     protected void abilityEffect(Boss boss, LivingEntity bossEntity, Player player) {
         bossEntity.setHealth(bossEntity.getHealth() + 20);
-        bossEntity.getNearbyEntities(25D, 25D, 25D).stream()
+        bossEntity.setMaxHealth(bossEntity.getMaxHealth() + 20);
+        bossEntity.getNearbyEntities(10D, 10D, 10D).stream()
                 .filter(entity -> entity instanceof Player)
                 .map(entity -> (Player)entity)
-                .forEach(loopPlayer -> loopPlayer.sendMessage(CC.translate(boss.getBossDisplayName() + " &a&l[HEAL: + 20HP]")));
+                .forEach(loopPlayer -> loopPlayer.sendMessage(CC.translate(boss.getBossDisplayName().split("\\|")[0] + "&8- &a&l[HEAL: +20HP]")));
     }
 
     @Override
     public int getCooldownLength() {
-        return 15;
+        return 10;
     }
 
     @Override

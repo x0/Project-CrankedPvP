@@ -14,20 +14,24 @@ import java.util.List;
 
 public class BroodMotherWeb extends BossAbility {
 
-    private List<Location> locations = new ArrayList<>();
-
     @Override
     public String getName() {
         return "Brood Mother Web";
     }
 
     @Override
-    protected void abilityEffect(Boss boss, LivingEntity BossEntity, Player player) {
-        List<Location> locations = Arrays.asList(player.getLocation(), player.getEyeLocation());
-        for(Location location : locations) if(trySetupWebBlock(location)) locations.add(location);
-        BossPlugin.getInstance().getServer().getScheduler().runTaskLater(BossPlugin.getInstance(), () -> {
-            for(Location location : locations) tryRemoveWebBlock(location);
-        }, 3 * 20L);
+    protected void abilityEffect(Boss boss, LivingEntity bossEntity, Player player) {
+
+        bossEntity.getNearbyEntities(6D, 6D, 6D).stream()
+                .filter(entity -> entity instanceof Player)
+                .map(entity -> (Player)entity)
+                .forEach(loopPlayer -> {
+                    List<Location> locations = new ArrayList<>();
+                    for(Location location : Arrays.asList(player.getLocation(), player.getEyeLocation())) if(trySetupWebBlock(location)) locations.add(location);
+                    BossPlugin.getInstance().getServer().getScheduler().runTaskLater(BossPlugin.getInstance(), () -> {
+                        for(Location location : locations) tryRemoveWebBlock(location);
+                    }, 3 * 20L);
+                });
     }
 
     private void tryRemoveWebBlock(Location location) {
@@ -45,11 +49,11 @@ public class BroodMotherWeb extends BossAbility {
 
     @Override
     public int getCooldownLength() {
-        return 15;
+        return 10;
     }
 
     @Override
     public double procChance() {
-        return 2;
+        return 5;
     }
 }

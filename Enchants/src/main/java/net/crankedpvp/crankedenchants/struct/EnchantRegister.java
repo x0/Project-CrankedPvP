@@ -47,7 +47,7 @@ public class EnchantRegister {
                 new Implants(), new Trap(), new RocketEscape(), new Cactus(), new Teleportation(), new Voodoo(), new Angelic(),
                 new Shockwave(), new Dodge(), new DoubleStrike(), new Guardians(), new Valor(), new Tank(), new ObsidianDestroyer(), new ObsidianShield(), new Metaphysical(),
                 new Armored(), new BloodLust(), new Deathbringer(), new Diminish(), new Drunk(), new Enlighted(),
-                new Execute(), new Overload(), new Inquisitive(), new Insanity(), new Lifesteal(), new Rage(),
+                new Execute(), new Overload(), new Inquisitive(), new Insanity(), new Lifesteal(), new Rage(), new BossSlayer(),
                 new Silence(), new Confusion(), new Springs(), new RepairGuard(), new IceAspect(), new Demonforged(), new Reforged(), new Hardened(),
                 new Wither(), new Vampire(), new Poison(), new Poisoned(), new Stormcaller(), new Solitude(), new Experience(), new Oxygenate(), new Lifebloom(),
                 new Curse(), new SkillSwipe(), new Ravenous(), new Molten(), new Berserk(), new SelfDestruct(), new Ragdoll(), new DeepWounds(), new Pummel(),
