@@ -16,7 +16,9 @@ public enum AstroToggle {
     FACTION_LAND_TITLE("Faction Land Title", "/togglefactionland"),
     LOOTTABLE_MESSAGE("LootFilter Message", "/lootfilter togglemessage"),
     COMBATTAG_TIMER("CombatTag Timer", "/combattagtimer"),
-    KILL_LAND_TITLE("Kill Title", "/togglekilltitle")
+    KILL_LAND_TITLE("Kill Title", "/togglekilltitle"),
+    SCOREBOARD("Kill Title", "/sb")
+
     ;
 
     private final String displayName;
@@ -47,6 +49,11 @@ public enum AstroToggle {
 
         if (this == LOOTTABLE_MESSAGE) {
             return CrankedCore.getInstance().getCrankedUserManager().getFromCache(player.getUniqueId().toString()).isLootTableMessageEnabled();
+        }
+
+        if (this == SCOREBOARD) {
+            //TODO
+            return false;
         }
 
 

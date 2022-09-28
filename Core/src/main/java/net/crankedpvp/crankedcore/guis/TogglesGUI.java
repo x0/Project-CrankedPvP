@@ -15,7 +15,7 @@ public class TogglesGUI {
     private PaginatedGui toggleGUI;
 
     public TogglesGUI(Player player) {
-        toggleGUI = new PaginatedGui(3, 27, "Astro Toggles");
+        toggleGUI = new PaginatedGui(3, 27, "Cranked Toggles");
         toggleGUI.setDefaultClickAction(event -> event.setCancelled(true));
         for (AstroToggle toggle : AstroToggle.values()) {
             boolean toggled = toggle.getToggle(player);
