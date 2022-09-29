@@ -58,8 +58,6 @@ public class WaveSpawnerSettingsUI {
         this.bossesToSpawn = bossesToSpawn;
         this.loot = lootList;
 
-        System.out.println("time: " + this.time);
-
         this.initialiseInventory();
     }
 

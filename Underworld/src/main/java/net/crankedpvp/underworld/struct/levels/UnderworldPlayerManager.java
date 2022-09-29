@@ -8,7 +8,7 @@ import java.util.UUID;
 public class UnderworldPlayerManager extends NewSaveLoadManager<UUID, UnderworldPlayer> {
 
     public UnderworldPlayerManager() {
-        super(UnderworldPlugin.getInstance(), UnderworldPlugin.getInstance().getGson(), "/player_data", UnderworldPlayer.class);
+        super(UnderworldPlugin.getInstance(), UnderworldPlugin.getInstance().getGson(), "/player-data", UnderworldPlayer.class);
     }
 
     @Override

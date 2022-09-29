@@ -1,17 +1,14 @@
 package net.crankedpvp.underworld.listeners;
 
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
-import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
-import net.crankedpvp.cratekeys.CrankedCrateKeysPlugin;
-import net.crankedpvp.cratekeys.enums.CrateType;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.inventories.wavespawner.WaveSpawnerSettingsUI;
 import net.crankedpvp.underworld.struct.wavespawner.BossToSpawn;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
-import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerManager;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerDifficulty;
+import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerManager;
 import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -76,6 +73,8 @@ public class WaveSpawnerListeners implements Listener {
     public void onWaveSpawnerBreak(BlockBreakEvent event) {
         if (event.getBlock() == null) return;
         if (!WAVE_SPAWNER_BLOCKS.contains(event.getBlock().getType())) return;
+        Location location = event.getBlock().getLocation();
+        if (!this.waveSpawnerManager.containsKey(location)) return;
 
         event.setCancelled(true);
 
