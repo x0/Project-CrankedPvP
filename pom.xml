@@ -45,6 +45,7 @@
         <module>Vouchers</module>
         <module>Envoys</module>
         <module>HolyWhitescrolls</module>
+        <module>SlotBot</module>
     </modules>
 
     <properties>

@@ -143,7 +143,7 @@ public class LootboxManager {
                 } catch (IOException|ClassNotFoundException e) {
                     e.printStackTrace();
                 }
-                Reward reward = new Reward(itemStack, fileConfiguration.getConfigurationSection("rewards." + key).getInt("chance"), fileConfiguration.getConfigurationSection("rewards." + key).getBoolean("jackpot"));
+                Reward reward = new Reward(itemStack, fileConfiguration.getConfigurationSection("rewards." + key).getDouble("chance"), fileConfiguration.getConfigurationSection("rewards." + key).getBoolean("jackpot"));
                 rewards.add(reward);
             });
         return rewards;

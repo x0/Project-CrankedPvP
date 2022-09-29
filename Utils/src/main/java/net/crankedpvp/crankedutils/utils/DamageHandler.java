@@ -4,6 +4,7 @@ import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.config.AbstractConfig;
 import net.crankedpvp.crankedutils.utils.config.ConfigManager;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -40,7 +41,6 @@ public class DamageHandler {
 
     public void damage(LivingEntity victim, double amount, String reason) {
         victim.damage(amount);
-
         if (this.config.getBoolean("debug-enabled")) {
             this.sendDebugMessage(victim, "&c&l " + this.formatDamageAmount(amount) + " DMG &7(Reason: " + reason + "&7)");
         }
