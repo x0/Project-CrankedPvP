@@ -1,5 +1,6 @@
 package net.crankedpvp.bosses.bosses;
 
+import net.crankedpvp.bosses.interfaces.TrapAttributes;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.cratekeys.enums.CrateType;
 import org.bukkit.Sound;
@@ -11,7 +12,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.Arrays;
 import java.util.List;
 
-public class CrankedGuardian extends Boss {
+public class CrankedGuardian extends Boss implements TrapAttributes {
     @Override
     public String getName() {
         return "Cranked Guardian";
@@ -142,5 +143,20 @@ public class CrankedGuardian extends Boss {
     @Override
     protected void afterSpawn(LivingEntity livingEntity) {
 
+    }
+
+    @Override
+    public String getSubTitle() {
+        return "The cranked guardian has trapped you";
+    }
+
+    @Override
+    public double getTickDamage() {
+        return 3;
+    }
+
+    @Override
+    public int getCooldownLength() {
+        return 15;
     }
 }

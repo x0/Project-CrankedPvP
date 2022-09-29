@@ -26,6 +26,10 @@ public class UnderworldLevelRewards {
         return this.commandsOnClaim.keySet();
     }
 
+    public Collection<String> getCommandsNamesOnClaim() {
+        return this.commandsOnClaim.values();
+    }
+
     public List<ItemStack> getItemsOnClaim() {
         return Collections.unmodifiableList(this.itemsOnClaim);
     }

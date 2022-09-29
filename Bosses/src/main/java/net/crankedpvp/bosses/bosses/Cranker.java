@@ -1,5 +1,6 @@
 package net.crankedpvp.bosses.bosses;
 
+import net.crankedpvp.bosses.interfaces.TrapAttributes;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.cratekeys.enums.CrateType;
@@ -14,7 +15,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.Arrays;
 import java.util.List;
 
-public class Cranker extends Boss {
+public class Cranker extends Boss implements TrapAttributes {
     @Override
     public String getName() {
         return "Cranker";
@@ -172,5 +173,20 @@ public class Cranker extends Boss {
 
     @Override
     protected void afterSpawn(LivingEntity livingEntity) {
+    }
+
+    @Override
+    public String getSubTitle() {
+        return "Your &csoul &7is mine... love, &4Cranker";
+    }
+
+    @Override
+    public double getTickDamage() {
+        return 4;
+    }
+
+    @Override
+    public int getCooldownLength() {
+        return 18;
     }
 }

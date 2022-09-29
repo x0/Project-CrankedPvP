@@ -76,8 +76,4 @@ public class PreviewLootboxInventory {
     private ItemStack createExitItem() {
         return (new ItemBuilder(Material.FENCE_GATE, "&cExit Preview")).colorize().build();
     }
-
-    private ItemStack createDeletedItem() {
-        return (new ItemBuilder(Material.BARRIER, "&c&oItem Deleted")).colorize().build();
-    }
 }

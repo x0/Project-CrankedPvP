@@ -5,6 +5,7 @@ import net.crankedpvp.bosses.bosses.CrankedGuardian;
 import net.crankedpvp.bosses.bosses.Cranker;
 import net.crankedpvp.bosses.bosses.Gauntlet;
 import net.crankedpvp.bosses.bosses.PlagueBloater;
+import net.crankedpvp.bosses.interfaces.TrapAttributes;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossAbility;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -56,31 +57,21 @@ public class Trap extends BossAbility{
     }
 
     private String getSubTitle() {
-        return
-                (boss instanceof Gauntlet) ? "The gauntlet boss has trapped you" :
-                        (boss instanceof CrankedGuardian) ? "The cranked guardian has trapped you" :
-                                (boss instanceof PlagueBloater) ? "The plague bloater has trapped you" :
-                                        (boss instanceof Cranker) ? "Your &csoul &7is mine... love, &4Cranker" :
-                                        "You have been trapped";
+        if(!(boss instanceof TrapAttributes)) return "You have been trapped";
+        TrapAttributes trapAttributes = ((TrapAttributes)boss);
+        if(trapAttributes.getSubTitle() == null) return "You have been trapped";
+        return trapAttributes.getSubTitle();
     }
 
     private double getTickDamage() {
-        return
-                (boss instanceof Gauntlet) ? 3 :
-                        (boss instanceof CrankedGuardian) ? 7 :
-                                (boss instanceof PlagueBloater) ? 5 :
-                                        (boss instanceof Cranker) ? 7 :
-                                            1;
+        if(!(boss instanceof TrapAttributes)) return 1;
+        return ((TrapAttributes)boss).getTickDamage();
     }
 
     @Override
     public int getCooldownLength() {
-        return
-                (boss instanceof Gauntlet) ? 15 :
-                        (boss instanceof CrankedGuardian) ? 12 :
-                                (boss instanceof PlagueBloater) ? 20 :
-                                        (boss instanceof Cranker) ? 17 :
-                                            20;
+        if(!(boss instanceof TrapAttributes)) return 1;
+        return ((TrapAttributes)boss).getCooldownLength();
     }
 
     @Override

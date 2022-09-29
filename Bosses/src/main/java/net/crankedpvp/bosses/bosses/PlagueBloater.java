@@ -1,5 +1,6 @@
 package net.crankedpvp.bosses.bosses;
 
+import net.crankedpvp.bosses.interfaces.TrapAttributes;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.cratekeys.enums.CrateType;
@@ -14,7 +15,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.Arrays;
 import java.util.List;
 
-public class PlagueBloater extends Boss {
+public class PlagueBloater extends Boss implements TrapAttributes {
     @Override
     public String getName() {
         return "Plague Bloater";
@@ -149,5 +150,20 @@ public class PlagueBloater extends Boss {
     @Override
     protected void afterSpawn(LivingEntity livingEntity) {
 
+    }
+
+    @Override
+    public String getSubTitle() {
+        return "The cranked guardian has trapped you";
+    }
+
+    @Override
+    public double getTickDamage() {
+        return 5;
+    }
+
+    @Override
+    public int getCooldownLength() {
+        return 12;
     }
 }

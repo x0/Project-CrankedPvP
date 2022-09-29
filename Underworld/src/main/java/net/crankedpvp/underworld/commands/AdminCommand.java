@@ -1,9 +1,6 @@
 package net.crankedpvp.underworld.commands;
 
-import me.mattstudios.mf.annotations.Command;
-import me.mattstudios.mf.annotations.Default;
-import me.mattstudios.mf.annotations.Optional;
-import me.mattstudios.mf.annotations.SubCommand;
+import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
@@ -22,6 +19,7 @@ import org.bukkit.entity.Player;
 
 import java.util.Arrays;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Command("cu")
 public class AdminCommand extends CommandBase {
@@ -42,6 +40,7 @@ public class AdminCommand extends CommandBase {
     }
 
     @SubCommand("item")
+    @Permission("cranked.admin")
     public void onWaveSpawnerPlacerCommand(CommandSender sender, @Optional Player player) {
         if (player != null) {
             PlayerUtils.giveOrDropProtectedItem(player, WaveSpawnerItem.getWaveSpawnerItem(), 10);
@@ -54,6 +53,7 @@ public class AdminCommand extends CommandBase {
     }
 
     @SubCommand("edit")
+    @Permission("cranked.admin")
     public void onWaveSpawnerEditCommand(Player player) {
         Location location = player.getTargetBlock((Set<Material>) null, 5).getLocation();
         if (!this.waveSpawnerManager.containsKey(location)) return;
@@ -66,6 +66,7 @@ public class AdminCommand extends CommandBase {
     }
 
     @SubCommand("remove")
+    @Permission("cranked.admin")
     public void onWaveSpawnerRemoveCommand(Player player) {
         Location location = player.getTargetBlock((Set<Material>) null, 5).getLocation();
         if (!this.waveSpawnerManager.containsKey(location)) return;
@@ -74,6 +75,7 @@ public class AdminCommand extends CommandBase {
     }
 
     @SubCommand("ilevel")
+    @Permission("cranked.admin")
     public void onLevelItemCreateCommand(Player player, Integer level) {
         if (ItemUtils.isAirOrNull(player.getItemInHand())) {
             player.sendMessage(CC.Red + "You need an item in your hand to execute this command");
@@ -84,26 +86,28 @@ public class AdminCommand extends CommandBase {
     }
 
     @SubCommand("clevel")
-    public void onLevelCommandCreateCommand(Player player, Integer level, String command, String name) {
+    @Permission("cranked.admin")
+    public void onLevelCommandCreateCommand(Player player, Integer level, String command, String[] name) {
         command = command.replace("-", " ");
-        name = name.replace("-", " ");
-
-        this.underworldLevelManager.getFromCache(level).getReward().addCommandOnClaim(command, name);
+        this.underworldLevelManager.getFromCache(level).getReward().addCommandOnClaim(command, String.join(" ", name));
     }
 
     @SubCommand("level")
+    @Permission("cranked.admin")
     public void onLevelGuiOpenCommand(Player player) {
         UnderworldLevelsUI underworldLevelsUI = new UnderworldLevelsUI(player);
         underworldLevelsUI.getLevelsUI().open(player);
     }
 
     @SubCommand("setlevel")
+    @Permission("cranked.admin")
     public void onSetLevelCommand(Player player, Integer level) {
         UnderworldPlayer underworldPlayer = this.underworldPlayerManager.getFromCache(player.getUniqueId());
         underworldPlayer.setLevel(level);
     }
 
     @SubCommand("debug")
+    @Permission("cranked.admin")
     public void debug(Player player) {
         Location location = player.getTargetBlock((Set<Material>) null, 5).getLocation();
         if (!this.waveSpawnerManager.containsKey(location)) return;

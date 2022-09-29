@@ -20,6 +20,9 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Getter
 public class UnderworldLevelsUI {
 
@@ -38,7 +41,7 @@ public class UnderworldLevelsUI {
 
         this.levelsUI = Gui.paginated()
                 .title(Component.text("Underworld Levels Menu"))
-                .pageSize(54)
+                .pageSize(28)
                 .rows(6)
                 .create();
 
@@ -59,13 +62,7 @@ public class UnderworldLevelsUI {
                 .addLore("")
                 .addLore("&3&lPlayer Info")
                 .addLore("&b&l * &fLevel&7: &b" + NumberUtils.formatMoney(underworldPlayer.getLevel()))
-                .addLore("&b&l * &fExperience&7: &b" + NumberUtils.formatMoney(underworldPlayer.getExp()))
-/*                .addLore("")
-                .addLore("&3&lServer Info")
-                .addLore("&b&l * &fValue&7: &2$&a" + NumberUtils.formatMoney(shardsManager.getValue()))
-                .addLore("&b&l * &fTotal Shards&7: &3♦&b" + NumberUtils.formatMoney(shardsManager.getTotalShards()))
-                .addLore("&b&l * &fRichest Player&7: &d" + shardsManager.getRichestPlayer().getOfflinePlayer().getName() + " &8➥ &3♦&b" + shardsManager.getRichestPlayer().getBalance())*/
-                .colorize()
+                .addLore("&b&l * &fExperience&7: &b" + NumberUtils.formatMoney(underworldPlayer.getExp())).colorize()
                 .build();
     }
 
@@ -75,6 +72,10 @@ public class UnderworldLevelsUI {
         ItemStack skull = isUnlocked ? greenSkull.clone() : redSkull.clone();
         String status = !isUnlocked ? "&c&lLOCKED" : underworldPlayer.isRewardClaimed(underworldLevel.getLevel()) ? "&a&lCLAIMED" : "&a&lUNLOCKED";
 
+
+        List<String> rewardsLore = new ArrayList<>(underworldLevel.getReward().getCommandsNamesOnClaim());
+        underworldLevel.getReward().getItemsOnClaim().forEach(item -> rewardsLore.add(item.getItemMeta().getDisplayName()));
+
         return new ItemBuilder(skull)
                 .setName("&f&lLevel " + underworldLevel.getLevel())
                 .addLore(
@@ -83,6 +84,7 @@ public class UnderworldLevelsUI {
                         "",
                         status
                 )
+                .addLore(rewardsLore)
                 .colorize()
                 .build();
     }

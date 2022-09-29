@@ -55,6 +55,5 @@ public class NoPot extends BossAbility implements Listener {
             event.getEntity().remove();
             player.sendMessage(CC.translate("&c&l(!) &cYou cannot throw potions while blocked"));
         }
-
     }
 }
