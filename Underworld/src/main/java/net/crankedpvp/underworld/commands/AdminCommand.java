@@ -82,7 +82,7 @@ public class AdminCommand extends CommandBase {
             return;
         }
 
-        this.underworldLevelManager.getFromCache(level).getReward().addItemOnClaim(player.getItemInHand());
+        this.underworldLevelManager.getFromCache(level).getReward().addItemOnClaim(player.getItemInHand().clone());
     }
 
     @SubCommand("clevel")
@@ -103,6 +103,11 @@ public class AdminCommand extends CommandBase {
     @Permission("cranked.admin")
     public void onSetLevelCommand(Player player, Integer level) {
         UnderworldPlayer underworldPlayer = this.underworldPlayerManager.getFromCache(player.getUniqueId());
+
+        for (int i = underworldPlayer.getLevel(); i <= level; i++) {
+            underworldPlayer.getNotClaimedRewards().add(i);
+        }
+
         underworldPlayer.setLevel(level);
     }
 

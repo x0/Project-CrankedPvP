@@ -3,9 +3,11 @@ package net.crankedpvp.underworld.struct.levels;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
+import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -34,7 +36,21 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     }
 
     public boolean isRewardClaimed(int level) {
-        return notClaimedRewards.contains(level);
+        return !notClaimedRewards.contains(level);
+    }
+
+    public void claimReward(UnderworldLevel underworldLevel) {
+        this.notClaimedRewards.remove(underworldLevel.getLevel());
+
+        Player player = this.getPlayer();
+
+        for (ItemStack itemStack : underworldLevel.getReward().getItemsOnClaim()) {
+            PlayerUtils.giveOrDropProtectedItem(player, itemStack, 10);
+        }
+
+        for (String command : underworldLevel.getReward().getCommandsOnClaim()) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("{player}", player.getName()));
+        }
     }
 
     @Override

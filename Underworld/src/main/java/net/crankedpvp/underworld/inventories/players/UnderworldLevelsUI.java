@@ -1,5 +1,6 @@
 package net.crankedpvp.underworld.inventories.players;
 
+import dev.triumphteam.gui.components.GuiAction;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
@@ -9,6 +10,7 @@ import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.inventories.wavespawner.WaveSpawnerSelectBossUI;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
 import net.crankedpvp.underworld.struct.levels.UnderworldPlayer;
@@ -18,6 +20,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
@@ -52,7 +55,7 @@ public class UnderworldLevelsUI {
         this.levelsUI.setItem(6, 7, new GuiItem(this.createNextItem(), event -> this.levelsUI.next()));
 
         for (UnderworldLevel underworldLevel : this.underworldLevelManager.getCacheValues()) {
-            this.levelsUI.addItem(new GuiItem(this.createLevelItem(underworldLevel, underworldPlayer)));
+            this.levelsUI.addItem(new GuiItem(this.createLevelItem(underworldLevel, underworldPlayer), this.getLevelItemOnCLickRedeemReward(underworldLevel, underworldPlayer)));
         }
     }
 
@@ -73,20 +76,34 @@ public class UnderworldLevelsUI {
         String status = !isUnlocked ? "&c&lLOCKED" : underworldPlayer.isRewardClaimed(underworldLevel.getLevel()) ? "&a&lCLAIMED" : "&a&lUNLOCKED";
 
 
-        List<String> rewardsLore = new ArrayList<>(underworldLevel.getReward().getCommandsNamesOnClaim());
-        underworldLevel.getReward().getItemsOnClaim().forEach(item -> rewardsLore.add(item.getItemMeta().getDisplayName()));
+        List<String> rewardsLore = new ArrayList<>();
+        underworldLevel.getReward().getItemsOnClaim().forEach(item -> rewardsLore.add("&8- " + item.getItemMeta().getDisplayName()));
+        underworldLevel.getReward().getCommandsNamesOnClaim().forEach(commandName -> rewardsLore.add("&8- " + commandName));
+
+        if (rewardsLore.isEmpty()) rewardsLore.add("&8- " + "&cNone");
+
+        double exp = underworldPlayer.getLevel() > underworldLevel.getLevel() ? underworldLevel.getRequiredExp() : underworldPlayer.getLevel() == underworldLevel.getLevel() ? underworldPlayer.getExp() : 0;
 
         return new ItemBuilder(skull)
                 .setName("&f&lLevel " + underworldLevel.getLevel())
                 .addLore(
                         "",
-                        "&f&lEXP: &a" + 0 + "&8/&c" + NumberUtils.formatMoney(underworldLevel.getRequiredExp()),
-                        "",
-                        status
+                        "&f&lEXP: &a" + NumberUtils.formatMoney(exp) + "&8/&c" + NumberUtils.formatMoney(underworldLevel.getRequiredExp()),
+                        ""
                 )
                 .addLore(rewardsLore)
+                .addLore("", status)
                 .colorize()
                 .build();
+    }
+
+    private GuiAction<InventoryClickEvent> getLevelItemOnCLickRedeemReward(UnderworldLevel underworldLevel, UnderworldPlayer underworldPlayer) {
+        return event -> {
+            if (underworldPlayer.getNotClaimedRewards().contains(underworldLevel.getLevel())) {
+                underworldPlayer.claimReward(underworldLevel);
+                this.levelsUI.updateItem(event.getSlot(), this.createLevelItem(underworldLevel, underworldPlayer));
+            }
+        };
     }
 
     public ItemStack createPreviousItem() {
