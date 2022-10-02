@@ -110,7 +110,7 @@ public class SlotBotInventory {
         }
     }
 
-    private void moveSlots() {
+    private void moveItemSlotsDownOneRow() {
         for(int i = 0; i < this.insertedTickets; i++) {
             this.slotBotInventory.updateItem(21 + i, Objects.requireNonNull(this.slotBotInventory.getGuiItem(21 + i - 9)));
             this.slotBotInventory.updateItem(21 + i - 9, Objects.requireNonNull(this.slotBotInventory.getGuiItem(21 + i - 9 - 9)));
@@ -124,7 +124,7 @@ public class SlotBotInventory {
         this.taskID = player.getServer().getScheduler().scheduleAsyncRepeatingTask(plugin, () -> {
             if(!player.getOpenInventory().getTopInventory().getTitle().contains("Slot Bot")) plugin.getServer().getScheduler().cancelTask(this.taskID);
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 1.0F, 1.0F);
-            moveSlots();
+            moveItemSlotsDownOneRow();
             counter.getAndIncrement();
             if(counter.get() == 20) {
                 plugin.getServer().getScheduler().cancelTask(this.taskID);

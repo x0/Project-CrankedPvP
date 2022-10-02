@@ -15,11 +15,11 @@ public class RenameCommand extends CommandBase {
 
     @Default
     @Permission("cranked.admin")
-    public void defaultCommand(final CommandSender commandSender, final String text) {
+    public void defaultCommand(final CommandSender commandSender, final String[] text) {
         Player player = (Player) commandSender;
         if(player.getItemInHand() == null || player.getItemInHand().getType() == Material.AIR) return;
         ItemBuilder itemBuilder = new ItemBuilder(player.getItemInHand());
-        itemBuilder.setName(text);
+        itemBuilder.setName(String.join(" ", text));
         player.setItemInHand(itemBuilder.colorize().build());
         player.updateInventory();
         player.sendMessage(CC.translate("&aSuccessfully renamed your item"));

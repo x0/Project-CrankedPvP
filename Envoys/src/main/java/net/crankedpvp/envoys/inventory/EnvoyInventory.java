@@ -29,7 +29,7 @@ public class EnvoyInventory {
     }
 
     private ItemStack createInformationItem() {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.PAPER, "&e&lEnvoy Information");
+        final ItemBuilder itemBuilder = new ItemBuilder(Material.PAPER, "&e&lEnvoy Information");
         itemBuilder.setLore(Arrays.asList(
                 "&7Envoys are &fpassive &7events where",
                 "&7players roam the &cwarzone &7to find",
@@ -40,21 +40,23 @@ public class EnvoyInventory {
                 "&7While searching for &eenvoy &7crates,",
                 "&7it is possible for you to be attacked",
                 "&7by &cenemy &7players who are also searching",
-                "&7for &eenvoy &7crates. Be aware, and &agood &7luck."));
+                "&7for &eenvoy &7crates. Be aware, and &agood &7luck.",
+                "",
+                "&7Envoys occur every &f25-35 minutes"));
         return itemBuilder.colorize().build();
     }
 
     private ItemStack createExitItem() {
-        ItemStack item = new ItemStack(Material.FENCE_GATE);
-        ItemMeta meta = item.getItemMeta();
+        final ItemStack item = new ItemStack(Material.REDSTONE);
+        final ItemMeta meta = item.getItemMeta();
         meta.setDisplayName(CC.translate("&cExit envoy inventory"));
         item.setItemMeta(meta);
         return item;
     }
 
     private ItemStack createFillerItem() {
-        ItemStack item = new ItemStack(Material.STAINED_GLASS_PANE, 1, DyeColor.GRAY.getWoolData());
-        ItemMeta meta = item.getItemMeta();
+        final ItemStack item = new ItemStack(Material.STAINED_GLASS_PANE, 1, DyeColor.GRAY.getWoolData());
+        final ItemMeta meta = item.getItemMeta();
         meta.setDisplayName(CC.translate("&cCranked&fPvP"));
         item.setItemMeta(meta);
         return item;

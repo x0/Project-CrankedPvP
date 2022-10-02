@@ -18,10 +18,10 @@ public class EnvoyCommand extends CommandBase {
     }
 
     @Default
-    public void defaultCommand(CommandSender commandSender) {
+    public void defaultCommand(final CommandSender commandSender) {
         if(commandSender instanceof Player) {
-            Player player = (Player)commandSender;
-            EnvoyInventory envoyInventory = new EnvoyInventory();
+            final Player player = (Player)commandSender;
+            final EnvoyInventory envoyInventory = new EnvoyInventory();
             envoyInventory.getUI().open(player);
             player.playSound(player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
         }
