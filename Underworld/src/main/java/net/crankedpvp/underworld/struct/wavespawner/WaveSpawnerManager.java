@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public class WaveSpawnerManager extends NewSaveLoadManager<Location, WaveSpawner> {
 
     public WaveSpawnerManager(UnderworldPlugin plugin) {
-        super(plugin, plugin.getGson(), "data/", WaveSpawner.class);
+        super(plugin, plugin.getGson(), "wave-spawner-data/", WaveSpawner.class);
     }
 
     public boolean containsKey(Location location) {

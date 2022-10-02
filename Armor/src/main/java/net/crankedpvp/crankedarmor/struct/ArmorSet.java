@@ -73,10 +73,11 @@ public abstract class ArmorSet implements Listener {
 
     public ItemStack applyData(ItemStack itemStack) {
         ItemBuilder itemBuilder = new ItemBuilder(itemStack).addLore(this.getArmorLore());
-        NBTItem wrapper = new NBTItem(itemBuilder.build());
-        NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
+        NBTItem nbtItem = new NBTItem(itemBuilder.build());
+        NBTCompound cosmicData = nbtItem.getOrCreateCompound("cosmicData");
         cosmicData.setString("armorSetType", this.getName());
-        return wrapper.getItem();
+        nbtItem.setString("armorSet", this.getID());
+        return nbtItem.getItem();
     }
 
 

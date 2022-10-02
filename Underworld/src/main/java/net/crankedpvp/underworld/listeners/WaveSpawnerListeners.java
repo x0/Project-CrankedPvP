@@ -7,7 +7,7 @@ import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.inventories.wavespawner.WaveSpawnerSettingsUI;
 import net.crankedpvp.underworld.struct.wavespawner.BossToSpawn;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
-import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerDifficulty;
+import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerManager;
 import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
 import org.bukkit.Location;
@@ -23,12 +23,19 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerStrings.WAVE_SPAWNER_DEFAULT_BOSS;
 
 public class WaveSpawnerListeners implements Listener {
 
-    private final static List<Material> WAVE_SPAWNER_BLOCKS = Arrays.asList(Material.CHEST, Material.ENDER_CHEST, Material.BEACON);
+    private final static List<Material> WAVE_SPAWNER_BLOCKS;
+
+    static {
+        WAVE_SPAWNER_BLOCKS = Arrays.stream(WaveSpawnerTier.values())
+                .map(WaveSpawnerTier::getMaterial)
+                .collect(Collectors.toList());
+    }
 
     private final WaveSpawnerManager waveSpawnerManager;
 
@@ -60,7 +67,7 @@ public class WaveSpawnerListeners implements Listener {
             waveSpawnerSettingsUI = new WaveSpawnerSettingsUI(event.getPlayer(),
                     event.getBlock().getLocation(),
                     60,
-                    WaveSpawnerDifficulty.EASY,
+                    WaveSpawnerTier.TIER_I,
                     LootTableType.BOSS_TIER_ONE_DEMON,
                     BossToSpawn.builder().boss(WAVE_SPAWNER_DEFAULT_BOSS).build()
             );
@@ -86,8 +93,7 @@ public class WaveSpawnerListeners implements Listener {
     @EventHandler
     public void onWaveSpawnerInteract(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
-        Material clickedBlockType = event.getClickedBlock().getType();
-        if (clickedBlockType != Material.CHEST && clickedBlockType != Material.ENDER_CHEST && clickedBlockType != Material.BEACON) return;
+        if (!WAVE_SPAWNER_BLOCKS.contains(event.getClickedBlock().getType())) return;
         Location location = event.getClickedBlock().getLocation();
         if (!this.waveSpawnerManager.containsKey(location)) return;
 

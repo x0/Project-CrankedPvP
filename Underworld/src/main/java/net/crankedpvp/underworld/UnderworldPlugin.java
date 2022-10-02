@@ -8,7 +8,8 @@ import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.gson.Gson;
 import net.crankedpvp.storageutils.utils.LocationDeserializer;
 import net.crankedpvp.storageutils.utils.LocationSerializer;
-import net.crankedpvp.underworld.commands.AdminCommand;
+import net.crankedpvp.underworld.commands.AdminUnderworldLevelsCommand;
+import net.crankedpvp.underworld.commands.AdminWaveSpawnerCommand;
 import net.crankedpvp.underworld.listeners.UnderworldPlayerListeners;
 import net.crankedpvp.underworld.listeners.WaveSpawnerListeners;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
@@ -61,7 +62,7 @@ public class UnderworldPlugin extends JavaPlugin {
         this.underworldLevelManager.loadAll();
 
         this.commandManager = new CommandManager(this);
-        this.commandManager.register(new AdminCommand(this));
+        this.commandManager.register(new AdminWaveSpawnerCommand(this), new AdminUnderworldLevelsCommand(this));
 
         PluginUtils.registerListeners(this, new WaveSpawnerListeners(this), new UnderworldPlayerListeners(this));
 

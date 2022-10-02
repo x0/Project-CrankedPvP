@@ -15,7 +15,7 @@ import net.crankedpvp.underworld.items.WaveSpawnerItem;
 import net.crankedpvp.underworld.struct.wavespawner.BossToSpawn;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerManager;
-import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerDifficulty;
+import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
@@ -33,7 +33,7 @@ import java.util.stream.Collectors;
 public class WaveSpawnerSettingsUI {
 
     private Gui waveSpawnerInventory;
-    private WaveSpawnerDifficulty waveSpawnerDifficulty;
+    private WaveSpawnerTier waveSpawnerTier;
     private int time;
     private final Player player;
     private final Location location;
@@ -42,19 +42,19 @@ public class WaveSpawnerSettingsUI {
     private final WaveSpawnerManager waveSpawnerManager;
 
     public WaveSpawnerSettingsUI(Player player, Location location, WaveSpawner waveSpawner) {
-        this(player, location, waveSpawner.getTimeBetweenEachWaves(), waveSpawner.getWaveSpawnerDifficulty(), waveSpawner.getLootTableType(), waveSpawner.getBossesToSpawn());
+        this(player, location, waveSpawner.getTimeBetweenEachWaves(), waveSpawner.getWaveSpawnerTier(), waveSpawner.getLootTableType(), waveSpawner.getBossesToSpawn());
     }
 
-    public WaveSpawnerSettingsUI(Player player, Location location, int time, WaveSpawnerDifficulty waveSpawnerDifficulty, LootTableType lootList, BossToSpawn... bossesToSpawn) {
-        this(player, location, time, waveSpawnerDifficulty, lootList, Arrays.stream(bossesToSpawn).collect(Collectors.toList()));
+    public WaveSpawnerSettingsUI(Player player, Location location, int time, WaveSpawnerTier waveSpawnerTier, LootTableType lootList, BossToSpawn... bossesToSpawn) {
+        this(player, location, time, waveSpawnerTier, lootList, Arrays.stream(bossesToSpawn).collect(Collectors.toList()));
     }
 
-    public WaveSpawnerSettingsUI(Player player, Location location, int time, WaveSpawnerDifficulty waveSpawnerDifficulty, LootTableType lootList, List<BossToSpawn> bossesToSpawn) {
+    public WaveSpawnerSettingsUI(Player player, Location location, int time, WaveSpawnerTier waveSpawnerTier, LootTableType lootList, List<BossToSpawn> bossesToSpawn) {
         this.waveSpawnerManager = UnderworldPlugin.getInstance().getWaveSpawnerManager();
         this.player = player;
         this.location = location;
         this.time = time;
-        this.waveSpawnerDifficulty = waveSpawnerDifficulty;
+        this.waveSpawnerTier = waveSpawnerTier;
         this.bossesToSpawn = bossesToSpawn;
         this.loot = lootList;
 
@@ -81,22 +81,22 @@ public class WaveSpawnerSettingsUI {
 
     private GuiAction<InventoryCloseEvent> getCloseInventoryAction() {
         return event -> {
-            this.location.getBlock().setType(this.waveSpawnerDifficulty.getMaterial());
+            this.location.getBlock().setType(this.waveSpawnerTier.getMaterial());
 
             if (this.waveSpawnerManager.containsKey(location)) {
                 WaveSpawner waveSpawner = this.waveSpawnerManager.getFromCache(location);
 
-                waveSpawner.setWaveSpawnerDifficulty(waveSpawnerDifficulty);
+                waveSpawner.setWaveSpawnerTier(waveSpawnerTier);
                 waveSpawner.setTimeBetweenEachWaves(time);
                 waveSpawner.setBossesToSpawn(bossesToSpawn);
                 waveSpawner.setLootTableType(loot);
 
                 waveSpawner.spawnWaveSpawnerBlock();
-                waveSpawner.updateHologramDifficulty();
+                waveSpawner.updateHologramTier();
             } else {
                 this.waveSpawnerManager.addToCache(new WaveSpawner(
                         this.location,
-                        this.waveSpawnerDifficulty,
+                        this.waveSpawnerTier,
                         this.time,
                         this.loot,
                         this.bossesToSpawn
@@ -115,7 +115,7 @@ public class WaveSpawnerSettingsUI {
 
     private GuiAction<InventoryClickEvent> getEditDifficultyAction() {
         return event -> {
-            this.waveSpawnerDifficulty = this.waveSpawnerDifficulty.next();
+            this.waveSpawnerTier = this.waveSpawnerTier.next();
 
             this.waveSpawnerInventory.updateItem(3, 7, this.createEditBlockDifficultyItem());
         };
@@ -184,7 +184,7 @@ public class WaveSpawnerSettingsUI {
                         "&7Left-Click to cycle through",
                         "&7the different difficulties",
                         "",
-                        "&cCurrent Difficulty: &7" + this.waveSpawnerDifficulty.getFormatedName()
+                        "&cCurrent Difficulty: &7" + this.waveSpawnerTier.getFormatedName()
                 )
                 .colorize()
                 .build();

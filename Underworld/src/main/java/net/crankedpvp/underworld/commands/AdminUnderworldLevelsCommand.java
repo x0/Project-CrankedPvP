@@ -1,0 +1,73 @@
+package net.crankedpvp.underworld.commands;
+
+import me.mattstudios.mf.annotations.Command;
+import me.mattstudios.mf.annotations.Default;
+import me.mattstudios.mf.annotations.Permission;
+import me.mattstudios.mf.annotations.SubCommand;
+import me.mattstudios.mf.base.CommandBase;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
+import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.inventories.players.UnderworldLevelsUI;
+import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
+import net.crankedpvp.underworld.struct.levels.UnderworldPlayer;
+import net.crankedpvp.underworld.struct.levels.UnderworldPlayerManager;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+
+@Command("cul")
+public class AdminUnderworldLevelsCommand extends CommandBase {
+
+
+    private final UnderworldLevelManager underworldLevelManager;
+    private final UnderworldPlayerManager underworldPlayerManager;
+
+    public AdminUnderworldLevelsCommand(UnderworldPlugin plugin) {
+        this.underworldLevelManager = plugin.getUnderworldLevelManager();
+        this.underworldPlayerManager = plugin.getUnderworldPlayerManager();
+    }
+
+    @Default
+    public void onCommand(CommandSender sender) {
+
+    }
+
+    @SubCommand("additem")
+    @Permission("cranked.admin")
+    public void onLevelItemCreateCommand(Player player, Integer level) {
+        if (ItemUtils.isAirOrNull(player.getItemInHand())) {
+            player.sendMessage(CC.Red + "You need an item in your hand to execute this command");
+            return;
+        }
+
+        this.underworldLevelManager.getFromCache(level).getReward().addItemOnClaim(player.getItemInHand().clone());
+    }
+
+    @SubCommand("addcommand")
+    @Permission("cranked.admin")
+    public void onLevelCommandCreateCommand(Player player, Integer level, String command, String[] name) {
+        command = command.replace("-", " ");
+        this.underworldLevelManager.getFromCache(level).getReward().addCommandOnClaim(command, String.join(" ", name));
+    }
+
+    @SubCommand("levelgui")
+    @Permission("cranked.admin")
+    public void onLevelGuiOpenCommand(Player player) {
+        UnderworldLevelsUI underworldLevelsUI = new UnderworldLevelsUI(player);
+        underworldLevelsUI.getLevelsUI().open(player);
+    }
+
+    @SubCommand("setlevel")
+    @Permission("cranked.admin")
+    public void onSetLevelCommand(Player sender, Player player, Integer level) {
+        UnderworldPlayer underworldPlayer = this.underworldPlayerManager.getFromCache(player.getUniqueId());
+
+        for (int i = underworldPlayer.getLevel(); i <= level; i++) {
+            underworldPlayer.getNotClaimedRewards().add(i);
+        }
+
+        underworldPlayer.setLevel(level);
+    }
+
+}
+
