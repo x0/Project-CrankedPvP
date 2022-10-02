@@ -13,7 +13,6 @@ import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitRunnable;
 
 @Getter
 public class CrankedCore extends JavaPlugin {
@@ -71,6 +70,7 @@ public class CrankedCore extends JavaPlugin {
                 , new ExpBottleListener()
                 , new MoneyNoteListener()
                 , new EnderpearlStackListener()
+                , new MOTDListener()
 
         );
 
@@ -88,7 +88,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new NearCommand(this));
         this.commandManager.register(new TogglesCommand());
         this.commandManager.register(new RenameCommand());
-        this.commandManager.register(new AddloreCommand());
+        this.commandManager.register(new LoreCommand());
 
 
 

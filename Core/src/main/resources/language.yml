@@ -2,6 +2,10 @@ BLESS:
   - "           &e&l** BLESSED **       "
   - "&7&o(( You have removed all debuff effects ))"
   -
+MOTD:
+  - "&fWelcome"
+  - "&6To"
+  - "&cCranked"
 NO_PERMISSION: "&cYou do not have permission to do this"
 
 CANNOT_INVSEE_YOURSELF: "&a&lCore &8➥ &7You cannot /invsee yourself!"

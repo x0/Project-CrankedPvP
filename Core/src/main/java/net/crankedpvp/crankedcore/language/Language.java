@@ -15,6 +15,7 @@ import java.util.stream.Collectors;
 public enum Language {
 
     BLESS,
+    MOTD,
     NO_PERMISSION,
     INVSEE,
     CANNOT_INVSEE_YOURSELF,
