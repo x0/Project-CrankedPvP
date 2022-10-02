@@ -38,6 +38,13 @@ public class LootPreviewInventory {
             event.setCancelled(true);
         }));
 
+
+        this.slotBotPreviewInventory.updateItem(6, 5, new GuiItem(new ItemBuilder(Material.BED, "&cReturn to Slot Bot").colorize().build(), event -> {
+            player.closeInventory();
+            SlotBotInventory slotBotInventory = new SlotBotInventory(player);
+            slotBotInventory.getSlotBotInventory().open(player);
+        }));
+
         SlotBotAPI.getRewards().stream()
                 .filter(Objects::nonNull)
                 .filter(ItemStack::hasItemMeta)

@@ -7,6 +7,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.slotbot.SlotBotAPI;
 import net.crankedpvp.slotbot.SlotBotPlugin;
+import net.crankedpvp.slotbot.struct.GameStatus;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -19,11 +20,11 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class SlotBotInventory {
 
+    private GameStatus gameStatus = GameStatus.WAITING;
     private Player player = null;
     private boolean isSpinning = false;
     private int insertedTickets = 0;
-    private final List<ItemStack> rewards = new ArrayList<>();
-    private final Map<Integer, Integer> taskBySlot = new HashMap<>();
+    private int taskID = 0;
 
     @Getter
     private final Gui slotBotInventory;
@@ -34,7 +35,7 @@ public class SlotBotInventory {
         this.slotBotInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
         handleInventoryClosure();
-        setupPlayerInteractEvent();
+        enableSlotBotAddition();
         setupHowToPlayItem();
         setupLootTableItem();
         updateSpinItem();
@@ -61,71 +62,115 @@ public class SlotBotInventory {
         ItemStack spinItem = getSpinItem();
         this.slotBotInventory.updateItem(2, 9, new GuiItem(spinItem, event -> {
             if(this.isSpinning) {
-                event.setCancelled(true);
-                this.player.sendMessage(CC.translate("&cYou are already rolling these tickets"));
-                this.player.playSound(this.player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+                handleItemRewarding();
                 return;
             }
 
-            if(this.insertedTickets == 0) {
-                event.setCancelled(true);
-                this.player.sendMessage(CC.translate("&cYou have no tickets inserted"));
-                this.player.playSound(this.player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
-                return;
-            }
+            if(checkNoInsertedTickets()) return;
 
+
+            this.gameStatus = GameStatus.SPINNING;
             this.isSpinning = true;
-            setupLootToGet();
             updateSpinItem();
-            for(int i = 0; i < this.insertedTickets; i++) {
-                updateItemTask(12 + i, i, this.player);
-            }
+            updateItemTask(player);
+            this.slotBotInventory.updateItem(2, 3, new GuiItem(getRewardRowGlass()));
+            this.slotBotInventory.updateItem(2, 7, new GuiItem(getRewardRowGlass()));
         }));
     }
 
-    private void setupLootToGet() {
-        for(int i = 0; i < this.insertedTickets; i++) {
-            this.rewards.add(SlotBotAPI.getRandomItem());
+    private boolean checkNoInsertedTickets() {
+        if(this.insertedTickets == 0) {
+            this.player.sendMessage(CC.translate("&cYou have no tickets inserted"));
+            this.player.playSound(this.player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            return true;
+        }
+        return false;
+    }
+
+    private void handleItemRewarding() {
+        SlotBotPlugin plugin = SlotBotPlugin.getInstance();
+        plugin.getServer().getScheduler().cancelTask(this.taskID);
+        int rewards = this.insertedTickets;
+        this.insertedTickets = 0;
+        this.isSpinning = false;
+        this.gameStatus = GameStatus.FINISHING;
+        if(this.player.getOpenInventory().getTopInventory().getTitle().equals("Slot Bot")) {
+            for(int i = 0; i < rewards; i++) {
+                ItemStack randomReward = SlotBotAPI.getRandomItem();
+                this.slotBotInventory.updateItem(12 + i, new GuiItem(randomReward));
+                this.player.getInventory().addItem(randomReward);
+            }
+            resetSlotBotInventory();
+            return;
+        }
+
+        for(int i = 0; i < rewards; i++) {
+            ItemStack randomReward = SlotBotAPI.getRandomItem();
+            this.player.getInventory().addItem(randomReward);
         }
     }
 
-    private void updateItemTask(int slot, int index, Player player) {
+    private void moveSlots() {
+        for(int i = 0; i < this.insertedTickets; i++) {
+            this.slotBotInventory.updateItem(21 + i, Objects.requireNonNull(this.slotBotInventory.getGuiItem(21 + i - 9)));
+            this.slotBotInventory.updateItem(21 + i - 9, Objects.requireNonNull(this.slotBotInventory.getGuiItem(21 + i - 9 - 9)));
+            this.slotBotInventory.updateItem(21 + i - 9 - 9, new GuiItem(SlotBotAPI.getRandomItem()));
+        }
+    }
+
+    private void updateItemTask(Player player) {
         SlotBotPlugin plugin = SlotBotPlugin.getInstance();
         AtomicInteger counter = new AtomicInteger();
-        this.taskBySlot.put(slot, player.getServer().getScheduler().scheduleAsyncRepeatingTask(plugin, () -> {
-            if(!player.getOpenInventory().getTopInventory().getTitle().contains("Slot Bot")) plugin.getServer().getScheduler().cancelTask(this.taskBySlot.get(slot));;
+        this.taskID = player.getServer().getScheduler().scheduleAsyncRepeatingTask(plugin, () -> {
+            if(!player.getOpenInventory().getTopInventory().getTitle().contains("Slot Bot")) plugin.getServer().getScheduler().cancelTask(this.taskID);
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 1.0F, 1.0F);
-            this.slotBotInventory.updateItem(slot, new GuiItem(SlotBotAPI.getRandomItem()));
+            moveSlots();
             counter.getAndIncrement();
-            if(counter.get() == 15) {
-                plugin.getServer().getScheduler().cancelTask(this.taskBySlot.get(slot));
-                plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
-                    this.slotBotInventory.updateItem(slot, new GuiItem(this.rewards.get(index)));
-                    this.player.getInventory().addItem(this.rewards.get(index));
-                }, 5L);
-                this.isSpinning = false;
-                this.insertedTickets--;
-                if(insertedTickets == 0) plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
-                    setupGlassSlots();
-                    updateSpinItem();
-                }, 40L);
+            if(counter.get() == 20) {
+                plugin.getServer().getScheduler().cancelTask(this.taskID);
+                plugin.getServer().getScheduler().runTaskLater(plugin, this::handleItemRewarding, 5L);
+
             }
-        }, 0L, 4L));
+        }, 0L, 4L);
+    }
+
+    private void resetSlotBotInventory() {
+        SlotBotPlugin.getInstance().getServer().getScheduler().runTaskLater(SlotBotPlugin.getInstance(), () -> {
+            setupGlassSlots();
+            updateSpinItem();
+            this.isSpinning = false;
+            this.slotBotInventory.removeItem(2, 3);
+            this.slotBotInventory.removeItem(2, 7);
+            this.gameStatus = GameStatus.WAITING;
+        }, 40L);
+
     }
 
     private ItemStack getSpinItem() {
         Material material = this.insertedTickets == 0 ? Material.MAGMA_CREAM : Material.SLIME_BALL;
-        String name = this.insertedTickets == 0 ? "&c&lSpin (&7Missing Ticket&c&l)" : "&a&lSpin (&7" + this.insertedTickets + " Tickets&a&l)";
-        List<String> lore = this.insertedTickets == 0 ? Arrays.asList(
+        String name = this.gameStatus == GameStatus.SPINNING ? "&a&lSpinning..." : this.insertedTickets == 0 ? "&c&lSpin (&7Missing Ticket&c&l)" : "&a&lSpin (&7" + this.insertedTickets + " Tickets&a&l)";
+
+        List<String> lore =
+                this.isSpinning ?
+                        Arrays.asList(
+                        "&7Your slot bot tickets are",
+                        "&7currently rolling in the machine",
+                        "",
+                        "&7Click to skip the animation")
+
+                : this.insertedTickets == 0 ? Arrays.asList(
                         "&7You must insert at least",
                         "&7one ticket before you can",
                         "&7roll the slot bot machine") : Collections.singletonList("&7Click to spin the bot");
+
         ItemBuilder itemBuilder = new ItemBuilder(material, name, lore).colorize();
         return itemBuilder.colorize().build();
     }
 
-    private void setupPlayerInteractEvent() {
+    private void enableSlotBotAddition() {
         this.slotBotInventory.setPlayerInventoryAction(event -> {
+            if(this.isSpinning) return;
+            if(this.gameStatus == GameStatus.FINISHING) return;
             ItemStack clickedItem = event.getCurrentItem();
             if(!SlotBotAPI.isSlotBot(clickedItem)) return;
             if(this.insertedTickets == 3) return;
@@ -168,12 +213,15 @@ public class SlotBotInventory {
     private void handleInventoryClosure() {
         this.slotBotInventory.setCloseGuiAction(inventoryCloseEvent -> {
             if(this.isSpinning) {
-                this.rewards.forEach(itemStack -> this.player.getInventory().addItem(itemStack));
-                this.taskBySlot.forEach((slot, task) -> SlotBotPlugin.getInstance().getServer().getScheduler().cancelTask(task));
-                this.taskBySlot.clear();
+                SlotBotPlugin.getInstance().getServer().getScheduler().cancelTask(this.taskID);
+                for(int i = 0; i < this.insertedTickets; i++) {
+                    ItemStack randomReward = SlotBotAPI.getRandomItem();
+                    this.player.getInventory().addItem(randomReward);
+                }
                 return;
             }
 
+            if(insertedTickets == 0) return;
             this.player.getInventory().addItem(SlotBotAPI.getSlotBotTicket(insertedTickets));
             this.player.sendMessage(CC.translate("&aYour slot bots were returned to your inventory"));
         });
@@ -208,6 +256,12 @@ public class SlotBotInventory {
         return new ItemBuilder(Material.STAINED_GLASS_PANE, 1, DyeColor.LIME.getData(), "&a&lReward Slot",
                 "&7The item which lands on this slot",
                 "&7will be the item that you receive").colorize().build();
+    }
+
+    private ItemStack getRewardRowGlass() {
+        return new ItemBuilder(Material.STAINED_GLASS_PANE, 1, DyeColor.BLACK.getData(), "&a&lReward Row",
+                "&7The item(s) which land in this row",
+                "&7are the item(s) you will receive").setGlowing().colorize().build();
     }
 
     private ItemStack getFillingGlass() {
