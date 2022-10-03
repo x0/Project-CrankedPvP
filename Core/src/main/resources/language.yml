@@ -42,6 +42,12 @@ INVALID_NUMBER: "&a&lCore &8➥ &7This is not a valid number, try again!"
 
 NEAR_TOO_MANY_PLAYERS: "&a&lCore &8➥ &7There are too many nearby players!"
 
+max_warzone_claims: 2
+CLAIM_MAX_REACHED: "&a&lCore &8➥ &7You can only claim a max of &f%max%&7 claims touching the &f%region%&7 Warzone."
+CLAIM_OBTAINED: "&a&lCore &8➥ &7You have claimed land touching the &f%region%&7 Warzone."
+CLAIM_OBTAINED_OTHER: "&a&lCore &8➥ &7%claimer% has claimed land touching the &f%region%&7 Warzone."
+
+
 ADMIN_RELOADING: "&a&lCore &8➥ &7Reloading configs now..."
 ADMIN_RELOADED: "&a&lCore &8➥ &7Reloaded configs and other cool stuff. Took &d%took%ms&7."
 

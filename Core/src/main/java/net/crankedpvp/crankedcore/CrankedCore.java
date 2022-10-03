@@ -71,6 +71,7 @@ public class CrankedCore extends JavaPlugin {
                 , new MoneyNoteListener()
                 , new EnderpearlStackListener()
                 , new MOTDListener()
+                , new WarzoneClaimListener()
 
         );
 

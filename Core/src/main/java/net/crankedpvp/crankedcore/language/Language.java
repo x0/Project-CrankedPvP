@@ -38,6 +38,10 @@ public enum Language {
     NEAR_TOO_MANY_PLAYERS,
     CANNOT_INVSEE_GHOST_MASK,
     ADMIN_RELOADING,
+    CLAIM_MAX_REACHED,
+    CLAIM_OBTAINED,
+    CLAIM_OBTAINED_OTHER,
+    max_warzone_claims,
     ADMIN_RELOADED
 
     ;

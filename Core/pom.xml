@@ -28,6 +28,7 @@
             <artifactId>Utils</artifactId>
             <groupId>net.crankedpvp</groupId>
         </dependency>
+
         <dependency>
             <artifactId>ChatTitles</artifactId>
             <groupId>net.crankedpvp</groupId>
@@ -46,6 +47,11 @@
             <artifactId>ItemFilter</artifactId>
             <groupId>net.crankedpvp</groupId>
             <version>1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.sk89q</groupId>
+            <artifactId>worldguard</artifactId>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>com.massivecraft</groupId>
