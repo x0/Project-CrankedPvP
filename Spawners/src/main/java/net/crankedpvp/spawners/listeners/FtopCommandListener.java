@@ -41,7 +41,7 @@ public class FtopCommandListener implements Listener {
             }
 
             player.sendMessage("");
-            player.sendMessage(CC.GreenB + "Top Factions (" + CC.WhiteB + page + CC.Green + "/" + CC.WhiteB + "5" + CC.GreenB + ")");
+            player.sendMessage(CC.RedB + "Top Factions (" + CC.WhiteB + page + CC.Red + "/" + CC.WhiteB + "5" + CC.RedB + ")");
             int pos = 1;
             int from = (page - 1) * 9;
             int to = (page - 1) * 9 + 9;
@@ -49,16 +49,16 @@ public class FtopCommandListener implements Listener {
             for (int x = from; x < to; x++) {
                 if (data.containsKey(x)) {
                     FactionData faction = data.get(x);
-                    TextComponent msg = new TextComponent(CC.GreenB + pos + ". " + CC.Green + faction.getFaction().getTag() + CC.Green + " - " + CC.WhiteB + "$" + NumberUtils.formatMoney(faction.getSpawnerValue()));
-                    String builder = CC.GreenB + CC.Underline + faction.getFaction().getTag() + "\n\n" +
-                            CC.White + "Member Wealth: " + CC.Green + "$" + NumberUtils.formatMoney(faction.getMemberValue()) + "\n" +
-                            CC.White + "Spawner Value: " + CC.Green + "$" + NumberUtils.formatMoney(faction.getSpawnerValue()) + "\n" +
-                            CC.White + "Spawners: " + CC.Green + faction.getSpawnerCount() + "\n" +
-                            CC.White + "Stacked Spawners: " + CC.Green + faction
+                    TextComponent msg = new TextComponent(CC.RedB + pos + ". " + CC.Red + faction.getFaction().getTag() + CC.Red + " - " + CC.WhiteB + "$" + NumberUtils.formatMoney(faction.getSpawnerValue()));
+                    String builder = CC.RedB + CC.Underline + faction.getFaction().getTag() + "\n\n" +
+                            CC.White + "Member Wealth: " + CC.Red + "$" + NumberUtils.formatMoney(faction.getMemberValue()) + "\n" +
+                            CC.White + "Spawner Value: " + CC.Red + "$" + NumberUtils.formatMoney(faction.getSpawnerValue()) + "\n" +
+                            CC.White + "Spawners: " + CC.Red + faction.getSpawnerCount() + "\n" +
+                            CC.White + "Stacked Spawners: " + CC.Red + faction
                             .getStackedSpawnerCount() +
                             "\n" +
                             CC.White + "Richest Member:\n" +
-                            " " + CC.Green + faction.getRichestPlayer() + ": $" + NumberUtils.formatMoney(faction.getRichestPlayerBalance());
+                            " " + CC.Red + faction.getRichestPlayer() + ": $" + NumberUtils.formatMoney(faction.getRichestPlayerBalance());
                     msg.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, (new ComponentBuilder(builder)).create()));
                     player.sendMessage(msg);
                     pos++;

@@ -7,9 +7,9 @@ public enum CrateType {
     COMMON("Common", "&7", ""),
     RARE("Rare", "&b", ""),
     LEGENDARY("Legendary", "&6", ""),
-    MYTHIC("Mythic", "&4", ""),
-    SEASON("Autumn", "&6", "&e"),
-    BOSS("Boss", "&e", "");
+    MYTHIC("Mythic", "&e", ""),
+    SEASON("Autumn", "&6", "&2"),
+    BOSS("Boss", "&4", "");
     private final String name;
 
     private final String prefix;

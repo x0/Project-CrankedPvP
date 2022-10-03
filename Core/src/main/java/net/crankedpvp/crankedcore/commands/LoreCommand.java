@@ -20,14 +20,19 @@ public class LoreCommand extends CommandBase {
 
     @Permission("cranked.admin")
     @SubCommand("add")
-    public void addLine(CommandSender commandSender, String text) {
+    public void addLine(CommandSender commandSender, String[] text) {
         Player player = (Player) commandSender;
         if(player.getItemInHand() == null || player.getItemInHand().getType() == Material.AIR) {
             player.sendMessage(CC.Red + "Please hold an item");
             return;
         }
         ItemBuilder itemBuilder = new ItemBuilder(player.getItemInHand());
-        itemBuilder.addLore(text);
+        StringBuilder stringBuilder = new StringBuilder();
+        for (String line : text) {
+            stringBuilder.append(line).append(" ");
+        }
+        stringBuilder.setLength(stringBuilder.length() - 1);
+        itemBuilder.addLore(stringBuilder.toString());
         player.setItemInHand(itemBuilder.colorize().build());
         player.updateInventory();
         player.sendMessage(CC.translate("&aSuccessfully &nadded&a lore line to your item"));
