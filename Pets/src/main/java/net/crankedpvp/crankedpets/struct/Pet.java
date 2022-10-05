@@ -32,10 +32,14 @@ public abstract class Pet implements Listener {
 
     public abstract void passiveAbility(Player player);
 
+    public abstract void disablePassiveAbility(Player player);
+
+
 
     public String getID() {
         return this.getName().toLowerCase(Locale.ROOT).replace(" ", "");
     }
+
 
     public ItemStack getItem() {
         if (isActivePet()) {
@@ -58,6 +62,8 @@ public abstract class Pet implements Listener {
             wrapper.setString("cosmicType", "pet");
             NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
             cosmicData.setString("petType", this.getID());
+            cosmicData.setLong("lastUsed", -1L);
+
             return wrapper.getItem();
         }
         ItemStack skull = SkullUtils.getSkull(this.getTexture());
@@ -74,6 +80,7 @@ public abstract class Pet implements Listener {
         wrapper.setString("cosmicType", "pet");
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
         cosmicData.setString("petType", this.getID());
+        cosmicData.setLong("lastUsed", -1L);
         return wrapper.getItem();
 
     }

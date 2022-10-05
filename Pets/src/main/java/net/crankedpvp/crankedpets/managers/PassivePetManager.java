@@ -1,10 +1,12 @@
 package net.crankedpvp.crankedpets.managers;
 
 import lombok.Getter;
+import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.cache.PassivePetCache;
 import net.crankedpvp.crankedpets.struct.Pet;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.*;
 
@@ -17,14 +19,26 @@ public class PassivePetManager {
         this.passivePetPlayers = new HashMap<>();
     }
 
-    public void activatePassivePet(Player player, Pet pet, int slot) {
+    public void activatePassivePet(Player player, Pet pet) {
         if (hasPetActivated(player, pet)) return;
-        addPetCache(player, new PassivePetCache(player, pet, slot));
+        addPetCache(player, new PassivePetCache(player, pet));
     }
 
     public void disablePassivePet(Player player, Pet pet) {
         if (!hasPetActivated(player, pet)) return;
         passivePetPlayers.get(player.getUniqueId()).remove(pet);
+        pet.disablePassiveAbility(player);
+    }
+
+    public void disableAllPassivePets(Player player) {
+        if (passivePetPlayers.containsKey(player.getUniqueId())) {
+            Set<Pet> pets = passivePetPlayers.get(player.getUniqueId()).keySet();
+            for (Pet pet : pets) {
+                pet.disablePassiveAbility(player);
+            }
+        }
+        passivePetPlayers.remove(player.getUniqueId());
+
     }
 
     public void addPetCache(Player player, PassivePetCache passivePetCache) {
@@ -40,6 +54,19 @@ public class PassivePetManager {
     public boolean hasPetActivated(Player player, Pet pet) {
         if (!passivePetPlayers.containsKey(player.getUniqueId())) return false;
         return passivePetPlayers.get(player.getUniqueId()).containsKey(pet);
+    }
+
+    public List<Pet> getPassivePets(Player player) {
+        List<Pet> pets = new ArrayList<>();
+        for (ItemStack item : player.getInventory().getContents()) {
+            if (CrankedPetsAPI.isPet(item)) {
+                Pet pet = CrankedPetsAPI.getPetFromItem(item);
+                if (!pet.isActivePet()) {
+                    pets.add(pet);
+                }
+            }
+        }
+        return pets;
     }
 
     public Collection<Player> getPlayersWithPet(Pet pet) {

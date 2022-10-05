@@ -1,29 +1,29 @@
 package net.crankedpvp.crankedpets.pets;
 
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.*;
 
-public class ChickenPet extends Pet {
+public class CowPet extends Pet {
 
-    private final Map<UUID, Long> playersUsingEXPPet = new HashMap<>();
 
     @Override
     public String getName() {
-        return "Chicken";
+        return "Cow";
     }
 
     @Override
     public String getDisplayName() {
-        return "&a&lChicken Pet";
+        return "&6&lCow Pet";
     }
 
     @Override
     public String getTexture() {
-        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTYzODQ2OWE1OTljZWVmNzIwNzUzNzYwMzI0OGE5YWIxMWZmNTkxZmQzNzhiZWE0NzM1YjM0NmE3ZmFlODkzIn19fQ==";
+        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDY1NTE4NDA5NTVmNTI0MzY3NTgwZjExYjM1MjI4OTM4YjY3ODYzOTdhOGYyZThjOGNjNmIwZWIwMWI1ZGIzZCJ9fX0=";
     }
 
     @Override
@@ -59,6 +59,11 @@ public class ChickenPet extends Pet {
 
     @Override
     public void passiveAbility(Player player) {
-        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.SPEED, 5, 1);
+    }
+
+    @Override
+    public void disablePassiveAbility(Player player) {
+        player.sendMessage(CC.translate("&cDisabled pet " + getDisplayName()));
+        PotionEffectUtils.removePotionEffectFromPlayer(player, PotionEffectType.SPEED);
     }
 }

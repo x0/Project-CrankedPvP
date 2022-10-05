@@ -9,13 +9,11 @@ import org.bukkit.entity.Player;
 public class PassivePetCache {
 
     @Setter
-    private int slot;
-    private final Pet pet;
+    private Pet pet;
     private final Player player;
 
-    public PassivePetCache(Player player, Pet pet, int slot) {
+    public PassivePetCache(Player player, Pet pet) {
         this.pet = pet;
-        this.slot = slot;
         this.player = player;
     }
 

@@ -5,19 +5,19 @@ import com.massivecraft.factions.Faction;
 import com.massivecraft.factions.iface.RelationParticipator;
 import com.massivecraft.factions.perms.Relation;
 import net.crankedpvp.crankedpets.CrankedPets;
+import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedutils.CrankedUtils;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.DamageHandler;
-import net.crankedpvp.crankedutils.utils.FactionUtils;
-import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
+import net.crankedpvp.crankedutils.utils.*;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.metadata.MetadataValue;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitScheduler;
 
@@ -119,6 +119,7 @@ public class CagePet extends Pet {
         target.sendMessage("");
 
         cagePlayer(target);
+        CrankedPetsAPI.enterCooldown(player);
     }
 
     @Override
@@ -207,5 +208,9 @@ public class CagePet extends Pet {
             }
         }
         return filteredLocations;
+    }
+
+    @Override
+    public void disablePassiveAbility(Player player) {
     }
 }

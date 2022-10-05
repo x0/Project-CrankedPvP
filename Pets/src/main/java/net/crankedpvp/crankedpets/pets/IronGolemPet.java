@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedpets.pets;
 
+import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.Player;
@@ -59,5 +60,10 @@ public class IronGolemPet extends Pet {
     @Override
     public void procAbility(Player player) {
         PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.ABSORPTION, 5, 10);
+        CrankedPetsAPI.enterCooldown(player);
+    }
+
+    @Override
+    public void disablePassiveAbility(Player player) {
     }
 }

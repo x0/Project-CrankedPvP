@@ -17,8 +17,10 @@ public enum Language {
     ADMIN_COMMAND_HELP,
     INVALID_PET,
     PASSIVE_PET,
+    PVP_DISABLED_REGION,
     ADMIN_RELOADING,
     ADMIN_RELOADED,
+    PET_ON_COOLDOWN,
     ;
 
     private String value;

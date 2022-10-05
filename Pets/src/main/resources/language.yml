@@ -10,3 +10,6 @@ PASSIVE_PET:
 
 ADMIN_RELOADING: "&3&l(!) &7Reloading configs now..."
 ADMIN_RELOADED: "&3&l(!) &7Reloaded configs and other cool stuff. Took &3%took%ms&7."
+
+PVP_DISABLED_REGION: "&d&lPets &8➥ &7You cannot use pets in a pvp-disabled region"
+PET_ON_COOLDOWN: "&d&lPets &8➥ &7Your %pet% is still on cooldown for %timeLeft%."

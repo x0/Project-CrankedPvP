@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedpets.pets;
 
+import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.entity.Player;
@@ -60,5 +61,11 @@ public class ExperiencePet extends Pet {
 
     @Override
     public void procAbility(Player player) {
+        //TODO
+        CrankedPetsAPI.enterCooldown(player);
+    }
+
+    @Override
+    public void disablePassiveAbility(Player player) {
     }
 }

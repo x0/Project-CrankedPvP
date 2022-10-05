@@ -23,7 +23,7 @@ public class PetsRegister {
     public void initialize() {
         this.registerAll(
             new ExperiencePet(),
-                new ChickenPet(),
+                new CowPet(),
                 new CagePet(),
                 new IronGolemPet(),
                 new ShieldPet(),

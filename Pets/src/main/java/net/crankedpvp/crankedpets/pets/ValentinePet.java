@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedpets.pets;
 
+import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.Player;
@@ -61,6 +62,11 @@ public class ValentinePet extends Pet {
     @Override
     public void procAbility(Player player) {
         PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.REGENERATION, 5, 10);
+        CrankedPetsAPI.enterCooldown(player);
 
+    }
+
+    @Override
+    public void disablePassiveAbility(Player player) {
     }
 }

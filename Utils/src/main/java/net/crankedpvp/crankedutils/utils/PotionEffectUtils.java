@@ -53,7 +53,7 @@ public final class PotionEffectUtils {
         } else {
             player.removePotionEffect(effectType);
             player.addPotionEffect(new PotionEffect(effectType, durationInSeconds*20, level-1, true));
-            Bukkit.getScheduler().runTaskLater(CrankedUtils.getInstance(), ()-> player.addPotionEffect(new PotionEffect(effectType, Integer.MAX_VALUE, effectLevel), true),durationInSeconds*20L);
+            Bukkit.getScheduler().runTaskLater(CrankedUtils.getInstance(), ()-> player.addPotionEffect(new PotionEffect(effectType, durationInSeconds*20, effectLevel), true),durationInSeconds*20L);
         }
     }
 
