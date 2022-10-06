@@ -44,13 +44,13 @@ public class BossRegister {
         );
     }
 
-    private void registerAll(Boss... bosses) {
+    public void registerAll(Boss... bosses) {
         for (Boss boss : bosses) {
             register(boss);
         }
     }
 
-    private void register(Boss boss) {
+    public void register(Boss boss) {
         try {
             this.registeredBosses.put(boss.getID(), boss);
             this.plugin.getServer().getPluginManager().registerEvents(boss, plugin);

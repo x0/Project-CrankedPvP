@@ -3,6 +3,7 @@ package net.crankedpvp.bosses.struct;
 import lombok.Builder;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
 
@@ -30,31 +31,31 @@ public class BossGear {
     }
 
     private void setWeapon(ItemBuilder weapon, LivingEntity entity) {
-        if (weapon == null) return;
+        if (ItemUtils.isAirOrNull(weapon.build())) return;
         entity.getEquipment().setItemInHand(weapon.setUnbreakable(true).build());
         entity.getEquipment().setItemInHandDropChance(0.0f);
     }
 
     private void setHelmet(ItemBuilder helmet, LivingEntity entity) {
-        if (helmet == null) return;
+        if (ItemUtils.isAirOrNull(helmet.build())) return;
         entity.getEquipment().setHelmet(helmet.setUnbreakable(true).build());
         entity.getEquipment().setHelmetDropChance(0.0f);
     }
 
     private void setChestplate(ItemBuilder chest, LivingEntity entity) {
-        if (chest == null) return;
+        if (ItemUtils.isAirOrNull(chest.build())) return;
         entity.getEquipment().setChestplate(chest.setUnbreakable(true).build());
         entity.getEquipment().setChestplateDropChance(0.0f);
     }
 
     private void setLeggings(ItemBuilder legs, LivingEntity entity) {
-        if (legs == null) return;
+        if (ItemUtils.isAirOrNull(legs.build())) return;
         entity.getEquipment().setLeggings(legs.setUnbreakable(true).build());
         entity.getEquipment().setLeggingsDropChance(0.0f);
     }
 
     private void setBoots(ItemBuilder boots, LivingEntity entity) {
-        if (boots == null) return;
+        if (ItemUtils.isAirOrNull(boots.build())) return;
         entity.getEquipment().setBoots(boots.setUnbreakable(true).build());
         entity.getEquipment().setBootsDropChance(0.0f);
     }
