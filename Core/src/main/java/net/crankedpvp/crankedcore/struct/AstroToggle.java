@@ -2,6 +2,7 @@ package net.crankedpvp.crankedcore.struct;
 
 import com.massivecraft.factions.FPlayer;
 import lombok.Getter;
+import me.neznamy.tab.api.TabAPI;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedutils.utils.EssentialsUtils;
 import net.crankedpvp.itemfilter.ItemFilterPlugin;
@@ -17,7 +18,7 @@ public enum AstroToggle {
     LOOTTABLE_MESSAGE("LootFilter Message", "/lootfilter togglemessage"),
     COMBATTAG_TIMER("CombatTag Timer", "/combattagtimer"),
     KILL_LAND_TITLE("Kill Title", "/togglekilltitle"),
-    SCOREBOARD("Kill Title", "/sb")
+    SCOREBOARD("Scoreboard", "/sb")
 
     ;
 
@@ -52,8 +53,7 @@ public enum AstroToggle {
         }
 
         if (this == SCOREBOARD) {
-            //TODO
-            return false;
+            return TabAPI.getInstance().getScoreboardManager().hasScoreboardVisible(TabAPI.getInstance().getPlayer(player.getUniqueId()));
         }
 
 

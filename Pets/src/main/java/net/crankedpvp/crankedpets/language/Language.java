@@ -21,6 +21,7 @@ public enum Language {
     ADMIN_RELOADING,
     ADMIN_RELOADED,
     PET_ON_COOLDOWN,
+    PET_USED,
     ;
 
     private String value;

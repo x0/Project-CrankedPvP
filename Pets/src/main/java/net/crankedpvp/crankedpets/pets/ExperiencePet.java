@@ -1,8 +1,12 @@
 package net.crankedpvp.crankedpets.pets;
 
+import lombok.Getter;
+import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.sql.Struct;
@@ -10,7 +14,18 @@ import java.util.*;
 
 public class ExperiencePet extends Pet {
 
-    private final Map<UUID, Long> playersUsingEXPPet = new HashMap<>();
+    @Getter
+    private List<UUID> playersUsingExpPet = new ArrayList<>();
+
+    @ConfigValue
+    @Getter
+    private double expMultiplier = 2.5;
+
+    @ConfigValue
+    private int duration = 30;
+
+    @ConfigValue
+    private int cooldown = 600;
 
     @Override
     public String getName() {
@@ -56,12 +71,16 @@ public class ExperiencePet extends Pet {
 
     @Override
     public int getCooldownInSeconds() {
-        return 3600;
+        return cooldown;
     }
 
     @Override
     public void procAbility(Player player) {
-        //TODO
+        final UUID uuid = player.getUniqueId();
+        playersUsingExpPet.add(uuid);
+        Bukkit.getScheduler().runTaskLaterAsynchronously(CrankedPets.getInstance(), ()-> {
+            playersUsingExpPet.remove(uuid);
+        }, 20L * duration);
         CrankedPetsAPI.enterCooldown(player);
     }
 

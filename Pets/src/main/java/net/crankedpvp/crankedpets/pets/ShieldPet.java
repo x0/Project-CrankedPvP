@@ -2,6 +2,7 @@ package net.crankedpvp.crankedpets.pets;
 
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
@@ -9,8 +10,14 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.*;
 
 public class ShieldPet extends Pet {
+    @ConfigValue
+    private int resLevel = 3;
 
-    private final Map<UUID, Long> playersUsingEXPPet = new HashMap<>();
+    @ConfigValue
+    private int duration = 10;
+
+    @ConfigValue
+    private int cooldown = 300;
 
     @Override
     public String getName() {
@@ -54,12 +61,12 @@ public class ShieldPet extends Pet {
 
     @Override
     public int getCooldownInSeconds() {
-        return 300;
+        return cooldown;
     }
 
     @Override
     public void procAbility(Player player) {
-        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.DAMAGE_RESISTANCE, 5, 10);
+        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.DAMAGE_RESISTANCE, resLevel, duration);
         CrankedPetsAPI.enterCooldown(player);
 
     }

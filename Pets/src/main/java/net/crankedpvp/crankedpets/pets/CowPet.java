@@ -29,17 +29,17 @@ public class CowPet extends Pet {
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&7Gain Speed V",
-                "&7for x seconds."
+                "&7Negate all negative",
+                "&7potion effects."
         );
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&7&oAn abnormal pet making",
-                "&7&oit's owner feel light",
-                "&7&olike a chicken when he flies."
+                "&7&oWho would harm a cow",
+                "&7&owhen it did nothing wrong",
+                "&7&oto them. It's just tasty."
         );
     }
 
@@ -63,7 +63,5 @@ public class CowPet extends Pet {
 
     @Override
     public void disablePassiveAbility(Player player) {
-        player.sendMessage(CC.translate("&cDisabled pet " + getDisplayName()));
-        PotionEffectUtils.removePotionEffectFromPlayer(player, PotionEffectType.SPEED);
     }
 }

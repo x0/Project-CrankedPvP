@@ -42,6 +42,10 @@ public enum Language {
     CLAIM_OBTAINED,
     CLAIM_OBTAINED_OTHER,
     max_warzone_claims,
+    ENABLED_FAC_TITLE,
+    DISABLED_FAC_TITLE,
+    ENABLED_KILL_TITLE,
+    DISABLED_KILL_TITLE,
     ADMIN_RELOADED
 
     ;

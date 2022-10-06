@@ -2,7 +2,6 @@ package net.crankedpvp.crankedpets.tasks;
 
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
-import net.crankedpvp.crankedpets.cache.PassivePetCache;
 import net.crankedpvp.crankedpets.managers.PassivePetManager;
 import net.crankedpvp.crankedpets.struct.Pet;
 import org.bukkit.Bukkit;
@@ -25,7 +24,6 @@ public class PassivePetTask extends BukkitRunnable {
             for (Pet pet : pets) {
                 pet.passiveAbility(player);
             }
-
         }
     }
 }

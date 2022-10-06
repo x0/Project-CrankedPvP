@@ -73,7 +73,7 @@ public abstract class Pet implements Listener {
                 .addLore("&f&lAbility:")
                 .addLore(this.getPerks())
                 .addLore("")
-                .addLore("&c&lPASSIVE")
+                .addLore("&e&lPASSIVE")
                 .colorize()
                 .build();
         NBTItem wrapper = new NBTItem(skull);

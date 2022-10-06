@@ -2,7 +2,6 @@ package net.crankedpvp.crankedpets.listeners;
 
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
-import net.crankedpvp.crankedpets.cache.PassivePetCache;
 import net.crankedpvp.crankedpets.language.Language;
 import net.crankedpvp.crankedpets.managers.PassivePetManager;
 import net.crankedpvp.crankedpets.struct.Pet;
@@ -52,6 +51,9 @@ public class PetListeners implements Listener {
             Language.PASSIVE_PET.send(player);
         } else {
             pet.procAbility(player);
+            String msg = Language.PET_USED.getMessage();
+            msg = msg.replace("%pet%", pet.getDisplayName());
+            player.sendMessage(CC.translate(msg));
         }
         event.setCancelled(true);
     }

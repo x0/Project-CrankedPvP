@@ -7,6 +7,7 @@ import com.massivecraft.factions.perms.Relation;
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.*;
 import org.bukkit.*;
@@ -27,7 +28,11 @@ public class CagePet extends Pet {
 
     private final  List<Location> locations = new ArrayList<>();
     private final DamageHandler damageHandler = CrankedUtils.getInstance().getDamageHandler();
+    @ConfigValue
     private final int cageDuration = 7;
+
+    @ConfigValue
+    private int cooldown = 300;
 
 
     @Override
@@ -70,7 +75,7 @@ public class CagePet extends Pet {
 
     @Override
     public int getCooldownInSeconds() {
-        return 300;
+        return cooldown;
     }
 
     @Override
@@ -104,8 +109,6 @@ public class CagePet extends Pet {
             player.sendMessage(CC.translate("&c&lPET: &cNo nearby target found!"));
             return;
         }
-        //TODO: if target is null, don't activate cooldown
-        //Active cooldown if target not null
 
         player.playSound(player.getLocation(), Sound.DIG_SNOW, 1.1F, 3.0F);
         player.playSound(player.getLocation(), Sound.WITHER_SHOOT, 1.1F, 3.0F);

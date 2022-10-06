@@ -47,6 +47,11 @@ CLAIM_MAX_REACHED: "&a&lCore &8➥ &7You can only claim a max of &f%max%&7 claim
 CLAIM_OBTAINED: "&a&lCore &8➥ &7You have claimed land touching the &f%region%&7 Warzone."
 CLAIM_OBTAINED_OTHER: "&a&lCore &8➥ &7%claimer% has claimed land touching the &f%region%&7 Warzone."
 
+ENABLED_FAC_TITLE: "&a&lCore &8➥ &7You &a&lENABLED&7 Faction Land Titles"
+DISABLED_FAC_TITLE: "&a&lCore &8➥ &7You &c&lDISABLED&7 Faction Land Titles"
+ENABLED_KILL_TITLE: "&a&lCore &8➥ &7You &a&lENABLED&7 Kill Titles"
+DISABLED_KILL_TITLE: "&a&lCore &8➥ &7You &c&lDISABLED&7 Kill Titles"
+
 
 ADMIN_RELOADING: "&a&lCore &8➥ &7Reloading configs now..."
 ADMIN_RELOADED: "&a&lCore &8➥ &7Reloaded configs and other cool stuff. Took &d%took%ms&7."
