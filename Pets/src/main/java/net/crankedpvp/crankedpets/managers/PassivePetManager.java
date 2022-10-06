@@ -14,7 +14,7 @@ public class PassivePetManager {
 
     public List<Pet> getPassivePets(Player player) {
         List<Pet> pets = new ArrayList<>();
-        for (ItemStack item : player.getInventory().getContents()) {
+        for (ItemStack item : player.getInventory().getContents().clone()) {
             if (CrankedPetsAPI.isPet(item)) {
                 Pet pet = CrankedPetsAPI.getPetFromItem(item);
                 if (!pet.isActivePet()) {
