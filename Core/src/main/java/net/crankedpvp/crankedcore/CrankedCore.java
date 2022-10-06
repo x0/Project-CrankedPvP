@@ -90,9 +90,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new TogglesCommand());
         this.commandManager.register(new RenameCommand());
         this.commandManager.register(new LoreCommand());
-
-
-
+        this.commandManager.register(new ClearInventoryCommand(this));
     }
 
     private void setupEconomy() {

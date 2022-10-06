@@ -27,12 +27,7 @@ public class LoreCommand extends CommandBase {
             return;
         }
         ItemBuilder itemBuilder = new ItemBuilder(player.getItemInHand());
-        StringBuilder stringBuilder = new StringBuilder();
-        for (String line : text) {
-            stringBuilder.append(line).append(" ");
-        }
-        stringBuilder.setLength(stringBuilder.length() - 1);
-        itemBuilder.addLore(stringBuilder.toString());
+        itemBuilder.addLore(String.join(" ", text));
         player.setItemInHand(itemBuilder.colorize().build());
         player.updateInventory();
         player.sendMessage(CC.translate("&aSuccessfully &nadded&a lore line to your item"));
@@ -46,16 +41,12 @@ public class LoreCommand extends CommandBase {
             player.sendMessage(CC.Red + "Please hold an item");
             return;
         }
-        if (line == null) {
-            line = ((Player) commandSender).getItemInHand().getItemMeta().getLore().size()-1;
-        } else {
-            line--;
-        }
+        line = line == null ? ((Player) commandSender).getItemInHand().getItemMeta().getLore().size()-1 : line - 1;
         ItemBuilder itemBuilder = new ItemBuilder(player.getItemInHand());
         itemBuilder.removeLoreLine(line);
         player.setItemInHand(itemBuilder.colorize().build());
         player.updateInventory();
-        player.sendMessage(CC.translate("&aSuccessfully &nremoved&a lore line to your item"));
+        player.sendMessage(CC.translate("&aSuccessfully &nremoved&a lore line from your item"));
     }
 
 

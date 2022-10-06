@@ -23,9 +23,9 @@ public class SlotBotCommand extends CommandBase {
     }
 
     @Default
-    public void defaultCommand(CommandSender commandSender) {
+    public void defaultCommand(final CommandSender commandSender) {
 
-        SlotBotInventory slotBotInventory = new SlotBotInventory((Player) commandSender);
+        final SlotBotInventory slotBotInventory = new SlotBotInventory((Player) commandSender);
         slotBotInventory.getSlotBotInventory().open((Player)commandSender);
 
     }
@@ -43,10 +43,10 @@ public class SlotBotCommand extends CommandBase {
     @Permission("cranked.admin")
     @WrongUsage("&c/slotbot additem <chance>")
     public void addItemCommand(final CommandSender commandSender, final Integer chance) {
-        Player player = (Player)commandSender;
-        FileConfiguration yamlConfiguration = this.plugin.getConfig();
-        String itemName = ChatColor.stripColor(player.getItemInHand().getItemMeta().getDisplayName());
-        String toBase64 = ItemStackSerializer.serialize(player.getItemInHand());
+        final Player player = (Player)commandSender;
+        final FileConfiguration yamlConfiguration = this.plugin.getConfig();
+        final String itemName = ChatColor.stripColor(player.getItemInHand().getItemMeta().getDisplayName());
+        final String toBase64 = ItemStackSerializer.serialize(player.getItemInHand());
         if(!yamlConfiguration.contains("rewards") || !yamlConfiguration.getConfigurationSection("rewards").getKeys(true).contains(itemName + player.getItemInHand().getAmount())) {
             yamlConfiguration.set("rewards." + itemName + player.getItemInHand().getAmount() + ".item", toBase64);
             yamlConfiguration.set("rewards." + itemName + player.getItemInHand().getAmount() + ".chance", chance);

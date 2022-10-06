@@ -15,7 +15,9 @@ public class CosmicDataUtils {
     public static String getStringFromCosmicData(ItemStack itemStack) {
         if(itemStack == null) return null;
         NBTItem nbtItem = new NBTItem(itemStack);
+        if(!nbtItem.hasNBTData()) return "null";
         if(nbtItem.getCompound("cosmicData") == null) return "null";
+        if(!nbtItem.hasKey("crankedCustomItem")) return "null";
         return nbtItem.getCompound("cosmicData").getString("crankedCustomItem");
     }
 

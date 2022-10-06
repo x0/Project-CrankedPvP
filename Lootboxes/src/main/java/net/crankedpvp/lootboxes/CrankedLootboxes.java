@@ -33,8 +33,6 @@ public class CrankedLootboxes extends JavaPlugin {
 
         instance = this;
 
-        this.commandManager = new CommandManager(this);
-        this.commandManager.register(new LootboxCommand(this));
 
         this.fileHandler = new FileHandler(this);
         this.fileHandler.load();
@@ -49,12 +47,20 @@ public class CrankedLootboxes extends JavaPlugin {
 
         this.registerListeners();
 
+        this.commandManager = new CommandManager(this);
+        this.registerCommandCompletion();
+        this.commandManager.register(new LootboxCommand(this));
+
     }
 
     private void registerListeners() {
         PluginManager pluginManager = this.getServer().getPluginManager();
         pluginManager.registerEvents(new OpenLootboxListener(this), this);
         pluginManager.registerEvents(new PreviewLootboxListener(this), this);
+    }
+
+    public void registerCommandCompletion() {
+        this.commandManager.getCompletionHandler().register("#lootboxes", input -> this.lootboxRegister.getLootboxesAsIDs());
     }
 
 }
