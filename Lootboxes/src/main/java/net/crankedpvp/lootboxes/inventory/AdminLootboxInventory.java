@@ -50,7 +50,6 @@ public class AdminLootboxInventory {
 
         lootboxObjectMap.entrySet().stream()
                 .filter(Objects::nonNull)
-                .sorted()
                 .forEach(lootbox -> {
                     ItemStack itemStack = lootbox.getValue().createLootbox(1);
                     this.lootboxMenu.addItem(new GuiItem(itemStack, event -> {

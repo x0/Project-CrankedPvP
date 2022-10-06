@@ -67,8 +67,6 @@ public class SlotBotInventory {
             }
 
             if(checkNoInsertedTickets()) return;
-
-
             this.gameStatus = GameStatus.SPINNING;
             this.isSpinning = true;
             updateSpinItem();
@@ -129,7 +127,6 @@ public class SlotBotInventory {
             if(counter.get() == 20) {
                 plugin.getServer().getScheduler().cancelTask(this.taskID);
                 plugin.getServer().getScheduler().runTaskLater(plugin, this::handleItemRewarding, 5L);
-
             }
         }, 0L, 4L);
     }
@@ -143,7 +140,6 @@ public class SlotBotInventory {
             this.slotBotInventory.removeItem(2, 7);
             this.gameStatus = GameStatus.WAITING;
         }, 40L);
-
     }
 
     private ItemStack getSpinItem() {

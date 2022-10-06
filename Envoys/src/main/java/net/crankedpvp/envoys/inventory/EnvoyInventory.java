@@ -5,6 +5,7 @@ import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.envoys.EnvoyPlugin;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
@@ -30,6 +31,7 @@ public class EnvoyInventory {
 
     private ItemStack createInformationItem() {
         final ItemBuilder itemBuilder = new ItemBuilder(Material.PAPER, "&e&lEnvoy Information");
+        String active = EnvoyPlugin.getInstance().getEnvoyManager().isActive() ? "&a&lACTIVE" : "&c&lINACTIVE";
         itemBuilder.setLore(Arrays.asList(
                 "&7Envoys are &fpassive &7events where",
                 "&7players roam the &cwarzone &7to find",
@@ -42,7 +44,9 @@ public class EnvoyInventory {
                 "&7by &cenemy &7players who are also searching",
                 "&7for &eenvoy &7crates. Be aware, and &agood &7luck.",
                 "",
-                "&7Envoys occur every &f25-35 minutes"));
+                "&7Envoys occur every &f25-35 minutes",
+                "",
+                "&fEnvoy Status: " + active));
         return itemBuilder.colorize().build();
     }
 

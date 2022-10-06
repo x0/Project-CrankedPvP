@@ -1,0 +1,171 @@
+package net.crankedpvp.help.inventory.player;
+
+import dev.triumphteam.gui.guis.Gui;
+import dev.triumphteam.gui.guis.GuiItem;
+import lombok.Getter;
+import net.crankedpvp.bosses.inventory.BossesInventory;
+import net.crankedpvp.crankedarmor.inventory.ArmorSetsInventory;
+import net.crankedpvp.crankedenchants.inventories.MainEnchantsUI;
+import net.crankedpvp.crankedmasks.inventory.MasksInventory;
+import net.crankedpvp.crankedpets.inventory.PetsInventory;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import org.bukkit.DyeColor;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+public class PvPHelpInventory {
+
+    @Getter
+    private final Gui pvpHelpMenu;
+    private final Player player;
+
+    public PvPHelpInventory(Player player) {
+        this.player = player;
+        this.pvpHelpMenu = new Gui(6, "PvP Help Menu");
+        this.pvpHelpMenu.setDefaultClickAction(event -> event.setCancelled(true));
+        this.pvpHelpMenu.getFiller().fillBorder(new GuiItem(setupFillerItem()));
+
+        this.setupInformationItem();
+        this.setupEnchantsItem();
+        this.setupArmorSetsItem();
+        this.setupMasksItem();
+        this.setupBossesItem();
+        this.setupPetsItem();
+        this.setupGoBackButton();
+    }
+
+    private void setupGoBackButton() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.REDSTONE, "&cGo Back", "&7Click here to return to",
+                "&7the previous inventory");
+        this.pvpHelpMenu.setItem(6, 1, new GuiItem(itemBuilder.colorize().build(), event -> {
+            this.player.closeInventory();
+            HelpInventory helpInventory = new HelpInventory(this.player);
+            helpInventory.getHelpMenuInventory().open(this.player);
+        }));
+    }
+
+    private void setupPetsItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.BOOK, "&b&lPets",
+                "&7Pets are &fphysical &7items which",
+                "&7players can use to gain a buff",
+                "",
+                "&7Each pet has an individual &ccooldown&7,",
+                "&7and also a &elevel&7. Pets cannot be used",
+                "&7while on cooldown. Once used, they gain",
+                "&7pet &fexperience&7. Once a pet has enough",
+                "&7experience, it levels up. Enhancing it's",
+                "&7pet &eabilities&7.",
+                "",
+                "&a&l(!) &f&nClick&r &fto view ALL pets");
+        this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
+            this.player.closeInventory();
+            PetsInventory petsInventory = new PetsInventory(this.player);
+            petsInventory.getUI().open(this.player);
+        }));
+    }
+
+    private void setupEnchantsItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.BOOK, "&d&lEnchantments",
+                "&7Enchantments are items which can be",
+                "&7applied to &farmor/weapons/tools&7, each",
+                "&7enchantment useful for something &aunique",
+                "",
+                "&7Enchantments are usually used to create",
+                "&7a &f'God Set' &7which is an armor set that",
+                "&7has the best enchants on and can be used",
+                "&7to fight other players.",
+                "",
+                "&7There is a &climit &7on how many enchantments",
+                "&7you can put on an item, so make sure you",
+                "&7choose the &abest &7ones. The default limit",
+                "&7is &n9&r&7 enchants, however &f'Enchantment Orbs'",
+                "&7can allow you to apply &fmore enchantments.",
+                "",
+                "&a&l(!) &f&nClick&r &fto view ALL enchantments");
+        this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
+            this.player.closeInventory();
+            MainEnchantsUI enchantsUI = new MainEnchantsUI();
+            enchantsUI.getEnchantsGUI().open(this.player);
+        }));
+    }
+
+    private void setupArmorSetsItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.DIAMOND_CHESTPLATE, "&e&lArmor Sets",
+                "&7Armor Sets are special sets that",
+                "&7players can &fequip &7to give them",
+                "&7special &fbuffs.",
+                "",
+                "&7In order for the &fspecial set &7to",
+                "&7work, you must wear &f&nALL&r &ffour pieces",
+                "&7of the armor set at the &fsame time",
+                "",
+                "&a&l(!) &f&nClick&r &fto view ALL sets");
+        this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
+            this.player.closeInventory();
+            ArmorSetsInventory armorSetsInventory = new ArmorSetsInventory(this.player);
+            armorSetsInventory.getUI().open(this.player);
+        }));
+    }
+
+    private void setupMasksItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(SkullUtils.getSkull("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjM4YzUzZTY2ZjI4Y2YyYzdmYjE1MjNjOWU1ZGUxYWUwY2Y0ZDdhMWZhZjU1M2U3NTI0OTRhOGQ2ZDJlMzIifX19"));
+        itemBuilder.setName("&a&lMasks");
+        itemBuilder.setLore(
+                "&7Masks are items that can be",
+                "&7applied onto any &fhelmet &7to give",
+                "&7it a &fvisual override",
+                "",
+                "&7There are different types of",
+                "&7masks, each with it's own",
+                "&eabilities &7and &fvisual overrides",
+                "",
+                "&a&l(!) &f&nClick&r &fto view ALL masks");
+        this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
+            this.player.closeInventory();
+            MasksInventory masksInventory = new MasksInventory(this.player);
+            masksInventory.getUI().open(this.player);
+        }));
+    }
+
+    private void setupBossesItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.MONSTER_EGG, 1, (short) 51);
+        itemBuilder.setName("&6&lBosses");
+        itemBuilder.setLore(
+                "&7Bosses are &cpowerful &7ai &7that",
+                "&cattack &7players and drop &fhigh tier",
+                "&7loot when they die.",
+                "",
+                "&7There are different &ftiers &7of bosses,",
+                "&7each having different &chealth&7, abilities",
+                "&7and loot drops.",
+                "",
+                "&a&l(!) &f&nClick&r &fto view ALL bosses");
+        this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
+            this.player.closeInventory();
+            BossesInventory bossesInventory = new BossesInventory(this.player);
+            bossesInventory.getUI().open(this.player);
+        }));
+    }
+
+    private ItemStack setupFillerItem() {
+        return new ItemBuilder(Material.STAINED_GLASS_PANE, 1, DyeColor.BLACK.getWoolData(), "&cCranked&fPvP")
+                .colorize()
+                .build();
+    }
+
+    private void setupInformationItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.BOOK, "&c&lPvP Help Menu",
+                "&7This inventory will guide you through",
+                "&7the pvp related features on the server",
+                "",
+                "&7If you get stuck, or this menu does",
+                "&7not give a sufficient amount of",
+                "&7information, feel free to open a",
+                "&7support ticket in the cranked discord",
+                "",
+                "&fDiscord: &7discord.gg/crankedpvp");
+        this.pvpHelpMenu.setItem(1, 5, new GuiItem(itemBuilder.colorize().build()));
+    }
+}

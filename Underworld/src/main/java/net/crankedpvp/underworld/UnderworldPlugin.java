@@ -3,6 +3,7 @@ package net.crankedpvp.underworld;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.bosses.struct.Boss;
+import net.crankedpvp.bosses.struct.BossRegister;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.gson.Gson;
@@ -14,6 +15,7 @@ import net.crankedpvp.underworld.listeners.UnderworldPlayerListeners;
 import net.crankedpvp.underworld.listeners.WaveSpawnerListeners;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
 import net.crankedpvp.underworld.struct.levels.UnderworldPlayerManager;
+import net.crankedpvp.underworld.struct.mobs.bosses.Wraith;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerManager;
 import net.crankedpvp.underworld.struct.typeadapters.BossDeserializer;
 import net.crankedpvp.underworld.struct.typeadapters.BossSerializer;
@@ -39,6 +41,8 @@ public class UnderworldPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         instance = this;
+
+        BossRegister.getInstance().registerAll(new Wraith());
 
         this.gson = StorageUtils.getInstance()
                 .getGson()

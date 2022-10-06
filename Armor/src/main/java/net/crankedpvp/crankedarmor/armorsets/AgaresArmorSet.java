@@ -73,8 +73,8 @@ public class AgaresArmorSet extends ArmorSet {
         lore.add(CC.translate("&7&oshould offer their lives to their god."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&a&lAGARES SET BONUS"));
-        lore.add(CC.translate("&8 ● &a+30% Outgoing Bow Damage."));
-        lore.add(CC.translate("&8 ● &a-25% Outgoing Bow Damage."));
+        lore.add(CC.translate("&8 ● &a+35% Outgoing Bow Damage."));
+        lore.add(CC.translate("&8 ● &a-25% Incoming Bow Damage."));
         lore.add(CC.translate("&8 ● &aPermanent Speed III."));
         lore.add(CC.translate("&8 ● &aPermanent Jump Boost IV."));
         lore.add(CC.translate("&7(&oRequires all 4 agares set items.&7)"));
@@ -110,4 +110,5 @@ public class AgaresArmorSet extends ArmorSet {
     public String getDisplayName() {
         return "&a&lAgares";
     }
+
 }

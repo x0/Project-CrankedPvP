@@ -1,0 +1,49 @@
+package net.crankedpvp.crankedutils.utils;
+
+import dev.triumphteam.gui.guis.Gui;
+import dev.triumphteam.gui.guis.GuiItem;
+import dev.triumphteam.gui.guis.PaginatedGui;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.DyeColor;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+
+public class GuiUtil {
+
+    public static Gui setupGui(Gui gui) {
+        if(gui.getRows() != 6) return gui;
+        gui.getFiller().fillBorder(new GuiItem(createFillerItem()));
+        gui.setItem(6, 5, new GuiItem(createExitItem()));
+        return gui;
+    }
+
+    public static PaginatedGui setupGui(PaginatedGui gui) {
+        if(gui.getRows() != 6) return gui;
+        gui.getFiller().fillBorder(new GuiItem(createFillerItem()));
+        gui.setItem(6, 5, new GuiItem(createExitItem()));
+        gui.setItem(6, 1, new GuiItem(createPreviousItem()));
+        gui.setItem(6, 9, new GuiItem(createNextItem()));
+        return gui;
+    }
+
+    public static ItemStack createFillerItem() {
+        ItemStack item = new ItemStack(Material.STAINED_GLASS_PANE, 1, DyeColor.GRAY.getData());
+        ItemMeta meta = item.getItemMeta();
+        meta.setDisplayName(CC.translate("&cCranked&fPvP"));
+        item.setItemMeta(meta);
+        return item;
+    }
+
+    public static ItemStack createExitItem() {
+        return (new ItemBuilder(Material.REDSTONE, "&cExit Menu")).colorize().build();
+    }
+
+    public static ItemStack createPreviousItem() {
+        return new ItemBuilder(Material.ARROW, "&c<- Previous Page", "&7Right-Click&7 to go to the previous page.").colorize().build();
+    }
+
+    public static ItemStack createNextItem() {
+        return new ItemBuilder(Material.ARROW, "&aNext Page ->", "&7Right-Click&7 to go to the next page.").colorize().build();
+    }
+}

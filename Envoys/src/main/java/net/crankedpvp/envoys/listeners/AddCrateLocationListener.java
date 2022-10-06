@@ -8,10 +8,14 @@ import net.crankedpvp.envoys.struct.EnvoyManager;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockPlaceEvent;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class AddCrateLocationListener implements Listener {
 
@@ -30,6 +34,15 @@ public class AddCrateLocationListener implements Listener {
         this.plugin.getEnvoyManager().getLocations().add(location);
         player.sendMessage(CC.translate(EnvoyManager.prefix + "&aAdded crate location at: &7" + LocationSerializerDeserializer.serialize(location)));
         player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+
+
+        FileConfiguration yamlConfiguration = this.plugin.getConfig();
+        List<String> serializedLocations = new ArrayList<>();
+        String base64Location = LocationSerializerDeserializer.serialize(location);
+        if(yamlConfiguration.contains("locations")) serializedLocations.addAll(yamlConfiguration.getStringList("locations"));
+        serializedLocations.add(base64Location);
+        yamlConfiguration.set("locations", serializedLocations);
+        this.plugin.saveConfig();
     }
 
 }

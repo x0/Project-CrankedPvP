@@ -68,7 +68,8 @@ public class DracoArmorSet extends ArmorSet {
         message.add(CC.translate("&8 ● &c+25% Outgoing Damage."));
         message.add(CC.translate("&8 ● &c-20% Incoming Damage."));
         message.add(CC.translate("&8 ● &cDraco Fire Blast Ability."));
-        message.add(CC.translate("&8 ● &cImmune to Silence Enchant."));
+        message.add(CC.translate("&8 ● &cBypass enemy cactus enchant"));
+        //message.add(CC.translate("&8 ● &cImmune to Silence Enchant."));
         message.add("");
         return message;
     }
@@ -84,7 +85,7 @@ public class DracoArmorSet extends ArmorSet {
         lore.add(CC.translate("&8 ● &c+25% Outgoing Damage."));
         lore.add(CC.translate("&8 ● &c-20% Incoming Damage."));
         lore.add(CC.translate("&8 ● &cDraco Fire Blast Ability."));
-        lore.add(CC.translate("&8 ● &cImmune to Silence Enchant."));
+        lore.add(CC.translate("&8 ● &cBypass enemy cactus enchant"));
         lore.add(CC.translate("&7(&oRequires all 4 draco set items.&7)"));
         return lore;
     }

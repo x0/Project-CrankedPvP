@@ -19,6 +19,7 @@ import java.util.List;
 public class BroodMotherMinion extends BossAbility implements Listener {
 
     private List<LivingEntity> minions = new ArrayList<>();
+
     @Override
     public String getName() {
         return "Brood Mother Minion";

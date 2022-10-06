@@ -30,9 +30,9 @@ public class EnvoyManager {
     private int remainingCrates = 0;
 
     @Getter @Setter
-    private boolean active;
+    private boolean active = false;
 
-    @Getter
+    @Getter @Setter
     private List<Location> locations = new ArrayList<>();
 
 
