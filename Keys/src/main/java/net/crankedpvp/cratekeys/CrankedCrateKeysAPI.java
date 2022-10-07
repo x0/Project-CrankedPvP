@@ -1,15 +1,15 @@
 package net.crankedpvp.cratekeys;
 
 import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
-import net.crankedpvp.crankedutils.utils.serializer.item.ItemStackSerializer;
 import net.crankedpvp.cratekeys.data.CrateData;
 import net.crankedpvp.cratekeys.enums.CrateType;
 import net.crankedpvp.cratekeys.items.CrateKeyItem;
 import net.crankedpvp.cratekeys.managers.CrateDataManager;
+import net.crankedpvp.loottable.LootTableAPI;
+import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -18,10 +18,8 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ThreadLocalRandom;
 
 public class CrankedCrateKeysAPI {
     public static void addCrate(CrateType type, Location location) {
@@ -41,8 +39,9 @@ public class CrankedCrateKeysAPI {
         }
     }
 
-    public static void giveCrateKeyLoot(Player player, CrateType type) {
-        ItemStack item = getRandomItem(CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(type));
+    public static void giveCrateKeyLoot(Player player, LootTableType type) {
+        ItemStack item = LootTableAPI.getRandomLootItem(type);
+                //getRandomItem(CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(type));
         PlayerUtils.giveOrDropProtectedItem(player, item, 60);
 
     }
@@ -54,6 +53,7 @@ public class CrankedCrateKeysAPI {
         return totalPercentage;
     }
 
+    /*
     public static ItemStack getRandomItem(Map<ItemStack, Double> items) {
         double totalPercentage = getTotalPercentageOfItems(items);
         double find = ThreadLocalRandom.current().nextDouble(0.0D, totalPercentage);
@@ -66,6 +66,8 @@ public class CrankedCrateKeysAPI {
         }
         return null;
     }
+
+     */
 
     public static boolean isCrateKey(ItemStack item) {
         if (item == null || item.getType() == Material.AIR)
@@ -149,6 +151,8 @@ public class CrankedCrateKeysAPI {
         return l;
     }
 
+
+    /*
     public static void setItems(CrateType type, Map<ItemStack, Double> items) {
         String key = type.name().toLowerCase() + ".items";
         List<String> list = Lists.newArrayList();
@@ -160,6 +164,9 @@ public class CrankedCrateKeysAPI {
         CrankedCrateKeysPlugin.getInstance().reloadConfig();
     }
 
+     */
+
+    /*
     public static Map<ItemStack, Double> getItems(CrateType type) {
         String key = type.name().toLowerCase() + ".items";
         if (!CrankedCrateKeysPlugin.getInstance().getConfig().contains(key))
@@ -173,8 +180,6 @@ public class CrankedCrateKeysAPI {
         return map;
     }
 
-    public static List<ItemStack> getListItems(CrateType type) {
-        Map<ItemStack, Double> cachedloot = CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(type);
-        return new ArrayList<>(cachedloot.keySet());
-    }
+     */
+
 }

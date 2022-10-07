@@ -5,16 +5,11 @@ import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
-import net.crankedpvp.cratekeys.CrankedCrateKeysPlugin;
 import net.crankedpvp.cratekeys.enums.CrateType;
 import net.crankedpvp.cratekeys.items.CratePlacementItem;
-import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.Range;
-
-import java.util.Map;
 
 @Command("admincrate")
 @Alias({"acrate","acrates", "admincrates"})
@@ -26,14 +21,15 @@ public class CommandAdminCrate extends CommandBase {
         Player player = (Player) commandSender;
         player.sendMessage("");
         player.sendMessage(CC.RedB + "Admin Crate Commands");
-        player.sendMessage(CC.Red + "/acrate additem <percentage> <rarity>");
-        player.sendMessage(CC.Red + "/acrate removeitem <rarity>");
+        //player.sendMessage(CC.Red + "/acrate additem <percentage> <rarity>");
+        //player.sendMessage(CC.Red + "/acrate removeitem <rarity>");
         player.sendMessage(CC.Red + "/acrate givekey <rarity> <amount> [IGN]");
         player.sendMessage(CC.Red + "/acrate givecrate <rarity>");
 
         player.sendMessage("");
     }
 
+    /*
     @Permission("cratekeys.admin")
     @SubCommand("additem")
     public void addItem(CommandSender sender, @Completion("#range:0-100") Double chance, @Completion("#enum") CrateType type) {
@@ -43,6 +39,7 @@ public class CommandAdminCrate extends CommandBase {
             player.sendMessage(CC.RedB + "(!) " + CC.Red + "You can't add air to a crate!");
             return;
         }
+        LootTableAPI.g
         Map<ItemStack, Double> items = CrankedCrateKeysAPI.getItems(type);
         items.put(item, chance);
         CrankedCrateKeysAPI.setItems(type, items);
@@ -75,6 +72,8 @@ public class CommandAdminCrate extends CommandBase {
         CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().put(type, CrankedCrateKeysAPI.getItems(type));
         player.sendMessage(CC.translate("&a&l(!)&a Removed " + item.getItemMeta().getDisplayName() + " &afrom " + type.getPrefixedName() + "&a."));
     }
+
+     */
 
     @Permission("cratekeys.admin")
     @SubCommand("givekey")

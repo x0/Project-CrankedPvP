@@ -95,7 +95,7 @@ public class TreasureGoblin extends Boss {
 
     @Override
     public CrateType getCrateType() {
-        return CrateType.MYTHIC;
+        return CrateType.MYTHIC_KEY;
     }
 
     @Override

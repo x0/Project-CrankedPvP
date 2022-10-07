@@ -33,8 +33,8 @@ public class EnvoyPlugin extends JavaPlugin {
         this.commandManager.register(new EnvoyCommand(this));
         this.commandManager.register(new AdminEnvoyCommand(this));
         this.envoyManager = new EnvoyManager(this);
-        this.getServer().getScheduler().runTaskLater(this, () -> this.envoyManager.startEnvoyEvent(), 20L * 60 * ThreadLocalRandom.current().nextInt(25, 35));
         this.registerLocationsFromConfig();
+        this.getServer().getScheduler().runTaskLater(this, () -> this.envoyManager.startEnvoyEvent(), 20L * 60 * ThreadLocalRandom.current().nextInt(25, 35));
     }
 
     private void registerListeners(PluginManager pluginManager) {
@@ -54,6 +54,8 @@ public class EnvoyPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        this.envoyManager.endEnvoyEvent();
+        this.envoyManager.handleCrateRemoving();
+        this.envoyManager.setActive(false);
+        this.envoyManager.setRemainingCrates(0);
     }
 }

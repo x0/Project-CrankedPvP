@@ -10,16 +10,12 @@ import net.crankedpvp.cratekeys.enums.CrateType;
 import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.Color;
-import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.craftbukkit.v1_8_R3.entity.CraftEntity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -96,7 +92,7 @@ public class Wraith extends UnderworldBoss {
 
     @Override
     public CrateType getCrateType() {
-        return CrateType.BOSS;
+        return CrateType.BOSS_KEY;
     }
 
     @Override

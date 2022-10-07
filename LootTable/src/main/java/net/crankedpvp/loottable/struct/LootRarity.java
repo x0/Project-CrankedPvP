@@ -5,7 +5,6 @@ import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.StringUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.DyeColor;
-import org.bukkit.Material;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -14,11 +13,11 @@ import java.util.List;
 @AllArgsConstructor
 @Getter
 public enum LootRarity {
-    COMMON(10, DyeColor.GRAY, ChatColor.GRAY),
-    UNCOMMON(7.5, DyeColor.GREEN, ChatColor.GREEN),
-    RARE(5,DyeColor.LIGHT_BLUE, ChatColor.AQUA),
+    COMMON(8.5, DyeColor.GRAY, ChatColor.GRAY),
+    UNCOMMON(6.5, DyeColor.GREEN, ChatColor.GREEN),
+    RARE(4,DyeColor.LIGHT_BLUE, ChatColor.AQUA),
     GODLY(2.5,DyeColor.RED, ChatColor.RED),
-    SUPERIOR(0.25,DyeColor.YELLOW, ChatColor.DARK_RED),
+    SUPERIOR(0.75,DyeColor.YELLOW, ChatColor.DARK_RED),
     ;
     private final double chance;
 

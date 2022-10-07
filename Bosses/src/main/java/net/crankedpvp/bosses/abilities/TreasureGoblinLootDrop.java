@@ -21,7 +21,7 @@ public class TreasureGoblinLootDrop extends BossAbility {
     protected void abilityEffect(final Boss boss, final LivingEntity bossEntity, final Player player) {
         final World world = bossEntity.getWorld();
         final Location bossLocation = bossEntity.getLocation();
-        final ItemStack itemStack = CrankedCrateKeysAPI.getRandomItem(CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(CrateType.RARE));
+        final ItemStack itemStack = CrankedCrateKeysAPI.getRandomItem(CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(CrateType.RARE_KEY));
         world.dropItem(bossLocation, itemStack);
     }
 

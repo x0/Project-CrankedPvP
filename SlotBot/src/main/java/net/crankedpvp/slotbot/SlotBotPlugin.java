@@ -14,16 +14,13 @@ public class SlotBotPlugin extends JavaPlugin {
     public void onEnable() {
 
         instance = this;
-
         CommandManager commandManager = new CommandManager(this);
         commandManager.register(new SlotBotCommand(this));
-        SlotBotAPI.updateHashMap();
 
     }
 
     @Override
     public void onDisable() {
-        saveConfig();
+        instance = null;
     }
-
 }

@@ -98,7 +98,7 @@ public class Gauntlet extends Boss implements TrapAttributes {
 
     @Override
     public CrateType getCrateType() {
-        return CrateType.BOSS;
+        return CrateType.BOSS_KEY;
     }
 
     @Override

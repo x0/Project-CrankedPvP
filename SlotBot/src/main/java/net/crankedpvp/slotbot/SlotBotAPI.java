@@ -1,21 +1,15 @@
 package net.crankedpvp.slotbot;
 
-import lombok.SneakyThrows;
 import net.crankedpvp.crankedutils.utils.CosmicDataUtils;
-import net.crankedpvp.crankedutils.utils.RandomUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.crankedutils.utils.serializer.item.ItemStackSerializer;
+import net.crankedpvp.loottable.LootTableAPI;
+import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Material;
-import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
+import java.util.List;
 
 public class SlotBotAPI {
-
-    private static final Map<ItemStack, Double> items = new HashMap<>();
 
     public static boolean isSlotBot(final ItemStack itemStack) {
         return CosmicDataUtils.getStringFromCosmicData(itemStack).equals("slotBotTicket");
@@ -39,22 +33,12 @@ public class SlotBotAPI {
 
     }
 
-    @SneakyThrows
-    public static void updateHashMap() {
-        items.clear();
-        final FileConfiguration fileConfiguration = SlotBotPlugin.getInstance().getConfig();
-        if (fileConfiguration.getConfigurationSection("rewards") != null)
-            fileConfiguration.getConfigurationSection("rewards").getKeys(false).forEach(key -> {
-                final ItemStack itemStack = ItemStackSerializer.deserialize(fileConfiguration.getConfigurationSection("rewards." + key).getString("item").replace("\r\n", ""));
-                items.put(itemStack, fileConfiguration.getConfigurationSection("rewards." + key).getDouble("chance"));
-            });
-    }
-
-    public static Set<ItemStack> getRewards() {
-        return items.keySet();
+    public static List<ItemStack> getRewards() {
+        return LootTableAPI.getAllLootFromLootTable(LootTableType.SLOTBOT);
     }
 
     public static ItemStack getRandomItem() {
-        return RandomUtils.getRandomItem(items);
+        return LootTableAPI.getRandomLootItem(LootTableType.SLOTBOT);
+        //return RandomUtils.getRandomItem(items);
     }
 }

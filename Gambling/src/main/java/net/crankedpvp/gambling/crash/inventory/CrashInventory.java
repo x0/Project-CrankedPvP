@@ -191,12 +191,12 @@ public class CrashInventory {
 
     private void addAutoCashOutToGui(Player player) {
         GambleUser gambleUser = plugin.getGambleManager().getGambleUser(player.getUniqueId());
-        this.crashInventory.updateItem(6, 1, new GuiItem(buildtest(gambleUser), event -> {
+        this.crashInventory.updateItem(6, 1, new GuiItem(buildAutoCrashPayoutItem(gambleUser), event -> {
 
             if(event.isLeftClick())
                 gambleUser.setCrashAutoPayout(gambleUser.getCrashAutoPayout() + 1);
 
-            if(event.isRightClick())
+            if(event.isRightClick() && gambleUser.getCrashAutoPayout() >= 2)
                 gambleUser.setCrashAutoPayout(gambleUser.getCrashAutoPayout() + - 1);
 
             addAutoCashOutToGui(player);
@@ -204,7 +204,7 @@ public class CrashInventory {
         }));
     }
 
-    private ItemStack buildtest(GambleUser gambleUser) {
+    private ItemStack buildAutoCrashPayoutItem(GambleUser gambleUser) {
         ItemBuilder autoCashOut = new ItemBuilder(Material.GOLD_INGOT, "&c&lAuto Cash Out",
                 "&7The value set here will be the",
                 "&7multiplier that is automatically cashed",

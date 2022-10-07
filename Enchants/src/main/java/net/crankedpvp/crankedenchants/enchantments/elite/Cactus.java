@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedenchants.enchantments.elite;
 
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.RageStacksCache;
@@ -19,18 +20,20 @@ import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 import xyz.xenondevs.particle.data.texture.BlockTexture;
 
+import java.util.Objects;
+
 public class Cactus extends ArmorIncomingPVPDamageEventEnchant implements Silenceable, Reloadable {
 
     @ConfigValue
-    private double damage = 0.5;
+    private final double damage = 0.5;
     private ParticleBuilder particle;
 
     @ConfigValue
-    private int particleAmount = 1000;
+    private final int particleAmount = 1000;
     @ConfigValue
-    private double particleYoffset = 0.7;
+    private final double particleYoffset = 0.7;
     @ConfigValue
-    private double particleSpeed = 0.05;
+    private final double particleSpeed = 0.05;
 
     public Cactus() {
         super("Cactus", EnchantTier.ELITE, false, 2, EnchantType.ARMOR, "Injures your attacker but does not", "affect your durability.");
@@ -41,6 +44,7 @@ public class Cactus extends ArmorIncomingPVPDamageEventEnchant implements Silenc
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
         if (!(attacker instanceof Player)) return;
         Player attackerPlayer = ((Player) attacker);
+        if(Objects.requireNonNull(CrankedArmorAPI.getCurrentArmorSet(attackerPlayer)).getID().equalsIgnoreCase("draco")) return;
         super.getDamageHandler().damage(attackerPlayer, (int) (damage * enchantInfo.getLevel()), this.getName());
         this.particle.setLocation(victim.getLocation()).display(PVPUtils.getNearbyPlayersExceptPlayer(victim, 30));
         attackerPlayer.playEffect(attackerPlayer.getLocation(), Effect.STEP_SOUND, Material.CACTUS);

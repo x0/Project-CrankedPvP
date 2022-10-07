@@ -2,12 +2,10 @@ package net.crankedpvp.cratekeys.listeners;
 
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
-import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
-import net.crankedpvp.cratekeys.CrankedCrateKeysPlugin;
 import net.crankedpvp.cratekeys.data.CrateData;
-import net.crankedpvp.cratekeys.enums.CrateType;
 import net.crankedpvp.cratekeys.items.CrateKeyItem;
+import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.block.Chest;
@@ -16,7 +14,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.inventory.ItemStack;
 
 public class CrateKeyInventoryListener implements Listener {
 
@@ -53,12 +50,12 @@ public class CrateKeyInventoryListener implements Listener {
             if (player.isSneaking()) {
                 int amountOfKeys = player.getItemInHand().getAmount();
                 while (amountOfKeys != 0) {
-                    CrankedCrateKeysAPI.giveCrateKeyLoot(player, data.getCrateType());
+                    CrankedCrateKeysAPI.giveCrateKeyLoot(player, LootTableType.valueOf(data.getCrateType().name()));
                     amountOfKeys--;
                 }
                 player.setItemInHand(null);
             } else {
-                CrankedCrateKeysAPI.giveCrateKeyLoot(player, data.getCrateType());
+                CrankedCrateKeysAPI.giveCrateKeyLoot(player, LootTableType.valueOf(data.getCrateType().name()));
                 if (player.getItemInHand().getAmount() > 1) {
                     player.getItemInHand().setAmount(player.getItemInHand().getAmount() - 1);
                 } else {

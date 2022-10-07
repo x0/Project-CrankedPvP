@@ -24,13 +24,14 @@ public class EnvoyManager {
     private EnvoyPlugin plugin;
     public EnvoyManager(EnvoyPlugin plugin) {
         this.plugin = plugin;
+        this.active = false;
     }
 
     @Getter @Setter
     private int remainingCrates = 0;
 
     @Getter @Setter
-    private boolean active = false;
+    private boolean active;
 
     @Getter @Setter
     private List<Location> locations = new ArrayList<>();

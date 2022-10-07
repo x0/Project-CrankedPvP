@@ -100,7 +100,7 @@ public class PlagueBloater extends Boss implements TrapAttributes {
 
     @Override
     public CrateType getCrateType() {
-        return CrateType.BOSS;
+        return CrateType.BOSS_KEY;
     }
 
     @Override

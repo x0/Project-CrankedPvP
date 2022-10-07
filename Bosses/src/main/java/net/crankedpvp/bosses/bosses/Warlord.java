@@ -95,7 +95,7 @@ public class Warlord extends Boss {
 
     @Override
     public CrateType getCrateType() {
-        return CrateType.LEGENDARY;
+        return CrateType.LEGENDARY_KEY;
     }
 
     @Override

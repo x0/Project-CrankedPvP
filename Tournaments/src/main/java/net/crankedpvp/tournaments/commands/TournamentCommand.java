@@ -20,6 +20,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 @Alias({"tm", "crankedtournament", "tournaments"})
 public class TournamentCommand extends CommandBase {
 
+    private TournamentStartTask tournamentStartTask;
+
     private final CrankedTournaments plugin;
     public TournamentCommand(CrankedTournaments plugin) {
         this.plugin = plugin;
@@ -204,11 +206,11 @@ public class TournamentCommand extends CommandBase {
 
 
         plugin.getTournamentManager().setTournamentTeamSize(teamSize);
-        player.sendMessage(CC.translate("&aYou have successfully started a " + plugin.getTournamentManager().getTournamentTeamSizeFixedString() + " tournament"));
         player.playSound(player.getLocation(), Sound.ORB_PICKUP, 2.0F, 2.0F);
         plugin.getTournamentManager().setActive(true);
         plugin.getTournamentManager().setJoinable(true);
-        new TournamentStartTask(plugin);
+        this.tournamentStartTask = new TournamentStartTask(plugin);
+        player.sendMessage(CC.translate("&aYou have successfully started a " + plugin.getTournamentManager().getTournamentTeamSizeFixedString() + " tournament"));
     }
 
 
@@ -227,6 +229,7 @@ public class TournamentCommand extends CommandBase {
             emptyInventory(tournamentPlayer);
             tournamentPlayer.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
         });
+        this.tournamentStartTask.cancel();
         plugin.getTournamentManager().getTournamentParticipants().clear();
         plugin.getTournamentManager().getTeamQueue().clear();
         player.sendMessage(CC.translate("&aYou have successfully ended a tournament"));

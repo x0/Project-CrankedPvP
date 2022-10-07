@@ -1,9 +1,7 @@
 package net.crankedpvp.bosses.bosses;
 
 import net.crankedpvp.bosses.struct.*;
-import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.cratekeys.enums.CrateType;
-import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
@@ -90,7 +88,7 @@ public class Slimicle extends Boss {
 
     @Override
     public CrateType getCrateType() {
-        return CrateType.LEGENDARY;
+        return CrateType.LEGENDARY_KEY;
     }
 
     @Override

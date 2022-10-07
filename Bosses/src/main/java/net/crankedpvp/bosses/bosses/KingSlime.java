@@ -87,7 +87,7 @@ public class KingSlime extends Boss {
 
     @Override
     public CrateType getCrateType() {
-        return CrateType.BOSS;
+        return CrateType.BOSS_KEY;
     }
 
     @Override

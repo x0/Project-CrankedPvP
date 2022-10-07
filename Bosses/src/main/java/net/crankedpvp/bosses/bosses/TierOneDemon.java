@@ -90,7 +90,7 @@ public class TierOneDemon extends Boss {
 
     @Override
     public CrateType getCrateType() {
-        return CrateType.RARE;
+        return CrateType.RARE_KEY;
     }
 
     @Override

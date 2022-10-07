@@ -2,15 +2,10 @@ package net.crankedpvp.slotbot.commands;
 
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.serializer.item.ItemStackSerializer;
 import net.crankedpvp.slotbot.SlotBotAPI;
 import net.crankedpvp.slotbot.SlotBotPlugin;
 import net.crankedpvp.slotbot.inventory.SlotBotInventory;
-import org.bukkit.ChatColor;
-import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
-import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 
 @Command("slot")
@@ -36,25 +31,6 @@ public class SlotBotCommand extends CommandBase {
     public void giveCommand(final CommandSender commandSender, @Completion("#players") final Player receiver, @Optional Integer amount) {
         if(amount == null) amount = 1;
         receiver.getInventory().addItem(SlotBotAPI.getSlotBotTicket(amount));
-    }
-
-    @SubCommand("addrewards")
-    @Alias({"addrewards", "additem", "addloot"})
-    @Permission("cranked.admin")
-    @WrongUsage("&c/slotbot additem <chance>")
-    public void addItemCommand(final CommandSender commandSender, final Integer chance) {
-        final Player player = (Player)commandSender;
-        final FileConfiguration yamlConfiguration = this.plugin.getConfig();
-        final String itemName = ChatColor.stripColor(player.getItemInHand().getItemMeta().getDisplayName());
-        final String toBase64 = ItemStackSerializer.serialize(player.getItemInHand());
-        if(!yamlConfiguration.contains("rewards") || !yamlConfiguration.getConfigurationSection("rewards").getKeys(true).contains(itemName + player.getItemInHand().getAmount())) {
-            yamlConfiguration.set("rewards." + itemName + player.getItemInHand().getAmount() + ".item", toBase64);
-            yamlConfiguration.set("rewards." + itemName + player.getItemInHand().getAmount() + ".chance", chance);
-            this.plugin.saveConfig();
-            player.playSound(player.getLocation(), Sound.LEVEL_UP, 2.0F, 2.0F);
-            SlotBotAPI.updateHashMap();
-            player.sendMessage(CC.translate("&aAdded " + player.getItemInHand().getItemMeta().getDisplayName() + "&r &ato slot bot loot"));
-        }
     }
 
 }

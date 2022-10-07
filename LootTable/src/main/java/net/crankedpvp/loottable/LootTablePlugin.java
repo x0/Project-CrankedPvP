@@ -49,8 +49,6 @@ public class LootTablePlugin extends JavaPlugin {
     }
 
     private void registerCommandCompletion() {
-        this.commandManager.getCompletionHandler().register("#loottables", input -> {
-            return Arrays.stream(LootTableType.values()).map(LootTableType::name).collect(Collectors.toList());
-        });
+        this.commandManager.getCompletionHandler().register("#loottables", input -> Arrays.stream(LootTableType.values()).map(LootTableType::name).collect(Collectors.toList()));
     }
 }

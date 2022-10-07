@@ -4,12 +4,12 @@ package net.crankedpvp.cratekeys.enums;
 import net.crankedpvp.crankedutils.utils.CC;
 
 public enum CrateType {
-    COMMON("Common", "&7", ""),
-    RARE("Rare", "&b", ""),
-    LEGENDARY("Legendary", "&6", ""),
-    MYTHIC("Mythic", "&e", ""),
-    SEASON("Autumn", "&6", "&2"),
-    BOSS("Boss", "&4", "");
+    COMMON_KEY("Common", "&7", ""),
+    RARE_KEY("Rare", "&b", ""),
+    LEGENDARY_KEY("Legendary", "&6", ""),
+    MYTHIC_KEY("Mythic", "&e", ""),
+    SEASON_KEY("Autumn", "&6", "&2"),
+    BOSS_KEY("Boss", "&4", "");
     private final String name;
 
     private final String prefix;
@@ -32,7 +32,7 @@ public enum CrateType {
     }
 
     public String getPrefixedName() {
-        if (this == SEASON) {
+        if (this == SEASON_KEY) {
             StringBuilder prefix = new StringBuilder();
             boolean color = true;
             String currentColor;

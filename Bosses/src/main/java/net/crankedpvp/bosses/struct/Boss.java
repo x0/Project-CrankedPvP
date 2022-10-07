@@ -17,10 +17,7 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
 import net.crankedpvp.cratekeys.CrankedCrateKeysPlugin;
 import net.crankedpvp.cratekeys.enums.CrateType;
-import net.minecraft.server.v1_8_R3.EntityCreature;
-import net.minecraft.server.v1_8_R3.GenericAttributes;
 import org.bukkit.*;
-import org.bukkit.craftbukkit.v1_8_R3.entity.CraftCreature;
 import org.bukkit.entity.*;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -176,7 +173,7 @@ public abstract class Boss implements Listener {
 
 
     public void giveLootToPlayer(Player player) {
-        final ItemStack itemStack = CrankedCrateKeysAPI.getRandomItem(CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(CrateType.RARE));
+        final ItemStack itemStack = CrankedCrateKeysAPI.getRandomItem(CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(CrateType.RARE_KEY));
         PlayerUtils.giveOrDropProtectedItem(player, itemStack, 5);
         player.getLocation().getWorld().playSound(player.getLocation(), this.getDeathSound(), 1, 1);
     }

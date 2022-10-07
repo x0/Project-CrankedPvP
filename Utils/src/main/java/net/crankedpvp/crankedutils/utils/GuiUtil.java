@@ -11,8 +11,8 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 public class GuiUtil {
 
-    public static Gui setupGui(Gui gui) {
-        if(gui.getRows() != 6) return gui;
+    public static Gui setupGui(String title) {
+        Gui gui = new Gui(6, title);
         gui.getFiller().fillBorder(new GuiItem(createFillerItem()));
         gui.setItem(6, 5, new GuiItem(createExitItem()));
         return gui;

@@ -4,10 +4,9 @@ import com.google.common.collect.Lists;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
-import net.crankedpvp.cratekeys.CrankedCrateKeysPlugin;
 import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.loottable.LootTableAPI;
+import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -16,15 +15,14 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 public class LootPreviewGUI {
-    private PaginatedGui expShopUI;
+    private PaginatedGui cratePreviewInventory;
     private CrateType type;
 
 
     public PaginatedGui getLootGUI() {
-        return this.expShopUI;
+        return this.cratePreviewInventory;
 
     }
 
@@ -32,17 +30,10 @@ public class LootPreviewGUI {
     public LootPreviewGUI(Player player, CrateType type) {
         this.type = type;
 
-        this.expShopUI = new PaginatedGui(6, 45, type.getName() + " Crate Loot Preview");
+        this.cratePreviewInventory = new PaginatedGui(6, 45, type.getName() + " Crate Loot Preview");
+        cratePreviewInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
-
-        Map<ItemStack, Double> itemList = CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(type);
-
-
-        expShopUI.setDefaultClickAction(event -> {
-            event.setCancelled(true);
-        });
-
-        expShopUI.getFiller().fillBottom(new GuiItem(createFillerItem()));
+        cratePreviewInventory.getFiller().fillBottom(new GuiItem(createFillerItem()));
 
         ItemStack prevPage = new ItemStack(Material.ARROW);
         ItemMeta prevMeta = prevPage.getItemMeta();
@@ -60,18 +51,25 @@ public class LootPreviewGUI {
         nextMeta.setLore(nextLore);
         nextPage.setItemMeta(nextMeta);
 
-        expShopUI.setItem(6, 1, new GuiItem(prevPage, event -> {
-            expShopUI.previous();
+        cratePreviewInventory.setItem(6, 1, new GuiItem(prevPage, event -> {
+            cratePreviewInventory.previous();
             event.setCancelled(true);
         }));
 
-        expShopUI.setItem(6, 9, new GuiItem(nextPage, event -> {
-            expShopUI.next();
+        cratePreviewInventory.setItem(6, 9, new GuiItem(nextPage, event -> {
+            cratePreviewInventory.next();
             event.setCancelled(true);
         }));
 
-        expShopUI.setItem(6, 5, new GuiItem(createGUIItem()));
+        cratePreviewInventory.setItem(6, 5, new GuiItem(createGUIItem()));
 
+        for(ItemStack itemStack : LootTableAPI.getAllLootFromLootTable(LootTableType.valueOf(type.name()))) {
+            this.cratePreviewInventory.addItem(new GuiItem(itemStack, event -> {
+                if(event.getWhoClicked().isOp()) event.getWhoClicked().getInventory().addItem(itemStack);
+            }));
+        }
+
+        /*
         for (Map.Entry<ItemStack, Double> entry : itemList.entrySet()) {
             ItemStack item = entry.getKey().clone();
             double chance = entry.getValue();
@@ -99,6 +97,8 @@ public class LootPreviewGUI {
 
             }));
         }
+
+         */
 
 
     }

@@ -47,6 +47,7 @@
         <module>HolyWhitescrolls</module>
         <module>SlotBot</module>
         <module>Help</module>
+        <module>CustomExplosions</module>
     </modules>
 
     <properties>
