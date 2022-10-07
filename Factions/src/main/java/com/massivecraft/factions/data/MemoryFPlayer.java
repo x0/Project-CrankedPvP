@@ -20,6 +20,7 @@ import com.massivecraft.factions.struct.Permission;
 import com.massivecraft.factions.tag.Tag;
 import com.massivecraft.factions.util.*;
 import mkremins.fanciful.FancyMessage;
+import net.crankedpvp.crankedcore.CrankedCore;
 import org.bukkit.*;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -751,8 +752,9 @@ public abstract class MemoryFPlayer implements FPlayer {
             // We send null instead of empty because Spigot won't touch the title if it's null, but clears if empty.
             // We're just trying to be as unintrusive as possible.
 
-            //TODO add toggle for this in core
+            if (CrankedCore.getInstance().getCrankedUserManager().getCrankedUser(player.getUniqueId()).isFactionLandTitleEnabled()) {
                 TitleAPI.getInstance().sendTitle(player, title, sub, in, stay, out);
+            }
 
 
             showChat = FactionsPlugin.getInstance().conf().factions().enterTitles().isAlsoShowChat();

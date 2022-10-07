@@ -72,6 +72,7 @@ public class CrankedCore extends JavaPlugin {
                 , new EnderpearlStackListener()
                 , new MOTDListener()
                 , new WarzoneClaimListener()
+                , new KillTitleMessageListener()
 
         );
 

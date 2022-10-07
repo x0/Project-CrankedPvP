@@ -5,6 +5,8 @@ BLACKLISTED_COMMAND: "&c&lCombatLog &8➥ &7That command is &cnot &7allowed whil
 ADMIN_RELOADING: "&c&lCombatLog &8➥ &7Reloading configs now..."
 ADMIN_RELOADED: "&c&lCombatLog &8➥ &7Reloaded configs and other cool stuff. Took &d%took%ms&7."
 BYPASSING_COMMAND_BLACKLIST: "&c&lCombatLog &8➥ &7You have bypassed blocked commands during combat"
+ENABLED_TIMER: "&c&lCombatLog &8➥ &7You &a&lENABLED&7 CombatTag Timer"
+DISABLED_TIMER: "&c&lCombatLog &8➥ &7You &c&lDISABLED&7 CombatTag Timer"
 COMBAT_WHITELISTED_COMMANDS:
   - "bless"
   - "apply"

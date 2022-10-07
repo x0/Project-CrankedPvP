@@ -4,6 +4,7 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandHandler;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.combatlog.commands.AdminCombatCommand;
+import net.crankedpvp.combatlog.commands.ToggleBarCommand;
 import net.crankedpvp.combatlog.language.LanguageHandler;
 import net.crankedpvp.combatlog.listeners.CombatDamageListener;
 import net.crankedpvp.combatlog.listeners.CombatWhitelistedCommand;
@@ -27,6 +28,8 @@ public class CombatlogPlugin extends JavaPlugin {
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, new CombatTimer(), 20L, 20L);
         this.commandManager = new CommandManager(this);
         commandManager.register(new AdminCombatCommand());
+        commandManager.register(new ToggleBarCommand());
+
     }
 
     public void onDisable() {

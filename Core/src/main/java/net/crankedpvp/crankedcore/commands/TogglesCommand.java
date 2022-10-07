@@ -9,7 +9,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 @Command("toggles")
-@Alias({"toggle", "astrotoggle", "astrotoggles"})
+@Alias({"toggle", "astrotoggle", "astrotoggles", "setting", "settings"})
 public class TogglesCommand  extends CommandBase {
     @Default
     public void defaultCommand(CommandSender commandSender) {

@@ -48,6 +48,10 @@ public enum AstroToggle {
             return CrankedCore.getInstance().getCrankedUserManager().getFromCache(player.getUniqueId().toString()).isKillTitleEnabled();
         }
 
+        if (this == COMBATTAG_TIMER) {
+            return CrankedCore.getInstance().getCrankedUserManager().getFromCache(player.getUniqueId().toString()).isCombatTagTimerEnabled();
+        }
+
         if (this == LOOTTABLE_MESSAGE) {
             return CrankedCore.getInstance().getCrankedUserManager().getFromCache(player.getUniqueId().toString()).isLootTableMessageEnabled();
         }

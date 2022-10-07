@@ -2,8 +2,10 @@ package net.crankedpvp.combatlog.tasks;
 
 import com.google.common.base.Strings;
 import net.crankedpvp.combatlog.language.Language;
+import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedutils.utils.ActionBarUtils;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.TitleUtils;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
@@ -25,8 +27,12 @@ public class CombatTimer implements Runnable {
                 continue;
             }
             playersInCombat.replace(player, playersInCombat.get(player) + 1);
-            ActionBarUtils actionBarUtils = new ActionBarUtils(CC.translate("&c&lCombat &8➥ " + getProgressBar((combatTimer - playersInCombat.get(player)), 10, 10)));
-            actionBarUtils.sendToPlayer(player);
+
+            if (CrankedCore.getInstance().getCrankedUserManager().getCrankedUser(player.getUniqueId()).isCombatTagTimerEnabled()) {
+                ActionBarUtils actionBarUtils = new ActionBarUtils(CC.translate("&c&lCombat &8➥ " + getProgressBar((combatTimer - playersInCombat.get(player)), 10, 10)));
+                actionBarUtils.sendToPlayer(player);
+            }
+
         }
         for (Player player : list) {
             playersInCombat.remove(player);

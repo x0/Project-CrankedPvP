@@ -19,6 +19,11 @@
 
     <dependencies>
         <dependency>
+            <artifactId>Core</artifactId>
+            <groupId>net.crankedpvp</groupId>
+        </dependency>
+
+        <dependency>
             <groupId>net.crankedpvp</groupId>
             <artifactId>Utils</artifactId>
         </dependency>
