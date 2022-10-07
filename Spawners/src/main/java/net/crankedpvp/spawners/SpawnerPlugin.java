@@ -70,6 +70,7 @@ public class SpawnerPlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         spawnerManager.saveAll();
+        MobStackerUtils.onDisable();
         instance = null;
     }
 
