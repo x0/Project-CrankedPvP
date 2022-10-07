@@ -45,14 +45,12 @@ public class FactionData {
         this.richestMember[0] = richest;
         this.richestMember[1] = (long) cash;
         String tag = this.faction.getTag();
-        for (Map.Entry<Location, SpawnerData> entry : SpawnerPlugin.getInstance().getSpawnersMap().entrySet()) {
-            Location location = entry.getKey();
-            SpawnerData spawnerData = entry.getValue();
-            if (spawnerData == null) continue;
+        for (SpawnerData data : SpawnerPlugin.getInstance().getSpawnerManager().getCacheValues()) {
+            Location location = SpawnerData.locationFromString(data.getKey());
             if (FactionUtils.getFactionAt(location).getTag().contentEquals(tag)) {
                 this.stackedSpawners++;
-                this.spawnerAmount += spawnerData.getSpawnerAmount();
-                this.spawnerValue += SpawnerPlugin.getInstance().getFactionsTopManager().getValueOfSpawner(spawnerData.getEntityType()) * spawnerData.getSpawnerAmount();
+                this.spawnerAmount += data.getSpawnerAmount();
+                this.spawnerValue += SpawnerPlugin.getInstance().getFactionsTopManager().getValueOfSpawner(data.getEntityType()) * data.getSpawnerAmount();
             }
         }
     }

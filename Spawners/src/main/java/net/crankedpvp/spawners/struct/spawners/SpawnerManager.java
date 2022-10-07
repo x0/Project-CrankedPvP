@@ -1,6 +1,9 @@
 package net.crankedpvp.spawners.struct.spawners;
 
+import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.data.spawners.SpawnerData;
+import net.crankedpvp.storageutils.StorageUtils;
+import net.crankedpvp.storageutils.utils.SaveLoadManager;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.block.BlockState;
@@ -10,26 +13,27 @@ import org.bukkit.entity.EntityType;
 import java.util.HashMap;
 import java.util.Map;
 
-public class SpawnerManager {
+public class SpawnerManager extends SaveLoadManager<SpawnerData> {
 
-    private boolean loading = false;
-    private final Map<Location, SpawnerData> spawnersMap;
 
-    public SpawnerManager() {
-        this.spawnersMap = new HashMap<>();
+    public SpawnerManager(SpawnerPlugin plugin) {
+        super(plugin, StorageUtils.getInstance().getGson(), "/data", SpawnerData.class);
     }
 
-    public void add(Location location, SpawnerData spawnerData) {
-        this.spawnersMap.put(location, spawnerData);
+    public SpawnerData getSpawnerData(Location location, EntityType type, int amount) {
+        if (!containsKey(SpawnerData.locationToString(location))) {
+            SpawnerData spawnerData = new SpawnerData(type, amount, location);
+            addToCache(spawnerData);
+        }
+        return getFromCache(SpawnerData.locationToString(location));
+
     }
 
-    public Map<Location, SpawnerData> getSpawnersMap() {
-        return this.spawnersMap;
+    public SpawnerData getSpawnerData(Location location) {
+        return getFromCache(SpawnerData.locationToString(location));
+
     }
 
-    public void remove(Location location) {
-        this.spawnersMap.remove(location);
-    }
 
     public static boolean canPlaceStackedSpawnerInThisChunk(Chunk chunk, EntityType spawnertype) {
         for (BlockState blockState : chunk.getTileEntities()) {
@@ -43,9 +47,5 @@ public class SpawnerManager {
         return true;
     }
 
-
-    public SpawnerData findSpawnerData(Location location) {
-        return this.spawnersMap.get(location);
-    }
 }
 

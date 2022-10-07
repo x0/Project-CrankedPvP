@@ -5,12 +5,11 @@ import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.spawners.commands.*;
-import net.crankedpvp.spawners.configs.LoadSpawner;
-import net.crankedpvp.spawners.data.spawners.SpawnerData;
 import net.crankedpvp.spawners.language.LanguageHandler;
 import net.crankedpvp.spawners.listeners.*;
 import net.crankedpvp.spawners.struct.ftop.FactionsTopManager;
 import net.crankedpvp.spawners.struct.ftop.RecalculationTask;
+import net.crankedpvp.spawners.struct.spawners.SpawnerManager;
 import net.crankedpvp.spawners.utils.ConfigManager;
 import net.crankedpvp.spawners.utils.MobStackerUtils;
 import org.bukkit.Bukkit;
@@ -35,14 +34,13 @@ public class SpawnerPlugin extends JavaPlugin {
     private LanguageHandler languagehandler;
     private ConfigManager configManager;
     private FactionsTopManager factionsTopManager;
-    private Map<Location, SpawnerData> spawnersMap;
     private MobStackerUtils mobStackerUtils;
     private CommandManager commandManager;
+    private SpawnerManager spawnerManager;
 
     @Override
     public void onEnable() {
         instance = this;
-        this.spawnersMap = new HashMap<>();
 
         this.mobStackerUtils = new MobStackerUtils();
 
@@ -57,15 +55,12 @@ public class SpawnerPlugin extends JavaPlugin {
         registerCommandParameters();
         commandManager.register(new CommandAdminFactionsTop(this), new CommandFactionsTop(this),new CommandAdminSpawner(), new CommandGiveSpawner(), new CommandSplitSpawners(), new CommandStackSpawners(), new CommandStopSpawnersPlace());
 
-        File file = new File(this.getDataFolder() + File.separator + "data");
-        if(!file.exists()) {
-            file.mkdir();
-        }
+       this.spawnerManager = new SpawnerManager(this);
+       spawnerManager.loadAll();
 
-        Bukkit.getScheduler().runTaskLater(this, () -> {
-            LoadSpawner.load();
-            Bukkit.getConsoleSender().sendMessage("Finished loading spawners!");
-        }, 20L);
+       Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, ()-> {
+           spawnerManager.saveAll();
+       }, 60L, 5*20*60);
 
         new RecalculationTask(this).runTaskTimerAsynchronously(this, 100L, 18000L);
 
@@ -74,6 +69,7 @@ public class SpawnerPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        spawnerManager.saveAll();
         instance = null;
     }
 

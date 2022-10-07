@@ -67,7 +67,7 @@ public class MobStackerUtils {
         int entityStack = 0;
         Entity entity = event.getEntity();
         Location location = event.getSpawner().getLocation();
-        SpawnerData data = SpawnerPlugin.getInstance().getSpawnersMap().get(location);
+        SpawnerData data = SpawnerPlugin.getInstance().getSpawnerManager().getSpawnerData(location);
 
         int size = 0;
 

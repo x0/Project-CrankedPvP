@@ -7,7 +7,6 @@ import com.massivecraft.factions.FPlayers;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EntityUtils;
 import net.crankedpvp.spawners.SpawnerPlugin;
-import net.crankedpvp.spawners.configs.DeleteSpawner;
 import net.crankedpvp.spawners.data.spawners.SpawnerData;
 import net.crankedpvp.spawners.events.SpawnerBreakEvent;
 import net.crankedpvp.spawners.events.SpawnerPlaceEvent;
@@ -44,7 +43,7 @@ public class SpawnerBreakListener implements Listener {
         for (int i = blocks.size() - 1; i >= 0; i--) {
             Block block = blocks.get(i);
             if (block.getType() == Material.MOB_SPAWNER) {
-                SpawnerData data = SpawnerPlugin.getInstance().getSpawnersMap().get(block.getLocation());
+                SpawnerData data = SpawnerPlugin.getInstance().getSpawnerManager().getSpawnerData(block.getLocation());
                 if (data != null) {
                     EntityType type = data.getEntityType();
                     int amount = data.getSpawnerAmount();
@@ -60,7 +59,7 @@ public class SpawnerBreakListener implements Listener {
                         world.dropItem(location, ItemSpawner.getItem(type, spawnerAmount));
                     }
                     data.setSpawnerAmount(0);
-                    DeleteSpawner.delete(location);
+                    SpawnerPlugin.getInstance().getSpawnerManager().removeFromCache(data);
 
                     SpawnerBreakEvent spawnerBreakEvent = new SpawnerBreakEvent(block.getLocation());
                     Bukkit.getPluginManager().callEvent(spawnerBreakEvent);
@@ -80,15 +79,14 @@ public class SpawnerBreakListener implements Listener {
     public void onMine(BlockBreakEvent event) {
         if (event.getBlock().getType() == Material.MOB_SPAWNER) {
             Block block = event.getBlock();
-            SpawnerData data = SpawnerPlugin.getInstance().getSpawnersMap().get(block.getLocation());
+            SpawnerData data = SpawnerPlugin.getInstance().getSpawnerManager().getSpawnerData(block.getLocation());
             if (data != null) {
                 EntityType type = data.getEntityType();
                 int amount = data.getSpawnerAmount();
                 data.setSpawnerAmount(0);
                 block.getWorld().dropItem(block.getLocation(), ItemSpawner.getItem(type, amount));
                 event.getPlayer().sendMessage(CC.translate("&c&l- &c&n" + amount + "&c " + EntityUtils.getEntityName(type) + " Spawner(s)"));
-                SpawnerPlugin.getInstance().getSpawnersMap().remove(block.getLocation());
-                DeleteSpawner.delete(block.getLocation());
+                SpawnerPlugin.getInstance().getSpawnerManager().removeFromCache(data);
                 block.setType(Material.AIR);
                 event.setCancelled(true);
 

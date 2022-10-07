@@ -5,7 +5,6 @@ import com.massivecraft.factions.FPlayers;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EntityUtils;
 import net.crankedpvp.spawners.SpawnerPlugin;
-import net.crankedpvp.spawners.configs.MakeSpawner;
 import net.crankedpvp.spawners.data.spawners.SpawnerData;
 import net.crankedpvp.spawners.events.SpawnerPlaceEvent;
 import net.crankedpvp.spawners.items.ItemSpawner;
@@ -84,7 +83,6 @@ public class MobSpawnerListener implements Listener {
         }
 
 
-
         int amount = ItemSpawner.getSpawnerAmount(item);
         if (amount <= 0) {
             event.setCancelled(true);
@@ -98,14 +96,10 @@ public class MobSpawnerListener implements Listener {
         Bukkit.getScheduler().runTaskLaterAsynchronously(plugin, () -> {
             SpawnerPlugin.coolDownSpawnerPlace.remove(event.getPlayer());
         }, 20L);
-        Bukkit.getScheduler().runTask(plugin,
-                (Runnable) new BukkitRunnable() {
-                    @Override
-                    public void run() {
-                        SpawnerData spawnerData = new SpawnerData(type, math);
-                        MakeSpawner.newFileItem(event.getBlock().getLocation(), spawnerData.getEntityType(), spawnerData.getSpawnerAmount());
-                    }
-                });
+
+        SpawnerData spawnerData = new SpawnerData(type, math, event.getBlock().getLocation());
+        SpawnerPlugin.getInstance().getSpawnerManager().addToCache(spawnerData);
+
         event.getPlayer().setItemInHand(spawnersLeft <= 0 ? null : ItemSpawner.getItem(type, spawnersLeft));
         Location location = event.getBlockPlaced().getLocation();
         Bukkit.getScheduler().runTaskLater(plugin, (Runnable) new BukkitRunnable() {
@@ -173,8 +167,6 @@ public class MobSpawnerListener implements Listener {
                     }
 
 
-
-
                     //CHANGED
                     event.setCancelled(true);
                     Player player = event.getPlayer();
@@ -182,66 +174,62 @@ public class MobSpawnerListener implements Listener {
                     Bukkit.getScheduler().runTaskLaterAsynchronously(this.plugin, () -> {
                         SpawnerPlugin.coolDownSpawnerPlace.remove(event.getPlayer());
                     }, 20L);
-                    Bukkit.getScheduler().runTask(this.plugin,
-                            (Runnable) new BukkitRunnable() {
-                                @Override
-                                public void run() {
-                                    SpawnerData found = plugin.getSpawnersMap().get(event.getBlockAgainst().getLocation());
-                                    if (found != null) {
-                                        if (found.getSpawnerAmount() >= ItemSpawner.getSpawnerLimit()) {
-                                            player.sendMessage(CC.RedB + "(!) " + CC.Red + "You can not have more than "
-                                                    + ItemSpawner.getSpawnerLimit() + " spawners stacked together!");
-                                            event.setCancelled(true);
-                                            return;
-                                        }
 
-                                        boolean allowSpawners = configManager.getConfig(ConfigManager.ConfigFile.PRIMARY).getConfigurationSection("spawners").getBoolean("can-place");
+                    SpawnerData found = plugin.getSpawnerManager().getSpawnerData(event.getBlockAgainst().getLocation());
+                    if (found != null) {
+                        if (found.getSpawnerAmount() >= ItemSpawner.getSpawnerLimit()) {
+                            player.sendMessage(CC.RedB + "(!) " + CC.Red + "You can not have more than "
+                                    + ItemSpawner.getSpawnerLimit() + " spawners stacked together!");
+                            event.setCancelled(true);
+                            return;
+                        }
+
+                        boolean allowSpawners = configManager.getConfig(ConfigManager.ConfigFile.PRIMARY).getConfigurationSection("spawners").getBoolean("can-place");
 
 
-                                        if (!allowSpawners) {
-                                            event.getPlayer().sendMessage(CC.translate("&c&l(!)&c Spawner placement has been disabled!"));
-                                            event.getPlayer().sendMessage(CC.translate("&7You can no longer place FTOP value."));
-                                            event.setCancelled(true);
-                                            return;
-                                        }
+                        if (!allowSpawners) {
+                            event.getPlayer().sendMessage(CC.translate("&c&l(!)&c Spawner placement has been disabled!"));
+                            event.getPlayer().sendMessage(CC.translate("&7You can no longer place FTOP value."));
+                            event.setCancelled(true);
+                            return;
+                        }
 
-                                        if (event.getItemInHand().getAmount() > 1) {
-                                            event.getPlayer().sendMessage(CC.translate("&c&l(!)&c You cannot place stacked spawners!"));
-                                            event.getPlayer().sendMessage(CC.translate("&7Combine them by drag and dropping them together or type /stackspawners."));
-                                            event.setCancelled(true);
-                                            return;
-                                        }
+                        if (event.getItemInHand().getAmount() > 1) {
+                            event.getPlayer().sendMessage(CC.translate("&c&l(!)&c You cannot place stacked spawners!"));
+                            event.getPlayer().sendMessage(CC.translate("&7Combine them by drag and dropping them together or type /stackspawners."));
+                            event.setCancelled(true);
+                            return;
+                        }
 
-                                        int math = found.getSpawnerAmount() + amount >= ItemSpawner.getSpawnerLimit()
-                                                ? ItemSpawner.getSpawnerLimit() - found.getSpawnerAmount()
-                                                : amount;
-                                        int spawnersLeft = amount - math;
-                                        found.setSpawnerAmount(found.getSpawnerAmount() + math);
-                                        MakeSpawner.newFileItem(event.getBlockAgainst().getLocation(), found.getEntityType(), found.getSpawnerAmount());
-                                        player.sendMessage(CC.translate("&a&l+ &a&n" + amount + "&a " + EntityUtils.getEntityName(type) + " Spawner(s) &7[" + found.getSpawnerAmount() + " Total]"));
-                                        player.playSound(player.getLocation(), Sound.NOTE_PLING, 10f, 10f);
-                                        SpawnerPlaceEvent spawnerPlaceEvent = new SpawnerPlaceEvent(block.getLocation());
-                                        Bukkit.getPluginManager().callEvent(spawnerPlaceEvent);
+                        int math = found.getSpawnerAmount() + amount >= ItemSpawner.getSpawnerLimit()
+                                ? ItemSpawner.getSpawnerLimit() - found.getSpawnerAmount()
+                                : amount;
+                        int spawnersLeft = amount - math;
+                        found.setSpawnerAmount(found.getSpawnerAmount() + math);
+                        player.sendMessage(CC.translate("&a&l+ &a&n" + amount + "&a " + EntityUtils.getEntityName(type) + " Spawner(s) &7[" + found.getSpawnerAmount() + " Total]"));
+                        player.playSound(player.getLocation(), Sound.NOTE_PLING, 10f, 10f);
+                        SpawnerPlaceEvent spawnerPlaceEvent = new SpawnerPlaceEvent(block.getLocation());
+                        Bukkit.getPluginManager().callEvent(spawnerPlaceEvent);
                                         /*if (CollectorManager.DELEGATE.isCollectorContained(event.getBlock().getLocation())) {
                                             Collector collector = CollectorManager.DELEGATE.getCollector(event.getBlock().getLocation());
                                             collector.clearSpawners();
                                             collector.scanSpawners(collector.getLocation());
                                         }*/
-                                        FPlayer fPlayer = FPlayers.getInstance().getByPlayer(event.getPlayer());
+                        FPlayer fPlayer = FPlayers.getInstance().getByPlayer(event.getPlayer());
 /*                                        if (!fPlayer.getFaction().isWilderness()) {
                                             FactionsLogsAPI.log(fPlayer.getFaction().getId(), new SpawnerPlace(amount, event.getBlockAgainst().getLocation(), type, fPlayer.getPlayer().getUniqueId()));
                                         }*/
-                                        player.setItemInHand(
-                                                spawnersLeft <= 0 ? null : ItemSpawner.getItem(type, spawnersLeft));
-                                    } else {
-                                        player.sendMessage(CC.translate("&c&l(!)&c This is not a valid stacked spawner. Contact an administrator if you think this is an issue."));
-                                        event.setCancelled(true);
-                                        return;
-                                    }
-                                    player.updateInventory();
-                                }
-                            });
+                        player.setItemInHand(
+                                spawnersLeft <= 0 ? null : ItemSpawner.getItem(type, spawnersLeft));
+                    } else {
+                        player.sendMessage(CC.translate("&c&l(!)&c This is not a valid stacked spawner. Contact an administrator if you think this is an issue."));
+                        event.setCancelled(true);
+                        return;
+                    }
+                    player.updateInventory();
                 }
+
+
             }
         }
     }
@@ -254,23 +242,19 @@ public class MobSpawnerListener implements Listener {
             if (block.getType() == Material.MOB_SPAWNER) {
                 event.setCancelled(true);
                 EntityType type = ((CreatureSpawner) block.getState()).getSpawnedType();
-                Bukkit.getScheduler().runTaskAsynchronously(plugin,
-                        (Runnable) new BukkitRunnable() {
-                            @Override
-                            public void run() {
-                                SpawnerData found = plugin.getSpawnersMap().get(block.getLocation());
-                                Player player = event.getPlayer();
-                                player.sendMessage("");
-                                player.sendMessage(CC.DarkRedB + "Spawner Info");
-                                player.sendMessage(CC.RedB + " * " + CC.White + "Type: " +
-                                        CC.Red + EntityUtils.getEntityName(type));
-                                player.sendMessage(CC.RedB + " * " + CC.White + "Amount: " + CC.Red
-                                        + (found != null ? found.getSpawnerAmount() : 1) + "x");
-                                player.sendMessage("");
-                                player.playSound(player.getLocation(), Sound.NOTE_PLING, 10f, 10f);
-                            }
-                        });
+
+                SpawnerData found = plugin.getSpawnerManager().getSpawnerData(event.getClickedBlock().getLocation());
+                Player player = event.getPlayer();
+                player.sendMessage("");
+                player.sendMessage(CC.DarkRedB + "Spawner Info");
+                player.sendMessage(CC.RedB + " * " + CC.White + "Type: " +
+                        CC.Red + EntityUtils.getEntityName(type));
+                player.sendMessage(CC.RedB + " * " + CC.White + "Amount: " + CC.Red
+                        + (found != null ? found.getSpawnerAmount() : 1) + "x");
+                player.sendMessage("");
+                player.playSound(player.getLocation(), Sound.NOTE_PLING, 10f, 10f);
             }
+
         }
     }
 }
