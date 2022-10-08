@@ -46,6 +46,7 @@ public enum Language {
     DISABLED_FAC_TITLE,
     ENABLED_KILL_TITLE,
     DISABLED_KILL_TITLE,
+    GIVEALL_RECEIVED,
     ADMIN_RELOADED
 
     ;

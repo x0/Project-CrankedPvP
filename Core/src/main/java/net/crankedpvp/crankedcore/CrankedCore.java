@@ -94,6 +94,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new ClearInventoryCommand(this));
         this.commandManager.register(new ToggleKillTitleCommand());
         this.commandManager.register(new ToggleFactionLandCommand());
+        this.commandManager.register(new GiveallCommand());
 
 
 
