@@ -143,8 +143,8 @@ public class CrankedCrateKeysAPI {
         double x = Double.parseDouble(list[1]);
         double y = Double.parseDouble(list[2]);
         double z = Double.parseDouble(list[3]);
-        float yaw = Float.valueOf(list[4]).floatValue();
-        float pitch = Float.valueOf(list[5]).floatValue();
+        float yaw = Float.parseFloat(list[4]);
+        float pitch = Float.parseFloat(list[5]);
         Location l = new Location(world, x, y, z);
         l.setPitch(pitch);
         l.setYaw(yaw);

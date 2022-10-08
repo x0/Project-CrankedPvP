@@ -3,12 +3,10 @@ package net.crankedpvp.lootboxes.listeners;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.crankedutils.utils.RandomUtils;
-import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.lootboxes.CrankedLootboxes;
 import net.crankedpvp.lootboxes.language.Language;
 import net.crankedpvp.lootboxes.struct.Lootbox;
 import net.crankedpvp.lootboxes.struct.LootboxManager;
-import net.crankedpvp.lootboxes.struct.Reward;
 import org.bukkit.Sound;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -16,8 +14,9 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.*;
-import java.util.concurrent.ThreadLocalRandom;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
 
 public class OpenLootboxListener implements Listener {
     private final CrankedLootboxes plugin;
@@ -55,7 +54,8 @@ public class OpenLootboxListener implements Listener {
             lootbox.getRewards().stream()
                     .filter(Objects::nonNull)
                     .forEach(reward -> rewards.put(reward.getItemStack(), reward.getChance()));
-            event.getPlayer().getInventory().addItem(RandomUtils.getRandomItem(rewards));
+            for(int i = 0; i < lootbox.getAmountOfRewards(); i++)
+                event.getPlayer().getInventory().addItem(RandomUtils.getRandomItem(rewards));
         }
     }
 }
