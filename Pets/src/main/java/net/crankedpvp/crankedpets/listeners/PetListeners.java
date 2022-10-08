@@ -33,12 +33,13 @@ public class PetListeners implements Listener {
     public void onPlayerInteractWithPet(PlayerInteractEvent event) {
         if (!CrankedPetsAPI.isPet(event.getItem())) return;
         Player player = event.getPlayer();
-        if (!WorldGuardUtils.canPvPInRegion(player)) {
+        Pet pet = CrankedPetsAPI.getPetFromItem(event.getItem());
+
+        if (!WorldGuardUtils.canPvPInRegion(player) && pet.isActivePet()) {
             Language.PVP_DISABLED_REGION.send(player);
             event.setCancelled(true);
             return;
         }
-        Pet pet = CrankedPetsAPI.getPetFromItem(event.getItem());
         if (pet.isActivePet() && CrankedPetsAPI.isPetOnCooldown(event.getItem())) {
             String msg = Language.PET_ON_COOLDOWN.getMessage();
             msg = msg.replace("%timeLeft%", TimeUtils.formatSeconds(CrankedPetsAPI.getTimeLeftMs(event.getItem())/1000));
