@@ -1,11 +1,11 @@
 package net.crankedpvp.crankedenchants.struct.items;
 
+import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
-import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.NbtTags;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedutils.utils.RomanNumeral;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import de.tr7zw.nbtapi.NBTItem;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
@@ -51,7 +51,8 @@ public class BookBuilder extends CustomItem {
     }
 
     public BookBuilder(Enchantment enchantment) {
-        this(enchantment, ThreadLocalRandom.current().nextInt(1, enchantment.getMax() + 1));
+        this(enchantment, enchantment.getMax());
+        //this(enchantment, ThreadLocalRandom.current().nextInt(1, enchantment.getMax() + 1));
     }
 
     public BookBuilder(ItemStack itemStack) {
@@ -71,8 +72,7 @@ public class BookBuilder extends CustomItem {
     }
 
     private int generateChance() {
-        Random random = new Random();
-        return random.nextInt(101);
+        return ThreadLocalRandom.current().nextInt(35, 101);
     }
 
     private int generateDustValue() {

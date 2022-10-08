@@ -7,8 +7,11 @@ import net.crankedpvp.monthlycrates.managers.MonthlyCrateManager;
 import net.crankedpvp.monthlycrates.struct.LootType;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
+import net.crankedpvp.monthlycrates.struct.MonthlyCrate;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.stream.Collectors;
 
 public class MonthlyCratesPlugin extends JavaPlugin {
 
@@ -31,6 +34,7 @@ public class MonthlyCratesPlugin extends JavaPlugin {
 
         this.commandManager = new CommandManager(this);
         this.registerCommandParameters();
+        this.registerCommandCompletion();
         this.commandManager.register(new MonthlyCrateCommand(this));
 
         this.registerListeners();
@@ -51,10 +55,17 @@ public class MonthlyCratesPlugin extends JavaPlugin {
         });
     }
 
+    public void registerCommandCompletion() {
+        this.commandManager.getCompletionHandler().register("#monthlycrates", input -> this.monthlyCrateManager.getMonthlyCrates().values()
+                .stream().map(MonthlyCrate::getId).collect(Collectors.toList()));
+    }
+
     @Override
     public void onDisable() {
 
         instance = null;
 
     }
+
+
 }

@@ -6,7 +6,7 @@ import me.mattstudios.mf.annotations.Permission;
 import me.mattstudios.mf.annotations.SubCommand;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.CosmicDataUtils;
+import net.crankedpvp.crankedutils.utils.CustomItemUtils;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.envoys.EnvoyPlugin;
@@ -43,7 +43,7 @@ public class AdminEnvoyCommand extends CommandBase {
         final ItemBuilder itemBuilder = new ItemBuilder(Material.CHEST, "&b&lEnvoy Setup Chest",
                 "&7Place this down to set the blocks placed",
                 "&7location to a envoy location");
-        player.getInventory().addItem(CosmicDataUtils.addStringWithCosmicData(itemBuilder.colorize().build(), "envoySetupChest"));
+        player.getInventory().addItem(CustomItemUtils.setCrankedCustomItem(itemBuilder.colorize().build(), "envoySetupChest"));
         player.sendMessage(CC.translate("&aYou have been given a crate to edit crate locations"));
     }
 

@@ -169,7 +169,9 @@ public class SlotBotInventory {
             if(this.gameStatus == GameStatus.FINISHING) return;
             ItemStack clickedItem = event.getCurrentItem();
             if(!SlotBotAPI.isSlotBot(clickedItem)) return;
+            System.out.println("finally");
             if(this.insertedTickets == 3) return;
+            System.out.println("4");
             this.insertedTickets++;
             final int amount = clickedItem.getAmount();
             if (amount <= 1) {

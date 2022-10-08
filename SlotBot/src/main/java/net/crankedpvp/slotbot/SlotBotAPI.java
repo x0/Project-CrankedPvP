@@ -1,6 +1,6 @@
 package net.crankedpvp.slotbot;
 
-import net.crankedpvp.crankedutils.utils.CosmicDataUtils;
+import net.crankedpvp.crankedutils.utils.CustomItemUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
@@ -12,7 +12,7 @@ import java.util.List;
 public class SlotBotAPI {
 
     public static boolean isSlotBot(final ItemStack itemStack) {
-        return CosmicDataUtils.getStringFromCosmicData(itemStack).equals("slotBotTicket");
+        return CustomItemUtils.getCrankedCustomItem(itemStack).equals("slotBotTicket");
     }
 
     public static ItemStack getSlotBotTicket() {
@@ -21,7 +21,7 @@ public class SlotBotAPI {
 
 
     public static ItemStack getSlotBotTicket(final int amount) {
-        ItemStack itemStack = new ItemBuilder(Material.PAPER, "&4&lDevil &f&lRoll &c&lTicket",
+        ItemStack itemStack = new ItemBuilder(Material.PAPER, "&c&lSlot &f&lBot &c&lTicket",
                 "&7Right-Click the Slot Bot located",
                 "&7at &f/spawn &7or use &f/bot &7to",
                 "&7open the slot bot machinery.",
@@ -29,7 +29,7 @@ public class SlotBotAPI {
                 "&7Left-Click to insert a slot bot",
                 "&7ticket into the machine").colorize().build();
         itemStack.setAmount(amount);
-        return CosmicDataUtils.addStringWithCosmicData(itemStack, "slotBotTicket");
+        return CustomItemUtils.setCrankedCustomItem(itemStack, "slotBotTicket");
 
     }
 

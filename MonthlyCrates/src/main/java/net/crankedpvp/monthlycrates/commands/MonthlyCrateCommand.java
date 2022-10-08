@@ -50,7 +50,7 @@ public class MonthlyCrateCommand extends CommandBase {
 
     @SubCommand("reload")
     @Permission("monthlycrates.*")
-    public void reloadCommand(CommandSender commandSender, @Optional String monthlycrate) {
+    public void reloadCommand(CommandSender commandSender, @Optional @Completion("#monthlycrates") String monthlycrate) {
         Player sender = (Player) commandSender;
         sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
         if (monthlycrate == null) {
@@ -83,7 +83,7 @@ public class MonthlyCrateCommand extends CommandBase {
 
     @SubCommand("delete")
     @Permission("monthlycrates.*")
-    public void deleteCommand(CommandSender commandSender, String name) {
+    public void deleteCommand(CommandSender commandSender, @Completion("#monthlycrates") String name) {
         Player player = (Player)commandSender;
         if (this.monthlyCrateManager.isMonthlyCrate(name)) {
             this.monthlyCrateManager.removeMonthlyCrate(name);
@@ -100,7 +100,7 @@ public class MonthlyCrateCommand extends CommandBase {
     @Alias({"additem", "addloot"})
     @Permission("monhtlycrates.*")
     @WrongUsage("/monthlycrate additem [monthlycrate] [chance] [loot-type]")
-    public void addItemCommand(CommandSender commandSender, final String name, final Integer chance, @Completion("#enum") final LootType lootType) throws IOException {
+    public void addItemCommand(CommandSender commandSender, @Completion("#monthlycrates") final String name, final Integer chance, @Completion("#enum") final LootType lootType) throws IOException {
 
         Player player = (Player)commandSender;
         File file = new File(this.plugin.getDataFolder() + "/MonthlyCrates/" + name + ".yml");
@@ -128,7 +128,7 @@ public class MonthlyCrateCommand extends CommandBase {
     @Alias({"removeitem", "removeloot"})
     @Permission("monhtlycrates.*")
     @WrongUsage("/monthlycrate removeitem [monthlycrate]")
-    public void removeItemCommand(CommandSender commandSender, String name) {
+    public void removeItemCommand(CommandSender commandSender, @Completion("#monthlycrates") String name) {
         Player player = (Player)commandSender;
         ItemStack itemStack = player.getItemInHand();
         File file = new File(this.plugin.getDataFolder() + "/MonthlyCrates/" + name + ".yml");
@@ -156,7 +156,7 @@ public class MonthlyCrateCommand extends CommandBase {
 
     @SubCommand("give")
     @Permission("monthlycrates.*")
-    public void giveCommand(CommandSender commandSender, @Completion("#players") final Player player, final String name, Integer amount) {
+    public void giveCommand(CommandSender commandSender, @Completion("#players") final Player player, @Completion("#monthlycrates") final String name, Integer amount) {
         if (!player.isOnline()) {
             commandSender.sendMessage(Utils.fixColor("&cThat player is not online"));
             if(commandSender instanceof Player)
@@ -178,7 +178,7 @@ public class MonthlyCrateCommand extends CommandBase {
 
     @SubCommand("disable")
     @Permission("monthlycrates.*")
-    public void disableCommand(CommandSender commandSender, String name) {
+    public void disableCommand(CommandSender commandSender, @Completion("#monthlycrates") String name) {
         if (!this.monthlyCrateManager.isMonthlyCrate(name))
             return;
         File file = new File(this.plugin.getDataFolder() + "/MonthlyCrates/" + name + ".yml");

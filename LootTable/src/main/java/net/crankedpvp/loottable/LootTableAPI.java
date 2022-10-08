@@ -1,6 +1,5 @@
 package net.crankedpvp.loottable;
 
-import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.loottable.data.LootTable;
 import net.crankedpvp.loottable.data.LootTableManager;
 import net.crankedpvp.loottable.struct.LootRarity;
@@ -25,12 +24,12 @@ public class LootTableAPI {
                 Random rand = new Random();
                 if (lootTable.getLootRarityMap().get(lootRarity).isEmpty()) continue;
                 List<ItemStack> items = lootTable.getLootRarityMap().get(lootRarity);
-                return items.get(rand.nextInt(items.size() - 1));
+                return items.get(rand.nextInt(items.size()));
             }
         }
         Random rand = new Random();
         List<ItemStack> commonItems = lootTable.getLootRarityMap().get(LootRarity.COMMON);
-        return commonItems.get(rand.nextInt(commonItems.size() - 1));
+        return commonItems.get(rand.nextInt(commonItems.size()));
     }
 
     public static List<ItemStack> getAllLootFromLootTable(LootTableType type) {
@@ -38,7 +37,7 @@ public class LootTableAPI {
         for (List<ItemStack> itemStackList : lootTableManager.getLootTable(type).getLootRarityMap().values()) {
             items.addAll(itemStackList);
         }
-        items.sort(Comparator.comparing(ItemUtils::getDisplayName));
+        items.sort(Comparator.comparing(itemStack -> itemStack.getType().name()));
         return items;
 
     }

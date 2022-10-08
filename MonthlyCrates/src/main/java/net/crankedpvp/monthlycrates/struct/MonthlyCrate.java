@@ -36,13 +36,17 @@ public class MonthlyCrate {
                         .filter(reward -> reward.getLootType() == lootType)
                         .map(Reward::getItemStack)
                         .filter(itemStack -> (itemStack.hasItemMeta() && itemStack.getItemMeta().hasDisplayName()))
-                        .map(itemStack -> color + " * " + itemStack.getItemMeta().getDisplayName()).collect(Collectors.toList()));
+                        .map(itemStack -> color + " * " + getStringLineByAmount(itemStack) + itemStack.getItemMeta().getDisplayName()).collect(Collectors.toList()));
             } else {
                 newLore.add(line.replace("%player%", playerName));
             }
         });
 
         return newLore;
+    }
+
+    private String getStringLineByAmount(ItemStack itemStack) {
+        return itemStack.getAmount() == 1 ? "" : itemStack.getAmount() + "x ";
     }
 
     public ItemStack createMonthlyCrate(int amount, Player player) {

@@ -1,7 +1,7 @@
 package net.crankedpvp.envoys.listeners;
 
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.CosmicDataUtils;
+import net.crankedpvp.crankedutils.utils.CustomItemUtils;
 import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
 import net.crankedpvp.envoys.EnvoyPlugin;
 import net.crankedpvp.envoys.struct.EnvoyManager;
@@ -27,7 +27,7 @@ public class AddCrateLocationListener implements Listener {
     @EventHandler
     public void placeCrateEvent(final BlockPlaceEvent event) {
         if(event.getItemInHand() == null || event.getItemInHand().getType() != Material.CHEST) return;
-        if(!CosmicDataUtils.getStringFromCosmicData(event.getItemInHand()).equals("envoySetupChest")) return;
+        if(!CustomItemUtils.getCrankedCustomItem(event.getItemInHand()).equals("envoySetupChest")) return;
         event.setCancelled(true);
         Player player = event.getPlayer();
         Location location = event.getBlockPlaced().getLocation();

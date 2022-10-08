@@ -8,10 +8,10 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.items.BookBuilder;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
-import net.crankedpvp.crankedutils.utils.items.ItemUtils;
-import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.RomanNumeral;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.GameMode;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -25,7 +25,7 @@ import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 
 import java.util.Locale;
-import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class BookListeners implements Listener {
     
@@ -203,8 +203,7 @@ public class BookListeners implements Listener {
     }
 
     private int generateChance() {
-        Random random = new Random();
-        return random.nextInt(101);
+        return ThreadLocalRandom.current().nextInt(35, 101);
     }
 
     private void initParticles() {
