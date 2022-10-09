@@ -123,6 +123,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new ToggleFactionLandCommand());
         this.commandManager.register(new GiveallCommand());
         this.commandManager.register(new BlockCommandCommand(this));
+        this.commandManager.register(new HealCommand());
 
 
 

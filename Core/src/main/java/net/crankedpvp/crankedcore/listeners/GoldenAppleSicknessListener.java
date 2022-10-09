@@ -2,9 +2,8 @@ package net.crankedpvp.crankedcore.listeners;
 
 import com.massivecraft.factions.util.CC;
 import net.crankedpvp.crankedcore.language.Language;
-import net.crankedpvp.crankedcore.struct.GoldenAppleCooldown;
+import net.crankedpvp.crankedcore.struct.cooldowns.GoldenAppleCooldown;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
-import org.apache.commons.codec.language.bm.Lang;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

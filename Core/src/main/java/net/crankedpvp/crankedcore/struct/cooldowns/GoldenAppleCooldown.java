@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedcore.struct;
+package net.crankedpvp.crankedcore.struct.cooldowns;
 
 import net.crankedpvp.crankedutils.utils.cache.cooldown.CurrentCooldown;
 
