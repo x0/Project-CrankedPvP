@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Stack;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
 @Getter
@@ -150,8 +151,18 @@ public class WaveSpawner implements NewKeyToSave<Location> {
 
     private void spawnWave() {
         for (BossToSpawn bossesToSpawn : this.getBossesToSpawn()) {
-            Entity entity = bossesToSpawn.getBoss().spawnBoss(this.getMobSpawnLocation());
-            this.mobsFromWave.add(entity);
+            int random;
+
+            if (bossesToSpawn.getMin() < bossesToSpawn.getMax()) {
+             random = ThreadLocalRandom.current().nextInt(bossesToSpawn.getMin(), bossesToSpawn.getMax());
+            } else {
+             random = ThreadLocalRandom.current().nextInt(bossesToSpawn.getMax());
+            }
+
+            for (int i = 0; i < random; i++) {
+                Entity entity = bossesToSpawn.getBoss().spawnBoss(this.getMobSpawnLocation());
+                this.mobsFromWave.add(entity);
+            }
         }
     }
 

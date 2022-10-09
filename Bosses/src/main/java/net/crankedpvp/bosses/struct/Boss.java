@@ -100,7 +100,6 @@ public abstract class Boss implements Listener {
         }
 
         this.getDamageHandler().reduceDamage(bossPhaseInfo.getIncomingDamageDecrease(), event, this.getName());
-        this.updateBossDisplayNameAndHealthDisplay(bossEntity);
 
         for (BossAbilities ability : bossPhaseInfo.getAbilities()) {
             ability.getAbilityInstance().procAbility(this, bossEntity, player);
@@ -114,7 +113,8 @@ public abstract class Boss implements Listener {
     }
 
     protected List<ItemStack> getLootForRarity(CrateType crateType) {
-        return CrankedCrateKeysAPI.getListItems(crateType);
+        //return CrankedCrateKeysAPI.getListItems(crateType);
+        return Collections.emptyList();
     }
 
     public String getID() {
@@ -150,7 +150,7 @@ public abstract class Boss implements Listener {
         boss.setHealth(this.getMaxHealth());
         boss.setCanPickupItems(false);
         boss.setCustomNameVisible(true);
-        this.updateBossDisplayNameAndHealthDisplay(boss);
+        this.updateBossDisplayNameAndHealthDisplay(boss, getMaxHealth());
         if(this.getBossGear() != null) this.getBossGear().applyArmorToBoss(boss);
 
         if (this.getEffects() != null)
@@ -173,13 +173,13 @@ public abstract class Boss implements Listener {
 
 
     public void giveLootToPlayer(Player player) {
-        final ItemStack itemStack = CrankedCrateKeysAPI.getRandomItem(CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(CrateType.RARE_KEY));
-        PlayerUtils.giveOrDropProtectedItem(player, itemStack, 5);
+        //final ItemStack itemStack = CrankedCrateKeysAPI.getRandomItem(CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(CrateType.RARE_KEY));
+        //PlayerUtils.giveOrDropProtectedItem(player, itemStack, 5);
         player.getLocation().getWorld().playSound(player.getLocation(), this.getDeathSound(), 1, 1);
     }
 
-    public void updateBossDisplayNameAndHealthDisplay(LivingEntity entity) {
-        entity.setCustomName(CC.translate(this.getBossDisplayName().replace("{health}", this.getHealthString(entity))));
+    public void updateBossDisplayNameAndHealthDisplay(LivingEntity entity, double entityHealth) {
+        entity.setCustomName(CC.translate(this.getBossDisplayName().replace("{health}", this.getHealthString(entity, entityHealth))));
     }
 
     public BossPhase getBossPhase(LivingEntity entity) {
@@ -188,8 +188,7 @@ public abstract class Boss implements Listener {
         return entityHealth > entityMaxHealth / 2 ? BossPhase.PHASE_ONE : entityHealth > entityMaxHealth / 4 ? BossPhase.PHASE_TWO : BossPhase.PHASE_THREE;
     }
 
-    private String getHealthString(LivingEntity entity) {
-        double entityHealth = entity.getHealth();
+    private String getHealthString(LivingEntity entity, double entityHealth) {
         double entityMaxHealth = this.getMaxHealth();
         ChatColor color = entityHealth > entityMaxHealth / 2 ? ChatColor.GREEN : entityHealth > entityMaxHealth / 4 ? ChatColor.GOLD : ChatColor.RED;
         return color + "" + (int) entityHealth + "&8/&a" + (int) entityMaxHealth + "&r";

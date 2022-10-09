@@ -38,6 +38,7 @@ public class BossListeners implements Listener {
         double damage = bossEntity.getHealth() - baseDamage >= 0 ? baseDamage : bossEntity.getHealth();
 
         this.bossManager.updateDamageDealtToBossByPlayer(event.getVictim(), event.getAttacker(), damage);
+        event.getBoss().updateBossDisplayNameAndHealthDisplay(bossEntity, bossEntity.getHealth() - damage);
     }
 
     @EventHandler(priority = EventPriority.HIGH)

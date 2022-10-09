@@ -27,7 +27,7 @@ public class Wraith extends UnderworldBoss {
 
     @Override
     public String getBossDisplayName() {
-        return "&fTier &7I &8\u2758 &8Wraith {health}";
+        return "&fTier &7I &8\u2758 &fWraith {health}";
     }
 
     @Override
@@ -118,18 +118,24 @@ public class Wraith extends UnderworldBoss {
     @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
+                .incomingDamageDecrease(40)
+                .outgoingDamageIncrease(20)
                 .build();
     }
 
     @Override
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
+                .incomingDamageDecrease(40)
+                .outgoingDamageIncrease(20)
                 .build();
     }
 
     @Override
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
+                .incomingDamageDecrease(40)
+                .outgoingDamageIncrease(20)
                 .build();
     }
 
@@ -141,5 +147,15 @@ public class Wraith extends UnderworldBoss {
     @Override
     public WaveSpawnerTier getWaveSpawnerTier() {
         return WaveSpawnerTier.TIER_I;
+    }
+
+    @Override
+    public double getMinExp() {
+        return 115.0;
+    }
+
+    @Override
+    public double getMaxExp() {
+        return 155.0;
     }
 }

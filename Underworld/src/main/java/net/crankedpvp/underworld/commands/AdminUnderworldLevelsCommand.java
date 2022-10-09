@@ -67,6 +67,7 @@ public class AdminUnderworldLevelsCommand extends CommandBase {
         }
 
         underworldPlayer.setLevel(level);
+        underworldPlayer.setExp(0);
     }
 
 }

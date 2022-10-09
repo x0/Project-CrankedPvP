@@ -36,7 +36,11 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     }
 
     public boolean isRewardClaimed(int level) {
-        return !notClaimedRewards.contains(level);
+        return !this.notClaimedRewards.contains(level);
+    }
+
+    public void addRewardToClaim(int level) {
+        this.notClaimedRewards.add(level);
     }
 
     public void claimReward(UnderworldLevel underworldLevel) {
@@ -51,6 +55,14 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
         for (String command : underworldLevel.getReward().getCommandsOnClaim()) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("{player}", player.getName()));
         }
+    }
+
+    public void incrementLevel() {
+        this.level++;
+    }
+
+    public int getNextLevel() {
+        return this.level + 1;
     }
 
     @Override

@@ -102,8 +102,8 @@ public class WaveSpawnerListeners implements Listener {
         WaveSpawner waveSpawner = this.waveSpawnerManager.getFromCache(location);
 
         if (waveSpawner.isRewardAvailable()) {
-            ItemStack randomLootItem = LootTableAPI.getRandomLootItem(waveSpawner.getLootTableType());
-            PlayerUtils.giveOrDropProtectedItem(event.getPlayer(), randomLootItem, 10);
+            //ItemStack randomLootItem = LootTableAPI.getRandomLootItem(waveSpawner.getLootTableType());
+            //PlayerUtils.giveOrDropProtectedItem(event.getPlayer(), randomLootItem, 10);
             waveSpawner.setRewardAvailable(false);
             return;
         }
