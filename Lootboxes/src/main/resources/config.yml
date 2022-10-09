@@ -3,7 +3,7 @@ LOOTBOX_HEADER:
   - "&7Right-Click to receive some"
   - "&7the following rewards..."
   - ""
-  - "&2&l(!) &7Obtained from &abuy.yourserver.com &7(/buy)"
+  - "&4&l(!) &7Obtained from &cbuy.crankedpvp.org &7(/buy)"
   - ""
 LOOTBOX_FOOTER:
   - ""

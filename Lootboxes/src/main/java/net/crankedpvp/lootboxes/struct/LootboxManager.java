@@ -66,6 +66,7 @@ public class LootboxManager {
         yamlConfiguration.set("Item.Glowing", true);
         yamlConfiguration.set("Misc.Reward.Amount", amountOfRewards);
         yamlConfiguration.set("Misc.View.Rewards", true);
+        yamlConfiguration.set("Misc.Bundle", false);
         try {
             yamlConfiguration.save(file);
         } catch (IOException e) {
@@ -128,8 +129,9 @@ public class LootboxManager {
         boolean glowing = yamlConfiguration.getBoolean("Item.Glowing");
         int rewardAmount = yamlConfiguration.getInt("Misc.Reward.Amount");
         boolean viewRewards = yamlConfiguration.getBoolean("Misc.View.Rewards");
+        boolean bundle = yamlConfiguration.getBoolean("Misc.Bundle");
         List<Reward> rewards = getRewards(yamlConfiguration);
-        Lootbox lootbox = new Lootbox(file.getName().replace(".yml", ""), name, header, footer, rewardTitle, rewardLine, jackpotTitle, jackpotLine, material, glowing, viewRewards, rewardAmount, rewards);
+        Lootbox lootbox = new Lootbox(file.getName().replace(".yml", ""), name, header, footer, rewardTitle, rewardLine, jackpotTitle, jackpotLine, material, glowing, viewRewards, rewardAmount, bundle, rewards);
         this.plugin.getLootboxRegister().register(lootbox);
     }
 

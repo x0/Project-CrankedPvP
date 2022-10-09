@@ -50,6 +50,10 @@ public class OpenLootboxListener implements Listener {
             //event.getPlayer().sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_OPENED.getMessage().replace("%lootbox%", StringUtils.toNiceString(lootbox.getId())));
             event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.SUCCESSFUL_HIT, 0.5F, 0.5F);
 
+            if(lootbox.isBundle()) {
+                lootbox.getRewards().forEach(reward -> event.getPlayer().getInventory().addItem(reward.getItemStack()));
+                return;
+            }
             final Map<ItemStack, Double> rewards = new HashMap<>();
             lootbox.getRewards().stream()
                     .filter(Objects::nonNull)

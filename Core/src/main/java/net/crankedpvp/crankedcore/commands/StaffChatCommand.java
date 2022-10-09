@@ -20,7 +20,7 @@ public class StaffChatCommand extends CommandBase {
     }
 
     @Default
-    @Permission("astrocore.staffchat")
+    @Permission("crankedcore.staffchat")
     public void defaultCommand(CommandSender sender, @Optional String[] message) {
         Player player = (Player) sender;
         if (!sender.hasPermission("crankedcore.staffchat")) {

@@ -3,65 +3,38 @@ package net.crankedpvp.cratekeys.inventory;
 import com.google.common.collect.Lists;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
+import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.GuiUtil;
 import net.crankedpvp.cratekeys.enums.CrateType;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
-import org.bukkit.DyeColor;
 import org.bukkit.Material;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class LootPreviewGUI {
-    private PaginatedGui cratePreviewInventory;
-    private CrateType type;
+    @Getter
+    private final PaginatedGui cratePreviewInventory;
 
-
-    public PaginatedGui getLootGUI() {
-        return this.cratePreviewInventory;
-
-    }
-
-
-    public LootPreviewGUI(Player player, CrateType type) {
-        this.type = type;
+    public LootPreviewGUI(CrateType type) {
 
         this.cratePreviewInventory = new PaginatedGui(6, 45, type.getName() + " Crate Loot Preview");
         cratePreviewInventory.setDefaultClickAction(event -> event.setCancelled(true));
+        cratePreviewInventory.getFiller().fillBorder(new GuiItem(GuiUtil.createFillerItem()));
 
-        cratePreviewInventory.getFiller().fillBottom(new GuiItem(createFillerItem()));
-
-        ItemStack prevPage = new ItemStack(Material.ARROW);
-        ItemMeta prevMeta = prevPage.getItemMeta();
-        prevMeta.setDisplayName(CC.translate("&c<- Previous Page"));
-        List<String> prevLore = new ArrayList<>();
-        prevLore.add(CC.translate("&7Right-Click&7 to go to the previous page."));
-        prevMeta.setLore(prevLore);
-        prevPage.setItemMeta(prevMeta);
-
-        ItemStack nextPage = new ItemStack(Material.ARROW);
-        ItemMeta nextMeta = nextPage.getItemMeta();
-        nextMeta.setDisplayName(CC.translate("&aNext Page ->"));
-        List<String> nextLore = new ArrayList<>();
-        nextLore.add(CC.translate("&7Right-Click&7 to go to the next page."));
-        nextMeta.setLore(nextLore);
-        nextPage.setItemMeta(nextMeta);
-
-        cratePreviewInventory.setItem(6, 1, new GuiItem(prevPage, event -> {
+        cratePreviewInventory.setItem(6, 1, new GuiItem(GuiUtil.createPreviousItem(), event -> {
             cratePreviewInventory.previous();
             event.setCancelled(true);
         }));
-
-        cratePreviewInventory.setItem(6, 9, new GuiItem(nextPage, event -> {
+        cratePreviewInventory.setItem(6, 9, new GuiItem(GuiUtil.createNextItem(), event -> {
             cratePreviewInventory.next();
             event.setCancelled(true);
         }));
 
-        cratePreviewInventory.setItem(6, 5, new GuiItem(createGUIItem()));
+        cratePreviewInventory.setItem(1, 5, new GuiItem(createGUIItem()));
 
         for(ItemStack itemStack : LootTableAPI.getAllLootFromLootTable(LootTableType.valueOf(type.name()))) {
             this.cratePreviewInventory.addItem(new GuiItem(itemStack, event -> {
@@ -114,14 +87,6 @@ public class LootPreviewGUI {
         lore.add(CC.Gray + "fighting bosses, koth, envoy");
         lore.add(CC.Gray + "and many more other ways.");
         meta.setLore(lore);
-        item.setItemMeta(meta);
-        return item;
-    }
-
-    public ItemStack createFillerItem() {
-        ItemStack item = new ItemStack(Material.STAINED_GLASS_PANE, 1, DyeColor.GRAY.getData());
-        ItemMeta meta = item.getItemMeta();
-        meta.setDisplayName(CC.translate("&f"));
         item.setItemMeta(meta);
         return item;
     }
