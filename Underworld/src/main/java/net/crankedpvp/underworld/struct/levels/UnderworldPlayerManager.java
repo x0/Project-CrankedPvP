@@ -2,6 +2,7 @@ package net.crankedpvp.underworld.struct.levels;
 
 import net.crankedpvp.storageutils.struct.NewSaveLoadManager;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import org.bukkit.entity.Player;
 
 import java.util.UUID;
 
@@ -9,6 +10,14 @@ public class UnderworldPlayerManager extends NewSaveLoadManager<UUID, Underworld
 
     public UnderworldPlayerManager() {
         super(UnderworldPlugin.getInstance(), UnderworldPlugin.getInstance().getGson(), "/player-data", UnderworldPlayer.class);
+    }
+
+    public UnderworldPlayer getOrCreate(Player player) {
+        if (this.getFromCache(player.getUniqueId()) == null) {
+            this.addToCache(new UnderworldPlayer(player.getUniqueId(), 0, 0));
+        }
+
+        return this.getFromCache(player.getUniqueId());
     }
 
     @Override

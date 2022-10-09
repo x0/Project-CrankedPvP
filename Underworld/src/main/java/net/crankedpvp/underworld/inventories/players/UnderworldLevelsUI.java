@@ -40,7 +40,7 @@ public class UnderworldLevelsUI {
         this.underworldPlayerManager = UnderworldPlugin.getInstance().getUnderworldPlayerManager();
         this.underworldLevelManager = UnderworldPlugin.getInstance().getUnderworldLevelManager();
 
-        UnderworldPlayer underworldPlayer = this.underworldPlayerManager.getFromCache(player.getUniqueId());
+        UnderworldPlayer underworldPlayer = this.underworldPlayerManager.getOrCreate(player);
 
         this.levelsUI = Gui.paginated()
                 .title(Component.text("Underworld Levels Menu"))
@@ -54,6 +54,10 @@ public class UnderworldLevelsUI {
         this.levelsUI.setItem(6, 3, new GuiItem(this.createPreviousItem(), event -> this.levelsUI.previous()));
         this.levelsUI.setItem(6, 7, new GuiItem(this.createNextItem(), event -> this.levelsUI.next()));
 
+        this.fillGUI(underworldPlayer);
+    }
+
+    public void fillGUI(UnderworldPlayer underworldPlayer) {
         for (UnderworldLevel underworldLevel : this.underworldLevelManager.getCacheValues()) {
             this.levelsUI.addItem(new GuiItem(this.createLevelItem(underworldLevel, underworldPlayer), this.getLevelItemOnCLickRedeemReward(underworldLevel, underworldPlayer)));
         }
@@ -82,7 +86,7 @@ public class UnderworldLevelsUI {
 
         if (rewardsLore.isEmpty()) rewardsLore.add("&8- " + "&cNone");
 
-        double exp = underworldPlayer.getLevel() > underworldLevel.getLevel() ? underworldLevel.getRequiredExp() : underworldPlayer.getLevel() == underworldLevel.getLevel() ? underworldPlayer.getExp() : 0;
+        double exp = underworldPlayer.getLevel() >= underworldLevel.getLevel() ? underworldLevel.getRequiredExp() : underworldPlayer.getNextLevel() == underworldLevel.getLevel() ? underworldPlayer.getExp() : 0;
 
         return new ItemBuilder(skull)
                 .setName("&f&lLevel " + underworldLevel.getLevel())
@@ -101,7 +105,7 @@ public class UnderworldLevelsUI {
         return event -> {
             if (underworldPlayer.getNotClaimedRewards().contains(underworldLevel.getLevel())) {
                 underworldPlayer.claimReward(underworldLevel);
-                this.levelsUI.updateItem(event.getSlot(), this.createLevelItem(underworldLevel, underworldPlayer));
+                this.levelsUI.update();
             }
         };
     }

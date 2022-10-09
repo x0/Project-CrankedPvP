@@ -6,4 +6,8 @@ import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 public abstract class UnderworldBoss extends Boss {
 
     public abstract WaveSpawnerTier getWaveSpawnerTier();
+
+    public abstract double getMinExp();
+
+    public abstract double getMaxExp();
 }

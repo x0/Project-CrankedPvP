@@ -11,6 +11,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+
 public class TreasureGoblinLootDrop extends BossAbility {
     @Override
     public final String getName() {
@@ -21,8 +22,9 @@ public class TreasureGoblinLootDrop extends BossAbility {
     protected void abilityEffect(final Boss boss, final LivingEntity bossEntity, final Player player) {
         final World world = bossEntity.getWorld();
         final Location bossLocation = bossEntity.getLocation();
-        final ItemStack itemStack = CrankedCrateKeysAPI.getRandomItem(CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(CrateType.RARE_KEY));
-        world.dropItem(bossLocation, itemStack);
+        //TODO: fix this
+        //final ItemStack itemStack = CrankedCrateKeysAPI.getRandomItem(CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(CrateType.RARE_KEY));
+        //world.dropItem(bossLocation, itemStack);
     }
 
     @Override

@@ -11,10 +11,12 @@ import net.crankedpvp.storageutils.utils.LocationDeserializer;
 import net.crankedpvp.storageutils.utils.LocationSerializer;
 import net.crankedpvp.underworld.commands.AdminUnderworldLevelsCommand;
 import net.crankedpvp.underworld.commands.AdminWaveSpawnerCommand;
+import net.crankedpvp.underworld.listeners.UnderworldMobListener;
 import net.crankedpvp.underworld.listeners.UnderworldPlayerListeners;
 import net.crankedpvp.underworld.listeners.WaveSpawnerListeners;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
 import net.crankedpvp.underworld.struct.levels.UnderworldPlayerManager;
+import net.crankedpvp.underworld.struct.mobs.bosses.Demon;
 import net.crankedpvp.underworld.struct.mobs.bosses.Wraith;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerManager;
 import net.crankedpvp.underworld.struct.typeadapters.BossDeserializer;
@@ -42,7 +44,7 @@ public class UnderworldPlugin extends JavaPlugin {
     public void onEnable() {
         instance = this;
 
-        BossRegister.getInstance().registerAll(new Wraith());
+        BossRegister.getInstance().registerAll(new Wraith(), new Demon());
 
         this.gson = StorageUtils.getInstance()
                 .getGson()
@@ -68,7 +70,7 @@ public class UnderworldPlugin extends JavaPlugin {
         this.commandManager = new CommandManager(this);
         this.commandManager.register(new AdminWaveSpawnerCommand(this), new AdminUnderworldLevelsCommand(this));
 
-        PluginUtils.registerListeners(this, new WaveSpawnerListeners(this), new UnderworldPlayerListeners(this));
+        PluginUtils.registerListeners(this, new WaveSpawnerListeners(this), new UnderworldPlayerListeners(this), new UnderworldMobListener(this));
 
         Bukkit.getScheduler().runTaskTimer(this, new WaveSpawnerHologramUpdateTask(this), 20L, 20L);
         Bukkit.getScheduler().runTaskTimerAsynchronously(this, new UnderworldPlayersSaveTask(this), 6000L, 6000L);
