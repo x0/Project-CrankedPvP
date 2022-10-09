@@ -20,6 +20,7 @@ public class BlockCommandListener implements Listener {
     @EventHandler
     public void onCommand(PlayerCommandPreprocessEvent event) {
         if (event.isCancelled()) return;
+        if (event.getPlayer().hasPermission("cranked.admin")) return;
         if (commandBlockerManager.isBlocked(event.getMessage().replace("/", "").split(" ")[0])) {
             event.getPlayer().sendMessage(CC.translate(Language.BLOCKED_COMMAND.getMessage().replace("%command%", event.getMessage())));
             event.setCancelled(true);

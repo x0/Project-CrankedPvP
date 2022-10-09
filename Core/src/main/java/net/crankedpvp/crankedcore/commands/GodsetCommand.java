@@ -38,7 +38,7 @@ public class GodsetCommand extends CommandBase {
 
 
     @Default
-    @Permission("cc.*")
+    @Permission("cranked.admin")
     public void defaultCommand(CommandSender commandSender) {
         Player player = (Player) commandSender;
 

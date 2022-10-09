@@ -56,6 +56,10 @@ GIVEALL_RECEIVED: "&a&lCore &8➥ &7You have received &f%amount% %item% &7from t
 
 BLOCKED_COMMAND: "&a&lCore &8➥ &7%command% is a blocked command!"
 
+golden_apple_cooldown: 30
+GOLDEN_APPLE_ENTERED_COOLDOWN: "&a&lCore &8➥ &7You have entered Golden Apple Cooldown, wait &f%cooldown%s&7 before eating another Golden Apple!"
+GOLDEN_APPLE_COOLDOWN: "&a&lCore &8➥ &7You cannot eat another Golden Apple for &f%time%&7!"
+
 ADMIN_RELOADING: "&a&lCore &8➥ &7Reloading configs now..."
 ADMIN_RELOADED: "&a&lCore &8➥ &7Reloaded configs and other cool stuff. Took &d%took%ms&7."
 

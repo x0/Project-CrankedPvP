@@ -48,6 +48,9 @@ public enum Language {
     DISABLED_KILL_TITLE,
     GIVEALL_RECEIVED,
     BLOCKED_COMMAND,
+    golden_apple_cooldown,
+    GOLDEN_APPLE_ENTERED_COOLDOWN,
+    GOLDEN_APPLE_COOLDOWN,
     ADMIN_RELOADED
 
     ;
