@@ -20,6 +20,7 @@ public class AdminCoreCommand extends CommandBase {
 
         CrankedCore.getInstance().getLanguageHandler().load();
         CrankedCore.getInstance().getAutoBroadcastTask().reload();
+        CrankedCore.getInstance().getCommandBlockerManager().reloadConfig(CrankedCore.getInstance());
 
 
         long diff = System.currentTimeMillis() - then;

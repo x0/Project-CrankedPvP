@@ -1,18 +1,30 @@
 package net.crankedpvp.crankedcore;
 
+import com.comphenix.protocol.PacketType;
+import com.comphenix.protocol.ProtocolLibrary;
+import com.comphenix.protocol.ProtocolManager;
+import com.comphenix.protocol.events.ListenerPriority;
+import com.comphenix.protocol.events.PacketAdapter;
+import com.comphenix.protocol.events.PacketContainer;
+import com.comphenix.protocol.events.PacketEvent;
+import com.comphenix.protocol.reflect.FieldAccessException;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.crankedcore.commands.*;
 import net.crankedpvp.crankedcore.data.CrankedUserManager;
 import net.crankedpvp.crankedcore.language.LanguageHandler;
 import net.crankedpvp.crankedcore.listeners.*;
+import net.crankedpvp.crankedcore.managers.CommandBlockerManager;
 import net.crankedpvp.crankedcore.managers.StaffChatManager;
 import net.crankedpvp.crankedcore.tasks.AutoBroadcastTask;
+import net.crankedpvp.crankedcore.utils.ConfigManager;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.logging.Level;
 
 @Getter
 public class CrankedCore extends JavaPlugin {
@@ -23,6 +35,11 @@ public class CrankedCore extends JavaPlugin {
     private CommandManager commandManager;
     private CrankedUserManager crankedUserManager;
     private AutoBroadcastTask autoBroadcastTask;
+    private CommandBlockerManager commandBlockerManager;
+    private ProtocolManager protocolManager;
+    private ConfigManager configManager;
+
+
 
 
     @Getter
@@ -35,6 +52,10 @@ public class CrankedCore extends JavaPlugin {
         this.languageHandler.load();
         this.staffChatManager = new StaffChatManager();
         this.crankedUserManager = new CrankedUserManager(this);
+        this.commandBlockerManager = new CommandBlockerManager(this);
+        this.configManager = new ConfigManager(this);
+        configManager.setupFiles();
+        this.commandBlockerManager.loadCommands(this);
         setupEconomy();
         registerCommands();
         registerListeners();
@@ -43,10 +64,13 @@ public class CrankedCore extends JavaPlugin {
         autoBroadcastTask = new AutoBroadcastTask(this);
         autoBroadcastTask.setupMessages();
         autoBroadcastTask.runTaskTimerAsynchronously(this, 20, 90*20);
+        protocolFix();
+
     }
 
     public void onDisable() {
         crankedUserManager.saveAll();
+        this.commandBlockerManager.saveCommands(this);
         instance = null;
     }
 
@@ -73,6 +97,8 @@ public class CrankedCore extends JavaPlugin {
                 , new MOTDListener()
                 , new WarzoneClaimListener()
                 , new KillTitleMessageListener()
+                , new BlockCommandListener()
+                , new ServerStatsListener()
 
         );
 
@@ -95,6 +121,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new ToggleKillTitleCommand());
         this.commandManager.register(new ToggleFactionLandCommand());
         this.commandManager.register(new GiveallCommand());
+        this.commandManager.register(new BlockCommandCommand(this));
 
 
 
@@ -105,5 +132,29 @@ public class CrankedCore extends JavaPlugin {
         if (provider != null) {
             this.economy = provider.getProvider();
         }
+    }
+
+    public void protocolFix() {
+        this.protocolManager = ProtocolLibrary.getProtocolManager();
+        this.protocolManager.addPacketListener(new PacketAdapter(this, ListenerPriority.NORMAL, PacketType.Play.Client.TAB_COMPLETE) {
+
+            public void onPacketReceiving(PacketEvent event) {
+                if (event.getPacketType() == PacketType.Play.Client.TAB_COMPLETE) {
+                    if (event.getPlayer().isOp()) return;
+
+                    try {
+                        PacketContainer packet = event.getPacket();
+                        String message = ((String) packet.getSpecificModifier(String.class).read(0)).toLowerCase();
+                        if (message.startsWith("/?") && !message.contains("  ") || message.startsWith("/") && !message.contains(" ")
+                                || message.startsWith("/help") && !message.contains("  ") || message.startsWith("/ver") && !message.contains("  ")
+                                || message.startsWith("/bukkit") && !message.contains("  ")) {
+                            event.setCancelled(true);
+                        }
+                    } catch (FieldAccessException e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+        });
     }
 }

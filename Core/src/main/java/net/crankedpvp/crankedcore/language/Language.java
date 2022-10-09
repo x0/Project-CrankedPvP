@@ -47,6 +47,7 @@ public enum Language {
     ENABLED_KILL_TITLE,
     DISABLED_KILL_TITLE,
     GIVEALL_RECEIVED,
+    BLOCKED_COMMAND,
     ADMIN_RELOADED
 
     ;

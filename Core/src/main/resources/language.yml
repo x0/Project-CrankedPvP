@@ -54,6 +54,8 @@ DISABLED_KILL_TITLE: "&a&lCore &8➥ &7You &c&lDISABLED&7 Kill Titles"
 
 GIVEALL_RECEIVED: "&a&lCore &8➥ &7You have received &f%amount% %item% &7from the giveall!"
 
+BLOCKED_COMMAND: "&a&lCore &8➥ &7%command% is a blocked command!"
+
 ADMIN_RELOADING: "&a&lCore &8➥ &7Reloading configs now..."
 ADMIN_RELOADED: "&a&lCore &8➥ &7Reloaded configs and other cool stuff. Took &d%took%ms&7."
 

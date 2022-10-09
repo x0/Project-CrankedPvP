@@ -28,7 +28,7 @@ public class GiveallCommand extends CommandBase {
         Player player = (Player)sender;
         if (altLimit == null) {
             player.sendMessage(CC.translate("&c&lGiveall Commands"));
-            player.sendMessage(CC.translate("&c/giveall [Max Alts]"));
+            player.sendMessage(CC.translate("&c/giveall [Max Alts] &7- &fPut 0 for no alts allowed"));
             return;
         }
 
