@@ -158,7 +158,7 @@ public class LootboxCommand extends CommandBase {
     public void listCommand(CommandSender commandSender) {
         Player player = (Player) commandSender;
 
-        AdminLootboxInventory adminLootboxInventory = new AdminLootboxInventory(player, this.plugin);
+        AdminLootboxInventory adminLootboxInventory = new AdminLootboxInventory(player, this.plugin, false);
         adminLootboxInventory.getUI().open(player);
         player.playSound(player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
     }
