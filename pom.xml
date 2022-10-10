@@ -48,7 +48,7 @@
         <module>SlotBot</module>
         <module>Help</module>
         <module>CustomExplosions</module>
-        <module>DTC</module>
+        <module>Duels</module>
     </modules>
 
     <properties>

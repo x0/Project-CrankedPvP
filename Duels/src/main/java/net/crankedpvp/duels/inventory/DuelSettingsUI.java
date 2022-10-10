@@ -1,0 +1,84 @@
+package net.crankedpvp.duels.inventory;
+
+import dev.triumphteam.gui.guis.Gui;
+import dev.triumphteam.gui.guis.GuiItem;
+import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.Clickable;
+import net.crankedpvp.crankedutils.utils.SoundUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.duels.DuelsPlugin;
+import net.crankedpvp.duels.struct.DuelMatch;
+import net.crankedpvp.duels.struct.DuelSetting;
+import net.crankedpvp.duels.struct.DuelTeam;
+import org.bukkit.DyeColor;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+
+public class DuelSettingsUI {
+
+
+    private EnumMap<DuelSetting, Boolean> currentSettings;
+
+    @Getter
+    private final Gui settingsUI;
+
+    public DuelSettingsUI(DuelTeam teamOne, DuelTeam teamTwo, EnumMap<DuelSetting, Boolean> currentSettings) {
+        this.currentSettings = currentSettings;
+        this.settingsUI = new Gui(3, "Duel Settings");
+        this.settingsUI.setDefaultClickAction(event -> event.setCancelled(true));
+        this.settingsUI.setCloseGuiAction(inventoryCloseEvent -> {
+        });
+
+        updateConfirmButton(teamOne, teamTwo);
+
+        for(DuelSetting duelSetting : DuelSetting.values()) {
+            this.settingsUI.addItem(new GuiItem(buildSetting(duelSetting), event -> {
+                currentSettings.put(duelSetting, !currentSettings.get(duelSetting));
+                this.settingsUI.updateItem(event.getSlot(), buildSetting(duelSetting));
+                updateConfirmButton(teamOne, teamTwo);
+            }));
+        }
+    }
+
+    private void updateConfirmButton(DuelTeam senderTeam, DuelTeam receiverTeam) {
+        this.settingsUI.updateItem(3, 5, new GuiItem(createConfirmButton(), event -> {
+            event.getWhoClicked().closeInventory();
+            SoundUtils.tryPlaySuccessfulSound(event.getWhoClicked());
+            DuelMatch duelMatch = new DuelMatch(senderTeam, receiverTeam, this.currentSettings, false);
+            DuelsPlugin.getInstance().getDuelManager().getDuelMatches().add(duelMatch);
+            Clickable clickable = new Clickable(CC.translate("&e&l(!) &eThe player &7" + senderTeam.getDuelTeamLeader().getName() + " &ehas sent your team a duel request"),
+                    "&7Click &fhere &7to accept the duel",
+                    "/duel accept " + senderTeam.getDuelTeamLeader().getName());
+            clickable.sendToPlayer(receiverTeam.getDuelTeamLeader());
+            senderTeam.getDuelTeamLeader().sendMessage(CC.translate("&e&l(!) &eDuel request sent to " + receiverTeam.getDuelTeamLeader().getName() + "'s team"));
+        }));
+    }
+
+    private ItemStack createConfirmButton() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, DyeColor.LIME.getWoolData());
+        itemBuilder.setName("&a&lConfirm Selection");
+        List<String> lore = new ArrayList<>();
+        this.currentSettings.forEach((key, value) -> lore.add("&6&l* &e" + key.getSettingName() + "" + getEnabled(value)));
+        itemBuilder.setLore(lore);
+        return itemBuilder.colorize().build();
+    }
+
+    private String getEnabled(boolean enabled) {
+        return enabled ? "&a&lENABLED" : "&c&lDISABLED";
+    }
+
+    private ItemStack buildSetting(DuelSetting duelSetting) {
+        List<String> lore = new ArrayList<>();
+        for(String line : duelSetting.getDisplayLore()) {
+            if(line.contains("{enabled}")) line = line.replace("{enabled}", getEnabled(this.currentSettings.get(duelSetting)));
+            lore.add(line);
+        }
+        ItemBuilder itemBuilder = new ItemBuilder(duelSetting.getDisplayMaterial(), duelSetting.getDisplayName(), lore);
+        return itemBuilder.colorize().build();
+    }
+}

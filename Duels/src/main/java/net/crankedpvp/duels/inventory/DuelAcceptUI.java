@@ -1,0 +1,95 @@
+package net.crankedpvp.duels.inventory;
+
+import dev.triumphteam.gui.components.GuiType;
+import dev.triumphteam.gui.guis.Gui;
+import dev.triumphteam.gui.guis.GuiItem;
+import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.SoundUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.duels.DuelsPlugin;
+import net.crankedpvp.duels.struct.DuelManager;
+import net.crankedpvp.duels.struct.DuelMatch;
+import net.crankedpvp.duels.struct.DuelSetting;
+import org.bukkit.Bukkit;
+import org.bukkit.DyeColor;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+
+public class DuelAcceptUI {
+
+    private EnumMap<DuelSetting, Boolean> currentSettings;
+
+    @Getter
+    private final Gui acceptUI;
+
+    public DuelAcceptUI(DuelMatch duelMatch) {
+        this.currentSettings = duelMatch.getSettings();
+        this.acceptUI = new Gui(GuiType.HOPPER, "Duel Accept");
+        this.acceptUI.setDefaultClickAction(event -> event.setCancelled(true));
+        this.acceptUI.setCloseGuiAction(inventoryCloseEvent -> {
+            DuelManager duelManager = DuelsPlugin.getInstance().getDuelManager();
+            duelMatch.getTeamOne().getDuelPlayersAsPlayers().forEach(player -> {
+                player.sendMessage(CC.translate("&c&l(!) &c" + duelMatch.getTeamTwo().getDuelTeamLeader().getName() + "'s team has declined the duel"));
+                SoundUtils.tryPlayErrorSound(player);
+            });
+            duelMatch.getTeamTwo().getDuelPlayersAsPlayers().forEach(player -> {
+                player.sendMessage(CC.translate("&c&l(!) &cYour team has declined the duel against " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s team"));
+                SoundUtils.tryPlayErrorSound(player);
+            });
+            duelManager.getDuelMatches().remove(duelMatch);
+        });
+
+        updateConfirmButton(duelMatch);
+
+    }
+
+    private void updateConfirmButton(DuelMatch duelMatch) {
+        this.acceptUI.updateItem(2, new GuiItem(createConfirmButton(), event -> {
+            event.getWhoClicked().closeInventory();
+            SoundUtils.tryPlaySuccessfulSound(event.getWhoClicked());
+            duelMatch.setActive(true);
+            event.getWhoClicked().sendMessage(CC.translate("&a&l(!) &aAccepted duel against " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s team"));
+
+
+            duelMatch.getTeamOne().getDuelPlayersAsPlayers().forEach(player -> {
+                equipPlayer(player);
+                player.teleport(new Location(Bukkit.getWorld("world"), 1000, 67, 1000));
+            });
+            duelMatch.getTeamTwo().getDuelPlayersAsPlayers().forEach(player -> {
+                equipPlayer(player);
+                player.teleport(new Location(Bukkit.getWorld("world"), 1020, 67, 1000));
+            });
+        }));
+    }
+
+    private void equipPlayer(Player player) {
+        player.getInventory().clear();
+        player.getInventory().setHelmet(new ItemBuilder(Material.DIAMOND_HELMET, "&b&lDuel Armor").addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).colorize().build());
+        player.getInventory().setChestplate(new ItemBuilder(Material.DIAMOND_CHESTPLATE, "&b&lDuel Armor").addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).colorize().build());
+        player.getInventory().setLeggings(new ItemBuilder(Material.DIAMOND_LEGGINGS, "&b&lDuel Armor").addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).colorize().build());
+        player.getInventory().setBoots(new ItemBuilder(Material.DIAMOND_BOOTS, "&b&lDuel Armor").addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).colorize().build());
+        player.getInventory().setHeldItemSlot(0);
+        player.getInventory().setItemInHand(new ItemBuilder(Material.DIAMOND_SWORD, "&b&lDuel Weapon").addEnchantment(Enchantment.DAMAGE_ALL, 5).colorize().build());
+    }
+
+    private ItemStack createConfirmButton() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, DyeColor.LIME.getWoolData());
+        itemBuilder.setName("&a&lAccept Duel");
+        List<String> lore = new ArrayList<>();
+        this.currentSettings.forEach((key, value) -> lore.add("&6&l* &e" + key.getSettingName() + "" + getEnabled(value)));
+        itemBuilder.setLore(lore);
+        return itemBuilder.colorize().build();
+    }
+
+    private String getEnabled(boolean enabled) {
+        return enabled ? "&a&lENABLED" : "&c&lDISABLED";
+    }
+}
