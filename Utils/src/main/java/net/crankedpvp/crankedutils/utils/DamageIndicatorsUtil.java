@@ -16,6 +16,7 @@ import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.craftbukkit.v1_8_R3.entity.CraftEntity;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
@@ -45,7 +46,7 @@ public class DamageIndicatorsUtil {
             double xOffset = Math.random() * (Math.random() > 0.5 ? 0.5 : -0.5);
             double yOffset = 1.0 + Math.random() * (Math.random() > 0.5 ? 0.5 : -0.5);
             double zOffset = Math.random() * (Math.random() > 0.5 ? 0.2 : -0.2);
-            final EntityArmorStand armorStand = new EntityArmorStand(((CraftPlayer)target).getHandle().world, target.getLocation().getX() + xOffset, target.getLocation().getY() - yOffset, target.getLocation().getZ() + zOffset);
+            final EntityArmorStand armorStand = new EntityArmorStand(((CraftEntity)target).getHandle().world, target.getLocation().getX() + xOffset, target.getLocation().getY() - yOffset, target.getLocation().getZ() + zOffset);
             armorStand.setGravity(false);
             armorStand.setCustomName(CC.translate(text));
             armorStand.setCustomNameVisible(true);
