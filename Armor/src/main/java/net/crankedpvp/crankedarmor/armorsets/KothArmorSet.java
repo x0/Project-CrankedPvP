@@ -91,6 +91,12 @@ public class KothArmorSet extends ArmorSet {
         PotionEffectUtils.addPotionEffectOnTopOfPotionFromPlayer(player, PotionEffectType.SPEED, 4);
     }
 
+    public void onUnequip(Player player) {
+        PotionEffectUtils.removePotionEffectOnTopOfPotionFromPlayer(player, PotionEffectType.SPEED, 4);
+
+    }
+
+
     @Override
     public Material getDisplayMaterial() {
         return Material.EMERALD;

@@ -3,11 +3,13 @@ package net.crankedpvp.crankedarmor.armorsets;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -52,6 +54,16 @@ public class AgaresArmorSet extends ArmorSet {
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
+    public void onEquip(Player player) {
+        PotionEffectUtils.addPotionEffectOnTopOfPotionFromPlayer(player, PotionEffectType.SPEED, 4);
+        PotionEffectUtils.addPotionEffectOnTopOfPotionFromPlayer(player, PotionEffectType.JUMP, 4);
+    }
+
+    public void onUnequip(Player player) {
+        PotionEffectUtils.removePotionEffectOnTopOfPotionFromPlayer(player, PotionEffectType.SPEED, 4);
+        PotionEffectUtils.removePotionEffectOnTopOfPotionFromPlayer(player, PotionEffectType.JUMP, 4);
+    }
+
     @Override
     public List<String> getEquipMessage() {
         List<String> message = new ArrayList<>();
@@ -59,7 +71,7 @@ public class AgaresArmorSet extends ArmorSet {
         message.add(CC.translate("&a&lAGARES SET BONUS"));
         message.add(CC.translate("&8 ● &a+30% Outgoing Bow Damage."));
         message.add(CC.translate("&8 ● &a-25% Outgoing Bow Damage."));
-        message.add(CC.translate("&8 ● &aPermanent Speed III."));
+        message.add(CC.translate("&8 ● &aPermanent Speed IV."));
         message.add(CC.translate("&8 ● &aPermanent Jump Boost IV."));
         message.add("");
         return message;
@@ -75,7 +87,7 @@ public class AgaresArmorSet extends ArmorSet {
         lore.add(CC.translate("&a&lAGARES SET BONUS"));
         lore.add(CC.translate("&8 ● &a+35% Outgoing Bow Damage."));
         lore.add(CC.translate("&8 ● &a-25% Incoming Bow Damage."));
-        lore.add(CC.translate("&8 ● &aPermanent Speed III."));
+        lore.add(CC.translate("&8 ● &aPermanent Speed IV."));
         lore.add(CC.translate("&8 ● &aPermanent Jump Boost IV."));
         lore.add(CC.translate("&7(&oRequires all 4 agares set items.&7)"));
         return lore;
