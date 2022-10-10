@@ -17,28 +17,29 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
 public class DamageIndicatorsUtil {
 
-    public static void showToNearbyPlayers(Player target, double radius, String text) {
+    public static void showToNearbyPlayers(Entity target, double radius, String text) {
         List<Player> nearby = target.getNearbyEntities(radius, radius, radius).stream().filter(e -> e.getType() == EntityType.PLAYER).map(e -> (Player)e).filter(e -> e.getUniqueId() != target.getUniqueId()).collect(Collectors.toList());
         if (!nearby.isEmpty()) {
             DamageIndicatorsUtil.showToPlayers(target, nearby, text);
         }
     }
 
-    public static void showToNearbyPlayers(Player target, String text) {
+    public static void showToNearbyPlayers(Entity target, String text) {
         DamageIndicatorsUtil.showToNearbyPlayers(target, 35.0, text);
     }
 
-    public static void showToPlayer(Player target, Player toShow, String text) {
+    public static void showToPlayer(Entity target, Player toShow, String text) {
         DamageIndicatorsUtil.showToPlayers(target, new ArrayList<Player>(Collections.singletonList(toShow)), text);
     }
 
-    public static void showToPlayers(final Player target, List<Player> toShow, String text) {
+    public static void showToPlayers(final Entity target, List<Player> toShow, String text) {
         for (final Player p : toShow) {
             if (!WorldGuardUtils.canPvPInRegion(target.getLocation()) || !WorldGuardUtils.canPvPInRegion(p.getLocation())) continue;
             double xOffset = Math.random() * (Math.random() > 0.5 ? 0.5 : -0.5);
