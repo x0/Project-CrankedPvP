@@ -48,7 +48,7 @@
         <module>SlotBot</module>
         <module>Help</module>
         <module>CustomExplosions</module>
-        <module>DestroyTheCore</module>
+        <module>DTC</module>
     </modules>
 
     <properties>
