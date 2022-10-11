@@ -1,9 +1,11 @@
 package net.crankedpvp.crankedmasks.listeners;
 
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
+import net.crankedpvp.crankedmasks.cooldown.MaskClickCooldown;
 import net.crankedpvp.crankedmasks.events.MaskedItemEquipEvent;
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
@@ -71,9 +73,10 @@ public class MaskListener implements Listener {
         ItemStack clicked = event.getCurrentItem();
 
         if (event.getClick() != ClickType.RIGHT) return;
-        if (!CrankedMasksAPI.itemHasMaskEquipped(clicked)) return;
         if (!ItemUtils.isAirOrNull(event.getCursor())) return;
-
+        if (CooldownUtils.isCooldownActive((Player) event.getWhoClicked(),"maskClickCooldown" )) return;
+        CooldownUtils.registerCooldown((Player) event.getWhoClicked(), new MaskClickCooldown("maskClickCooldown", 1));
+        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
         List<Mask> masks = CrankedMasksAPI.getMasksOnItem(clicked);
 
         if (masks == null) return;
@@ -143,7 +146,7 @@ public class MaskListener implements Listener {
                     for(Mask mask : masks) mask.onUnequip(event.getPlayer());
             }
         }
-        if (ItemUtils.isHelmet(event.getNewArmorPiece())) {
+        if (ItemUtils.isHelmet(event.getNewArmorPiece()) || ItemUtils.isSkull(event.getNewArmorPiece())) {
             if (CrankedMasksAPI.itemHasMaskEquipped(event.getNewArmorPiece())) {
                 List<Mask> masks = CrankedMasksAPI.getMasksOnItem(event.getNewArmorPiece());
                 if (masks != null) {

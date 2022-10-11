@@ -69,7 +69,7 @@ public class ValentinePet extends Pet {
 
     @Override
     public void procAbility(Player player) {
-        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.REGENERATION, regenLevel, regenDuration);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.REGENERATION, regenLevel, "ValentinePet", regenDuration);
         CrankedPetsAPI.enterCooldown(player);
 
     }

@@ -101,6 +101,9 @@ public class NightmareArmorSet extends ArmorSet {
         }
     }
 
+    //TODO chance to revert neg effects
+    //TODO Headless ability
+
     @Override
     public Material getDisplayMaterial() {
         return Material.COAL;

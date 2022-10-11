@@ -6,6 +6,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
@@ -43,11 +44,11 @@ public class SantaMask extends Mask {
 
     @Override
     public void onEquip(Player player) {
-        PotionEffectUtils.addPotionEffectOnTopOfPotionFromPlayer(player, PotionEffectType.HEALTH_BOOST, 1);
+        //PotionEffectUtils.addEffect(player, new PotionEffect(PotionEffectType.HEALTH_BOOST, Integer.MAX_VALUE, 1, true));
     }
 
     @Override
     public void onUnequip(Player player) {
-        PotionEffectUtils.removePotionEffectOnTopOfPotionFromPlayer(player, PotionEffectType.HEALTH_BOOST, 1);
+        //PotionEffectUtils.removePermanentEffect(player, PotionEffectType.HEALTH_BOOST, "Santa");
     }
 }

@@ -66,7 +66,7 @@ public class ShieldPet extends Pet {
 
     @Override
     public void procAbility(Player player) {
-        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.DAMAGE_RESISTANCE, resLevel, duration);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED,resLevel, "ShieldPet", duration);
         CrankedPetsAPI.enterCooldown(player);
 
     }

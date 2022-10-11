@@ -1,0 +1,93 @@
+package net.crankedpvp.crankedutils.potion;
+
+import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.CC;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+
+import java.util.*;
+
+@Getter
+public class CrankedPotionPlayer {
+    private Map<String, PotionCache> potionCacheMap;
+    private UUID uuid;
+    public CrankedPotionPlayer(UUID uuid) {
+        this.potionCacheMap = new HashMap<>();
+        this.uuid = uuid;
+    }
+
+    public boolean hasPotionEffect(PotionEffectType type) {
+        for (PotionCache potionCache :  potionCacheMap.values()) {
+            if (potionCache.getType() == type) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
+    public int getHighestLevel(PotionEffectType type) {
+        int highest = -1;
+        for (PotionCache potionCache :  potionCacheMap.values()) {
+            if (potionCache.getType() == type) {
+                if (highest < potionCache.getLevel()) {
+                    highest = potionCache.getLevel();
+                }
+            }
+        }
+        return highest;
+    }
+
+    public PotionCache getPotionCacheOfHighestLevel(PotionEffectType type) {
+        PotionCache highest = null;
+        for (PotionCache potionCache :  potionCacheMap.values()) {
+            if (potionCache.getType() == type) {
+                if (highest == null) {
+                    highest = potionCache;
+                }
+                if (highest.getLevel() < potionCache.getLevel()) {
+                    highest = potionCache;
+                }
+            }
+        }
+        return highest;
+    }
+
+
+
+    public void addPotionEffect(PotionEffectType type, int level, int duration, String id) {
+        potionCacheMap.put(id, new PotionCache(level, duration, type, id));
+        if (getHighestLevel(type) >= level) {
+            Player player = Bukkit.getPlayer(uuid);
+            player.removePotionEffect(type);
+            player.addPotionEffect(new PotionEffect(type, duration, level-1));
+        }
+    }
+
+    public void addPotionEffect(PotionEffectType type, int level, String id) {
+        potionCacheMap.put(id, new PotionCache(level, Integer.MAX_VALUE, type, id));
+        if (getHighestLevel(type) >= level) {
+            Player player = Bukkit.getPlayer(uuid);
+            player.removePotionEffect(type);
+            player.addPotionEffect(new PotionEffect(type, Integer.MAX_VALUE, level-1));
+        }
+    }
+
+    public void removePotionEffect(String id) {
+        PotionCache potionCache = potionCacheMap.get(id);
+        Player player = Bukkit.getPlayer(uuid);
+        potionCacheMap.remove(id);
+        if (potionCache == null) return;
+        if (player.hasPotionEffect(potionCache.getType())) {
+            player.removePotionEffect(potionCache.getType());
+        }
+        PotionCache newCache = getPotionCacheOfHighestLevel(potionCache.getType());
+        if (newCache != null) {
+            player.addPotionEffect(new PotionEffect(newCache.getType(), newCache.getDuration(), newCache.getLevel()-1));
+        }
+    }
+
+
+}

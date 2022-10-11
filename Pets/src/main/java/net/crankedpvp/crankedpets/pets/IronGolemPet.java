@@ -66,7 +66,7 @@ public class IronGolemPet extends Pet {
 
     @Override
     public void procAbility(Player player) {
-        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.ABSORPTION, absorbLevel, duration);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.ABSORPTION, absorbLevel,"IronGolemPet", duration);
         CrankedPetsAPI.enterCooldown(player);
     }
 

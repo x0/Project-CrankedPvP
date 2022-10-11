@@ -17,7 +17,7 @@ public class Overload extends ArmorEquipEventEnchant {
 
     @Override
     public void runArmorEquipEvent(Player player, int level) {
-        PotionEffectUtils.addPotionEffectOnTopOfPotionFromPlayer(player, PotionEffectType.HEALTH_BOOST, level);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.HEALTH_BOOST, level, "OverloadEnchant");
 
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
@@ -30,7 +30,7 @@ public class Overload extends ArmorEquipEventEnchant {
 
     @Override
     public void runArmorUnEquipEvent(Player player, int level) {
-        PotionEffectUtils.removePotionEffectOnTopOfPotionFromPlayer(player, PotionEffectType.HEALTH_BOOST, level);
+        PotionEffectUtils.removePotionEffect(player, "OverloadEnchant");
 
         Language.UNEQUIP_POTION_ENCHANT.send(player,
                 str -> str

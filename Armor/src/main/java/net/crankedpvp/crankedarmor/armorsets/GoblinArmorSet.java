@@ -3,11 +3,13 @@ package net.crankedpvp.crankedarmor.armorsets;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -78,6 +80,18 @@ public class GoblinArmorSet extends ArmorSet {
         lore.add(CC.translate("&7(&oRequires all 4 goblin set items.&7)"));
         return lore;
     }
+
+    public void onEquip(Player player) {
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.FAST_DIGGING, 3, "GoblinSet");
+    }
+
+    public void onUnequip(Player player) {
+        PotionEffectUtils.removePotionEffect(player, "GoblinSet");
+    }
+
+    //TODO exp boost
+    //TODO kill more mobs at once
+    //TODO increased % for keys
 
     @Override
     public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {

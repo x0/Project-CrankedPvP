@@ -19,6 +19,7 @@ import org.bukkit.event.inventory.*;
 import org.bukkit.event.inventory.InventoryType.SlotType;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemBreakEvent;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.metadata.FixedMetadataValue;
@@ -29,10 +30,6 @@ import java.util.List;
 import static net.crankedpvp.crankedutils.utils.items.ItemUtils.isAirOrNull;
 
 
-/**
- * @author Arnah
- * @since Jul 30, 2015
- */
 public class ArmorListener implements Listener {
 
     private final List<String> blockedMaterials;
@@ -108,13 +105,12 @@ public class ArmorListener implements Listener {
         boolean shift = false, numberkey = false;
         if (event.isCancelled()) return;
         if (event.getAction() == InventoryAction.NOTHING) return;// Why does this get called if nothing happens??
-        if (event.getClick().equals(ClickType.SHIFT_LEFT) || event.getClick().equals(ClickType.SHIFT_RIGHT)) {
+        if (event.getClick() == ClickType.SHIFT_LEFT || event.getClick() == ClickType.SHIFT_RIGHT) {
             shift = true;
         }
         if (event.getClick().equals(ClickType.NUMBER_KEY)) {
             numberkey = true;
         }
-
         if (event.getSlotType() != SlotType.ARMOR && event.getSlotType() != SlotType.QUICKBAR && event.getSlotType() != SlotType.CONTAINER)
             return;
         if (event.getClickedInventory() != null && !event.getClickedInventory().getType().equals(InventoryType.PLAYER))
@@ -122,20 +118,17 @@ public class ArmorListener implements Listener {
         if (!event.getInventory().getType().equals(InventoryType.CRAFTING) && !event.getInventory().getType().equals(InventoryType.PLAYER))
             return;
         if (!(event.getWhoClicked() instanceof Player)) return;
-
         ArmorType newArmorType = ArmorType.matchType(shift ? event.getCurrentItem() : event.getCursor());
-
         if (!shift && newArmorType != null && event.getRawSlot() != newArmorType.getSlot()) {
             // Used for drag and drop checking to make sure you aren't trying to place a helmet in the boots slot.
             return;
         }
-
         if (shift) {
             newArmorType = ArmorType.matchType(event.getCurrentItem());
             if (newArmorType != null) {
                 boolean equipping = event.getRawSlot() != newArmorType.getSlot();
                 if (newArmorType.equals(ArmorType.HELMET) && (equipping == isAirOrNull(event.getWhoClicked().getInventory().getHelmet())) || newArmorType.equals(ArmorType.CHESTPLATE) && (equipping ? isAirOrNull(event.getWhoClicked().getInventory().getChestplate()) : !isAirOrNull(event.getWhoClicked().getInventory().getChestplate())) || newArmorType.equals(ArmorType.LEGGINGS) && (equipping ? isAirOrNull(event.getWhoClicked().getInventory().getLeggings()) : !isAirOrNull(event.getWhoClicked().getInventory().getLeggings())) || newArmorType.equals(ArmorType.BOOTS) && (equipping ? isAirOrNull(event.getWhoClicked().getInventory().getBoots()) : !isAirOrNull(event.getWhoClicked().getInventory().getBoots()))) {
-                    if (InventoryUtils.hasAvailableSlot((Player) event.getWhoClicked())) {
+                    if (hasAvailableSlot((Player) event.getWhoClicked())) {
                         ArmorEquipEvent armorEquipEvent = new ArmorEquipEvent((Player) event.getWhoClicked(), ArmorEquipEvent.EquipMethod.SHIFT_CLICK, newArmorType, equipping ? null : event.getCurrentItem(), equipping ? event.getCurrentItem() : null);
                         Bukkit.getServer().getPluginManager().callEvent(armorEquipEvent);
                         if (armorEquipEvent.isCancelled()) {
@@ -149,21 +142,12 @@ public class ArmorListener implements Listener {
             ItemStack oldArmorPiece = event.getCurrentItem();
             if (numberkey) {
                 if (event.getClickedInventory().getType().equals(InventoryType.PLAYER)) {// Prevents shit in the 2by2 crafting
-
-/*					System.out.println("--------- Click ----------");
-					System.out.println(event.getClick().name());
-					System.out.println(event.getAction().name());
-					System.out.println(event.getRawSlot());
-					System.out.println(event.getSlotType());
-					System.out.println("---------------------------------");*/
-
                     // e.getClickedInventory() == The players inventory
                     // e.getHotBarButton() == key people are pressing to equip or unequip the item to or from.
                     // e.getRawSlot() == The slot the item is going to.
                     // e.getSlot() == Armor slot, can't use e.getRawSlot() as that gives a hotbar slot ;-;
-
                     ItemStack hotbarItem = event.getClickedInventory().getItem(event.getHotbarButton());
-                    if (!isAirOrNull(hotbarItem) && event.getAction() != InventoryAction.HOTBAR_MOVE_AND_READD) {// Equipping
+                    if (!isAirOrNull(hotbarItem) && event.getAction() != InventoryAction.HOTBAR_MOVE_AND_READD){// Equipping
                         newArmorType = ArmorType.matchType(hotbarItem);
                         newArmorPiece = hotbarItem;
                         oldArmorPiece = event.getClickedInventory().getItem(event.getSlot());
@@ -181,12 +165,23 @@ public class ArmorListener implements Listener {
             }
             if (newArmorType != null && event.getRawSlot() == newArmorType.getSlot()) {
                 ArmorEquipEvent.EquipMethod method = ArmorEquipEvent.EquipMethod.PICK_DROP;
-                if (event.getAction().equals(InventoryAction.HOTBAR_SWAP) || numberkey)
+
+                if (event.getAction() == InventoryAction.HOTBAR_SWAP || numberkey) {
                     method = ArmorEquipEvent.EquipMethod.HOTBAR_SWAP;
+                }
+
+
+/*				System.out.println("---------------------------------");
+				System.out.println(event.getClick().name());
+				System.out.println(event.getAction().name());
+				System.out.println(event.getRawSlot());
+				System.out.println(event.getSlotType());
+				System.out.println("---------------------------------");*/
+
 
                 ArmorEquipEvent armorEquipEvent;
 
-                if (event.getClick().equals(ClickType.DOUBLE_CLICK)) {
+                if (event.getClick() == ClickType.DOUBLE_CLICK) {
                     method = ArmorEquipEvent.EquipMethod.DOUBLE_PICK_DROP;
                     armorEquipEvent = new ArmorEquipEvent((Player) event.getWhoClicked(), method, newArmorType, newArmorPiece, oldArmorPiece);
                 } else {
@@ -226,79 +221,9 @@ public class ArmorListener implements Listener {
                         e.setCancelled(true);
                         player.updateInventory();
                     }
-                } else if (newArmorType.equals(ArmorType.HELMET) && !isAirOrNull(e.getPlayer().getInventory().getHelmet()) || newArmorType.equals(ArmorType.CHESTPLATE) && !isAirOrNull(e.getPlayer().getInventory().getChestplate()) || newArmorType.equals(ArmorType.LEGGINGS) && !isAirOrNull(e.getPlayer().getInventory().getLeggings()) || newArmorType.equals(ArmorType.BOOTS) && !isAirOrNull(e.getPlayer().getInventory().getBoots())) {
-                    ArmorEquipEvent armorEquipEvent = new ArmorEquipEvent(e.getPlayer(), ArmorEquipEvent.EquipMethod.HOTBAR_ARMOR_SWITCH, ArmorType.matchType(e.getItem()),getOldArmorPiece(player,e.getItem()) , e.getItem());
-
-                    if (player.hasMetadata("lastArmorSwap") && (long) MinecraftServer.currentTick - player.getMetadata("lastArmorSwap").get(0).asLong() <= 12L) {
-                        return;
-                    }
-                    Bukkit.getServer().getPluginManager().callEvent(armorEquipEvent);
-                    player.setMetadata("lastArmorSwap", new FixedMetadataValue(CrankedUtils.getInstance(), MinecraftServer.currentTick));
-                    this.equipArmor(player, e.getPlayer().getItemInHand());
-                    player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 10.0f, 0.95f);
-
-                    if (armorEquipEvent.isCancelled()) {
-                        e.setCancelled(true);
-                        player.updateInventory();
-                    }
                 }
-
             }
         }
-    }
-
-    public void equipArmor(Player player, ItemStack is) {
-        if (is == null || is.getType() == Material.AIR) {
-            return;
-        }
-        String n = is.getType().toString().toLowerCase();
-        PlayerInventory inv = player.getInventory();
-        if (n.contains("helmet")) {
-            ItemStack old = inv.getHelmet();
-            inv.setHelmet(is);
-            player.setItemInHand(null);
-            if (old != null && old.getType() != Material.AIR) {
-                inv.setItemInHand(old);
-            }
-        } else if (n.contains("chestplate")) {
-            ItemStack old = inv.getChestplate();
-            inv.setChestplate(is);
-            player.setItemInHand(null);
-            if (old != null && old.getType() != Material.AIR) {
-                inv.setItemInHand(old);
-            }
-        } else if (n.contains("leggings")) {
-            ItemStack old = inv.getLeggings();
-            inv.setLeggings(is);
-            player.setItemInHand(null);
-            if (old != null && old.getType() != Material.AIR) {
-                inv.setItemInHand(old);
-            }
-        } else if (n.contains("boots")) {
-            ItemStack old = inv.getBoots();
-            inv.setBoots(is);
-            player.setItemInHand(null);
-            if (old != null && old.getType() != Material.AIR) {
-                inv.setItemInHand(old);
-            }
-        }
-        player.updateInventory();
-    }
-
-    public ItemStack getOldArmorPiece(Player p, ItemStack itemStack) {
-        ArmorType newArmorType = ArmorType.matchType(itemStack);
-
-        switch (newArmorType) {
-            case BOOTS:
-                return p.getInventory().getBoots();
-            case HELMET:
-                return p.getInventory().getHelmet();
-            case LEGGINGS:
-                return p.getInventory().getLeggings();
-            case CHESTPLATE:
-                return p.getInventory().getChestplate();
-        }
-        return null;
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -355,5 +280,19 @@ public class ArmorListener implements Listener {
         }
     }
 
+    public static boolean isAirOrNull(ItemStack item) {
+        return item == null || item.getType().equals(Material.AIR);
+    }
 
+    public static boolean hasAvailableSlot(Player player) {
+        Inventory inv = player.getInventory();
+        boolean check = false;
+        for (ItemStack item : inv.getContents()) {
+            if (item == null) {
+                check = true;
+                break;
+            }
+        }
+        return check;
+    }
 }

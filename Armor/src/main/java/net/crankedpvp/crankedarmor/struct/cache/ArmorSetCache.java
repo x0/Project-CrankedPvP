@@ -29,9 +29,9 @@ public class ArmorSetCache extends Cache {
             this.armorSets.put(type, this.armorSets.get(type) + 1);
             if (this.armorSets.containsKey(type) && this.armorSets.get(type) == 4) {
                 this.currentArmorSet = type;
-
                 this.player.sendMessage(type.getEquipMessage().toArray(new String[]{}));
                 this.player.playSound(this.player.getLocation(), Sound.BAT_TAKEOFF, 1.0f, 0.75f);
+                this.currentArmorSet.onEquip(player);
             }
         }
     }
@@ -44,9 +44,16 @@ public class ArmorSetCache extends Cache {
             } else {
                 this.armorSets.put(type, this.armorSets.get(type) - 1);
             }
+
+            if (this.currentArmorSet != null) {
+                this.currentArmorSet.onUnequip(player);
+            }
+
             if (this.armorSets.containsKey(type) && this.armorSets.get(type) != 4) {
                 this.currentArmorSet = null;
+
             }
+
         }
 
     }

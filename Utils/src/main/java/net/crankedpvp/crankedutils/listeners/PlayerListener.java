@@ -1,11 +1,19 @@
 package net.crankedpvp.crankedutils.listeners;
 
+import net.crankedpvp.crankedutils.CrankedUtils;
+import net.crankedpvp.crankedutils.potion.CrankedPotionPlayer;
+import net.crankedpvp.crankedutils.potion.PotionCache;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.PotionEffectExpireEvent;
 import org.bukkit.event.player.PlayerPickupItemEvent;
+import org.bukkit.potion.PotionEffect;
 
 public class PlayerListener implements Listener {
+
+
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onPlayerPickup(PlayerPickupItemEvent event) {
         long time;
@@ -13,4 +21,17 @@ public class PlayerListener implements Listener {
             event.setCancelled(true);
         }
     }
+
+    @EventHandler
+    public void onExpire(PotionEffectExpireEvent event) {
+        if (!(event.getEntity() instanceof Player)) return;
+        CrankedPotionPlayer crankedPotionPlayer =CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(event.getEntity().getUniqueId());
+        PotionCache potionCache = crankedPotionPlayer.getPotionCacheOfHighestLevel(event.getEffect().getType());
+        if (potionCache != null) {
+            ((Player) event).getPlayer().addPotionEffect(new PotionEffect(potionCache.getType(), potionCache.getDuration(), potionCache.getLevel()));
+            System.out.println("[PotionTracker] Tracked effect!");
+        }
+    }
+
+
 }

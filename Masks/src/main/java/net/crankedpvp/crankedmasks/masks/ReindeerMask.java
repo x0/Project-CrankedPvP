@@ -43,11 +43,11 @@ public class ReindeerMask extends Mask {
 
     @Override
     public void onEquip(Player player) {
-        PotionEffectUtils.addPotionEffectToPlayer(player, PotionEffectType.SPEED, 4);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, 4, "ReindeerMask");
     }
 
     @Override
     public void onUnequip(Player player) {
-        PotionEffectUtils.removePotionEffectFromPlayer(player, PotionEffectType.SPEED);
+        PotionEffectUtils.removePotionEffect(player, "ReindeerMask");
     }
 }

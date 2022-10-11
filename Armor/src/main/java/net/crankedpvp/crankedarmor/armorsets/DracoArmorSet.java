@@ -1,16 +1,28 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import de.tr7zw.nbtapi.NBTItem;
+import io.netty.util.internal.ThreadLocalRandom;
+import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.cooldowns.DracoAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +34,21 @@ public class DracoArmorSet extends ArmorSet {
 
     @ConfigValue
     private double damagePercentDecreaseFromPlayers = 20;
+
+    @ConfigValue
+    private double abilityDamageMinHP = 4;
+
+    @ConfigValue
+    private double abilityDamageMaxHP = 10;
+
+    @ConfigValue
+    private long abilityDuration = 5;
+
+    @ConfigValue
+    private double abilityChance = 2.5;
+
+    @ConfigValue
+    private int abilityCooldown = 60;
 
     @Override
     public String getName() {
@@ -60,6 +87,8 @@ public class DracoArmorSet extends ArmorSet {
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
+    //TODO effect
+
     @Override
     public List<String> getEquipMessage() {
         List<String> message = new ArrayList<>();
@@ -69,7 +98,6 @@ public class DracoArmorSet extends ArmorSet {
         message.add(CC.translate("&8 ● &c-20% Incoming Damage."));
         message.add(CC.translate("&8 ● &cDraco Fire Blast Ability."));
         message.add(CC.translate("&8 ● &cBypass enemy cactus enchant"));
-        //message.add(CC.translate("&8 ● &cImmune to Silence Enchant."));
         message.add("");
         return message;
     }
@@ -85,14 +113,61 @@ public class DracoArmorSet extends ArmorSet {
         lore.add(CC.translate("&8 ● &c+25% Outgoing Damage."));
         lore.add(CC.translate("&8 ● &c-20% Incoming Damage."));
         lore.add(CC.translate("&8 ● &cDraco Fire Blast Ability."));
-        lore.add(CC.translate("&8 ● &cBypass enemy cactus enchant"));
+        lore.add(CC.translate("&8 ● &cTorture Ability"));
         lore.add(CC.translate("&7(&oRequires all 4 draco set items.&7)"));
         return lore;
     }
 
+    public void procDracoAbility(Player performer, Player target) {
+        if (CooldownUtils.isCooldownActive(performer,"dracoAbility")) {
+            return;
+        }
+
+        CooldownUtils.registerCooldown(performer, new DracoAbilityCooldown("dracoAbility", abilityCooldown));
+        Location location = target.getLocation();
+        target.setVelocity(new Vector(0, 0.8, 0));
+
+        Block topBlock = location.clone().add(0, 2, 0).getBlock();
+        Block underBlock = location.clone().add(0, 1, 0).getBlock();
+
+        Material topBlockType = topBlock.getType();
+        Material underBlockType = underBlock.getType();
+
+        boolean setAtLeastOne = false;
+
+        if (topBlockType == Material.AIR) {
+            topBlock.setType(Material.WEB);
+            setAtLeastOne = true;
+        }
+        if (underBlockType == Material.AIR) {
+            underBlock.setType(Material.WEB);
+            setAtLeastOne = true;
+        }
+
+        target.damage(ThreadLocalRandom.current().nextDouble(abilityDamageMinHP, abilityDamageMaxHP), performer);
+        PotionEffectUtils.addPotionEffect((Player) target, PotionEffectType.BLINDNESS,5, "DracoAbility", (int) abilityDuration);
+
+        if (setAtLeastOne) {
+            Bukkit.getScheduler().runTaskLater(CrankedArmor.getInstance(), () -> {
+                if (topBlock.getType() == Material.WEB) {
+                    topBlock.setType(Material.AIR);
+                }
+
+                if (underBlock.getType() == Material.WEB) {
+                    underBlock.setType(Material.AIR);
+                }
+            }, abilityDuration * 20);
+
+        }
+    }
+
+
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "DracoSet");
+            if (Math.random() < abilityChance) {
+                procDracoAbility(attacker, (Player) attacked);
+            }
         }
     }
 

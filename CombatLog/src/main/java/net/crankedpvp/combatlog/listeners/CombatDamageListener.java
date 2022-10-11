@@ -98,8 +98,13 @@ public class CombatDamageListener implements Listener {
     private void handleTagActions(Player combatPlayer) {
         if (combatPlayer == null) return;
 
-        combatPlayer.setAllowFlight(false);
-        combatPlayer.setFlying(false);
+        if (combatPlayer.getAllowFlight()) {
+            combatPlayer.setAllowFlight(false);
+        }
+        if (combatPlayer.isFlying()) {
+            combatPlayer.setFlying(false);
+
+        }
 
         CombatTimer.playersInCombat.put(combatPlayer, 0);
     }

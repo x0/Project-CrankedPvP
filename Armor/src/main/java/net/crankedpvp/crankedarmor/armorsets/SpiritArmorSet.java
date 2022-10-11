@@ -79,7 +79,7 @@ public class SpiritArmorSet extends ArmorSet {
         message.add(CC.translate("&e&lSPIRIT SET BONUS"));
         message.add(CC.translate("&8 ● &e+5% Outgoing Damage."));
         message.add(CC.translate("&8 ● &e-5% Incoming Damage."));
-        message.add(CC.translate("&8 ● &e+50% Armor Durability."));
+        message.add(CC.translate("&8 ● &e-50% Incoming Armor Durability."));
         message.add("");
         return message;
     }
@@ -93,10 +93,12 @@ public class SpiritArmorSet extends ArmorSet {
         lore.add(CC.translate("&e&lSPIRIT SET BONUS"));
         lore.add(CC.translate("&8 ● &e+5% Outgoing Damage."));
         lore.add(CC.translate("&8 ● &e-5% Incoming Damage."));
-        lore.add(CC.translate("&8 ● &e+50% Armor Durability."));
+        lore.add(CC.translate("&8 ● &e-50% Incoming Armor Durability."));
         lore.add(CC.translate("&7(&oRequires all 4 spirit set items.&7)"));
         return lore;
     }
+
+
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
@@ -109,6 +111,8 @@ public class SpiritArmorSet extends ArmorSet {
             super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "SpiritSet");
         }
     }
+
+    //TODO decrease armor dura damage
 
     @Override
     public Material getDisplayMaterial() {

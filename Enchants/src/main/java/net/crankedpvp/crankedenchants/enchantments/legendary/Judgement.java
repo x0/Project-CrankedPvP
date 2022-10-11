@@ -26,7 +26,7 @@ public class Judgement extends ArmorIncomingPVPDamageEventEnchant {
         if (super.isOnCooldown(victim)) return;
 
         if (Math.random() < procChance * enchantInfo.getLevel()) {
-            PotionEffectUtils.addPotionEffectToPlayer(victim, PotionEffectType.REGENERATION, enchantInfo.getLevel(), durationInSeconds);
+            PotionEffectUtils.addPotionEffect(victim, PotionEffectType.REGENERATION, enchantInfo.getLevel(), "JudgementEnchant", durationInSeconds);
             super.registerCooldown(victim, 30);
         }
     }

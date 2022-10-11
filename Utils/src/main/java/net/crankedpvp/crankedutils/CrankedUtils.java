@@ -1,8 +1,10 @@
 package net.crankedpvp.crankedutils;
 
 import lombok.SneakyThrows;
+import net.crankedpvp.crankedutils.commands.DebugPotionsCommand;
 import net.crankedpvp.crankedutils.commands.ReloadConfigCommand;
 import net.crankedpvp.crankedutils.listeners.ArmorListener;
+import net.crankedpvp.crankedutils.potion.PotionManager;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.FactionUtils;
 import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
@@ -24,6 +26,8 @@ public class CrankedUtils extends JavaPlugin {
     private ConfigManager configManager;
     private DamageHandler damageHandler;
     private CommandManager commandManager;
+    private PotionManager potionManager;
+
 
     @SneakyThrows
     @Override
@@ -39,9 +43,13 @@ public class CrankedUtils extends JavaPlugin {
 
         PluginManager pm = Bukkit.getPluginManager();
         pm.registerEvents(new ArmorListener(), this);
+        //pm.registerEvents(new PotionEffectListener(), this);
 
         this.commandManager = new CommandManager(this);
         this.commandManager.register(new ReloadConfigCommand(this));
+        this.commandManager.register(new DebugPotionsCommand());
+
+        this.potionManager = new PotionManager();
 
         FactionUtils.init();
 

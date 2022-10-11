@@ -86,6 +86,8 @@ public class LucidArmorSet extends ArmorSet {
         return lore;
     }
 
+    //TODO Lucid blinding ability
+
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "LucidSet");

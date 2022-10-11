@@ -8,6 +8,7 @@ import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -88,11 +89,11 @@ public class KothArmorSet extends ArmorSet {
 
     public void onEquip(Player player) {
         PotionEffectUtils.bless(player);
-        PotionEffectUtils.addPotionEffectOnTopOfPotionFromPlayer(player, PotionEffectType.SPEED, 4);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, 4, "KothSet");
     }
 
     public void onUnequip(Player player) {
-        PotionEffectUtils.removePotionEffectOnTopOfPotionFromPlayer(player, PotionEffectType.SPEED, 4);
+        PotionEffectUtils.removePotionEffect(player, "KothSet");
 
     }
 

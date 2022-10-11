@@ -3,12 +3,10 @@ package net.crankedpvp.crankedarmor.armorsets;
 import com.google.common.collect.Lists;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.cooldowns.ReaperAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.PVPUtils;
-import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
-import net.crankedpvp.crankedutils.utils.StringUtils;
+import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -43,6 +41,9 @@ public class ReaperArmorSet extends ArmorSet {
     private double hellTrapAbilityDurationInSeconds = 7;
     @ConfigValue
     private double hellTrapAbilityChance = 2.5;
+
+    @ConfigValue
+    private int hellTrapCooldown = 60;
     private List<HellTrapAbility> trapList = Lists.newArrayList();
 
 
@@ -120,6 +121,10 @@ public class ReaperArmorSet extends ArmorSet {
                 super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "ReaperSet");
             }
             if (Math.random() < hellTrapAbilityChance*0.01) {
+                if (CooldownUtils.isCooldownActive(attacker, "reaperAbility")) {
+                    return;
+                }
+                CooldownUtils.registerCooldown(attacker, new ReaperAbilityCooldown("reaperAbility", hellTrapCooldown));
                 new HellTrapAbility(attacker);
             }
         }
