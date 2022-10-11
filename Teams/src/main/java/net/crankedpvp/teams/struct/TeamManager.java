@@ -4,6 +4,7 @@ import lombok.Getter;
 import net.crankedpvp.teams.Teams;
 import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -26,7 +27,7 @@ public class TeamManager {
             if(team.getLeader() == player) return team;
             if(team.getMembers().contains(player)) return team;
         }
-        return null;
+        return new Team(player, new ArrayList<>());
     }
 
     public boolean hasTeam(Player player) {

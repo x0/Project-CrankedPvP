@@ -53,9 +53,7 @@ public class TeamCommand extends CommandBase {
 
         Team team = this.teamManager.getTeamFromPlayer(player);
         StringJoiner stringJoiner = new StringJoiner(", ");
-        team.getMembers().forEach(member -> {
-            stringJoiner.add(member.getName());
-        });
+        team.getMembers().forEach(member -> stringJoiner.add(member.getName()));
 
         sender.sendMessage(CC.translate("&a" + player.getName() + "'s Team"));
         sender.sendMessage(CC.translate(" &aLeader: &f" + team.getLeader().getName()));
