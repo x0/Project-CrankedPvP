@@ -10,9 +10,11 @@ import java.util.List;
 @Getter @AllArgsConstructor
 public enum DuelSetting {
 
-    RISK_INVENTORY("Risk Inventory", Material.PAPER, "&b&lRisk Inventory", Arrays.asList("{enabled}", "")),
-    ENDER_PEARLS("Ender Pearls", Material.ENDER_PEARL, "&5&lEnder Pearls", Arrays.asList("{enabled}", "")),
-    GOLDEN_APPLES("Golden Apples", Material.GOLDEN_APPLE, "&e&lGolden Apples", Arrays.asList("{enabled}", "")),
+    RISK_INVENTORY("Risk Inventory", Material.PAPER, "&b&lRisk Inventory", Arrays.asList("&7Should your inventory be at", "&7risk in this duel?", "", "{enabled}")),
+    ENDER_PEARLS("Ender Pearls", Material.ENDER_PEARL, "&5&lEnder Pearls", Arrays.asList("&7Should ender pearls be", "&7allowed in this duel?", "", "{enabled}")),
+    GOLDEN_APPLES("Golden Apples", Material.GOLDEN_APPLE, "&e&lGolden Apples", Arrays.asList("&7Should golden apples be", "&7allowed in this duel?", "", "{enabled}")),
+    DEATH_CERTIFICATES("Death Certificates", Material.PAPER, "&c&lDeath Certificates", Arrays.asList("&7Should the winner receive", "&7a death certificate from the", "&7loser in this duel?", "", "{enabled}")),
+    POTIONS("Potions", Material.POTION, "&a&lPotions", Arrays.asList("&7Should potions be allowed", "&7in this duel?", "", "{enabled}")),
     ;
 
     private final String settingName;

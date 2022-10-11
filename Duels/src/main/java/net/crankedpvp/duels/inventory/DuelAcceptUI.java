@@ -25,6 +25,8 @@ import java.util.List;
 
 public class DuelAcceptUI {
 
+    private boolean forceClose = false;
+
     private EnumMap<DuelSetting, Boolean> currentSettings;
 
     @Getter
@@ -35,6 +37,7 @@ public class DuelAcceptUI {
         this.acceptUI = new Gui(GuiType.HOPPER, "Duel Accept");
         this.acceptUI.setDefaultClickAction(event -> event.setCancelled(true));
         this.acceptUI.setCloseGuiAction(inventoryCloseEvent -> {
+            if(!forceClose) return;
             DuelManager duelManager = DuelsPlugin.getInstance().getDuelManager();
             duelMatch.getTeamOne().getDuelPlayersAsPlayers().forEach(player -> {
                 player.sendMessage(CC.translate("&c&l(!) &c" + duelMatch.getTeamTwo().getDuelTeamLeader().getName() + "'s team has declined the duel"));
@@ -53,20 +56,21 @@ public class DuelAcceptUI {
 
     private void updateConfirmButton(DuelMatch duelMatch) {
         this.acceptUI.updateItem(2, new GuiItem(createConfirmButton(), event -> {
+            this.forceClose = true;
             event.getWhoClicked().closeInventory();
             SoundUtils.tryPlaySuccessfulSound(event.getWhoClicked());
             duelMatch.setActive(true);
             event.getWhoClicked().sendMessage(CC.translate("&a&l(!) &aAccepted duel against " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s team"));
 
+            for(Player teamOnePlayer : duelMatch.getTeamOne().getDuelPlayersAsPlayers()) {
+                equipPlayer(teamOnePlayer);
+                teamOnePlayer.teleport(new Location(Bukkit.getWorld("world"), 1000, 67, 1000));
+            }
 
-            duelMatch.getTeamOne().getDuelPlayersAsPlayers().forEach(player -> {
-                equipPlayer(player);
-                player.teleport(new Location(Bukkit.getWorld("world"), 1000, 67, 1000));
-            });
-            duelMatch.getTeamTwo().getDuelPlayersAsPlayers().forEach(player -> {
-                equipPlayer(player);
-                player.teleport(new Location(Bukkit.getWorld("world"), 1020, 67, 1000));
-            });
+            for(Player teamTwoPlayer : duelMatch.getTeamTwo().getDuelPlayersAsPlayers()) {
+                equipPlayer(teamTwoPlayer);
+                teamTwoPlayer.teleport(new Location(Bukkit.getWorld("world"), 1020, 67, 1000));
+            }
         }));
     }
 
@@ -84,7 +88,7 @@ public class DuelAcceptUI {
         ItemBuilder itemBuilder = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, DyeColor.LIME.getWoolData());
         itemBuilder.setName("&a&lAccept Duel");
         List<String> lore = new ArrayList<>();
-        this.currentSettings.forEach((key, value) -> lore.add("&6&l* &e" + key.getSettingName() + "" + getEnabled(value)));
+        this.currentSettings.forEach((key, value) -> lore.add("&6&l* &e" + key.getSettingName() + ": " + getEnabled(value)));
         itemBuilder.setLore(lore);
         return itemBuilder.colorize().build();
     }

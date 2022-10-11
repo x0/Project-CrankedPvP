@@ -1,16 +1,16 @@
-package net.crankedpvp.crankedcore.commands;
+package net.crankedpvp.toggles.commands;
 
 import me.mattstudios.mf.annotations.Alias;
 import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.base.CommandBase;
-import net.crankedpvp.crankedcore.guis.TogglesGUI;
+import net.crankedpvp.toggles.inventory.TogglesGUI;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 @Command("toggles")
-@Alias({"toggle", "astrotoggle", "astrotoggles", "setting", "settings"})
-public class TogglesCommand  extends CommandBase {
+@Alias({"toggle", "setting", "settings"})
+public class ToggleCommand  extends CommandBase {
     @Default
     public void defaultCommand(CommandSender commandSender) {
         TogglesGUI togglesGUI = new TogglesGUI((Player) commandSender);

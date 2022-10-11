@@ -1,6 +1,5 @@
-package net.crankedpvp.crankedcore.commands;
+package net.crankedpvp.toggles.commands;
 
-import me.mattstudios.mf.annotations.Alias;
 import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.base.CommandBase;

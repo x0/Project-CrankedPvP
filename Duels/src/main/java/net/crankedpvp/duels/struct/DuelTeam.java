@@ -29,9 +29,7 @@ public class DuelTeam {
     }
 
     public List<Player> getDuelPlayersAsPlayers() {
-        return this.duelTeamMembers.stream()
-                .map(duelPlayer -> Bukkit.getPlayer(duelPlayer.getPlayerUUID()))
-                .collect(Collectors.toList());
+        return getDuelPlayersAsDuelPlayers().stream().map(duelPlayer -> Bukkit.getPlayer(duelPlayer.getPlayerUUID())).collect(Collectors.toList());
     }
 
     public int getRemainingPlayersAmount() {

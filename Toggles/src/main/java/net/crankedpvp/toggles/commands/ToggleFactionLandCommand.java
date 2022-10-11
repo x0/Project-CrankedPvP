@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedcore.commands;
+package net.crankedpvp.toggles.commands;
 
 import me.mattstudios.mf.annotations.Alias;
 import me.mattstudios.mf.annotations.Command;
@@ -7,7 +7,6 @@ import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.data.CrankedUser;
 import net.crankedpvp.crankedcore.language.Language;
-import net.crankedpvp.crankedutils.CrankedUtils;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -26,3 +25,4 @@ public class ToggleFactionLandCommand extends CommandBase {
         }
     }
 }
+

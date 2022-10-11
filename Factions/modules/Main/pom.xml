@@ -439,15 +439,15 @@
         </dependency>
         <dependency>
             <groupId>net.crankedpvp</groupId>
-            <artifactId>Core</artifactId>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>net.crankedpvp</groupId>
             <artifactId>StorageUtilsShaded</artifactId>
             <version>1.0</version>
             <scope>system</scope>
             <systemPath>${project.basedir}/../../../StorageUtils/target/StorageUtils-1.0-shaded.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Toggles</artifactId>
+            <version>1.0</version>
         </dependency>
     </dependencies>
 

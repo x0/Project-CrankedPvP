@@ -39,8 +39,10 @@ public class DuelsAPI {
     public static EnumMap<DuelSetting, Boolean> getDefaultSettings() {
         EnumMap<DuelSetting, Boolean> settings = Maps.newEnumMap(DuelSetting.class);
         settings.put(DuelSetting.RISK_INVENTORY, false);
-        settings.put(DuelSetting.ENDER_PEARLS, false);
+        settings.put(DuelSetting.ENDER_PEARLS, true);
         settings.put(DuelSetting.GOLDEN_APPLES, true);
+        settings.put(DuelSetting.DEATH_CERTIFICATES, true);
+        settings.put(DuelSetting.POTIONS, true);
         return settings;
     }
 

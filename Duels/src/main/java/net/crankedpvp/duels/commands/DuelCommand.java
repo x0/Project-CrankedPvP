@@ -44,6 +44,12 @@ public class DuelCommand extends CommandBase {
             return;
         }
 
+        if(this.plugin.getDuelManager().getDuelMatches().contains(DuelsAPI.getDuelMatchByPlayer(sender))) {
+            sender.sendMessage(CC.translate("&cYou have already sent another team a duel request"));
+            SoundUtils.tryPlayErrorSound(sender);
+            return;
+        }
+
         DuelTeam senderDuelTeam = DuelsAPI.getDuelTeamByPlayer(sender);
         DuelTeam receiverDuelTeam = DuelsAPI.getDuelTeamByPlayer(toDuel);
         if(senderDuelTeam.getAmountOfPlayers() != receiverDuelTeam.getAmountOfPlayers()) {
@@ -83,7 +89,7 @@ public class DuelCommand extends CommandBase {
         }
 
         DuelMatch duelMatch = this.plugin.getDuelManager().getDuelMatchFromTeam(duelReceiver);
-        sender.sendMessage("YOUR TEAM (" + duelReceiver.getAmountOfPlayers() + ") vs " + duelSender.getDuelTeamLeader().getName() + "'s Team (" + duelSender.getAmountOfPlayers() + ")");
+        sender.sendMessage("YOUR TEAM (" + duelMatch.getTeamTwo().getAmountOfPlayers() + ") vs " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s Team (" + duelMatch.getTeamOne().getAmountOfPlayers() + ")");
         DuelAcceptUI duelAcceptUI = new DuelAcceptUI(duelMatch);
         duelAcceptUI.getAcceptUI().open(duelReceiver.getDuelTeamLeader());
 

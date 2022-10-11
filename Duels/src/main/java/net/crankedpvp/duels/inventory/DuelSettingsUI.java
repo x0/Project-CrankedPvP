@@ -21,6 +21,7 @@ import java.util.List;
 
 public class DuelSettingsUI {
 
+    private boolean forceClose = false;
 
     private EnumMap<DuelSetting, Boolean> currentSettings;
 
@@ -38,7 +39,7 @@ public class DuelSettingsUI {
 
         for(DuelSetting duelSetting : DuelSetting.values()) {
             this.settingsUI.addItem(new GuiItem(buildSetting(duelSetting), event -> {
-                currentSettings.put(duelSetting, !currentSettings.get(duelSetting));
+                this.currentSettings.put(duelSetting, !currentSettings.get(duelSetting));
                 this.settingsUI.updateItem(event.getSlot(), buildSetting(duelSetting));
                 updateConfirmButton(teamOne, teamTwo);
             }));
@@ -56,6 +57,17 @@ public class DuelSettingsUI {
                     "/duel accept " + senderTeam.getDuelTeamLeader().getName());
             clickable.sendToPlayer(receiverTeam.getDuelTeamLeader());
             senderTeam.getDuelTeamLeader().sendMessage(CC.translate("&e&l(!) &eDuel request sent to " + receiverTeam.getDuelTeamLeader().getName() + "'s team"));
+            senderTeam.getDuelTeamLeader().sendMessage(CC.translate("&eThis duel request will expire in &730 seconds"));
+
+            DuelsPlugin.getInstance().getServer().getScheduler().runTaskLater(DuelsPlugin.getInstance(), () -> {
+                if(!duelMatch.isActive()) {
+                    DuelsPlugin.getInstance().getDuelManager().getDuelMatches().remove(duelMatch);
+                    duelMatch.getTeamOne().getDuelTeamLeader().sendMessage(CC.translate("&c&l(!) &cYour duel request to " + duelMatch.getTeamTwo().getDuelTeamLeader().getName() + " has expired"));
+                    duelMatch.getTeamTwo().getDuelTeamLeader().sendMessage(CC.translate("&c&l(!) &cThe incoming duel request from "  + duelMatch.getTeamOne().getDuelTeamLeader().getName() + " has expired"));
+                    SoundUtils.tryPlayErrorSound(duelMatch.getTeamTwo().getDuelTeamLeader());
+                    SoundUtils.tryPlayErrorSound(duelMatch.getTeamOne().getDuelTeamLeader());
+                }
+            }, 20L * 30);
         }));
     }
 
@@ -63,7 +75,7 @@ public class DuelSettingsUI {
         ItemBuilder itemBuilder = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, DyeColor.LIME.getWoolData());
         itemBuilder.setName("&a&lConfirm Selection");
         List<String> lore = new ArrayList<>();
-        this.currentSettings.forEach((key, value) -> lore.add("&6&l* &e" + key.getSettingName() + "" + getEnabled(value)));
+        this.currentSettings.forEach((key, value) -> lore.add("&6&l* &e" + key.getSettingName() + ": " + getEnabled(value)));
         itemBuilder.setLore(lore);
         return itemBuilder.colorize().build();
     }

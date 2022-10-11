@@ -82,7 +82,6 @@ public class LootboxListener implements Listener {
         return amountOpen >= 1;
     }
 
-
     private ItemStack applyEnchants(ItemStack itemStack) {
         EnchantRegister enchantRegister = CrankedEnchants.getInstance().getEnchantRegister();
         EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
@@ -120,8 +119,9 @@ public class LootboxListener implements Listener {
         return enchantedItemBuilder.build();
     }
 
-    private boolean chanceOf(double chance) {
+    private static boolean chanceOf(double chance) {
         return Math.random() < chance;
     }
+
 
 }

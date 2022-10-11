@@ -24,8 +24,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.logging.Level;
-
 @Getter
 public class CrankedCore extends JavaPlugin {
 
@@ -115,12 +113,9 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new ExpBottleCommand());
         this.commandManager.register(new WithdrawCommand());
         this.commandManager.register(new NearCommand(this));
-        this.commandManager.register(new TogglesCommand());
         this.commandManager.register(new RenameCommand());
         this.commandManager.register(new LoreCommand());
         this.commandManager.register(new ClearInventoryCommand(this));
-        this.commandManager.register(new ToggleKillTitleCommand());
-        this.commandManager.register(new ToggleFactionLandCommand());
         this.commandManager.register(new GiveallCommand());
         this.commandManager.register(new BlockCommandCommand(this));
         this.commandManager.register(new HealCommand());
@@ -146,7 +141,7 @@ public class CrankedCore extends JavaPlugin {
 
                     try {
                         PacketContainer packet = event.getPacket();
-                        String message = ((String) packet.getSpecificModifier(String.class).read(0)).toLowerCase();
+                        String message = packet.getSpecificModifier(String.class).read(0).toLowerCase();
                         if (message.startsWith("/?") && !message.contains("  ") || message.startsWith("/") && !message.contains(" ")
                                 || message.startsWith("/help") && !message.contains("  ") || message.startsWith("/ver") && !message.contains("  ")
                                 || message.startsWith("/bukkit") && !message.contains("  ")) {

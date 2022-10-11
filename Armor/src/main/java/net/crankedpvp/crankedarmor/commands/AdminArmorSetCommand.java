@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedarmor.commands;
 
-import com.sun.org.apache.xpath.internal.operations.Bool;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedarmor.CrankedArmor;
@@ -173,8 +172,6 @@ public class AdminArmorSetCommand extends CommandBase {
             System.out.println("No Armor Set");
         }
     }
-
-
 
     private ItemStack applyEnchants(ItemStack itemStack, boolean random) {
         EnchantRegister enchantRegister = CrankedEnchants.getInstance().getEnchantRegister();

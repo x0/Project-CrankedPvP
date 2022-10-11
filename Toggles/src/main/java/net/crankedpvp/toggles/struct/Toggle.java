@@ -1,0 +1,68 @@
+package net.crankedpvp.toggles.struct;
+
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import me.neznamy.tab.api.TabAPI;
+import net.crankedpvp.crankedcore.CrankedCore;
+import net.crankedpvp.crankedcore.data.CrankedUser;
+import net.crankedpvp.crankedutils.utils.EssentialsUtils;
+import net.crankedpvp.itemfilter.ItemFilterPlugin;
+import net.crankedpvp.itemfilter.data.FilterUser;
+import org.bukkit.entity.Player;
+
+@Getter @AllArgsConstructor
+public enum Toggle {
+    MSG("Private Messages", "msgtoggle"),
+    ITEM_FILTER("Item Filter", "filter toggle"),
+    FACTION_LAND_TITLE("Faction Land Title", "togglefactionland"),
+    LOOTTABLE_MESSAGE("LootFilter Message", "lootfilter togglemessage"),
+    COMBATTAG_TIMER("CombatTag Timer", "combattagtimer"),
+    KILL_LAND_TITLE("Kill Title", "togglekilltitle"),
+    SCOREBOARD("Scoreboard", "sb")
+
+    ;
+
+    private final String displayName;
+    private final String command;
+
+    public boolean getToggle(Player player) {
+        //IS ENABLED
+
+
+        if (this == MSG) {
+            return !EssentialsUtils.getEssentials().getUser(player).isIgnoreMsg();
+        }
+
+        if (this == ITEM_FILTER) {
+            FilterUser filter = ItemFilterPlugin.getInstance().getFilterManager().getFilterUser(player.getUniqueId());
+            return filter.isEnabled();
+        }
+
+        if (this == SCOREBOARD) {
+            return TabAPI.getInstance().getScoreboardManager().hasScoreboardVisible(TabAPI.getInstance().getPlayer(player.getUniqueId()));
+        }
+
+        CrankedUser crankedUser = CrankedCore.getInstance().getCrankedUserManager().getFromCache(player.getUniqueId().toString());
+
+        if (this == FACTION_LAND_TITLE) {
+            return crankedUser.isFactionLandTitleEnabled();
+        }
+
+        if (this == KILL_LAND_TITLE) {
+            return crankedUser.isKillTitleEnabled();
+        }
+
+        if (this == COMBATTAG_TIMER) {
+            return crankedUser.isCombatTagTimerEnabled();
+        }
+
+        if (this == LOOTTABLE_MESSAGE) {
+            return crankedUser.isLootTableMessageEnabled();
+        }
+
+        return false;
+    }
+
+
+}
