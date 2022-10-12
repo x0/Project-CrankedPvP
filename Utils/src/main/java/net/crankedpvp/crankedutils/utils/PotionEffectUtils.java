@@ -61,7 +61,7 @@ public final class PotionEffectUtils implements Listener {
         }, 1L);
         Bukkit.getScheduler().runTaskLater(CrankedUtils.getInstance(), ()-> {
             potionManager.getCrankedPotionPlayer(player.getUniqueId()).removePotionEffect(id);
-        }, (durationInSeconds + 1)* 20L);
+        }, (durationInSeconds* 20L) + 1);
     }
 
     //This means, if player already hasd enchant x, it will add y to the level
@@ -71,7 +71,7 @@ public final class PotionEffectUtils implements Listener {
         }, 1L);
         Bukkit.getScheduler().runTaskLater(CrankedUtils.getInstance(), ()-> {
             potionManager.getCrankedPotionPlayer(player.getUniqueId()).removePotionEffect(id);
-        }, (durationInSeconds + 1)* 20L);
+        }, (durationInSeconds* 20L) + 1);
     }
 
     //This means, if player already hasd enchant x, it will add y to the level

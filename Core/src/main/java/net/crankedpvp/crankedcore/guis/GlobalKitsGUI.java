@@ -17,7 +17,7 @@ public class GlobalKitsGUI {
 
     public GlobalKitsGUI(Player player) {
         this.player = player;
-        this.gui = new Gui(1, "Cranked Kits");
+        this.gui = new Gui(1, "Cranked Kits Menu");
         this.gui.setDefaultClickAction(event -> event.setCancelled(true));
         setupMainKitsItem();
         setupGodlyKitsItem();
