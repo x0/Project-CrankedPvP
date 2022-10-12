@@ -74,7 +74,7 @@ public class MaskListener implements Listener {
 
         if (event.getClick() != ClickType.RIGHT) return;
         if (!ItemUtils.isAirOrNull(event.getCursor())) return;
-        if (CooldownUtils.isCooldownActive((Player) event.getWhoClicked(),"maskClickCooldown" )) return;
+        if (CooldownUtils.isCooldownActive((Player) event.getWhoClicked(),"maskClickCooldown")) return;
         CooldownUtils.registerCooldown((Player) event.getWhoClicked(), new MaskClickCooldown("maskClickCooldown", 1));
         if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
         List<Mask> masks = CrankedMasksAPI.getMasksOnItem(clicked);

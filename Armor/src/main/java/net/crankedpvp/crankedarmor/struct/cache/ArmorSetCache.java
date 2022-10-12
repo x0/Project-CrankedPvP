@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedarmor.struct.cache;
 
+import lombok.Setter;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedutils.utils.cache.Cache;
 import lombok.Getter;
@@ -9,6 +10,7 @@ import org.bukkit.entity.Player;
 import java.util.HashMap;
 
 @Getter
+@Setter
 public class ArmorSetCache extends Cache {
 
     private final HashMap<ArmorSet, Integer> armorSets;

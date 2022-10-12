@@ -4,6 +4,7 @@ import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.RomanNumeral;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
@@ -13,12 +14,12 @@ import org.bukkit.potion.PotionEffectType;
 public class Springs extends ArmorEquipEventEnchant {
 
     public Springs() {
-        super("Springs", EnchantTier.ELITE, false,3, EnchantType.BOOTS, "&fAdded extreme jump boost when equipped.");
+        super("Springs", EnchantTier.ELITE, false, 3, EnchantType.BOOTS, "&fAdded extreme jump boost when equipped.");
     }
 
     @Override
     public void runArmorEquipEvent(Player player, int level) {
-        player.addPotionEffect(new PotionEffect(PotionEffectType.JUMP, Integer.MAX_VALUE, level - 1), true);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.JUMP, level, "SpringsEnchant");
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Jump Boost")
@@ -30,7 +31,7 @@ public class Springs extends ArmorEquipEventEnchant {
 
     @Override
     public void runArmorUnEquipEvent(Player player, int level) {
-        player.removePotionEffect(PotionEffectType.JUMP);
+        PotionEffectUtils.removePotionEffect(player, "SpringsEnchant");
         Language.UNEQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Jump Boost")

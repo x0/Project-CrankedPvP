@@ -5,6 +5,7 @@ import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -28,9 +29,9 @@ public class Curse extends ArmorIncomingPVPDamageEventEnchant {
         if (super.isOnCooldown(victim)) return;
         if (Math.random() < procChance) {
             if (victim.hasPotionEffect(PotionEffectType.INCREASE_DAMAGE))
-                victim.addPotionEffect(new PotionEffect(PotionEffectType.INCREASE_DAMAGE, 30 * enchantInfo.getLevel(), 1));
+            PotionEffectUtils.addPotionEffect(victim, PotionEffectType.INCREASE_DAMAGE, 2, "Curse", enchantInfo.getLevel());
             if (!victim.hasPotionEffect(PotionEffectType.DAMAGE_RESISTANCE))
-                victim.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 30 * enchantInfo.getLevel(), 1));
+                PotionEffectUtils.addPotionEffect(victim, PotionEffectType.DAMAGE_RESISTANCE, 2, "Curse", enchantInfo.getLevel());
             super.registerCooldown(victim, cooldown);
         }
     }

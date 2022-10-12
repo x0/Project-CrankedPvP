@@ -4,6 +4,7 @@ import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.RomanNumeral;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
@@ -17,9 +18,11 @@ public class Drunk extends ArmorEquipEventEnchant {
 
     @Override
     public void runArmorEquipEvent(Player player, int level) {
-        player.addPotionEffect(new PotionEffect(PotionEffectType.INCREASE_DAMAGE, Integer.MAX_VALUE, Math.min(level - 1, 2)), true);
-        player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, Integer.MAX_VALUE, Math.min(level - 1, 2)), true);
-        player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_DIGGING, Integer.MAX_VALUE, 2), true);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.INCREASE_DAMAGE, Math.min(level, 3), "DrunkStrength");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW, Math.min(level, 3), "DrunkSlow");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW_DIGGING, Math.min(level, 3), "DrunkSlowDigging");
+
+
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Strength")
@@ -45,9 +48,10 @@ public class Drunk extends ArmorEquipEventEnchant {
 
     @Override
     public void runArmorUnEquipEvent(Player player, int level) {
-        player.removePotionEffect(PotionEffectType.INCREASE_DAMAGE);
-        player.removePotionEffect(PotionEffectType.SLOW);
-        player.removePotionEffect(PotionEffectType.SLOW_DIGGING);
+        PotionEffectUtils.removePotionEffect(player, "DrunkStrength");
+        PotionEffectUtils.removePotionEffect(player, "DrunkSlow");
+        PotionEffectUtils.removePotionEffect(player, "DrunkSlowDigging");
+
         Language.UNEQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Strength")

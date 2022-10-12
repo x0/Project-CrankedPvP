@@ -8,14 +8,14 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
-public class KitsGUI {
+public class GlobalKitsGUI {
 
     private final Player player;
 
     @Getter
     private final Gui gui;
 
-    public KitsGUI(Player player) {
+    public GlobalKitsGUI(Player player) {
         this.player = player;
         this.gui = new Gui(1, "Cranked Kits");
         this.gui.setDefaultClickAction(event -> event.setCancelled(true));

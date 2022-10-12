@@ -8,7 +8,9 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PotionEffectExpireEvent;
+import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.event.player.PlayerPickupItemEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.potion.PotionEffect;
 
 public class PlayerListener implements Listener {
@@ -29,8 +31,19 @@ public class PlayerListener implements Listener {
         PotionCache potionCache = crankedPotionPlayer.getPotionCacheOfHighestLevel(event.getEffect().getType());
         if (potionCache != null) {
             ((Player) event).getPlayer().addPotionEffect(new PotionEffect(potionCache.getType(), potionCache.getDuration(), potionCache.getLevel()));
-            System.out.println("[PotionTracker] Tracked effect!");
         }
+    }
+
+    @EventHandler
+    public void onLogout(PlayerQuitEvent event) {
+        CrankedPotionPlayer crankedPotionPlayer =CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(event.getPlayer().getUniqueId());
+        crankedPotionPlayer.clearEffects();
+    }
+
+    @EventHandler
+    public void onKick(PlayerKickEvent event) {
+        CrankedPotionPlayer crankedPotionPlayer =CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(event.getPlayer().getUniqueId());
+        crankedPotionPlayer.clearEffects();
     }
 
 

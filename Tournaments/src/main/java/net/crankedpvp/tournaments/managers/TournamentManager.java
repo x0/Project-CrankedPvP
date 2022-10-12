@@ -143,7 +143,6 @@ public class TournamentManager {
         player.setMaxHealth(20);
         player.setHealth(20);
         giveLoot(player);
-        player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1));
     }
 
     private void giveLoot(Player player) {

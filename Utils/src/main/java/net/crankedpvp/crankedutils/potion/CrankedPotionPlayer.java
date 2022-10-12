@@ -75,6 +75,25 @@ public class CrankedPotionPlayer {
         }
     }
 
+    //This means, if player already hasd enchant x, it will add y to the level
+    public void addExtraPotionEffect(PotionEffectType type, int level, int duration, String id) {
+        if (!hasPotionEffect(type)) {
+            addPotionEffect(type, level, duration, id);
+        } else {
+            int newLevel = getHighestLevel(type) + level;
+            addPotionEffect(type, newLevel, duration, id);
+        }
+    }
+    //This means, if player already hasd enchant x, it will add y to the level
+    public void addExtraPotionEffect(PotionEffectType type, int level, String id) {
+        if (!hasPotionEffect(type)) {
+            addPotionEffect(type, level,  id);
+        } else {
+            int newLevel = getHighestLevel(type) + level;
+            addPotionEffect(type, newLevel,  id);
+        }
+    }
+
     public void removePotionEffect(String id) {
         PotionCache potionCache = potionCacheMap.get(id);
         Player player = Bukkit.getPlayer(uuid);
@@ -87,6 +106,10 @@ public class CrankedPotionPlayer {
         if (newCache != null) {
             player.addPotionEffect(new PotionEffect(newCache.getType(), newCache.getDuration(), newCache.getLevel()-1));
         }
+    }
+
+    public void clearEffects() {
+        this.getPotionCacheMap().clear();
     }
 
 

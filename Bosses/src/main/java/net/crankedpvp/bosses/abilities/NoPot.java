@@ -49,9 +49,7 @@ public class NoPot extends BossAbility implements Listener {
         if(!(event.getEntity().getShooter() instanceof Player)) return;
         Player player = (Player) event.getEntity().getShooter();
         if(event.getPotion().getType() == EntityType.SPLASH_POTION) {
-            System.out.println("gets to here");
             if(!blockedFromUsingPotions.contains(player)) return;
-            System.out.println("doesn't get to here");
             event.getEntity().remove();
             player.sendMessage(CC.translate("&c&l(!) &cYou cannot throw potions while blocked"));
         }

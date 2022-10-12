@@ -4,6 +4,7 @@ import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.RomanNumeral;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
@@ -17,8 +18,9 @@ public class Platemail extends ArmorEquipEventEnchant {
 
     @Override
     public void runArmorEquipEvent(Player player, int level) {
-        player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, Integer.MAX_VALUE, level), true);
-        player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, level), true);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, "PlatemailEnchantRes",level);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW, Integer.MAX_VALUE, "PlatemailEnchantSlow",level);
+
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Resistance")
@@ -37,7 +39,9 @@ public class Platemail extends ArmorEquipEventEnchant {
 
     @Override
     public void runArmorUnEquipEvent(Player player, int level) {
-        player.removePotionEffect(PotionEffectType.DAMAGE_RESISTANCE);
+        PotionEffectUtils.removePotionEffect(player, "PlatemailEnchantRes");
+        PotionEffectUtils.removePotionEffect(player, "PlatemailEnchantSlow");
+
         player.removePotionEffect(PotionEffectType.SLOW);
         Language.UNEQUIP_POTION_ENCHANT.send(player,
                 str -> str

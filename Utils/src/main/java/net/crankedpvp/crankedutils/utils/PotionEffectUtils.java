@@ -3,6 +3,7 @@ package net.crankedpvp.crankedutils.utils;
 import lombok.Getter;
 
 import net.crankedpvp.crankedutils.CrankedUtils;
+import net.crankedpvp.crankedutils.potion.PotionCache;
 import net.crankedpvp.crankedutils.potion.PotionManager;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.LivingEntity;
@@ -34,6 +35,18 @@ public final class PotionEffectUtils implements Listener {
     ));
 
     public static void bless(Player player) {
+        List<String> idsToRemove = new ArrayList<>();
+        for (PotionCache potionCache : potionManager.getCrankedPotionPlayer(player.getUniqueId()).getPotionCacheMap().values()) {
+            if (getDebuffsList().contains(potionCache.getType())) {
+               idsToRemove.add(potionCache.getId());
+            }
+        }
+
+        for (String id : idsToRemove) {
+            potionManager.getCrankedPotionPlayer(player.getUniqueId()).removePotionEffect(id);
+        }
+
+        //Just to make sure we didn't miss one
         for (PotionEffect potionEffect : player.getActivePotionEffects()) {
             if (getDebuffsList().contains(potionEffect.getType())) {
                 player.removePotionEffect(potionEffect.getType());
@@ -46,7 +59,26 @@ public final class PotionEffectUtils implements Listener {
         Bukkit.getScheduler().runTaskLater(CrankedUtils.getInstance(), () -> {
             potionManager.getCrankedPotionPlayer(player.getUniqueId()).addPotionEffect(type, level, durationInSeconds * 20, id);
         }, 1L);
+        Bukkit.getScheduler().runTaskLater(CrankedUtils.getInstance(), ()-> {
+            potionManager.getCrankedPotionPlayer(player.getUniqueId()).removePotionEffect(id);
+        }, (durationInSeconds + 1)* 20L);
+    }
 
+    //This means, if player already hasd enchant x, it will add y to the level
+    public static void addExtraPotionEffect(Player player, PotionEffectType type, int level, String id, int durationInSeconds) {
+        Bukkit.getScheduler().runTaskLater(CrankedUtils.getInstance(), () -> {
+            potionManager.getCrankedPotionPlayer(player.getUniqueId()).addExtraPotionEffect(type, level, durationInSeconds * 20, id);
+        }, 1L);
+        Bukkit.getScheduler().runTaskLater(CrankedUtils.getInstance(), ()-> {
+            potionManager.getCrankedPotionPlayer(player.getUniqueId()).removePotionEffect(id);
+        }, (durationInSeconds + 1)* 20L);
+    }
+
+    //This means, if player already hasd enchant x, it will add y to the level
+    public static void addExtraPotionEffect(Player player, PotionEffectType type, int level, String id) {
+        Bukkit.getScheduler().runTaskLater(CrankedUtils.getInstance(), () -> {
+            potionManager.getCrankedPotionPlayer(player.getUniqueId()).addExtraPotionEffect(type, level, Integer.MAX_VALUE, id);
+        }, 1L);
 
     }
 
@@ -56,6 +88,15 @@ public final class PotionEffectUtils implements Listener {
             potionManager.getCrankedPotionPlayer(player.getUniqueId()).addPotionEffect(type, level, id);
         }, 1L);
 
+    }
+
+    public static int getPlayerEffectLevel(Player player, PotionEffectType type) {
+        for (PotionCache potionCache : potionManager.getCrankedPotionPlayer(player.getUniqueId()).getPotionCacheMap().values()) {
+            if (potionCache.getType() == type) {
+                return potionCache.getLevel();
+            }
+        }
+        return -1;
     }
 
     public static void removePotionEffect(Player player, String id) {

@@ -40,17 +40,18 @@ public class PetListeners implements Listener {
             event.setCancelled(true);
             return;
         }
-        if (pet.isActivePet() && CrankedPetsAPI.isPetOnCooldown(event.getItem())) {
-            String msg = Language.PET_ON_COOLDOWN.getMessage();
-            msg = msg.replace("%timeLeft%", TimeUtils.formatSeconds(CrankedPetsAPI.getTimeLeftMs(event.getItem())/1000));
-            msg = msg.replace("%pet%", pet.getDisplayName());
-            player.sendMessage(CC.translate(msg));
-            event.setCancelled(true);
-            return;
-        }
+
         if (!pet.isActivePet()) {
             Language.PASSIVE_PET.send(player);
         } else {
+            if (CrankedPetsAPI.isPetOnCooldown(event.getItem())) {
+                String msg = Language.PET_ON_COOLDOWN.getMessage();
+                msg = msg.replace("%timeLeft%", TimeUtils.formatSeconds(CrankedPetsAPI.getTimeLeftMs(event.getItem()) / 1000));
+                msg = msg.replace("%pet%", pet.getDisplayName());
+                player.sendMessage(CC.translate(msg));
+                event.setCancelled(true);
+                return;
+            }
             pet.procAbility(player);
             String msg = Language.PET_USED.getMessage();
             msg = msg.replace("%pet%", pet.getDisplayName());

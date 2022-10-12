@@ -39,8 +39,8 @@ public class Trap extends BossAbility{
                     loopPlayer.setWalkSpeed(0F);
                     loopPlayer.damage(tickDamage);
 
-                    int amplifier = PotionEffectUtils.getPlayerEffectLevel(loopPlayer, PotionEffectType.JUMP);
                     loopPlayer.addPotionEffect(new PotionEffect(PotionEffectType.JUMP, Integer.MAX_VALUE, 200));
+                    PotionEffectUtils.addPotionEffect(loopPlayer, PotionEffectType.JUMP, 200, "TrapBossEffect",5);
 
                     loopPlayer.playSound(loopPlayer.getLocation(), Sound.PISTON_RETRACT, 2.0F, 3.0F);
 
@@ -49,8 +49,6 @@ public class Trap extends BossAbility{
                     BossPlugin.getInstance().getServer().getScheduler().runTaskLater(BossPlugin.getInstance(), () -> {
                         loopPlayer.setWalkSpeed(0.2F);
                         loopPlayer.damage(tickDamage);
-                        loopPlayer.removePotionEffect(PotionEffectType.JUMP);
-                        if(amplifier > -1) loopPlayer.addPotionEffect(new PotionEffect(PotionEffectType.JUMP, Integer.MAX_VALUE, amplifier));
                     }, 5 * 20L);
                 });
 
