@@ -51,6 +51,8 @@ public class WaveSpawnerManager extends NewSaveLoadManager<Location, WaveSpawner
     public void loadDefaultWaveSpawnerValues() {
         for (WaveSpawner waveSpawner : this.getCacheValues()) {
             waveSpawner.setMobsFromWave(new ArrayList<>());
+            waveSpawner.setCanCollectRewards(new ArrayList<>());
+            waveSpawner.setRewardBecameAvailableAt(System.currentTimeMillis());
             waveSpawner.setSpawnerStatus(WaveSpawner.SpawnerStatus.COUNTDOWN);
             waveSpawner.setRewardAvailable(false);
         }

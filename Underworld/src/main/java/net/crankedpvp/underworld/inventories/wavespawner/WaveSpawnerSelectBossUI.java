@@ -7,6 +7,7 @@ import lombok.Getter;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossRegister;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.wavespawner.BossToSpawn;
 import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
 import net.kyori.adventure.text.Component;
@@ -34,6 +35,7 @@ public class WaveSpawnerSelectBossUI {
         this.waveSpawnerBossInventory.getFiller().fillBorder(new GuiItem(WaveSpawnerUtils.createFillerItem()));
 
         for (Boss boss : BossRegister.getInstance().getRegisteredBosses().values()) {
+            if (!(boss instanceof UnderworldBoss)) break;
             ItemBuilder itemBuilder = new ItemBuilder(boss.getSpawnEgg());
             boolean selected = this.containsBoss(boss);
 

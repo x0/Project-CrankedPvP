@@ -1,7 +1,5 @@
 package net.crankedpvp.underworld.listeners;
 
-import net.crankedpvp.crankedutils.utils.PlayerUtils;
-import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.inventories.wavespawner.WaveSpawnerSettingsUI;
@@ -100,15 +98,20 @@ public class WaveSpawnerListeners implements Listener {
         event.setCancelled(true);
 
         WaveSpawner waveSpawner = this.waveSpawnerManager.getFromCache(location);
+        Player player = event.getPlayer();
 
         if (waveSpawner.isRewardAvailable()) {
+            if (!waveSpawner.canPlayerCollectReward(player)) {
+                //TODO: message saying he hasn't done enough dmg so he can't collect the reward (wait x mins and it will reset)
+                return;
+            }
             //ItemStack randomLootItem = LootTableAPI.getRandomLootItem(waveSpawner.getLootTableType());
             //PlayerUtils.giveOrDropProtectedItem(event.getPlayer(), randomLootItem, 10);
             waveSpawner.setRewardAvailable(false);
+            waveSpawner.resetCanCollectRewardsList();
             return;
         }
 
-        Player player = event.getPlayer();
 
         if (player.hasPermission("*")) {
             if (!this.waveSpawnerManager.containsKey(location)) return;

@@ -11,13 +11,15 @@ import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Stack;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
@@ -35,8 +37,10 @@ public class WaveSpawner implements NewKeyToSave<Location> {
     private transient int timeUntilNextWave;
 
     private transient List<Entity> mobsFromWave;
+    private transient List<Player> canCollectRewards;
     private transient SpawnerStatus spawnerStatus;
     private transient boolean rewardAvailable;
+    private transient long rewardBecameAvailableAt;
 
     public WaveSpawner(Location location, WaveSpawnerTier waveSpawnerTier, int timeBetweenEachWaves, LootTableType lootTableType, List<BossToSpawn> bossesToSpawn) {
         this.location = location;
@@ -47,8 +51,10 @@ public class WaveSpawner implements NewKeyToSave<Location> {
         this.lootTableType = lootTableType;
 
         this.mobsFromWave = new ArrayList<>();
+        this.canCollectRewards = new ArrayList<>();
         this.spawnerStatus = SpawnerStatus.COUNTDOWN;
         this.rewardAvailable = false;
+        this.rewardBecameAvailableAt = System.currentTimeMillis();
 
         this.initialiseHologram();
     }
@@ -80,6 +86,22 @@ public class WaveSpawner implements NewKeyToSave<Location> {
         this.hologram.delete();
     }
 
+    public boolean canPlayerCollectReward(Player player) {
+        return this.canCollectRewards.contains(player);
+    }
+
+    public void addToCanCollectReward(Player player) {
+        this.canCollectRewards.add(player);
+    }
+
+    public boolean shouldRewardBeRemoved() {
+        return System.currentTimeMillis() - this.rewardBecameAvailableAt > 60000;
+    }
+
+    public void resetCanCollectRewardsList() {
+        this.canCollectRewards.clear();
+    }
+
     public void checkAndUpdateWaveSpawnerStatus() {
         if (this.spawnerStatus == null) return;
         switch (this.spawnerStatus) {
@@ -103,10 +125,14 @@ public class WaveSpawner implements NewKeyToSave<Location> {
                     this.spawnerStatus = SpawnerStatus.REWARD_AVAILABLE;
                     this.rewardAvailable = true;
                     this.CollectRewardHologram();
+                    this.setRewardBecameAvailableAt(System.currentTimeMillis());
+                    return;
                 }
+
+                this.teleportMobsIfTooFar();
                 return;
             case REWARD_AVAILABLE:
-                if (!rewardAvailable) {
+                if (!this.isRewardAvailable() || this.shouldRewardBeRemoved()) {
                     this.spawnerStatus = SpawnerStatus.COUNTDOWN;
                     this.resetCountdownTime();
                     this.updateHologramTime();
@@ -160,8 +186,20 @@ public class WaveSpawner implements NewKeyToSave<Location> {
             }
 
             for (int i = 0; i < random; i++) {
-                Entity entity = bossesToSpawn.getBoss().spawnBoss(this.getMobSpawnLocation());
+                if (!(bossesToSpawn.getBoss() instanceof UnderworldBoss)) {
+                    Bukkit.getLogger().warning("INVALID BOSS SPAWNED, BOSS NEEDS TO BE UNDERWORLD BOSS DUMBASS");
+                    break;
+                }
+                Entity entity = ((UnderworldBoss) bossesToSpawn.getBoss()).spawnBoss(this.getMobSpawnLocation(), this.getLocation());
                 this.mobsFromWave.add(entity);
+            }
+        }
+    }
+
+    private void teleportMobsIfTooFar() {
+        for (Entity entity : this.mobsFromWave) {
+            if (entity.getLocation().distance(this.getLocation()) > 25) {
+                entity.teleport(this.getMobSpawnLocation());
             }
         }
     }
@@ -190,10 +228,15 @@ public class WaveSpawner implements NewKeyToSave<Location> {
     @Override
     public String toString() {
         return "WaveSpawner{" +
-                "location=" + location.toString() +
-                ", blockMaterial=" + waveSpawnerTier.name() +
+                "bossesToSpawn=" + bossesToSpawn +
+                ", location=" + location +
+                ", waveSpawnerTier=" + waveSpawnerTier +
                 ", timeBetweenEachWaves=" + timeBetweenEachWaves +
-                ", lootTableType=" + lootTableType.name() +
+                ", lootTableType=" + lootTableType +
+                ", timeUntilNextWave=" + timeUntilNextWave +
+                ", mobsFromWave=" + mobsFromWave +
+                ", canCollectRewards=" + canCollectRewards +
+                ", spawnerStatus=" + spawnerStatus +
                 '}';
     }
 

@@ -15,6 +15,5 @@ public class UnderworldPlayersSaveTask extends BukkitRunnable {
     @Override
     public void run() {
         this.underworldPlayerManager.saveAll();
-        System.out.println("saving underworld player data");
     }
 }

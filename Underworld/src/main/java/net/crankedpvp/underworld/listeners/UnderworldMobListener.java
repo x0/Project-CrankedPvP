@@ -1,13 +1,20 @@
 package net.crankedpvp.underworld.listeners;
 
+import net.crankedpvp.bosses.BossPlugin;
 import net.crankedpvp.bosses.events.BossDeathEvent;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.DamageIndicatorsUtil;
+import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
 import net.crankedpvp.underworld.struct.levels.UnderworldPlayer;
 import net.crankedpvp.underworld.struct.levels.UnderworldPlayerManager;
 import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
+import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 
 import java.util.concurrent.ThreadLocalRandom;
@@ -22,11 +29,21 @@ public class UnderworldMobListener implements Listener {
         this.underworldLevelManager = plugin.getUnderworldLevelManager();
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOW)
     public void onBossKill(BossDeathEvent event) {
         if (!(event.getBoss() instanceof UnderworldBoss)) return;
 
         UnderworldBoss underworldBoss = ((UnderworldBoss) event.getBoss());
+
+        if (underworldBoss.getWaveSpawner(event.getEntity()) == null) System.out.println("shits null");
+
+
+        WaveSpawner waveSpawner = underworldBoss.getWaveSpawner(event.getEntity());
+        Player highestDmgPlayer = BossPlugin.getInstance().getBossManager().getBossInfo(event.getEntity()).getHighestDamage();
+
+        if (waveSpawner != null) {
+            waveSpawner.addToCanCollectReward(highestDmgPlayer);
+        }
 
         if (event.getKiller() == null) return;
 
@@ -34,7 +51,7 @@ public class UnderworldMobListener implements Listener {
         UnderworldPlayer underworldPlayer = underworldPlayerManager.getOrCreate(event.getKiller());
         UnderworldLevel underworldLevel = this.underworldLevelManager.getFromCache(underworldPlayer.getNextLevel());
 
-        System.out.println("given exp:" + exp);
+        DamageIndicatorsUtil.showToPlayer(event.getEntity(), underworldPlayer.getPlayer(), CC.translate("&a&l+" + NumberUtils.formatMoney(exp) + " EXP"));
 
         this.updatePlayerExpAndLevel(underworldPlayer, underworldLevel, exp);
     }

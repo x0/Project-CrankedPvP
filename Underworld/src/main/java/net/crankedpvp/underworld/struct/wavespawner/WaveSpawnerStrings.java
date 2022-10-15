@@ -10,5 +10,5 @@ public final class WaveSpawnerStrings {
     public static String WAVE_SPAWNER_ITEM_ID = "wave-spawner-placer";
     public static String WAVE_SPAWNER_ITEM_LINKED_LOCATION = "wave-spawner-linked-location";
 
-    public static String WAVE_SPAWNER_DEFAULT_BOSS = "tieronedemon";
+    public static String WAVE_SPAWNER_DEFAULT_BOSS = "wraith";
 }
