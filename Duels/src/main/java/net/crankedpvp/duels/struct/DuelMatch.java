@@ -15,4 +15,12 @@ public class DuelMatch {
     @Setter
     private boolean active;
 
+    public DuelTeam getSendingTeam() {
+        return this.teamOne;
+    }
+
+    public DuelTeam getReceivingTeam() {
+        return this.teamTwo;
+    }
+
 }

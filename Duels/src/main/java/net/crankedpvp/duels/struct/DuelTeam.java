@@ -35,4 +35,11 @@ public class DuelTeam {
     public int getRemainingPlayersAmount() {
         return (int) getDuelPlayersAsDuelPlayers().stream().filter(duelPlayer -> !duelPlayer.isDead()).count();
     }
+
+    public DuelPlayer getDuelPlayerFromPlayer(Player player) {
+        for(DuelPlayer duelPlayer : getDuelPlayersAsDuelPlayers()) {
+            if(duelPlayer.getPlayerUUID().equals(player.getUniqueId())) return duelPlayer;
+        }
+        return null;
+    }
 }

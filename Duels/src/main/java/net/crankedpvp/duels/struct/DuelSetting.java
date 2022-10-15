@@ -10,16 +10,18 @@ import java.util.List;
 @Getter @AllArgsConstructor
 public enum DuelSetting {
 
-    RISK_INVENTORY("Risk Inventory", Material.PAPER, "&b&lRisk Inventory", Arrays.asList("&7Should your inventory be at", "&7risk in this duel?", "", "{enabled}")),
-    ENDER_PEARLS("Ender Pearls", Material.ENDER_PEARL, "&5&lEnder Pearls", Arrays.asList("&7Should ender pearls be", "&7allowed in this duel?", "", "{enabled}")),
-    GOLDEN_APPLES("Golden Apples", Material.GOLDEN_APPLE, "&e&lGolden Apples", Arrays.asList("&7Should golden apples be", "&7allowed in this duel?", "", "{enabled}")),
-    DEATH_CERTIFICATES("Death Certificates", Material.PAPER, "&c&lDeath Certificates", Arrays.asList("&7Should the winner receive", "&7a death certificate from the", "&7loser in this duel?", "", "{enabled}")),
-    POTIONS("Potions", Material.POTION, "&a&lPotions", Arrays.asList("&7Should potions be allowed", "&7in this duel?", "", "{enabled}")),
+    RISK_INVENTORY("Risk Inventory", Material.PAPER, "&b&lRisk Inventory", Arrays.asList("&7Should your inventory be at", "&7risk in this duel?", "", "{enabled}"), false),
+    ENDER_PEARLS("Ender Pearls", Material.ENDER_PEARL, "&5&lEnder Pearls", Arrays.asList("&7Should ender pearls be", "&7allowed in this duel?", "", "{enabled}"), true),
+    GOLDEN_APPLES("Golden Apples", Material.GOLDEN_APPLE, "&e&lGolden Apples", Arrays.asList("&7Should golden apples be", "&7allowed in this duel?", "", "{enabled}"), true),
+    DEATH_CERTIFICATES("Death Certificates", Material.PAPER, "&c&lDeath Certificates", Arrays.asList("&7Should the winner receive", "&7a death certificate from the", "&7loser in this duel?", "", "{enabled}"), true),
+    POTIONS("Potions", Material.POTION, "&a&lPotions", Arrays.asList("&7Should potions be allowed", "&7in this duel?", "", "{enabled}"), true),
+    FIX("Fix", Material.GOLD_HELMET, "&d&lFix", Arrays.asList("&7Should players be allowed to", "&7/fix their armor during the duel?", "", "{enabled}"), true),
     ;
 
     private final String settingName;
     private final Material displayMaterial;
     private final String displayName;
     private final List<String> displayLore;
+    private final boolean defaultSetting;
 
 }

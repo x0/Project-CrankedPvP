@@ -1,9 +1,11 @@
 package net.crankedpvp.duels;
 
 import com.google.common.collect.Maps;
+import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.duels.struct.*;
 import net.crankedpvp.teams.TeamsAPI;
 import net.crankedpvp.teams.struct.Team;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
@@ -19,9 +21,20 @@ public class DuelsAPI {
         List<DuelPlayer> duelPlayerList = new ArrayList<>();
         if(team.getMembers() != null && team.getMembers().size() > 0)
             team.getMembers().stream()
-                .map(player -> new DuelPlayer(player.getUniqueId(), false))
+                .map(DuelsAPI::createDuelPlayer)
                 .forEach(duelPlayerList::add);
-        return new DuelTeam(new DuelPlayer(team.getLeader().getUniqueId(), false), duelPlayerList);
+
+        Player player = team.getLeader().getPlayer();
+        return new DuelTeam(createDuelPlayer(player), duelPlayerList);
+    }
+
+    private static DuelPlayer createDuelPlayer(Player player) {
+        return new DuelPlayer(player.getUniqueId(), false,
+                player.getInventory().getContents(),
+                player.getInventory().getHelmet(),
+                player.getInventory().getChestplate(),
+                player.getInventory().getLeggings(),
+                player.getInventory().getBoots());
     }
 
     public static DuelTeam getDuelTeamByPlayer(Player player) {
@@ -38,11 +51,9 @@ public class DuelsAPI {
 
     public static EnumMap<DuelSetting, Boolean> getDefaultSettings() {
         EnumMap<DuelSetting, Boolean> settings = Maps.newEnumMap(DuelSetting.class);
-        settings.put(DuelSetting.RISK_INVENTORY, false);
-        settings.put(DuelSetting.ENDER_PEARLS, true);
-        settings.put(DuelSetting.GOLDEN_APPLES, true);
-        settings.put(DuelSetting.DEATH_CERTIFICATES, true);
-        settings.put(DuelSetting.POTIONS, true);
+        for(DuelSetting value : DuelSetting.values()) {
+            settings.put(value, false);
+        }
         return settings;
     }
 
@@ -66,4 +77,16 @@ public class DuelsAPI {
                         duelPlayersAsDuelPlayer.setDead(true);}}}
         }
     }
+
+    public static void eliminate(Player player) {
+        player.getInventory().clear();
+        player.getInventory().setHelmet(null);
+        player.getInventory().setChestplate(null);
+        player.getInventory().setLeggings(null);
+        player.getInventory().setBoots(null);
+        player.teleport(Bukkit.getWorld("world").getSpawnLocation());
+        SoundUtils.tryPlayErrorSound(player);
+        setPlayerDeadInDuel(player);
+    }
+
 }

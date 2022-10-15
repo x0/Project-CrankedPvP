@@ -86,11 +86,13 @@ public class DuelSettingsUI {
 
     private ItemStack buildSetting(DuelSetting duelSetting) {
         List<String> lore = new ArrayList<>();
+        boolean enabled = this.currentSettings.get(duelSetting);
         for(String line : duelSetting.getDisplayLore()) {
-            if(line.contains("{enabled}")) line = line.replace("{enabled}", getEnabled(this.currentSettings.get(duelSetting)));
+            if(line.contains("{enabled}")) line = line.replace("{enabled}", getEnabled(enabled));
             lore.add(line);
         }
         ItemBuilder itemBuilder = new ItemBuilder(duelSetting.getDisplayMaterial(), duelSetting.getDisplayName(), lore);
+        if(enabled) itemBuilder.setGlowing();
         return itemBuilder.colorize().build();
     }
 }

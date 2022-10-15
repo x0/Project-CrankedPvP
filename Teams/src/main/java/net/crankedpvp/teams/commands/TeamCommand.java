@@ -78,7 +78,7 @@ public class TeamCommand extends CommandBase {
             return;
         }
 
-        this.teamManager.getTeams().remove(sender);
+        this.teamManager.getTeams().remove(TeamsAPI.getTeamFromPlayer(sender));
         sender.sendMessage(CC.translate("&aYour team has been successfully disbanded"));
         sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
     }
@@ -89,7 +89,7 @@ public class TeamCommand extends CommandBase {
         Player sender = (Player) commandSender;
 
         if(!this.teamManager.hasTeam(sender)) {
-            this.teamManager.getTeams().put(sender, new Team(sender, new ArrayList<>()));
+            this.teamManager.getTeams().add(new Team(sender, new ArrayList<>()));
             sender.sendMessage(CC.translate("&eYour team has been created"));
             sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
         }

@@ -6,7 +6,6 @@ import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 public class TeamsAPI {
 
@@ -16,7 +15,7 @@ public class TeamsAPI {
         return teamManager.isTeamLeader(player);
     }
 
-    public static Map<Player, Team> getTeams() {
+    public static List<Team> getTeams() {
         return teamManager.getTeams();
     }
 
@@ -62,7 +61,7 @@ public class TeamsAPI {
 
     public static Team createTeam(Player player) {
         Team team = new Team(player, new ArrayList<>());
-        teamManager.getTeams().put(player, team);
+        teamManager.getTeams().add(team);
         return team;
     }
 

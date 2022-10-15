@@ -23,4 +23,10 @@ public class Teams extends JavaPlugin {
         commandManager.register(new TeamCommand(this));
     }
 
+
+    @Override
+    public void onDisable() {
+        this.teamManager.getTeams().clear();
+        instance = null;
+    }
 }

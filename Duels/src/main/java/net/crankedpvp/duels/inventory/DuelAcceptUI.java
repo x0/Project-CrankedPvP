@@ -37,7 +37,7 @@ public class DuelAcceptUI {
         this.acceptUI = new Gui(GuiType.HOPPER, "Duel Accept");
         this.acceptUI.setDefaultClickAction(event -> event.setCancelled(true));
         this.acceptUI.setCloseGuiAction(inventoryCloseEvent -> {
-            if(!forceClose) return;
+            if(forceClose) return;
             DuelManager duelManager = DuelsPlugin.getInstance().getDuelManager();
             duelMatch.getTeamOne().getDuelPlayersAsPlayers().forEach(player -> {
                 player.sendMessage(CC.translate("&c&l(!) &c" + duelMatch.getTeamTwo().getDuelTeamLeader().getName() + "'s team has declined the duel"));
@@ -61,6 +61,7 @@ public class DuelAcceptUI {
             SoundUtils.tryPlaySuccessfulSound(event.getWhoClicked());
             duelMatch.setActive(true);
             event.getWhoClicked().sendMessage(CC.translate("&a&l(!) &aAccepted duel against " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s team"));
+            duelMatch.getTeamOne().getDuelTeamLeader().sendMessage(CC.translate("&a&l(!) &eThe player &6" + duelMatch.getReceivingTeam().getDuelTeamLeader() + " &ehas accepted your teams duel request"));
 
             for(Player teamOnePlayer : duelMatch.getTeamOne().getDuelPlayersAsPlayers()) {
                 equipPlayer(teamOnePlayer);
