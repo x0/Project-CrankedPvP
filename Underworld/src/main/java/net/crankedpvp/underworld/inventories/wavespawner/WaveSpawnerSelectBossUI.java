@@ -35,7 +35,7 @@ public class WaveSpawnerSelectBossUI {
         this.waveSpawnerBossInventory.getFiller().fillBorder(new GuiItem(WaveSpawnerUtils.createFillerItem()));
 
         for (Boss boss : BossRegister.getInstance().getRegisteredBosses().values()) {
-            if (!(boss instanceof UnderworldBoss)) break;
+            if (!(boss instanceof UnderworldBoss)) continue;
             ItemBuilder itemBuilder = new ItemBuilder(boss.getSpawnEgg());
             boolean selected = this.containsBoss(boss);
 
