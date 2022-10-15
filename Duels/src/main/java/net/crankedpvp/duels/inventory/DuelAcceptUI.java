@@ -7,15 +7,16 @@ import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.duels.DuelsAPI;
 import net.crankedpvp.duels.DuelsPlugin;
 import net.crankedpvp.duels.struct.DuelManager;
 import net.crankedpvp.duels.struct.DuelMatch;
+import net.crankedpvp.duels.struct.DuelPlayer;
 import net.crankedpvp.duels.struct.DuelSetting;
 import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -61,20 +62,33 @@ public class DuelAcceptUI {
             SoundUtils.tryPlaySuccessfulSound(event.getWhoClicked());
             duelMatch.setActive(true);
             event.getWhoClicked().sendMessage(CC.translate("&a&l(!) &aAccepted duel against " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s team"));
-            duelMatch.getTeamOne().getDuelTeamLeader().sendMessage(CC.translate("&a&l(!) &eThe player &6" + duelMatch.getReceivingTeam().getDuelTeamLeader() + " &ehas accepted your teams duel request"));
+            duelMatch.getTeamOne().getDuelTeamLeader().sendMessage(CC.translate("&a&l(!) &aThe player &6" + duelMatch.getReceivingTeam().getDuelTeamLeader().getName() + " &ahas accepted your teams duel request"));
 
             for(Player teamOnePlayer : duelMatch.getTeamOne().getDuelPlayersAsPlayers()) {
-                equipPlayer(teamOnePlayer);
+                resetInventory(teamOnePlayer);
+                //equipPlayer(teamOnePlayer);
                 teamOnePlayer.teleport(new Location(Bukkit.getWorld("world"), 1000, 67, 1000));
             }
 
             for(Player teamTwoPlayer : duelMatch.getTeamTwo().getDuelPlayersAsPlayers()) {
-                equipPlayer(teamTwoPlayer);
+                resetInventory(teamTwoPlayer);
+                //equipPlayer(teamTwoPlayer);
                 teamTwoPlayer.teleport(new Location(Bukkit.getWorld("world"), 1020, 67, 1000));
             }
         }));
     }
 
+    private void resetInventory(Player player) {
+        DuelPlayer duelPlayer = DuelsAPI.getDuelPlayerByPlayer(player);
+        assert duelPlayer != null;
+        duelPlayer.setInitialInventory(player.getInventory().getContents());
+        duelPlayer.setHelmet(player.getInventory().getHelmet());
+        duelPlayer.setChestplate(player.getInventory().getChestplate());
+        duelPlayer.setLeggings(player.getInventory().getLeggings());
+        duelPlayer.setBoots(player.getInventory().getBoots());
+    }
+
+    /*
     private void equipPlayer(Player player) {
         player.getInventory().clear();
         player.getInventory().setHelmet(new ItemBuilder(Material.DIAMOND_HELMET, "&b&lDuel Armor").addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).colorize().build());
@@ -84,6 +98,8 @@ public class DuelAcceptUI {
         player.getInventory().setHeldItemSlot(0);
         player.getInventory().setItemInHand(new ItemBuilder(Material.DIAMOND_SWORD, "&b&lDuel Weapon").addEnchantment(Enchantment.DAMAGE_ALL, 5).colorize().build());
     }
+
+     */
 
     private ItemStack createConfirmButton() {
         ItemBuilder itemBuilder = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, DyeColor.LIME.getWoolData());

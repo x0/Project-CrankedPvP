@@ -6,6 +6,7 @@ import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @AllArgsConstructor
@@ -30,6 +31,10 @@ public class DuelTeam {
 
     public List<Player> getDuelPlayersAsPlayers() {
         return getDuelPlayersAsDuelPlayers().stream().map(duelPlayer -> Bukkit.getPlayer(duelPlayer.getPlayerUUID())).collect(Collectors.toList());
+    }
+
+    public List<UUID> getDuelPlayersAsPlayerUUIDs() {
+        return getDuelPlayersAsDuelPlayers().stream().map(DuelPlayer::getPlayerUUID).collect(Collectors.toList());
     }
 
     public int getRemainingPlayersAmount() {

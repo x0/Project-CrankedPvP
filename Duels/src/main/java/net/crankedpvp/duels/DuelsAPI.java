@@ -6,11 +6,12 @@ import net.crankedpvp.duels.struct.*;
 import net.crankedpvp.teams.TeamsAPI;
 import net.crankedpvp.teams.struct.Team;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
-import java.util.ArrayList;
-import java.util.EnumMap;
-import java.util.List;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class DuelsAPI {
 
@@ -45,6 +46,19 @@ public class DuelsAPI {
         return createDuelTeamFromPlayer(player);
     }
 
+    public static DuelPlayer getDuelPlayerByPlayer(Player player) {
+        for(DuelMatch duelMatch : duelManager.getDuelMatches()) {
+            for(DuelPlayer duelPlayer : duelMatch.getTeamTwo().getDuelPlayersAsDuelPlayers()) {
+                if(duelPlayer.getPlayerUUID().equals(player.getUniqueId())) return duelPlayer;
+            }
+            for(DuelPlayer duelPlayer : duelMatch.getTeamOne().getDuelPlayersAsDuelPlayers()) {
+                if(duelPlayer.getPlayerUUID().equals(player.getUniqueId())) return duelPlayer;
+            }
+        }
+        System.out.println("not a player?");
+        return null;
+    }
+
     public static DuelMatch getDuelMatchByPlayer(Player player) {
         return duelManager.getDuelMatchFromTeam(getDuelTeamByPlayer(player));
     }
@@ -52,7 +66,7 @@ public class DuelsAPI {
     public static EnumMap<DuelSetting, Boolean> getDefaultSettings() {
         EnumMap<DuelSetting, Boolean> settings = Maps.newEnumMap(DuelSetting.class);
         for(DuelSetting value : DuelSetting.values()) {
-            settings.put(value, false);
+            settings.put(value, value.isDefaultSetting());
         }
         return settings;
     }
@@ -87,6 +101,27 @@ public class DuelsAPI {
         player.teleport(Bukkit.getWorld("world").getSpawnLocation());
         SoundUtils.tryPlayErrorSound(player);
         setPlayerDeadInDuel(player);
+    }
+
+    public static List<ItemStack> getItemsFromTeam(DuelTeam duelTeam) {
+        List<ItemStack> itemStacks = new ArrayList<>();
+        duelTeam.getDuelPlayersAsDuelPlayers().forEach(duelPlayer -> {
+            itemStacks.addAll(Arrays.asList(duelPlayer.getInitialInventory()));
+            itemStacks.add(duelPlayer.getHelmet());
+            itemStacks.add(duelPlayer.getChestplate());
+            itemStacks.add(duelPlayer.getLeggings());
+            itemStacks.add(duelPlayer.getBoots());
+        });
+        return itemStacks.stream().filter(Objects::nonNull).filter(itemStack -> itemStack.getType() != Material.AIR).collect(Collectors.toList());
+    }
+
+    public static List<ItemStack> getItemsFromPlayer(DuelPlayer duelPlayer) {
+        List<ItemStack> itemStacks = new ArrayList<>(Arrays.asList(duelPlayer.getInitialInventory()));
+        itemStacks.add(duelPlayer.getHelmet());
+        itemStacks.add(duelPlayer.getChestplate());
+        itemStacks.add(duelPlayer.getLeggings());
+        itemStacks.add(duelPlayer.getBoots());
+        return itemStacks.stream().filter(Objects::nonNull).filter(itemStack -> itemStack.getType() != Material.AIR).collect(Collectors.toList());
     }
 
 }

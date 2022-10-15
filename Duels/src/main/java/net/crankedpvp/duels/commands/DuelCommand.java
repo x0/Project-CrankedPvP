@@ -89,7 +89,7 @@ public class DuelCommand extends CommandBase {
         }
 
         DuelMatch duelMatch = this.plugin.getDuelManager().getDuelMatchFromTeam(duelReceiver);
-        sender.sendMessage("YOUR TEAM (" + duelMatch.getTeamTwo().getAmountOfPlayers() + ") vs " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s Team (" + duelMatch.getTeamOne().getAmountOfPlayers() + ")");
+        //sender.sendMessage("YOUR TEAM (" + duelMatch.getTeamTwo().getAmountOfPlayers() + ") vs " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s Team (" + duelMatch.getTeamOne().getAmountOfPlayers() + ")");
         DuelAcceptUI duelAcceptUI = new DuelAcceptUI(duelMatch);
         duelAcceptUI.getAcceptUI().open(duelReceiver.getDuelTeamLeader());
 

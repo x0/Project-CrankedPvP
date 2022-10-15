@@ -5,6 +5,7 @@ import org.bukkit.Material;
 public enum CollectType {
     REVIVE(Material.ENDER_CHEST),
     ITEMFLIP(Material.ENCHANTMENT_TABLE),
+    DUEL(Material.DIAMOND_SWORD),
 ;
 
     Material material;
