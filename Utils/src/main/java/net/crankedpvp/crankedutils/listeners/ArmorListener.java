@@ -221,9 +221,79 @@ public class ArmorListener implements Listener {
                         e.setCancelled(true);
                         player.updateInventory();
                     }
+                } else if (newArmorType.equals(ArmorType.HELMET) && !isAirOrNull(e.getPlayer().getInventory().getHelmet()) || newArmorType.equals(ArmorType.CHESTPLATE) && !isAirOrNull(e.getPlayer().getInventory().getChestplate()) || newArmorType.equals(ArmorType.LEGGINGS) && !isAirOrNull(e.getPlayer().getInventory().getLeggings()) || newArmorType.equals(ArmorType.BOOTS) && !isAirOrNull(e.getPlayer().getInventory().getBoots())) {
+                    ArmorEquipEvent armorEquipEvent = new ArmorEquipEvent(e.getPlayer(), ArmorEquipEvent.EquipMethod.HOTBAR_ARMOR_SWITCH, ArmorType.matchType(e.getItem()),getOldArmorPiece(player,e.getItem()) , e.getItem());
+
+                    if (player.hasMetadata("lastArmorSwap") && (long) MinecraftServer.currentTick - player.getMetadata("lastArmorSwap").get(0).asLong() <= 12L) {
+                        return;
+                    }
+                    Bukkit.getServer().getPluginManager().callEvent(armorEquipEvent);
+                    player.setMetadata("lastArmorSwap", new FixedMetadataValue(CrankedUtils.getInstance(), MinecraftServer.currentTick));
+                    this.equipArmor(player, e.getPlayer().getItemInHand());
+                    player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 10.0f, 0.95f);
+
+                    if (armorEquipEvent.isCancelled()) {
+                        e.setCancelled(true);
+                        player.updateInventory();
+                    }
                 }
+
             }
         }
+    }
+
+    public ItemStack getOldArmorPiece(Player p, ItemStack itemStack) {
+        ArmorType newArmorType = ArmorType.matchType(itemStack);
+
+        switch (newArmorType) {
+            case BOOTS:
+                return p.getInventory().getBoots();
+            case HELMET:
+                return p.getInventory().getHelmet();
+            case LEGGINGS:
+                return p.getInventory().getLeggings();
+            case CHESTPLATE:
+                return p.getInventory().getChestplate();
+        }
+        return null;
+    }
+
+    public void equipArmor(Player player, ItemStack is) {
+        if (is == null || is.getType() == Material.AIR) {
+            return;
+        }
+        String n = is.getType().toString().toLowerCase();
+        PlayerInventory inv = player.getInventory();
+        if (n.contains("helmet")) {
+            ItemStack old = inv.getHelmet();
+            inv.setHelmet(is);
+            player.setItemInHand(null);
+            if (old != null && old.getType() != Material.AIR) {
+                inv.setItemInHand(old);
+            }
+        } else if (n.contains("chestplate")) {
+            ItemStack old = inv.getChestplate();
+            inv.setChestplate(is);
+            player.setItemInHand(null);
+            if (old != null && old.getType() != Material.AIR) {
+                inv.setItemInHand(old);
+            }
+        } else if (n.contains("leggings")) {
+            ItemStack old = inv.getLeggings();
+            inv.setLeggings(is);
+            player.setItemInHand(null);
+            if (old != null && old.getType() != Material.AIR) {
+                inv.setItemInHand(old);
+            }
+        } else if (n.contains("boots")) {
+            ItemStack old = inv.getBoots();
+            inv.setBoots(is);
+            player.setItemInHand(null);
+            if (old != null && old.getType() != Material.AIR) {
+                inv.setItemInHand(old);
+            }
+        }
+        player.updateInventory();
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
