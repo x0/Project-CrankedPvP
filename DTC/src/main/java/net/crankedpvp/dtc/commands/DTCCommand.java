@@ -5,15 +5,10 @@ import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.dtc.DTCPlugin;
-import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.ThreadLocalRandom;
 
 
 @Command("destroythecore")
@@ -65,37 +60,18 @@ public class DTCCommand extends CommandBase {
     @Alias({"forcestart", "begin"})
     @Permission("cranked.admin")
     public void startCommand(final CommandSender commandSender) {
-        final List<Location> locationList = new ArrayList<>(this.plugin.getDtcManager().getLocationList());
-        final Location location = locationList.get(ThreadLocalRandom.current().nextInt(locationList.size()));
-
-        if(location.getBlock().getType() == Material.AIR) {
-
-            this.plugin.getDtcManager().setCurrentLocation(location);
-            commandSender.sendMessage(CC.translate("&a&l(!) &aSuccessfully started a DTC event at: " + LocationUtils.locationToFancy(location)));
-            SoundUtils.tryPlaySuccessfulSound(commandSender);
-
-            this.plugin.getDtcManager().setActive(true);
-            this.plugin.getDtcManager().setCurrentLocation(location);
-            this.plugin.getDtcManager().setHealth(10);
-            location.getBlock().setType(Material.BEACON);
-
-        } else {
-            System.out.println("[-] DTC Event force ended due to dtc block obstruction");
-        }
+        commandSender.sendMessage(CC.translate("&a&l(!) &aSuccessfully started a DTC event at: " + LocationUtils.locationToFancy(this.plugin.getDtcManager().startEvent())));
+        SoundUtils.tryPlaySuccessfulSound(commandSender);
     }
 
     @SubCommand("end")
     @Alias("forceend")
     @Permission("cranked.admin")
     public void endCommand(final CommandSender commandSender) {
-        if(this.plugin.getDtcManager().getCurrentLocation() == null) return;
-        this.plugin.getDtcManager().setActive(false);
-        this.plugin.getDtcManager().setHealth(0);
-        this.plugin.getDtcManager().setCurrentLocation(null);
-        this.plugin.getDtcManager().getCooldownToHit().clear();
-
+        this.plugin.getDtcManager().endEvent();
         commandSender.sendMessage(CC.translate("&a&l(!) &aSuccessfully ended the current DTC event"));
         SoundUtils.tryPlaySuccessfulSound(commandSender);
     }
+
 
 }

@@ -1,16 +1,25 @@
 package net.crankedpvp.dtc.listeners;
 
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.LocationUtils;
 import net.crankedpvp.dtc.DTCPlugin;
 import net.crankedpvp.dtc.struct.DTCManager;
+import net.crankedpvp.loottable.LootTableAPI;
+import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEvent;
 
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class DestroyCoreListener implements Listener {
+
+    private int taskID;
 
     private final DTCPlugin plugin;
     private final DTCManager manager;
@@ -21,31 +30,71 @@ public class DestroyCoreListener implements Listener {
 
     @EventHandler
     public void destroyCore(PlayerInteractEvent event) {
+        if(event.getPlayer() == null) return;
+        if(event.getClickedBlock() == null) return;
         final Location location = event.getClickedBlock().getLocation();
+        if(this.manager.getCurrentLocation() == null) return;
         if(!locationEquals(location, this.manager.getCurrentLocation())) return;
+        event.setCancelled(true);
         Player player = event.getPlayer();
         if(this.manager.getCooldownToHit().contains(player)) return;
         this.manager.getCooldownToHit().add(player);
-        System.out.println("4");
         this.manager.setHealth(this.manager.getHealth() - 1);
-        player.sendMessage(CC.translate("&6&lDTC &8➥ &eYou are destroying the core &8- &cHealth&8: " + getHealth(this.manager.getHealth())));
+        player.playSound(player.getLocation(), Sound.GLASS, 2.0F, 2.0F);
+
         if(this.manager.getHealth() <= 0) {
-            Bukkit.broadcastMessage("CORE BROKEN BY " + player.getName());
-            this.manager.getCooldownToHit().clear();
-            this.manager.setActive(false);
-            this.manager.setHealth(0);
-            this.manager.setCurrentLocation(null);
+            this.manager.endEvent();
+            int max = ThreadLocalRandom.current().nextInt(3, 7);
+            this.handleRewards(location, max);
+            /*
+            Bukkit.getOnlinePlayers().stream().filter(player -> playerHasDTCNotificationsOn).collect(Collectors.toList()).forEach(
+                    loopPlayer -> {
+                        loopPlayer.sendMessage(CC.translate(" &e&l✧&6&l✧&e&l✧ &6&lDestroy The Core &e&l✧&6&l✧&e&l✧ "));
+                        loopPlayer.sendMessage(CC.translate(" &e&lCore Location: &6" + LocationUtils.locationToFancySav(location)));
+                        loopPlayer.sendMessage(CC.translate(" &e&lCore Breaker: &6" + player.getDisplayName()));
+                        loopPlayer.sendMessage(CC.translate(" &e&lCore Rewards: &6" + max + " Items"));
+                    }
+            );
+             */
+            Bukkit.broadcastMessage("");
+            Bukkit.broadcastMessage(CC.translate(" &e&l✧&6&l✧&e&l✧ &6&lDestroy The Core &e&l✧&6&l✧&e&l✧ "));
+            Bukkit.broadcastMessage(CC.translate(" &e&lCore Location: &6" + LocationUtils.locationToFancySav(location)));
+            Bukkit.broadcastMessage(CC.translate(" &e&lCore Breaker: &6" + player.getDisplayName()));
+            Bukkit.broadcastMessage(CC.translate(" &e&lCore Rewards: &6" + max + " Items"));
+            Bukkit.broadcastMessage("");
         }
 
+        player.sendMessage(CC.translate("&6&lDTC &8➥ &eYou are destroying the core &8- &cHealth&8: " + getHealth(this.manager.getHealth())));
         this.plugin.getServer().getScheduler().runTaskLater(this.plugin, () -> {
             this.manager.getCooldownToHit().remove(player);
-        }, 40L);
+        }, 20L);
+    }
 
+    private void handleRewards(Location location, int max) {
+        AtomicInteger test = new AtomicInteger(0);
+        this.taskID = this.plugin.getServer().getScheduler().scheduleAsyncRepeatingTask(this.plugin, () -> {
+            test.addAndGet(1);
+            if(test.get() <= max-1) {
+                location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.MYTHIC_KEY));
+                this.plugin.getServer().getScheduler().cancelTask(this.taskID);
+                return;
+            }
+            location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.LEGENDARY_KEY));
+        }, 5L, 30L);
+    }
 
+    private Location getUppedLocation(Location location) {
+        location.setY(location.getY() + 1.5);
+        return location;
     }
 
     private String getHealth(int health) {
-        return health > 7 ? ("&a" + health + "HP") : health > 4 ? ("&6" + health + "HP") : ("&c" + health + "HP");
+        return
+                health > 55 ? ("&a" + health + "HP") :
+                health > 40 ? ("&e" + health + "HP") :
+                health > 25 ? ("&6" + health + "HP") :
+                health > 9 ? ("&c" + health + "HP") :
+                ("&4" + health + "HP");
     }
 
     private boolean locationEquals(Location location1, Location location2) {

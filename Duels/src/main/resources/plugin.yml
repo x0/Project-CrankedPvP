@@ -7,4 +7,6 @@ depend:
   - CrankedUtils
   - CrankedCollect
   - StorageUtil
+  - CrankedPets
+  - CrankedEnchants
 

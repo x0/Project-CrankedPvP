@@ -19,6 +19,7 @@ public class PlayerDisconnectListener implements Listener {
         if(event.getPlayer() == null) return;
         Player player = event.getPlayer();
         if(!DuelsAPI.isPlayerInDuel(player)) return;
+        DuelsAPI.getDuelPlayerByPlayer(player).setDead(true);
         DuelsAPI.getDuelTeamByPlayer(player).getDuelPlayerFromPlayer(player).setDead(true);
     }
 }

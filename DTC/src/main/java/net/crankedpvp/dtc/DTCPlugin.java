@@ -41,6 +41,7 @@ public class DTCPlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         saveLocationsToConfig();
+        this.dtcManager.removeAllCores();
     }
 
     private void registerListeners(PluginManager pluginManager) {

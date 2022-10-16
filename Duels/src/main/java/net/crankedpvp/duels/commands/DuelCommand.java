@@ -54,8 +54,6 @@ public class DuelCommand extends CommandBase {
         DuelTeam receiverDuelTeam = DuelsAPI.getDuelTeamByPlayer(toDuel);
         if(senderDuelTeam.getAmountOfPlayers() != receiverDuelTeam.getAmountOfPlayers()) {
             sender.sendMessage(CC.translate("&c&l(!) &cYour team &7(" + senderDuelTeam.getAmountOfPlayers() + " players) &cdoes not have equal players to this team"));
-            System.out.println("SENDER TEAM SIZE: " + senderDuelTeam.getAmountOfPlayers());
-            System.out.println("RECEIVER TEAM SIZE: " + receiverDuelTeam.getAmountOfPlayers());
             return;
         }
 

@@ -13,6 +13,7 @@ import net.crankedpvp.duels.struct.DuelManager;
 import net.crankedpvp.duels.struct.DuelMatch;
 import net.crankedpvp.duels.struct.DuelPlayer;
 import net.crankedpvp.duels.struct.DuelSetting;
+import net.crankedpvp.duels.utils.InventorySettings;
 import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Location;
@@ -68,24 +69,27 @@ public class DuelAcceptUI {
                 resetInventory(teamOnePlayer);
                 //equipPlayer(teamOnePlayer);
                 teamOnePlayer.teleport(new Location(Bukkit.getWorld("world"), 1000, 67, 1000));
+                InventorySettings.applyInventorySettings(teamOnePlayer, this.currentSettings);
             }
 
             for(Player teamTwoPlayer : duelMatch.getTeamTwo().getDuelPlayersAsPlayers()) {
                 resetInventory(teamTwoPlayer);
                 //equipPlayer(teamTwoPlayer);
                 teamTwoPlayer.teleport(new Location(Bukkit.getWorld("world"), 1020, 67, 1000));
+                InventorySettings.applyInventorySettings(teamTwoPlayer, this.currentSettings);
             }
         }));
     }
 
+
     private void resetInventory(Player player) {
         DuelPlayer duelPlayer = DuelsAPI.getDuelPlayerByPlayer(player);
         assert duelPlayer != null;
-        duelPlayer.setInitialInventory(player.getInventory().getContents());
-        duelPlayer.setHelmet(player.getInventory().getHelmet());
-        duelPlayer.setChestplate(player.getInventory().getChestplate());
-        duelPlayer.setLeggings(player.getInventory().getLeggings());
-        duelPlayer.setBoots(player.getInventory().getBoots());
+        duelPlayer.setInitialInventory(player.getInventory().getContents().clone());
+        duelPlayer.setHelmet(player.getInventory().getHelmet().clone());
+        duelPlayer.setChestplate(player.getInventory().getChestplate().clone());
+        duelPlayer.setLeggings(player.getInventory().getLeggings().clone());
+        duelPlayer.setBoots(player.getInventory().getBoots().clone());
     }
 
     /*

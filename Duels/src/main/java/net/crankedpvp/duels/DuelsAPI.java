@@ -30,7 +30,7 @@ public class DuelsAPI {
     }
 
     private static DuelPlayer createDuelPlayer(Player player) {
-        return new DuelPlayer(player.getUniqueId(), false,
+        return new DuelPlayer(player.getUniqueId(),
                 player.getInventory().getContents(),
                 player.getInventory().getHelmet(),
                 player.getInventory().getChestplate(),
