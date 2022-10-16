@@ -98,6 +98,7 @@ public class EnvoyManager {
     }
 
     public void startEnvoyEvent() {
+        if(this.isActive()) return;
         this.plugin.getEnvoyManager().setActive(true);
         this.handleCrateSpawning();
         this.plugin.getServer().getOnlinePlayers()

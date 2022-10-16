@@ -4,6 +4,7 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
 import net.crankedpvp.dtc.commands.DTCCommand;
+import net.crankedpvp.dtc.listeners.DTCSummonerListener;
 import net.crankedpvp.dtc.listeners.DestroyCoreListener;
 import net.crankedpvp.dtc.listeners.PlaceLocationSetter;
 import net.crankedpvp.dtc.struct.DTCManager;
@@ -46,6 +47,7 @@ public class DTCPlugin extends JavaPlugin {
 
     private void registerListeners(PluginManager pluginManager) {
         pluginManager.registerEvents(new PlaceLocationSetter(this), this);
+        pluginManager.registerEvents(new DTCSummonerListener(this), this);
         pluginManager.registerEvents(new DestroyCoreListener(this), this);
     }
 

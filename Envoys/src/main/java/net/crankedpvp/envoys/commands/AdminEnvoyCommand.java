@@ -1,12 +1,10 @@
 package net.crankedpvp.envoys.commands;
 
-import me.mattstudios.mf.annotations.Command;
-import me.mattstudios.mf.annotations.Default;
-import me.mattstudios.mf.annotations.Permission;
-import me.mattstudios.mf.annotations.SubCommand;
+import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CustomItemUtils;
+import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.envoys.EnvoyPlugin;
@@ -45,6 +43,20 @@ public class AdminEnvoyCommand extends CommandBase {
                 "&7location to a envoy location");
         player.getInventory().addItem(CustomItemUtils.setCrankedCustomItem(itemBuilder.colorize().build(), "envoySetupChest"));
         player.sendMessage(CC.translate("&aYou have been given a crate to edit crate locations"));
+    }
+
+    @SubCommand("summoner")
+    @Permission("cranked.admin")
+    public void summonerCommand(final CommandSender commandSender, @Optional @Completion("#players") Player player) {
+        if(player == null) player = (Player)commandSender;
+        ItemBuilder itemBuilder = new ItemBuilder(Material.TORCH, "&f&ki&r&e✦&f&ki&r &6&lEnvoy Summoner &f&ki&e✦&f&ki&r",
+                "&7Right-Click this summoner to",
+                "&7forcefully begin a envoy event",
+                "",
+                "&7The event will not start if",
+                "&7another envoy event is ongoing");
+        itemBuilder.setGlowing();
+        PlayerUtils.giveOrDropProtectedItem(player, CustomItemUtils.setCrankedCustomItem(itemBuilder.colorize().build(), "envoySummoner"), 15);
     }
 
     @SubCommand("forcestart")
@@ -87,5 +99,6 @@ public class AdminEnvoyCommand extends CommandBase {
         commandSender.sendMessage("/aenvoy forceend");
         commandSender.sendMessage("/aenvoy forcestart");
         commandSender.sendMessage("/aenvoy setup");
+        commandSender.sendMessage("/aenvoy summoner");
     }
 }

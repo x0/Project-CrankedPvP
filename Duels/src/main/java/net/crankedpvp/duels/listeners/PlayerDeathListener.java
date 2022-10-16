@@ -28,7 +28,7 @@ import java.util.stream.Collectors;
 
 public class PlayerDeathListener implements Listener {
 
-    private DecimalFormat decimalFormat = new DecimalFormat("##.00");
+    private final DecimalFormat decimalFormat = new DecimalFormat("##.00");
 
     private final DuelsPlugin plugin;
     public PlayerDeathListener(DuelsPlugin plugin) {

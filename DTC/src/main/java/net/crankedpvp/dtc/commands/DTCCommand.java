@@ -74,4 +74,18 @@ public class DTCCommand extends CommandBase {
     }
 
 
+    @SubCommand("summoner")
+    @Permission("cranked.admin")
+    public void summonerCommand(final CommandSender commandSender, @Optional @Completion("#players") Player player) {
+        if(player == null) player = (Player)commandSender;
+        ItemBuilder itemBuilder = new ItemBuilder(Material.TORCH, "&f&ki&r&e✦&f&ki&r &6&lCore Summoner &f&ki&e✦&f&ki&r",
+                "&7Right-Click this summoner to",
+                "&7forcefully begin a dtc event",
+                "",
+                "&7The event will not start if",
+                "&7another dtc event is ongoing");
+        itemBuilder.setGlowing();
+        PlayerUtils.giveOrDropProtectedItem(player, CustomItemUtils.setCrankedCustomItem(itemBuilder.colorize().build(), "dtcSummoner"), 15);
+    }
+
 }

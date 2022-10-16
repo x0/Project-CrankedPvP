@@ -6,6 +6,7 @@ import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerD
 import net.crankedpvp.envoys.commands.AdminEnvoyCommand;
 import net.crankedpvp.envoys.commands.EnvoyCommand;
 import net.crankedpvp.envoys.listeners.AddCrateLocationListener;
+import net.crankedpvp.envoys.listeners.EnvoySummonerListener;
 import net.crankedpvp.envoys.listeners.OpenEnvoyCrateListener;
 import net.crankedpvp.envoys.struct.EnvoyManager;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -40,6 +41,7 @@ public class EnvoyPlugin extends JavaPlugin {
     private void registerListeners(PluginManager pluginManager) {
         pluginManager.registerEvents(new AddCrateLocationListener(this), this);
         pluginManager.registerEvents(new OpenEnvoyCrateListener(this), this);
+        pluginManager.registerEvents(new EnvoySummonerListener(this), this);
     }
 
 

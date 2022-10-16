@@ -40,6 +40,7 @@ public class DTCManager {
     private List<Player> cooldownToHit;
 
     public Location startEvent() {
+        if(this.isActive()) return null;
 
         final List<Location> locationList = new ArrayList<>(this.plugin.getDtcManager().getLocationList());
         final Location location = locationList.get(ThreadLocalRandom.current().nextInt(locationList.size()));
