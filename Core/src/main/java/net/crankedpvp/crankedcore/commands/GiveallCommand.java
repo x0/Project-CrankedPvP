@@ -37,7 +37,7 @@ public class GiveallCommand extends CommandBase {
         }
 
         final ItemStack itemToGive = player.getItemInHand();
-        final Map<String, Integer> ipMap = new HashMap<String, Integer>();
+        final Map<String, Integer> ipMap = new HashMap<>();
         int given = 0;
         String displayName = itemToGive.hasItemMeta() ? itemToGive.getItemMeta().getDisplayName() : null;
         if (displayName == null) {

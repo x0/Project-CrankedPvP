@@ -5,6 +5,7 @@ import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.MiscUtils;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.duels.DuelsAPI;
@@ -21,9 +22,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.ArrayList;
-import java.util.EnumMap;
-import java.util.List;
+import java.util.*;
 
 public class DuelAcceptUI {
 
@@ -85,11 +84,15 @@ public class DuelAcceptUI {
     private void resetInventory(Player player) {
         DuelPlayer duelPlayer = DuelsAPI.getDuelPlayerByPlayer(player);
         assert duelPlayer != null;
-        duelPlayer.setInitialInventory(player.getInventory().getContents().clone());
-        duelPlayer.setHelmet(player.getInventory().getHelmet().clone());
-        duelPlayer.setChestplate(player.getInventory().getChestplate().clone());
-        duelPlayer.setLeggings(player.getInventory().getLeggings().clone());
-        duelPlayer.setBoots(player.getInventory().getBoots().clone());
+        ItemStack[] itemStacks = Arrays.stream(player.getInventory().getContents())
+                .filter(Objects::nonNull)
+                .map(ItemStack::clone)
+                .toArray(ItemStack[]::new);
+        duelPlayer.setInitialInventory(itemStacks);
+        duelPlayer.setHelmet(MiscUtils.defaultIfNull(player.getInventory().getHelmet(), new ItemStack(Material.AIR)).clone());
+        duelPlayer.setChestplate(MiscUtils.defaultIfNull(player.getInventory().getChestplate(), new ItemStack(Material.AIR)).clone());
+        duelPlayer.setLeggings(MiscUtils.defaultIfNull(player.getInventory().getLeggings(), new ItemStack(Material.AIR)).clone());
+        duelPlayer.setBoots(MiscUtils.defaultIfNull(player.getInventory().getBoots(), new ItemStack(Material.AIR)).clone());
     }
 
     /*
@@ -109,7 +112,7 @@ public class DuelAcceptUI {
         ItemBuilder itemBuilder = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, DyeColor.LIME.getWoolData());
         itemBuilder.setName("&a&lAccept Duel");
         List<String> lore = new ArrayList<>();
-        this.currentSettings.forEach((key, value) -> lore.add("&6&l* &e" + key.getSettingName() + ": " + getEnabled(value)));
+        this.currentSettings.forEach((key, value) -> lore.add("&4&l* &c" + key.getSettingName() + ": " + getEnabled(value)));
         itemBuilder.setLore(lore);
         return itemBuilder.colorize().build();
     }

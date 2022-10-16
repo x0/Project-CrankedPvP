@@ -17,6 +17,7 @@ public class Voucher {
     private final List<String> displayLore;
     private final List<String> executeCommands;
     private final List<String> blockedPermissions;
+    private final List<String> messages;
 
     public ItemStack createVoucherItem(int amount) {
         ItemBuilder itemBuilder = new ItemBuilder(material, amount, (short)0, displayName).setLore(getDisplayLore());

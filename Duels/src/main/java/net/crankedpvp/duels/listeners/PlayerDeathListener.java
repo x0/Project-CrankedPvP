@@ -4,6 +4,7 @@ import net.crankedpvp.collect.CollectPlugin;
 import net.crankedpvp.collect.struct.CollectCategory;
 import net.crankedpvp.collect.struct.CollectType;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.duels.DuelsAPI;
 import net.crankedpvp.duels.DuelsPlugin;
@@ -12,6 +13,7 @@ import net.crankedpvp.duels.struct.DuelPlayer;
 import net.crankedpvp.duels.struct.DuelSetting;
 import net.crankedpvp.duels.struct.DuelTeam;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -22,6 +24,7 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class PlayerDeathListener implements Listener {
 
@@ -92,35 +95,53 @@ public class PlayerDeathListener implements Listener {
         players.addAll(winners.getDuelPlayersAsPlayers());
         players.addAll(losers.getDuelPlayersAsPlayers());
 
+        Bukkit.broadcastMessage(CC.translate("&4" + winners.getDuelTeamLeader().getName() + "'s &cTeam has beaten &4" + losers.getDuelTeamLeader().getName() + "'s &cteam in a duel"));
+
         players.forEach(player -> {
-            player.sendMessage(CC.translate("&6" + winners.getDuelTeamLeader().getName() + "'s &eTeam has beaten &6" + losers.getDuelTeamLeader().getName() + "'s &eteam in a duel"));
-            player.sendMessage(CC.translate("&6&lWinning Team"));
             double overAllDmgWinners = 0;
             double overAllDmgLosers = 0;
             int overAllHitsWinners = 0;
             int overAllHitsLosers = 0;
+            player.sendMessage(CC.translate("&4&lWinning Team &8➥ &c" + winners.getDuelPlayersAsPlayers().stream().map(HumanEntity::getName).collect(Collectors.joining(", "))));
             for(DuelPlayer duelPlayer : winners.getDuelPlayersAsDuelPlayers()) {
                 overAllDmgWinners += duelPlayer.getDamageSent();
                 overAllHitsWinners += duelPlayer.getHitsSent();
-                player.sendMessage(CC.translate("&6&l* " + Bukkit.getPlayer(duelPlayer.getPlayerUUID()).getName()));
-                player.sendMessage(CC.translate("&eOutgoing Hits: &6" + this.decimalFormat.format(duelPlayer.getHitsSent())));
-                player.sendMessage(CC.translate("&eOutgoing Damage: &6" + this.decimalFormat.format(duelPlayer.getDamageSent())));
-                player.sendMessage(CC.translate("&eAverage Damage / Hit: &6" + this.decimalFormat.format(duelPlayer.getAverageDamage())));
             }
-            if(winners.getAmountOfPlayers() > 1) player.sendMessage(CC.translate("&eTeam Overall Damage: " + this.decimalFormat.format(overAllDmgWinners)));
-            if(winners.getAmountOfPlayers() > 1) player.sendMessage(CC.translate("&eTeam Overall Hits: " + this.decimalFormat.format(overAllHitsWinners)));
+            player.sendMessage(CC.translate("&cOutgoing Hits: &f" + this.decimalFormat.format(overAllHitsWinners)));
+            player.sendMessage(CC.translate("&cOutgoing Damage: &f" + this.decimalFormat.format(overAllDmgWinners)));
             player.sendMessage("");
-            player.sendMessage(CC.translate("&6&lLosing Team"));
+            player.sendMessage(CC.translate("&4&lLosing Team &8➥ &c" + losers.getDuelPlayersAsPlayers().stream().map(HumanEntity::getName).collect(Collectors.joining(", "))));
             for(DuelPlayer duelPlayer : losers.getDuelPlayersAsDuelPlayers()) {
                 overAllDmgLosers += duelPlayer.getDamageSent();
                 overAllHitsLosers += duelPlayer.getHitsSent();
-                player.sendMessage(CC.translate("&6&l* " + Bukkit.getPlayer(duelPlayer.getPlayerUUID()).getName()));
-                player.sendMessage(CC.translate("&eOutgoing Hits: &6" + this.decimalFormat.format(duelPlayer.getHitsSent())));
-                player.sendMessage(CC.translate("&eOutgoing Damage: &6" + this.decimalFormat.format(duelPlayer.getDamageSent())));
-                player.sendMessage(CC.translate("&eAverage Damage / Hit: &6" + this.decimalFormat.format(duelPlayer.getAverageDamage())));
             }
-            if(losers.getAmountOfPlayers() > 1) player.sendMessage(CC.translate("&eTeam Overall Damage: " + this.decimalFormat.format(overAllDmgLosers)));
-            if(losers.getAmountOfPlayers() > 1) player.sendMessage(CC.translate("&eTeam Overall Hits: " + this.decimalFormat.format(overAllHitsLosers)));
+            player.sendMessage(CC.translate("&cOutgoing Hits: &f" + this.decimalFormat.format(overAllHitsLosers)));
+            player.sendMessage(CC.translate("&cOutgoing Damage: &f" + this.decimalFormat.format(overAllDmgLosers)));
+            /*
+            for(DuelPlayer duelPlayer : winners.getDuelPlayersAsDuelPlayers()) {
+                overAllDmgWinners += duelPlayer.getDamageSent();
+                overAllHitsWinners += duelPlayer.getHitsSent();
+                player.sendMessage(CC.translate("&4&l* &4" + Bukkit.getPlayer(duelPlayer.getPlayerUUID()).getName()));
+                player.sendMessage(CC.translate("&cOutgoing Hits: &f" + this.decimalFormat.format(duelPlayer.getHitsSent())));
+                player.sendMessage(CC.translate("&cOutgoing Damage: &f" + this.decimalFormat.format(duelPlayer.getDamageSent())));
+                player.sendMessage(CC.translate("&cAverage Damage / Hit: &f" + this.decimalFormat.format(duelPlayer.getAverageDamage())));
+            }
+            if(winners.getAmountOfPlayers() > 1) player.sendMessage(CC.translate("&7Team Overall Damage: " + this.decimalFormat.format(overAllDmgWinners)));
+            if(winners.getAmountOfPlayers() > 1) player.sendMessage(CC.translate("&7Team Overall Hits: " + this.decimalFormat.format(overAllHitsWinners)));
+            player.sendMessage("");
+            player.sendMessage(CC.translate("&4&lLosing Team"));
+            for(DuelPlayer duelPlayer : losers.getDuelPlayersAsDuelPlayers()) {
+                overAllDmgLosers += duelPlayer.getDamageSent();
+                overAllHitsLosers += duelPlayer.getHitsSent();
+                player.sendMessage(CC.translate("&4&l* &4" + Bukkit.getPlayer(duelPlayer.getPlayerUUID()).getName()));
+                player.sendMessage(CC.translate("&cOutgoing Hits: &f" + this.decimalFormat.format(duelPlayer.getHitsSent())));
+                player.sendMessage(CC.translate("&cOutgoing Damage: &f" + this.decimalFormat.format(duelPlayer.getDamageSent())));
+                player.sendMessage(CC.translate("&cAverage Damage / Hit: &f" + this.decimalFormat.format(duelPlayer.getAverageDamage())));
+            }
+            if(losers.getAmountOfPlayers() > 1) player.sendMessage(CC.translate("&7Team Overall Damage: " + this.decimalFormat.format(overAllDmgLosers)));
+            if(losers.getAmountOfPlayers() > 1) player.sendMessage(CC.translate("&7Team Overall Hits: " + this.decimalFormat.format(overAllHitsLosers)));
+
+             */
         });
     }
 
@@ -148,6 +169,7 @@ public class PlayerDeathListener implements Listener {
         player.getInventory().setChestplate(null);
         player.getInventory().setLeggings(null);
         player.getInventory().setBoots(null);
+        PotionEffectUtils.clearPlayerEffects(player);
         player.getActivePotionEffects().clear();
         player.setWalkSpeed(0.2F);
     }

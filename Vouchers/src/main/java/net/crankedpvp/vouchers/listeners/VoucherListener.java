@@ -5,13 +5,11 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.vouchers.VouchersPlugin;
 import net.crankedpvp.vouchers.struct.Voucher;
 import net.crankedpvp.vouchers.struct.VoucherRegister;
-import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
 public class VoucherListener implements Listener {
@@ -51,7 +49,7 @@ public class VoucherListener implements Listener {
         }
 
         voucher.getExecuteCommands().forEach(command -> plugin.getServer().dispatchCommand(plugin.getServer().getConsoleSender(), command.replace("%player%", event.getPlayer().getName())));
-
+        voucher.getMessages().forEach(message -> player.sendMessage(CC.translate(message)));
     }
 
 

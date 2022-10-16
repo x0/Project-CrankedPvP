@@ -31,10 +31,8 @@ public class DuelCommand extends CommandBase {
         Player sender = ((Player) commandSender);
 
         if(toDuel == null) {
-            sender.sendMessage(CC.translate("-----+-----"));
-            sender.sendMessage(CC.translate("Cranked Duels"));
-            sender.sendMessage(CC.translate("/duel <player>"));
-            sender.sendMessage(CC.translate("/duel spectate"));
+            sender.sendMessage(CC.translate("&4Cranked Duels"));
+            sender.sendMessage(CC.translate("&c/duel <player>"));
             return;
         }
 

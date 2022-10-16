@@ -1,6 +1,7 @@
 package net.crankedpvp.duels;
 
 import com.google.common.collect.Maps;
+import net.crankedpvp.crankedutils.utils.MiscUtils;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.duels.struct.*;
 import net.crankedpvp.teams.TeamsAPI;
@@ -31,11 +32,14 @@ public class DuelsAPI {
 
     private static DuelPlayer createDuelPlayer(Player player) {
         return new DuelPlayer(player.getUniqueId(),
-                player.getInventory().getContents(),
-                player.getInventory().getHelmet(),
-                player.getInventory().getChestplate(),
-                player.getInventory().getLeggings(),
-                player.getInventory().getBoots());
+                Arrays.stream(player.getInventory().getContents())
+                        .filter(Objects::nonNull)
+                        .map(ItemStack::clone)
+                        .toArray(ItemStack[]::new),
+                MiscUtils.defaultIfNull(player.getInventory().getHelmet(), new ItemStack(Material.AIR)).clone(),
+                MiscUtils.defaultIfNull(player.getInventory().getChestplate(), new ItemStack(Material.AIR)).clone(),
+                MiscUtils.defaultIfNull(player.getInventory().getLeggings(), new ItemStack(Material.AIR)).clone(),
+                MiscUtils.defaultIfNull(player.getInventory().getBoots(), new ItemStack(Material.AIR)).clone());
     }
 
     public static DuelTeam getDuelTeamByPlayer(Player player) {

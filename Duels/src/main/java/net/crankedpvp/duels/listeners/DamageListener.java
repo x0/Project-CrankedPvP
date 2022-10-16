@@ -5,6 +5,7 @@ import net.crankedpvp.duels.DuelsPlugin;
 import net.crankedpvp.duels.struct.DuelPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
@@ -15,7 +16,7 @@ public class DamageListener implements Listener {
         this.plugin = plugin;
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void entityDamage(EntityDamageByEntityEvent event) {
         if(event.getEntity() == null) return;
         if(event.getDamager() == null) return;
@@ -40,7 +41,7 @@ public class DamageListener implements Listener {
         duelPlayerDamager.setHitsSent(duelPlayerDamager.getHitsSent() + 1);
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOWEST)
     public void noTeamDamage(EntityDamageByEntityEvent event) {
         if(event.getEntity() == null) return;
         if(event.getDamager() == null) return;
@@ -52,8 +53,6 @@ public class DamageListener implements Listener {
         if(!DuelsAPI.isPlayerInDuel(damager)) return;
         if(DuelsAPI.getDuelTeamByPlayer(entity) == DuelsAPI.getDuelTeamByPlayer(damager)) {
             event.setCancelled(true);
-            System.out.println(entity.getName() + " attempting to dmg duel tm8 " + damager.getName());
-            return;
         }
     }
 }
