@@ -12,6 +12,9 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.List;
+import java.util.Set;
+
 public class CrankedArmorAPI {
 
     public static ArmorSet getSetTypeOnItem(ItemStack item) {
@@ -41,16 +44,23 @@ public class CrankedArmorAPI {
     public static void refreshArmorSets(Player player) {
         CachedPlayer armorSetPlayer = CrankedUtils.getInstance().getCacheManager().getCachedPlayer(player);
         ArmorSetCache cache = (ArmorSetCache) (armorSetPlayer.hasCache("armor_set") ? armorSetPlayer.getCache("armor_set") : armorSetPlayer.registerCache(new ArmorSetCache(player)));
-        ItemStack[] armor = player.getInventory().getArmorContents();
         cache.setCurrentArmorSet(null);
         cache.getArmorSets().clear();
+
+        ItemStack[] armor = player.getInventory().getArmorContents();
+
         for (ItemStack item : armor) {
             if (item == null) continue;
             if (item.getType() == Material.AIR) continue;
-            if (CrankedArmorAPI.hasSetTypeOnItem(item)) {
-                cache.addArmorSet(CrankedArmorAPI.getSetTypeOnItem(item));
-                CrankedArmorAPI.getSetTypeOnItem(item).onEquip(player);
+
+            if (hasSetTypeOnItem(item)) {
+                ArmorSet set = getSetTypeOnItem(item);
+                //set.onUnequip(player);
+                //cache.removeArmorSet(set);
+                cache.addArmorSet(set);
+                //set.onEquip(player);
             }
+
         }
     }
 }
