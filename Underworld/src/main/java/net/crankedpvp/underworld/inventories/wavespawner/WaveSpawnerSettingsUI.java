@@ -73,7 +73,7 @@ public class WaveSpawnerSettingsUI {
         this.waveSpawnerInventory.setItem(3, 3, new GuiItem(this.createEditBossItem(), this.getEditBossAction()));
         this.waveSpawnerInventory.setItem(3, 5, new GuiItem(this.createEditTimeBetweenWavesItem(), this.getEditTimeAction()));
         this.waveSpawnerInventory.setItem(3, 7, new GuiItem(this.createEditBlockDifficultyItem(), this.getEditDifficultyAction()));
-        this.waveSpawnerInventory.setItem(5, 3, new GuiItem(this.createEditLootItem()));
+        this.waveSpawnerInventory.setItem(5, 3, new GuiItem(this.createEditLootItem(), this.getEditLootTableAction()));
         this.waveSpawnerInventory.setItem(5, 7, new GuiItem(this.createGetNewWavePlacerItem(), this.getNewWavePlacerItemAction()));
 
         this.waveSpawnerInventory.setCloseGuiAction(this.getCloseInventoryAction());
@@ -107,8 +107,15 @@ public class WaveSpawnerSettingsUI {
 
     private GuiAction<InventoryClickEvent> getEditBossAction() {
         return event -> {
-            WaveSpawnerSelectBossUI waveSpawnerSelectBossUI = new WaveSpawnerSelectBossUI(this.bossesToSpawn);
+            WaveSpawnerSelectBossUI waveSpawnerSelectBossUI = new WaveSpawnerSelectBossUI(this.bossesToSpawn, this.location);
             waveSpawnerSelectBossUI.getWaveSpawnerBossInventory().open(event.getWhoClicked());
+        };
+    }
+
+    private GuiAction<InventoryClickEvent> getEditLootTableAction() {
+        return event -> {
+            WaveSpawnerSelectLoot WaveSpawnerSelectLoot = new WaveSpawnerSelectLoot(this.loot, this.location);
+            WaveSpawnerSelectLoot.getWaveSpawnerLootUI().open(event.getWhoClicked());
         };
     }
 
@@ -154,9 +161,7 @@ public class WaveSpawnerSettingsUI {
                 .setLore(
                         "",
                         "&7Left-Click to choose which",
-                        "&7boss will be spawned every wave",
-                        "",
-                        "&cCurrent Boss: &7"
+                        "&7boss will be spawned every wave"
                 )
                 .colorize()
                 .build();

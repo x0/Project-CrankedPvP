@@ -7,10 +7,12 @@ import lombok.Getter;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossRegister;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.wavespawner.BossToSpawn;
 import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
 import net.kyori.adventure.text.Component;
+import org.bukkit.Location;
 
 import java.util.List;
 
@@ -18,10 +20,12 @@ import java.util.List;
 public class WaveSpawnerSelectBossUI {
 
     private final List<BossToSpawn> bossesToSpawn;
+    private final Location location;
     private PaginatedGui waveSpawnerBossInventory;
 
-    public WaveSpawnerSelectBossUI(List<BossToSpawn> bossesToSpawn) {
+    public WaveSpawnerSelectBossUI(List<BossToSpawn> bossesToSpawn, Location location) {
         this.bossesToSpawn = bossesToSpawn;
+        this.location = location;
         this.initialiseInventory();
     }
 
@@ -34,6 +38,10 @@ public class WaveSpawnerSelectBossUI {
 
         this.waveSpawnerBossInventory.getFiller().fillBorder(new GuiItem(WaveSpawnerUtils.createFillerItem()));
 
+        this.waveSpawnerBossInventory.setCloseGuiAction(event -> {
+            UnderworldPlugin.getInstance().getWaveSpawnerManager().getFromCache(location).setBossesToSpawn(this.bossesToSpawn);
+        });
+
         for (Boss boss : BossRegister.getInstance().getRegisteredBosses().values()) {
             if (!(boss instanceof UnderworldBoss)) continue;
             ItemBuilder itemBuilder = new ItemBuilder(boss.getSpawnEgg());
@@ -43,7 +51,7 @@ public class WaveSpawnerSelectBossUI {
 
             this.waveSpawnerBossInventory.addItem(new GuiItem(itemBuilder.build(), event -> {
                 if (!selected) {
-                    WaveSpawnerChooseAmount waveSpawnerChooseAmount = new WaveSpawnerChooseAmount(this.bossesToSpawn, boss);
+                    WaveSpawnerChooseAmount waveSpawnerChooseAmount = new WaveSpawnerChooseAmount(this.bossesToSpawn, boss, this.location);
                     waveSpawnerChooseAmount.getWaveSpawnerBossInventory().open(event.getWhoClicked());
                     return;
                 }

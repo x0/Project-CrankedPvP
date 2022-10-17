@@ -2,6 +2,7 @@ package net.crankedpvp.underworld.listeners;
 
 import net.crankedpvp.bosses.BossPlugin;
 import net.crankedpvp.bosses.events.BossDeathEvent;
+import net.crankedpvp.bosses.struct.BossManager;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageIndicatorsUtil;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
@@ -16,6 +17,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -54,6 +56,12 @@ public class UnderworldMobListener implements Listener {
         DamageIndicatorsUtil.showToPlayer(event.getEntity(), underworldPlayer.getPlayer(), CC.translate("&a&l+" + NumberUtils.formatMoney(exp) + " EXP"));
 
         this.updatePlayerExpAndLevel(underworldPlayer, underworldLevel, exp);
+    }
+
+    @EventHandler
+    public void onBossTarget(EntityTargetLivingEntityEvent event) {
+        if (BossPlugin.getInstance().getBossManager().isBoss(event.getTarget()) && BossPlugin.getInstance().getBossManager().isBoss(event.getEntity()))
+            event.setCancelled(true);
     }
 
 

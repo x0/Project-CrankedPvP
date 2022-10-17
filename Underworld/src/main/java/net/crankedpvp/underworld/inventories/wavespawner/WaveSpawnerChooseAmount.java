@@ -9,6 +9,7 @@ import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.underworld.struct.wavespawner.BossToSpawn;
 import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
 import net.kyori.adventure.text.Component;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
@@ -19,15 +20,17 @@ import java.util.List;
 public class WaveSpawnerChooseAmount {
 
     private final Boss boss;
+    private final Location location;
     private final List<BossToSpawn> bossesToSpawn;
     private Gui waveSpawnerBossInventory;
 
     private int min;
     private int max;
 
-    public WaveSpawnerChooseAmount(List<BossToSpawn> bossesToSpawn, Boss boss) {
+    public WaveSpawnerChooseAmount(List<BossToSpawn> bossesToSpawn, Boss boss, Location location) {
         this.bossesToSpawn = bossesToSpawn;
         this.boss = boss;
+        this.location = location;
         this.min = 1;
         this.max = 3;
         this.initialiseInventory();
@@ -69,7 +72,7 @@ public class WaveSpawnerChooseAmount {
                     .build()
             );
 
-            WaveSpawnerSelectBossUI waveSpawnerSelectBossUI = new WaveSpawnerSelectBossUI(this.bossesToSpawn);
+            WaveSpawnerSelectBossUI waveSpawnerSelectBossUI = new WaveSpawnerSelectBossUI(this.bossesToSpawn, this.location);
             waveSpawnerSelectBossUI.getWaveSpawnerBossInventory().open(event.getWhoClicked());
         }));
 

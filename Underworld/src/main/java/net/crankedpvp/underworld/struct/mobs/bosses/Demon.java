@@ -28,12 +28,12 @@ public class Demon extends UnderworldBoss {
 
     @Override
     public String getBossDisplayName() {
-        return "&fTier &7I &8\u2758 &fDemon {health}";
+        return "&fTier &eIV &8\u2758 &fDemon {health}";
     }
 
     @Override
     public String getSpawnEggName() {
-        return "&cDemon";
+        return "&4Demon";
     }
 
     @Override
@@ -120,24 +120,24 @@ public class Demon extends UnderworldBoss {
     @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
-                .incomingDamageDecrease(40)
-                .outgoingDamageIncrease(20)
+                .incomingDamageDecrease(80)
+                .outgoingDamageIncrease(90)
                 .build();
     }
 
     @Override
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
-                .incomingDamageDecrease(40)
-                .outgoingDamageIncrease(20)
+                .incomingDamageDecrease(80)
+                .outgoingDamageIncrease(90)
                 .build();
     }
 
     @Override
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
-                .incomingDamageDecrease(40)
-                .outgoingDamageIncrease(20)
+                .incomingDamageDecrease(80)
+                .outgoingDamageIncrease(90)
                 .build();
     }
 
@@ -148,16 +148,16 @@ public class Demon extends UnderworldBoss {
 
     @Override
     public WaveSpawnerTier getWaveSpawnerTier() {
-        return WaveSpawnerTier.TIER_I;
+        return WaveSpawnerTier.TIER_III;
     }
 
     @Override
     public double getMinExp() {
-        return 55.0;
+        return 355.0;
     }
 
     @Override
     public double getMaxExp() {
-        return 95.0;
+        return 395.0;
     }
 }
