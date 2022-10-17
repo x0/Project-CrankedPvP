@@ -35,6 +35,7 @@ public class WaveSpawnerSettingsUI {
     private Gui waveSpawnerInventory;
     private WaveSpawnerTier waveSpawnerTier;
     private int time;
+    private boolean bossSpawner;
     private final Player player;
     private final Location location;
     private List<BossToSpawn> bossesToSpawn;
@@ -42,14 +43,14 @@ public class WaveSpawnerSettingsUI {
     private final WaveSpawnerManager waveSpawnerManager;
 
     public WaveSpawnerSettingsUI(Player player, Location location, WaveSpawner waveSpawner) {
-        this(player, location, waveSpawner.getTimeBetweenEachWaves(), waveSpawner.getWaveSpawnerTier(), waveSpawner.getLootTableType(), waveSpawner.getBossesToSpawn());
+        this(player, location, waveSpawner.getTimeBetweenEachWaves(), waveSpawner.getWaveSpawnerTier(), waveSpawner.getLootTableType(), waveSpawner.isBossSpawner(), waveSpawner.getBossesToSpawn());
     }
 
-    public WaveSpawnerSettingsUI(Player player, Location location, int time, WaveSpawnerTier waveSpawnerTier, LootTableType lootList, BossToSpawn... bossesToSpawn) {
-        this(player, location, time, waveSpawnerTier, lootList, Arrays.stream(bossesToSpawn).collect(Collectors.toList()));
+    public WaveSpawnerSettingsUI(Player player, Location location, int time, WaveSpawnerTier waveSpawnerTier, LootTableType lootList, boolean bossSpawner, BossToSpawn... bossesToSpawn) {
+        this(player, location, time, waveSpawnerTier, lootList, bossSpawner, Arrays.stream(bossesToSpawn).collect(Collectors.toList()));
     }
 
-    public WaveSpawnerSettingsUI(Player player, Location location, int time, WaveSpawnerTier waveSpawnerTier, LootTableType lootList, List<BossToSpawn> bossesToSpawn) {
+    public WaveSpawnerSettingsUI(Player player, Location location, int time, WaveSpawnerTier waveSpawnerTier, LootTableType lootList, boolean bossSpawner, List<BossToSpawn> bossesToSpawn) {
         this.waveSpawnerManager = UnderworldPlugin.getInstance().getWaveSpawnerManager();
         this.player = player;
         this.location = location;
@@ -57,6 +58,7 @@ public class WaveSpawnerSettingsUI {
         this.waveSpawnerTier = waveSpawnerTier;
         this.bossesToSpawn = bossesToSpawn;
         this.loot = lootList;
+        this.bossSpawner = bossSpawner;
 
         this.initialiseInventory();
     }
@@ -74,6 +76,7 @@ public class WaveSpawnerSettingsUI {
         this.waveSpawnerInventory.setItem(3, 5, new GuiItem(this.createEditTimeBetweenWavesItem(), this.getEditTimeAction()));
         this.waveSpawnerInventory.setItem(3, 7, new GuiItem(this.createEditBlockDifficultyItem(), this.getEditDifficultyAction()));
         this.waveSpawnerInventory.setItem(5, 3, new GuiItem(this.createEditLootItem(), this.getEditLootTableAction()));
+        this.waveSpawnerInventory.setItem(5, 5, new GuiItem(createIsBossSpawnerItem(), this.getIsBossSpawnerAction()));
         this.waveSpawnerInventory.setItem(5, 7, new GuiItem(this.createGetNewWavePlacerItem(), this.getNewWavePlacerItemAction()));
 
         this.waveSpawnerInventory.setCloseGuiAction(this.getCloseInventoryAction());
@@ -90,6 +93,7 @@ public class WaveSpawnerSettingsUI {
                 waveSpawner.setTimeBetweenEachWaves(time);
                 waveSpawner.setBossesToSpawn(bossesToSpawn);
                 waveSpawner.setLootTableType(loot);
+                waveSpawner.setBossSpawner(bossSpawner);
 
                 waveSpawner.spawnWaveSpawnerBlock();
                 waveSpawner.updateHologramTier();
@@ -99,6 +103,7 @@ public class WaveSpawnerSettingsUI {
                         this.waveSpawnerTier,
                         this.time,
                         this.loot,
+                        this.bossSpawner,
                         this.bossesToSpawn
                 ));
             }
@@ -128,6 +133,14 @@ public class WaveSpawnerSettingsUI {
         };
     }
 
+    private GuiAction<InventoryClickEvent> getIsBossSpawnerAction() {
+        return event -> {
+            this.bossSpawner = !this.bossSpawner;
+
+            this.waveSpawnerInventory.updateItem(5, 5, this.createIsBossSpawnerItem());
+        };
+    }
+
     private GuiAction<InventoryClickEvent> getEditTimeAction() {
         return event -> {
             switch (event.getClick()) {
@@ -153,6 +166,20 @@ public class WaveSpawnerSettingsUI {
         return event -> {
             PlayerUtils.giveOrDropProtectedItem(player, WaveSpawnerItem.getWaveSpawnerItem(this.getLocation()), 10);
         };
+    }
+
+    private ItemStack createIsBossSpawnerItem() {
+        return new ItemBuilder(new ItemStack(Material.GOLD_SWORD))
+                .setName("&4Is Boss Spawner")
+                .setLore(
+                        "",
+                        "&7Left-Click to choose if",
+                        "&7the spawner will be a boss spawner",
+                        "",
+                        "&cIs Boss Spawner: &7" + this.isBossSpawner()
+                )
+                .colorize()
+                .build();
     }
 
     private ItemStack createEditBossItem() {

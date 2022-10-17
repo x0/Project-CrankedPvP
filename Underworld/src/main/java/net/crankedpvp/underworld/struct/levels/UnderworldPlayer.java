@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
+import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -21,14 +22,16 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     private UUID uuid;
     private int level;
     private double exp;
+    private WaveSpawnerTier waveSpawnerTier;
 
     private Set<Integer> notClaimedRewards;
 
-    public UnderworldPlayer(UUID uuid, int level, double exp) {
+    public UnderworldPlayer(UUID uuid, int level, double exp, WaveSpawnerTier waveSpawnerTier) {
         this.notClaimedRewards = new HashSet<>();
         this.uuid = uuid;
         this.level = level;
         this.exp = exp;
+        this.waveSpawnerTier = waveSpawnerTier;
     }
 
     public Player getPlayer() {

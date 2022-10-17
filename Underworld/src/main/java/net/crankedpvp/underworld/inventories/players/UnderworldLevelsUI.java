@@ -69,7 +69,9 @@ public class UnderworldLevelsUI {
                 .addLore("")
                 .addLore("&3&lPlayer Info")
                 .addLore("&b&l * &fLevel&7: &b" + NumberUtils.formatMoney(underworldPlayer.getLevel()))
-                .addLore("&b&l * &fExperience&7: &b" + NumberUtils.formatMoney(underworldPlayer.getExp())).colorize()
+                .addLore("&b&l * &fTier&7: &b" + underworldPlayer.getWaveSpawnerTier().getFormatedName())
+                .addLore("&b&l * &fExperience&7: &b" + NumberUtils.formatMoney(underworldPlayer.getExp()))
+                .colorize()
                 .build();
     }
 

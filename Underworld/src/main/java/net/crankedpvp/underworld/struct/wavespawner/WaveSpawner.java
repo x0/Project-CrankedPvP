@@ -32,6 +32,7 @@ public class WaveSpawner implements NewKeyToSave<Location> {
     private WaveSpawnerTier waveSpawnerTier;
     private int timeBetweenEachWaves;
     private LootTableType lootTableType;
+    private boolean bossSpawner;
 
     private transient Hologram hologram;
     private transient int timeUntilNextWave;
@@ -42,13 +43,14 @@ public class WaveSpawner implements NewKeyToSave<Location> {
     private transient boolean rewardAvailable;
     private transient long rewardBecameAvailableAt;
 
-    public WaveSpawner(Location location, WaveSpawnerTier waveSpawnerTier, int timeBetweenEachWaves, LootTableType lootTableType, List<BossToSpawn> bossesToSpawn) {
+    public WaveSpawner(Location location, WaveSpawnerTier waveSpawnerTier, int timeBetweenEachWaves, LootTableType lootTableType, boolean bossSpawner, List<BossToSpawn> bossesToSpawn) {
         this.location = location;
         this.waveSpawnerTier = waveSpawnerTier;
         this.timeBetweenEachWaves = timeBetweenEachWaves;
         this.timeUntilNextWave = timeBetweenEachWaves;
         this.bossesToSpawn = bossesToSpawn;
         this.lootTableType = lootTableType;
+        this.bossSpawner = bossSpawner;
 
         this.mobsFromWave = new ArrayList<>();
         this.canCollectRewards = new ArrayList<>();
@@ -59,8 +61,8 @@ public class WaveSpawner implements NewKeyToSave<Location> {
         this.initialiseHologram();
     }
 
-    public WaveSpawner(Location location, WaveSpawnerTier waveSpawnerTier, int timeBetweenEachWaves, LootTableType lootTableType, BossToSpawn... bossesToSpawn) {
-        this(location, waveSpawnerTier, timeBetweenEachWaves, lootTableType, Arrays.stream(bossesToSpawn).collect(Collectors.toList()));
+    public WaveSpawner(Location location, WaveSpawnerTier waveSpawnerTier, int timeBetweenEachWaves, LootTableType lootTableType, boolean bossSpawner, BossToSpawn... bossesToSpawn) {
+        this(location, waveSpawnerTier, timeBetweenEachWaves, lootTableType, bossSpawner, Arrays.stream(bossesToSpawn).collect(Collectors.toList()));
     }
 
     public void initialiseHologram() {
@@ -150,7 +152,8 @@ public class WaveSpawner implements NewKeyToSave<Location> {
     }
 
     public String getHologramTitleString() {
-        return CC.translate("&4&l▷ &c&lWave &fSpawner &8(&fTier " + this.waveSpawnerTier.getColor() + this.waveSpawnerTier.getRomanNumber() + "&8) &4&l◁");
+        String title = isBossSpawner() ? "Boss" : "Wave";
+        return CC.translate("&4&l▷ &c&l" + title + " &fSpawner &8(&fTier " + this.waveSpawnerTier.getColor() + this.waveSpawnerTier.getRomanNumber() + "&8) &4&l◁");
     }
 
     private void decrementTimeLeft() {

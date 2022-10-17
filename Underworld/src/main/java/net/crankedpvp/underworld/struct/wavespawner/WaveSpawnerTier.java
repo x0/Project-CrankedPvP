@@ -21,7 +21,7 @@ public enum WaveSpawnerTier {
     private final Material material;
 
     public String getFormatedName() {
-        return StringUtils.toNiceString(this.name().split("_")[0]) + this.getRomanNumber();
+        return StringUtils.toNiceString(this.name().split("_")[0]) + " " + this.getRomanNumber();
     }
 
     public String getRomanNumber() {

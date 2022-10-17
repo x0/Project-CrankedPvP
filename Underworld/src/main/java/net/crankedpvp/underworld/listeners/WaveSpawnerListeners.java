@@ -71,6 +71,7 @@ public class WaveSpawnerListeners implements Listener {
                     60,
                     WaveSpawnerTier.TIER_I,
                     LootTableType.BOSS_TIER_ONE_DEMON,
+                    false,
                     BossToSpawn.builder().boss(WAVE_SPAWNER_DEFAULT_BOSS).build()
             );
         }

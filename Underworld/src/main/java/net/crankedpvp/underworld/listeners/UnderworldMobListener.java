@@ -7,12 +7,14 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageIndicatorsUtil;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
 import net.crankedpvp.underworld.struct.levels.UnderworldPlayer;
 import net.crankedpvp.underworld.struct.levels.UnderworldPlayerManager;
 import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -73,6 +75,9 @@ public class UnderworldMobListener implements Listener {
         if (finalExp >= requiredExp) {
             underworldPlayer.setExp(0);
             underworldPlayer.incrementLevel();
+
+            UnderworldPlayerLevelUpEvent underworldPlayerLevelUpEvent = new UnderworldPlayerLevelUpEvent(underworldPlayer);
+            Bukkit.getPluginManager().callEvent(underworldPlayerLevelUpEvent);
 
             if (this.underworldLevelManager.getFromCache(underworldPlayer.getLevel()).hasReward()) {
                 underworldPlayer.addRewardToClaim(underworldPlayer.getLevel());

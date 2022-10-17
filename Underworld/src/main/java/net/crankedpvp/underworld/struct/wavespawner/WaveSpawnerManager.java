@@ -55,6 +55,7 @@ public class WaveSpawnerManager extends NewSaveLoadManager<Location, WaveSpawner
             waveSpawner.setRewardBecameAvailableAt(System.currentTimeMillis());
             waveSpawner.setSpawnerStatus(WaveSpawner.SpawnerStatus.COUNTDOWN);
             waveSpawner.setRewardAvailable(false);
+            waveSpawner.setBossSpawner(false);
         }
     }
 
