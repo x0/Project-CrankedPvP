@@ -29,7 +29,6 @@ public class BossRegister {
 
     public void initialize() {
         registerAll(
-                new TierOneDemon(),
                 new KingSlime(),
                 new BroodMother(),
                 new Gauntlet(),

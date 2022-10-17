@@ -5,6 +5,7 @@ import net.crankedpvp.cratekeys.enums.CrateType;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Slime;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -52,7 +53,7 @@ public class Slimicle extends Boss {
 
     @Override
     public BossAttributes getAttributes() {
-        return null;
+        return BossAttributes.builder().build();
     }
 
     @Override
@@ -140,6 +141,7 @@ public class Slimicle extends Boss {
 
     @Override
     protected void afterSpawn(LivingEntity livingEntity) {
+        ((Slime)livingEntity).setSize(4);
 
     }
 

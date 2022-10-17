@@ -90,9 +90,10 @@ public class BossListeners implements Listener {
         Boss boss = this.bossManager.getBoss(entity);
         BossAttributes attributes = boss.getAttributes();
 
+        if(attributes == null) return;
         switch (event.getCause()) {
             case FALL:
-                if (attributes.isImmuneToFallDamage()) event.setCancelled(true);
+                if(attributes.isImmuneToFallDamage()) event.setCancelled(true);
                 break;
             case FIRE:
             case LAVA:

@@ -62,7 +62,7 @@ public class Gauntlet extends Boss implements TrapAttributes {
 
     @Override
     public BossAttributes getAttributes() {
-        return null;
+        return BossAttributes.builder().build();
     }
 
     @Override

@@ -9,6 +9,7 @@ import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Skeleton;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -61,7 +62,7 @@ public class Cranker extends Boss implements TrapAttributes {
 
     @Override
     public BossAttributes getAttributes() {
-        return null;
+        return BossAttributes.builder().build();
     }
 
     @Override
@@ -173,6 +174,7 @@ public class Cranker extends Boss implements TrapAttributes {
 
     @Override
     protected void afterSpawn(LivingEntity livingEntity) {
+        ((Skeleton) livingEntity).setSkeletonType(Skeleton.SkeletonType.WITHER);
     }
 
     @Override

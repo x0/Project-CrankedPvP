@@ -51,7 +51,7 @@ public class BroodMother extends Boss {
 
     @Override
     public BossAttributes getAttributes() {
-        return null;
+        return BossAttributes.builder().build();
     }
 
     @Override

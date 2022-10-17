@@ -2,9 +2,6 @@ package net.crankedpvp.bosses.struct;
 
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
-import net.crankedpvp.bosses.bosses.Cranker;
-import net.crankedpvp.bosses.bosses.KingSlime;
-import net.crankedpvp.bosses.bosses.Slimicle;
 import net.crankedpvp.bosses.events.BossDeathEvent;
 import net.crankedpvp.bosses.events.BossSpawnEvent;
 import net.crankedpvp.bosses.language.Language;
@@ -12,13 +9,12 @@ import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
-import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
-import net.crankedpvp.cratekeys.CrankedCrateKeysPlugin;
 import net.crankedpvp.cratekeys.enums.CrateType;
 import org.bukkit.*;
-import org.bukkit.entity.*;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
@@ -138,13 +134,7 @@ public abstract class Boss implements Listener {
 
     public LivingEntity spawnBoss(Location spawnLocation) {
         LivingEntity boss = (LivingEntity) spawnLocation.getWorld().spawnEntity(spawnLocation, this.getEntityType());
-        if(boss instanceof PigZombie && this.isBaby()) ((PigZombie)boss).setBaby(true);
-        if(boss instanceof Slime) {
-            if(this instanceof KingSlime) ((Slime)boss).setSize(8);
-            if(this instanceof Slimicle) ((Slime)boss).setSize(4);
-        }
-        if(this instanceof Cranker) ((Skeleton) boss).setSkeletonType(Skeleton.SkeletonType.WITHER);
-        if(boss instanceof Wolf) ((Wolf) boss).setAngry(true);
+
         boss.setRemoveWhenFarAway(false);
         boss.setMaxHealth(this.getMaxHealth());
         boss.setHealth(this.getMaxHealth());
