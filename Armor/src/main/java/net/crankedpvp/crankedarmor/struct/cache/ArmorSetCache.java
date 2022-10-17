@@ -27,15 +27,26 @@ public class ArmorSetCache extends Cache {
     public void addArmorSet(ArmorSet type) {
         if (!this.armorSets.containsKey(type)) {
             this.armorSets.put(type, 1);
+
+            if (this.armorSets.get(type) == 4) {
+                this.currentArmorSet = type;
+                for (String s : type.getEquipMessage()) {
+                    this.player.sendMessage(s);
+                    type.onEquip(player);
+                }
+            }
         } else {
             this.armorSets.put(type, this.armorSets.get(type) + 1);
-            if (this.armorSets.containsKey(type) && this.armorSets.get(type) == 4) {
+            if (this.armorSets.containsKey(type) && this.armorSets.get(type) == 4 || (this.armorSets.containsKey(type) && this.armorSets.get(type) == 4)) {
                 this.currentArmorSet = type;
-                this.player.sendMessage(type.getEquipMessage().toArray(new String[]{}));
-                this.player.playSound(this.player.getLocation(), Sound.BAT_TAKEOFF, 1.0f, 0.75f);
-                this.currentArmorSet.onEquip(player);
+
+                for (String s : type.getEquipMessage()) {
+                    this.player.sendMessage(s);
+                    type.onEquip(player);
+                }
             }
         }
+
     }
 
     public void removeArmorSet(ArmorSet type) {

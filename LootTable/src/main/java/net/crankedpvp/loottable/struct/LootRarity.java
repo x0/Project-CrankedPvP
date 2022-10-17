@@ -13,7 +13,7 @@ import java.util.List;
 @AllArgsConstructor
 @Getter
 public enum LootRarity {
-    COMMON(8.5, DyeColor.GRAY, ChatColor.GRAY),
+    COMMON(10, DyeColor.GRAY, ChatColor.GRAY),
     UNCOMMON(6.5, DyeColor.GREEN, ChatColor.GREEN),
     RARE(4,DyeColor.LIGHT_BLUE, ChatColor.AQUA),
     GODLY(2.5,DyeColor.RED, ChatColor.RED),

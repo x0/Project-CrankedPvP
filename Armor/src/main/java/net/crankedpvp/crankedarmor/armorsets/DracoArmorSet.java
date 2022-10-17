@@ -16,12 +16,10 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
@@ -30,25 +28,25 @@ import java.util.List;
 public class DracoArmorSet extends ArmorSet {
 
     @ConfigValue
-    private double damagePercentIncreaseToPlayers = 25;
+    private final double damagePercentIncreaseToPlayers = 25;
 
     @ConfigValue
-    private double damagePercentDecreaseFromPlayers = 20;
+    private final double damagePercentDecreaseFromPlayers = 20;
 
     @ConfigValue
-    private double abilityDamageMinHP = 4;
+    private final double abilityDamageMinHP = 4;
 
     @ConfigValue
-    private double abilityDamageMaxHP = 10;
+    private final double abilityDamageMaxHP = 10;
 
     @ConfigValue
-    private long abilityDuration = 5;
+    private final long abilityDuration = 5;
 
     @ConfigValue
-    private double abilityChance = 2.5;
+    private final double abilityChance = 2.5;
 
     @ConfigValue
-    private int abilityCooldown = 60;
+    private final int abilityCooldown = 60;
 
     @Override
     public String getName() {
@@ -145,7 +143,7 @@ public class DracoArmorSet extends ArmorSet {
         }
 
         target.damage(ThreadLocalRandom.current().nextDouble(abilityDamageMinHP, abilityDamageMaxHP), performer);
-        PotionEffectUtils.addPotionEffect((Player) target, PotionEffectType.BLINDNESS,5, "DracoAbility", (int) abilityDuration);
+        PotionEffectUtils.addPotionEffect(target, PotionEffectType.BLINDNESS,5, "DracoAbility", (int) abilityDuration);
 
         if (setAtLeastOne) {
             Bukkit.getScheduler().runTaskLater(CrankedArmor.getInstance(), () -> {
@@ -165,7 +163,7 @@ public class DracoArmorSet extends ArmorSet {
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "DracoSet");
-            if (Math.random() < abilityChance) {
+            if (Math.random() * 100 < abilityChance) {
                 procDracoAbility(attacker, (Player) attacked);
             }
         }

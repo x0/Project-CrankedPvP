@@ -40,7 +40,7 @@ public class RageStacksCache extends Cache {
     }
 
     public void resetRageStack() {
-        this.rageStack = 0;
+        this.rageStack = 1;
     }
 
     public int getRageStack() {

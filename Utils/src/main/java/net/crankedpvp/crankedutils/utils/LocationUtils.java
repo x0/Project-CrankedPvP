@@ -18,4 +18,8 @@ public class LocationUtils {
     public static String locationToFancy(Location location) {
         return "[" + location.getWorld().getName() + "," + Math.round(location.getX()) + "," + Math.round(location.getY()) + "," + Math.round(location.getZ()) + "]";
     }
+
+    public static String locationToFancySav(Location location) {
+        return "X: " + Math.round(location.getX()) + " Y: " + Math.round(location.getY()) + " Z: " + Math.round(location.getZ());
+    }
 }

@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedarmor;
 
 import net.crankedpvp.crankedarmor.commands.AdminArmorSetCommand;
+import net.crankedpvp.crankedarmor.commands.DebugArmorSetCommand;
 import net.crankedpvp.crankedarmor.listeners.LootboxListener;
 import net.crankedpvp.crankedarmor.language.LanguageHandler;
 import net.crankedpvp.crankedarmor.listeners.PlayerListener;
@@ -43,6 +44,7 @@ public class CrankedArmor extends JavaPlugin {
         this.registerCommandParameters();
         this.registerCommandCompletion();
         this.commandManager.register(new AdminArmorSetCommand(this));
+        this.commandManager.register(new DebugArmorSetCommand());
 
         this.registerListeners();
 

@@ -31,10 +31,8 @@ public class DuelCommand extends CommandBase {
         Player sender = ((Player) commandSender);
 
         if(toDuel == null) {
-            sender.sendMessage(CC.translate("-----+-----"));
-            sender.sendMessage(CC.translate("Cranked Duels"));
-            sender.sendMessage(CC.translate("/duel <player>"));
-            sender.sendMessage(CC.translate("/duel spectate"));
+            sender.sendMessage(CC.translate("&4Cranked Duels"));
+            sender.sendMessage(CC.translate("&c/duel <player>"));
             return;
         }
 
@@ -54,8 +52,6 @@ public class DuelCommand extends CommandBase {
         DuelTeam receiverDuelTeam = DuelsAPI.getDuelTeamByPlayer(toDuel);
         if(senderDuelTeam.getAmountOfPlayers() != receiverDuelTeam.getAmountOfPlayers()) {
             sender.sendMessage(CC.translate("&c&l(!) &cYour team &7(" + senderDuelTeam.getAmountOfPlayers() + " players) &cdoes not have equal players to this team"));
-            System.out.println("SENDER TEAM SIZE: " + senderDuelTeam.getAmountOfPlayers());
-            System.out.println("RECEIVER TEAM SIZE: " + receiverDuelTeam.getAmountOfPlayers());
             return;
         }
 
@@ -89,7 +85,7 @@ public class DuelCommand extends CommandBase {
         }
 
         DuelMatch duelMatch = this.plugin.getDuelManager().getDuelMatchFromTeam(duelReceiver);
-        sender.sendMessage("YOUR TEAM (" + duelMatch.getTeamTwo().getAmountOfPlayers() + ") vs " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s Team (" + duelMatch.getTeamOne().getAmountOfPlayers() + ")");
+        //sender.sendMessage("YOUR TEAM (" + duelMatch.getTeamTwo().getAmountOfPlayers() + ") vs " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s Team (" + duelMatch.getTeamOne().getAmountOfPlayers() + ")");
         DuelAcceptUI duelAcceptUI = new DuelAcceptUI(duelMatch);
         duelAcceptUI.getAcceptUI().open(duelReceiver.getDuelTeamLeader());
 

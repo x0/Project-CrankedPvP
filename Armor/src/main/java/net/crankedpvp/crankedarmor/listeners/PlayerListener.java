@@ -4,6 +4,7 @@ import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.cache.ArmorSetCache;
 import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
+import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -14,13 +15,17 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 
 public class PlayerListener  implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onJoin(PlayerJoinEvent event) {
-        CrankedArmorAPI.refreshArmorSets(event.getPlayer());
+        Bukkit.getScheduler().runTaskLater(CrankedArmor.getInstance(), () -> {
+            CrankedArmorAPI.refreshArmorSets(event.getPlayer());
+        }, 30L);
+
     }
 
     @EventHandler
@@ -45,19 +50,24 @@ public class PlayerListener  implements Listener {
         }
     }
 
+
     @EventHandler(priority = EventPriority.LOW)
     public void onAttack(EntityDamageByEntityEvent event) {
         Entity attacker = event.getDamager();
         Entity attacked = event.getEntity();
         if (attacked instanceof Player) {
             ArmorSetCache cache = (ArmorSetCache) CacheManager.getInstance().getCachedPlayer((Player) attacked).getCache("armor_set");
-            if (cache.getCurrentArmorSet() != null)
+            if (cache.getCurrentArmorSet() != null) {
+                if (!WorldGuardUtils.canPvPInRegion(attacked.getLocation()) || !WorldGuardUtils.canPvPInRegion(attacker.getLocation())) return;
                 cache.getCurrentArmorSet().onAttacked((Player) attacked, attacker, event);
+            }
         }
         if (attacker instanceof Player) {
             ArmorSetCache cache = (ArmorSetCache) CacheManager.getInstance().getCachedPlayer((Player) attacker).getCache("armor_set");
-            if (cache.getCurrentArmorSet() != null)
+            if (cache.getCurrentArmorSet() != null) {
+                if (!WorldGuardUtils.canPvPInRegion(attacked.getLocation()) || !WorldGuardUtils.canPvPInRegion(attacker.getLocation())) return;
                 cache.getCurrentArmorSet().onAttack((Player) attacker, attacked, event);
+            }
         }
     }
 }

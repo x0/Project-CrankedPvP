@@ -1,20 +1,17 @@
 package net.crankedpvp.gambling.tower.commands;
 
-import me.mattstudios.mf.annotations.Alias;
-import me.mattstudios.mf.annotations.Command;
-import me.mattstudios.mf.annotations.Default;
-import me.mattstudios.mf.annotations.Optional;
+import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.gambling.GamblingPlugin;
-import net.crankedpvp.gambling.mines.inventory.MinesDifficultySelectionInventory;
-import net.crankedpvp.gambling.mines.inventory.MinesInformationInventory;
 import net.crankedpvp.gambling.tower.inventory.TowerDifficultySelectionInventory;
 import net.crankedpvp.gambling.tower.inventory.TowerInformationInventory;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+
+import java.text.DecimalFormat;
 
 @Command("tower")
 @Alias("towers")
@@ -51,5 +48,14 @@ public class TowerCommand extends CommandBase {
         player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
     }
 
+    private static final DecimalFormat moneyFormat = new DecimalFormat("#,###");
 
+    @SubCommand("adminstats")
+    @Alias({"as", "adminstats"})
+    @Permission("cranked.admin")
+    public void adminStatsCommand(CommandSender commandSender) {
+        commandSender.sendMessage("Overall Winnings: " + moneyFormat.format(this.plugin.getOverallTowerWinnings()));
+        commandSender.sendMessage("Overall Losings: " + moneyFormat.format(this.plugin.getOverallTowerLosings()));
+        commandSender.sendMessage("Overall Server Profit: " + moneyFormat.format(this.plugin.getOverallTowerWinnings() - this.plugin.getOverallTowerLosings()));
+    }
 }

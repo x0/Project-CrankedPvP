@@ -5,6 +5,7 @@ import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.Clickable;
+import net.crankedpvp.crankedutils.utils.GuiUtil;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.duels.DuelsPlugin;
@@ -32,8 +33,13 @@ public class DuelSettingsUI {
         this.currentSettings = currentSettings;
         this.settingsUI = new Gui(3, "Duel Settings");
         this.settingsUI.setDefaultClickAction(event -> event.setCancelled(true));
+
+        /*
         this.settingsUI.setCloseGuiAction(inventoryCloseEvent -> {
+            if(forceClose) return;
         });
+
+         */
 
         updateConfirmButton(teamOne, teamTwo);
 
@@ -42,12 +48,15 @@ public class DuelSettingsUI {
                 this.currentSettings.put(duelSetting, !currentSettings.get(duelSetting));
                 this.settingsUI.updateItem(event.getSlot(), buildSetting(duelSetting));
                 updateConfirmButton(teamOne, teamTwo);
+                SoundUtils.tryPlaySuccessfulSound(event.getWhoClicked());
             }));
         }
+        this.settingsUI.getFiller().fill(new GuiItem(GuiUtil.createFillerItem()));
     }
 
     private void updateConfirmButton(DuelTeam senderTeam, DuelTeam receiverTeam) {
         this.settingsUI.updateItem(3, 5, new GuiItem(createConfirmButton(), event -> {
+            forceClose = true;
             event.getWhoClicked().closeInventory();
             SoundUtils.tryPlaySuccessfulSound(event.getWhoClicked());
             DuelMatch duelMatch = new DuelMatch(senderTeam, receiverTeam, this.currentSettings, false);
@@ -75,7 +84,7 @@ public class DuelSettingsUI {
         ItemBuilder itemBuilder = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, DyeColor.LIME.getWoolData());
         itemBuilder.setName("&a&lConfirm Selection");
         List<String> lore = new ArrayList<>();
-        this.currentSettings.forEach((key, value) -> lore.add("&6&l* &e" + key.getSettingName() + ": " + getEnabled(value)));
+        this.currentSettings.forEach((key, value) -> lore.add("&4&l* &c" + key.getSettingName() + ": " + getEnabled(value)));
         itemBuilder.setLore(lore);
         return itemBuilder.colorize().build();
     }
