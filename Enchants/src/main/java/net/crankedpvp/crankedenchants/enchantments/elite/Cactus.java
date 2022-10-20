@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedenchants.enchantments.elite;
 
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.RageStacksCache;
@@ -19,8 +20,6 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 import xyz.xenondevs.particle.data.texture.BlockTexture;
-
-import java.util.Objects;
 
 public class Cactus extends ArmorIncomingPVPDamageEventEnchant implements Silenceable, Reloadable {
 
@@ -44,7 +43,8 @@ public class Cactus extends ArmorIncomingPVPDamageEventEnchant implements Silenc
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
         if (!(attacker instanceof Player)) return;
         Player attackerPlayer = ((Player) attacker);
-        if(Objects.requireNonNull(CrankedArmorAPI.getCurrentArmorSet(attackerPlayer)).getID().equalsIgnoreCase("draco")) return;
+        ArmorSet currentArmorSet = CrankedArmorAPI.getCurrentArmorSet(attackerPlayer);
+        if(currentArmorSet != null && currentArmorSet.getID().equalsIgnoreCase("draco")) return;
         super.getDamageHandler().damage(attackerPlayer, (int) (damage * enchantInfo.getLevel()), this.getName());
         this.particle.setLocation(victim.getLocation()).display(PVPUtils.getNearbyPlayersExceptPlayer(victim, 30));
         attackerPlayer.playEffect(attackerPlayer.getLocation(), Effect.STEP_SOUND, Material.CACTUS);

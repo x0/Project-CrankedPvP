@@ -6,7 +6,10 @@ import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.ReaperAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
-import net.crankedpvp.crankedutils.utils.*;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
+import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -21,7 +24,6 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -120,7 +122,7 @@ public class ReaperArmorSet extends ArmorSet {
             } else {
                 super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "ReaperSet");
             }
-            if (Math.random() < hellTrapAbilityChance*0.01) {
+            if (Math.random() < hellTrapAbilityChance/100) {
                 if (CooldownUtils.isCooldownActive(attacker, "reaperAbility")) {
                     return;
                 }

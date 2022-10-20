@@ -8,6 +8,7 @@ import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
@@ -18,7 +19,6 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.metadata.FixedMetadataValue;
-import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
@@ -46,7 +46,8 @@ public class PlagueCarrier extends ArmorIncomingPVPDamageEventEnchant {
             for (LivingEntity livingEntity : victims) {
                 if (!(livingEntity instanceof Player)) continue;
                 livingEntity.getWorld().playSound(livingEntity.getLocation(), Sound.CREEPER_HISS, 1.6f, 0.75f);
-                livingEntity.addPotionEffect(new PotionEffect(PotionEffectType.POISON, (2 + enchantInfo.getLevel()) * 20, enchantInfo.getLevel() >= 7 ? 1 : 0));
+                PotionEffectUtils.addPotionEffect((Player) livingEntity, PotionEffectType.POISON, enchantInfo.getLevel() >= 7 ? 1 : 0, "plague_carrier_poison_death", (2 + enchantInfo.getLevel()) * 20);
+                //livingEntity.addPotionEffect(new PotionEffect(PotionEffectType.POISON, (2 + enchantInfo.getLevel()) * 20, enchantInfo.getLevel() >= 7 ? 1 : 0));
             }
             for (int plagueCarriers = radius / 2; plagueCarriers > 0; --plagueCarriers) {
                 this.spawnPlagueCreeper(victim.getLocation().add(0.0, 1.0, 0.0), enchantInfo.getLevel());
@@ -66,15 +67,21 @@ public class PlagueCarrier extends ArmorIncomingPVPDamageEventEnchant {
             for (Entity ent : event.getEntity().getNearbyEntities(5.0, 4.0, 5.0)) {
                 if (!(ent instanceof LivingEntity)) continue;
                 LivingEntity le = (LivingEntity)ent;
-                le.addPotionEffect(new PotionEffect(PotionEffectType.POISON, level * 2 * 20, level == 8 ? 2 : (level >= 4 ? 1 : 0)));
+                if(!(le instanceof Player))continue;
+                Player nearbyPlayer = (Player)le;
+                PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.POISON, level == 8 ? 2 : (level >= 4 ? 1 : 0), "plague_carrier_poison", level * 2 * 20);
+                //le.addPotionEffect(new PotionEffect(PotionEffectType.POISON, level * 2 * 20, level == 8 ? 2 : (level >= 4 ? 1 : 0)));
                 if (level >= 3) {
-                    le.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, level * 2 * 20, level == 8 ? 2 : (level >= 4 ? 1 : 0)));
+                    PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.BLINDNESS, level == 8 ? 2 : (level >= 4 ? 1 : 0), "plague_carrier_blindness", level * 2 * 20);
+                    //le.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, level * 2 * 20, level == 8 ? 2 : (level >= 4 ? 1 : 0)));
                 }
                 if (level >= 6) {
-                    le.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, level * 2 * 20, level == 8 ? 2 : 1));
+                    PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.WEAKNESS, level == 8 ? 2 : 1, "plague_carrier_weakness", level * 2 * 20);
+                    //le.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, level * 2 * 20, level == 8 ? 2 : 1));
                 }
                 if (level != 8) continue;
-                le.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, level * 2 * 20, 2));
+                PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.SLOW, 2, "plague_carrier_slow", level * 2 * 20);
+                //le.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, level * 2 * 20, 2));
             }
             event.getEntity().remove();
         }

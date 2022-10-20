@@ -76,6 +76,7 @@ public class DuelCommand extends CommandBase {
 
         if(!this.plugin.getDuelManager().hasBeenDueled(duelReceiver)) {
             sender.sendMessage(CC.translate("&cYour team has not been sent a duel request"));
+            return;
         }
         DuelTeam duelSender = DuelsAPI.getDuelTeamByPlayer(player);
 

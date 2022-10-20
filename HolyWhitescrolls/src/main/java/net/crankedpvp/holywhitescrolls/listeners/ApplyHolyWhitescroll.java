@@ -1,8 +1,6 @@
 package net.crankedpvp.holywhitescrolls.listeners;
 
-import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.holywhitescrolls.HolyWhitescrollAPI;
 import net.crankedpvp.holywhitescrolls.HolyWhitescrollsPlugin;
@@ -36,6 +34,12 @@ public class ApplyHolyWhitescroll implements Listener {
 
         if(HolyWhitescrollAPI.hasHolyWhitescroll(event.getCurrentItem())) {
             player.sendMessage(CC.translate("&c&l(!) &cThere is already a holy white scroll equipped on this item"));
+            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            return;
+        }
+
+        if(HolyWhitescrollAPI.isCorrupt(event.getCurrentItem())) {
+            player.sendMessage(CC.translate("&c&l(!) &cThis item is corrupt and no more holy white scrolls can be applied"));
             player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
             return;
         }
