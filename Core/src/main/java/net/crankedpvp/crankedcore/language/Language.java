@@ -14,6 +14,16 @@ import java.util.stream.Collectors;
 
 public enum Language {
 
+    ADMINKIT_HELP,
+    ADMINKIT_GIVE_HELP,
+    ADMINKIT_CREATE_HELP,
+    ADMINKIT_ALREADY_EXISTS,
+    ADMINKIT_CREATED,
+    KIT_RECEIVED,
+    KIT_COOLDOWN,
+    KIT_INVALID_NAME,
+    KIT_NO_ACCESS,
+
     BLESS,
     MOTD,
     NO_PERMISSION,

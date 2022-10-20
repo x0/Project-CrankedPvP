@@ -16,6 +16,7 @@ import net.crankedpvp.crankedcore.language.LanguageHandler;
 import net.crankedpvp.crankedcore.listeners.*;
 import net.crankedpvp.crankedcore.managers.CommandBlockerManager;
 import net.crankedpvp.crankedcore.managers.StaffChatManager;
+import net.crankedpvp.crankedcore.struct.kits.KitManager;
 import net.crankedpvp.crankedcore.tasks.AutoBroadcastTask;
 import net.crankedpvp.crankedcore.utils.ConfigManager;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
@@ -36,6 +37,7 @@ public class CrankedCore extends JavaPlugin {
     private CommandBlockerManager commandBlockerManager;
     private ProtocolManager protocolManager;
     private ConfigManager configManager;
+    private KitManager kitManager;
 
 
 
@@ -51,6 +53,7 @@ public class CrankedCore extends JavaPlugin {
         this.staffChatManager = new StaffChatManager();
         this.crankedUserManager = new CrankedUserManager(this);
         this.commandBlockerManager = new CommandBlockerManager(this);
+        this.kitManager = new KitManager();
         this.configManager = new ConfigManager(this);
         configManager.setupFiles();
         this.commandBlockerManager.loadCommands(this);
@@ -119,6 +122,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new GiveallCommand());
         this.commandManager.register(new BlockCommandCommand(this));
         this.commandManager.register(new HealCommand());
+        this.commandManager.register(new AdminKitCommand(this));
 
 
 

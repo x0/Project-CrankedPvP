@@ -2,7 +2,6 @@ package net.crankedpvp.underworld.listeners;
 
 import net.crankedpvp.bosses.BossPlugin;
 import net.crankedpvp.bosses.events.BossDeathEvent;
-import net.crankedpvp.bosses.struct.BossManager;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageIndicatorsUtil;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
@@ -52,7 +51,7 @@ public class UnderworldMobListener implements Listener {
         if (event.getKiller() == null) return;
 
         double exp = ThreadLocalRandom.current().nextDouble(underworldBoss.getMinExp(), underworldBoss.getMaxExp());
-        UnderworldPlayer underworldPlayer = underworldPlayerManager.getOrCreate(event.getKiller());
+        UnderworldPlayer underworldPlayer = this.underworldPlayerManager.getOrCreate(event.getKiller());
         UnderworldLevel underworldLevel = this.underworldLevelManager.getFromCache(underworldPlayer.getNextLevel());
 
         DamageIndicatorsUtil.showToPlayer(event.getEntity(), underworldPlayer.getPlayer(), CC.translate("&a&l+" + NumberUtils.formatMoney(exp) + " EXP"));
