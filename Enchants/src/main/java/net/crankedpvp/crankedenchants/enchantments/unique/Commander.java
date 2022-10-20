@@ -9,11 +9,11 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamag
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.GameMode;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 public class Commander extends ArmorIncomingPVPDamageEventEnchant {
@@ -42,7 +42,8 @@ public class Commander extends ArmorIncomingPVPDamageEventEnchant {
                 if (!PVPUtils.canPvPInRegion(nearbyPlayer)) return;
                 FPlayer fPlayerNearby = FPlayers.getInstance().getByPlayer(nearbyPlayer);
                 if (fPlayer.getRelationTo(fPlayerNearby).isAtMost(Relation.NEUTRAL)) return;
-                nearbyPlayer.addPotionEffect(new PotionEffect(PotionEffectType.FAST_DIGGING, 80, 1, true));
+                PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.FAST_DIGGING, 1, "commander_haste", enchantInfo.getLevel() * 20);
+                //nearbyPlayer.addPotionEffect(new PotionEffect(PotionEffectType.FAST_DIGGING, 80, 1, true));
             });
             super.registerCooldown(victim, cooldown);
         }

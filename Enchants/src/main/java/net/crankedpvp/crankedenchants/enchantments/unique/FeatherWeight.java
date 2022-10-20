@@ -4,10 +4,10 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnch
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 public class FeatherWeight extends WeaponDamageEventEnchant {
@@ -23,7 +23,8 @@ public class FeatherWeight extends WeaponDamageEventEnchant {
 
         if (Math.random() <= enchantedItemBuilder.getEnchantmentLevel(this) * 0.2) {
             int level = enchantedItemBuilder.getEnchantmentLevel(this);
-            attacker.addPotionEffect(new PotionEffect(PotionEffectType.FAST_DIGGING, level* 20, level - 1), true);
+            PotionEffectUtils.addPotionEffect(attacker, PotionEffectType.SPEED, level - 1, "featherweight", level* 20);
+            //attacker.addPotionEffect(new PotionEffect(PotionEffectType.FAST_DIGGING, level* 20, level - 1), true);
         }
     }
 }

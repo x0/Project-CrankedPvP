@@ -5,10 +5,10 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnch
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 public class Berserk extends WeaponDamageEventEnchant {
@@ -25,7 +25,9 @@ public class Berserk extends WeaponDamageEventEnchant {
         if (!(victim instanceof Player)) return;
         if (Math.random() < procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
             if (!attacker.hasPotionEffect(PotionEffectType.INCREASE_DAMAGE))
-                attacker.addPotionEffect(new PotionEffect(PotionEffectType.INCREASE_DAMAGE, enchantedItemBuilder.getEnchantmentLevel(this) * 20, 1));
+                PotionEffectUtils.addPotionEffect(attacker, PotionEffectType.INCREASE_DAMAGE, 1, "berserk", enchantedItemBuilder.getEnchantmentLevel(this) * 20);
+
+            //attacker.addPotionEffect(new PotionEffect(PotionEffectType.INCREASE_DAMAGE, enchantedItemBuilder.getEnchantmentLevel(this) * 20, 1));
         }
     }
 }

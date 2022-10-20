@@ -1,15 +1,12 @@
 package net.crankedpvp.crankedutils.utils;
 
 import lombok.Getter;
-
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.potion.PotionCache;
 import net.crankedpvp.crankedutils.potion.PotionManager;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -84,10 +81,8 @@ public final class PotionEffectUtils implements Listener {
 
     public static void addPotionEffect(Player player, PotionEffectType type, int level, String id) {
         Bukkit.getScheduler().runTaskLater(CrankedUtils.getInstance(), () -> {
-
             potionManager.getCrankedPotionPlayer(player.getUniqueId()).addPotionEffect(type, level, id);
         }, 1L);
-
     }
 
     public static int getPlayerEffectLevel(Player player, PotionEffectType type) {

@@ -163,7 +163,7 @@ public class DracoArmorSet extends ArmorSet {
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "DracoSet");
-            if (Math.random() * 100 < abilityChance) {
+            if (Math.random() < abilityChance / 100) {
                 procDracoAbility(attacker, (Player) attacked);
             }
         }
