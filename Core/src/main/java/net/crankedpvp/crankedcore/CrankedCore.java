@@ -53,8 +53,7 @@ public class CrankedCore extends JavaPlugin {
         this.staffChatManager = new StaffChatManager();
         this.crankedUserManager = new CrankedUserManager(this);
         this.commandBlockerManager = new CommandBlockerManager(this);
-        this.kitManager = new KitManager();
-        this.kitManager.loadAll();
+
         this.configManager = new ConfigManager(this);
         configManager.setupFiles();
         this.commandBlockerManager.loadCommands(this);
@@ -62,7 +61,8 @@ public class CrankedCore extends JavaPlugin {
         registerCommands();
         registerListeners();
         crankedUserManager.loadAll();
-        
+        this.kitManager = new KitManager();
+        this.kitManager.loadAll();
         autoBroadcastTask = new AutoBroadcastTask(this);
         autoBroadcastTask.setupMessages();
         autoBroadcastTask.runTaskTimerAsynchronously(this, 20, 90*20);
@@ -71,9 +71,9 @@ public class CrankedCore extends JavaPlugin {
     }
 
     public void onDisable() {
+        this.kitManager.saveAll();
         crankedUserManager.saveAll();
         this.commandBlockerManager.saveCommands(this);
-        this.kitManager.saveAll();
         instance = null;
     }
 
