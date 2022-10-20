@@ -23,6 +23,7 @@ public enum EnchantType {
     AXE(Material.DIAMOND_AXE, true, Material.WOOD_AXE, Material.IRON_AXE, Material.STONE_AXE, Material.GOLD_AXE, Material.DIAMOND_AXE),
     HOE(Material.DIAMOND_HOE, true, Material.WOOD_HOE, Material.IRON_HOE, Material.STONE_HOE, Material.GOLD_HOE, Material.DIAMOND_HOE),
     TOOL(Material.GOLD_PICKAXE, true, EnchantType.PICKAXE, EnchantType.SHOVEL, EnchantType.AXE, EnchantType.HOE),
+    PICKAXE_SHOVEL(Material.IRON_PICKAXE, true, EnchantType.PICKAXE, EnchantType.SHOVEL),
     ARMOR(Material.GOLD_CHESTPLATE, true, EnchantType.HELMET, EnchantType.CHESTPLATE, EnchantType.LEGGINGS, EnchantType.BOOTS),
     BOOTS_AND_HELMET(Material.GOLD_BOOTS, true, EnchantType.BOOTS, EnchantType.HELMET),
     WEAPON(Material.GOLD_SWORD, true, EnchantType.SWORD, EnchantType.AXE),
