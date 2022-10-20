@@ -2,6 +2,7 @@ package net.crankedpvp.crankedcore.struct.kits;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -27,6 +28,18 @@ public class Kit implements NewKeyToSave<String>, Cloneable {
 
     public void supplyKit(Player player) {
         player.getInventory().addItem(this.lootList);
+    }
+
+    public String getPermission() {
+        return "cranked.kit." + key;
+    }
+
+    public String getDisplayName() {
+        return StringUtils.toNiceString(getKey());
+    }
+
+    public boolean hasAccess(Player player) {
+        return player.hasPermission(getPermission());
     }
 
     @Override
