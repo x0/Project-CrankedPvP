@@ -67,3 +67,14 @@ HEAL_COOLDOWN: "&a&lCore &8➥ &7You &ccannot&7 use /heal for another &f%left%&7
 ADMIN_RELOADING: "&a&lCore &8➥ &7Reloading configs now..."
 ADMIN_RELOADED: "&a&lCore &8➥ &7Reloaded configs and other cool stuff. Took &d%took%ms&7."
 
+ADMINKIT_HELP: "&7/ckit &c<give/create/delete>"
+ADMINKIT_GIVE_HELP: "&7/ckit &cgive <kit> <player>"
+ADMINKIT_CREATE_HELP: "&7/ckit &ccreate <name> <cooldown> <displayname>"
+ADMINKIT_ALREADY_EXISTS: "&c&lKit &8➥ &7This kit already exists"
+ADMINKIT_CREATED: "&a&lKit &8➥ &7Kit successfully created"
+
+
+KIT_RECEIVED: "&a&lKit &8➥ &7You have received the %kit% kit"
+KIT_COOLDOWN: "&c&lKit &8➥ &7You have to wait another %time%"
+KIT_INVALID_NAME: "&c&lKit &8➥ &7Invalid kit name"
+KIT_NO_ACCESS: "&c&lKit &8➥ &7You do not have access to this kit"
