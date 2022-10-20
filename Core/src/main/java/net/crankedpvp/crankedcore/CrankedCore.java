@@ -54,6 +54,7 @@ public class CrankedCore extends JavaPlugin {
         this.crankedUserManager = new CrankedUserManager(this);
         this.commandBlockerManager = new CommandBlockerManager(this);
         this.kitManager = new KitManager();
+        this.kitManager.loadAll();
         this.configManager = new ConfigManager(this);
         configManager.setupFiles();
         this.commandBlockerManager.loadCommands(this);
@@ -72,6 +73,7 @@ public class CrankedCore extends JavaPlugin {
     public void onDisable() {
         crankedUserManager.saveAll();
         this.commandBlockerManager.saveCommands(this);
+        this.kitManager.saveAll();
         instance = null;
     }
 
@@ -123,6 +125,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new BlockCommandCommand(this));
         this.commandManager.register(new HealCommand());
         this.commandManager.register(new AdminKitCommand(this));
+        this.commandManager.register(new KitCommand());
 
 
 

@@ -27,15 +27,17 @@ public class GlobalKitsGUI {
         ItemBuilder itemBuilder = new ItemBuilder(Material.CHEST, "&b&lDefault Kits",
                 "&7Click to view the default",
                 "&7kits on cranked");
-        this.gui.setItem(1, 3, new GuiItem(itemBuilder.colorize().build(), event -> {
+        this.gui.setItem(1, 4, new GuiItem(itemBuilder.colorize().build(), event -> {
+            RankKitsGUI rankKitsGUI = new RankKitsGUI(player);
+            rankKitsGUI.getGui().open(player);
         }));
     }
 
     private void setupGodlyKitsItem() {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.CHEST, "&c&lGodly Kits",
+        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, "&c&lGodly Kits",
                 "&7Click to view the default",
                 "&7kits on cranked");
-        this.gui.setItem(1, 7, new GuiItem(itemBuilder.colorize().build(), event -> {
+        this.gui.setItem(1, 6, new GuiItem(itemBuilder.colorize().build(), event -> {
             this.player.closeInventory();
             GkitsUI gkitsUI = new GkitsUI(this.player);
             gkitsUI.getGkitsUI().open(this.player);
