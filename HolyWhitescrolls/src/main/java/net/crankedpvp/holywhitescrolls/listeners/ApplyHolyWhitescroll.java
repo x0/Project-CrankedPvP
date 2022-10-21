@@ -25,7 +25,7 @@ public class ApplyHolyWhitescroll implements Listener {
         Player player = (Player) event.getWhoClicked();
 
         if(!HolyWhitescrollAPI.isHolyWhitescroll(event.getCursor())) return;
-
+        event.setCancelled(true);
         if(!ItemUtils.isWeapon(event.getCurrentItem()) && !ItemUtils.isArmor(event.getCurrentItem())) {
             player.sendMessage(CC.translate("&c&l(!) &cYou cannot apply a holy white scroll to this item"));
             player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
@@ -44,7 +44,6 @@ public class ApplyHolyWhitescroll implements Listener {
             return;
         }
 
-        event.setCancelled(true);
 
         ItemStack cursor = event.getCursor();
         int amount = cursor.getAmount();

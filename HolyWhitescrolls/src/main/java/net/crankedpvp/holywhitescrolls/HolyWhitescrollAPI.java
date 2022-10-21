@@ -1,6 +1,7 @@
 package net.crankedpvp.holywhitescrolls;
 
 import de.tr7zw.nbtapi.NBTItem;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.inventory.ItemStack;
 
@@ -28,7 +29,7 @@ public class HolyWhitescrollAPI {
         if(itemStack == null) return null;
         ItemBuilder itemBuilder = new ItemBuilder(itemStack);
         List<String> lore = itemBuilder.getLore();
-        lore.removeIf(line -> line.contains("*HOLY*"));
+        lore.removeIf(line -> line.equals(CC.translate("&f&lPROTECTED (&6&l*HOLY*&f&l)")));
         itemBuilder.setLore(lore);
         itemBuilder.addLore("");
         itemBuilder.addLore("&c&lCORRUPT &7(Holy White Scrolls Blocked)");

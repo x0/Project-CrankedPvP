@@ -6,10 +6,7 @@ import net.crankedpvp.loottable.struct.LootRarity;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class LootTableAPI {
@@ -32,7 +29,7 @@ public class LootTableAPI {
         return commonItems.get(rand.nextInt(commonItems.size() - 1));
     }
 
-    public static List<ItemStack> getAllLootFromLootTable(LootTableType type) {
+    public static List<ItemStack> getLootSortedByMaterial(LootTableType type) {
         List<ItemStack> items = new ArrayList<>();
         for (List<ItemStack> itemStackList : lootTableManager.getLootTable(type).getLootRarityMap().values()) {
             items.addAll(itemStackList);
@@ -41,6 +38,17 @@ public class LootTableAPI {
         return items;
 
     }
+
+    public static List<ItemStack> getLootSortedByRarity(LootTableType lootTable) {
+        Map<LootRarity, List<ItemStack>> map = lootTableManager.getLootTable(lootTable).getLootRarityMap();
+        List<ItemStack> items = new ArrayList<>();
+        for(LootRarity lootRarity : LootRarity.values()) {
+            if(map.containsKey(lootRarity) && !map.get(lootRarity).isEmpty())
+                items.addAll(map.get(lootRarity));
+        }
+        return items;
+    }
+
 
 
 }

@@ -36,7 +36,7 @@ public class LootPreviewGUI {
 
         cratePreviewInventory.setItem(1, 5, new GuiItem(createGUIItem()));
 
-        for(ItemStack itemStack : LootTableAPI.getAllLootFromLootTable(LootTableType.valueOf(type.name()))) {
+        for(ItemStack itemStack : LootTableAPI.getLootSortedByRarity(LootTableType.valueOf(type.name()))) {
             this.cratePreviewInventory.addItem(new GuiItem(itemStack, event -> {
                 if(event.getWhoClicked().isOp()) event.getWhoClicked().getInventory().addItem(itemStack);
             }));

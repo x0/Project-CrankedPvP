@@ -34,7 +34,7 @@ public class SlotBotAPI {
     }
 
     public static List<ItemStack> getRewards() {
-        return LootTableAPI.getAllLootFromLootTable(LootTableType.SLOTBOT);
+        return LootTableAPI.getLootSortedByRarity(LootTableType.SLOTBOT);
     }
 
     public static ItemStack getRandomItem() {

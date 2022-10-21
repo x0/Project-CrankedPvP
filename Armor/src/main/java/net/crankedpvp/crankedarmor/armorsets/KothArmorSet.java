@@ -1,9 +1,9 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import de.tr7zw.nbtapi.NBTItem;
-import net.crankedpvp.crankedarmor.CrankedArmor;
-import net.crankedpvp.crankedarmor.listeners.KothSetListener;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -12,17 +12,18 @@ import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.PotionEffectAddEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
-public class KothArmorSet extends ArmorSet {
-    public KothArmorSet() {
-        CrankedArmor.getInstance().getServer().getPluginManager().registerEvents(new KothSetListener(), CrankedArmor.getInstance());
-    }
+public class KothArmorSet extends ArmorSet implements Listener {
 
     @ConfigValue
     private double damagePercentIncreaseToPlayers = 20;
@@ -125,5 +126,15 @@ public class KothArmorSet extends ArmorSet {
         nbtItem.setBoolean("enchanted", enchanted);
         nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
+    }
+
+    @EventHandler
+    public void onPotionEffectInKothSet(PotionEffectAddEvent event) {
+        if (!(event.getEntity() instanceof Player)) return;
+        Player player = ((Player) event.getEntity());
+        if (CrankedArmorAPI.getCurrentArmorSet(player) != null && Objects.equals(CrankedArmorAPI.getCurrentArmorSet(player), ArmorSetRegister.getInstance().getArmorSetFromID("koth"))) {
+            if (PotionEffectUtils.getDebuffsList().contains(event.getEffect().getType()))
+                event.setCancelled(true);
+        }
     }
 }

@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedcore.data;
 
-import com.google.gson.JsonElement;
 import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedcore.struct.kits.Kit;
