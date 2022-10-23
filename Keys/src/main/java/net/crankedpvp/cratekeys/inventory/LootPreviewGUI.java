@@ -21,7 +21,7 @@ public class LootPreviewGUI {
 
     public LootPreviewGUI(CrateType type) {
 
-        this.cratePreviewInventory = new PaginatedGui(6, 45, type.getName() + " Crate Loot Preview");
+        this.cratePreviewInventory = new PaginatedGui(6, 28, type.getName() + " Crate Loot Preview");
         cratePreviewInventory.setDefaultClickAction(event -> event.setCancelled(true));
         cratePreviewInventory.getFiller().fillBorder(new GuiItem(GuiUtil.createFillerItem()));
 

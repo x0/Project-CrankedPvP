@@ -43,7 +43,9 @@ public class LootTableEditGUI {
                     event.getWhoClicked().sendMessage(CC.translate("&c&l(!)&c Removed " + ItemUtils.getDisplayName(item) + "&c from the " + lootTable.getLootTableType().getFancy() + " - " + lootRarity.getFancy()));
                     lootEditGUI.removeItem(event.getSlot());
                     lootTable.removeItem(lootRarity, item);
+                    return;
                 }
+                event.getWhoClicked().getInventory().addItem(item.clone());
             }));
         }
     }
