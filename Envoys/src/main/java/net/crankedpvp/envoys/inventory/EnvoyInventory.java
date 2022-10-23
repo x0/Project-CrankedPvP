@@ -23,9 +23,22 @@ public class EnvoyInventory {
     public EnvoyInventory() {
         this.envoyInventory = new Gui(GuiType.HOPPER, "Cranked Envoys");
         this.envoyInventory.setDefaultClickAction(event -> event.setCancelled(true));
-        this.envoyInventory.setItem(2, new GuiItem(createInformationItem()));
-        this.envoyInventory.setItem(Arrays.asList(0, 4), new GuiItem(createExitItem(), event -> event.getWhoClicked().closeInventory()));
-        this.envoyInventory.setItem(Arrays.asList(1, 3), new GuiItem(createFillerItem()));
+        this.envoyInventory.setItem(1, new GuiItem(createInformationItem()));
+        this.envoyInventory.setItem(3, new GuiItem(createPreviewLootItem(), event -> {
+            event.getWhoClicked().closeInventory();
+            LootPreviewInventory lootPreviewInventory = new LootPreviewInventory();
+            lootPreviewInventory.getUI().open(event.getWhoClicked());
+        }));
+        //this.envoyInventory.setItem(Arrays.asList(0, 4), new GuiItem(createExitItem(), event -> event.getWhoClicked().closeInventory()));
+        this.envoyInventory.setItem(Arrays.asList(2, 0, 4), new GuiItem(createFillerItem()));
+
+    }
+
+    private ItemStack createPreviewLootItem() {
+        final ItemBuilder itemBuilder = new ItemBuilder(Material.CHEST, "&c&lEnvoy Loot");
+        itemBuilder.setLore(Arrays.asList("&7Click to view the contents of",
+                "&7the envoy event rewards"));
+        return itemBuilder.colorize().build();
 
     }
 
