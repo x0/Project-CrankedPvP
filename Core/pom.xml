@@ -34,6 +34,10 @@
             <groupId>net.crankedpvp</groupId>
         </dependency>
         <dependency>
+            <artifactId>Lootboxes</artifactId>
+            <groupId>net.crankedpvp</groupId>
+        </dependency>
+        <dependency>
             <artifactId>Spawners</artifactId>
             <groupId>net.crankedpvp</groupId>
             <version>1.0</version>

@@ -9,6 +9,7 @@ import net.crankedpvp.crankedutils.utils.GuiUtil;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.duels.DuelsPlugin;
+import net.crankedpvp.duels.struct.DuelManager;
 import net.crankedpvp.duels.struct.DuelMatch;
 import net.crankedpvp.duels.struct.DuelSetting;
 import net.crankedpvp.duels.struct.DuelTeam;
@@ -65,14 +66,14 @@ public class DuelSettingsUI {
                     "&7Click &fhere &7to accept the duel",
                     "/duel accept " + senderTeam.getDuelTeamLeader().getName());
             clickable.sendToPlayer(receiverTeam.getDuelTeamLeader());
-            senderTeam.getDuelTeamLeader().sendMessage(CC.translate("&e&l(!) &eDuel request sent to " + receiverTeam.getDuelTeamLeader().getName() + "'s team"));
-            senderTeam.getDuelTeamLeader().sendMessage(CC.translate("&eThis duel request will expire in &730 seconds"));
+            senderTeam.getDuelTeamLeader().sendMessage(CC.translate(DuelManager.prefix + "&eDuel request sent to " + receiverTeam.getDuelTeamLeader().getName() + "'s team"));
+            senderTeam.getDuelTeamLeader().sendMessage(CC.translate(DuelManager.prefix + "&eThis duel request will expire in &730 seconds"));
 
             DuelsPlugin.getInstance().getServer().getScheduler().runTaskLater(DuelsPlugin.getInstance(), () -> {
                 if(!duelMatch.isActive()) {
                     DuelsPlugin.getInstance().getDuelManager().getDuelMatches().remove(duelMatch);
-                    duelMatch.getTeamOne().getDuelTeamLeader().sendMessage(CC.translate("&c&l(!) &cYour duel request to " + duelMatch.getTeamTwo().getDuelTeamLeader().getName() + " has expired"));
-                    duelMatch.getTeamTwo().getDuelTeamLeader().sendMessage(CC.translate("&c&l(!) &cThe incoming duel request from "  + duelMatch.getTeamOne().getDuelTeamLeader().getName() + " has expired"));
+                    duelMatch.getTeamOne().getDuelTeamLeader().sendMessage(CC.translate(DuelManager.prefix + "&cYour duel request to " + duelMatch.getTeamTwo().getDuelTeamLeader().getName() + " has expired"));
+                    duelMatch.getTeamTwo().getDuelTeamLeader().sendMessage(CC.translate(DuelManager.prefix + "&cThe incoming duel request from "  + duelMatch.getTeamOne().getDuelTeamLeader().getName() + " has expired"));
                     SoundUtils.tryPlayErrorSound(duelMatch.getTeamTwo().getDuelTeamLeader());
                     SoundUtils.tryPlayErrorSound(duelMatch.getTeamOne().getDuelTeamLeader());
                 }

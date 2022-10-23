@@ -8,6 +8,7 @@ import net.crankedpvp.duels.DuelsAPI;
 import net.crankedpvp.duels.DuelsPlugin;
 import net.crankedpvp.duels.inventory.DuelAcceptUI;
 import net.crankedpvp.duels.inventory.DuelSettingsUI;
+import net.crankedpvp.duels.struct.DuelManager;
 import net.crankedpvp.duels.struct.DuelMatch;
 import net.crankedpvp.duels.struct.DuelTeam;
 import org.bukkit.command.CommandSender;
@@ -43,7 +44,7 @@ public class DuelCommand extends CommandBase {
         }
 
         if(this.plugin.getDuelManager().getDuelMatches().contains(DuelsAPI.getDuelMatchByPlayer(sender))) {
-            sender.sendMessage(CC.translate("&cYou have already sent another team a duel request"));
+            sender.sendMessage(CC.translate(DuelManager.prefix + "&cYou have already sent another team a duel request"));
             SoundUtils.tryPlayErrorSound(sender);
             return;
         }
@@ -51,7 +52,7 @@ public class DuelCommand extends CommandBase {
         DuelTeam senderDuelTeam = DuelsAPI.getDuelTeamByPlayer(sender);
         DuelTeam receiverDuelTeam = DuelsAPI.getDuelTeamByPlayer(toDuel);
         if(senderDuelTeam.getAmountOfPlayers() != receiverDuelTeam.getAmountOfPlayers()) {
-            sender.sendMessage(CC.translate("&c&l(!) &cYour team &7(" + senderDuelTeam.getAmountOfPlayers() + " players) &cdoes not have equal players to this team"));
+            sender.sendMessage(CC.translate(DuelManager.prefix + "&cYour team &7(" + senderDuelTeam.getAmountOfPlayers() + " players) &cdoes not have equal players to this team"));
             return;
         }
 
@@ -70,18 +71,18 @@ public class DuelCommand extends CommandBase {
         Player sender = ((Player) commandSender);
         DuelTeam duelReceiver = DuelsAPI.getDuelTeamByPlayer(sender);
         if(!sender.getName().equals(duelReceiver.getDuelTeamLeader().getName())) {
-            sender.sendMessage(CC.translate("&cOnly the team leader can accept duel requests"));
+            sender.sendMessage(CC.translate(DuelManager.prefix + "&cOnly the team leader can accept duel requests"));
             return;
         }
 
         if(!this.plugin.getDuelManager().hasBeenDueled(duelReceiver)) {
-            sender.sendMessage(CC.translate("&cYour team has not been sent a duel request"));
+            sender.sendMessage(CC.translate(DuelManager.prefix + "&cYour team has not been sent a duel request"));
             return;
         }
         DuelTeam duelSender = DuelsAPI.getDuelTeamByPlayer(player);
 
         if(duelReceiver.getAmountOfPlayers() != duelSender.getAmountOfPlayers()) {
-            sender.sendMessage(CC.translate("&c&l(!) &cYour team &7(" + duelReceiver.getAmountOfPlayers() + " players) &cdoes not have equal amount of players to this team"));
+            sender.sendMessage(CC.translate(DuelManager.prefix + "&cYour team &7(" + duelReceiver.getAmountOfPlayers() + " players) &cdoes not have equal amount of players to this team"));
             return;
         }
 

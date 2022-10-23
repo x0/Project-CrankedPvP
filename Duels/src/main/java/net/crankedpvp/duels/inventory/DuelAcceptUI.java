@@ -41,11 +41,11 @@ public class DuelAcceptUI {
             if(forceClose) return;
             DuelManager duelManager = DuelsPlugin.getInstance().getDuelManager();
             duelMatch.getTeamOne().getDuelPlayersAsPlayers().forEach(player -> {
-                player.sendMessage(CC.translate("&c&l(!) &c" + duelMatch.getTeamTwo().getDuelTeamLeader().getName() + "'s team has declined the duel"));
+                player.sendMessage(CC.translate(DuelManager.prefix + "&c" + duelMatch.getTeamTwo().getDuelTeamLeader().getName() + "'s team has declined the duel"));
                 SoundUtils.tryPlayErrorSound(player);
             });
             duelMatch.getTeamTwo().getDuelPlayersAsPlayers().forEach(player -> {
-                player.sendMessage(CC.translate("&c&l(!) &cYour team has declined the duel against " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s team"));
+                player.sendMessage(CC.translate(DuelManager.prefix + "&cYour team has declined the duel against " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s team"));
                 SoundUtils.tryPlayErrorSound(player);
             });
             duelManager.getDuelMatches().remove(duelMatch);
@@ -61,8 +61,8 @@ public class DuelAcceptUI {
             event.getWhoClicked().closeInventory();
             SoundUtils.tryPlaySuccessfulSound(event.getWhoClicked());
             duelMatch.setActive(true);
-            event.getWhoClicked().sendMessage(CC.translate("&a&l(!) &aAccepted duel against " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s team"));
-            duelMatch.getTeamOne().getDuelTeamLeader().sendMessage(CC.translate("&a&l(!) &aThe player &6" + duelMatch.getReceivingTeam().getDuelTeamLeader().getName() + " &ahas accepted your teams duel request"));
+            event.getWhoClicked().sendMessage(CC.translate(DuelManager.prefix + "&aAccepted duel against " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s team"));
+            duelMatch.getTeamOne().getDuelTeamLeader().sendMessage(CC.translate(DuelManager.prefix + "&aThe player &6" + duelMatch.getReceivingTeam().getDuelTeamLeader().getName() + " &ahas accepted your teams duel request"));
 
             for(Player teamOnePlayer : duelMatch.getTeamOne().getDuelPlayersAsPlayers()) {
                 resetInventory(teamOnePlayer);

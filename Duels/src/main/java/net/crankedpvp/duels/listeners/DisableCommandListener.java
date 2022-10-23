@@ -3,6 +3,8 @@ package net.crankedpvp.duels.listeners;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.duels.DuelsAPI;
 import net.crankedpvp.duels.DuelsPlugin;
+import net.crankedpvp.duels.struct.DuelManager;
+import org.bukkit.Sound;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
@@ -25,7 +27,8 @@ public class DisableCommandListener implements Listener {
                 if(event.getMessage().startsWith(string)) return;
             }
             event.setCancelled(true);
-            event.getPlayer().sendMessage(CC.translate("&c&l(!) &cYou cannot execute this command during a duel"));
+            event.getPlayer().sendMessage(CC.translate(DuelManager.prefix + "&cYou cannot execute this command during a duel"));
+            event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
         }
     }
 }

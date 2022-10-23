@@ -8,10 +8,7 @@ import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.duels.DuelsAPI;
 import net.crankedpvp.duels.DuelsPlugin;
-import net.crankedpvp.duels.struct.DuelMatch;
-import net.crankedpvp.duels.struct.DuelPlayer;
-import net.crankedpvp.duels.struct.DuelSetting;
-import net.crankedpvp.duels.struct.DuelTeam;
+import net.crankedpvp.duels.struct.*;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
@@ -66,9 +63,9 @@ public class PlayerDeathListener implements Listener {
             winners.forEach(winningPlayer -> {
                 this.finalise(winningPlayer);
                 if(duelMatch.getSettings().get(DuelSetting.RISK_INVENTORY)) {
-                    winningPlayer.sendMessage(CC.translate("&aYour team leader has received ALL duel rewards &7(/collect)"));
+                    winningPlayer.sendMessage(CC.translate(DuelManager.prefix + "&aYour team leader has received ALL duel rewards &7(/collect)"));
                 } else {
-                    winningPlayer.sendMessage(CC.translate("&aYour duel items have been stored in your /collect"));
+                    winningPlayer.sendMessage(CC.translate(DuelManager.prefix + "&aYour duel items have been stored in your /collect"));
                 }
                 giveOwnItemsBack(winningPlayer);
             });
@@ -79,14 +76,14 @@ public class PlayerDeathListener implements Listener {
             } else {
                 losers.forEach(loser -> {
                     this.giveOwnItemsBack(loser);
-                    loser.sendMessage(CC.translate("&aYour duel items have been stored in your /collect"));
+                    loser.sendMessage(CC.translate(DuelManager.prefix + "&aYour duel items have been stored in your /collect"));
                 });
             }
             this.plugin.getDuelManager().getDuelMatches().remove(duelMatch);
         }
 
         this.finalise(player);
-        player.sendMessage(CC.translate("&cYou have been eliminated from the duel"));
+        player.sendMessage(CC.translate(DuelManager.prefix + "&cYou have been eliminated from the duel"));
 
     }
 
@@ -95,7 +92,7 @@ public class PlayerDeathListener implements Listener {
         players.addAll(winners.getDuelPlayersAsPlayers());
         players.addAll(losers.getDuelPlayersAsPlayers());
 
-        Bukkit.broadcastMessage(CC.translate("&4" + winners.getDuelTeamLeader().getName() + "'s &cTeam has beaten &4" + losers.getDuelTeamLeader().getName() + "'s &cteam in a duel"));
+        Bukkit.broadcastMessage(CC.translate(DuelManager.prefix + "&4" + winners.getDuelTeamLeader().getName() + "'s &cTeam has beaten &4" + losers.getDuelTeamLeader().getName() + "'s &cteam in a duel"));
 
         players.forEach(player -> {
             double overAllDmgWinners = 0;

@@ -15,6 +15,8 @@ public class DuelManager {
         this.duelMatches = new ArrayList<>();
     }
 
+    public static String prefix = "&e&lDuels &8➥ ";
+
     @Getter
     private List<DuelMatch> duelMatches;
 

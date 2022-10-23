@@ -131,6 +131,7 @@ public class LootboxManager {
         boolean viewRewards = yamlConfiguration.getBoolean("Misc.View.Rewards");
         boolean bundle = yamlConfiguration.getBoolean("Misc.Bundle");
         List<Reward> rewards = getRewards(yamlConfiguration);
+        if(bundle) rewardAmount = rewards.size();
         Lootbox lootbox = new Lootbox(file.getName().replace(".yml", ""), name, header, footer, rewardTitle, rewardLine, jackpotTitle, jackpotLine, material, glowing, viewRewards, rewardAmount, bundle, rewards);
         this.plugin.getLootboxRegister().register(lootbox);
     }

@@ -81,6 +81,7 @@ public class LootboxCommand extends CommandBase {
 
         player.sendMessage(Language.PREFIX.getMessage() + Language.DELETED_LOOTBOX.getMessage().replace("%lootbox%", lootbox));
         player.playSound(player.getLocation(), Sound.LAVA_POP, 2.0F, 2.0F);
+        plugin.getLootboxManager().deleteConfig(lootbox);
         plugin.getLootboxRegister().removeLootbox(lootbox);
     }
 
