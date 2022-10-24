@@ -2,6 +2,7 @@ package net.crankedpvp.crankedenchants.struct.items;
 
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.HeroicEnchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.NbtTags;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -125,6 +126,14 @@ public class EnchantedItemBuilder {
     }
 
     public EnchantedItemBuilder addEnchantment(Enchantment enchantment, int level) {
+        if (enchantment instanceof HeroicEnchantment) {
+            HeroicEnchantment heroicEnchantment = ((HeroicEnchantment) enchantment);
+            String baseEnchantment = heroicEnchantment.getBaseEnchantment();
+            if (this.getEnchantmentsAsString().containsKey(baseEnchantment)) {
+                this.removeEnchantment(baseEnchantment);
+            }
+        }
+
         this.enchantsCompound.setInteger(enchantment.getID(), level);
         ItemStack item = this.nbtItem.getItem();
         ItemMeta itemMeta = item.getItemMeta();
@@ -152,6 +161,26 @@ public class EnchantedItemBuilder {
 
     public void removeEnchantment(Enchantment enchantment) {
         this.enchantsCompound.removeKey(enchantment.getID());
+        ItemStack item = this.nbtItem.getItem();
+        ItemMeta itemMeta = item.getItemMeta();
+        List<String> lore = itemMeta.getLore();
+        if (lore == null) return;
+
+        for (int i = 0; i < this.getEnchantments().size() + 1; i++) {
+            if (lore.get(i).contains(enchantment.getName())) {
+                lore.remove(i);
+                break;
+            }
+        }
+
+
+        itemMeta.setLore(lore);
+        this.nbtItem.getItem().setItemMeta(itemMeta);
+    }
+
+    public void removeEnchantment(String enchantmentID) {
+        this.enchantsCompound.removeKey(enchantmentID);
+        Enchantment enchantment = EnchantRegister.getInstance().getEnchantmentFromID(enchantmentID);
         ItemStack item = this.nbtItem.getItem();
         ItemMeta itemMeta = item.getItemMeta();
         List<String> lore = itemMeta.getLore();

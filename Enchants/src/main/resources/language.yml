@@ -35,6 +35,7 @@ INVALID_ENCHANTMENT_LEVEL: "&c&l(!) &cInvalid enchantment level (max level: {max
 EMPTY_HAND: "&c&l(!) &cPlease hold an item in your hand."
 ALREADY_HAS_ENCHANTMENT: "&c&l(!) &cThis item already has this enchantment with a higher level."
 DOESNT_HAVE_ANY_ENCHANTMENTS: "&c&l(!) &cThis item doesn't have any enchantments."
+APPLY_HEROIC_MISSING_BASE_ENCHANT: "&c&l(!) &cYou need the {enchantment} enchantment to apply this heroic book."
 
 ADMIN_RELOADING: "&c&l(!) &7Reloading configs now..."
 ADMIN_RELOADED: "&c&l(!) &7Reloaded configs and other cool stuff. Took &4%took%ms&7."

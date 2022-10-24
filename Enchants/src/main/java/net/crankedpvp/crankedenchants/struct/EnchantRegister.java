@@ -7,6 +7,7 @@ import net.crankedpvp.crankedenchants.enchantments.cursed.Abyss;
 import net.crankedpvp.crankedenchants.enchantments.cursed.AntiLife;
 import net.crankedpvp.crankedenchants.enchantments.cursed.Fat;
 import net.crankedpvp.crankedenchants.enchantments.cursed.KeyGrind;
+import net.crankedpvp.crankedenchants.enchantments.heroic.AtomicDetonate;
 import net.crankedpvp.crankedenchants.enchantments.soul.*;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
@@ -55,7 +56,8 @@ public class EnchantRegister {
                 new Commander(), new Trickster(), new Tray(), new Detonate(), new Teleblock(), new Paradox(), new NaturesWrath(), new DeathGod(), new Barbarian(),
                 new Inversion(), new Devour(), new Cleave(), new SpiritLink(), new Leadership(), new Disintegrate(), new Protection(), new Blacksmith(), new EnderWalker(),
                 new Assassin(), new Destruction(), new PlagueCarrier(), new SelfDestruct(), new UndeadRuse(), new Heavy(), new ArrowDeflect(), new Block(), new SmokeBomb(),
-                new Enrage(), new Immortal(), new AntiGank(), new Headless(), new Lucky(), new Abyss(), new AntiLife(), new Fat(), new KeyGrind(), new Judgement(), new Platemail()
+                new Enrage(), new Immortal(), new AntiGank(), new Headless(), new Lucky(), new Abyss(), new AntiLife(), new Fat(), new KeyGrind(), new Judgement(), new Platemail(),
+                new AtomicDetonate()
         );
     }
 

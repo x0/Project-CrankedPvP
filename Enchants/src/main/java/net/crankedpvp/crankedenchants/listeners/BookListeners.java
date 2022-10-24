@@ -5,12 +5,14 @@ import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.HeroicEnchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.items.BookBuilder;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.RomanNumeral;
+import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.GameMode;
 import org.bukkit.Sound;
@@ -157,6 +159,11 @@ public class BookListeners implements Listener {
                 event.setCurrentItem(enchantedItemBuilder.build());
                 Language.ITEM_PROTECTED_BY_WHITE_SCROLL.send(player);
                 break;
+            case HEROIC_MISSING_BASE_ENCHANT:
+                event.setCancelled(true);
+                HeroicEnchantment heroicEnchantment = ((HeroicEnchantment) enchantment);
+                Language.APPLY_HEROIC_MISSING_BASE_ENCHANT.send(player, str -> str.replace("{enchantment}", StringUtils.toNiceString(heroicEnchantment.getBaseEnchantment())));
+                break;
         }
     }
 
@@ -182,6 +189,13 @@ public class BookListeners implements Listener {
             return EnchantResult.NOT_ENOUGH_SLOTS;
         }
 
+        if (enchantment instanceof HeroicEnchantment) {
+            HeroicEnchantment heroicEnchantment = ((HeroicEnchantment) enchantment);
+            if (!enchantedItemBuilder.getEnchantmentsAsString().containsKey(heroicEnchantment.getBaseEnchantment())) {
+                return EnchantResult.HEROIC_MISSING_BASE_ENCHANT;
+            }
+        }
+
         if (bookBuilder.getSuccessRate() > this.generateChance()) {
             return EnchantResult.SUCCESS;
         }
@@ -199,7 +213,7 @@ public class BookListeners implements Listener {
     }
 
     private enum EnchantResult {
-        SUCCESS, FAIL, DESTROY, INVALID_COUNT, INVALID_TYPE, CONTAINS_LOWER_LEVEL, CONTAINS_HIGHER_LEVEL, NOT_ENOUGH_SLOTS, PROTECTED
+        SUCCESS, FAIL, DESTROY, INVALID_COUNT, INVALID_TYPE, CONTAINS_LOWER_LEVEL, CONTAINS_HIGHER_LEVEL, NOT_ENOUGH_SLOTS, PROTECTED, HEROIC_MISSING_BASE_ENCHANT
     }
 
     private int generateChance() {

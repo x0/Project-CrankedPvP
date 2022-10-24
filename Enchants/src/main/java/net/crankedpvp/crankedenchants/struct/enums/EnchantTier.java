@@ -18,13 +18,14 @@ import java.util.Locale;
 @Getter
 public enum EnchantTier {
 
-    SIMPLE(CC.Gray, (short) 0, 6, 1),
-    UNIQUE(CC.Green, (short) 5, 5, 2),
-    ELITE(CC.Aqua, (short) 3, 4, 5),
-    ULTIMATE(CC.Yellow, (short) 4, 3, 10),
-    LEGENDARY(CC.Gold, (short) 1, 2, 20),
-    SOUL(CC.Red, (short) 14, 1, 0),
-    CURSED(CC.DarkRed, (short) 14, 0, 0)
+    SIMPLE(CC.Gray, (short) 0, 10, 1),
+    UNIQUE(CC.Green, (short) 5, 9, 2),
+    ELITE(CC.Aqua, (short) 3, 8, 5),
+    ULTIMATE(CC.Yellow, (short) 4, 7, 10),
+    LEGENDARY(CC.Gold, (short) 1, 6, 20),
+    HEROIC(CC.LightPurple, (short) 2, 5, 0),
+    SOUL(CC.Red, (short) 14, 4, 0),
+    CURSED(CC.DarkRed, (short) 14, 3, 0),
     ;
 
     private final String color;
