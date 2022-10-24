@@ -21,6 +21,7 @@ public class CrankedUser implements KeyToSave {
     private boolean factionLandTitleEnabled;
     private boolean killTitleEnabled;
     private boolean isCombatTagTimerEnabled;
+    private boolean ciConfirmEnabled;
     private HashMap<String, Long> kitCooldownMap;
     private UUID uuid;
 

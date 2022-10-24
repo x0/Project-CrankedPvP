@@ -193,11 +193,7 @@ public class TeamCommand extends CommandBase {
             return;
         }
 
-        Team team = TeamsAPI.getTeamFromPlayer(sender);
-        List<Player> members = team.getMembers();
-        members.remove(sender);
-        team.setMembers(members);
-
+        TeamsAPI.removePlayerFromTeam(sender);
         sender.sendMessage(CC.translate("&aYou have left your team"));
         sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
 

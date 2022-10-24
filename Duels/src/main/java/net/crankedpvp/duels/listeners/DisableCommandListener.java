@@ -26,6 +26,7 @@ public class DisableCommandListener implements Listener {
             for(String string : allowedCommands) {
                 if(event.getMessage().startsWith(string)) return;
             }
+            if(event.getPlayer().hasPermission("cranked.admin")) return;
             event.setCancelled(true);
             event.getPlayer().sendMessage(CC.translate(DuelManager.prefix + "&cYou cannot execute this command during a duel"));
             event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);

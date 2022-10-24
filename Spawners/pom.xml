@@ -47,5 +47,13 @@
             <groupId>net.crankedpvp</groupId>
             <artifactId>Shop</artifactId>
         </dependency>
+        <dependency>
+            <artifactId>Keys</artifactId>
+            <groupId>net.crankedpvp</groupId>
+        </dependency>
+        <dependency>
+            <artifactId>Enchants</artifactId>
+            <groupId>net.crankedpvp</groupId>
+        </dependency>
     </dependencies>
 </project>

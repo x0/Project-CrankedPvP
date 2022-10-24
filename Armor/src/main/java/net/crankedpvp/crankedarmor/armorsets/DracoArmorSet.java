@@ -111,7 +111,7 @@ public class DracoArmorSet extends ArmorSet {
         lore.add(CC.translate("&8 ● &c+25% Outgoing Damage."));
         lore.add(CC.translate("&8 ● &c-20% Incoming Damage."));
         lore.add(CC.translate("&8 ● &cDraco Fire Blast Ability."));
-        lore.add(CC.translate("&8 ● &cTorture Ability"));
+        lore.add(CC.translate("&8 ● &cBypass enemy cactus enchant"));
         lore.add(CC.translate("&7(&oRequires all 4 draco set items.&7)"));
         return lore;
     }
@@ -163,7 +163,7 @@ public class DracoArmorSet extends ArmorSet {
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "DracoSet");
-            if (Math.random() < abilityChance / 100) {
+            if (ThreadLocalRandom.current().nextDouble(100) < abilityChance) {
                 procDracoAbility(attacker, (Player) attacked);
             }
         }

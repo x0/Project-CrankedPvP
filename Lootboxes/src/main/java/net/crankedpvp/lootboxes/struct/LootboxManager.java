@@ -67,6 +67,7 @@ public class LootboxManager {
         yamlConfiguration.set("Misc.Reward.Amount", amountOfRewards);
         yamlConfiguration.set("Misc.View.Rewards", true);
         yamlConfiguration.set("Misc.Bundle", false);
+        yamlConfiguration.set("Misc.LuckyBlock", false);
         try {
             yamlConfiguration.save(file);
         } catch (IOException e) {
@@ -125,14 +126,17 @@ public class LootboxManager {
         String rewardLine = yamlConfiguration.getString("Item.Reward.Line");
         String jackpotTitle = yamlConfiguration.getString("Item.Jackpot.Title");
         String jackpotLine = yamlConfiguration.getString("Item.Jackpot.Line");
-        Material material = Material.valueOf(yamlConfiguration.getString("Item.Material").toUpperCase());
+        String mater = yamlConfiguration.getString("Item.Material");
+        Material material = mater.contains("SKULL") ? Material.SKULL_ITEM : Material.valueOf(mater.toUpperCase());
+        String skullValue = mater.contains(":") ? mater.split(":")[1] : "???";
         boolean glowing = yamlConfiguration.getBoolean("Item.Glowing");
         int rewardAmount = yamlConfiguration.getInt("Misc.Reward.Amount");
         boolean viewRewards = yamlConfiguration.getBoolean("Misc.View.Rewards");
         boolean bundle = yamlConfiguration.getBoolean("Misc.Bundle");
+        boolean luckyblock = yamlConfiguration.getBoolean("Misc.Bundle");
         List<Reward> rewards = getRewards(yamlConfiguration);
         if(bundle) rewardAmount = rewards.size();
-        Lootbox lootbox = new Lootbox(file.getName().replace(".yml", ""), name, header, footer, rewardTitle, rewardLine, jackpotTitle, jackpotLine, material, glowing, viewRewards, rewardAmount, bundle, rewards);
+        Lootbox lootbox = new Lootbox(file.getName().replace(".yml", ""), name, header, footer, rewardTitle, rewardLine, jackpotTitle, jackpotLine, material, glowing, viewRewards, rewardAmount, bundle, luckyblock, skullValue, rewards);
         this.plugin.getLootboxRegister().register(lootbox);
     }
 

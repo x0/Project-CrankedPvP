@@ -44,7 +44,8 @@ public class Cactus extends ArmorIncomingPVPDamageEventEnchant implements Silenc
         if (!(attacker instanceof Player)) return;
         Player attackerPlayer = ((Player) attacker);
         ArmorSet currentArmorSet = CrankedArmorAPI.getCurrentArmorSet(attackerPlayer);
-        if(currentArmorSet != null && currentArmorSet.getID().equalsIgnoreCase("draco")) return;
+        if(currentArmorSet != null)
+            if(currentArmorSet.getID().equalsIgnoreCase("draco")) return;
         super.getDamageHandler().damage(attackerPlayer, (int) (damage * enchantInfo.getLevel()), this.getName());
         this.particle.setLocation(victim.getLocation()).display(PVPUtils.getNearbyPlayersExceptPlayer(victim, 30));
         attackerPlayer.playEffect(attackerPlayer.getLocation(), Effect.STEP_SOUND, Material.CACTUS);
