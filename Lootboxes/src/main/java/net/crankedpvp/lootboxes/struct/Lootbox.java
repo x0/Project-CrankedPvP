@@ -3,13 +3,13 @@ package net.crankedpvp.lootboxes.struct;
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.RandomUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @Getter @AllArgsConstructor
 public class Lootbox {
@@ -68,5 +68,13 @@ public class Lootbox {
             return SkullUtils.getSkull(itemStack, this.skullValue);
         }
         return nbtItem.getItem();
+    }
+
+    public ItemStack pickRandomReward() {
+        final Map<ItemStack, Double> rewards = new HashMap<>();
+        this.getRewards().stream()
+                .filter(Objects::nonNull)
+                .forEach(reward -> rewards.put(reward.getItemStack(), reward.getChance()));
+        return RandomUtils.getRandomItem(rewards);
     }
 }

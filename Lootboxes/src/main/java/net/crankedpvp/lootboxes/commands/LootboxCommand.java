@@ -257,9 +257,9 @@ public class LootboxCommand extends CommandBase {
     @SubCommand("removereward")
     @Alias({"removeitem", "removeloot"})
     @Permission("lootboxes.admin")
-    public void removeItemCommand(CommandSender commandSender, String name) {
+    public void removeItemCommand(CommandSender commandSender, @Completion("#lootboxes") String lootbox) {
         Player player = (Player)commandSender;
-        this.plugin.getLootboxManager().removeItemFromLootbox(player, player.getItemInHand(), name);
+        this.plugin.getLootboxManager().removeItemFromLootbox(player, player.getItemInHand(), lootbox);
     }
 
     private void sendAdminHelpMessage(Player player) {

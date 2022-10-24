@@ -31,7 +31,7 @@ public class CurrentLootboxInventory {
     private ItemStack createFillerItem() {
         ItemStack item = new ItemStack(Material.STAINED_GLASS_PANE, 1, DyeColor.GRAY.getData());
         ItemMeta meta = item.getItemMeta();
-        meta.setDisplayName(CC.translate("example"));
+        meta.setDisplayName(CC.translate(""));
         item.setItemMeta(meta);
         return item;
     }

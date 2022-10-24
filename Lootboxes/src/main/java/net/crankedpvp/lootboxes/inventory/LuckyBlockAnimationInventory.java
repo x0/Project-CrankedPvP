@@ -3,7 +3,9 @@ package net.crankedpvp.lootboxes.inventory;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.lootboxes.CrankedLootboxes;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import net.crankedpvp.lootboxes.struct.Lootbox;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -12,25 +14,55 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 public class LuckyBlockAnimationInventory {
 
-
-    private CrankedLootboxes plugin;
     private final Gui luckyBlockInventory;
 
     public Gui getUI() {
         return this.luckyBlockInventory;
     }
 
-    public LuckyBlockAnimationInventory(Player player, CrankedLootboxes plugin) {
-        this.plugin = plugin;
-        this.luckyBlockInventory = new Gui(6, "Lucky Block");
+    public LuckyBlockAnimationInventory(Player player, Lootbox lootbox) {
+        this.luckyBlockInventory = new Gui(3, "Choose One...");
         this.luckyBlockInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.luckyBlockInventory.getFiller().fill(new GuiItem(createFillerItem()));
+
+        ItemStack one = lootbox.pickRandomReward();
+        ItemStack two = lootbox.pickRandomReward();
+        ItemStack three = lootbox.pickRandomReward();
+
+        this.luckyBlockInventory.updateItem(2, 3, new GuiItem(getLuckyBlock(lootbox.getSkullValue()), event -> {
+            this.setItems(one, two, three);
+            player.getInventory().addItem(one);
+        }));
+
+        this.luckyBlockInventory.updateItem(2, 5, new GuiItem(getLuckyBlock(lootbox.getSkullValue()), event -> {
+            this.setItems(one, two, three);
+            player.getInventory().addItem(two);
+        }));
+
+        this.luckyBlockInventory.updateItem(2, 7, new GuiItem(getLuckyBlock(lootbox.getSkullValue()), event -> {
+            this.setItems(one, two, three);
+            player.getInventory().addItem(three);
+        }));
+    }
+
+    private void setItems(ItemStack one, ItemStack two, ItemStack three) {
+        this.luckyBlockInventory.updateItem(2, 3, new GuiItem(one));
+        this.luckyBlockInventory.updateItem(2, 5, new GuiItem(two));
+        this.luckyBlockInventory.updateItem(2, 7, new GuiItem(three));
+    }
+
+    private ItemStack getLuckyBlock(String skullURL) {
+        ItemBuilder itemBuilder = new ItemBuilder(SkullUtils.getSkullFromSkin(skullURL));
+        itemBuilder.setName("&c&l???");
+        itemBuilder.setLore("&7Click here to receive a",
+                "&7random lucky block reward");
+        return itemBuilder.colorize().build();
     }
 
     private ItemStack createFillerItem() {
         ItemStack item = new ItemStack(Material.STAINED_GLASS_PANE, 1, DyeColor.GRAY.getData());
         ItemMeta meta = item.getItemMeta();
-        meta.setDisplayName(CC.translate("example"));
+        meta.setDisplayName(CC.translate(""));
         item.setItemMeta(meta);
         return item;
     }
