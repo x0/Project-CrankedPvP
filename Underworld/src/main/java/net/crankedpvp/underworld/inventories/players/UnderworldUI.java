@@ -6,6 +6,7 @@ import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.GuiUtil;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -19,12 +20,13 @@ public class UnderworldUI {
 
     public UnderworldUI(Player player) {
         this.i_really_enjoyed_coding_this_shit_gui = player;
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself = GuiUtil.setupGui("Cranked Underworld");
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself = GuiUtil.setupGui("Cranked Underworld", false);
         this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setDefaultClickAction(event -> event.setCancelled(true));
 
         this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(3, 3, getInformationItem());
         this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(3, 7, getLevelsItem());
         this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(4, 5, getStatsItem());
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(6, 5, getWarpItem());
     }
 
     private GuiItem getStatsItem() {
@@ -73,6 +75,19 @@ public class UnderworldUI {
                 "&fwave spawner&7, you must have done the most",
                 "&7damage to at least &cone &7of the &fwave mobs");
         return new GuiItem(itemBuilder.colorize().build());
+    }
+
+    private GuiItem getWarpItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.EYE_OF_ENDER, "&5&lWarp To Underworld",
+                "&7The &4underworld&7, also known as the &cnetherworld&7 or &chell&7,",
+                "&7is the supernatural world of the dead.",
+                "&7",
+                "&7In various &oreligious&r&7 traditions and &emyths&7,",
+                "&7located below the world of the &aliving&7.",
+                "&7",
+                "&7Click &nhere&r &7to warp to the underworld"
+        );
+        return new GuiItem(itemBuilder.colorize().build(), event -> Bukkit.dispatchCommand(event.getWhoClicked(), "warp underworld"));
     }
 
 }

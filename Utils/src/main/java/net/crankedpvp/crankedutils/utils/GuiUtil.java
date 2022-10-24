@@ -11,11 +11,16 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 public class GuiUtil {
 
-    public static Gui setupGui(String title) {
+    public static Gui setupGui(String title, boolean exitButton) {
         Gui gui = new Gui(6, title);
         gui.getFiller().fillBorder(new GuiItem(createFillerItem()));
-        gui.setItem(6, 5, new GuiItem(createExitItem()));
+        if (!exitButton)
+            gui.setItem(6, 5, new GuiItem(createExitItem()));
         return gui;
+    }
+
+    public static Gui setupGui(String title) {
+        return setupGui(title, true);
     }
 
     public static PaginatedGui setupGui(PaginatedGui gui) {
