@@ -22,6 +22,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -107,7 +108,7 @@ public class UnderworldLevelsUI {
         return event -> {
             if (underworldPlayer.getNotClaimedRewards().contains(underworldLevel.getLevel())) {
                 underworldPlayer.claimReward(underworldLevel);
-                this.levelsUI.update();
+                this.levelsUI.updatePageItem(event.getSlot(), this.createLevelItem(underworldLevel, underworldPlayer));
             }
         };
     }
