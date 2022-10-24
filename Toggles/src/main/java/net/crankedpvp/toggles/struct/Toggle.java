@@ -19,7 +19,8 @@ public enum Toggle {
     LOOTTABLE_MESSAGE("LootFilter Message", "lootfilter togglemessage"),
     COMBATTAG_TIMER("CombatTag Timer", "combattagtimer"),
     KILL_LAND_TITLE("Kill Title", "togglekilltitle"),
-    SCOREBOARD("Scoreboard", "sb")
+    SCOREBOARD("Scoreboard", "sb"),
+    CONFIRM_CI("Confirm Inventory Clear", "confirminventoryclear"),
 
     ;
 
@@ -59,6 +60,10 @@ public enum Toggle {
 
         if (this == LOOTTABLE_MESSAGE) {
             return crankedUser.isLootTableMessageEnabled();
+        }
+
+        if (this == CONFIRM_CI) {
+            return crankedUser.isCiConfirmEnabled();
         }
 
         return false;

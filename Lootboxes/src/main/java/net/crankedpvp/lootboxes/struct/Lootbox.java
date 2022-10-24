@@ -4,6 +4,7 @@ import de.tr7zw.nbtapi.NBTItem;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
@@ -26,6 +27,8 @@ public class Lootbox {
     private final boolean viewRewards;
     private final int amountOfRewards;
     private final boolean bundle;
+    private final boolean luckyblock;
+    private final String skullValue;
     private final List<Reward> rewards;
 
     public List<String> getLore() {
@@ -53,11 +56,18 @@ public class Lootbox {
     }
 
     public ItemStack createLootbox(int amount) {
-        ItemBuilder itemBuilder = new ItemBuilder(material, amount, (short) 0, displayname).setLore(this.getLore()).colorize();
+        ItemBuilder itemBuilder = this.skullValue.equals("???") ? new ItemBuilder(material, amount, (short) 0) : new ItemBuilder(SkullUtils.getSkullFromSkin(this.skullValue));
+        itemBuilder.setName(this.displayname);
+        itemBuilder.setLore(this.getLore()).colorize();
         if (glowing) itemBuilder.setGlowing();
         NBTItem nbtItem = new NBTItem(itemBuilder.build());
         nbtItem.getOrCreateCompound("cosmicData").setString("customItem", "lootbox");
         nbtItem.getCompound("cosmicData").setString("lootboxID", id);
+        ItemStack itemStack = nbtItem.getItem();
+        if(!this.skullValue.equals("???")) {
+            System.out.println("not ???");
+            return SkullUtils.getSkull(itemStack, this.skullValue);
+        }
         return nbtItem.getItem();
     }
 }

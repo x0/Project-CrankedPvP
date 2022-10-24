@@ -31,18 +31,27 @@ public class ClearInventoryCommand extends CommandBase {
         if(!(commandSender instanceof Player)) return;
 
         Player player = ((Player) commandSender);
-        if(this.playersAbleToConfirm.contains(player)) {
-            player.getInventory().clear();
-            player.updateInventory();
-            this.playersAbleToConfirm.remove(player);
-            player.sendMessage(CC.translate("&a&l(!) &aSuccessfully cleared all items from your inventory"));
-            player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
-            return;
+        if(this.plugin.getCrankedUserManager().getCrankedUser(player.getUniqueId()).isCiConfirmEnabled()) {
+            if(this.playersAbleToConfirm.contains(player)) {
+                this.clear(player);
+                this.playersAbleToConfirm.remove(player);
+                player.sendMessage(CC.translate("&a&l(!) &aSuccessfully cleared all items from your inventory"));
+                player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+                return;
+            }
+
+            this.playersAbleToConfirm.add(player);
+            player.sendMessage(CC.translate("&e&l(!) &eType &f/ci &eagain to confirm that you want to clear your inventory"));
+            plugin.getServer().getScheduler().runTaskLater(plugin, () -> this.playersAbleToConfirm.remove(player), 20L * 5);
         }
 
-        this.playersAbleToConfirm.add(player);
-        player.sendMessage(CC.translate("&e&l(!) &eType &f/ci &eagain to confirm that you want to clear your inventory"));
-        plugin.getServer().getScheduler().runTaskLater(plugin, () -> this.playersAbleToConfirm.remove(player), 20L * 5);
+        this.clear(player);
+        return;
 
+    }
+
+    private void clear(Player player) {
+        player.getInventory().clear();
+        player.updateInventory();
     }
 }

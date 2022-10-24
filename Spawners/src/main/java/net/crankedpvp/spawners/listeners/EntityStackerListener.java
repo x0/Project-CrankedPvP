@@ -1,34 +1,38 @@
 package net.crankedpvp.spawners.listeners;
 
+import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.pets.ExperiencePet;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
-import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.XPUtils;
+import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
+import net.crankedpvp.cratekeys.enums.CrateType;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.events.StackedMobDeathEvent;
 import net.crankedpvp.spawners.language.Language;
-import net.crankedpvp.spawners.utils.ConfigManager;
 import net.crankedpvp.spawners.utils.MobStackerUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Creature;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 
+import java.text.DecimalFormat;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class EntityStackerListener implements Listener {
+
+    private final DecimalFormat decimalFormat = new DecimalFormat("#,###.#");
 
 
     private final MobStackerUtils mobStackerUtils;
@@ -49,7 +53,7 @@ public class EntityStackerListener implements Listener {
                 double amount = entry.getValue();
                 if (Bukkit.getPlayer(uuid) != null) {
                     EconomyUtils.depositBalance(Bukkit.getPlayer(uuid), amount);
-                    Bukkit.getPlayer(uuid).sendMessage(CC.translate(Language.GRINDING_MONEY_GIVE.getMessage().replace("%amount%", Double.toString(amount))));
+                    Bukkit.getPlayer(uuid).sendMessage(CC.translate(Language.GRINDING_MONEY_GIVE.getMessage().replace("%amount%", decimalFormat.format(amount))));
                 }
             }
             playerMoneyMap.clear();
@@ -59,7 +63,7 @@ public class EntityStackerListener implements Listener {
 
 
     @EventHandler
-    public void onStackedEntityDeath(StackedMobDeathEvent e) throws Exception {
+    public void onStackedEntityDeath(StackedMobDeathEvent e) {
         Entity entity = e.getEntity();
         if (e.getDamager() instanceof Player) {
 
@@ -79,6 +83,7 @@ public class EntityStackerListener implements Listener {
             Player p = (Player) e.getDamager();
 
             addMoney(p, e.getMoney(entity.getType()));
+            attemptGiveKey(p);
 
             if (CrankedMasksAPI.hasMaskEquipped(p, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("tinker"))) {
                 exp*=1.5;
@@ -129,6 +134,28 @@ public class EntityStackerListener implements Listener {
         e.setCancelled(true);
     }
 
+
+    private void attemptGiveKey(Player p) {
+        double level = CrankedEnchantsAPI.hasEnchantment(p, "keygrind") ? (1 + (CrankedEnchantsAPI.getEnchantmentLevel(p, "keygrind") * 0.2)) : 1;
+        double chance = ThreadLocalRandom.current().nextDouble(100 * level);
+        // chance = chance + 20% per level
+        if(chance > 119.98) {
+            CrankedCrateKeysAPI.givePlayerKeys(p, CrateType.LEGENDARY_KEY, 1);
+            p.playSound(p.getLocation(), Sound.SUCCESSFUL_HIT, 1.0F, 1.0F);
+            p.sendMessage(CC.translate("&6&lGrinding &8➥ &7You have received a &6Legendary &7key while grinding"));
+            return;
+        }
+        if(chance > 119.1) {
+            CrankedCrateKeysAPI.givePlayerKeys(p, CrateType.RARE_KEY, 1);
+            p.playSound(p.getLocation(), Sound.ITEM_PICKUP, 1.0F, 1.0F);
+            return;
+        }
+        if(chance > 99) {
+            CrankedCrateKeysAPI.givePlayerKeys(p, CrateType.COMMON_KEY, 1);
+            p.playSound(p.getLocation(), Sound.ITEM_PICKUP, 1.0F, 1.0F);
+            return;
+        }
+    }
 
     public void addMoney(Player player, double money) {
         UUID uuid = player.getUniqueId();

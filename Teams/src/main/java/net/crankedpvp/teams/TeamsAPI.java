@@ -65,4 +65,18 @@ public class TeamsAPI {
         return team;
     }
 
+    public static void removePlayerFromTeam(Player player) {
+        Team team = getTeamFromPlayer(player);
+        List<Player> members = team.getMembers();
+        members.remove(player);
+        team.setMembers(members);
+    }
+
+    public static void deleteTeam(Player player) {
+        teamManager.getTeams().remove(getTeamFromPlayer(player));
+    }
+
+    public static void deleteTeam(Team team) {
+        teamManager.getTeams().remove(team);
+    }
 }

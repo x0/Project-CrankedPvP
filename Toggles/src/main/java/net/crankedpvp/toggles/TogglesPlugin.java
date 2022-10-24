@@ -4,6 +4,7 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.toggles.commands.ToggleCommand;
 import net.crankedpvp.toggles.commands.ToggleFactionLandCommand;
+import net.crankedpvp.toggles.commands.ToggleInventoryClearCommand;
 import net.crankedpvp.toggles.commands.ToggleKillTitleCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -22,6 +23,7 @@ public class TogglesPlugin extends JavaPlugin {
         this.commandManager.register(new ToggleCommand());
         this.commandManager.register(new ToggleKillTitleCommand());
         this.commandManager.register(new ToggleFactionLandCommand());
+        this.commandManager.register(new ToggleInventoryClearCommand());
     }
 
     @Override
