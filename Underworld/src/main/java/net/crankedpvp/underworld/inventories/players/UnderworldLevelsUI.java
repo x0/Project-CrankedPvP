@@ -10,19 +10,17 @@ import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
-import net.crankedpvp.underworld.inventories.wavespawner.WaveSpawnerSelectBossUI;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
 import net.crankedpvp.underworld.struct.levels.UnderworldPlayer;
 import net.crankedpvp.underworld.struct.levels.UnderworldPlayerManager;
 import net.kyori.adventure.text.Component;
-import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,7 +49,12 @@ public class UnderworldLevelsUI {
 
         this.levelsUI.setDefaultClickAction(event -> event.setCancelled(true));
         this.levelsUI.getFiller().fillBorder(new GuiItem(createFillerItem()));
-        this.levelsUI.setItem(6, 5, new GuiItem(createUserInfoItem(underworldPlayer)));
+        this.levelsUI.setItem(6, 5, new GuiItem(createUserInfoItem(underworldPlayer), event -> {
+            player.closeInventory();
+            UnderworldUI underworldUI = new UnderworldUI(player);
+            underworldUI.getTheInstanceOfTheGuiWhichMadeMeWantToKillMyself().open(player);
+            player.playSound(player.getLocation(), Sound.BAT_TAKEOFF, 2.0F, 2.0F);
+        }));
         this.levelsUI.setItem(6, 3, new GuiItem(this.createPreviousItem(), event -> this.levelsUI.previous()));
         this.levelsUI.setItem(6, 7, new GuiItem(this.createNextItem(), event -> this.levelsUI.next()));
 

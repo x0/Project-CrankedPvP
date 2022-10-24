@@ -1,0 +1,78 @@
+package net.crankedpvp.underworld.inventories.players;
+
+import dev.triumphteam.gui.guis.Gui;
+import dev.triumphteam.gui.guis.GuiItem;
+import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.GuiUtil;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import org.bukkit.Material;
+import org.bukkit.Sound;
+import org.bukkit.entity.Player;
+
+public class UnderworldUI {
+
+    private final Player i_really_enjoyed_coding_this_shit_gui;
+
+    @Getter
+    private final Gui theInstanceOfTheGuiWhichMadeMeWantToKillMyself;
+
+    public UnderworldUI(Player player) {
+        this.i_really_enjoyed_coding_this_shit_gui = player;
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself = GuiUtil.setupGui("Cranked Underworld");
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setDefaultClickAction(event -> event.setCancelled(true));
+
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(3, 3, getInformationItem());
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(3, 7, getLevelsItem());
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(4, 5, getStatsItem());
+    }
+
+    private GuiItem getStatsItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(SkullUtils.getSkullFromPlayer(this.i_really_enjoyed_coding_this_shit_gui));
+        itemBuilder.setName("&d&lStats");
+        itemBuilder.setLore();
+        return new GuiItem(itemBuilder.colorize().build());
+    }
+
+    private GuiItem getLevelsItem() {
+        ItemBuilder someRetardedItemBuilderName = new ItemBuilder(Material.FEATHER, "&a&lLevels",
+                "&7There are also &alevels &7within the",
+                "&7underworld. Kill &fwave mobs &7to increase",
+                "&7your &cunderworld&7 level.",
+                "",
+                "&7Each &alevel &7you reach will allow you",
+                "&7to redeem &fprogressively &7better rewards",
+                "",
+                "&7Your level indicates how &feffective &7your",
+                "&7time in the &cunderworld &7is spent.",
+                "",
+                "&7Click &nhere&r &7to view underworld levels"
+        );
+        return new GuiItem(someRetardedItemBuilderName.colorize().build(), event -> {
+            this.i_really_enjoyed_coding_this_shit_gui.closeInventory();
+            UnderworldLevelsUI underworldLevelsUI = new UnderworldLevelsUI(this.i_really_enjoyed_coding_this_shit_gui);
+            underworldLevelsUI.getLevelsUI().open(this.i_really_enjoyed_coding_this_shit_gui);
+            this.i_really_enjoyed_coding_this_shit_gui.playSound(this.i_really_enjoyed_coding_this_shit_gui.getLocation(), Sound.BAT_TAKEOFF, 2.0F, 2.0F);
+        });
+    }
+
+    private GuiItem getInformationItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.BOOK, "&b&lInformation",
+                "&7The &cUnderworld &7is an &bexpedition &7styled,",
+                "&7passive event that has no time limit.",
+                "",
+                "&7The concept is simple, &ckill &7mobs",
+                "&7that spawn from &f'Wave Spawners' &7and",
+                "&7collect your &arewards &7from the wave",
+                "&7chest afterwards.",
+                "",
+                "&7There are &4&n6&r &7tiers of wave spawners",
+                "&7Each tier giving &fprogressively &7better rewards",
+                "",
+                "&7In order to claim the &areward &7from a",
+                "&fwave spawner&7, you must have done the most",
+                "&7damage to at least &cone &7of the &fwave mobs");
+        return new GuiItem(itemBuilder.colorize().build());
+    }
+
+}

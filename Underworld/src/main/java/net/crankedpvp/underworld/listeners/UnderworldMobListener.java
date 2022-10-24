@@ -38,7 +38,7 @@ public class UnderworldMobListener implements Listener {
 
         UnderworldBoss underworldBoss = ((UnderworldBoss) event.getBoss());
 
-        if (underworldBoss.getWaveSpawner(event.getEntity()) == null) System.out.println("shits null");
+        if (underworldBoss.getWaveSpawner(event.getEntity()) == null) return;
 
 
         WaveSpawner waveSpawner = underworldBoss.getWaveSpawner(event.getEntity());
@@ -56,6 +56,7 @@ public class UnderworldMobListener implements Listener {
 
         DamageIndicatorsUtil.showToPlayer(event.getEntity(), underworldPlayer.getPlayer(), CC.translate("&a&l+" + NumberUtils.formatMoney(exp) + " EXP"));
 
+        underworldPlayer.addMobKill();
         this.updatePlayerExpAndLevel(underworldPlayer, underworldLevel, exp);
     }
 

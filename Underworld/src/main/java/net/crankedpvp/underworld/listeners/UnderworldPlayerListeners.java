@@ -20,7 +20,7 @@ public class UnderworldPlayerListeners implements Listener {
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         if (this.underworldPlayerManager.getCacheKeys().contains(event.getPlayer().getUniqueId())) return;
-        this.underworldPlayerManager.addToCache(new UnderworldPlayer(event.getPlayer().getUniqueId(), 0, 0, WaveSpawnerTier.TIER_I));
+        this.underworldPlayerManager.addToCache(new UnderworldPlayer(event.getPlayer().getUniqueId(), 0, 0, WaveSpawnerTier.TIER_I, 0));
     }
 
     @EventHandler

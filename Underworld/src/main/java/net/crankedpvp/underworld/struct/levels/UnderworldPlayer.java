@@ -23,15 +23,17 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     private int level;
     private double exp;
     private WaveSpawnerTier waveSpawnerTier;
+    private int mobsKilled;
 
     private Set<Integer> notClaimedRewards;
 
-    public UnderworldPlayer(UUID uuid, int level, double exp, WaveSpawnerTier waveSpawnerTier) {
+    public UnderworldPlayer(UUID uuid, int level, double exp, WaveSpawnerTier waveSpawnerTier, int mobsKilled) {
         this.notClaimedRewards = new HashSet<>();
         this.uuid = uuid;
         this.level = level;
         this.exp = exp;
         this.waveSpawnerTier = waveSpawnerTier;
+        this.mobsKilled = mobsKilled;
     }
 
     public Player getPlayer() {
@@ -66,6 +68,10 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
 
     public int getNextLevel() {
         return this.level + 1;
+    }
+
+    public void addMobKill() {
+        this.setMobsKilled(this.getMobsKilled() + 1);
     }
 
     @Override

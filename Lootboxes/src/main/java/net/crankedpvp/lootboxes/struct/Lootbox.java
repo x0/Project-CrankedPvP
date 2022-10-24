@@ -65,7 +65,6 @@ public class Lootbox {
         nbtItem.getCompound("cosmicData").setString("lootboxID", id);
         ItemStack itemStack = nbtItem.getItem();
         if(!this.skullValue.equals("???")) {
-            System.out.println("not ???");
             return SkullUtils.getSkull(itemStack, this.skullValue);
         }
         return nbtItem.getItem();
