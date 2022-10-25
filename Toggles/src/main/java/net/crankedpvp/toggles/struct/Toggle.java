@@ -4,6 +4,7 @@ package net.crankedpvp.toggles.struct;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import me.neznamy.tab.api.TabAPI;
+import me.neznamy.tab.api.scoreboard.ScoreboardManager;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.data.CrankedUser;
 import net.crankedpvp.crankedutils.utils.EssentialsUtils;
@@ -14,7 +15,7 @@ import org.bukkit.entity.Player;
 @Getter @AllArgsConstructor
 public enum Toggle {
     MSG("Private Messages", "msgtoggle"),
-    ITEM_FILTER("Item Filter", "filter toggle"),
+    ITEM_FILTER("Item Filter", "ft toggle"),
     FACTION_LAND_TITLE("Faction Land Title", "togglefactionland"),
     LOOTTABLE_MESSAGE("LootFilter Message", "lootfilter togglemessage"),
     COMBATTAG_TIMER("CombatTag Timer", "combattagtimer"),
@@ -67,6 +68,45 @@ public enum Toggle {
         }
 
         return false;
+    }
+
+    public void setToggle(Player player) {
+
+        if (this == MSG) {
+            EssentialsUtils.getEssentials().getUser(player).setIgnoreMsg(!EssentialsUtils.getEssentials().getUser(player).isIgnoreMsg());
+        }
+
+        if (this == ITEM_FILTER) {
+            FilterUser filter = ItemFilterPlugin.getInstance().getFilterManager().getFilterUser(player.getUniqueId());
+            filter.setEnabled(!filter.isEnabled());
+        }
+
+        if (this == SCOREBOARD) {
+            ScoreboardManager scoreboardManager = TabAPI.getInstance().getScoreboardManager();
+            scoreboardManager.setScoreboardVisible(TabAPI.getInstance().getPlayer(player.getUniqueId()), scoreboardManager.hasScoreboardVisible(TabAPI.getInstance().getPlayer(player.getUniqueId())), false);
+        }
+
+        CrankedUser crankedUser = CrankedCore.getInstance().getCrankedUserManager().getFromCache(player.getUniqueId().toString());
+
+        if (this == FACTION_LAND_TITLE) {
+            crankedUser.setFactionLandTitleEnabled(!crankedUser.isFactionLandTitleEnabled());
+        }
+
+        if (this == KILL_LAND_TITLE) {
+            crankedUser.setKillTitleEnabled(!crankedUser.isKillTitleEnabled());
+        }
+
+        if (this == COMBATTAG_TIMER) {
+            crankedUser.setCombatTagTimerEnabled(!crankedUser.isCombatTagTimerEnabled());
+        }
+
+        if (this == LOOTTABLE_MESSAGE) {
+            crankedUser.setLootTableMessageEnabled(!crankedUser.isLootTableMessageEnabled());
+        }
+
+        if (this == CONFIRM_CI) {
+            crankedUser.setCiConfirmEnabled(!crankedUser.isCiConfirmEnabled());
+        }
     }
 
 

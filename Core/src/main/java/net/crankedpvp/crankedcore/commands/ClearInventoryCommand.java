@@ -31,12 +31,10 @@ public class ClearInventoryCommand extends CommandBase {
         if(!(commandSender instanceof Player)) return;
 
         Player player = ((Player) commandSender);
-        if(this.plugin.getCrankedUserManager().getCrankedUser(player.getUniqueId()).isCiConfirmEnabled()) {
+        if(!this.plugin.getCrankedUserManager().getCrankedUser(player.getUniqueId()).isCiConfirmEnabled()) {
             if(this.playersAbleToConfirm.contains(player)) {
                 this.clear(player);
                 this.playersAbleToConfirm.remove(player);
-                player.sendMessage(CC.translate("&a&l(!) &aSuccessfully cleared all items from your inventory"));
-                player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
                 return;
             }
 
@@ -46,12 +44,13 @@ public class ClearInventoryCommand extends CommandBase {
         }
 
         this.clear(player);
-        return;
 
     }
 
     private void clear(Player player) {
         player.getInventory().clear();
         player.updateInventory();
+        player.sendMessage(CC.translate("&a&l(!) &aSuccessfully cleared all items from your inventory"));
+        player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
     }
 }
