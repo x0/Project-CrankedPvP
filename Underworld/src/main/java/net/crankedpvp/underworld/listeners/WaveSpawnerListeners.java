@@ -1,13 +1,15 @@
 package net.crankedpvp.underworld.listeners;
 
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PlayerUtils;
+import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.inventories.wavespawner.WaveSpawnerSettingsUI;
 import net.crankedpvp.underworld.struct.wavespawner.BossToSpawn;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
-import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerManager;
+import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -111,8 +113,11 @@ public class WaveSpawnerListeners implements Listener {
                 player.getWorld().playSound(player.getLocation(), Sound.VILLAGER_NO, 1, 1);
                 return;
             }
-            //ItemStack randomLootItem = LootTableAPI.getRandomLootItem(waveSpawner.getLootTableType());
-            //PlayerUtils.giveOrDropProtectedItem(event.getPlayer(), randomLootItem, 10);
+            if(waveSpawner.getLootTableType() != null) {
+                ItemStack randomLootItem = LootTableAPI.getRandomLootItem(waveSpawner.getLootTableType());
+                if(randomLootItem == null) return;
+                PlayerUtils.giveOrDropProtectedItem(event.getPlayer(), randomLootItem, 10);
+            }
             player.sendMessage(CC.translate("&4&lUnderworld &8➥ &7Reward Collected, the next wave will start shortly"));
             player.getWorld().playSound(player.getLocation(), Sound.ITEM_PICKUP, 1, 1);
             location.add(0.5, 0.6, 0.5);

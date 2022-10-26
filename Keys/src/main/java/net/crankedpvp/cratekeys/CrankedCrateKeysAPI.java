@@ -5,7 +5,7 @@ import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.cratekeys.data.CrateData;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.cratekeys.items.CrateKeyItem;
 import net.crankedpvp.cratekeys.managers.CrateDataManager;
 import net.crankedpvp.loottable.LootTableAPI;
@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Map;
 
 public class CrankedCrateKeysAPI {
-    public static void addCrate(CrateType type, Location location) {
+    public static void addCrate(CrateKeyType type, Location location) {
         FileConfiguration file = CrankedCrateKeysPlugin.getInstance().getConfig();
         List<String> crates = file.contains("crates") ? file.getStringList("crates") : Lists.newArrayList();
         crates.add(type.name() + ":" + toStringLocation(location));
@@ -32,7 +32,7 @@ public class CrankedCrateKeysAPI {
     }
 
 
-    public static void givePlayerKeys(Player player, CrateType type, int amount) {
+    public static void givePlayerKeys(Player player, CrateKeyType type, int amount) {
         while (amount != 0) {
             PlayerUtils.giveOrDropProtectedItem(player, CrateKeyItem.getItem(type), 60);
             amount--;
@@ -110,7 +110,7 @@ public class CrankedCrateKeysAPI {
         List<String> list = file.contains("crates") ? file.getStringList("crates") : Lists.newArrayList();
         for (String data : list) {
             String[] split = data.split(":");
-            crates.add(new CrateData(CrateType.valueOf(split[0]), fromStringLocation(split[1])));
+            crates.add(new CrateData(CrateKeyType.valueOf(split[0]), fromStringLocation(split[1])));
         }
         return crates;
     }

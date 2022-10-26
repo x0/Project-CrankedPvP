@@ -1,20 +1,20 @@
 package net.crankedpvp.cratekeys.data;
 
 
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import org.bukkit.Location;
 
 public class CrateData {
-    private CrateType crate;
+    private CrateKeyType crate;
 
     private Location location;
 
-    public CrateData(CrateType crate, Location location) {
+    public CrateData(CrateKeyType crate, Location location) {
         this.crate = crate;
         this.location = location;
     }
 
-    public CrateType getCrateType() {
+    public CrateKeyType getCrateType() {
         return this.crate;
     }
 

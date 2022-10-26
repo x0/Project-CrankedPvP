@@ -5,11 +5,11 @@ import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 public class CratePlacementItem {
-    public static ItemStack getItem(CrateType type) {
+    public static ItemStack getItem(CrateKeyType type) {
         if (type == null)
             return null;
         ItemBuilder item = new ItemBuilder(Material.CHEST);
@@ -22,7 +22,7 @@ public class CratePlacementItem {
         return wrapper.getItem();
     }
 
-    public static CrateType getCrateType(ItemStack item) {
+    public static CrateKeyType getCrateType(ItemStack item) {
         if (item == null || item.getType() == Material.AIR)
             return null;
         NBTItem wrapper = new NBTItem(item);
@@ -31,6 +31,6 @@ public class CratePlacementItem {
         NBTCompound tag =  wrapper.getOrCreateCompound("cosmicData");
         if (!tag.hasKey("crate_place_type"))
             return null;
-        return CrateType.valueOf(tag.getString("crate_place_type"));
+        return CrateKeyType.valueOf(tag.getString("crate_place_type"));
     }
 }

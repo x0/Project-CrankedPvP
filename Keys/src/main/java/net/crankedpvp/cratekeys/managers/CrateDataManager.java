@@ -3,7 +3,7 @@ import java.util.List;
 
 import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
 import net.crankedpvp.cratekeys.data.CrateData;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import org.bukkit.Location;
 import org.bukkit.Material;
 
@@ -28,7 +28,7 @@ public class CrateDataManager {
         crates.clear();
     }
 
-    public static void newInstance(CrateType type, Location location) {
+    public static void newInstance(CrateKeyType type, Location location) {
         CrateData data = new CrateData(type, location);
         crates.add(data);
     }

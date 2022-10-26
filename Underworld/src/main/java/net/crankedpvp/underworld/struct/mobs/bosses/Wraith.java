@@ -6,7 +6,7 @@ import net.crankedpvp.bosses.struct.BossPhaseInfo;
 import net.crankedpvp.bosses.struct.BossRewardSystem;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.Color;
@@ -91,8 +91,8 @@ public class Wraith extends UnderworldBoss {
     }
 
     @Override
-    public CrateType getCrateType() {
-        return CrateType.BOSS_KEY;
+    public CrateKeyType getLootTableType() {
+        return CrateKeyType.BOSS_KEY;
     }
 
     @Override
@@ -102,7 +102,7 @@ public class Wraith extends UnderworldBoss {
 
     @Override
     public double getMaxHealth() {
-        return 250;
+        return 75;
     }
 
     @Override
@@ -118,7 +118,6 @@ public class Wraith extends UnderworldBoss {
     @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
-                .incomingDamageDecrease(40)
                 .outgoingDamageIncrease(20)
                 .build();
     }
@@ -126,7 +125,6 @@ public class Wraith extends UnderworldBoss {
     @Override
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
-                .incomingDamageDecrease(40)
                 .outgoingDamageIncrease(20)
                 .build();
     }
@@ -134,7 +132,6 @@ public class Wraith extends UnderworldBoss {
     @Override
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
-                .incomingDamageDecrease(40)
                 .outgoingDamageIncrease(20)
                 .build();
     }

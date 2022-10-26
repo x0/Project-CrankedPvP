@@ -2,14 +2,10 @@ package net.crankedpvp.bosses.abilities;
 
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossAbility;
-import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
-import net.crankedpvp.cratekeys.CrankedCrateKeysPlugin;
-import net.crankedpvp.cratekeys.enums.CrateType;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 
 
 public class TreasureGoblinLootDrop extends BossAbility {

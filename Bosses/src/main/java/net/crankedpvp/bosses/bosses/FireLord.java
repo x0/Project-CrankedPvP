@@ -1,7 +1,7 @@
 package net.crankedpvp.bosses.bosses;
 
 import net.crankedpvp.bosses.struct.*;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
@@ -86,8 +86,8 @@ public class FireLord extends Boss {
     }
 
     @Override
-    public CrateType getCrateType() {
-        return CrateType.LEGENDARY_KEY;
+    public LootTableType getLootTableType() {
+        return LootTableType.LEGENDARY_KEY;
     }
 
     @Override
@@ -141,4 +141,6 @@ public class FireLord extends Boss {
     protected void afterSpawn(LivingEntity livingEntity) {
 
     }
+
+
 }

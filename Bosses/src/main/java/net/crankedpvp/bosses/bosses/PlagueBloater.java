@@ -3,7 +3,7 @@ package net.crankedpvp.bosses.bosses;
 import net.crankedpvp.bosses.interfaces.TrapAttributes;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;
@@ -99,8 +99,8 @@ public class PlagueBloater extends Boss implements TrapAttributes {
     }
 
     @Override
-    public CrateType getCrateType() {
-        return CrateType.BOSS_KEY;
+    public LootTableType getLootTableType() {
+        return LootTableType.MYTHIC_KEY;
     }
 
     @Override
@@ -151,6 +151,8 @@ public class PlagueBloater extends Boss implements TrapAttributes {
     protected void afterSpawn(LivingEntity livingEntity) {
 
     }
+
+
 
     @Override
     public String getSubTitle() {

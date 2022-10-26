@@ -5,7 +5,7 @@ import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.cratekeys.items.CratePlacementItem;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -77,7 +77,7 @@ public class CommandAdminCrate extends CommandBase {
 
     @Permission("cratekeys.admin")
     @SubCommand("givekey")
-    public void giveKey(CommandSender sender, @Completion("#enum") CrateType type, Integer amount, @Optional Player forPlayer) {
+    public void giveKey(CommandSender sender, @Completion("#enum") CrateKeyType type, Integer amount, @Optional Player forPlayer) {
         Player player = ((Player)sender);
         if (amount == null) {
             amount = 1;
@@ -96,7 +96,7 @@ public class CommandAdminCrate extends CommandBase {
 
     @Permission("cratekeys.admin")
     @SubCommand("givecrate")
-    public void giveCrate(Player sender, @Completion("#enum") CrateType type) {
+    public void giveCrate(Player sender, @Completion("#enum") CrateKeyType type) {
         Player player = ((Player)sender);
         player.sendMessage(CC.translate("&a&l(!)&a You have received a " +type.getName() + " Crate."));
         ItemStack item = CratePlacementItem.getItem(type);

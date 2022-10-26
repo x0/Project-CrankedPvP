@@ -2,7 +2,7 @@ package net.crankedpvp.bosses.bosses;
 
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
@@ -94,8 +94,8 @@ public class Warlord extends Boss {
     }
 
     @Override
-    public CrateType getCrateType() {
-        return CrateType.LEGENDARY_KEY;
+    public LootTableType getLootTableType() {
+        return LootTableType.LEGENDARY_KEY;
     }
 
     @Override
@@ -149,4 +149,6 @@ public class Warlord extends Boss {
     protected void afterSpawn(LivingEntity livingEntity) {
 
     }
+
+
 }

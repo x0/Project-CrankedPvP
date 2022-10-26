@@ -4,13 +4,9 @@ import net.crankedpvp.bosses.struct.BossAttributes;
 import net.crankedpvp.bosses.struct.BossGear;
 import net.crankedpvp.bosses.struct.BossPhaseInfo;
 import net.crankedpvp.bosses.struct.BossRewardSystem;
-import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.crankedutils.utils.items.SkullUtils;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
-import org.bukkit.Color;
-import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
@@ -18,11 +14,10 @@ import org.bukkit.entity.Wolf;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-public class HelloHound extends UnderworldBoss {
+public class HellHound extends UnderworldBoss {
     @Override
     public String getName() {
         return "Hell Hound";
@@ -90,8 +85,8 @@ public class HelloHound extends UnderworldBoss {
     }
 
     @Override
-    public CrateType getCrateType() {
-        return CrateType.BOSS_KEY;
+    public CrateKeyType getLootTableType() {
+        return CrateKeyType.BOSS_KEY;
     }
 
     @Override
@@ -101,7 +96,7 @@ public class HelloHound extends UnderworldBoss {
 
     @Override
     public double getMaxHealth() {
-        return 350;
+        return 150;
     }
 
     @Override
@@ -117,7 +112,6 @@ public class HelloHound extends UnderworldBoss {
     @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
-                .incomingDamageDecrease(80)
                 .outgoingDamageIncrease(90)
                 .build();
     }
@@ -125,7 +119,6 @@ public class HelloHound extends UnderworldBoss {
     @Override
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
-                .incomingDamageDecrease(80)
                 .outgoingDamageIncrease(90)
                 .build();
     }
@@ -133,7 +126,6 @@ public class HelloHound extends UnderworldBoss {
     @Override
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
-                .incomingDamageDecrease(80)
                 .outgoingDamageIncrease(90)
                 .build();
     }

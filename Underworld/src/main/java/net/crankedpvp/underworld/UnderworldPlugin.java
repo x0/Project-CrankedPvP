@@ -44,7 +44,7 @@ public class UnderworldPlugin extends JavaPlugin {
     public void onEnable() {
         instance = this;
 
-        BossRegister.getInstance().registerAll(new Wraith(), new Demon(), new GrimReaper(), new HelloHound(), new Imp(), new Devil());
+        BossRegister.getInstance().registerAll(new Wraith(), new Demon(), new GrimReaper(), new HellHound(), new Imp(), new Devil());
 
         this.gson = StorageUtils.getInstance()
                 .getGson()

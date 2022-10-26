@@ -6,9 +6,8 @@ import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.GuiUtil;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.loottable.LootTableAPI;
-import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -19,7 +18,7 @@ public class LootPreviewGUI {
     @Getter
     private final PaginatedGui cratePreviewInventory;
 
-    public LootPreviewGUI(CrateType type) {
+    public LootPreviewGUI(CrateKeyType type) {
 
         this.cratePreviewInventory = new PaginatedGui(6, 28, type.getName() + " Crate Loot Preview");
         cratePreviewInventory.setDefaultClickAction(event -> event.setCancelled(true));
@@ -36,7 +35,7 @@ public class LootPreviewGUI {
 
         cratePreviewInventory.setItem(1, 5, new GuiItem(createGUIItem()));
 
-        for(ItemStack itemStack : LootTableAPI.getLootSortedByRarity(LootTableType.valueOf(type.name()))) {
+        for(ItemStack itemStack : LootTableAPI.getLootSortedByRarity(net.crankedpvp.loottable.struct.LootTableType.valueOf(type.name()))) {
             this.cratePreviewInventory.addItem(new GuiItem(itemStack, event -> {
                 if(event.getWhoClicked().isOp()) event.getWhoClicked().getInventory().addItem(itemStack);
             }));

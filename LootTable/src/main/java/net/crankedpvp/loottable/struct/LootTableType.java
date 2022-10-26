@@ -15,7 +15,12 @@ public enum LootTableType {
     LEGENDARY_KEY(Material.TRIPWIRE_HOOK,  ChatColor.GOLD),
     MYTHIC_KEY(Material.TRIPWIRE_HOOK,  ChatColor.YELLOW),
     SEASON_KEY(Material.TRIPWIRE_HOOK,  ChatColor.GOLD),
-    BOSS_TIER_ONE_DEMON(Material.MONSTER_EGG,  ChatColor.RED),
+    UNDERWORLD_TIER_1(Material.CHEST,  ChatColor.GRAY),
+    UNDERWORLD_TIER_2(Material.TRAPPED_CHEST,  ChatColor.GREEN),
+    UNDERWORLD_TIER_3(Material.ENDER_CHEST,  ChatColor.AQUA),
+    UNDERWORLD_TIER_4(Material.ENCHANTMENT_TABLE,  ChatColor.YELLOW),
+    UNDERWORLD_TIER_5(Material.ENDER_PORTAL_FRAME,  ChatColor.RED),
+    UNDERWORLD_TIER_6(Material.BEACON,  ChatColor.DARK_RED),
     SLOTBOT(Material.PAPER,  ChatColor.AQUA),
     ENVOY(Material.CHEST,  ChatColor.YELLOW),
     ;

@@ -3,7 +3,7 @@ package net.crankedpvp.bosses.bosses;
 import net.crankedpvp.bosses.interfaces.TrapAttributes;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;
@@ -99,8 +99,8 @@ public class Cranker extends Boss implements TrapAttributes {
     }
 
     @Override
-    public CrateType getCrateType() {
-        return CrateType.BOSS_KEY;
+    public LootTableType getLootTableType() {
+        return LootTableType.MYTHIC_KEY;
     }
 
     @Override
@@ -177,6 +177,8 @@ public class Cranker extends Boss implements TrapAttributes {
         ((Skeleton) livingEntity).setSkeletonType(Skeleton.SkeletonType.WITHER);
     }
 
+
+
     @Override
     public String getSubTitle() {
         return "Your &csoul &7is mine... love, &4Cranker";
@@ -191,4 +193,5 @@ public class Cranker extends Boss implements TrapAttributes {
     public int getCooldownLength() {
         return 18;
     }
+
 }

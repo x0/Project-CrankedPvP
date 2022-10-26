@@ -9,8 +9,12 @@ import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
+import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.cratekeys.enums.CrateKeyType;
+import net.crankedpvp.cratekeys.items.CrateKeyItem;
+import net.crankedpvp.loottable.LootTableAPI;
+import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.*;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
@@ -66,7 +70,7 @@ public abstract class Boss implements Listener {
 
     public abstract boolean isBaby();
 
-    public abstract CrateType getCrateType();
+    public abstract LootTableType getLootTableType();
 
     public abstract int getRewardAmount();
 
@@ -108,9 +112,8 @@ public abstract class Boss implements Listener {
         this.getDamageHandler().increaseDamage(bossPhaseInfo.getOutgoingDamageIncrease(), event, this.getName());
     }
 
-    protected List<ItemStack> getLootForRarity(CrateType crateType) {
-        //return CrankedCrateKeysAPI.getListItems(crateType);
-        return Collections.emptyList();
+    protected List<ItemStack> getLootForRarity(LootTableType lootTableType) {
+        return LootTableAPI.getLootSortedByRarity(lootTableType);
     }
 
     public String getID() {
@@ -162,9 +165,10 @@ public abstract class Boss implements Listener {
 
 
 
-    public void giveLootToPlayer(Player player) {
-        //final ItemStack itemStack = CrankedCrateKeysAPI.getRandomItem(CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(CrateType.RARE_KEY));
+    public void giveLootToPlayer(final Player player, final LootTableType lootTableType) {
+        //final ItemStack itemStack = LootTableAPI.getRandomLootItem(lootTableType);
         //PlayerUtils.giveOrDropProtectedItem(player, itemStack, 5);
+        PlayerUtils.giveOrDropProtectedItem(player, CrateKeyItem.getItem(CrateKeyType.valueOf(lootTableType.name())), 5);
         player.getLocation().getWorld().playSound(player.getLocation(), this.getDeathSound(), 1, 1);
     }
 
@@ -209,7 +213,7 @@ public abstract class Boss implements Listener {
     }
 
     private void giveRewardsToOnePlayer(BossDeathEvent event, BossInfo bossInfo, int rank, Player player) {
-        //event.getBoss().giveLootToPlayer(event.getKiller());
+        event.getBoss().giveLootToPlayer(event.getKiller(), event.getBoss().getLootTableType());
         double damage = ( bossInfo.getDamageDealtByPlayer(player) / event.getEntity().getMaxHealth()) * 100;
 
         if (!this.showDeathMessage()) return;

@@ -3,7 +3,7 @@ package net.crankedpvp.cratekeys.enums;
 
 import net.crankedpvp.crankedutils.utils.CC;
 
-public enum CrateType {
+public enum CrateKeyType {
     COMMON_KEY("Common", "&7", ""),
     RARE_KEY("Rare", "&b", ""),
     LEGENDARY_KEY("Legendary", "&6", ""),
@@ -16,7 +16,7 @@ public enum CrateType {
 
     private final String prefix2;
 
-    CrateType(String name, String prefix, String prefix2) {
+    CrateKeyType(String name, String prefix, String prefix2) {
         this.name = name;
         this.prefix = CC.translate(prefix);
         this.prefix2 = CC.translate(prefix2);

@@ -14,7 +14,7 @@ public class GuiUtil {
     public static Gui setupGui(String title, boolean exitButton) {
         Gui gui = new Gui(6, title);
         gui.getFiller().fillBorder(new GuiItem(createFillerItem()));
-        if (!exitButton)
+        if (exitButton)
             gui.setItem(6, 5, new GuiItem(createExitItem()));
         return gui;
     }

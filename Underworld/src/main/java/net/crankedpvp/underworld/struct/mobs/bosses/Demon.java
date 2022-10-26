@@ -6,7 +6,7 @@ import net.crankedpvp.bosses.struct.BossPhaseInfo;
 import net.crankedpvp.bosses.struct.BossRewardSystem;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.Color;
@@ -93,8 +93,8 @@ public class Demon extends UnderworldBoss {
     }
 
     @Override
-    public CrateType getCrateType() {
-        return CrateType.BOSS_KEY;
+    public CrateKeyType getLootTableType() {
+        return CrateKeyType.BOSS_KEY;
     }
 
     @Override
@@ -104,7 +104,7 @@ public class Demon extends UnderworldBoss {
 
     @Override
     public double getMaxHealth() {
-        return 125;
+        return 200;
     }
 
     @Override
@@ -120,7 +120,7 @@ public class Demon extends UnderworldBoss {
     @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
-                .incomingDamageDecrease(80)
+                .incomingDamageDecrease(10)
                 .outgoingDamageIncrease(90)
                 .build();
     }
@@ -128,7 +128,7 @@ public class Demon extends UnderworldBoss {
     @Override
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
-                .incomingDamageDecrease(80)
+                .incomingDamageDecrease(15)
                 .outgoingDamageIncrease(90)
                 .build();
     }
@@ -136,7 +136,7 @@ public class Demon extends UnderworldBoss {
     @Override
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
-                .incomingDamageDecrease(80)
+                .incomingDamageDecrease(20)
                 .outgoingDamageIncrease(90)
                 .build();
     }

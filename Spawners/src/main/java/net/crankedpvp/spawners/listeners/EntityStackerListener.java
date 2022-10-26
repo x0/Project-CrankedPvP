@@ -1,6 +1,6 @@
 package net.crankedpvp.spawners.listeners;
 
-import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
+import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedpets.CrankedPets;
@@ -9,7 +9,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.crankedutils.utils.XPUtils;
 import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.events.StackedMobDeathEvent;
 import net.crankedpvp.spawners.language.Language;
@@ -136,22 +136,25 @@ public class EntityStackerListener implements Listener {
 
 
     private void attemptGiveKey(Player p) {
-        double level = CrankedEnchantsAPI.hasEnchantment(p, "keygrind") ? (1 + (CrankedEnchantsAPI.getEnchantmentLevel(p, "keygrind") * 0.2)) : 1;
+        EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(p.getItemInHand());
+        double level = enchantedItemBuilder.hasEnchantment("keygrind") ? (1 + (enchantedItemBuilder.getEnchantmentLevel("keygrind") * 0.2)) : 1;
+        System.out.println(level);
         double chance = ThreadLocalRandom.current().nextDouble(100 * level);
+        System.out.println(chance);
         // chance = chance + 20% per level
         if(chance > 119.98) {
-            CrankedCrateKeysAPI.givePlayerKeys(p, CrateType.LEGENDARY_KEY, 1);
+            CrankedCrateKeysAPI.givePlayerKeys(p, CrateKeyType.LEGENDARY_KEY, 1);
             p.playSound(p.getLocation(), Sound.SUCCESSFUL_HIT, 1.0F, 1.0F);
             p.sendMessage(CC.translate("&6&lGrinding &8➥ &7You have received a &6Legendary &7key while grinding"));
             return;
         }
         if(chance > 119.1) {
-            CrankedCrateKeysAPI.givePlayerKeys(p, CrateType.RARE_KEY, 1);
+            CrankedCrateKeysAPI.givePlayerKeys(p, CrateKeyType.RARE_KEY, 1);
             p.playSound(p.getLocation(), Sound.ITEM_PICKUP, 1.0F, 1.0F);
             return;
         }
         if(chance > 99) {
-            CrankedCrateKeysAPI.givePlayerKeys(p, CrateType.COMMON_KEY, 1);
+            CrankedCrateKeysAPI.givePlayerKeys(p, CrateKeyType.COMMON_KEY, 1);
             p.playSound(p.getLocation(), Sound.ITEM_PICKUP, 1.0F, 1.0F);
             return;
         }

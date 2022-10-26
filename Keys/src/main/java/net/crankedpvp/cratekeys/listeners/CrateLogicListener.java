@@ -2,7 +2,7 @@ package net.crankedpvp.cratekeys.listeners;
 
 import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
 import net.crankedpvp.cratekeys.data.CrateData;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.cratekeys.inventory.LootPreviewGUI;
 import net.crankedpvp.cratekeys.items.CratePlacementItem;
 import net.crankedpvp.cratekeys.managers.CrateDataManager;
@@ -22,7 +22,7 @@ public class CrateLogicListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onPlace(BlockPlaceEvent event) {
         ItemStack item = event.getPlayer().getItemInHand();
-        CrateType type = CratePlacementItem.getCrateType(item);
+        CrateKeyType type = CratePlacementItem.getCrateType(item);
         if (type == null)
             return;
         final Block block = event.getBlock();

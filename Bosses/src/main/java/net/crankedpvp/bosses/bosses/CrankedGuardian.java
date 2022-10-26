@@ -2,7 +2,7 @@ package net.crankedpvp.bosses.bosses;
 
 import net.crankedpvp.bosses.interfaces.TrapAttributes;
 import net.crankedpvp.bosses.struct.*;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
@@ -89,8 +89,8 @@ public class CrankedGuardian extends Boss implements TrapAttributes {
     }
 
     @Override
-    public CrateType getCrateType() {
-        return CrateType.BOSS_KEY;
+    public LootTableType getLootTableType() {
+        return LootTableType.MYTHIC_KEY;
     }
 
     @Override
@@ -145,6 +145,8 @@ public class CrankedGuardian extends Boss implements TrapAttributes {
 
     }
 
+
+
     @Override
     public String getSubTitle() {
         return "The cranked guardian has trapped you";
@@ -159,4 +161,6 @@ public class CrankedGuardian extends Boss implements TrapAttributes {
     public int getCooldownLength() {
         return 15;
     }
+
+
 }

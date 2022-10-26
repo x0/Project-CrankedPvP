@@ -28,6 +28,7 @@ public class EnvoySummonerListener implements Listener {
             event.setCancelled(true);
             event.getPlayer().sendMessage(CC.translate("&c&l(!) &cThere is already an active envoy event"));
             event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            return;
         }
 
         event.getPlayer().setItemInHand(ItemUtils.decreaseItemStackAmountByOne(itemStack));

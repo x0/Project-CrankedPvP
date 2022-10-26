@@ -4,7 +4,7 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.cratekeys.commands.CommandAdminCrate;
-import net.crankedpvp.cratekeys.enums.CrateType;
+import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.cratekeys.listeners.CrateKeyInventoryListener;
 import net.crankedpvp.cratekeys.listeners.CrateLogicListener;
 import net.crankedpvp.cratekeys.managers.CrateDataManager;
@@ -56,8 +56,8 @@ public class CrankedCrateKeysPlugin extends JavaPlugin {
     }
 
     private void registerCommandParameters() {
-        this.commandManager.getParameterHandler().register(CrateType.class, argument -> {
-            CrateType crateType = CrateType.valueOf(String.valueOf(argument).toUpperCase());
+        this.commandManager.getParameterHandler().register(CrateKeyType.class, argument -> {
+            CrateKeyType crateType = CrateKeyType.valueOf(String.valueOf(argument).toUpperCase());
             return new TypeResult(crateType, argument);
         });
     }
