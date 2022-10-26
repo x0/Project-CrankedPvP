@@ -28,6 +28,10 @@
             <artifactId>Utils</artifactId>
         </dependency>
         <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>LootTable</artifactId>
+        </dependency>
+        <dependency>
             <groupId>com.massivecraft</groupId>
             <artifactId>Factions</artifactId>
         </dependency>

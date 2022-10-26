@@ -3,7 +3,6 @@ package net.crankedpvp.lootfilter;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
-import net.crankedpvp.crankedutils.utils.TitleUtils;
 import net.crankedpvp.lootfilter.data.LootFilterData;
 import net.crankedpvp.lootfilter.struct.LootTable;
 import org.bukkit.entity.Player;
@@ -28,4 +27,5 @@ public class LootFilterAPI {
         LootFilterData lootFilterData = LootFilterPlugin.getInstance().getLootFilterManager().getLootFilterData(player.getUniqueId());
         return lootFilterData.isFiltered(lootTable, item);
     }
+
 }

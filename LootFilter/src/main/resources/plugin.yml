@@ -6,3 +6,4 @@ website: https://crankedpvp.net/
 depend:
   - CrankedUtils
   - StorageUtil
+  - LootTable

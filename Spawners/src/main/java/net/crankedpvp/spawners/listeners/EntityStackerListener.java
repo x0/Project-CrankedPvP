@@ -137,10 +137,8 @@ public class EntityStackerListener implements Listener {
 
     private void attemptGiveKey(Player p) {
         EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(p.getItemInHand());
-        double level = enchantedItemBuilder.hasEnchantment("keygrind") ? (1 + (enchantedItemBuilder.getEnchantmentLevel("keygrind") * 0.2)) : 1;
-        System.out.println(level);
+        double level = enchantedItemBuilder.hasEnchantment("keygrind") ? (1 + (enchantedItemBuilder.getEnchantmentLevel("keygrind") * 0.04)) : 1;
         double chance = ThreadLocalRandom.current().nextDouble(100 * level);
-        System.out.println(chance);
         // chance = chance + 20% per level
         if(chance > 119.98) {
             CrankedCrateKeysAPI.givePlayerKeys(p, CrateKeyType.LEGENDARY_KEY, 1);

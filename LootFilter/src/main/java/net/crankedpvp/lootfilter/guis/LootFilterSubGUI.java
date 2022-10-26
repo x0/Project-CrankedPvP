@@ -3,20 +3,16 @@ package net.crankedpvp.lootfilter.guis;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.lootfilter.LootFilterPlugin;
 import net.crankedpvp.lootfilter.data.LootFilterData;
 import net.crankedpvp.lootfilter.struct.LootTable;
-import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
 
 @Getter
