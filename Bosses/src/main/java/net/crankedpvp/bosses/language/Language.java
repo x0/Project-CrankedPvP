@@ -19,6 +19,7 @@ public enum Language {
 
     BOSS_DAMAGE_TITLE,
     BOSS_DAMAGE_LINE,
+    SPAWN_BOSS_IN_WARZONE,
 
     ADMIN_RELOADING,
     ADMIN_RELOADED,
