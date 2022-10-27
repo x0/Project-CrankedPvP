@@ -41,6 +41,7 @@ public class ClearInventoryCommand extends CommandBase {
             this.playersAbleToConfirm.add(player);
             player.sendMessage(CC.translate("&e&l(!) &eType &f/ci &eagain to confirm that you want to clear your inventory"));
             plugin.getServer().getScheduler().runTaskLater(plugin, () -> this.playersAbleToConfirm.remove(player), 20L * 5);
+            return;
         }
 
         this.clear(player);

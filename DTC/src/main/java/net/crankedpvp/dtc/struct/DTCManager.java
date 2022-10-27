@@ -3,6 +3,7 @@ package net.crankedpvp.dtc.struct;
 import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.LocationUtils;
 import net.crankedpvp.dtc.DTCPlugin;
 import org.bukkit.Color;
 import org.bukkit.FireworkEffect;
@@ -23,6 +24,8 @@ public class DTCManager {
         this.locationList = new ArrayList<>();
         this.cooldownToHit = new ArrayList<>();
     }
+
+    public static String prefix = "&6&lCore &8➥ ";
 
     @Getter
     private List<Location> locationList;
@@ -51,7 +54,7 @@ public class DTCManager {
 
             this.plugin.getDtcManager().setActive(true);
             this.plugin.getDtcManager().setCurrentLocation(location);
-            this.plugin.getDtcManager().setHealth(75);
+            this.plugin.getDtcManager().setHealth(15);
             location.getBlock().setType(Material.BEACON);
             ArmorStand armorStand = (ArmorStand)location.getWorld().spawnEntity(location.clone().add(0.5D, 0.1D, 0.5D), EntityType.ARMOR_STAND);
             armorStand.setCustomName(CC.translate("&6&l✧&e&l✧ &6&lCore &e&l✧&6&l✧"));
@@ -65,6 +68,7 @@ public class DTCManager {
             fireworkMeta.addEffect(FireworkEffect.builder().withColor(Color.ORANGE).withFade(Color.YELLOW)
                     .with(FireworkEffect.Type.STAR).trail(true).flicker(true).build());
             firework.setFireworkMeta(fireworkMeta);
+            this.plugin.getServer().getOnlinePlayers().forEach(player -> player.sendMessage(CC.translate(prefix + "&eA destroy the core event has started at: &7" + LocationUtils.locationToFancy(location))));
             return location;
 
         } else {

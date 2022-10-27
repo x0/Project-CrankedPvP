@@ -4,6 +4,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CustomItemUtils;
 import net.crankedpvp.crankedutils.utils.LocationUtils;
 import net.crankedpvp.dtc.DTCPlugin;
+import net.crankedpvp.dtc.struct.DTCManager;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -31,7 +32,7 @@ public class PlaceLocationSetter implements Listener {
 
         event.setCancelled(true);
         final Location location = event.getBlockPlaced().getLocation();
-        player.sendMessage(CC.translate("&aSuccessfully placed a DTC location at: " + LocationUtils.locationToFancy(location)));
+        player.sendMessage(CC.translate(DTCManager.prefix + "&aSuccessfully placed a core location at: " + LocationUtils.locationToFancy(location)));
         this.plugin.getDtcManager().getLocationList().add(location);
         player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
     }

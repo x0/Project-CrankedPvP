@@ -14,8 +14,6 @@ import java.util.List;
 
 public class RogueArmorSet extends ArmorSet {
 
-
-
     @Override
     public String getName() {
         return "ROGUE";

@@ -5,6 +5,7 @@ import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.dtc.DTCPlugin;
+import net.crankedpvp.dtc.struct.DTCManager;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -30,7 +31,7 @@ public class DTCCommand extends CommandBase {
     public void saveCommand(final CommandSender commandSender) {
         final long current = System.currentTimeMillis();
         this.plugin.saveLocationsToConfig();
-        commandSender.sendMessage(CC.translate("&a&l(!) &aSaved DTC location data in &n" + (System.currentTimeMillis() - current) + "ms"));
+        commandSender.sendMessage(CC.translate(DTCManager.prefix + "&7Saved DTC location data in &n" + (System.currentTimeMillis() - current) + "ms"));
         SoundUtils.tryPlaySuccessfulSound(commandSender);
     }
 
@@ -51,7 +52,7 @@ public class DTCCommand extends CommandBase {
                     "&7dtc events to spawn at");
             final ItemStack itemStack = CustomItemUtils.setCrankedCustomItem(itemBuilder.colorize().build(), "dtcLocationSetter");
             player.getInventory().addItem(itemStack);
-            player.sendMessage(CC.translate("&a&l(!) &aReceived a DTC location setter"));
+            player.sendMessage(CC.translate(DTCManager.prefix + "&7Received a destroy the core location setter"));
             SoundUtils.tryPlaySuccessfulSound(player);
         }
     }
@@ -60,7 +61,7 @@ public class DTCCommand extends CommandBase {
     @Alias({"forcestart", "begin"})
     @Permission("cranked.admin")
     public void startCommand(final CommandSender commandSender) {
-        commandSender.sendMessage(CC.translate("&a&l(!) &aSuccessfully started a DTC event at: " + LocationUtils.locationToFancy(this.plugin.getDtcManager().startEvent())));
+        commandSender.sendMessage(CC.translate(DTCManager.prefix + "&7Successfully started a DTC event at: " + LocationUtils.locationToFancy(this.plugin.getDtcManager().startEvent())));
         SoundUtils.tryPlaySuccessfulSound(commandSender);
     }
 
@@ -69,7 +70,7 @@ public class DTCCommand extends CommandBase {
     @Permission("cranked.admin")
     public void endCommand(final CommandSender commandSender) {
         this.plugin.getDtcManager().endEvent();
-        commandSender.sendMessage(CC.translate("&a&l(!) &aSuccessfully ended the current DTC event"));
+        commandSender.sendMessage(CC.translate(DTCManager.prefix + "&7Successfully ended the current DTC event"));
         SoundUtils.tryPlaySuccessfulSound(commandSender);
     }
 

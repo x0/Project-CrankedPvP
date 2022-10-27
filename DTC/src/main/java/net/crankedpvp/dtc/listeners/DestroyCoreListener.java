@@ -44,7 +44,7 @@ public class DestroyCoreListener implements Listener {
 
         if(this.manager.getHealth() <= 0) {
             this.manager.endEvent();
-            int max = ThreadLocalRandom.current().nextInt(3, 7);
+            int max = ThreadLocalRandom.current().nextInt(9, 15);
             this.handleRewards(location, max);
             /*
             Bukkit.getOnlinePlayers().stream().filter(player -> playerHasDTCNotificationsOn).collect(Collectors.toList()).forEach(
@@ -64,7 +64,7 @@ public class DestroyCoreListener implements Listener {
             Bukkit.broadcastMessage("");
         }
 
-        player.sendMessage(CC.translate("&6&lDTC &8➥ &eYou are destroying the core &8- &cHealth&8: " + getHealth(this.manager.getHealth())));
+        player.sendMessage(CC.translate("&6&lCore &8➥ &eYou are destroying the core &8- &cHealth&8: " + getHealth(this.manager.getHealth())));
         this.plugin.getServer().getScheduler().runTaskLater(this.plugin, () -> {
             this.manager.getCooldownToHit().remove(player);
         }, 20L);
@@ -74,13 +74,18 @@ public class DestroyCoreListener implements Listener {
         AtomicInteger test = new AtomicInteger(0);
         this.taskID = this.plugin.getServer().getScheduler().scheduleAsyncRepeatingTask(this.plugin, () -> {
             test.addAndGet(1);
-            if(test.get() <= max-1) {
-                location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.MYTHIC_KEY));
+            if(test.get() >= max) {
+                location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.SEASON_KEY));
                 this.plugin.getServer().getScheduler().cancelTask(this.taskID);
                 return;
             }
-            location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.LEGENDARY_KEY));
-        }, 5L, 30L);
+            if(test.get() >= max-3) {
+                location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.MYTHIC_KEY));
+            } else {
+                location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.LEGENDARY_KEY));
+            }
+
+        }, 5L, 45 - max);
     }
 
     private Location getUppedLocation(Location location) {
