@@ -59,6 +59,7 @@ public class GoblinArmorSet extends ArmorSet {
         message.add(CC.translate("&6&lGOBLIN SET BONUS"));
         message.add(CC.translate("&8 ● &62x EXP from Mobs."));
         message.add(CC.translate("&8 ● &6Permanent Haste III."));
+        message.add(CC.translate("&8 ● &6Permanent Speed IV."));
         message.add(CC.translate("&8 ● &6Chance to kill multiple mobs at once."));
         message.add(CC.translate("&8 ● &6Increased % to obtain keys while grinding."));
         message.add("");
@@ -75,6 +76,7 @@ public class GoblinArmorSet extends ArmorSet {
         lore.add(CC.translate("&6&lGOBLIN SET BONUS"));
         lore.add(CC.translate("&8 ● &62x EXP from Mobs."));
         lore.add(CC.translate("&8 ● &6Permanent Haste III."));
+        lore.add(CC.translate("&8 ● &6Permanent Speed IV."));
         lore.add(CC.translate("&8 ● &6Chance to kill multiple mobs at once."));
         lore.add(CC.translate("&8 ● &6Increased % to obtain keys while grinding."));
         lore.add(CC.translate("&7(&oRequires all 4 goblin set items.&7)"));
@@ -82,11 +84,13 @@ public class GoblinArmorSet extends ArmorSet {
     }
 
     public void onEquip(Player player) {
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.FAST_DIGGING, 3, "GoblinSet");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.FAST_DIGGING, 3, "GoblinSetHaste");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, 4, "GoblinSetSpeed");
     }
 
     public void onUnequip(Player player) {
-        PotionEffectUtils.removePotionEffect(player, "GoblinSet");
+        PotionEffectUtils.removePotionEffect(player, "GoblinSetHaste");
+        PotionEffectUtils.removePotionEffect(player, "GoblinSetSpeed");
     }
 
     //TODO exp boost

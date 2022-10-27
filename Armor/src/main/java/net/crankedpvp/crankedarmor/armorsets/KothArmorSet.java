@@ -3,7 +3,6 @@ package net.crankedpvp.crankedarmor.armorsets;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
-import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -132,7 +131,7 @@ public class KothArmorSet extends ArmorSet implements Listener {
     public void onPotionEffectInKothSet(PotionEffectAddEvent event) {
         if (!(event.getEntity() instanceof Player)) return;
         Player player = ((Player) event.getEntity());
-        if (CrankedArmorAPI.getCurrentArmorSet(player) != null && Objects.equals(CrankedArmorAPI.getCurrentArmorSet(player), ArmorSetRegister.getInstance().getArmorSetFromID("koth"))) {
+        if (CrankedArmorAPI.getCurrentArmorSet(player) != null && Objects.equals(CrankedArmorAPI.getCurrentArmorSet(player), this)) {
             if (PotionEffectUtils.getDebuffsList().contains(event.getEffect().getType()))
                 event.setCancelled(true);
         }

@@ -55,5 +55,9 @@
             <artifactId>Enchants</artifactId>
             <groupId>net.crankedpvp</groupId>
         </dependency>
+        <dependency>
+            <artifactId>Armor</artifactId>
+            <groupId>net.crankedpvp</groupId>
+        </dependency>
     </dependencies>
 </project>

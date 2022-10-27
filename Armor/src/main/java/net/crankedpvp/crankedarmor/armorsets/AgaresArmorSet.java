@@ -55,13 +55,13 @@ public class AgaresArmorSet extends ArmorSet {
     }
 
     public void onEquip(Player player) {
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, 4, "AgaresSet");
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.JUMP, 4, "AgaresSet");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, 4, "AgaresSetSpeed");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.JUMP, 4, "AgaresSetJump");
     }
 
     public void onUnequip(Player player) {
-        PotionEffectUtils.removePotionEffect(player, "AgaresSet");
-        PotionEffectUtils.removePotionEffect(player, "AgaresSet");
+        PotionEffectUtils.removePotionEffect(player, "AgaresSetSpeed");
+        PotionEffectUtils.removePotionEffect(player, "AgaresSetJump");
     }
 
     //TODO on bow

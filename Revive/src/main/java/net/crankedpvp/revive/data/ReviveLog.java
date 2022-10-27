@@ -1,17 +1,12 @@
 package net.crankedpvp.revive.data;
 
 import lombok.Getter;
-import lombok.Setter;
 import net.crankedpvp.collect.CollectPlugin;
 import net.crankedpvp.collect.struct.CollectCategory;
 import net.crankedpvp.collect.struct.CollectType;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.revive.CrankedRevivePlugin;
-import net.crankedpvp.revive.managers.ReviveManager;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -51,8 +46,8 @@ public class ReviveLog implements Serializable {
 
     public void revivePlayer(Player whoRevived) {
         LocalDateTime localDateTime = LocalDateTime.now(ZoneId.of("America/New_York"));
-        DateTimeFormatter DATE_FORMATED = DateTimeFormatter.ofPattern("EEE, MMM dd | HH:mm");
-        String date = localDateTime.format(DATE_FORMATED);
+        DateTimeFormatter formattedDate = DateTimeFormatter.ofPattern("EEE, MMM dd | HH:mm");
+        String date = localDateTime.format(formattedDate);
         if (CrankedRevivePlugin.getInstance().getReviveManager().getReviveUser(uuid).getPlayer() != null) {
             CrankedRevivePlugin.getInstance().getReviveManager().getReviveUser(uuid).getPlayer().sendMessage(CC.translate("&a&l(!)&a A revive inventory has been added to your /collect"));
             whoRevived.sendMessage(CC.translate("&a&l(!)&a Successfully revived " + CrankedRevivePlugin.getInstance().getReviveManager().getReviveUser(uuid).getPlayer().getName()));

@@ -1,28 +1,35 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import de.tr7zw.nbtapi.NBTItem;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.PotionEffectAddEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
-public class RogueArmorSet extends ArmorSet {
+public class AssassinArmorSet extends ArmorSet implements Listener {
 
     @Override
     public String getName() {
-        return "ROGUE";
+        return "ASSASSIN";
     }
 
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &c&lRogue Horns &8✧"))
+                .setName(CC.translate("&8✧ &3&lAssassin Horns &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -30,7 +37,7 @@ public class RogueArmorSet extends ArmorSet {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &c&lRogue Shield &8✧"))
+                .setName(CC.translate("&8✧ &3&lAssassin Shield &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -38,7 +45,7 @@ public class RogueArmorSet extends ArmorSet {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &c&lRogue Joggers &8✧"))
+                .setName(CC.translate("&8✧ &3&lAssassin Joggers &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -46,26 +53,39 @@ public class RogueArmorSet extends ArmorSet {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &c&lRogue Spiked Shoes &8✧"))
+                .setName(CC.translate("&8✧ &3&lAssassin Spiked Shoes &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
     public void onEquip(Player player) {
+        PotionEffectUtils.bless(player);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, 4, "AssassinSet");
     }
 
     public void onUnequip(Player player) {
+        PotionEffectUtils.removePotionEffect(player, "AssassinSet");
+    }
+
+    @EventHandler
+    public void onPotionEffectInRogueSet(PotionEffectAddEvent event) {
+        if (!(event.getEntity() instanceof Player)) return;
+        Player player = ((Player) event.getEntity());
+        if (CrankedArmorAPI.getCurrentArmorSet(player) != null && Objects.equals(CrankedArmorAPI.getCurrentArmorSet(player), this)) {
+            if (PotionEffectUtils.getDebuffsList().contains(event.getEffect().getType()))
+                event.setCancelled(true);
+        }
     }
 
     @Override
     public List<String> getEquipMessage() {
         List<String> message = new ArrayList<>();
         message.add("");
-        message.add(CC.translate("&c&lROGUE SET BONUS"));
-        message.add(CC.translate("&8 ● &c+15% Outgoing Damage"));
-        message.add(CC.translate("&8 ● &c+15% Outgoing Damage from behind"));
-        message.add(CC.translate("&8 ● &cPermanent Speed IV."));
-        message.add(CC.translate("&8 ● &cAuto Bless"));
+        message.add(CC.translate("&3&lASSASSIN SET BONUS"));
+        message.add(CC.translate("&8 ● &3+15% Outgoing Damage"));
+        message.add(CC.translate("&8 ● &3+15% Outgoing Damage from behind"));
+        message.add(CC.translate("&8 ● &3Permanent Speed IV."));
+        message.add(CC.translate("&8 ● &3Auto Bless"));
         message.add("");
         return message;
     }
@@ -77,21 +97,21 @@ public class RogueArmorSet extends ArmorSet {
         lore.add(CC.translate("&7&oThis armor set shows you when it's time"));
         lore.add(CC.translate("&7&ofor a fresh start."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&c&lROGUE SET BONUS"));
-        lore.add(CC.translate("&8 ● &c+15% Outgoing Damage"));
-        lore.add(CC.translate("&8 ● &c+15% Outgoing Damage from behind."));
-        lore.add(CC.translate("&8 ● &cPermanent Speed IV."));
-        lore.add(CC.translate("&8 ● &cAuto Bless."));
-        lore.add(CC.translate("&7(&oRequires all 4 rogue set items.&7)"));
+        lore.add(CC.translate("&3&lASSASSIN SET BONUS"));
+        lore.add(CC.translate("&8 ● &3+15% Outgoing Damage"));
+        lore.add(CC.translate("&8 ● &3+15% Outgoing Damage from behind"));
+        lore.add(CC.translate("&8 ● &3Permanent Speed IV."));
+        lore.add(CC.translate("&8 ● &3Auto Bless"));
+        lore.add(CC.translate("&7(&oRequires all 4 assassin set items.&7)"));
         return lore;
     }
 
     @Override
     public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
-        String name = enchanted ? "&d&lEnchanted Lootbox (&c&lRogue&d&l)" : "&f&lArmor Lootbox (&c&lRogue&f&l)";
+        String name = enchanted ? "&d&lEnchanted Lootbox (&3&lAssassin&d&l)" : "&f&lArmor Lootbox (&3&lAssassin&f&l)";
         ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
                 "&7to receive a random armor piece",
-                "&7from the &crogue &7set collection",
+                "&7from the &3assassin &7set collection",
                 "");
         itemBuilder.addLoreLine("&f&l * 1x " + this.getBoots().getItemMeta().getDisplayName());
         itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
@@ -108,12 +128,12 @@ public class RogueArmorSet extends ArmorSet {
 
     @Override
     public Material getDisplayMaterial() {
-        return Material.SPONGE;
+        return Material.GOLD_SWORD;
     }
 
     @Override
     public String getDisplayName() {
-        return "&c&lRogue";
+        return "&3&lAssassin";
     }
 
 }

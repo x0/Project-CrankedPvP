@@ -1,5 +1,8 @@
 package net.crankedpvp.spawners.listeners;
 
+import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
@@ -27,6 +30,7 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import java.text.DecimalFormat;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -76,23 +80,37 @@ public class EntityStackerListener implements Listener {
                 if (e.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FIRE_TICK) return;
             }
             double exp = e.getExp(entity.getType());
-
-            int amount = mobStackerUtils.getStackSize(entity) -1;
-            mobStackerUtils.setStackSize(entity, amount);
-
             Player p = (Player) e.getDamager();
 
-            addMoney(p, e.getMoney(entity.getType()));
-            attemptGiveKey(p);
+            ArmorSet goblinSet =  CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("goblin");
 
-            if (CrankedMasksAPI.hasMaskEquipped(p, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("tinker"))) {
-                exp*=1.5;
-            }
 
-            if (((ExperiencePet)CrankedPets.getInstance().getPetRegister().getPetFromID("experience")).getPlayersUsingExpPet().contains(p.getUniqueId())) {
-                exp*=((ExperiencePet)CrankedPets.getInstance().getPetRegister().getPetFromID("experience")).getExpMultiplier();
+            int amount =  1;
+            if(CrankedArmorAPI.getCurrentArmorSet(p) != null && CrankedArmorAPI.getCurrentArmorSet(p) == goblinSet) {
+                if(Math.random() <= 0.05)
+                    amount++;
             }
-            XPUtils.addExperience(p, (int) exp);
+            mobStackerUtils.setStackSize(entity, mobStackerUtils.getStackSize(entity) - amount);
+
+
+            for(int i = 0; i < amount; i++) {
+
+                addMoney(p, e.getMoney(entity.getType()));
+                attemptGiveKey(p);
+
+                if(CrankedMasksAPI.hasMaskEquipped(p, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("tinker"))) {
+                    exp *= 1.5;
+                }
+
+                if(Objects.equals(CrankedArmorAPI.getCurrentArmorSet(p), CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("goblin"))) {
+                    exp *= 2;
+                }
+
+                if(((ExperiencePet) CrankedPets.getInstance().getPetRegister().getPetFromID("experience")).getPlayersUsingExpPet().contains(p.getUniqueId())) {
+                    exp *= ((ExperiencePet) CrankedPets.getInstance().getPetRegister().getPetFromID("experience")).getExpMultiplier();
+                }
+                XPUtils.addExperience(p, (int) exp);
+            }
         }
 
 

@@ -25,4 +25,10 @@ public class ReviveCommand extends CommandBase {
             ReviveGUI reviveGUI = new ReviveGUI(reviveUser);
             reviveGUI.getReviveGUI().open(pSender);
     }
+
+    @SubCommand("logs")
+    @Permission("cranked.admin")
+    public void viewReviveLogsCommand(final CommandSender commandSender) {
+
+    }
 }
