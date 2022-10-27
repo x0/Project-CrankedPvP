@@ -2,6 +2,7 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -14,7 +15,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GoblinArmorSet extends ArmorSet {
+public class GoblinArmorSet extends ArmorSet implements Weapon {
     @Override
     public String getName() {
         return "GOBLIN";
@@ -125,5 +126,32 @@ public class GoblinArmorSet extends ArmorSet {
     @Override
     public String getDisplayName() {
         return "&6&lGoblin";
+    }
+
+    @Override
+    public String getWeaponName() {
+        return "&6&lGoblin Pick Pocket";
+    }
+
+    @Override
+    public List<String> getWeaponLore() {
+        List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&7&oWho’s going to pay for the ring?"));
+        lore.add(CC.translate("&7&oIt doesn’t matter who pays."));
+        lore.add(CC.translate("&7&oYou’ll both pay a heavy price for it anyway."));
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&6&lGOBLIN WEAPON BONUS"));
+        lore.add(CC.translate("&8 ● &6+10% Key Grind Chance"));
+        lore.add(CC.translate("&8 ● &6+35% EXP Gain"));
+        lore.add(CC.translate("&8 ● &6+15% Chance to kill multiple mobs at once"));
+        lore.add(CC.translate("&8 ● &6Chance to get "));
+        lore.add(CC.translate("&7(&oRequires all 4 goblin set items.&7)"));
+        return lore;
+    }
+
+    @Override
+    public Material[] getWeaponMaterials() {
+        return new Material[] { Material.DIAMOND_SWORD };
     }
 }

@@ -3,6 +3,7 @@ package net.crankedpvp.bosses.bosses;
 import net.crankedpvp.bosses.interfaces.TrapAttributes;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -35,8 +36,8 @@ public class Cranker extends Boss implements TrapAttributes {
     @Override
     public BossGear getBossGear() {
         return BossGear.builder()
+                .helmet(new ItemBuilder(SkullUtils.getSkull("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDdjYTc4ODNiMWI5YjJiYjU4OGUxYTcxZDMzYjI5MjNiN2M3OTI2ZGZiYTZkYjEzNDE0MzM5OTYxMTM2ZmRkOCJ9fX0=")))
                 .weapon(new ItemBuilder(Material.DIAMOND_SWORD).addEnchantment(Enchantment.DAMAGE_ALL, 5).setGlowing())
-                .helmet(null)
                 .chestplate(new ItemBuilder(Material.DIAMOND_CHESTPLATE).setGlowing())
                 .leggings(new ItemBuilder(Material.DIAMOND_LEGGINGS).setGlowing())
                 .boots(new ItemBuilder(Material.DIAMOND_BOOTS).setGlowing())

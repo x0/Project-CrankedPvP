@@ -5,6 +5,7 @@ import io.netty.util.internal.ThreadLocalRandom;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.GamblerAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
@@ -19,7 +20,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GamblerArmorSet extends ArmorSet {
+public class GamblerArmorSet extends ArmorSet implements Weapon {
 
     private final List<Player> gambleAbilityPlayers = new ArrayList<>();
 
@@ -166,5 +167,30 @@ public class GamblerArmorSet extends ArmorSet {
     @Override
     public String getDisplayName() {
         return "&d&lGambler";
+    }
+
+
+    @Override
+    public String getWeaponName() {
+        return "&d&lGambler Machete";
+    }
+
+    @Override
+    public List<String> getWeaponLore() {
+        List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&7&oOnly a true gambler will equip this"));
+        lore.add(CC.translate("&7&oarmor set. Are you willing to deal crazy"));
+        lore.add(CC.translate("&7&odamage at the expense of receiving the same?"));
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&d&lGAMBLER WEAPON BONUS"));
+        lore.add(CC.translate("&8 ● &d+20% Outgoing Damage"));
+        lore.add(CC.translate("&7(&oRequires all 4 gambler set items.&7)"));
+        return lore;
+    }
+
+    @Override
+    public Material[] getWeaponMaterials() {
+        return new Material[] { Material.DIAMOND_SWORD, Material.DIAMOND_AXE };
     }
 }

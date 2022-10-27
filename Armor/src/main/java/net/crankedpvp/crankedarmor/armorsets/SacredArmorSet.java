@@ -2,6 +2,7 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -15,7 +16,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SacredArmorSet extends ArmorSet {
+public class SacredArmorSet extends ArmorSet implements Weapon {
 
     @ConfigValue
     private double damagePercentIncreaseToPlayers = 5;
@@ -130,5 +131,28 @@ public class SacredArmorSet extends ArmorSet {
         nbtItem.setBoolean("enchanted", enchanted);
         nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
+    }
+
+    @Override
+    public String getWeaponName() {
+        return "&b&lSacred Scimitar";
+    }
+
+    @Override
+    public List<String> getWeaponLore() {
+        List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&7&oYour sacred space is where you"));
+        lore.add(CC.translate("&7&ocan find yourself again and again."));
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&b&lSACRED WEAPON BONUS"));
+        lore.add(CC.translate("&8 ● &b+10% Outgoing Damage"));
+        lore.add(CC.translate("&7(&oRequires all 4 sacred set items.&7)"));
+        return lore;
+    }
+
+    @Override
+    public Material[] getWeaponMaterials() {
+        return new Material[] { Material.DIAMOND_SWORD };
     }
 }

@@ -2,9 +2,9 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.CrankedArmor;
-import net.crankedpvp.crankedarmor.listeners.PlayerListener;
 import net.crankedpvp.crankedarmor.listeners.SpectreSetListener;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -15,7 +15,6 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.Potion;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -23,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public class SpectreArmorSet extends ArmorSet {
+public class SpectreArmorSet extends ArmorSet implements Weapon {
     public List<UUID> immuneList;
 
     public SpectreArmorSet() {
@@ -165,5 +164,28 @@ public class SpectreArmorSet extends ArmorSet {
         nbtItem.setBoolean("enchanted", enchanted);
         nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
+    }
+
+    @Override
+    public String getWeaponName() {
+        return "&d&lSpectre Scythe";
+    }
+
+    @Override
+    public List<String> getWeaponLore() {
+        List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&7&oA license to kill also"));
+        lore.add(CC.translate("&7&omeans a license Not to kill."));
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&d&lSPECTRE WEAPON BONUS"));
+        lore.add(CC.translate("&8 ● &d+10% Outgoing Damage"));
+        lore.add(CC.translate("&7(&oRequires all 4 spectre set items.&7)"));
+        return lore;
+    }
+
+    @Override
+    public Material[] getWeaponMaterials() {
+        return new Material[] { Material.DIAMOND_SWORD };
     }
 }

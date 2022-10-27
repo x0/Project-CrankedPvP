@@ -2,6 +2,7 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -14,7 +15,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AgaresArmorSet extends ArmorSet {
+public class AgaresArmorSet extends ArmorSet implements Weapon {
 
 
     @Override
@@ -124,6 +125,31 @@ public class AgaresArmorSet extends ArmorSet {
     @Override
     public String getDisplayName() {
         return "&a&lAgares";
+    }
+
+
+    @Override
+    public String getWeaponName() {
+        return "&a&lAgares Longbow";
+    }
+
+    @Override
+    public List<String> getWeaponLore() {
+        List<String> lore = new ArrayList<>();
+        lore.add("");
+        lore.add(CC.translate("&7&oAgares is a devout follower of the Holy"));
+        lore.add(CC.translate("&7&oChurch and believes that all humans"));
+        lore.add(CC.translate("&7&oshould offer their lives to their god."));
+        lore.add("");
+        lore.add(CC.translate("&a&lAGARES WEAPON BONUS"));
+        lore.add(CC.translate("&8 ● &a+20% Outgoing Bow Damage"));
+        lore.add(CC.translate("&7(&oRequires all 4 agares set items.&7)"));
+        return lore;
+    }
+
+    @Override
+    public Material[] getWeaponMaterials() {
+        return new Material[] { Material.BOW };
     }
 
 }

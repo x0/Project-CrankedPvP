@@ -5,6 +5,7 @@ import io.netty.util.internal.ThreadLocalRandom;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.DracoAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
@@ -25,7 +26,7 @@ import org.bukkit.util.Vector;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DracoArmorSet extends ArmorSet {
+public class DracoArmorSet extends ArmorSet implements Weapon {
 
     @ConfigValue
     private final double damagePercentIncreaseToPlayers = 25;
@@ -203,5 +204,29 @@ public class DracoArmorSet extends ArmorSet {
         nbtItem.setBoolean("enchanted", enchanted);
         nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
+    }
+
+    @Override
+    public String getWeaponName() {
+        return "&c&lDraco Cutlass";
+    }
+
+    @Override
+    public List<String> getWeaponLore() {
+        List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&7&oMost of the time, you have to make"));
+        lore.add(CC.translate("&7&oa choice. At a certain point of the man"));
+        lore.add(CC.translate("&7&oyou want to be and that's so hard."));
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&c&lDRACO WEAPON BONUS"));
+        lore.add(CC.translate("&8 ● &c+15% Outgoing Damage"));
+        lore.add(CC.translate("&7(&oRequires all 4 draco set items.&7)"));
+        return lore;
+    }
+
+    @Override
+    public Material[] getWeaponMaterials() {
+        return new Material[] { Material.DIAMOND_SWORD, Material.DIAMOND_AXE};
     }
 }

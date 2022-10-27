@@ -2,6 +2,7 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -15,7 +16,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class NightmareArmorSet extends ArmorSet {
+public class NightmareArmorSet extends ArmorSet implements Weapon {
 
     @ConfigValue
     private double damagePercentIncreaseToPlayers = 15;
@@ -132,5 +133,29 @@ public class NightmareArmorSet extends ArmorSet {
         nbtItem.setBoolean("enchanted", enchanted);
         nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
+    }
+
+    @Override
+    public String getWeaponName() {
+        return "&8&lNightmare Blade";
+    }
+
+    @Override
+    public List<String> getWeaponLore() {
+        List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&7&oTeamwork makes the dream work,"));
+        lore.add(CC.translate("&7&out a vision becomes a nightmare when"));
+        lore.add(CC.translate("&7&the leader has a big dream and a bad team."));
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&8&lNIGHTMARE WEAPON BONUS"));
+        lore.add(CC.translate("&8 ● &8+10% Outgoing Damage"));
+        lore.add(CC.translate("&7(&oRequires all 4 nightmare set items.&7)"));
+        return lore;
+    }
+
+    @Override
+    public Material[] getWeaponMaterials() {
+        return new Material[] { Material.DIAMOND_SWORD };
     }
 }

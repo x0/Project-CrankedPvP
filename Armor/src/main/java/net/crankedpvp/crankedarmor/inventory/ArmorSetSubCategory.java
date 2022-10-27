@@ -4,11 +4,14 @@ import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+
+import java.util.Arrays;
 
 public class ArmorSetSubCategory {
     private final Gui armorSetsInventory;
@@ -18,16 +21,8 @@ public class ArmorSetSubCategory {
     }
 
     public ArmorSetSubCategory(Player player, String setName) {
-        this.armorSetsInventory = new Gui(1, "Armor Set: " + setName);
+        this.armorSetsInventory = new Gui(2, "Armor Set: " + setName);
         this.armorSetsInventory.setDefaultClickAction(event -> event.setCancelled(true));
-        ArmorSet armorSet = CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID(setName);
-        armorSet.getSetItemsWithData().forEach(itemStack -> this.armorSetsInventory.addItem(new GuiItem(itemStack, event -> {
-            if(player.isOp()) player.getInventory().addItem(event.getCurrentItem());
-        })));
-        if(player.isOp()) this.armorSetsInventory.addItem(new GuiItem(collectSetButton(setName), event -> armorSet.getSetItemsWithData().forEach(itemStack -> player.getInventory().addItem(itemStack))));
-        if(player.isOp()) this.armorSetsInventory.addItem(new GuiItem(getPlainLootboxButton(setName), event -> armorSet.givePlayerArmorSetLootbox(player, false, false)));
-        if(player.isOp()) this.armorSetsInventory.addItem(new GuiItem(getEnchantedLootboxButton(setName), event -> armorSet.givePlayerArmorSetLootbox(player, true, false)));
-        if(player.isOp()) this.armorSetsInventory.addItem(new GuiItem(getEnchantedLootboxButtonRandom(setName), event -> armorSet.givePlayerArmorSetLootbox(player, true, true)));
 
         this.armorSetsInventory.setItem(8, new GuiItem(createBackButton(), event -> {
             player.closeInventory();
@@ -35,6 +30,22 @@ public class ArmorSetSubCategory {
             armorSetsInventory.getUI().open(player);
             player.playSound(player.getLocation(), Sound.BAT_TAKEOFF, 2.0F, 2.0F);
         }));
+
+
+        ArmorSet armorSet = CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID(setName);
+        armorSet.getSetItemsWithData().forEach(itemStack -> this.armorSetsInventory.addItem(new GuiItem(itemStack, event -> {
+            if(player.isOp()) player.getInventory().addItem(event.getCurrentItem());
+        })));
+        if(armorSet instanceof Weapon) {
+            Weapon weapon = (Weapon) armorSet;
+            Arrays.stream(weapon.getWeaponMaterials()).forEach(material -> this.armorSetsInventory.addItem(new GuiItem(armorSet.buildWeaponItem(material), event -> {
+                if(player.isOp()) player.getInventory().addItem(event.getCurrentItem());
+            })));
+        }
+        if(player.isOp()) this.armorSetsInventory.addItem(new GuiItem(collectSetButton(setName), event -> armorSet.getSetItemsWithData().forEach(itemStack -> player.getInventory().addItem(itemStack))));
+        if(player.isOp()) this.armorSetsInventory.addItem(new GuiItem(getPlainLootboxButton(setName), event -> armorSet.givePlayerArmorSetLootbox(player, false, false)));
+        if(player.isOp()) this.armorSetsInventory.addItem(new GuiItem(getEnchantedLootboxButton(setName), event -> armorSet.givePlayerArmorSetLootbox(player, true, false)));
+        if(player.isOp()) this.armorSetsInventory.addItem(new GuiItem(getEnchantedLootboxButtonRandom(setName), event -> armorSet.givePlayerArmorSetLootbox(player, true, true)));
     }
 
     private ItemStack createBackButton() {

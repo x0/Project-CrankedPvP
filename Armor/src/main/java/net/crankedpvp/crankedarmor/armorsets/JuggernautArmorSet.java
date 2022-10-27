@@ -5,6 +5,7 @@ import io.netty.util.internal.ThreadLocalRandom;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.GamblerAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
@@ -19,7 +20,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class JuggernautArmorSet extends ArmorSet {
+public class JuggernautArmorSet extends ArmorSet implements Weapon {
 
     private final List<Player> juggernautAbilityPlayers = new ArrayList<>();
 
@@ -163,5 +164,30 @@ public class JuggernautArmorSet extends ArmorSet {
     @Override
     public String getDisplayName() {
         return "&6&lJuggernaut";
+    }
+
+
+    @Override
+    public String getWeaponName() {
+        return "&6&lJuggernaut Bayonet";
+    }
+
+    @Override
+    public List<String> getWeaponLore() {
+        List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&7&oNobody can stop the juggernaut."));
+        lore.add(CC.translate("&7&oIt's heavily armored and prepared to"));
+        lore.add(CC.translate("&7&ofight. Are you strong enough to take it on?"));
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&6&lJUGGERNAUT WEAPON BONUS"));
+        lore.add(CC.translate("&8 ● &6+10% Outgoing Damage"));
+        lore.add(CC.translate("&7(&oRequires all 4 juggernaut set items.&7)"));
+        return lore;
+    }
+
+    @Override
+    public Material[] getWeaponMaterials() {
+        return new Material[] { Material.DIAMOND_SWORD, Material.DIAMOND_AXE };
     }
 }
