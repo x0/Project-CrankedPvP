@@ -86,4 +86,19 @@ public abstract class ArmorSet implements Listener {
         itemBuilder.addLore("", "&7&oClick to view this armor set category");
         return itemBuilder.colorize().build();
     }
+
+    public ItemStack buildWeaponItem(Material material) {
+        if(!(this instanceof Weapon))return null;
+        Weapon weapon = (Weapon) this;
+        ItemBuilder itemBuilder = new ItemBuilder(material, "&8✧ " + weapon.getWeaponName() + " &8✧", weapon.getWeaponLore());
+        org.bukkit.enchantments.Enchantment enchantment = Arrays.stream(weapon.getWeaponMaterials()).collect(Collectors.toList()).contains(Material.BOW) ? org.bukkit.enchantments.Enchantment.ARROW_DAMAGE : org.bukkit.enchantments.Enchantment.DAMAGE_ALL;
+        itemBuilder.addEnchantment(enchantment, 5);
+        itemBuilder.addEnchantment(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        NBTCompound cosmicData = nbtItem.getOrCreateCompound("cosmicData");
+        cosmicData.setString("weaponType", this.getID());
+        nbtItem.setString("weaponType", this.getID());
+        return nbtItem.getItem();
+    }
+
 }

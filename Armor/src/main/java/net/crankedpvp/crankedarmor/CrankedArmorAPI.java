@@ -1,19 +1,16 @@
 package net.crankedpvp.crankedarmor;
 
+import de.tr7zw.nbtapi.NBTCompound;
+import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedarmor.struct.cache.ArmorSetCache;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import net.crankedpvp.crankedutils.utils.cache.CachedPlayer;
-import de.tr7zw.nbtapi.NBTCompound;
-import de.tr7zw.nbtapi.NBTItem;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-
-import java.util.List;
-import java.util.Set;
 
 public class CrankedArmorAPI {
 
@@ -63,4 +60,5 @@ public class CrankedArmorAPI {
 
         }
     }
+
 }

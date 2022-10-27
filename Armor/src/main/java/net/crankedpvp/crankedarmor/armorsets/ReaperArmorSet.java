@@ -5,6 +5,7 @@ import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.ReaperAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
@@ -29,7 +30,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class ReaperArmorSet extends ArmorSet {
+public class ReaperArmorSet extends ArmorSet implements Weapon {
 
     @ConfigValue
     private double damagePercentIncreaseToPlayers = 20;
@@ -161,6 +162,7 @@ public class ReaperArmorSet extends ArmorSet {
         return dot > 0.6;
     }
 
+
     public class HellTrapAbility {
         private final List<Material> hellBlockTypes = Lists.newArrayList(Material.NETHERRACK, Material.NETHER_BRICK);
         private Player player;
@@ -269,4 +271,30 @@ public class ReaperArmorSet extends ArmorSet {
         nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
     }
+
+
+    @Override
+    public String getWeaponName() {
+        return "&4&lReaper's Sickle";
+    }
+
+    @Override
+    public List<String> getWeaponLore() {
+        List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&7&oWe don't beat the reaper by"));
+        lore.add(CC.translate("&7&oliving longer, we beat the reaper"));
+        lore.add(CC.translate("&7&oby living well and living fully."));
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&4&lREAPER WEAPON BONUS"));
+        lore.add(CC.translate("&8 ● &4+10% Outgoing Damage"));
+        lore.add(CC.translate("&7(&oRequires all 4 reaper set items.&7)"));
+        return lore;
+    }
+
+    @Override
+    public Material[] getWeaponMaterials() {
+        return new Material[] { Material.DIAMOND_SWORD, Material.DIAMOND_AXE };
+    }
 }
+

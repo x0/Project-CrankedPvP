@@ -3,6 +3,7 @@ package net.crankedpvp.crankedarmor.armorsets;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -22,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class KothArmorSet extends ArmorSet implements Listener {
+public class KothArmorSet extends ArmorSet implements Listener, Weapon {
 
     @ConfigValue
     private double damagePercentIncreaseToPlayers = 20;
@@ -135,5 +136,27 @@ public class KothArmorSet extends ArmorSet implements Listener {
             if (PotionEffectUtils.getDebuffsList().contains(event.getEffect().getType()))
                 event.setCancelled(true);
         }
+    }
+
+    @Override
+    public String getWeaponName() {
+        return "&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lScalpel";
+    }
+
+    @Override
+    public List<String> getWeaponLore() {
+        List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&7&oObtained from open the KOTH Lootbag."));
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH WEAPON BONUS"));
+        lore.add(CC.translate("&8 ● &d+10% Outgoing Damage"));
+        lore.add(CC.translate("&7(&oRequires all 4 koth set items.&7)"));
+        return lore;
+    }
+
+    @Override
+    public Material[] getWeaponMaterials() {
+        return new Material[] { Material.DIAMOND_SWORD };
     }
 }

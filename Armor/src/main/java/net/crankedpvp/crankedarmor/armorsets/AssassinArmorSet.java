@@ -3,6 +3,7 @@ package net.crankedpvp.crankedarmor.armorsets;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -19,7 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class AssassinArmorSet extends ArmorSet implements Listener {
+public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
 
     @Override
     public String getName() {
@@ -134,6 +135,31 @@ public class AssassinArmorSet extends ArmorSet implements Listener {
     @Override
     public String getDisplayName() {
         return "&3&lAssassin";
+    }
+
+    @Override
+    public String getWeaponName() {
+        return "&3&lAssassin Scythe";
+    }
+
+    @Override
+    public List<String> getWeaponLore() {
+        List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&7&oFrom the fiery depths of the underworld,"));
+        lore.add(CC.translate("&7&oThis armor set shows you when it's time"));
+        lore.add(CC.translate("&7&ofor a fresh start."));
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&3&lASSASSIN WEAPON BONUS"));
+        lore.add(CC.translate("&8 ● &3+5% Outgoing Damage"));
+        lore.add(CC.translate("&8 ● &3+10% Outgoing Damage from behind"));
+        lore.add(CC.translate("&7(&oRequires all 4 assassin set items.&7)"));
+        return lore;
+    }
+
+    @Override
+    public Material[] getWeaponMaterials() {
+        return new Material[] { Material.DIAMOND_SWORD };
     }
 
 }

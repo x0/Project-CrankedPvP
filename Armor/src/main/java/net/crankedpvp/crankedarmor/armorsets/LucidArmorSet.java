@@ -5,6 +5,7 @@ import io.netty.util.internal.ThreadLocalRandom;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.LucidAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
@@ -20,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class LucidArmorSet extends ArmorSet {
+public class LucidArmorSet extends ArmorSet implements Weapon {
 
     @ConfigValue
     private final long abilityDuration = 3;
@@ -161,6 +162,29 @@ public class LucidArmorSet extends ArmorSet {
         nbtItem.setBoolean("enchanted", enchanted);
         nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
+    }
+
+    @Override
+    public String getWeaponName() {
+        return "&5&lLucid Dagger";
+    }
+
+    @Override
+    public List<String> getWeaponLore() {
+        List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&7&oLucid dreaming is dreaming but"));
+        lore.add(CC.translate("&7&oyou being aware that you're doing it."));
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&5&lLUCID WEAPON BONUS"));
+        lore.add(CC.translate("&8 ● &5+10% Outgoing Damage"));
+        lore.add(CC.translate("&7(&oRequires all 4 nightmare set items.&7)"));
+        return lore;
+    }
+
+    @Override
+    public Material[] getWeaponMaterials() {
+        return new Material[] { Material.DIAMOND_SWORD };
     }
 
 

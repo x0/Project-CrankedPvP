@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedarmor.commands;
 
+import com.massivecraft.factions.util.CC;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedarmor.CrankedArmor;
@@ -8,6 +9,7 @@ import net.crankedpvp.crankedarmor.inventory.ArmorSetsInventory;
 import net.crankedpvp.crankedarmor.language.Language;
 import net.crankedpvp.crankedarmor.language.LanguageHandler;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.cache.ArmorSetCache;
 import net.crankedpvp.crankedarmor.struct.config.ArmorConfigManager;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
@@ -55,6 +57,55 @@ public class AdminArmorSetCommand extends CommandBase {
         Player player = (Player)sender;
         ArmorSetsInventory armorSetsInventory = new ArmorSetsInventory(player);
         armorSetsInventory.getUI().open(player);
+    }
+
+    @SubCommand("weapon")
+    @WrongUsage("&cUsage: /ca weapon <type> [player]")
+    @Permission("cranked.admin")
+    public void weaponCommand(final CommandSender commandSender, @Completion("#sets") final ArmorSet armorSet, @Completion("#players") @Optional Player player) {
+        if (armorSet == null) {
+            Language.INVALID_ARMOR_SET.send(commandSender);
+            return;
+        }
+
+        if(!(armorSet instanceof Weapon)) {
+            commandSender.sendMessage(CC.translate("&3&lSets &8➥ &cThis armor set has no weapon(s) attached"));
+            return;
+        }
+        Weapon weapon = (Weapon) armorSet;
+
+        if (player == null && commandSender instanceof Player) {
+            player = (Player) commandSender;
+        }
+
+        if (player != null) {
+            player.getInventory().addItem(armorSet.buildWeaponItem(weapon.getWeaponMaterials()[0]));
+        }
+    }
+
+    @SubCommand("eweapon")
+    @WrongUsage("&cUsage: /ca eweapon <type> <player> [random-level-enchantments]")
+    @Permission("cranked.admin")
+    public void enchantedWeaponCommand(final CommandSender commandSender, @Completion("#sets") final ArmorSet armorSet, @Completion("#players") Player player, @Completion("#boolean") @Optional Boolean random) {
+        if (armorSet == null) {
+            Language.INVALID_ARMOR_SET.send(commandSender);
+            return;
+        }
+
+        if(!(armorSet instanceof Weapon)) {
+            commandSender.sendMessage(CC.translate("&3&lSets &8➥ &cThis armor set has no weapon(s) attached"));
+            return;
+        }
+        Weapon weapon = (Weapon) armorSet;
+
+        if (player == null && commandSender instanceof Player) {
+            player = (Player) commandSender;
+        }
+
+        if (player != null) {
+            boolean finalRandom = random != null && random;
+            player.getInventory().addItem(applyEnchants(armorSet.buildWeaponItem(weapon.getWeaponMaterials()[0]), finalRandom));
+        }
     }
 
     @SubCommand("set")
