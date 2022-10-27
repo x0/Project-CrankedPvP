@@ -2,27 +2,27 @@ package net.crankedpvp.crankedpets.pets;
 
 import com.avaje.ebean.validation.NotNull;
 import com.massivecraft.factions.Faction;
-import com.massivecraft.factions.iface.RelationParticipator;
 import com.massivecraft.factions.perms.Relation;
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.CrankedUtils;
-import net.crankedpvp.crankedutils.utils.*;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.DamageHandler;
+import net.crankedpvp.crankedutils.utils.FactionUtils;
+import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
-import org.bukkit.metadata.MetadataValue;
-import org.bukkit.plugin.Plugin;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitScheduler;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class CagePet extends Pet {
 
@@ -32,7 +32,7 @@ public class CagePet extends Pet {
     private final int cageDuration = 7;
 
     @ConfigValue
-    private int cooldown = 300;
+    private final int cooldown = 900;
 
 
     @Override
@@ -54,7 +54,7 @@ public class CagePet extends Pet {
     public List<String> getPerks() {
         return Arrays.asList(
                 "&7Summons a dimensional",
-                "&7cage for x seconds."
+                "&7cage for 7 seconds."
         );
     }
 
@@ -80,23 +80,29 @@ public class CagePet extends Pet {
 
     @Override
     public void procAbility(Player player) {
+        CrankedPetsAPI.enterCooldown(player);
         Faction faction = FactionUtils.getFaction(player);
         Player target = null;
         for (Entity other : player.getNearbyEntities(6.0D, 6.0D, 6.0D)) {
             if (other instanceof Player) {
                 Player nearPlayer = (Player) other;
-                if (!WorldGuardUtils.canPvPInRegion(nearPlayer.getLocation()))
+                if (!WorldGuardUtils.canPvPInRegion(nearPlayer.getLocation())) {
                     continue;
-                if (!player.canSee(nearPlayer))
+                }
+                if (!player.canSee(nearPlayer)) {
                     continue;
-                if (nearPlayer.getGameMode() == GameMode.CREATIVE)
+                }
+                if (nearPlayer.getGameMode() == GameMode.CREATIVE) {
                     continue;
+                }
                 Faction nearFac = FactionUtils.getFaction(nearPlayer);
                 Relation rel = nearFac.getRelationTo( faction);
-                if (rel.isAlly() || rel.isTruce())
+                if (rel.isAlly() || rel.isTruce()) {
                     continue;
-                if (rel.isMember())
+                }
+                if (rel.isMember()) {
                     continue;
+                }
                 double distance = 6.9D;
                 if (player.getLocation().distance(other.getLocation()) < distance) {
                     target = nearPlayer;
@@ -122,7 +128,6 @@ public class CagePet extends Pet {
         target.sendMessage("");
 
         cagePlayer(target);
-        CrankedPetsAPI.enterCooldown(player);
     }
 
     @Override
@@ -142,7 +147,7 @@ public class CagePet extends Pet {
         list.addAll(setOutside(baseLocation.clone().add(0.0, 1.0, 0.0), Material.IRON_FENCE));
         list.addAll(setOutside(baseLocation.clone().add(0.0, 2.0, 0.0), Material.IRON_FENCE));
         locations.addAll(list);
-        scheduler.scheduleSyncDelayedTask((Plugin)CrankedPets.getInstance(), (Runnable)new BukkitRunnable() {
+        scheduler.scheduleSyncDelayedTask(CrankedPets.getInstance(), (Runnable)new BukkitRunnable() {
             int count = 0;
             public void run() {
                 if (this.count >= 6) {
@@ -207,7 +212,7 @@ public class CagePet extends Pet {
             if (loc.getBlock().getType() == Material.AIR) {
                 filteredLocations.add(loc);
                 loc.getBlock().setType(material);
-                loc.getBlock().setMetadata("cage", (MetadataValue) new FixedMetadataValue((Plugin) CrankedPets.getInstance(), "cage"));
+                loc.getBlock().setMetadata("cage", new FixedMetadataValue(CrankedPets.getInstance(), "cage"));
             }
         }
         return filteredLocations;

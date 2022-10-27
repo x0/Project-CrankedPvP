@@ -72,7 +72,7 @@ public class WaveSpawnerListeners implements Listener {
                     event.getBlock().getLocation(),
                     60,
                     WaveSpawnerTier.TIER_I,
-                    LootTableType.BOSS_TIER_ONE_DEMON,
+                    LootTableType.UNDERWORLD_TIER_1,
                     false,
                     BossToSpawn.builder().boss(WAVE_SPAWNER_DEFAULT_BOSS).build()
             );

@@ -6,7 +6,7 @@ import net.crankedpvp.bosses.struct.BossPhaseInfo;
 import net.crankedpvp.bosses.struct.BossRewardSystem;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
-import net.crankedpvp.cratekeys.enums.CrateKeyType;
+import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.Material;
@@ -92,8 +92,8 @@ public class Devil  extends UnderworldBoss {
     }
 
     @Override
-    public CrateKeyType getLootTableType() {
-        return CrateKeyType.BOSS_KEY;
+    public LootTableType getLootTableType() {
+        return LootTableType.MYTHIC_KEY;
     }
 
     @Override

@@ -1,7 +1,6 @@
 package net.crankedpvp.lootfilter.struct;
 
 import lombok.Getter;
-import net.crankedpvp.lootboxes.CrankedLootboxes;
 import net.crankedpvp.lootboxes.struct.Reward;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
@@ -16,12 +15,15 @@ import java.util.stream.Collectors;
 @Getter
 public enum LootTable {
 
+    /*
     WEEKLY_LOOTBOX(
             "&bWeekly Lootbox",
             getRewardsFromRewardList(CrankedLootboxes.getInstance().getLootboxRegister().getWeeklyLootbox().getRewards()),
             Material.BEACON,
             "&b"
     ),
+
+     */
     SLOT_BOT(
             "&b&lSlotBot",
             LootTableAPI.getLootSortedByRarity(LootTableType.SLOTBOT),

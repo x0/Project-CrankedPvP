@@ -18,7 +18,7 @@ public class ValentinePet extends Pet {
 
 
     @ConfigValue
-    private int cooldown = 300;
+    private int cooldown = 900;
 
     @Override
     public String getName() {

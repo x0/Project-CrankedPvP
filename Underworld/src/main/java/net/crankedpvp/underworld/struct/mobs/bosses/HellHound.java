@@ -4,7 +4,7 @@ import net.crankedpvp.bosses.struct.BossAttributes;
 import net.crankedpvp.bosses.struct.BossGear;
 import net.crankedpvp.bosses.struct.BossPhaseInfo;
 import net.crankedpvp.bosses.struct.BossRewardSystem;
-import net.crankedpvp.cratekeys.enums.CrateKeyType;
+import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.Sound;
@@ -85,8 +85,8 @@ public class HellHound extends UnderworldBoss {
     }
 
     @Override
-    public CrateKeyType getLootTableType() {
-        return CrateKeyType.BOSS_KEY;
+    public LootTableType getLootTableType() {
+        return LootTableType.LEGENDARY_KEY;
     }
 
     @Override

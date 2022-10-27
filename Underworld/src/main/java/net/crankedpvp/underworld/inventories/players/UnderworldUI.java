@@ -78,14 +78,18 @@ public class UnderworldUI {
     }
 
     private GuiItem getWarpItem() {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.EYE_OF_ENDER, "&5&lWarp To Underworld",
-                "&7The &4underworld&7, also known as the &cnetherworld&7 or &chell&7,",
-                "&7is the supernatural world of the dead.",
+        ItemBuilder itemBuilder = new ItemBuilder(Material.EYE_OF_ENDER, "&d&lWarp to Underworld",
+                "&7The &4underworld&7, also known as the &cnetherworld",
+                "&7or &chell&7, is the &fsupernatural &7world of the dead.",
                 "&7",
-                "&7In various &oreligious&r&7 traditions and &emyths&7,",
-                "&7located below the world of the &aliving&7.",
-                "&7",
-                "&7Click &nhere&r &7to warp to the underworld"
+                "&7Religions and &emyths &7have various views",
+                "&7with unique &fideology &7of the underworld&7.",
+                "&7Housed below the &fworld &7of the &aliving&7.",
+                "",
+                "&7In a world of horrible people, and &cdemons&7...",
+                "&7“Hell is empty and all the &4devils &7are here.”",
+                "",
+                "&7Click &nhere&r &7to warp to the &4underworld"
         );
         return new GuiItem(itemBuilder.colorize().build(), event -> Bukkit.dispatchCommand(event.getWhoClicked(), "warp underworld"));
     }

@@ -5,12 +5,13 @@ import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
-import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
-import java.sql.Struct;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.UUID;
 
 public class ExperiencePet extends Pet {
 
@@ -22,10 +23,10 @@ public class ExperiencePet extends Pet {
     private double expMultiplier = 2.5;
 
     @ConfigValue
-    private int duration = 30;
+    private int duration = 300;
 
     @ConfigValue
-    private int cooldown = 600;
+    private int cooldown = 1500;
 
     @Override
     public String getName() {
@@ -46,7 +47,7 @@ public class ExperiencePet extends Pet {
     public List<String> getPerks() {
         return Arrays.asList(
                 "&7Gain an EXP multiplier",
-                "&7for x minutes."
+                "&7for 5 minutes."
         );
     }
 
@@ -76,12 +77,10 @@ public class ExperiencePet extends Pet {
 
     @Override
     public void procAbility(Player player) {
+        CrankedPetsAPI.enterCooldown(player);
         final UUID uuid = player.getUniqueId();
         playersUsingExpPet.add(uuid);
-        Bukkit.getScheduler().runTaskLaterAsynchronously(CrankedPets.getInstance(), ()-> {
-            playersUsingExpPet.remove(uuid);
-        }, 20L * duration);
-        CrankedPetsAPI.enterCooldown(player);
+        Bukkit.getScheduler().runTaskLaterAsynchronously(CrankedPets.getInstance(), ()-> playersUsingExpPet.remove(uuid), 20L * duration);
     }
 
     @Override

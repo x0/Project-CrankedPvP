@@ -11,13 +11,13 @@ import java.util.*;
 
 public class ShieldPet extends Pet {
     @ConfigValue
-    private int resLevel = 3;
+    private int resLevel = 1;
 
     @ConfigValue
     private int duration = 10;
 
     @ConfigValue
-    private int cooldown = 300;
+    private int cooldown = 900;
 
     @Override
     public String getName() {
@@ -66,7 +66,7 @@ public class ShieldPet extends Pet {
 
     @Override
     public void procAbility(Player player) {
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED,resLevel, "ShieldPet", duration);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.DAMAGE_RESISTANCE, resLevel, "ShieldPet", duration);
         CrankedPetsAPI.enterCooldown(player);
 
     }
