@@ -76,6 +76,36 @@ public class ItemListener implements Listener {
     }
 
     @EventHandler
+    public void onInfernalDustApply(InventoryClickEvent event) {
+        if (event.getCurrentItem() == null || event.getCursor() == null) return;
+        Player player = (Player) event.getWhoClicked();
+        if (player.getGameMode() != GameMode.SURVIVAL) return;
+
+        if (!CrankedEnchantsAPI.isInfernalDust(event.getCursor()) || !CrankedEnchantsAPI.isEnchantBook(event.getCurrentItem()))
+            return;
+
+        event.setCancelled(true);
+
+        BookBuilder bookBuilder = new BookBuilder(event.getCurrentItem());
+
+        if (bookBuilder.getSuccessRate() == 100) return;
+
+        InfernalDustBuilder infernalDustBuilder = new InfernalDustBuilder(event.getCursor());
+
+        if (infernalDustBuilder.getEnchantTier() != bookBuilder.getBookEnchantment().getTier()) return;
+
+        ItemStack itemStack = bookBuilder.setSuccessRate(100).build();
+
+        event.setCurrentItem(itemStack);
+
+        if (event.getCursor().getAmount() > 1) {
+            event.getCursor().setAmount(event.getCursor().getAmount() - 1);
+        } else {
+            event.setCursor(null);
+        }
+    }
+
+    @EventHandler
     public void onBlackScrollApply(InventoryClickEvent event) {
         if (event.getCurrentItem() == null || event.getCursor() == null) return;
         Player player = (Player) event.getWhoClicked();

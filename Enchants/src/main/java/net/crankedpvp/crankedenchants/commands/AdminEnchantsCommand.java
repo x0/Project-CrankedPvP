@@ -97,6 +97,26 @@ public class AdminEnchantsCommand extends CommandBase {
         }
     }
 
+    @SubCommand("idust")
+    @WrongUsage("&cUsage: /ne idust <tier> [player]")
+    @Permission("cranked.admin")
+    public void infernalDustCommand(CommandSender sender, @Completion("#enum") EnchantTier tier, @Completion("#players") @Optional Player player) {
+        if (tier == null) {
+            return;
+        }
+
+        ItemStack itemStack = new InfernalDustBuilder(tier).build();
+
+        if (player != null) {
+            player.getInventory().addItem(itemStack);
+            return;
+        }
+
+        if (sender instanceof Player) {
+            InventoryUtils.giveItemToPlayer(((Player) sender), itemStack);
+        }
+    }
+
     @SubCommand("blackscroll")
     @Alias("bscroll")
     @WrongUsage("&cUsage: /ne blackscroll <percent> [player]")

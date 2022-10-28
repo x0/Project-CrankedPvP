@@ -6,9 +6,13 @@ import net.crankedpvp.bosses.events.BossDeathEvent;
 import net.crankedpvp.bosses.events.BossIncomingPlayerDamageEvent;
 import net.crankedpvp.bosses.events.BossOutgoingPlayerDamageEvent;
 import net.crankedpvp.bosses.events.BossSpawnEvent;
+import net.crankedpvp.bosses.language.Language;
 import net.crankedpvp.bosses.struct.*;
+import net.crankedpvp.crankedutils.utils.FactionUtils;
+import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -66,6 +70,15 @@ public class BossListeners implements Listener {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         BossAPI.getBossFromEgg(event.getItem()).ifPresent(boss -> {
             event.setCancelled(true);
+            Location clickedLocation = event.getClickedBlock().getLocation();
+            if (!WorldGuardUtils.canPvPInRegion(clickedLocation)) {
+                Language.SPAWN_BOSS_IN_WARZONE.send(event.getPlayer());
+                return;
+            }
+            if (!FactionUtils.isWarZone(clickedLocation)) {
+                Language.SPAWN_BOSS_IN_WARZONE.send(event.getPlayer());
+                return;
+            }
             event.getPlayer().setItemInHand(ItemUtils.decreaseItemStackAmountByOne(event.getItem()));
             boss.spawnBoss(event.getClickedBlock().getLocation().add(0.5, 1, 0.5));
         });

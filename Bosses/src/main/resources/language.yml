@@ -7,3 +7,4 @@ BOSS_DAMAGE_TITLE:
   - "&c&l(!) &7The {boss} was successfully killed"
   - "&7Top Damage:"
 BOSS_DAMAGE_LINE: "&6Rank: #{rank} &8- &7{player} &4Damage: &c{damage}%"
+SPAWN_BOSS_IN_WARZONE: "&4&lBosses &8➥ &7Boss eggs can only be used in warzone."

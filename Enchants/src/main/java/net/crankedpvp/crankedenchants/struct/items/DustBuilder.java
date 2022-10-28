@@ -32,7 +32,7 @@ public class DustBuilder extends CustomItem {
                         "&7Apply to a " + enchantTier.getColor() + isBold + enchantTier.getFormatedName() + " &7Enchanted Book",
                         "&7to increase its success rate by " + enchantTier.getColor() + isBold + percent + "%",
                         "",
-                        "&7Place dust on enchantment book."
+                        "&7Place dust on an enchantment book"
                 )
                 .colorize()
                 .build();

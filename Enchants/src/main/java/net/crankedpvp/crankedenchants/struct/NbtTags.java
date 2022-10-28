@@ -10,6 +10,7 @@ public class NbtTags {
     public static final String SUCCESS_RATE_STRING = "successRate";
     public static final String DESTROY_RATE_STRING = "destroyRate";
     public static final String DUST_DATA_STRING = "dust";
+    public static final String INFERNAL_DUST_DATA_STRING = "infernalDust";
     public static final String ORB_DATA_STRING = "orb";
     public static final String WHITE_SCROLL_DATA_STRING = "whiteScroll";
     public static final String RENAME_TAG_DATA_STRING = "renameTag";

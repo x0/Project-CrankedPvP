@@ -83,6 +83,13 @@ public class CrankedEnchantsAPI {
         return nbtItem.getString(NbtTags.DATA_STRING).equals(NbtTags.DUST_DATA_STRING);
     }
 
+    public static boolean isInfernalDust(ItemStack itemStack) {
+        if (itemStack == null) return false;
+        if (itemStack.getType() != Material.REDSTONE) return false;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        return nbtItem.getString(NbtTags.DATA_STRING).equals(NbtTags.INFERNAL_DUST_DATA_STRING);
+    }
+
     public static boolean isBlackScroll(ItemStack itemStack) {
         if (itemStack == null) return false;
         if (itemStack.getType() != Material.INK_SACK) return false;

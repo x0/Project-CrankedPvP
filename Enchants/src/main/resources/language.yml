@@ -26,6 +26,7 @@ NE_COMMAND_HELP:
   - "&4/ne &crandomizationscroll &7<amount> <tier> [player]"
   - "&4/ne &csoultracker &7<amount> <tier> [player]"
   - "&4/ne &cdust &7<tier> <percent> [player]"
+  - "&4/ne &cidust &7<tier> [player]"
   - "&4/ne &corb &7<slots> <success> <type> [player]"
   - "&4/ne &cgkit &7<gkit> [player]"
   - "&4/ne &creload"
