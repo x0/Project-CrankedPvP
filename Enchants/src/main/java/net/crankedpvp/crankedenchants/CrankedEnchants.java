@@ -126,5 +126,6 @@ public class CrankedEnchants extends JavaPlugin {
         pm.registerEvents(new SoulListener(this), this);
         pm.registerEvents(new ArmorSwapListener(this), this);
         pm.registerEvents(new TinkererListeners(), this);
+        pm.registerEvents(new GkitGemApplyListener(this), this);
     }
 }

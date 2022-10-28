@@ -1,5 +1,7 @@
 package net.crankedpvp.crankedenchants.gkits;
 
+import de.tr7zw.nbtapi.NBTCompound;
+import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.gkits.users.User;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
@@ -10,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -40,6 +43,18 @@ public class Gkit {
 
     public String getPermission() {
         return "gkit." + this.getID();
+    }
+
+    public ItemStack getGkitGem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.DIAMOND, "&f&lHeroic Kit: &c\"&l" + this.name + "&c\"");
+        itemBuilder.setLore(
+                "&7Right-Click this gem to unlock the",
+                "&7heroic " + this.name + " /gkit kit."
+        );
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().setGlowing().build());
+        NBTCompound cosmicData = nbtItem.getOrCreateCompound("cosmicData");
+        cosmicData.setString("gkitType", this.getID());
+        return nbtItem.getItem();
     }
 
     public void supplyKit(Player player) {
