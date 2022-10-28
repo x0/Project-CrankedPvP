@@ -2,6 +2,8 @@ package net.crankedpvp.crankedarmor.listeners;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.cache.ArmorSetCache;
 import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
 import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
@@ -15,7 +17,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
-import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 
 public class PlayerListener  implements Listener {
@@ -68,6 +69,30 @@ public class PlayerListener  implements Listener {
                 if (!WorldGuardUtils.canPvPInRegion(attacked.getLocation()) || !WorldGuardUtils.canPvPInRegion(attacker.getLocation())) return;
                 cache.getCurrentArmorSet().onAttack((Player) attacker, attacked, event);
             }
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void checkWeaponAttacked(EntityDamageByEntityEvent event) {
+        if(event.getEntity() == null) return;
+        if(event.getDamager() == null) return;
+
+        Player player = (Player) event.getEntity();
+        if(CrankedArmorAPI.isPlayersWeaponSameAsSet(player)) {
+            ArmorSet armorSet = CrankedArmorAPI.getCurrentArmorSet(player);
+            if(armorSet instanceof Weapon) armorSet.onWeaponAttacked(player, event.getDamager(), event);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void checkWeaponAttack(EntityDamageByEntityEvent event) {
+        if(event.getEntity() == null) return;
+        if(event.getDamager() == null) return;
+
+        Player player = (Player) event.getDamager();
+        if(CrankedArmorAPI.isPlayersWeaponSameAsSet(player)) {
+            ArmorSet armorSet = CrankedArmorAPI.getCurrentArmorSet(player);
+            if(armorSet instanceof Weapon) armorSet.onWeaponAttacked(player, event.getEntity(), event);
         }
     }
 }

@@ -1,6 +1,5 @@
 package net.crankedpvp.bosses.abilities;
 
-import lombok.Getter;
 import net.crankedpvp.bosses.BossPlugin;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossAbility;

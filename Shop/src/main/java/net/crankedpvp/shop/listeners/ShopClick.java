@@ -80,7 +80,7 @@ public class ShopClick implements Listener {
             }
 
             if (si.getSpawner() != null) {
-                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), ("ss give %player% " + si.getSpawner() + " " + 1).replaceAll("%player%", p.getName()));
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), ("givespawner %player% " + si.getSpawner() + " 1").replaceAll("%player%", p.getName()));
                 return;
             }
 
@@ -106,7 +106,7 @@ public class ShopClick implements Listener {
                 return;
             }
             if (si.getSpawner() != null) {
-                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), ("ss give %player% " + si.getSpawner() + " " + 64).replaceAll("%player%", p.getName()));
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), ("givespawner %player% " + si.getSpawner() + " " + 64).replaceAll("%player%", p.getName()));
                 return;
             }
 
@@ -135,7 +135,7 @@ public class ShopClick implements Listener {
             }
 
             if (si.getSpawner() != null) {
-                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), ("ss give %player% " + si.getSpawner() + " " + amount).replaceAll("%player%", p.getName()));
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), ("givespawner %player% " + si.getSpawner() + " " + amount).replaceAll("%player%", p.getName()));
                 return;
             }
 

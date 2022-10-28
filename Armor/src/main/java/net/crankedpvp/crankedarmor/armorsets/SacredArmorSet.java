@@ -155,4 +155,13 @@ public class SacredArmorSet extends ArmorSet implements Weapon {
     public Material[] getWeaponMaterials() {
         return new Material[] { Material.DIAMOND_SWORD };
     }
+
+    @Override
+    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(10, event, "SacredWeapon");
+        }
+
+    }
 }

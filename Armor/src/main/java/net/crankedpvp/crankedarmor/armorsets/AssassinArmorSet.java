@@ -9,9 +9,11 @@ import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PotionEffectAddEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffectType;
@@ -160,6 +162,15 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
     @Override
     public Material[] getWeaponMaterials() {
         return new Material[] { Material.DIAMOND_SWORD };
+    }
+
+    @Override
+    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(5, event, "AssassinWeapon");
+        }
+
     }
 
 }

@@ -51,6 +51,10 @@ public abstract class ArmorSet implements Listener {
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {}
 
+    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {}
+
+    public void onWeaponAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {}
+
     public void onEquip(Player player) {}
 
     public void onUnequip(Player player) {}

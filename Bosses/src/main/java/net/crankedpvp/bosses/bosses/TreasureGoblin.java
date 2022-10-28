@@ -32,11 +32,7 @@ public class TreasureGoblin extends Boss {
     @Override
     public BossGear getBossGear() {
         return BossGear.builder()
-                .boots(new ItemBuilder(Material.GOLD_BOOTS))
-                .leggings(null)
-                .chestplate(null)
-                .helmet(null)
-                .weapon(null).build();
+                .boots(new ItemBuilder(Material.GOLD_BOOTS)).build();
 
     }
 

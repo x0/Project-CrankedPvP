@@ -193,4 +193,14 @@ public class GamblerArmorSet extends ArmorSet implements Weapon {
     public Material[] getWeaponMaterials() {
         return new Material[] { Material.DIAMOND_SWORD, Material.DIAMOND_AXE };
     }
+
+    @Override
+    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(20, event, "GamblerWeapon");
+        }
+
+    }
+
 }

@@ -18,6 +18,7 @@ import net.crankedpvp.spawners.events.StackedMobDeathEvent;
 import net.crankedpvp.spawners.language.Language;
 import net.crankedpvp.spawners.utils.MobStackerUtils;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Creature;
 import org.bukkit.entity.Entity;
@@ -67,20 +68,20 @@ public class EntityStackerListener implements Listener {
 
 
     @EventHandler
-    public void onStackedEntityDeath(StackedMobDeathEvent e) {
-        Entity entity = e.getEntity();
-        if (e.getDamager() instanceof Player) {
+    public void onStackedEntityDeath(StackedMobDeathEvent event) {
+        Entity entity = event.getEntity();
+        if (event.getDamager() instanceof Player) {
 
 
             if (!mobStackerUtils.isStackedMob(entity)) return;
 
-            if (e.getEntity().getLastDamageCause() != null) {
-                if (e.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FALL) return;
-                if (e.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FIRE) return;
-                if (e.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FIRE_TICK) return;
+            if (event.getEntity().getLastDamageCause() != null) {
+                if (event.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FALL) return;
+                if (event.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FIRE) return;
+                if (event.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FIRE_TICK) return;
             }
-            double exp = e.getExp(entity.getType());
-            Player p = (Player) e.getDamager();
+            double exp = event.getExp(entity.getType());
+            Player p = (Player) event.getDamager();
 
             ArmorSet goblinSet =  CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("goblin");
 
@@ -95,14 +96,14 @@ public class EntityStackerListener implements Listener {
 
             for(int i = 0; i < amount; i++) {
 
-                addMoney(p, e.getMoney(entity.getType()));
+                addMoney(p, event.getMoney(entity.getType()));
                 attemptGiveKey(p);
 
                 if(CrankedMasksAPI.hasMaskEquipped(p, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("tinker"))) {
                     exp *= 1.5;
                 }
 
-                if(Objects.equals(CrankedArmorAPI.getCurrentArmorSet(p), CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("goblin"))) {
+                if(Objects.equals(CrankedArmorAPI.getCurrentArmorSet(p), goblinSet)) {
                     exp *= 2;
                 }
 
@@ -118,60 +119,68 @@ public class EntityStackerListener implements Listener {
 
 
     @EventHandler
-    public void onMobDeath(EntityDamageByEntityEvent e) {
-        if (!(e.getEntity() instanceof Creature)) return;
+    public void onMobDeath(EntityDamageByEntityEvent event) {
+        if (!(event.getEntity() instanceof Creature)) return;
 
-        if (e.getEntity().getLastDamageCause() != null) {
-            if (e.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FALL) return;
-            if (e.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FIRE) return;
-            if (e.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FIRE_TICK) return;
+        if (event.getEntity().getLastDamageCause() != null) {
+            if (event.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FALL) return;
+            if (event.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FIRE) return;
+            if (event.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FIRE_TICK) return;
         }
 
-        Creature entity = (Creature) e.getEntity();
+        Creature entity = (Creature) event.getEntity();
         if (!mobStackerUtils.isStackedMob(entity)) {
             return;
         }
 
-        if (this.blazeCooldown.containsKey(e.getEntity().getUniqueId())) {
-            if (System.currentTimeMillis() < this.blazeCooldown.get(e.getEntity().getUniqueId()) + (long) 83) {
-                e.setCancelled(true);
+        if (this.blazeCooldown.containsKey(event.getEntity().getUniqueId())) {
+            if (System.currentTimeMillis() < this.blazeCooldown.get(event.getEntity().getUniqueId()) + (long) 83) {
+                event.setCancelled(true);
                 return;
             }
 
         }
-        this.blazeCooldown.put(e.getEntity().getUniqueId(), System.currentTimeMillis());
+        this.blazeCooldown.put(event.getEntity().getUniqueId(), System.currentTimeMillis());
 
 
-        StackedMobDeathEvent stackedMobDeathEvent = new StackedMobDeathEvent(entity, e.getDamager());
+        StackedMobDeathEvent stackedMobDeathEvent = new StackedMobDeathEvent(entity, event.getDamager());
         try {
             Bukkit.getPluginManager().callEvent(stackedMobDeathEvent);
         } catch (Exception ignored) {
 
         }
         entity.setHealth(entity.getMaxHealth());
-        e.setCancelled(true);
+        event.setCancelled(true);
     }
 
 
-    private void attemptGiveKey(Player p) {
-        EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(p.getItemInHand());
+    private void attemptGiveKey(Player player) {
+        if(player.getItemInHand() == null || player.getItemInHand().getType() == Material.AIR) return;
+        EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(player.getItemInHand());
         double level = enchantedItemBuilder.hasEnchantment("keygrind") ? (1 + (enchantedItemBuilder.getEnchantmentLevel("keygrind") * 0.04)) : 1;
+        if(Objects.equals(CrankedArmorAPI.getCurrentArmorSet(player), CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("goblin")))
+            level = level + 0.1;
+
+        ArmorSet armorSet = CrankedArmorAPI.getArmorSetFromWeaponInHand(player);
+        if(armorSet != null && Objects.equals(armorSet, CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("goblin")))
+            level = level + 0.1;
+
         double chance = ThreadLocalRandom.current().nextDouble(100 * level);
         // chance = chance + 20% per level
         if(chance > 119.98) {
-            CrankedCrateKeysAPI.givePlayerKeys(p, CrateKeyType.LEGENDARY_KEY, 1);
-            p.playSound(p.getLocation(), Sound.SUCCESSFUL_HIT, 1.0F, 1.0F);
-            p.sendMessage(CC.translate("&6&lGrinding &8➥ &7You have received a &6Legendary &7key while grinding"));
+            CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.LEGENDARY_KEY, 1);
+            player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 1.0F, 1.0F);
+            player.sendMessage(CC.translate("&6&lGrinding &8➥ &7You have received a &6Legendary &7key while grinding"));
             return;
         }
         if(chance > 119.1) {
-            CrankedCrateKeysAPI.givePlayerKeys(p, CrateKeyType.RARE_KEY, 1);
-            p.playSound(p.getLocation(), Sound.ITEM_PICKUP, 1.0F, 1.0F);
+            CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.RARE_KEY, 1);
+            player.playSound(player.getLocation(), Sound.ITEM_PICKUP, 1.0F, 1.0F);
             return;
         }
         if(chance > 99) {
-            CrankedCrateKeysAPI.givePlayerKeys(p, CrateKeyType.COMMON_KEY, 1);
-            p.playSound(p.getLocation(), Sound.ITEM_PICKUP, 1.0F, 1.0F);
+            CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.COMMON_KEY, 1);
+            player.playSound(player.getLocation(), Sound.ITEM_PICKUP, 1.0F, 1.0F);
             return;
         }
     }

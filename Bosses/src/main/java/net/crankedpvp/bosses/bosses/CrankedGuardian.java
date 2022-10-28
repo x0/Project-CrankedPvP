@@ -136,7 +136,7 @@ public class CrankedGuardian extends Boss implements TrapAttributes {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(1000)
                 .incomingDamageDecrease(5)
-                .abilities(Arrays.asList(BossAbilities.NOPOT, BossAbilities.TRAP, BossAbilities.PULL, BossAbilities.KNOCKBACK, BossAbilities.DAMAGE_TICK, BossAbilities.LIGHTNING_STRIKE, BossAbilities.SHOOT_ARROW, BossAbilities.LAUNCH))
+                .abilities(Arrays.asList(BossAbilities.TRAP, BossAbilities.PULL, BossAbilities.KNOCKBACK, BossAbilities.DAMAGE_TICK, BossAbilities.LIGHTNING_STRIKE, BossAbilities.SHOOT_ARROW, BossAbilities.LAUNCH))
                 .build();
     }
 

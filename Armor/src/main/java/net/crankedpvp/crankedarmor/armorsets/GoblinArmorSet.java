@@ -145,7 +145,6 @@ public class GoblinArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&8 ● &6+10% Key Grind Chance"));
         lore.add(CC.translate("&8 ● &6+35% EXP Gain"));
         lore.add(CC.translate("&8 ● &6+15% Chance to kill multiple mobs at once"));
-        lore.add(CC.translate("&8 ● &6Chance to get "));
         lore.add(CC.translate("&7(&oRequires all 4 goblin set items.&7)"));
         return lore;
     }

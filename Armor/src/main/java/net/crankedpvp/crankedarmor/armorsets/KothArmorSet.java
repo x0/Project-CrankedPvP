@@ -150,7 +150,7 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon {
         lore.add(CC.translate("&7&oObtained from open the KOTH Lootbag."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH WEAPON BONUS"));
-        lore.add(CC.translate("&8 ● &d+10% Outgoing Damage"));
+        lore.add(CC.translate("&8 ● &d+20% Outgoing Damage"));
         lore.add(CC.translate("&7(&oRequires all 4 koth set items.&7)"));
         return lore;
     }
@@ -158,5 +158,14 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon {
     @Override
     public Material[] getWeaponMaterials() {
         return new Material[] { Material.DIAMOND_SWORD };
+    }
+
+    @Override
+    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(20, event, "KothWeapon");
+        }
+
     }
 }

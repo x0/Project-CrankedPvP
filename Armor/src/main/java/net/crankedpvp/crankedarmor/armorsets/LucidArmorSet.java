@@ -187,5 +187,14 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
         return new Material[] { Material.DIAMOND_SWORD };
     }
 
+    @Override
+    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(10, event, "LucidWeapon");
+        }
+
+    }
+
 
 }

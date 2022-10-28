@@ -287,7 +287,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&oby living well and living fully."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&4&lREAPER WEAPON BONUS"));
-        lore.add(CC.translate("&8 ● &4+10% Outgoing Damage"));
+        lore.add(CC.translate("&8 ● &4+15% Outgoing Damage"));
         lore.add(CC.translate("&7(&oRequires all 4 reaper set items.&7)"));
         return lore;
     }
@@ -295,6 +295,15 @@ public class ReaperArmorSet extends ArmorSet implements Weapon {
     @Override
     public Material[] getWeaponMaterials() {
         return new Material[] { Material.DIAMOND_SWORD, Material.DIAMOND_AXE };
+    }
+
+    @Override
+    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(15, event, "ReaperWeapon");
+        }
+
     }
 }
 

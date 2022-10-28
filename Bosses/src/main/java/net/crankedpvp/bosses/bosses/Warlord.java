@@ -35,9 +35,6 @@ public class Warlord extends Boss {
         return BossGear.builder()
                 .weapon(new ItemBuilder(Material.GOLD_AXE))
                 .helmet(new ItemBuilder(Material.GOLD_HELMET).setGlowing())
-                .chestplate(null)
-                .leggings(null)
-                .boots(null)
                 .build();
     }
 

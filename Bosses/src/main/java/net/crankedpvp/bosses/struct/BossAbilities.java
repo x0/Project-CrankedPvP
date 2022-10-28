@@ -19,7 +19,7 @@ public enum BossAbilities {
     PULL(new Pull()),
     LAUNCH(new Launch()),
     SHOOT_ARROW(new ShootArrow()),
-    NOPOT(new NoPot()),
+    //NOPOT(new NoPot()),
     ;
 
     @Getter

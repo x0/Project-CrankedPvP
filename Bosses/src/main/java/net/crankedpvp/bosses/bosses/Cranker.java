@@ -5,6 +5,7 @@ import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.loottable.struct.LootTableType;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;
@@ -37,10 +38,10 @@ public class Cranker extends Boss implements TrapAttributes {
     public BossGear getBossGear() {
         return BossGear.builder()
                 .helmet(new ItemBuilder(SkullUtils.getSkull("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDdjYTc4ODNiMWI5YjJiYjU4OGUxYTcxZDMzYjI5MjNiN2M3OTI2ZGZiYTZkYjEzNDE0MzM5OTYxMTM2ZmRkOCJ9fX0=")))
-                .weapon(new ItemBuilder(Material.DIAMOND_SWORD).addEnchantment(Enchantment.DAMAGE_ALL, 5).setGlowing())
-                .chestplate(new ItemBuilder(Material.DIAMOND_CHESTPLATE).setGlowing())
-                .leggings(new ItemBuilder(Material.DIAMOND_LEGGINGS).setGlowing())
-                .boots(new ItemBuilder(Material.DIAMOND_BOOTS).setGlowing())
+                .weapon(new ItemBuilder(Material.DIAMOND_SWORD).addEnchantment(Enchantment.DAMAGE_ALL, 5))
+                .chestplate(new ItemBuilder(Material.LEATHER_CHESTPLATE).setLeatherArmorColor(Color.RED).setGlowing())
+                .leggings(new ItemBuilder(Material.LEATHER_LEGGINGS).setLeatherArmorColor(Color.RED).setGlowing())
+                .boots(new ItemBuilder(Material.LEATHER_BOOTS).setLeatherArmorColor(Color.RED).setGlowing())
                 .build();
     }
 
@@ -162,7 +163,6 @@ public class Cranker extends Boss implements TrapAttributes {
                 .incomingDamageDecrease(5)
                 .abilities(Arrays.asList(
                         BossAbilities.LIGHTNING_STRIKE,
-                        BossAbilities.NOPOT,
                         BossAbilities.TRAP,
                         BossAbilities.PULL,
                         BossAbilities.KNOCKBACK,

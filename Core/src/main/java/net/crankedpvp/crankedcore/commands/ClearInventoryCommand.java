@@ -31,7 +31,7 @@ public class ClearInventoryCommand extends CommandBase {
         if(!(commandSender instanceof Player)) return;
 
         Player player = ((Player) commandSender);
-        if(!this.plugin.getCrankedUserManager().getCrankedUser(player.getUniqueId()).isCiConfirmEnabled()) {
+        if(this.plugin.getCrankedUserManager().getCrankedUser(player.getUniqueId()).isCiConfirmEnabled()) {
             if(this.playersAbleToConfirm.contains(player)) {
                 this.clear(player);
                 this.playersAbleToConfirm.remove(player);

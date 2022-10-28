@@ -8,9 +8,13 @@ import net.crankedpvp.crankedarmor.struct.cache.ArmorSetCache;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import net.crankedpvp.crankedutils.utils.cache.CachedPlayer;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+
+import javax.annotation.Nullable;
+import java.util.Objects;
 
 public class CrankedArmorAPI {
 
@@ -38,6 +42,17 @@ public class CrankedArmorAPI {
         return cache.getCurrentArmorSet();
     }
 
+    @Nullable
+    public static ArmorSet getArmorSetFromWeaponInHand(Player player) {
+        if(player == null) return null;
+        if(ItemUtils.isAirOrNull(player.getItemInHand())) return null;
+        NBTItem nbtItem = new NBTItem(player.getItemInHand());
+        NBTCompound nbtCompound = nbtItem.getCompound("cosmicData");
+        if(nbtCompound == null) return null;
+        if(!nbtCompound.hasKey("weaponType")) return null;
+        return CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID(nbtCompound.getString("weaponType"));
+    }
+
     public static void refreshArmorSets(Player player) {
         CachedPlayer armorSetPlayer = CrankedUtils.getInstance().getCacheManager().getCachedPlayer(player);
         ArmorSetCache cache = (ArmorSetCache) (armorSetPlayer.hasCache("armor_set") ? armorSetPlayer.getCache("armor_set") : armorSetPlayer.registerCache(new ArmorSetCache(player)));
@@ -59,6 +74,12 @@ public class CrankedArmorAPI {
             }
 
         }
+    }
+
+    public static boolean isPlayersWeaponSameAsSet(Player player) {
+        if(getArmorSetFromWeaponInHand(player) == null) return false;
+        if(getCurrentArmorSet(player) == null) return false;
+        return Objects.equals(getArmorSetFromWeaponInHand(player), getCurrentArmorSet(player));
     }
 
 }
