@@ -39,9 +39,6 @@ public class CrankedCore extends JavaPlugin {
     private ConfigManager configManager;
     private KitManager kitManager;
 
-
-
-
     @Getter
     private static CrankedCore instance;
 
@@ -53,20 +50,19 @@ public class CrankedCore extends JavaPlugin {
         this.staffChatManager = new StaffChatManager();
         this.crankedUserManager = new CrankedUserManager(this);
         this.commandBlockerManager = new CommandBlockerManager(this);
-
-        this.configManager = new ConfigManager(this);
-        configManager.setupFiles();
-        this.commandBlockerManager.loadCommands(this);
-        setupEconomy();
-        registerCommands();
-        registerListeners();
-        crankedUserManager.loadAll();
         this.kitManager = new KitManager();
         this.kitManager.loadAll();
-        autoBroadcastTask = new AutoBroadcastTask(this);
-        autoBroadcastTask.setupMessages();
-        autoBroadcastTask.runTaskTimerAsynchronously(this, 20, 90*20);
-        protocolFix();
+        this.configManager = new ConfigManager(this);
+        this.configManager.setupFiles();
+        this.commandBlockerManager.loadCommands(this);
+        this.setupEconomy();
+        this.registerCommands();
+        this.registerListeners();
+        this.crankedUserManager.loadAll();
+        this.autoBroadcastTask = new AutoBroadcastTask(this);
+        this.autoBroadcastTask.setupMessages();
+        this.autoBroadcastTask.runTaskTimerAsynchronously(this, 20, 90*20);
+        this.protocolFix();
 
     }
 
@@ -128,9 +124,6 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new AdminKitCommand(this));
         this.commandManager.register(new KitCommand());
         this.commandManager.register(new PotsCommand());
-
-
-
     }
 
     private void setupEconomy() {

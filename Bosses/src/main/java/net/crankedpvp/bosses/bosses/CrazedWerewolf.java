@@ -113,6 +113,11 @@ public class CrazedWerewolf extends Boss {
     }
 
     @Override
+    public boolean showsInGui() {
+        return true;
+    }
+
+    @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(30)

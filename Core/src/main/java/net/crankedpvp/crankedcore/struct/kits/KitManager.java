@@ -19,4 +19,5 @@ public class KitManager extends NewSaveLoadManager<String, Kit> {
     public String deserialize(String s) {
         return s;
     }
+
 }

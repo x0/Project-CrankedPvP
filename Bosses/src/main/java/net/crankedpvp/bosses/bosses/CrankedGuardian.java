@@ -114,6 +114,11 @@ public class CrankedGuardian extends Boss implements TrapAttributes {
     }
 
     @Override
+    public boolean showsInGui() {
+        return true;
+    }
+
+    @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(250)

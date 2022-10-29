@@ -80,6 +80,8 @@ public abstract class Boss implements Listener {
 
     public abstract BossRewardSystem getBossRewardSystem();
 
+    public abstract boolean showsInGui();
+
     protected abstract BossPhaseInfo getPhaseOne();
 
     protected abstract BossPhaseInfo getPhaseTwo();

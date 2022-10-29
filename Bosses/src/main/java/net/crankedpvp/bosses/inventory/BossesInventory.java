@@ -32,7 +32,7 @@ public class BossesInventory {
         this.bossesInventory.updateItem(1, 5, new GuiItem(createInformationItem()));
 
 
-        for(Boss boss : bosses.stream().filter(boss -> !boss.getName().contains("Demon")).collect(Collectors.toList())) {
+        for(Boss boss : bosses.stream().filter(Boss::showsInGui).collect(Collectors.toList())) {
             this.bossesInventory.addItem(new GuiItem(boss.getSpawnEgg(), event -> {
                 if(player.hasPermission("cranked.admin")) player.getInventory().addItem(boss.getSpawnEgg());
             }));

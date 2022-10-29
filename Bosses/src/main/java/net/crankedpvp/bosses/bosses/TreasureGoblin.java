@@ -115,6 +115,11 @@ public class TreasureGoblin extends Boss {
     }
 
     @Override
+    public boolean showsInGui() {
+        return true;
+    }
+
+    @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
                 .abilities(Arrays.asList(BossAbilities.TREASURE_GOBLIN_LOOT))

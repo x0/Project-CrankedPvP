@@ -18,7 +18,6 @@ import java.util.concurrent.TimeUnit;
 public class AdminKitCommand extends CommandBase {
 
     private final KitManager kitManager;
-
     public AdminKitCommand(CrankedCore plugin) {
         this.kitManager = plugin.getKitManager();
     }
@@ -62,24 +61,22 @@ public class AdminKitCommand extends CommandBase {
     @SubCommand("create")
     @WrongUsage("&7/ckit &4create &c<name> <cooldown-in-seconds>")
     @Permission("cranked.admin")
-    public void kitCreate(CommandSender sender, String kitName, Integer cooldownInSeconds) {
+    public void kitCreate(final CommandSender sender, String kitName, final Integer cooldownInSeconds) {
         kitName = kitName.toLowerCase();
-        long cooldownInMs = TimeUnit.SECONDS.toMillis(cooldownInSeconds);
-        Kit secondKit = kitManager.getFromCache(kitName);
+        final long cooldownInMs = TimeUnit.SECONDS.toMillis(cooldownInSeconds);
 
-        if (secondKit != null) {
+        if (this.kitManager.containsKey(kitName)) {
             //already exist
             Language.ADMINKIT_ALREADY_EXISTS.send(sender);
             return;
         }
 
-        ItemStack[] itemStacks = Arrays.stream(((Player) sender).getInventory().getContents())
+        final ItemStack[] itemStacks = Arrays.stream(((Player) sender).getInventory().getContents())
                 .filter(Objects::nonNull)
                 .map(ItemStack::clone)
                 .toArray(ItemStack[]::new);
 
-        String finalKitStringed = kitName;
-        this.kitManager.addToCache(new Kit(itemStacks, cooldownInMs, finalKitStringed));
+        this.kitManager.addToCache(new Kit(itemStacks, cooldownInMs, kitName));
         Language.ADMINKIT_CREATED.send(sender);
     }
 }
