@@ -2,6 +2,8 @@ package net.crankedpvp.underworld.listeners;
 
 import net.crankedpvp.bosses.BossPlugin;
 import net.crankedpvp.bosses.events.BossDeathEvent;
+import net.crankedpvp.bosses.struct.Boss;
+import net.crankedpvp.bosses.struct.BossManager;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageIndicatorsUtil;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
@@ -9,15 +11,17 @@ import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
-import net.crankedpvp.underworld.struct.levels.UnderworldPlayer;
-import net.crankedpvp.underworld.struct.levels.UnderworldPlayerManager;
+import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
+import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
 import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
 import org.bukkit.Bukkit;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 
 import java.util.concurrent.ThreadLocalRandom;
@@ -64,6 +68,43 @@ public class UnderworldMobListener implements Listener {
     public void onBossTarget(EntityTargetLivingEntityEvent event) {
         if (BossPlugin.getInstance().getBossManager().isBoss(event.getTarget()) && BossPlugin.getInstance().getBossManager().isBoss(event.getEntity()))
             event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onUnderworldMobTargetPlayerWithLowerTier(EntityTargetLivingEntityEvent event) {
+        if (!BossPlugin.getInstance().getBossManager().isBoss(event.getEntity())) return;
+
+        Boss boss = BossPlugin.getInstance().getBossManager().getBoss(event.getEntity());
+
+        if (!(boss instanceof UnderworldBoss)) return;
+        if (!(event.getTarget() instanceof Player)) return;
+
+        UnderworldBoss underworldBoss = ((UnderworldBoss) boss);
+        UnderworldPlayer underworldPlayer = this.underworldPlayerManager.getOrCreate((Player) event.getTarget());
+
+        if (underworldPlayer.getWaveSpawnerTier().isHigherOrEqualThan(underworldBoss.getWaveSpawnerTier())) return;
+
+        event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onUnderworldMobDamagedByPlayerWithLowerTier(EntityDamageByEntityEvent event) {
+        if (!BossPlugin.getInstance().getBossManager().isBoss(event.getEntity())) return;
+
+        Boss boss = BossPlugin.getInstance().getBossManager().getBoss(event.getEntity());
+
+        if (!(boss instanceof UnderworldBoss)) return;
+        if (!(event.getDamager() instanceof Player)) return;
+
+        Player player = (Player) event.getDamager();
+        UnderworldBoss underworldBoss = ((UnderworldBoss) boss);
+        UnderworldPlayer underworldPlayer = this.underworldPlayerManager.getOrCreate(player);
+
+        if (underworldPlayer.getWaveSpawnerTier().isHigherOrEqualThan(underworldBoss.getWaveSpawnerTier())) return;
+
+        event.setCancelled(true);
+        player.sendMessage(CC.translate("&4&lUnderworld &8➥ &7You are not the right tier to fight this mob"));
+        player.getWorld().playSound(player.getLocation(), Sound.VILLAGER_NO, 1, 1);
     }
 
 

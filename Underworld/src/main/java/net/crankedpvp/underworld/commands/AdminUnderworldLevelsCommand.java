@@ -9,9 +9,11 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.inventories.players.UnderworldLevelsUI;
+import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
-import net.crankedpvp.underworld.struct.levels.UnderworldPlayer;
-import net.crankedpvp.underworld.struct.levels.UnderworldPlayerManager;
+import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
+import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
+import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -68,6 +70,9 @@ public class AdminUnderworldLevelsCommand extends CommandBase {
 
         underworldPlayer.setLevel(level);
         underworldPlayer.setExp(0);
+
+        UnderworldPlayerLevelUpEvent underworldPlayerLevelUpEvent = new UnderworldPlayerLevelUpEvent(underworldPlayer);
+        Bukkit.getPluginManager().callEvent(underworldPlayerLevelUpEvent);
     }
 
 }

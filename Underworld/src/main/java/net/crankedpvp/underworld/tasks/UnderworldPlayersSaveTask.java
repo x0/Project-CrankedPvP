@@ -1,7 +1,7 @@
 package net.crankedpvp.underworld.tasks;
 
 import net.crankedpvp.underworld.UnderworldPlugin;
-import net.crankedpvp.underworld.struct.levels.UnderworldPlayerManager;
+import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
 import org.bukkit.scheduler.BukkitRunnable;
 
 public class UnderworldPlayersSaveTask extends BukkitRunnable {

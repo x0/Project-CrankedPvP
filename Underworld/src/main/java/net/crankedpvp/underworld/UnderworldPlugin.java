@@ -17,7 +17,7 @@ import net.crankedpvp.underworld.listeners.UnderworldMobListener;
 import net.crankedpvp.underworld.listeners.UnderworldPlayerListeners;
 import net.crankedpvp.underworld.listeners.WaveSpawnerListeners;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
-import net.crankedpvp.underworld.struct.levels.UnderworldPlayerManager;
+import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
 import net.crankedpvp.underworld.struct.mobs.bosses.*;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerManager;
 import net.crankedpvp.underworld.struct.typeadapters.BossDeserializer;

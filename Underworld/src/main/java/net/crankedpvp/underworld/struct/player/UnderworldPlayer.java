@@ -1,10 +1,11 @@
-package net.crankedpvp.underworld.struct.levels;
+package net.crankedpvp.underworld.struct.player;
 
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
+import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;

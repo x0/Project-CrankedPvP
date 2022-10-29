@@ -2,8 +2,8 @@ package net.crankedpvp.underworld.listeners;
 
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
-import net.crankedpvp.underworld.struct.levels.UnderworldPlayer;
-import net.crankedpvp.underworld.struct.levels.UnderworldPlayerManager;
+import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
+import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
