@@ -2,6 +2,8 @@ package net.crankedpvp.crankedutils.utils;
 
 
 import net.crankedpvp.crankedutils.CrankedUtils;
+import org.bukkit.Location;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -17,5 +19,18 @@ public class PlayerUtils {
         Item itemEntity = player.getWorld().dropItem(player.getLocation(), item);
         itemEntity.setMetadata("protectedItem", new FixedMetadataValue(CrankedUtils.getInstance(), protectionTimer == -1 ? (long) protectionTimer : System.currentTimeMillis() + (protectionTimer * 1000L)));
         itemEntity.setMetadata("protectedOwner", new FixedMetadataValue(CrankedUtils.getInstance(), player.getUniqueId().toString()));
+    }
+
+    public static boolean isPlayerBehind(final Player player, final Entity theEntity) {
+        Location playerLoc = player.getLocation();
+        Location targetLoc = theEntity.getLocation();
+        double pvecy = -Math.sin(Math.toRadians(playerLoc.getPitch()));
+        double pvecx = -Math.cos(Math.toRadians(playerLoc.getPitch())) * Math.sin(Math.toRadians(playerLoc.getYaw()));
+        double pvecz = Math.cos(Math.toRadians(playerLoc.getPitch())) * Math.cos(Math.toRadians(playerLoc.getYaw()));
+        double tvecy = -Math.sin(Math.toRadians(targetLoc.getPitch()));
+        double tvecx = -Math.cos(Math.toRadians(targetLoc.getPitch())) * Math.sin(Math.toRadians(targetLoc.getYaw()));
+        double tvecz = Math.cos(Math.toRadians(targetLoc.getPitch())) * Math.cos(Math.toRadians(targetLoc.getYaw()));
+        double dot = tvecx * pvecx + tvecy * pvecy + tvecz * pvecz;
+        return dot > 0.6;
     }
 }

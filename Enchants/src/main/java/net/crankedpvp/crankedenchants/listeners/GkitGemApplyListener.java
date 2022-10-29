@@ -22,9 +22,8 @@ public class GkitGemApplyListener implements Listener {
 
     @EventHandler
     public void interact(PlayerInteractEvent event) {
-        if(event.getItem() == null) return;
-        if(event.getItem().getType() == null) return;
-        ItemStack itemStack = event.getPlayer().getItemInHand();
+        if(ItemUtils.isAirOrNull(event.getItem())) return;
+        ItemStack itemStack = event.getItem();
         NBTItem nbtItem = new NBTItem(itemStack);
         if(!nbtItem.hasNBTData()) return;
         if(nbtItem.getCompound("cosmicData") == null) return;

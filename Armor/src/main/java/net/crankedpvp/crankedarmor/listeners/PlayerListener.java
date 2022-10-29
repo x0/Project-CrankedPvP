@@ -81,7 +81,11 @@ public class PlayerListener  implements Listener {
         Player player = (Player) event.getEntity();
         if(CrankedArmorAPI.isPlayersWeaponSameAsSet(player)) {
             ArmorSet armorSet = CrankedArmorAPI.getCurrentArmorSet(player);
-            if(armorSet instanceof Weapon) armorSet.onWeaponAttacked(player, event.getDamager(), event);
+            if(armorSet == null)
+                return;
+            if(!(armorSet instanceof Weapon))
+                return;
+            armorSet.onWeaponAttacked(player, event.getDamager(), event);
         }
     }
 
@@ -89,12 +93,16 @@ public class PlayerListener  implements Listener {
     public void checkWeaponAttack(EntityDamageByEntityEvent event) {
         if(event.getEntity() == null) return;
         if(event.getDamager() == null) return;
-
         if (!(event.getDamager() instanceof Player)) return;
         Player player = (Player) event.getDamager();
         if(CrankedArmorAPI.isPlayersWeaponSameAsSet(player)) {
             ArmorSet armorSet = CrankedArmorAPI.getCurrentArmorSet(player);
-            if(armorSet instanceof Weapon) armorSet.onWeaponAttacked(player, event.getEntity(), event);
+            if(armorSet == null)
+                return;
+            if(!(armorSet instanceof Weapon))
+                return;
+
+            armorSet.onWeaponAttack(player, event.getEntity(), event);
         }
     }
 }
