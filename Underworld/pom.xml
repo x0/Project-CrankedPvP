@@ -58,6 +58,14 @@
             <groupId>net.crankedpvp</groupId>
             <artifactId>Keys</artifactId>
         </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Enchants</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Armor</artifactId>
+        </dependency>
     </dependencies>
 
 </project>
