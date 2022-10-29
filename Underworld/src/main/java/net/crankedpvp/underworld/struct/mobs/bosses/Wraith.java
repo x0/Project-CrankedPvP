@@ -27,12 +27,12 @@ public class Wraith extends UnderworldBoss {
 
     @Override
     public String getBossDisplayName() {
-        return "&fTier &7I &8\u2758 &fWraith {health}";
+        return "&fTier &bIII &8\u2758 &fWraith {health}";
     }
 
     @Override
     public String getSpawnEggName() {
-        return "&8Wraith";
+        return "&8Wraith " + this.getWaveSpawnerTier().getFormatedName();
     }
 
     @Override
@@ -76,6 +76,11 @@ public class Wraith extends UnderworldBoss {
     }
 
     @Override
+    public boolean showsInGui() {
+        return false;
+    }
+
+    @Override
     public List<PotionEffect> getEffects() {
         return Collections.emptyList();
     }
@@ -102,7 +107,7 @@ public class Wraith extends UnderworldBoss {
 
     @Override
     public double getMaxHealth() {
-        return 75;
+        return 300;
     }
 
     @Override
@@ -143,16 +148,16 @@ public class Wraith extends UnderworldBoss {
 
     @Override
     public WaveSpawnerTier getWaveSpawnerTier() {
-        return WaveSpawnerTier.TIER_I;
+        return WaveSpawnerTier.TIER_III;
     }
 
     @Override
     public double getMinExp() {
-        return 115.0;
+        return 195.0;
     }
 
     @Override
     public double getMaxExp() {
-        return 155.0;
+        return 275.0;
     }
 }

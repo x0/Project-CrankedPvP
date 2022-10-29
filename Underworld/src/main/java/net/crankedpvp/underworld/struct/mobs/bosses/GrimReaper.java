@@ -27,12 +27,12 @@ public class GrimReaper extends UnderworldBoss {
 
     @Override
     public String getBossDisplayName() {
-        return "&fTier &aII &8\u2758 &fGrim Reaper {health}";
+        return "&fTier &4VI &8\u2758 &fGrim Reaper {health}";
     }
 
     @Override
     public String getSpawnEggName() {
-        return "&8Grim Reaper";
+        return "&8Grim Reaper " + this.getWaveSpawnerTier().getFormatedName();
     }
 
     @Override
@@ -76,6 +76,11 @@ public class GrimReaper extends UnderworldBoss {
     }
 
     @Override
+    public boolean showsInGui() {
+        return false;
+    }
+
+    @Override
     public List<PotionEffect> getEffects() {
         return Collections.emptyList();
     }
@@ -102,7 +107,7 @@ public class GrimReaper extends UnderworldBoss {
 
     @Override
     public double getMaxHealth() {
-        return 125;
+        return 500;
     }
 
     @Override
@@ -143,16 +148,16 @@ public class GrimReaper extends UnderworldBoss {
 
     @Override
     public WaveSpawnerTier getWaveSpawnerTier() {
-        return WaveSpawnerTier.TIER_II;
+        return WaveSpawnerTier.TIER_VI;
     }
 
     @Override
     public double getMinExp() {
-        return 215.0;
+        return 750.0;
     }
 
     @Override
     public double getMaxExp() {
-        return 235.0;
+        return 900.0;
     }
 }

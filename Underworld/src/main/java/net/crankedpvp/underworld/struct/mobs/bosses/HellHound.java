@@ -25,12 +25,12 @@ public class HellHound extends UnderworldBoss {
 
     @Override
     public String getBossDisplayName() {
-        return "&fTier &bIII &8\u2758 &fHell Hound {health}";
+        return "&fTier &aII &8\u2758 &fHell Hound {health}";
     }
 
     @Override
     public String getSpawnEggName() {
-        return "&cHell Hound";
+        return "&cHell Hound " + this.getWaveSpawnerTier().getFormatedName();
     }
 
     @Override
@@ -70,6 +70,11 @@ public class HellHound extends UnderworldBoss {
     }
 
     @Override
+    public boolean showsInGui() {
+        return false;
+    }
+
+    @Override
     public List<PotionEffect> getEffects() {
         return Collections.singletonList(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1, true, false));
     }
@@ -96,7 +101,7 @@ public class HellHound extends UnderworldBoss {
 
     @Override
     public double getMaxHealth() {
-        return 150;
+        return 175;
     }
 
     @Override
@@ -112,21 +117,24 @@ public class HellHound extends UnderworldBoss {
     @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(90)
+                .outgoingDamageIncrease(50)
+                .incomingDamageDecrease(60)
                 .build();
     }
 
     @Override
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(90)
+                .outgoingDamageIncrease(50)
+                .incomingDamageDecrease(60)
                 .build();
     }
 
     @Override
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(90)
+                .outgoingDamageIncrease(50)
+                .incomingDamageDecrease(60)
                 .build();
     }
 
@@ -137,16 +145,16 @@ public class HellHound extends UnderworldBoss {
 
     @Override
     public WaveSpawnerTier getWaveSpawnerTier() {
-        return WaveSpawnerTier.TIER_III;
+        return WaveSpawnerTier.TIER_II;
     }
 
     @Override
     public double getMinExp() {
-        return 290.0;
+        return 100.0;
     }
 
     @Override
     public double getMaxExp() {
-        return 320.0;
+        return 185.0;
     }
 }

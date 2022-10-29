@@ -7,6 +7,7 @@ import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 
 public class UnderworldPlayerListeners implements Listener {
@@ -21,6 +22,13 @@ public class UnderworldPlayerListeners implements Listener {
     public void onPlayerJoin(PlayerJoinEvent event) {
         if (this.underworldPlayerManager.getCacheKeys().contains(event.getPlayer().getUniqueId())) return;
         this.underworldPlayerManager.addToCache(new UnderworldPlayer(event.getPlayer().getUniqueId(), 0, 0, WaveSpawnerTier.TIER_I, 0));
+    }
+
+    @EventHandler
+    public void onPlayerDeathUpdateUnderworldBanTime(PlayerDeathEvent event) {
+        if (!event.getEntity().getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) return;
+
+        this.underworldPlayerManager.getOrCreate(event.getEntity()).updateBanTime();
     }
 
     @EventHandler

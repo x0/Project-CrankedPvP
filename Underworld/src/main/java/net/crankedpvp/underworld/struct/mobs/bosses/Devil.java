@@ -32,7 +32,7 @@ public class Devil  extends UnderworldBoss {
 
     @Override
     public String getSpawnEggName() {
-        return "&4Devil";
+        return "&4Devil " + this.getWaveSpawnerTier().getFormatedName();
     }
 
     @Override
@@ -77,6 +77,11 @@ public class Devil  extends UnderworldBoss {
     }
 
     @Override
+    public boolean showsInGui() {
+        return false;
+    }
+
+    @Override
     public List<PotionEffect> getEffects() {
         return Collections.singletonList(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1, true, false));
     }
@@ -103,7 +108,7 @@ public class Devil  extends UnderworldBoss {
 
     @Override
     public double getMaxHealth() {
-        return 255;
+        return 375;
     }
 
     @Override
@@ -152,11 +157,11 @@ public class Devil  extends UnderworldBoss {
 
     @Override
     public double getMinExp() {
-        return 650.0;
+        return 450.0;
     }
 
     @Override
     public double getMaxExp() {
-        return 725.0;
+        return 525.0;
     }
 }
