@@ -1,4 +1,4 @@
-package net.crankedpvp.underworld.struct.levels;
+package net.crankedpvp.underworld.struct.player;
 
 import net.crankedpvp.storageutils.struct.NewSaveLoadManager;
 import net.crankedpvp.underworld.UnderworldPlugin;

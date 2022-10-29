@@ -31,4 +31,8 @@ public enum WaveSpawnerTier {
     public WaveSpawnerTier next() {
         return values()[(this.ordinal()+1) % values().length];
     }
+
+    public boolean isHigherOrEqualThan(WaveSpawnerTier waveSpawnerTier) {
+        return this.ordinal() >= waveSpawnerTier.ordinal();
+    }
 }

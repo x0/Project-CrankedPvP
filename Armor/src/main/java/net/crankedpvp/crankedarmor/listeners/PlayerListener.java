@@ -77,6 +77,7 @@ public class PlayerListener  implements Listener {
         if(event.getEntity() == null) return;
         if(event.getDamager() == null) return;
 
+        if (!(event.getEntity() instanceof Player)) return;
         Player player = (Player) event.getEntity();
         if(CrankedArmorAPI.isPlayersWeaponSameAsSet(player)) {
             ArmorSet armorSet = CrankedArmorAPI.getCurrentArmorSet(player);
@@ -89,6 +90,7 @@ public class PlayerListener  implements Listener {
         if(event.getEntity() == null) return;
         if(event.getDamager() == null) return;
 
+        if (!(event.getDamager() instanceof Player)) return;
         Player player = (Player) event.getDamager();
         if(CrankedArmorAPI.isPlayersWeaponSameAsSet(player)) {
             ArmorSet armorSet = CrankedArmorAPI.getCurrentArmorSet(player);

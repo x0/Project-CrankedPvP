@@ -1,7 +1,9 @@
 package net.crankedpvp.crankedenchants.listeners;
 
+import com.massivecraft.factions.util.CC;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
+import net.crankedpvp.crankedenchants.events.BookApplyEvent;
 import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
@@ -14,6 +16,7 @@ import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.RomanNumeral;
 import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -103,6 +106,17 @@ public class BookListeners implements Listener {
         BookBuilder bookBuilder = new BookBuilder(event.getCursor());
         Enchantment enchantment = bookBuilder.getBookEnchantment();
         int level = bookBuilder.getBookLevel();
+
+
+        BookApplyEvent bookApplyEvent = new BookApplyEvent(bookBuilder, enchantedItemBuilder);
+        Bukkit.getPluginManager().callEvent(bookApplyEvent);
+
+        if (event.isCancelled()) {
+            player.sendMessage(CC.translate(bookApplyEvent.getCancelMessage()));
+            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 5.0F, 0.1F);
+            event.setCancelled(true);
+            return;
+        }
 
         switch (this.applyEnchantment(enchantedItemBuilder, bookBuilder)) {
             case FAIL:
