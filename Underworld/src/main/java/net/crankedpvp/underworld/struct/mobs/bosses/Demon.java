@@ -33,7 +33,7 @@ public class Demon extends UnderworldBoss {
 
     @Override
     public String getSpawnEggName() {
-        return "&4Demon";
+        return "&4Demon " + this.getWaveSpawnerTier().getFormatedName();
     }
 
     @Override
@@ -104,7 +104,7 @@ public class Demon extends UnderworldBoss {
 
     @Override
     public double getMaxHealth() {
-        return 200;
+        return 425;
     }
 
     @Override
@@ -115,6 +115,11 @@ public class Demon extends UnderworldBoss {
     @Override
     public BossRewardSystem getBossRewardSystem() {
         return BossRewardSystem.GIVE_TO_TOP_PLAYER;
+    }
+
+    @Override
+    public boolean showsInGui() {
+        return false;
     }
 
     @Override
@@ -148,7 +153,7 @@ public class Demon extends UnderworldBoss {
 
     @Override
     public WaveSpawnerTier getWaveSpawnerTier() {
-        return WaveSpawnerTier.TIER_III;
+        return WaveSpawnerTier.TIER_IV;
     }
 
     @Override

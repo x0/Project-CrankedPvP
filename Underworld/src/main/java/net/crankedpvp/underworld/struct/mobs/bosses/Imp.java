@@ -31,7 +31,7 @@ public class Imp extends UnderworldBoss {
 
     @Override
     public String getSpawnEggName() {
-        return "&cImp";
+        return "&cImp " + this.getWaveSpawnerTier().getFormatedName();
     }
 
     @Override
@@ -69,6 +69,11 @@ public class Imp extends UnderworldBoss {
     @Override
     public Sound getDeathSound() {
         return Sound.BLAZE_DEATH;
+    }
+
+    @Override
+    public boolean showsInGui() {
+        return false;
     }
 
     @Override

@@ -18,6 +18,8 @@ import java.util.UUID;
 @Setter
 public class UnderworldPlayer implements NewKeyToSave<UUID> {
 
+    private static final long BAN_LENGTH_IN_MS = 900000;
+
     @Getter(AccessLevel.PRIVATE)
     @Setter(AccessLevel.PRIVATE)
     private UUID uuid;
@@ -25,6 +27,10 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     private double exp;
     private WaveSpawnerTier waveSpawnerTier;
     private int mobsKilled;
+
+    @Getter(AccessLevel.PRIVATE)
+    @Setter(AccessLevel.PRIVATE)
+    private long banTime;
 
     private Set<Integer> notClaimedRewards;
 
@@ -35,10 +41,19 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
         this.exp = exp;
         this.waveSpawnerTier = waveSpawnerTier;
         this.mobsKilled = mobsKilled;
+        this.banTime = 0;
     }
 
     public Player getPlayer() {
         return Bukkit.getPlayer(uuid);
+    }
+
+    public boolean isBannedFromUnderworld() {
+        return this.banTime + BAN_LENGTH_IN_MS > System.currentTimeMillis();
+    }
+
+    public void updateBanTime() {
+        this.banTime = System.currentTimeMillis();
     }
 
     public boolean isRewardClaimed(int level) {
