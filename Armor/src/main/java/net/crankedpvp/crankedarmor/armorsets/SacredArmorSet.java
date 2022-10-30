@@ -135,7 +135,7 @@ public class SacredArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public String getWeaponName() {
-        return "&b&lSacred Scimitar";
+        return "&b&lSacred Tomohawk";
     }
 
     @Override
@@ -153,7 +153,7 @@ public class SacredArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public Material[] getWeaponMaterials() {
-        return new Material[] { Material.DIAMOND_SWORD };
+        return new Material[] { Material.DIAMOND_AXE };
     }
 
     @Override

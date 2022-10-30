@@ -14,6 +14,8 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 public class LuckyBlockAnimationInventory {
 
+    private boolean hasOpened;
+
     private final Gui luckyBlockInventory;
 
     public Gui getUI() {
@@ -24,6 +26,9 @@ public class LuckyBlockAnimationInventory {
         this.luckyBlockInventory = new Gui(3, "Choose One...");
         this.luckyBlockInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.luckyBlockInventory.getFiller().fill(new GuiItem(createFillerItem()));
+        this.luckyBlockInventory.setCloseGuiAction(inventoryCloseEvent -> {
+            if(!this.hasOpened) player.getInventory().addItem(lootbox.pickRandomReward());
+        });
 
         ItemStack one = lootbox.pickRandomReward();
         ItemStack two = lootbox.pickRandomReward();
@@ -46,6 +51,7 @@ public class LuckyBlockAnimationInventory {
     }
 
     private void setItems(ItemStack one, ItemStack two, ItemStack three) {
+        this.hasOpened = true;
         this.luckyBlockInventory.updateItem(2, 3, new GuiItem(one));
         this.luckyBlockInventory.updateItem(2, 5, new GuiItem(two));
         this.luckyBlockInventory.updateItem(2, 7, new GuiItem(three));

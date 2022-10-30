@@ -25,8 +25,8 @@ public class ArmorSetRegister {
                 new KothArmorSet(), new AgaresArmorSet(), new DracoArmorSet(), new GoblinArmorSet(), new KothArmorSet(), new LucidArmorSet(), new NightmareArmorSet(), new ReaperArmorSet(), new SacredArmorSet(), new SpectreArmorSet(), new SpiritArmorSet()
         );
         this.register(new AssassinArmorSet());
-        //this.register(new GamblerArmorSet());
-        //this.register(new JuggernautArmorSet());
+        this.register(new GamblerArmorSet());
+        this.register(new JuggernautArmorSet());
     }
 
     public void registerAll(ArmorSet... armorSets) {

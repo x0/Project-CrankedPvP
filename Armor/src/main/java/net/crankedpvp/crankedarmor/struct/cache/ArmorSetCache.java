@@ -1,10 +1,9 @@
 package net.crankedpvp.crankedarmor.struct.cache;
 
+import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedutils.utils.cache.Cache;
-import lombok.Getter;
-import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
 import java.util.HashMap;
@@ -32,8 +31,8 @@ public class ArmorSetCache extends Cache {
                 this.currentArmorSet = type;
                 for (String s : type.getEquipMessage()) {
                     this.player.sendMessage(s);
-                    type.onEquip(player);
                 }
+                type.onEquip(player);
             }
         } else {
             this.armorSets.put(type, this.armorSets.get(type) + 1);

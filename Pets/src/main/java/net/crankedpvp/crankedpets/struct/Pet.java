@@ -43,7 +43,6 @@ public abstract class Pet implements Listener {
 
     public ItemStack getItem() {
         if (isActivePet()) {
-
             ItemStack skull = SkullUtils.getSkull(this.getTexture());
             skull = new ItemBuilder(skull).setName(this.getDisplayName())
                     .addLore(this.getLore())
@@ -82,6 +81,5 @@ public abstract class Pet implements Listener {
         cosmicData.setString("petType", this.getID());
         cosmicData.setLong("lastUsed", -1L);
         return wrapper.getItem();
-
     }
 }

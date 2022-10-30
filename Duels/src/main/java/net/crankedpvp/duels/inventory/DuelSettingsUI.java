@@ -49,7 +49,7 @@ public class DuelSettingsUI {
                 this.currentSettings.put(duelSetting, !currentSettings.get(duelSetting));
                 this.settingsUI.updateItem(event.getSlot(), buildSetting(duelSetting));
                 updateConfirmButton(teamOne, teamTwo);
-                SoundUtils.tryPlaySuccessfulSound(event.getWhoClicked());
+                SoundUtils.tryPlaySuccessSound(event.getWhoClicked());
             }));
         }
         this.settingsUI.getFiller().fill(new GuiItem(GuiUtil.createFillerItem()));
@@ -59,7 +59,7 @@ public class DuelSettingsUI {
         this.settingsUI.updateItem(3, 5, new GuiItem(createConfirmButton(), event -> {
             forceClose = true;
             event.getWhoClicked().closeInventory();
-            SoundUtils.tryPlaySuccessfulSound(event.getWhoClicked());
+            SoundUtils.tryPlaySuccessSound(event.getWhoClicked());
             DuelMatch duelMatch = new DuelMatch(senderTeam, receiverTeam, this.currentSettings, false);
             DuelsPlugin.getInstance().getDuelManager().getDuelMatches().add(duelMatch);
             Clickable clickable = new Clickable(CC.translate("&e&l(!) &eThe player &7" + senderTeam.getDuelTeamLeader().getName() + " &ehas sent your team a duel request"),

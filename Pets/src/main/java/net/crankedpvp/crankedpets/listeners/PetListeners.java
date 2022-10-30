@@ -5,21 +5,16 @@ import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.language.Language;
 import net.crankedpvp.crankedpets.managers.PassivePetManager;
 import net.crankedpvp.crankedpets.struct.Pet;
-import net.crankedpvp.crankedutils.utils.*;
-import org.bukkit.Material;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import net.crankedpvp.crankedutils.utils.TimeUtils;
+import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.entity.PotionEffectAddEvent;
-import org.bukkit.event.inventory.*;
-import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerKickEvent;
-import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.PlayerInventory;
-import org.bukkit.potion.PotionEffectType;
 
 public class PetListeners implements Listener {
 
@@ -49,6 +44,7 @@ public class PetListeners implements Listener {
                 msg = msg.replace("%timeLeft%", TimeUtils.formatSeconds(CrankedPetsAPI.getTimeLeftMs(event.getItem()) / 1000));
                 msg = msg.replace("%pet%", pet.getDisplayName());
                 player.sendMessage(CC.translate(msg));
+                player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
                 event.setCancelled(true);
                 return;
             }
@@ -56,6 +52,7 @@ public class PetListeners implements Listener {
             String msg = Language.PET_USED.getMessage();
             msg = msg.replace("%pet%", pet.getDisplayName());
             player.sendMessage(CC.translate(msg));
+            player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
         }
         event.setCancelled(true);
     }

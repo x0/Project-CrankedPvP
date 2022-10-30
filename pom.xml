@@ -51,6 +51,7 @@
         <module>Duels</module>
         <module>DTC</module>
         <module>Toggles</module>
+        <module>StarItems</module>
     </modules>
 
     <properties>

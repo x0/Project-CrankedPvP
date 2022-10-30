@@ -5,6 +5,7 @@ import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
@@ -78,6 +79,18 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
             if (PotionEffectUtils.getDebuffsList().contains(event.getEffect().getType()))
                 event.setCancelled(true);
         }
+    }
+
+    @Override
+    public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(15, event, "AssassinSet");
+            if(PlayerUtils.isPlayerBehind(attacker, attacked)) {
+                super.getDamageHandler().increaseDamage(15, event, "AssassinSetBehind");
+            }
+        }
+
     }
 
     @Override
@@ -169,6 +182,9 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
 
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(5, event, "AssassinWeapon");
+            if(PlayerUtils.isPlayerBehind(attacker, attacked)) {
+                super.getDamageHandler().increaseDamage(10, event, "AssassinWeaponBehind");
+            }
         }
 
     }
