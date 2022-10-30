@@ -4,14 +4,15 @@ import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedmasks.struct.MasksRegister;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 public class CrankedMasksAPI {
 
@@ -49,10 +50,16 @@ public class CrankedMasksAPI {
         return cosmicData.hasKey("maskType");
     }
 
+    @Nullable
     public static List<Mask> getMasksOnItem(ItemStack item) {
         if (!ItemUtils.isHelmet(item)) return null;
         List<Mask> masks = new ArrayList<>();
-        for(String string : new NBTItem(item).getOrCreateCompound("cosmicData").getString("maskType").split(",")) {
+        NBTItem nbtItem = new NBTItem(item);
+        if(!nbtItem.hasNBTData()) return null;
+        NBTCompound nbtCompound = nbtItem.getCompound("cosmicData");
+        if(nbtCompound == null) return null;
+        if(!nbtCompound.hasKey("maskType")) return null;
+        for(String string : nbtCompound.getString("maskType").split(",")) {
             masks.add(MasksRegister.getInstance().getMaskFromID(string));
         }
         return masks;
@@ -64,5 +71,19 @@ public class CrankedMasksAPI {
         NBTItem nbtItem = new NBTItem(item);
         if (!nbtItem.hasKey("cosmicType")) return false;
         return nbtItem.getString("cosmicType").equals("mask");
+    }
+
+    public static ItemStack remove(ItemStack item) {
+        NBTItem nbt = new NBTItem(item);
+        NBTCompound cosmicData = nbt.getOrCreateCompound("cosmicData");
+        cosmicData.removeKey("maskType");
+        item = nbt.getItem();
+        List<String> lore = item.getItemMeta().getLore();
+        if(lore != null) {
+            lore.removeIf(string -> string.startsWith(CC.translate("&7ATTACHED:")));
+            item = new ItemBuilder(item).setLore(lore).build();
+        }
+
+        return item;
     }
 }

@@ -2,7 +2,6 @@ package net.crankedpvp.crankedmasks.struct;
 
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
-import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import org.bukkit.ChatColor;
@@ -44,7 +43,7 @@ public abstract class Mask implements Listener {
     public ItemStack apply(ItemStack item) {
         short durability = item.getDurability();
         short maxDurability = item.getType().getMaxDurability();
-        item = new ItemBuilder(item).addLore("&7ATTACHED: " + this.getDisplayName()).colorize().build();
+        item = new ItemBuilder(item).addLore("&7&lATTACHED: " + this.getDisplayName()).colorize().build();
 
         NBTItem wrapper = new NBTItem(item);
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
@@ -56,27 +55,13 @@ public abstract class Mask implements Listener {
         short durability = item.getDurability();
         short maxDurability = item.getType().getMaxDurability();
         String multiMaskNames = masks.stream().map(Mask::getDisplayName).collect(Collectors.joining("&f&l, "));
-        item = new ItemBuilder(item).addLore("&7ATTACHED: " + multiMaskNames).colorize().build();
+        item = new ItemBuilder(item).addLore("&7&lATTACHED: " + multiMaskNames).colorize().build();
 
         NBTItem wrapper = new NBTItem(item);
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
         String maskIds = masks.stream().map(Mask::getID).collect(Collectors.joining(","));
         cosmicData.setString("maskType", maskIds);
         return wrapper.getItem();
-    }
-
-    public ItemStack remove(ItemStack item) {
-        NBTItem nbt = new NBTItem(item);
-        NBTCompound cosmicData = nbt.getOrCreateCompound("cosmicData");
-        cosmicData.removeKey("maskType");
-        item = nbt.getItem();
-        List<String> lore = item.getItemMeta().getLore();
-        if(lore != null) {
-            lore.removeIf(string -> string.startsWith(CC.translate("&7ATTACHED:")));
-            item = new ItemBuilder(item).setLore(lore).build();
-        }
-
-        return item;
     }
 
     public ItemStack getItem() {

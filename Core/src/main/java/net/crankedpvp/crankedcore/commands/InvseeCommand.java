@@ -10,7 +10,6 @@ import net.crankedpvp.crankedcore.guis.InvseeGUI;
 import net.crankedpvp.crankedcore.language.Language;
 import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
-import org.apache.commons.codec.language.bm.Lang;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -33,7 +32,7 @@ public class InvseeCommand extends CommandBase {
             return;
         }
 
-        if (CrankedMasksAPI.hasMaskEquipped((Player) player, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("ghost"))) {
+        if (CrankedMasksAPI.hasMaskEquipped(player, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("ghost"))) {
             Language.CANNOT_INVSEE_GHOST_MASK.send(sender);
             return;
         }

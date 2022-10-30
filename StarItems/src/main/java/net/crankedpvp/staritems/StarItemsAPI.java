@@ -64,11 +64,9 @@ public class StarItemsAPI {
     public static void refreshStarItemForPlayer(Player player) {
         if(!playerHasStarItemEquipped(player)) {
             StarItemsPlugin.getInstance().getStarItemManager().getCachedPlayers().remove(player);
-            System.out.println("no refresh");
             return;
         }
         StarItem starItem = getPlayersEquippedStarItem(player);
-        System.out.println("refreshed successfully with " + starItem.getID());
         StarItemsPlugin.getInstance().getStarItemManager().getCachedPlayers().put(player, starItem);
     }
 

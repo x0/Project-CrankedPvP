@@ -6,7 +6,6 @@ import net.crankedpvp.crankedmasks.events.MaskedItemEquipEvent;
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
-import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -25,7 +24,6 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class MaskListener implements Listener {
 
@@ -80,13 +78,12 @@ public class MaskListener implements Listener {
         if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
         List<Mask> masks = CrankedMasksAPI.getMasksOnItem(clicked);
 
-        if (masks == null) return;
-        if (masks.isEmpty()) return;
+        if (masks == null || masks.isEmpty()) return;
 
         Player player = ((Player) event.getWhoClicked());
 
         event.setCancelled(true);
-        event.setCurrentItem(masks.get(0).remove(clicked));
+        event.setCurrentItem(CrankedMasksAPI.remove(clicked));
         if(masks.size() == 1) {
             event.setCursor(masks.get(0).getItem());
         } else {

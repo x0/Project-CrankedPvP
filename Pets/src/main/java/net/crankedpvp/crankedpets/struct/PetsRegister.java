@@ -28,7 +28,8 @@ public class PetsRegister {
                 new IronGolemPet(),
                 new ShieldPet(),
                 new ValentinePet(),
-                new WizardPet()
+                new WizardPet(),
+                new KrakenPet()
         );
     }
 
