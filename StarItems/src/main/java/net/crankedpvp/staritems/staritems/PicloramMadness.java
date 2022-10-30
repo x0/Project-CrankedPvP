@@ -44,8 +44,8 @@ public class PicloramMadness extends StarItem {
         return Arrays.asList("Immunity to cactus", "+5% Outgoing Damage");
     }
 
-    public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
-        if (attacked instanceof Player) {
+    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
+        if (victim instanceof Player) {
                 super.getDamageHandler().increaseDamage(5, event, "PicloramMadness");
         }
     }

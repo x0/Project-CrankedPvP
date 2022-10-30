@@ -63,8 +63,8 @@ public class BlurredSoaker extends StarItem implements Listener {
         }
     }
 
-    public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
-        if (attacked instanceof Player) {
+    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
+        if (victim instanceof Player) {
             if(attacker.getLocation().getBlock().isLiquid())
                 super.getDamageHandler().increaseDamage(15, event, "BlurredSoaker");
         }
@@ -77,6 +77,5 @@ public class BlurredSoaker extends StarItem implements Listener {
 
     public void onUnequip(Player player) {
         PotionEffectUtils.removePotionEffect(player, "BlurredSoaker");
-
     }
 }

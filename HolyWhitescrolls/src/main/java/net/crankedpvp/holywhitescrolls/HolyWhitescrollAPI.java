@@ -31,11 +31,9 @@ public class HolyWhitescrollAPI {
         List<String> lore = itemBuilder.getLore();
         lore.removeIf(line -> line.equals(CC.translate("&f&lPROTECTED (&6&l*HOLY*&f&l)")));
         itemBuilder.setLore(lore);
-        itemBuilder.addLore("");
         itemBuilder.addLore("&c&lCORRUPT &7(Holy White Scrolls Blocked)");
-        itemBuilder.getLore().forEach(System.out::println);
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
-        nbtItem.removeKey("holyWhiteScrollEquipped");
+        nbtItem.setBoolean("holyWhiteScrollEquipped", false);
         nbtItem.setBoolean("holyWhiteScrollCorrupt", true);
         return nbtItem.getItem();
     }

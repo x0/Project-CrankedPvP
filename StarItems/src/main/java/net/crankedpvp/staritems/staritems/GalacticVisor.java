@@ -1,7 +1,14 @@
 package net.crankedpvp.staritems.staritems;
 
+import com.massivecraft.factions.util.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.staritems.cooldowns.SolarAbilityCooldown;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
+import org.bukkit.Sound;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 import java.util.Arrays;
 import java.util.List;
@@ -38,6 +45,20 @@ public class GalacticVisor extends StarItem {
 
     @Override
     public List<String> getAbilities() {
-        return Arrays.asList("75% Holy White Scroll Negation", "Planetary Ability");
+        return Arrays.asList("75% Holy White Scroll Negation", "Solar Ability");
+    }
+
+    @Override
+    public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
+        if(attacker instanceof Player) {
+            if(victim.getHealth() < 5) {
+                if(Math.random() > 0.01) return;
+                if(CooldownUtils.isCooldownActive(victim, "SolarAbility")) return;
+                CooldownUtils.registerCooldown(victim, new SolarAbilityCooldown("SolarAbility", 120));
+                victim.setHealth(victim.getMaxHealth());
+                victim.sendMessage(CC.translate("&5&lGalactic Visor &8➥ &eYour solar ability has &ahealed &eyou to full health"));
+                victim.playSound(victim.getLocation(), Sound.GHAST_DEATH, 1.0F, 1.0F);
+            }
+        }
     }
 }

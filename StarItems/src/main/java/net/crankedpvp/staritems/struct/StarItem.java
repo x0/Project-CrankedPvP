@@ -6,6 +6,7 @@ import lombok.Getter;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.staritems.StarItemsPlugin;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -20,9 +21,12 @@ public abstract class StarItem implements Listener {
 
     @Getter
     private final DamageHandler damageHandler;
+    @Getter
+    private final StarItemsPlugin starItemsPlugin;
 
     public StarItem() {
         this.damageHandler = CrankedUtils.instance.getDamageHandler();
+        this.starItemsPlugin = StarItemsPlugin.getInstance();
     }
 
 
@@ -43,9 +47,9 @@ public abstract class StarItem implements Listener {
     }
 
 
-    public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {}
+    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {}
 
-    public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {}
+    public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {}
 
     public void onEquip(Player player) {}
 
