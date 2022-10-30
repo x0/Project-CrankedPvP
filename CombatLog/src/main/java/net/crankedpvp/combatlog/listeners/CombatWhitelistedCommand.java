@@ -26,6 +26,13 @@ public class CombatWhitelistedCommand implements Listener {
 
         String command = event.getMessage().replace("/", "");
         List<String> whitelistedCommands = Language.COMBAT_WHITELISTED_COMMANDS.getValuesAsList();
+        List<String> blacklistedCommands = Language.COMBAT_BLACKLISTED_COMMANDS.getValuesAsList();
+
+        if (blacklistedCommands.stream().anyMatch(command::equals)) {
+            event.setCancelled(true);
+            Language.BLACKLISTED_COMMAND.send(player);
+            return;
+        }
 
         if (whitelistedCommands.stream().anyMatch(command::startsWith)) return;
 

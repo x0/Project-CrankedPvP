@@ -10,3 +10,5 @@ DISABLED_TIMER: "&c&lCombatLog &8➥ &7You &c&lDISABLED&7 CombatTag Timer"
 COMBAT_WHITELISTED_COMMANDS:
   - "bless"
   - "apply"
+COMBAT_BLACKLISTED_COMMANDS:
+  - "fly"

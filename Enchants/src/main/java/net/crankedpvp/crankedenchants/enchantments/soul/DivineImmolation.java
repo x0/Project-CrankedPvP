@@ -1,5 +1,7 @@
 package net.crankedpvp.crankedenchants.enchantments.soul;
 
+import com.earth2me.essentials.Essentials;
+import com.earth2me.essentials.User;
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
 import com.massivecraft.factions.perms.Relation;
@@ -11,6 +13,7 @@ import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
+import net.crankedpvp.crankedutils.utils.EssentialsUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.objecthunter.exp4j.Expression;
 import net.objecthunter.exp4j.ExpressionBuilder;
@@ -38,14 +41,18 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
     private String message = "&c&l** DIVINE IMMOLATION **";
     private Expression damageExpression;
     private ParticleBuilder particle;
+    private Essentials essentials;
 
     public DivineImmolation() {
         super("Divine Immolation", EnchantTier.SOUL, 4, EnchantType.SWORD, "Active soul enchant. Your weapons are imbued with divine fire,", "turning all your physical attacks into Area of Effect spells", "and igniting divine fire upon all nearby enemies.");
         this.reloadValues();
+        this.essentials = EssentialsUtils.getEssentials();
         this.particle = new ParticleBuilder(ParticleEffect.LAVA)
                 .setAmount(50)
                 .setOffsetY(1)
                 .setSpeed(0.15f);
+
+
     }
 
     @Override
@@ -60,6 +67,8 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
             if (nearbyEntity.equals(attacker)) continue;
             if (!(nearbyEntity instanceof Player)) continue;
             Player nearbyPlayer = ((Player) nearbyEntity);
+            User user = this.essentials.getUser(nearbyPlayer);
+            if (user.isGodModeEnabled() || user.isVanished()) continue;
             if (nearbyPlayer.getGameMode() != GameMode.SURVIVAL) continue;
             if (!PVPUtils.canPvPInRegion(nearbyPlayer)) return;
 
