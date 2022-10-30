@@ -24,13 +24,13 @@ import java.util.stream.Collectors;
 public class LucidArmorSet extends ArmorSet implements Weapon {
 
     @ConfigValue
-    private final long abilityDuration = 3;
+    private long abilityDuration = 3;
 
     @ConfigValue
-    private final double abilityChance = 2.5;
+    private double abilityChance = 2.5;
 
     @ConfigValue
-    private final int abilityCooldown = 120;
+    private int abilityCooldown = 120;
 
     @ConfigValue
     private double damagePercentIncreaseToPlayers = 20;

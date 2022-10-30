@@ -25,19 +25,19 @@ public class JuggernautArmorSet extends ArmorSet implements Weapon {
     private final List<Player> juggernautAbilityPlayers = new ArrayList<>();
 
     @ConfigValue
-    private final long abilityDuration = 7;
+    private long abilityDuration = 7;
 
     @ConfigValue
-    private final double abilityChance = 2.5;
+    private double abilityChance = 2.5;
 
     @ConfigValue
-    private final int abilityCooldown = 60;
+    private int abilityCooldown = 60;
 
     @ConfigValue
-    private final double damagePercentIncreaseToPlayers = 5;
+    private double damagePercentIncreaseToPlayers = 5;
 
     @ConfigValue
-    private final double damagePercentDecreaseFromPlayers = 35;
+    private double damagePercentDecreaseFromPlayers = 35;
 
 
     @Override
@@ -95,11 +95,11 @@ public class JuggernautArmorSet extends ArmorSet implements Weapon {
     }
 
     public void procJuggernautEffect(Player player) {
-        if (CooldownUtils.isCooldownActive(player, "gamblerAbility")) {
+        if (CooldownUtils.isCooldownActive(player, "juggernautAbility")) {
             return;
         }
 
-        CooldownUtils.registerCooldown(player, new GamblerAbilityCooldown("gamblerAbility", abilityCooldown));
+        CooldownUtils.registerCooldown(player, new GamblerAbilityCooldown("juggernautAbility", abilityCooldown));
         this.juggernautAbilityPlayers.add(player);
         player.sendMessage(CC.translate("&6&lJuggernaut &8➥ &6Your juggernaut armor begins to malfunction..."));
         CrankedArmor.getInstance().getServer().getScheduler().runTaskLater(CrankedArmor.getInstance(), () -> {

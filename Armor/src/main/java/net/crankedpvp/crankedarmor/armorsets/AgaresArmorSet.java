@@ -17,7 +17,6 @@ import java.util.List;
 
 public class AgaresArmorSet extends ArmorSet implements Weapon {
 
-
     @Override
     public String getName() {
         return "AGARES";

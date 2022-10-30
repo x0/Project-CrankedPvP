@@ -63,24 +63,24 @@ public class PlayerListener implements Listener {
 
 
     @EventHandler(priority = EventPriority.LOW)
-    public void onAttack(EntityDamageByEntityEvent event) {
-        Entity attacker = event.getDamager();
-        Entity attacked = event.getEntity();
-        if (attacked instanceof Player) {
-            Player player = (Player) attacked;
+    public void playerAttackEvent(EntityDamageByEntityEvent event) {
+        Entity damager = event.getDamager();
+        Entity victim = event.getEntity();
+        if (victim instanceof Player) {
+            Player player = (Player) victim;
             if(!StarItemsAPI.playerHasStarItemInCache(player)) return;
             StarItem starItem = StarItemsAPI.getStarItemFromCache(player);
             if(starItem == null) return;
-            if (!WorldGuardUtils.canPvPInRegion(attacked.getLocation()) || !WorldGuardUtils.canPvPInRegion(attacker.getLocation())) return;
-            starItem.onAttacked(player, attacker, event);
+            if (!WorldGuardUtils.canPvPInRegion(victim.getLocation()) || !WorldGuardUtils.canPvPInRegion(damager.getLocation())) return;
+            starItem.onAttacked(player, damager, event);
         }
-        if (attacker instanceof Player) {
-            Player player = (Player) attacker;
+        if (damager instanceof Player) {
+            Player player = (Player) damager;
             if(!StarItemsAPI.playerHasStarItemInCache(player)) return;
             StarItem starItem = StarItemsAPI.getStarItemFromCache(player);
             if(starItem == null) return;
-            if (!WorldGuardUtils.canPvPInRegion(attacked.getLocation()) || !WorldGuardUtils.canPvPInRegion(attacker.getLocation())) return;
-            starItem.onAttack(player, attacked, event);
+            if (!WorldGuardUtils.canPvPInRegion(victim.getLocation()) || !WorldGuardUtils.canPvPInRegion(damager.getLocation())) return;
+            starItem.onAttack(player, victim, event);
         }
     }
 

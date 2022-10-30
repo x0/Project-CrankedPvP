@@ -25,19 +25,19 @@ public class GamblerArmorSet extends ArmorSet implements Weapon {
     private final List<Player> gambleAbilityPlayers = new ArrayList<>();
 
     @ConfigValue
-    private final long abilityDuration = 7;
+    private long abilityDuration = 7;
 
     @ConfigValue
-    private final double abilityChance = 2.5;
+    private double abilityChance = 2.5;
 
     @ConfigValue
-    private final int abilityCooldown = 60;
+    private int abilityCooldown = 60;
 
     @ConfigValue
-    private final double damagePercentIncreaseToPlayers = 70;
+    private double damagePercentIncreaseToPlayers = 70;
 
     @ConfigValue
-    private final double damagePercentIncreaseFromPlayers = 70;
+    private double damagePercentIncreaseFromPlayers = 70;
 
 
     @Override

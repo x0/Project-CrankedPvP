@@ -2,6 +2,9 @@ package net.crankedpvp.crankedpets.struct;
 
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
+import lombok.Getter;
+import net.crankedpvp.crankedutils.CrankedUtils;
+import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
@@ -13,6 +16,13 @@ import java.util.List;
 import java.util.Locale;
 
 public abstract class Pet implements Listener {
+
+    @Getter
+    private final DamageHandler damageHandler;
+
+    public Pet() {
+        this.damageHandler = CrankedUtils.instance.getDamageHandler();
+    }
 
     public abstract String getName();
 

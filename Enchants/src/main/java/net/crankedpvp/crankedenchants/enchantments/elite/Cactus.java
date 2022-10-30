@@ -12,6 +12,8 @@ import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
+import net.crankedpvp.staritems.StarItemsAPI;
+import net.crankedpvp.staritems.StarItemsPlugin;
 import org.bukkit.Effect;
 import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
@@ -20,6 +22,8 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 import xyz.xenondevs.particle.data.texture.BlockTexture;
+
+import java.util.Objects;
 
 public class Cactus extends ArmorIncomingPVPDamageEventEnchant implements Silenceable, Reloadable {
 
@@ -43,6 +47,9 @@ public class Cactus extends ArmorIncomingPVPDamageEventEnchant implements Silenc
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
         if (!(attacker instanceof Player)) return;
         Player attackerPlayer = ((Player) attacker);
+        if(StarItemsAPI.playerHasStarItemInCache(attackerPlayer)) {
+            if(Objects.equals(StarItemsAPI.getStarItemFromCache(attackerPlayer), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("piclorammadness"))) return;
+        }
         ArmorSet currentArmorSet = CrankedArmorAPI.getCurrentArmorSet(attackerPlayer);
         if(currentArmorSet != null)
             if(currentArmorSet.getID().equalsIgnoreCase("draco")) return;

@@ -5,6 +5,7 @@ import lombok.Getter;
 import net.crankedpvp.staritems.StarItemsPlugin;
 import net.crankedpvp.staritems.staritems.BlurredSoaker;
 import net.crankedpvp.staritems.staritems.GalacticVisor;
+import net.crankedpvp.staritems.staritems.PicloramMadness;
 import org.apache.commons.lang.Validate;
 import org.bukkit.entity.Player;
 
@@ -28,7 +29,8 @@ public class StarItemManager {
     public void initialize() {
         this.registerAll(
                 new BlurredSoaker(),
-                new GalacticVisor()
+                new GalacticVisor(),
+                new PicloramMadness()
         );
     }
 

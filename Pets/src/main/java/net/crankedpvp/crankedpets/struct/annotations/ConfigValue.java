@@ -13,7 +13,7 @@ import java.lang.annotation.Target;
 @Target(ElementType.FIELD)
 public @interface ConfigValue {
 
-    String path() default "mask.";
+    String path() default "pet.";
     String name() default "";
 
 }

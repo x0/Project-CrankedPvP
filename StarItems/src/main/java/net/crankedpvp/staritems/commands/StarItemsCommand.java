@@ -3,7 +3,6 @@ package net.crankedpvp.staritems.commands;
 import me.mattstudios.mf.annotations.Alias;
 import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
-import me.mattstudios.mf.annotations.Permission;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.staritems.StarItemsPlugin;
 import net.crankedpvp.staritems.inventory.StarItemsInventory;
@@ -20,7 +19,6 @@ public class StarItemsCommand extends CommandBase {
     }
 
     @Default
-    @Permission("cranked.admin")
     public void defaultCommand(final Player player) {
         StarItemsInventory starItemsInventory = new StarItemsInventory(player);
         starItemsInventory.getUI().open(player);

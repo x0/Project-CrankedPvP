@@ -258,6 +258,11 @@
                 <version>1.0</version>
             </dependency>
             <dependency>
+                <artifactId>StarItems</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
                 <groupId>com.sk89q</groupId>
                 <artifactId>worldguard</artifactId>
                 <version>${world-guard-version}</version>

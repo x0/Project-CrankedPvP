@@ -29,25 +29,25 @@ import java.util.List;
 public class DracoArmorSet extends ArmorSet implements Weapon {
 
     @ConfigValue
-    private final double damagePercentIncreaseToPlayers = 25;
+    private double damagePercentIncreaseToPlayers = 25;
 
     @ConfigValue
-    private final double damagePercentDecreaseFromPlayers = 20;
+    private double damagePercentDecreaseFromPlayers = 20;
 
     @ConfigValue
-    private final double abilityDamageMinHP = 4;
+    private double abilityDamageMinHP = 4;
 
     @ConfigValue
-    private final double abilityDamageMaxHP = 10;
+    private double abilityDamageMaxHP = 10;
 
     @ConfigValue
-    private final long abilityDuration = 5;
+    private long abilityDuration = 5;
 
     @ConfigValue
-    private final double abilityChance = 2.5;
+    private double abilityChance = 2.5;
 
     @ConfigValue
-    private final int abilityCooldown = 60;
+    private int abilityCooldown = 60;
 
     @Override
     public String getName() {
