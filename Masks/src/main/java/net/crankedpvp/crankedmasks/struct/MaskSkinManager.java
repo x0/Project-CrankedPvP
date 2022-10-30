@@ -58,7 +58,7 @@ public class MaskSkinManager {
     }
     
     public void loadEntityEquipListener(CrankedMasks plugin) {
-        this.entityEquipListener = new PacketAdapter(plugin, ListenerPriority.LOWEST, PacketType.Play.Server.ENTITY_EQUIPMENT) {
+        this.entityEquipListener = new PacketAdapter(plugin, ListenerPriority.LOW, PacketType.Play.Server.ENTITY_EQUIPMENT) {
             public void onPacketSending(PacketEvent event) {
                 ItemStack item = event.getPacket().getItemModifier().read(0);
 
@@ -95,7 +95,7 @@ public class MaskSkinManager {
     }
     
     public void loadWindowItemsListener(CrankedMasks plugin) {
-        this.windowItemsListener = new PacketAdapter(plugin, ListenerPriority.LOWEST, PacketType.Play.Server.WINDOW_ITEMS) {
+        this.windowItemsListener = new PacketAdapter(plugin, ListenerPriority.LOW, PacketType.Play.Server.WINDOW_ITEMS) {
             public void onPacketSending(PacketEvent event) {
 
                 Player observingPlayer = event.getPlayer();
@@ -117,7 +117,7 @@ public class MaskSkinManager {
     }
 
     public void loadSetSlotListener(CrankedMasks plugin) {
-        this.setSlotListener = new PacketAdapter(plugin, ListenerPriority.LOWEST, PacketType.Play.Server.SET_SLOT) {
+        this.setSlotListener = new PacketAdapter(plugin, ListenerPriority.LOW, PacketType.Play.Server.SET_SLOT) {
             public void onPacketSending(PacketEvent event) {
                 Player observingPlayer = event.getPlayer();
                 PacketContainer packet = event.getPacket();

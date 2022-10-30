@@ -9,6 +9,7 @@ import net.crankedpvp.staritems.listeners.ApplyStarItemListener;
 import net.crankedpvp.staritems.listeners.PlayerListener;
 import net.crankedpvp.staritems.struct.StarItem;
 import net.crankedpvp.staritems.struct.StarItemManager;
+import net.crankedpvp.staritems.struct.StarItemSkinManager;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -26,6 +27,7 @@ public class StarItemsPlugin extends JavaPlugin {
     private StarItemManager starItemManager;
     @Getter
     private CommandManager commandManager;
+    private StarItemSkinManager starItemSkinManager;
 
     @Override
     public void onEnable() {
@@ -37,10 +39,14 @@ public class StarItemsPlugin extends JavaPlugin {
         this.registerCommandParameters();
         this.commandManager.register(new StarItemsAdminCommand(this), new StarItemsCommand(this));
         this.registerListeners();
+
+        this.starItemSkinManager = new StarItemSkinManager();
+        this.starItemSkinManager.load(this);
     }
 
     @Override
     public void onDisable() {
+        this.starItemSkinManager.unload();
     }
 
     private void registerListeners() {

@@ -6,6 +6,7 @@ import net.crankedpvp.crankedmasks.masks.*;
 import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
 
+import javax.annotation.Nullable;
 import java.util.*;
 
 public class MasksRegister {
@@ -65,17 +66,10 @@ public class MasksRegister {
         return (this.getMaskFromID(name) != null);
     }
 
+    @Nullable
     public Mask getMaskFromID(String id) {
-        Validate.notNull(id);
-        Validate.notEmpty(id);
+        if (!this.masks.containsKey(id)) return null;
         return this.masks.get(id.toLowerCase());
-    }
-
-    public Mask getMaskFromName(String name) {
-        Validate.notNull(name);
-        Validate.notEmpty(name);
-        name = this.getMaskIDFromName(name);
-        return this.masks.get(name.toLowerCase());
     }
 
     public String getMaskIDFromName(String name) {

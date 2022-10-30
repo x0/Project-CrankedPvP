@@ -70,6 +70,7 @@ public class MaskListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onRemoveMask(InventoryClickEvent event) {
+        if (!ItemUtils.isHelmet(event.getCurrentItem())) return;
         ItemStack clicked = event.getCurrentItem();
 
         if (event.getClick() != ClickType.RIGHT) return;
@@ -80,6 +81,7 @@ public class MaskListener implements Listener {
         List<Mask> masks = CrankedMasksAPI.getMasksOnItem(clicked);
 
         if (masks == null) return;
+        if (masks.isEmpty()) return;
 
         Player player = ((Player) event.getWhoClicked());
 
