@@ -1,27 +1,34 @@
 package net.crankedpvp.staritems.struct;
 
 import com.google.common.collect.Maps;
+import lombok.Getter;
 import net.crankedpvp.staritems.StarItemsPlugin;
-import net.crankedpvp.staritems.staritems.FlamingHollow;
+import net.crankedpvp.staritems.staritems.BlurredSoaker;
+import net.crankedpvp.staritems.staritems.GalacticVisor;
 import org.apache.commons.lang.Validate;
+import org.bukkit.entity.Player;
 
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Locale;
 import java.util.Map;
 
-public class StarItemRegister {
+public class StarItemManager {
 
     private StarItemsPlugin plugin;
     private Map<String, StarItem> starItems;
-    public StarItemRegister(StarItemsPlugin plugin) {
+    @Getter
+    private Map<Player, StarItem> cachedPlayers;
+    public StarItemManager(StarItemsPlugin plugin) {
         this.plugin = plugin;
         this.starItems = Maps.newConcurrentMap();
+        this.cachedPlayers = Maps.newConcurrentMap();
     }
 
     public void initialize() {
         this.registerAll(
-                new FlamingHollow()
+                new BlurredSoaker(),
+                new GalacticVisor()
         );
     }
 

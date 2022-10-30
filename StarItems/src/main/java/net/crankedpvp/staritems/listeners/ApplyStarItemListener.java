@@ -1,10 +1,10 @@
 package net.crankedpvp.staritems.listeners;
 
-import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
+import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.StarItemsPlugin;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
@@ -28,15 +28,8 @@ public class ApplyStarItemListener implements Listener {
         if(event.getCursor() == null || event.getCursor().getType() == Material.AIR) return;
 
         ItemStack cursor = event.getCursor();
-        NBTItem nbtItem = new NBTItem(cursor);
-        if(!nbtItem.hasNBTData()) return;
-        if(!nbtItem.hasKey("cosmicType")) return;
-        if(!nbtItem.getString("cosmicType").equals("staritem")) return;
-        NBTCompound nbtCompound = nbtItem.getCompound("cosmicData");
-        if(nbtCompound == null) return;
-        if(!this.plugin.getStarItemRegister().isStarItem(nbtCompound.getString("starItemType"))) return;
-        StarItem starItem = this.plugin.getStarItemRegister().getStarItemFromID(nbtCompound.getString("starItemType"));
-        if(starItem == null) return;
+        if(!StarItemsAPI.isStarItem(cursor)) return;
+        StarItem starItem = StarItemsAPI.getStarItemFromItemStack(cursor);
 
         Player player = (Player) event.getWhoClicked();
         if(!event.getCurrentItem().getType().name().endsWith("HELMET")) {
@@ -46,9 +39,16 @@ public class ApplyStarItemListener implements Listener {
         }
 
         event.setCancelled(true);
+        if(StarItemsAPI.itemHasStarItemEquipped(event.getCurrentItem())) {
+            player.sendMessage(CC.translate(StarItemsPlugin.prefix + "&cThis item already has a star item equipped"));
+            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            return;
+        }
+
         event.setCursor(ItemUtils.decreaseItemStackAmountByOne(cursor));
 
         ItemBuilder clickedItem = new ItemBuilder(event.getCurrentItem());
+        assert starItem != null;
         clickedItem.addLore("&f&lSTAR ITEM: " + starItem.getDisplayName());
         NBTItem clickedItemNBT = new NBTItem(clickedItem.colorize().build());
         clickedItemNBT.setString("starItem", starItem.getID());

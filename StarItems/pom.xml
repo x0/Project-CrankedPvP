@@ -21,5 +21,12 @@
             <artifactId>Utils</artifactId>
             <groupId>net.crankedpvp</groupId>
         </dependency>
+        <dependency>
+            <groupId>com.golfing.wineSpigot</groupId>
+            <artifactId>winespigot</artifactId>
+            <version>1.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/../.lib/WineSpigot-V1.4.4.3.jar</systemPath>
+        </dependency>
     </dependencies>
 </project>

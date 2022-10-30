@@ -2,6 +2,9 @@ package net.crankedpvp.staritems.struct;
 
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
+import lombok.Getter;
+import net.crankedpvp.crankedutils.CrankedUtils;
+import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
@@ -15,18 +18,25 @@ import java.util.Locale;
 
 public abstract class StarItem implements Listener {
 
+    @Getter
+    private final DamageHandler damageHandler;
+
+    public StarItem() {
+        this.damageHandler = CrankedUtils.instance.getDamageHandler();
+    }
+
 
     public abstract String getName();
 
     public abstract Material getMaterial();
+
+    public abstract short getData();
 
     public abstract String getDisplayName();
 
     public abstract List<String> getLore();
 
     public abstract List<String> getAbilities();
-
-    public abstract void procAbility(Player player);
 
     public String getID() {
         return this.getName().toLowerCase(Locale.ROOT).replace(" ", "");
@@ -45,10 +55,11 @@ public abstract class StarItem implements Listener {
 
 
     public ItemStack buildItem() {
-        ItemBuilder itemBuilder = new ItemBuilder(getMaterial(), getDisplayName(), getLore());
+        ItemBuilder itemBuilder = new ItemBuilder(getMaterial(), 1, getData(), getDisplayName());
+        itemBuilder.setLore(getLore());
         itemBuilder.addLoreLine("&eAbilities:");
         getAbilities().forEach(ability -> {
-            itemBuilder.addLoreLine(" &f* " + ability);
+            itemBuilder.addLoreLine(" &f• " + ability);
         });
         itemBuilder.addLore("", "&7&oAttach this item to any helmet",
                 "&7to give it a visual override!",
