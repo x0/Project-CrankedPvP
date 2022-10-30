@@ -1,0 +1,66 @@
+package net.crankedpvp.staritems.struct;
+
+import de.tr7zw.nbtapi.NBTCompound;
+import de.tr7zw.nbtapi.NBTItem;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Material;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.List;
+import java.util.Locale;
+
+public abstract class StarItem implements Listener {
+
+
+    public abstract String getName();
+
+    public abstract Material getMaterial();
+
+    public abstract String getDisplayName();
+
+    public abstract List<String> getLore();
+
+    public abstract List<String> getAbilities();
+
+    public abstract void procAbility(Player player);
+
+    public String getID() {
+        return this.getName().toLowerCase(Locale.ROOT).replace(" ", "");
+    }
+
+
+    public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {}
+
+    public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {}
+
+    public void onEquip(Player player) {}
+
+    public void onUnequip(Player player) {}
+
+
+
+
+    public ItemStack buildItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(getMaterial(), getDisplayName(), getLore());
+        itemBuilder.addLoreLine("&eAbilities:");
+        getAbilities().forEach(ability -> {
+            itemBuilder.addLoreLine(" &f* " + ability);
+        });
+        itemBuilder.addLore("", "&7&oAttach this item to any helmet",
+                "&7to give it a visual override!",
+                "",
+                "&7To attach, place this item on a helmet",
+                "&7Once attached, it cannot be removed!");
+
+        NBTItem wrapper = new NBTItem(itemBuilder.colorize().build());
+        wrapper.setString("cosmicType", "staritem");
+        NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
+        cosmicData.setString("starItemType", this.getID());
+        return wrapper.getItem();
+    }
+
+}

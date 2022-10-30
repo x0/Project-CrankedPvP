@@ -59,7 +59,7 @@ public class DuelAcceptUI {
         this.acceptUI.updateItem(2, new GuiItem(createConfirmButton(), event -> {
             this.forceClose = true;
             event.getWhoClicked().closeInventory();
-            SoundUtils.tryPlaySuccessfulSound(event.getWhoClicked());
+            SoundUtils.tryPlaySuccessSound(event.getWhoClicked());
             duelMatch.setActive(true);
             event.getWhoClicked().sendMessage(CC.translate(DuelManager.prefix + "&aAccepted duel against " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s team"));
             duelMatch.getTeamOne().getDuelTeamLeader().sendMessage(CC.translate(DuelManager.prefix + "&aThe player &6" + duelMatch.getReceivingTeam().getDuelTeamLeader().getName() + " &ahas accepted your teams duel request"));

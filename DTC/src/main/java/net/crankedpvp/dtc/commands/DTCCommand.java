@@ -32,7 +32,7 @@ public class DTCCommand extends CommandBase {
         final long current = System.currentTimeMillis();
         this.plugin.saveLocationsToConfig();
         commandSender.sendMessage(CC.translate(DTCManager.prefix + "&7Saved DTC location data in &n" + (System.currentTimeMillis() - current) + "ms"));
-        SoundUtils.tryPlaySuccessfulSound(commandSender);
+        SoundUtils.tryPlaySuccessSound(commandSender);
     }
 
     @SubCommand("edit")
@@ -53,7 +53,7 @@ public class DTCCommand extends CommandBase {
             final ItemStack itemStack = CustomItemUtils.setCrankedCustomItem(itemBuilder.colorize().build(), "dtcLocationSetter");
             player.getInventory().addItem(itemStack);
             player.sendMessage(CC.translate(DTCManager.prefix + "&7Received a destroy the core location setter"));
-            SoundUtils.tryPlaySuccessfulSound(player);
+            SoundUtils.tryPlaySuccessSound(player);
         }
     }
 
@@ -62,7 +62,7 @@ public class DTCCommand extends CommandBase {
     @Permission("cranked.admin")
     public void startCommand(final CommandSender commandSender) {
         commandSender.sendMessage(CC.translate(DTCManager.prefix + "&7Successfully started a DTC event at: " + LocationUtils.locationToFancy(this.plugin.getDtcManager().startEvent())));
-        SoundUtils.tryPlaySuccessfulSound(commandSender);
+        SoundUtils.tryPlaySuccessSound(commandSender);
     }
 
     @SubCommand("end")
@@ -71,7 +71,7 @@ public class DTCCommand extends CommandBase {
     public void endCommand(final CommandSender commandSender) {
         this.plugin.getDtcManager().endEvent();
         commandSender.sendMessage(CC.translate(DTCManager.prefix + "&7Successfully ended the current DTC event"));
-        SoundUtils.tryPlaySuccessfulSound(commandSender);
+        SoundUtils.tryPlaySuccessSound(commandSender);
     }
 
 
