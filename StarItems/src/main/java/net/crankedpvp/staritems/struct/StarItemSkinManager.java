@@ -50,44 +50,22 @@ public class StarItemSkinManager {
     }
 
     public void loadEntityEquipListener(StarItemsPlugin plugin) {
-        this.entityEquipListener = new PacketAdapter(plugin, ListenerPriority.LOWEST, PacketType.Play.Server.ENTITY_EQUIPMENT) {
+        this.entityEquipListener = new PacketAdapter(plugin, ListenerPriority.LOW, PacketType.Play.Server.ENTITY_EQUIPMENT) {
             public void onPacketSending(PacketEvent event) {
-                ItemStack item = event.getPacket().getItemModifier().read(0);
+                PacketContainer packet = event.getPacket();
 
-                if (item == null) return;
-
-                ItemStack starItem = StarItemSkinManager.this.getStarItem(item);
+                ItemStack item = packet.getItemModifier().read(0);
+                ItemStack starItem = getStarItem(item);
 
                 if (starItem == null) return;
 
-                Player observingPlayer = event.getPlayer();
-                Integer entityId = null;
-
-                if (observingPlayer.getGameMode() == GameMode.CREATIVE) {
-                    entityId = event.getPacket().getIntegers().read(0);
-                    if (observingPlayer.getEntityId() == entityId) return;
-                }
-
-                if (entityId == null) {
-                    entityId = event.getPacket().getIntegers().read(0);
-                }
-
-                List<Entity> entitiesInWorld = observingPlayer.getWorld().getEntities();
-
-                if (entityId > entitiesInWorld.size()) return;
-
-                Entity entity = entitiesInWorld.get(entityId);
-
-                if (entity == null) return;
-                if (!(entity instanceof Player)) return;
-
-                event.getPacket().getItemModifier().write(0, starItem);
+                packet.getItemModifier().write(0, starItem);
             }
         };
     }
 
     public void loadWindowItemsListener(StarItemsPlugin plugin) {
-        this.windowItemsListener = new PacketAdapter(plugin, ListenerPriority.LOWEST, PacketType.Play.Server.WINDOW_ITEMS) {
+        this.windowItemsListener = new PacketAdapter(plugin, ListenerPriority.LOW, PacketType.Play.Server.WINDOW_ITEMS) {
             public void onPacketSending(PacketEvent event) {
 
                 Player observingPlayer = event.getPlayer();
@@ -109,7 +87,7 @@ public class StarItemSkinManager {
     }
 
     public void loadSetSlotListener(StarItemsPlugin plugin) {
-        this.setSlotListener = new PacketAdapter(plugin, ListenerPriority.LOWEST, PacketType.Play.Server.SET_SLOT) {
+        this.setSlotListener = new PacketAdapter(plugin, ListenerPriority.LOW, PacketType.Play.Server.SET_SLOT) {
             public void onPacketSending(PacketEvent event) {
                 Player observingPlayer = event.getPlayer();
                 PacketContainer packet = event.getPacket();
@@ -147,14 +125,14 @@ public class StarItemSkinManager {
         double durabilityLeft = maxDurability - durability;
         double percent = durabilityLeft / maxDurability * 100.0;
 
-        itemStack.setType(starItem.getMaterial());
-        itemStack.setDurability(starItem.getData());
-
         ItemMeta itemMeta = itemStack.getItemMeta();
 
         List<String> lore = itemMeta.hasLore() ? itemMeta.getLore() : Lists.newArrayList();
         lore.add(CC.Gray + "Durability: " + (int)durabilityLeft + " / " + (int)maxDurability + " (" + NumberUtils.formatMoney(percent) + "%)");
         itemMeta.setLore(lore);
+
+        itemStack.setType(starItem.getMaterial());
+        itemStack.setDurability(starItem.getData());
 
         itemStack.setItemMeta(itemMeta);
         return itemStack;

@@ -15,12 +15,13 @@ import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
+import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.minecraft.server.v1_8_R3.Container;
-import net.minecraft.server.v1_8_R3.Entity;
 import net.minecraft.server.v1_8_R3.EntityHuman;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
@@ -58,44 +59,22 @@ public class MaskSkinManager {
     }
     
     public void loadEntityEquipListener(CrankedMasks plugin) {
-        this.entityEquipListener = new PacketAdapter(plugin, ListenerPriority.LOW, PacketType.Play.Server.ENTITY_EQUIPMENT) {
+        this.entityEquipListener = new PacketAdapter(plugin, ListenerPriority.LOWEST, PacketType.Play.Server.ENTITY_EQUIPMENT) {
             public void onPacketSending(PacketEvent event) {
-                ItemStack item = event.getPacket().getItemModifier().read(0);
+                PacketContainer packet = event.getPacket();
 
-                if (item == null) return;
+                ItemStack item = packet.getItemModifier().read(0);
+                ItemStack mask = getMaskedItem(item);
 
-                ItemStack maskedItem = MaskSkinManager.this.getMaskedItem(item);
+                if (mask == null) return;
 
-                if (maskedItem == null) return;
-
-                Player observingPlayer = event.getPlayer();
-                Integer entityId = null;
-
-                if (observingPlayer.getGameMode() == GameMode.CREATIVE) {
-                    entityId = event.getPacket().getIntegers().read(0);
-                    if (observingPlayer.getEntityId() == entityId) return;
-                }
-
-                if (entityId == null) {
-                    entityId = event.getPacket().getIntegers().read(0);
-                }
-
-                List<org.bukkit.entity.Entity> entitiesInWorld = observingPlayer.getWorld().getEntities();
-
-                if (entityId > entitiesInWorld.size()) return;
-
-                Entity entity = (Entity) entitiesInWorld.get(entityId);
-
-                if (entity == null) return;
-                if (!(entity instanceof EntityHuman)) return;
-
-                event.getPacket().getItemModifier().write(0, maskedItem);
+                packet.getItemModifier().write(0, mask);
             }
         };
     }
     
     public void loadWindowItemsListener(CrankedMasks plugin) {
-        this.windowItemsListener = new PacketAdapter(plugin, ListenerPriority.LOW, PacketType.Play.Server.WINDOW_ITEMS) {
+        this.windowItemsListener = new PacketAdapter(plugin, ListenerPriority.LOWEST, PacketType.Play.Server.WINDOW_ITEMS) {
             public void onPacketSending(PacketEvent event) {
 
                 Player observingPlayer = event.getPlayer();
@@ -117,7 +96,7 @@ public class MaskSkinManager {
     }
 
     public void loadSetSlotListener(CrankedMasks plugin) {
-        this.setSlotListener = new PacketAdapter(plugin, ListenerPriority.LOW, PacketType.Play.Server.SET_SLOT) {
+        this.setSlotListener = new PacketAdapter(plugin, ListenerPriority.LOWEST, PacketType.Play.Server.SET_SLOT) {
             public void onPacketSending(PacketEvent event) {
                 Player observingPlayer = event.getPlayer();
                 PacketContainer packet = event.getPacket();

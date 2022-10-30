@@ -2,6 +2,7 @@ package net.crankedpvp.staritems;
 
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -30,8 +31,7 @@ public class StarItemsAPI {
     }
 
     public static boolean itemHasStarItemEquipped(ItemStack itemStack) {
-        if(itemStack == null) return false;
-        if(itemStack.getType() == Material.AIR) return false;
+        if(!ItemUtils.isHelmet(itemStack)) return false;
         NBTItem nbtItem = new NBTItem(itemStack);
         if(!nbtItem.hasNBTData()) return false;
         return nbtItem.hasKey("starItem");
