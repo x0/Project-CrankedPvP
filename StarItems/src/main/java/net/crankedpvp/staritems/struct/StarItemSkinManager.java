@@ -13,7 +13,6 @@ import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.StarItemsPlugin;
 import net.minecraft.server.v1_8_R3.Container;
-import net.minecraft.server.v1_8_R3.EntityHuman;
 import org.bukkit.GameMode;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Entity;
@@ -77,10 +76,10 @@ public class StarItemSkinManager {
 
                 if (entityId > entitiesInWorld.size()) return;
 
-                net.minecraft.server.v1_8_R3.Entity entity = (net.minecraft.server.v1_8_R3.Entity) entitiesInWorld.get(entityId);
+                Entity entity = entitiesInWorld.get(entityId);
 
                 if (entity == null) return;
-                if (!(entity instanceof EntityHuman)) return;
+                if (!(entity instanceof Player)) return;
 
                 event.getPacket().getItemModifier().write(0, starItem);
             }
@@ -139,10 +138,10 @@ public class StarItemSkinManager {
 
         if (starItem == null) return null;
 
-        return copyItemStackNewSkull(item.clone(), starItem);
+        return copyItemStackNewStarItem(item.clone(), starItem);
     }
 
-    public static ItemStack copyItemStackNewSkull(ItemStack itemStack, StarItem starItem) {
+    public static ItemStack copyItemStackNewStarItem(ItemStack itemStack, StarItem starItem) {
         double durability = itemStack.getDurability();
         double maxDurability = itemStack.getType().getMaxDurability();
         double durabilityLeft = maxDurability - durability;
