@@ -28,9 +28,5 @@
             <scope>system</scope>
             <systemPath>${project.basedir}/../.lib/WineSpigot-V1.4.4.3.jar</systemPath>
         </dependency>
-        <dependency>
-            <groupId>com.comphenix.protocol</groupId>
-            <artifactId>ProtocolLib</artifactId>
-        </dependency>
     </dependencies>
 </project>

@@ -15,6 +15,7 @@ import net.crankedpvp.crankedcore.data.CrankedUserManager;
 import net.crankedpvp.crankedcore.language.LanguageHandler;
 import net.crankedpvp.crankedcore.listeners.*;
 import net.crankedpvp.crankedcore.managers.CommandBlockerManager;
+import net.crankedpvp.crankedcore.managers.HelmetSkinManager;
 import net.crankedpvp.crankedcore.managers.StaffChatManager;
 import net.crankedpvp.crankedcore.struct.kits.KitManager;
 import net.crankedpvp.crankedcore.tasks.AutoBroadcastTask;
@@ -38,6 +39,7 @@ public class CrankedCore extends JavaPlugin {
     private ProtocolManager protocolManager;
     private ConfigManager configManager;
     private KitManager kitManager;
+    private HelmetSkinManager helmetSkinManager;
 
     @Getter
     private static CrankedCore instance;
@@ -64,12 +66,15 @@ public class CrankedCore extends JavaPlugin {
         this.autoBroadcastTask.runTaskTimerAsynchronously(this, 20, 90*20);
         this.protocolFix();
 
+        this.helmetSkinManager = new HelmetSkinManager();
+        this.helmetSkinManager.load(this);
     }
 
     public void onDisable() {
         this.kitManager.saveAll();
         crankedUserManager.saveAll();
         this.commandBlockerManager.saveCommands(this);
+        this.helmetSkinManager.unload();
         instance = null;
     }
 

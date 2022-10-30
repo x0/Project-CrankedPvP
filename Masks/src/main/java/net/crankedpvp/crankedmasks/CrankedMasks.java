@@ -8,7 +8,6 @@ import net.crankedpvp.crankedmasks.commands.MasksCommand;
 import net.crankedpvp.crankedmasks.language.LanguageHandler;
 import net.crankedpvp.crankedmasks.listeners.MaskListener;
 import net.crankedpvp.crankedmasks.struct.Mask;
-import net.crankedpvp.crankedmasks.struct.MaskSkinManager;
 import net.crankedpvp.crankedmasks.struct.MasksRegister;
 import net.crankedpvp.crankedmasks.struct.config.MaskConfigManager;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
@@ -24,7 +23,6 @@ public class CrankedMasks extends JavaPlugin {
     private MasksRegister masksRegister;
     private LanguageHandler languageHandler;
     private CommandManager commandManager;
-    private MaskSkinManager maskSkinManager;
     private MaskConfigManager maskConfigManager;
 
     @Override
@@ -33,9 +31,6 @@ public class CrankedMasks extends JavaPlugin {
 
         this.languageHandler = new LanguageHandler(this);
         this.languageHandler.load();
-
-        this.maskSkinManager = new MaskSkinManager();
-        this.maskSkinManager.load(this);
 
         this.masksRegister = new MasksRegister();
         this.masksRegister.initialize();
@@ -67,7 +62,6 @@ public class CrankedMasks extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        this.maskSkinManager.unload();
         instance = null;
     }
 }

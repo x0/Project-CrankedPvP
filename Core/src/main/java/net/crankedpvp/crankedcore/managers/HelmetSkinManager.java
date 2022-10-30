@@ -1,5 +1,4 @@
-package net.crankedpvp.crankedmasks.struct;
-
+package net.crankedpvp.crankedcore.managers;
 
 import com.comphenix.protocol.PacketType;
 import com.comphenix.protocol.ProtocolLibrary;
@@ -11,19 +10,20 @@ import com.comphenix.protocol.events.PacketEvent;
 import com.google.common.collect.Lists;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
-import net.crankedpvp.crankedmasks.CrankedMasks;
+import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
+import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
-import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import net.crankedpvp.staritems.StarItemsAPI;
+import net.crankedpvp.staritems.struct.StarItem;
 import net.minecraft.server.v1_8_R3.Container;
-import net.minecraft.server.v1_8_R3.EntityHuman;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
 
 import java.lang.reflect.Field;
@@ -31,13 +31,14 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-public class MaskSkinManager {
+public class HelmetSkinManager {
+
 
     private PacketAdapter entityEquipListener;
     private PacketAdapter windowItemsListener;
     private PacketAdapter setSlotListener;
 
-    public void load(CrankedMasks plugin) {
+    public void load(CrankedCore plugin) {
         this.loadEntityEquipListener(plugin);
         this.loadSetSlotListener(plugin);
         this.loadWindowItemsListener(plugin);
@@ -48,7 +49,7 @@ public class MaskSkinManager {
         protocolManager.addPacketListener(this.windowItemsListener);
         protocolManager.addPacketListener(this.setSlotListener);
     }
-    
+
     public void unload() {
         if (this.windowItemsListener != null)
             ProtocolLibrary.getProtocolManager().removePacketListener(this.windowItemsListener);
@@ -57,24 +58,24 @@ public class MaskSkinManager {
         if (this.setSlotListener != null)
             ProtocolLibrary.getProtocolManager().removePacketListener(this.setSlotListener);
     }
-    
-    public void loadEntityEquipListener(CrankedMasks plugin) {
-        this.entityEquipListener = new PacketAdapter(plugin, ListenerPriority.LOWEST, PacketType.Play.Server.ENTITY_EQUIPMENT) {
+
+    public void loadEntityEquipListener(CrankedCore plugin) {
+        this.entityEquipListener = new PacketAdapter(plugin, ListenerPriority.LOW, PacketType.Play.Server.ENTITY_EQUIPMENT) {
             public void onPacketSending(PacketEvent event) {
                 PacketContainer packet = event.getPacket();
 
                 ItemStack item = packet.getItemModifier().read(0);
-                ItemStack mask = getMaskedItem(item);
+                ItemStack helmet = getItem(item);
 
-                if (mask == null) return;
+                if (helmet == null) return;
 
-                packet.getItemModifier().write(0, mask);
+                packet.getItemModifier().write(0, helmet);
             }
         };
     }
-    
-    public void loadWindowItemsListener(CrankedMasks plugin) {
-        this.windowItemsListener = new PacketAdapter(plugin, ListenerPriority.LOWEST, PacketType.Play.Server.WINDOW_ITEMS) {
+
+    public void loadWindowItemsListener(CrankedCore plugin) {
+        this.windowItemsListener = new PacketAdapter(plugin, ListenerPriority.LOW, PacketType.Play.Server.WINDOW_ITEMS) {
             public void onPacketSending(PacketEvent event) {
 
                 Player observingPlayer = event.getPlayer();
@@ -84,19 +85,19 @@ public class MaskSkinManager {
                     return;
                 }
 
-                ItemStack masked;
+                ItemStack star;
                 ItemStack[] items = event.getPacket().getItemArrayModifier().read(0);
 
-                if (items != null && items.length >= 4 && !observingPlayer.getGameMode().equals(GameMode.CREATIVE) && (masked = MaskSkinManager.this.getMaskedItem(items[5])) != null) {
-                    items[5] = masked;
+                if (items != null && items.length >= 4 && !observingPlayer.getGameMode().equals(GameMode.CREATIVE) && (star = HelmetSkinManager.this.getItem(items[5])) != null) {
+                    items[5] = star;
                     event.getPacket().getItemArrayModifier().write(0, items);
                 }
             }
         };
     }
 
-    public void loadSetSlotListener(CrankedMasks plugin) {
-        this.setSlotListener = new PacketAdapter(plugin, ListenerPriority.LOWEST, PacketType.Play.Server.SET_SLOT) {
+    public void loadSetSlotListener(CrankedCore plugin) {
+        this.setSlotListener = new PacketAdapter(plugin, ListenerPriority.LOW, PacketType.Play.Server.SET_SLOT) {
             public void onPacketSending(PacketEvent event) {
                 Player observingPlayer = event.getPlayer();
                 PacketContainer packet = event.getPacket();
@@ -108,24 +109,35 @@ public class MaskSkinManager {
                     return;
                 }
 
-                ItemStack maskItem;
+                ItemStack starItem;
                 ItemStack helmet = packet.getItemModifier().read(0);
 
-                if (slot2 == 5 && (maskItem = MaskSkinManager.this.getMaskedItem(helmet)) != null) {
-                    packet.getItemModifier().write(0, maskItem);
+                if (slot2 == 5 && (starItem = HelmetSkinManager.this.getItem(helmet)) != null) {
+                    packet.getItemModifier().write(0, starItem);
                 }
             }
         };
     }
 
-    public ItemStack getMaskedItem(ItemStack item) {
-        if (!CrankedMasksAPI.itemHasMaskEquipped(item)) return null;
+    public ItemStack getItem(ItemStack item) {
+        if (StarItemsAPI.itemHasStarItemEquipped(item)) {
+            StarItem starItem = StarItemsAPI.getEquippedStarItem(item);
 
-        List<Mask> masks = CrankedMasksAPI.getMasksOnItem(item);
+            if (starItem == null) return null;
 
-        if (masks == null) return null;
+            return copyItemStackNewStarItem(item.clone(), starItem);
+        }
 
-        return copyItemStackNewSkull(item.clone(), masks);
+        if (CrankedMasksAPI.itemHasMaskEquipped(item)) {
+            List<Mask> masks = CrankedMasksAPI.getMasksOnItem(item);
+
+            if (masks == null) return null;
+
+            return copyItemStackNewSkull(item.clone(), masks);
+
+        }
+
+        return null;
     }
 
     public static ItemStack copyItemStackNewSkull(ItemStack itemStack, List<Mask> masks) {
@@ -165,6 +177,26 @@ public class MaskSkinManager {
         skullMeta.setLore(lore);
 
         itemStack.setItemMeta(skullMeta);
+        return itemStack;
+    }
+
+
+    public static ItemStack copyItemStackNewStarItem(ItemStack itemStack, StarItem starItem) {
+        double durability = itemStack.getDurability();
+        double maxDurability = itemStack.getType().getMaxDurability();
+        double durabilityLeft = maxDurability - durability;
+        double percent = durabilityLeft / maxDurability * 100.0;
+
+        ItemMeta itemMeta = itemStack.getItemMeta();
+
+        List<String> lore = itemMeta.hasLore() ? itemMeta.getLore() : Lists.newArrayList();
+        lore.add(CC.Gray + "Durability: " + (int)durabilityLeft + " / " + (int)maxDurability + " (" + NumberUtils.formatMoney(percent) + "%)");
+        itemMeta.setLore(lore);
+
+        itemStack.setType(starItem.getMaterial());
+        itemStack.setDurability(starItem.getData());
+
+        itemStack.setItemMeta(itemMeta);
         return itemStack;
     }
 }

@@ -184,11 +184,6 @@
             </dependency>
             <dependency>
                 <groupId>net.crankedpvp</groupId>
-                <artifactId>Pets</artifactId>
-                <version>1.0</version>
-            </dependency>
-            <dependency>
-                <groupId>net.crankedpvp</groupId>
                 <artifactId>Keys</artifactId>
                 <version>1.0</version>
             </dependency>
