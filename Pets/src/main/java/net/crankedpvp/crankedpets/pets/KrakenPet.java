@@ -74,6 +74,7 @@ public class KrakenPet extends Pet {
         if(event.getDamager() == null) return;
         if(event.getEntity() == null) return;
 
+        if (!(event.getDamager() instanceof Player)) return;
         Player damager = (Player) event.getDamager();
         if(CrankedPets.getInstance().getPassivePetManager().getPassivePets(damager).contains(this)) {
             if(damager.getLocation().getBlock().isLiquid()) {
