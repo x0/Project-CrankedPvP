@@ -41,7 +41,7 @@ public class PicloramMadness extends StarItem {
 
     @Override
     public List<String> getAbilities() {
-        return Arrays.asList("Immunity to cactus", "+5% Outgoing Damage");
+        return Arrays.asList("Immunity to cactus enchant", "+5% Outgoing Damage");
     }
 
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
