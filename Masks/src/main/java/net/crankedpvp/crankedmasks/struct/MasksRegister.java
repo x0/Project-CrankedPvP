@@ -3,7 +3,6 @@ package net.crankedpvp.crankedmasks.struct;
 import lombok.Getter;
 import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.masks.*;
-import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
 
 import javax.annotation.Nullable;
@@ -29,7 +28,8 @@ public class MasksRegister {
                 new ReindeerMask(),
                 new TinkerMask(),
                 new VampireMask(),
-                new ZeusMask()
+                new ZeusMask(),
+                new DavyJonesMask()
         );
     }
 

@@ -80,7 +80,7 @@ public class CrankedMasksAPI {
         item = nbt.getItem();
         List<String> lore = item.getItemMeta().getLore();
         if(lore != null) {
-            lore.removeIf(string -> string.startsWith(CC.translate("&7ATTACHED:")));
+            lore.removeIf(string -> string.startsWith(CC.translate("&7&lATTACHED:")));
             item = new ItemBuilder(item).setLore(lore).build();
         }
 
