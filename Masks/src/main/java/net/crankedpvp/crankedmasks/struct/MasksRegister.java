@@ -29,7 +29,8 @@ public class MasksRegister {
                 new TinkerMask(),
                 new VampireMask(),
                 new ZeusMask(),
-                new DavyJonesMask()
+                new MonopolyMask(),
+                new BossMask()
         );
     }
 
