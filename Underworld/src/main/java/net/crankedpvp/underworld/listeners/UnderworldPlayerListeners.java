@@ -30,6 +30,8 @@ public class UnderworldPlayerListeners implements Listener {
     public void onPlayerDeathUpdateUnderworldBanTime(PlayerDeathEvent event) {
         if (!event.getEntity().getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) return;
 
+        event.getDrops().clear();
+
         if (event.getEntity().hasPermission("cranked.admin")) {
             event.getEntity().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You were &c&lNOT&r&7 banned from the underworld because you have the \"cranked.admin\" permission."));
             return;
