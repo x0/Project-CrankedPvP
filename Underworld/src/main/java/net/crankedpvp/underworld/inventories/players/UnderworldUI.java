@@ -3,9 +3,13 @@ package net.crankedpvp.underworld.inventories.players;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.GuiUtil;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
+import net.crankedpvp.underworld.tasks.UnderworldWarpTask;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -91,7 +95,13 @@ public class UnderworldUI {
                 "",
                 "&7Click &nhere&r &7to warp to the &4underworld"
         );
-        return new GuiItem(itemBuilder.colorize().build(), event -> Bukkit.dispatchCommand(event.getWhoClicked(), "warp underworld"));
+        return new GuiItem(itemBuilder.colorize().build(), event -> {
+            if (!(event.getWhoClicked() instanceof Player)) return;
+
+            UnderworldPlayer underworldPlayer = UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate((Player) event.getWhoClicked());
+            underworldPlayer.warpToTheUnderworld();
+            event.getWhoClicked().closeInventory();
+        });
     }
 
 }

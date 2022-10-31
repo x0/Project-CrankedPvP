@@ -3,10 +3,15 @@ package net.crankedpvp.underworld.struct.player;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
+import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
+import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
+import net.crankedpvp.underworld.tasks.UnderworldWarpTask;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -18,7 +23,7 @@ import java.util.UUID;
 @Setter
 public class UnderworldPlayer implements NewKeyToSave<UUID> {
 
-    private static final long BAN_LENGTH_IN_MS = 900000;
+    public static final long BAN_LENGTH_IN_MS = 900000;
 
     @Getter(AccessLevel.PRIVATE)
     @Setter(AccessLevel.PRIVATE)
@@ -41,7 +46,28 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
         this.exp = exp;
         this.waveSpawnerTier = waveSpawnerTier;
         this.mobsKilled = mobsKilled;
-        this.banTime = 0;
+
+        this.resetBanTime();
+    }
+
+    public void warpToTheUnderworld() {
+        if (CooldownUtils.isCooldownActive(this.getPlayer(), UnderworldWarpCooldown.COOLDOWN_NAME)) {
+            this.getPlayer().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You already have an active teleportation request."));
+            return;
+        }
+
+        if (this.isBannedFromUnderworld()) {
+            this.getPlayer().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You are &cbanned&7 from the Underworld for another &c" + this.getFormatedBanTimeLeft() + "&7."));
+            return;
+        }
+
+        if (this.getPlayer().hasPermission("underworld.admin")) {
+            this.getPlayer().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You were warped instantly because you have the \"cranked.admin\" permission."));
+            this.getPlayer().teleport(UnderworldPlugin.UNDERWORLD_SPAWN_LOCATION);
+            return;
+        }
+
+        new UnderworldWarpTask(this.getPlayer()).runTaskTimer(UnderworldPlugin.getInstance(), 0L, 20L);
     }
 
     public Player getPlayer() {
@@ -50,6 +76,18 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
 
     public boolean isBannedFromUnderworld() {
         return this.banTime + BAN_LENGTH_IN_MS > System.currentTimeMillis();
+    }
+
+    private long getBanTimeLeftInMs() {
+        return this.banTime + BAN_LENGTH_IN_MS - System.currentTimeMillis();
+    }
+
+    public void resetBanTime() {
+        this.banTime = 0;
+    }
+
+    public String getFormatedBanTimeLeft() {
+        return TimeUtils.formatSeconds(this.getBanTimeLeftInMs() / 1000);
     }
 
     public void updateBanTime() {
