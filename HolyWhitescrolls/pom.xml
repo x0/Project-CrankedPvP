@@ -25,5 +25,9 @@
             <groupId>net.crankedpvp</groupId>
             <artifactId>StarItems</artifactId>
         </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Masks</artifactId>
+        </dependency>
     </dependencies>
 </project>

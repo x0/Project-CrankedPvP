@@ -1,5 +1,7 @@
 package net.crankedpvp.holywhitescrolls.listeners;
 
+import net.crankedpvp.crankedmasks.CrankedMasks;
+import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.holywhitescrolls.HolyWhitescrollAPI;
 import net.crankedpvp.holywhitescrolls.HolyWhitescrollsPlugin;
@@ -24,12 +26,16 @@ public class PlayerDeathListener implements Listener {
         this.plugin = plugin;
     }
 
+    private List<ItemStack> negatedItems = new ArrayList<>();
+
     @EventHandler
     public void playerDeathListener(PlayerDeathEvent event) {
         if(event.getEntity() == null) return;
 
         final Player victim = event.getEntity();
         final Player attacker = event.getEntity().getKiller();
+
+        this.negatedItems.clear();
 
         List<ItemStack> holiedItems = new ArrayList<>(event.getDrops())
                 .stream()
@@ -39,31 +45,42 @@ public class PlayerDeathListener implements Listener {
         event.getDrops().removeAll(holiedItems);
         List<ItemStack> finalHoliedItems = holiedItems.stream().map(HolyWhitescrollAPI::removeHolyWhitescrollFromItem).collect(Collectors.toList());
 
-        List<ItemStack> negatedItems = new ArrayList<>();
         if(StarItemsAPI.playerHasStarItemInCache(attacker)) {
             if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("galacticvisor"))) {
                 for(ItemStack itemStack : finalHoliedItems) {
                     if(Math.random() < 0.25) continue; //75% chance to negate
-                    negatedItems.add(itemStack);
-                    attacker.sendMessage(CC.translate("&c&l+ Holy Negation &d&l[&5&lGalactic Visor&d&l] &8➥ " + itemStack.getItemMeta().getDisplayName()));
+                    tryAddNegatedItem(attacker, itemStack, "&d&l[&5&lGalactic Visor&d&l]");
                 }
             }
             if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("gloopgetaway"))) {
                 for(ItemStack itemStack : finalHoliedItems) {
                     if(Math.random() < 0.9) continue; //10% chance to negate
-                    negatedItems.add(itemStack);
-                    attacker.sendMessage(CC.translate("&c&l+ Holy Negation &2&l[&a&lGloop Getaway&2&l] &8➥ " + itemStack.getItemMeta().getDisplayName()));
+                    tryAddNegatedItem(attacker, itemStack, "&2&l[&a&lGloop Getaway&2&l]");
                 }
             }
         }
 
-        finalHoliedItems.removeAll(negatedItems);
-        event.getDrops().addAll(negatedItems);
+        if(CrankedMasksAPI.hasMaskEquipped(attacker, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("davyjones"))) {
+            for(ItemStack itemStack : finalHoliedItems) {
+                if(Math.random() < 0.33) continue; //10% chance to negate
+                tryAddNegatedItem(attacker, itemStack, "&d&l[&5&lDavy Jones Mask&d&l]");
+            }
+        }
+
+        finalHoliedItems.removeAll(this.negatedItems);
+        event.getDrops().addAll(this.negatedItems);
 
         Bukkit.getScheduler().runTaskLater(plugin, () -> finalHoliedItems.forEach(itemStack -> {
             victim.getInventory().addItem(itemStack);
             victim.sendMessage(CC.translate("&a&l+ &6&l*HOLY* PROTECTION &8➥ " + itemStack.getItemMeta().getDisplayName()));
         }), 1L);
     }
+
+    private void tryAddNegatedItem(Player player, ItemStack itemStack, String reason) {
+        if(this.negatedItems.contains(itemStack)) return;
+        this.negatedItems.add(itemStack);
+        player.sendMessage(CC.translate("&c&l+ *HOLY* NEGATION " + reason + " &8➥ " + itemStack.getItemMeta().getDisplayName()));
+    }
+
 
 }
