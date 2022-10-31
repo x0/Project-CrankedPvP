@@ -126,6 +126,8 @@ public class BossListeners implements Listener {
         if (!this.bossManager.isBoss(event.getEntity())) return;
         if (!(event.getDamager() instanceof Player)) return;
 
+        if (event.isCancelled()) return;
+
         Player player = ((Player) event.getDamager());
         LivingEntity entity = (LivingEntity) event.getEntity();
         Boss boss = this.bossManager.getBoss(entity);

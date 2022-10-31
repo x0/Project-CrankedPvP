@@ -70,7 +70,7 @@ public class UnderworldMobListener implements Listener {
             event.setCancelled(true);
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOW)
     public void onUnderworldMobTargetPlayerWithLowerTier(EntityTargetLivingEntityEvent event) {
         if (!BossPlugin.getInstance().getBossManager().isBoss(event.getEntity())) return;
 
@@ -87,7 +87,7 @@ public class UnderworldMobListener implements Listener {
         event.setCancelled(true);
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOW)
     public void onUnderworldMobDamagedByPlayerWithLowerTier(EntityDamageByEntityEvent event) {
         if (!BossPlugin.getInstance().getBossManager().isBoss(event.getEntity())) return;
 
