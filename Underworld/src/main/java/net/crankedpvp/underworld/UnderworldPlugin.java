@@ -32,6 +32,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 public class UnderworldPlugin extends JavaPlugin {
 
     public final static String UNDERWORLD_WORLD_NAME = "world_underworld";
+    public static Location UNDERWORLD_SPAWN_LOCATION;
 
     @Getter
     private static UnderworldPlugin instance;
@@ -46,6 +47,7 @@ public class UnderworldPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         instance = this;
+        UNDERWORLD_SPAWN_LOCATION = new Location(Bukkit.getWorld(UNDERWORLD_WORLD_NAME), -169.5, 103.1, -110.5, (float) 130.0, (float) 0.5);
 
         BossRegister.getInstance().registerAll(new Wraith(), new Demon(), new GrimReaper(), new HellHound(), new Imp(), new Devil());
 

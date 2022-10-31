@@ -10,11 +10,13 @@ import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -78,7 +80,10 @@ public class Imp extends UnderworldBoss {
 
     @Override
     public List<PotionEffect> getEffects() {
-        return Collections.singletonList(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1, true, false));
+        return Arrays.asList(
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 2, true, false),
+                new PotionEffect(PotionEffectType.INCREASE_DAMAGE, Integer.MAX_VALUE, 10, true, false)
+        );
     }
 
     @Override
@@ -119,21 +124,23 @@ public class Imp extends UnderworldBoss {
     @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(20)
+                .outgoingDamageIncrease(200)
                 .build();
     }
 
     @Override
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(20)
+                .outgoingDamageIncrease(200)
+                .potionEffects(Collections.singletonList(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 3, true, false)))
                 .build();
     }
 
     @Override
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(20)
+                .outgoingDamageIncrease(200)
+                .potionEffects(Collections.singletonList(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 4, true, false)))
                 .build();
     }
 

@@ -30,8 +30,15 @@ public class AdminUnderworldLevelsCommand extends CommandBase {
     }
 
     @Default
+    @Permission("cranked.admin")
     public void onCommand(CommandSender sender) {
 
+    }
+
+    @SubCommand("resetban")
+    @Permission("cranked.admin")
+    public void resetBanCommand(CommandSender sender, Player player) {
+        this.underworldPlayerManager.getOrCreate(player).resetBanTime();
     }
 
     @SubCommand("additem")

@@ -12,6 +12,11 @@ public class CooldownUtils {
         cachedPlayer.registerCache(cache);
     }
 
+    public static void removeCooldown(Player player, String cacheName) {
+        CachedPlayer cachedPlayer = CrankedUtils.getInstance().getCacheManager().getCachedPlayer(player);
+        cachedPlayer.removeCache(cacheName);
+    }
+
     public static String getFormattedCooldown(Player player, String cache) {
         CachedPlayer cachedPlayer = CrankedUtils.getInstance().getCacheManager().getCachedPlayer(player);
         return ((CurrentCooldown)cachedPlayer.getCache(cache)).getFormattedTime();

@@ -1,18 +1,45 @@
 package net.crankedpvp.underworld.tasks;
 
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.struct.player.UnderworldWarpCooldown;
+import org.bukkit.Location;
+import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
 public class UnderworldWarpTask extends BukkitRunnable {
 
+    private final Player player;
     private int teleportWarmupTime;
+    private final Location location;
 
-    public UnderworldWarpTask() {
+    public UnderworldWarpTask(Player player) {
+        this.player = player;
         this.teleportWarmupTime = 5;
+        this.location = player.getLocation();
+
+        this.player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7Warping you in &c5s&7, do not move..."));
+        CooldownUtils.registerCooldown(this.player, new UnderworldWarpCooldown());
     }
 
     @Override
     public void run() {
+        if (this.location.distance(this.player.getLocation()) > 0.5) {
+            this.player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7Pending teleportation request &ccancelled&7."));
+            CooldownUtils.removeCooldown(this.player, UnderworldWarpCooldown.COOLDOWN_NAME);
+            this.cancel();
+            return;
+        }
 
+        if (this.teleportWarmupTime <= 0) {
+            this.player.teleport(UnderworldPlugin.UNDERWORLD_SPAWN_LOCATION);
+            this.player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7Warping you to the &cUnderworld&7."));
+            this.cancel();
+            return;
+        }
+
+        this.decrementTime();
     }
 
     private void decrementTime() {
