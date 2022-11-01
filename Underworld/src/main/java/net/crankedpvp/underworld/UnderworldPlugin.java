@@ -7,6 +7,8 @@ import net.crankedpvp.bosses.struct.BossRegister;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.gson.Gson;
+import net.crankedpvp.storageutils.utils.ItemStackDeserializer;
+import net.crankedpvp.storageutils.utils.ItemStackSerializer;
 import net.crankedpvp.storageutils.utils.LocationDeserializer;
 import net.crankedpvp.storageutils.utils.LocationSerializer;
 import net.crankedpvp.underworld.commands.AdminUnderworldLevelsCommand;
@@ -19,13 +21,13 @@ import net.crankedpvp.underworld.listeners.WaveSpawnerListeners;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
 import net.crankedpvp.underworld.struct.mobs.bosses.*;
+import net.crankedpvp.underworld.struct.typeadapters.*;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerManager;
-import net.crankedpvp.underworld.struct.typeadapters.BossDeserializer;
-import net.crankedpvp.underworld.struct.typeadapters.BossSerializer;
 import net.crankedpvp.underworld.tasks.UnderworldPlayersSaveTask;
 import net.crankedpvp.underworld.tasks.WaveSpawnerHologramUpdateTask;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
 @Getter
@@ -54,10 +56,14 @@ public class UnderworldPlugin extends JavaPlugin {
         this.gson = StorageUtils.getInstance()
                 .getGson()
                 .newBuilder()
+                .registerTypeAdapter(ItemStack.class, new ItemStackDeserializer()).setLenient()
+                .registerTypeAdapter(ItemStack.class, new ItemStackSerializer()).setLenient()
                 .registerTypeAdapter(Boss.class, new BossSerializer()).setLenient()
                 .registerTypeAdapter(Boss.class, new BossDeserializer()).setLenient()
                 .registerTypeAdapter(Location.class, new LocationSerializer()).setLenient()
                 .registerTypeAdapter(Location.class, new LocationDeserializer()).setLenient()
+                .registerTypeAdapter(Location.class, new EnchantedItemBuilderSerializer()).setLenient()
+                .registerTypeAdapter(Location.class, new UnderworldPlayerGearSerializer()).setLenient()
                 .create();
 
 

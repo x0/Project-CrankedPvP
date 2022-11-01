@@ -3,13 +3,17 @@ package net.crankedpvp.underworld.struct.player;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
+import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
+import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
+import net.crankedpvp.storageutils.gson.annotations.JsonAdapter;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
+import net.crankedpvp.underworld.struct.typeadapters.UnderworldPlayerGearSerializer;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import net.crankedpvp.underworld.tasks.UnderworldWarpTask;
 import org.bukkit.Bukkit;
@@ -33,14 +37,18 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     private WaveSpawnerTier waveSpawnerTier;
     private int mobsKilled;
 
+    @JsonAdapter(UnderworldPlayerGearSerializer.class)
+    private UnderworldPlayerGear gear;
+
     @Getter(AccessLevel.PRIVATE)
     @Setter(AccessLevel.PRIVATE)
     private long banTime;
 
     private Set<Integer> notClaimedRewards;
 
-    public UnderworldPlayer(UUID uuid, int level, double exp, WaveSpawnerTier waveSpawnerTier, int mobsKilled) {
+    public UnderworldPlayer(UUID uuid, int level, double exp, WaveSpawnerTier waveSpawnerTier, int mobsKilled, UnderworldPlayerGear gear) {
         this.notClaimedRewards = new HashSet<>();
+        this.gear = gear;
         this.uuid = uuid;
         this.level = level;
         this.exp = exp;
@@ -64,6 +72,11 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
         if (this.getPlayer().hasPermission("underworld.admin")) {
             this.getPlayer().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You were warped instantly because you have the \"cranked.admin\" permission."));
             this.getPlayer().teleport(UnderworldPlugin.UNDERWORLD_SPAWN_LOCATION);
+
+            UnderworldPlayer underworldPlayer = UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate(this.getPlayer());
+
+            underworldPlayer.getGear().getBoots().addEnchantment(EnchantRegister.getInstance().getEnchantmentFromID("gears"), 2);
+            underworldPlayer.giveArmor();
             return;
         }
 
@@ -116,6 +129,18 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
         }
     }
 
+    public void giveArmor() {
+        this.getPlayer().getInventory().setArmorContents(
+                new ItemStack[] {
+                        this.getGear().getBoots().build(),
+                        this.getGear().getLeggings().build(),
+                        this.getGear().getChestplate().build(),
+                        this.getGear().getHelmet().build(),
+                }
+        );
+        CrankedEnchantsAPI.reprocEnchants(this.getPlayer());
+    }
+
     public void incrementLevel() {
         this.level++;
     }
@@ -136,5 +161,9 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     @Override
     public void setKey(UUID uuid) {
         this.uuid = uuid;
+    }
+
+    private void initArmor() {
+
     }
 }

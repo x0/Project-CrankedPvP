@@ -18,8 +18,8 @@ import java.util.stream.Collectors;
 
 public class EnchantedItemBuilder {
 
-    private final NBTItem nbtItem;
-    private final NBTCompound enchantsCompound;
+    private transient final NBTItem nbtItem;
+    private transient final NBTCompound enchantsCompound;
 
     public EnchantedItemBuilder(ItemStack itemStack) {
         this(new NBTItem(itemStack));
@@ -147,8 +147,9 @@ public class EnchantedItemBuilder {
         return this;
     }
 
-    public void addEnchantments(Map<Enchantment, Integer> enchantments) {
+    public EnchantedItemBuilder addEnchantments(Map<Enchantment, Integer> enchantments) {
         enchantments.forEach((this::addEnchantment));
+        return this;
     }
 
     public Enchantment selectRandomEnchantment() {

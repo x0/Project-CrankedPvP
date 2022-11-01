@@ -5,6 +5,7 @@ import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
+import net.crankedpvp.underworld.struct.player.UnderworldPlayerGear;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.event.EventHandler;
@@ -23,7 +24,7 @@ public class UnderworldPlayerListeners implements Listener {
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         if (this.underworldPlayerManager.getCacheKeys().contains(event.getPlayer().getUniqueId())) return;
-        this.underworldPlayerManager.addToCache(new UnderworldPlayer(event.getPlayer().getUniqueId(), 0, 0, WaveSpawnerTier.TIER_I, 0));
+        this.underworldPlayerManager.addToCache(new UnderworldPlayer(event.getPlayer().getUniqueId(), 0, 0, WaveSpawnerTier.TIER_I, 0, new UnderworldPlayerGear()));
     }
 
     @EventHandler
