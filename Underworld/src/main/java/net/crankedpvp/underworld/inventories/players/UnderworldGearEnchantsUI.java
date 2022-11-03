@@ -36,7 +36,7 @@ public class UnderworldGearEnchantsUI {
         this.player = underworldPlayer.getPlayer();
         this.gearType = gearType;
         this.enchantsAndLevels = enchantsAndLevels;
-        this.underworldGearInventory = GuiUtil.setupGui("Cranked Underworld Gear Enchants", false);
+        this.underworldGearInventory = GuiUtil.setupGui("Underworld " + gearType.getFormatedName() + " Enchants", false);
         this.underworldGearInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
         this.underworldGearManager = UnderworldPlugin.getInstance().getUnderworldGearManager();
@@ -63,8 +63,8 @@ public class UnderworldGearEnchantsUI {
 
 
         return new ItemBuilder(Material.ENCHANTED_BOOK, enchantment.getTier().getColor() + enchantment.getName() + " &8(&7Level: " + enchantment.getTier().getColor() + level + "&8)",
-                "&7Each enchantment will give you a unique buff,",
-                "&7you can upgrade them to help you kill mobs in the underworld.",
+                "&7Enchantments &eempower &7your armor throughout the &cunderworld&7,",
+                "&7upgrade them to help you advance and kill mobs in the underworld.",
                 "",
                 priceLine,
                 "",

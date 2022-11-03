@@ -8,7 +8,6 @@ import net.crankedpvp.crankedutils.utils.GuiUtil;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
-import net.crankedpvp.underworld.struct.player.UnderworldPlayerGear;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -23,7 +22,7 @@ public class UnderworldGearUI {
     public UnderworldGearUI(Player player) {
         this.player = player;
         this.underworldPlayer = UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate(player);
-        this.underworldGearInventory = GuiUtil.setupGui("Cranked Underworld Gear", false);
+        this.underworldGearInventory = GuiUtil.setupGui("Underworld Gear", false);
         this.underworldGearInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
         this.underworldGearInventory.setItem(3, 3, this.createBook(GearType.HELMET));
@@ -35,10 +34,9 @@ public class UnderworldGearUI {
     }
 
     public GuiItem createBook(GearType gearType) {
-       return new GuiItem(new ItemBuilder(Material.BOOK,  "&4&l" + gearType.getFormatedName() + " Upgrade",
-                "&7...",
-                "&7...",
-                "&7...",
+       return new GuiItem(new ItemBuilder(Material.BOOK,  "&4&l" + gearType.getFormatedName() + " Enchants",
+                "&7View all of the underworld enchantments that",
+                "&7allow you to conquer the land of &chell&7.",
                 "",
                 "&7Click &nhere&r &7to upgrade your " + gearType.getFormatedName() + " enchantments."
         ).colorize().build(),

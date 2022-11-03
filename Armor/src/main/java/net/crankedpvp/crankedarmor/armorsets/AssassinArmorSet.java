@@ -1,9 +1,9 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import de.tr7zw.nbtapi.NBTItem;
-import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -12,18 +12,21 @@ import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.PotionEffectAddEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
+
+    @ConfigValue
+    private double damagePercentIncreaseToPlayersBehind = 15;
+
+    @ConfigValue
+    private double damagePercentIncreaseToPlayers = 20;
 
     @Override
     public String getName() {
@@ -71,23 +74,13 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
         PotionEffectUtils.removePotionEffect(player, "AssassinSet");
     }
 
-    @EventHandler
-    public void onPotionEffectInRogueSet(PotionEffectAddEvent event) {
-        if (!(event.getEntity() instanceof Player)) return;
-        Player player = ((Player) event.getEntity());
-        if (CrankedArmorAPI.getCurrentArmorSet(player) != null && Objects.equals(CrankedArmorAPI.getCurrentArmorSet(player), this)) {
-            if (PotionEffectUtils.getDebuffsList().contains(event.getEffect().getType()))
-                event.setCancelled(true);
-        }
-    }
-
     @Override
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
 
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(15, event, "AssassinSet");
+            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "AssassinSet");
             if(PlayerUtils.isPlayerBehind(attacker, attacked)) {
-                super.getDamageHandler().increaseDamage(15, event, "AssassinSetBehind");
+                super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayersBehind, event, "AssassinSetBehind");
             }
         }
 
@@ -98,10 +91,9 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&3&lASSASSIN SET BONUS"));
-        message.add(CC.translate("&8 ● &3+15% Outgoing Damage"));
-        message.add(CC.translate("&8 ● &3+15% Outgoing Damage from behind"));
+        message.add(CC.translate("&8 ● &3+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
+        message.add(CC.translate("&8 ● &3+" + this.damagePercentIncreaseToPlayersBehind + "% Outgoing Damage from behind"));
         message.add(CC.translate("&8 ● &3Permanent Speed IV."));
-        message.add(CC.translate("&8 ● &3Auto Bless"));
         message.add("");
         return message;
     }
@@ -114,10 +106,9 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
         lore.add(CC.translate("&7&ofor a fresh start."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&3&lASSASSIN SET BONUS"));
-        lore.add(CC.translate("&8 ● &3+15% Outgoing Damage"));
-        lore.add(CC.translate("&8 ● &3+15% Outgoing Damage from behind"));
+        lore.add(CC.translate("&8 ● &3+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
+        lore.add(CC.translate("&8 ● &3+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage from behind"));
         lore.add(CC.translate("&8 ● &3Permanent Speed IV."));
-        lore.add(CC.translate("&8 ● &3Auto Bless"));
         lore.add(CC.translate("&7(&oRequires all 4 assassin set items.&7)"));
         return lore;
     }

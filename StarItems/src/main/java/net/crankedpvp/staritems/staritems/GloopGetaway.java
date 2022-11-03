@@ -1,5 +1,6 @@
 package net.crankedpvp.staritems.staritems;
 
+import com.massivecraft.factions.util.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.TitleUtils;
@@ -73,12 +74,12 @@ public class GloopGetaway extends StarItem implements Listener {
     public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
         if(!(attacker instanceof Player)) return;
         if (CooldownUtils.isCooldownActive(victim, "gloopGetawayAbility")) return;
-        if(victim.getHealth() > victim.getMaxHealth() / 8) return;
+        if(victim.getHealth() > victim.getMaxHealth() / 4) return;
         if(Math.random() < 0.5) return;
         CooldownUtils.registerCooldown(victim, new GloopGetawayCooldown("gloopGetawayAbility", 90));
         victim.setVelocity(new Vector(0, 12, 0));
         PotionEffectUtils.addPotionEffect(victim, PotionEffectType.REGENERATION, 3, "GloopGetawayAbility", 3);
-        TitleUtils.sendTitle(victim, "&a&lGloop Getaway", "&7&oIt's your time to escape...", 1, 2, 1);
+        TitleUtils.sendTitle(victim, CC.translate("&a&lGloop Getaway"), CC.translate("&7&oIt's your time to escape..."), 1, 2, 1);
     }
 
     @EventHandler(priority = EventPriority.HIGH)

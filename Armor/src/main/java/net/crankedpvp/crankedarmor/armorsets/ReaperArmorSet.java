@@ -7,10 +7,7 @@ import net.crankedpvp.crankedarmor.cooldowns.ReaperAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.CooldownUtils;
-import net.crankedpvp.crankedutils.utils.PVPUtils;
-import net.crankedpvp.crankedutils.utils.StringUtils;
+import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -94,7 +91,6 @@ public class ReaperArmorSet extends ArmorSet implements Weapon {
         message.add(CC.translate("&4&lREAPER SET BONUS"));
         message.add(CC.translate("&8 ● &4+20% Outgoing Damage."));
         message.add(CC.translate("&8 ● &4-15% Incoming Damage."));
-        message.add(CC.translate("&8 ● &4+10% Outgoing Damage Behind your enemy."));
         message.add(CC.translate("&8 ● &4Reaper Hell Trap Ability."));
         message.add("");
         return message;
@@ -110,7 +106,6 @@ public class ReaperArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&4&lREAPER SET BONUS"));
         lore.add(CC.translate("&8 ● &4+20% Outgoing Damage."));
         lore.add(CC.translate("&8 ● &4-15% Incoming Damage."));
-        lore.add(CC.translate("&8 ● &4+10% Outgoing Damage Behind your enemy."));
         lore.add(CC.translate("&8 ● &4Reaper Hell Trap Ability."));
         lore.add(CC.translate("&7(&oRequires all 4 reaper set items.&7)"));
         return lore;
@@ -118,11 +113,8 @@ public class ReaperArmorSet extends ArmorSet implements Weapon {
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
-            if (isPlayerBehind(attacker, attacked)) {
-                super.getDamageHandler().increaseDamage(this.damagePercentIncreaseBehindPlayers, event, "ReaperSetBehind");
-            } else {
-                super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "ReaperSet");
-            }
+            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "ReaperSet");
+
             if (Math.random() < hellTrapAbilityChance/100) {
                 if (CooldownUtils.isCooldownActive(attacker, "reaperAbility")) {
                     return;
@@ -147,19 +139,6 @@ public class ReaperArmorSet extends ArmorSet implements Weapon {
     @Override
     public String getDisplayName() {
         return "&4&lReaper";
-    }
-
-    public boolean isPlayerBehind(Player player, Entity theEntity) {
-        Location playerLoc = player.getLocation();
-        Location targetLoc = theEntity.getLocation();
-        double pvecy = -Math.sin(Math.toRadians(playerLoc.getPitch()));
-        double pvecx = -Math.cos(Math.toRadians(playerLoc.getPitch())) * Math.sin(Math.toRadians(playerLoc.getYaw()));
-        double pvecz = Math.cos(Math.toRadians(playerLoc.getPitch())) * Math.cos(Math.toRadians(playerLoc.getYaw()));
-        double tvecy = -Math.sin(Math.toRadians(targetLoc.getPitch()));
-        double tvecx = -Math.cos(Math.toRadians(targetLoc.getPitch())) * Math.sin(Math.toRadians(targetLoc.getYaw()));
-        double tvecz = Math.cos(Math.toRadians(targetLoc.getPitch())) * Math.cos(Math.toRadians(targetLoc.getYaw()));
-        double dot = tvecx * pvecx + tvecy * pvecy + tvecz * pvecz;
-        return dot > 0.6;
     }
 
 

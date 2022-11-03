@@ -3,14 +3,10 @@ package net.crankedpvp.underworld.inventories.players;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
-import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.GuiUtil;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
-import net.crankedpvp.underworld.tasks.UnderworldWarpTask;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -29,13 +25,13 @@ public class UnderworldUI {
 
         this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(3, 3, getInformationItem());
         this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(3, 7, getLevelsItem());
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(4, 5, getStatsItem());
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(4, 5, getGearItem());
         this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(6, 5, getWarpItem());
     }
 
-    private GuiItem getStatsItem() {
+    private GuiItem getGearItem() {
         ItemBuilder itemBuilder = new ItemBuilder(Material.LEATHER_CHESTPLATE);
-        itemBuilder.setName("&3&lUnderworld Gear");
+        itemBuilder.setName("&c&lUnderworld Armor");
         itemBuilder.setLore();
         return new GuiItem(itemBuilder.colorize().build(), event -> {
             this.i_really_enjoyed_coding_this_shit_gui.closeInventory();

@@ -86,11 +86,9 @@ public class Discharge extends StarItem implements Listener {
     @Override
     public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
         if(attacker instanceof Player) {
-            if (CooldownUtils.isCooldownActive(victim, "hotPotatoAbility")) {
-                return;
-            }
+            if (CooldownUtils.isCooldownActive(victim, "hotPotatoAbility")) return;
             tryProcDirtyBombAbility(victim);
-            if(Math.random() < 0.99) return;
+            if(Math.random() > 0.1) return;
             CooldownUtils.registerCooldown(victim, new GloopGetawayCooldown("hotPotatoAbility", 90));
             PotionEffectUtils.addPotionEffect(victim, PotionEffectType.SPEED, 5, "hotPotatoAbility", 5);
             this.hotPotatoPlayers.add(victim);
@@ -100,7 +98,7 @@ public class Discharge extends StarItem implements Listener {
     }
 
     public void tryProcDirtyBombAbility(Player player) {
-        if(Math.random() > 0.01) return;
+        if(Math.random() > 0.1) return;
         if (CooldownUtils.isCooldownActive(player, "dirtyBombAbility")) {
             return;
         }
