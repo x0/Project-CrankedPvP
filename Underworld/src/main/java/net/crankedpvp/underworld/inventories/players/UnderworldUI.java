@@ -32,7 +32,17 @@ public class UnderworldUI {
     private GuiItem getGearItem() {
         ItemBuilder itemBuilder = new ItemBuilder(Material.LEATHER_CHESTPLATE);
         itemBuilder.setName("&c&lUnderworld Armor");
-        itemBuilder.setLore();
+        itemBuilder.setLore(
+                "&7This &emythical &7armor &7is special",
+                "&7gear that only works in the &cunderworld&7.",
+                "",
+                "&7It is &frecommended &7that you &fupgrade",
+                "&7this armor set as it allows you to &econquer",
+                "&7the &cunderworld &7more easily.",
+                "",
+                "&7Click &nhere&r &7to view the underworld armor"
+
+        );
         return new GuiItem(itemBuilder.colorize().build(), event -> {
             this.i_really_enjoyed_coding_this_shit_gui.closeInventory();
             UnderworldGearUI underworldGearUI = new UnderworldGearUI(this.i_really_enjoyed_coding_this_shit_gui);

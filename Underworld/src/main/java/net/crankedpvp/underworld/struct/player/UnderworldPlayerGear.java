@@ -24,8 +24,8 @@ public class UnderworldPlayerGear {
     static {
         gearColor = new HashMap<>();
         gearColor.put(WaveSpawnerTier.TIER_I, Color.GRAY);
-        gearColor.put(WaveSpawnerTier.TIER_II, Color.GREEN);
-        gearColor.put(WaveSpawnerTier.TIER_III, Color.BLUE);
+        gearColor.put(WaveSpawnerTier.TIER_II, Color.LIME);
+        gearColor.put(WaveSpawnerTier.TIER_III, Color.AQUA);
         gearColor.put(WaveSpawnerTier.TIER_IV, Color.YELLOW);
         gearColor.put(WaveSpawnerTier.TIER_V, Color.RED);
         gearColor.put(WaveSpawnerTier.TIER_VI, Color.fromRGB(139, 0, 0));
@@ -53,16 +53,17 @@ public class UnderworldPlayerGear {
         Enchantment enchantment = gearType == GearType.SWORD ? Enchantment.DAMAGE_ALL : Enchantment.PROTECTION_ENVIRONMENTAL;
 
         ItemBuilder itemBuilder = new ItemBuilder(material).setName("&c&lUnderworld " + gearType.getFormatedName())
-                .addEnchantment(enchantment, 5)
                 .addLore(
-                        "",
-                        "&7This &emythical gear&7 was used by",
-                        "&7ancient travellers exploring the &cunderworld&7.",
-                        "&7It can be imbued with magical &nenchantments",
-                        "&7to help kill these corrupted creatures."
+                    "",
+                    "&7This &emythical gear&7 was used by",
+                    "&7ancient travellers exploring the &cunderworld&7.",
+                    "&7It can be imbued with magical &nenchantments",
+                    "&7to help kill these corrupted creatures."
                 )
                 .setUnbreakable(true)
                 .addItemFlag(ItemFlag.HIDE_UNBREAKABLE)
+                .addItemFlag(ItemFlag.HIDE_ATTRIBUTES)
+                .addEnchantment(enchantment, 5)
                 .colorize();
 
         if (gearType != GearType.SWORD) {
