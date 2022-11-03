@@ -30,19 +30,19 @@ public class AdminUnderworldLevelsCommand extends CommandBase {
 
     @Default
     @Permission("cranked.admin")
-    public void onCommand(CommandSender sender) {
+    public void onCommand(final CommandSender sender) {
 
     }
 
     @SubCommand("resetban")
     @Permission("cranked.admin")
-    public void resetBanCommand(CommandSender sender, Player player) {
+    public void resetBanCommand(final CommandSender sender, final Player player) {
         this.underworldPlayerManager.getOrCreate(player).resetBanTime();
     }
 
     @SubCommand("additem")
     @Permission("cranked.admin")
-    public void onLevelItemCreateCommand(Player player, Integer level) {
+    public void onLevelItemCreateCommand(final Player player, final Integer level) {
         if (ItemUtils.isAirOrNull(player.getItemInHand())) {
             player.sendMessage(CC.Red + "You need an item in your hand to execute this command");
             return;
@@ -60,7 +60,7 @@ public class AdminUnderworldLevelsCommand extends CommandBase {
 
     @SubCommand("levelgui")
     @Permission("cranked.admin")
-    public void onLevelGuiOpenCommand(Player player) {
+    public void onLevelGuiOpenCommand(final Player player) {
         UnderworldLevelsUI underworldLevelsUI = new UnderworldLevelsUI(player);
         underworldLevelsUI.getLevelsUI().open(player);
     }

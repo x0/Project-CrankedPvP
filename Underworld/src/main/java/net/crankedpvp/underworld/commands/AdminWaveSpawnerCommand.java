@@ -25,13 +25,13 @@ public class AdminWaveSpawnerCommand extends CommandBase {
     }
 
     @Default
-    public void onCommand(CommandSender sender) {
+    public void onCommand(final CommandSender sender) {
 
     }
 
     @SubCommand("item")
     @Permission("cranked.admin")
-    public void onWaveSpawnerPlacerCommand(CommandSender sender, @Optional Player player) {
+    public void onWaveSpawnerPlacerCommand(final CommandSender sender, @Optional Player player) {
         if (player != null) {
             PlayerUtils.giveOrDropProtectedItem(player, WaveSpawnerItem.getWaveSpawnerItem(), 10);
             return;
@@ -44,7 +44,7 @@ public class AdminWaveSpawnerCommand extends CommandBase {
 
     @SubCommand("edit")
     @Permission("cranked.admin")
-    public void onWaveSpawnerEditCommand(Player player) {
+    public void onWaveSpawnerEditCommand(final Player player) {
         Location location = player.getTargetBlock((Set<Material>) null, 5).getLocation();
         if (!this.waveSpawnerManager.containsKey(location)) return;
 
@@ -57,7 +57,7 @@ public class AdminWaveSpawnerCommand extends CommandBase {
 
     @SubCommand("remove")
     @Permission("cranked.admin")
-    public void onWaveSpawnerRemoveCommand(Player player) {
+    public void onWaveSpawnerRemoveCommand(final Player player) {
         Location location = player.getTargetBlock((Set<Material>) null, 5).getLocation();
         if (!this.waveSpawnerManager.containsKey(location)) return;
 
@@ -66,7 +66,7 @@ public class AdminWaveSpawnerCommand extends CommandBase {
 
     @SubCommand("debug")
     @Permission("cranked.admin")
-    public void debug(Player player) {
+    public void debug(final Player player) {
         Location location = player.getTargetBlock((Set<Material>) null, 5).getLocation();
         if (!this.waveSpawnerManager.containsKey(location)) return;
 
