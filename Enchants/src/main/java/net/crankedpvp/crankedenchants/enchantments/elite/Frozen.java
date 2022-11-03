@@ -5,7 +5,7 @@ import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.SlownessEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -18,7 +18,7 @@ public class Frozen extends ArmorIncomingPVPDamageEventEnchant implements Slowne
     private double procChance = 0.003;
 
     public Frozen() {
-        super("Frozen", EnchantTier.ELITE, false, 3, EnchantType.ARMOR, "Can cause slowness to the attacker", "when attacked.");
+        super("Frozen", EnchantTier.ELITE, false, 3, GearType.ARMOR, "Can cause slowness to the attacker", "when attacked.");
     }
 
     @Override

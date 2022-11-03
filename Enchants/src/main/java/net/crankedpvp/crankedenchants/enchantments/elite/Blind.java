@@ -4,7 +4,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.BowEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.BlindingEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Player;
@@ -18,7 +18,7 @@ public class Blind extends BowEventEnchant implements BlindingEnchant {
     private double procChance = 0.03;
 
     public Blind() {
-        super("Blind", EnchantTier.ELITE, 3, EnchantType.BOW, "Chance of causing blindness", "when attacking.");
+        super("Blind", EnchantTier.ELITE, 3, GearType.BOW, "Chance of causing blindness", "when attacking.");
     }
 
     @Override

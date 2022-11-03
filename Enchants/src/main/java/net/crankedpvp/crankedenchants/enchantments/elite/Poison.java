@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.elite;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -17,7 +17,7 @@ public class Poison extends WeaponDamageEventEnchant {
     private double procChance = 0.002;
 
     public Poison() {
-        super("Poison", EnchantTier.ELITE, 3, EnchantType.SWORD, "A chance of giving the poison effect. ");
+        super("Poison", EnchantTier.ELITE, 3, GearType.SWORD, "A chance of giving the poison effect. ");
     }
 
     @Override

@@ -2,7 +2,7 @@ package net.crankedpvp.crankedenchants.enchantments.unique;
 
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.LivingEntity;
@@ -14,7 +14,7 @@ public class FeatherWeight extends WeaponDamageEventEnchant {
 
 
     public FeatherWeight() {
-        super("Feather Weight", EnchantTier.UNIQUE,  3, EnchantType.SWORD, "&fHas a chance to give a burst of haste");
+        super("Feather Weight", EnchantTier.UNIQUE,  3, GearType.SWORD, "&fHas a chance to give a burst of haste");
     }
 
     @Override

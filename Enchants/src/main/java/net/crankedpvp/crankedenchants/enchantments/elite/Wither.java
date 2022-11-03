@@ -4,7 +4,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -21,7 +21,7 @@ public class Wither extends ArmorIncomingPVPDamageEventEnchant {
     private int witherAmplifier = 0;
 
     public Wither() {
-        super("Wither", EnchantTier.ELITE, false, 5, EnchantType.ARMOR, "A chance to give the wither effect.");
+        super("Wither", EnchantTier.ELITE, false, 5, GearType.ARMOR, "A chance to give the wither effect.");
     }
 
     @Override

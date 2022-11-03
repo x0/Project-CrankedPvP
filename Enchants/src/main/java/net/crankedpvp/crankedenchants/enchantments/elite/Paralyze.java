@@ -4,7 +4,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.SlownessEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -18,7 +18,7 @@ public class Paralyze extends WeaponDamageEventEnchant implements SlownessEnchan
     private double procChance = 0.05;
 
     public Paralyze() {
-        super("Paralyze", EnchantTier.ELITE, 4, EnchantType.SWORD, "Gives lightning effect and a chance for slowness and slow swinging.", "Also inflicts direct damage on proc.");
+        super("Paralyze", EnchantTier.ELITE, 4, GearType.SWORD, "Gives lightning effect and a chance for slowness and slow swinging.", "Also inflicts direct damage on proc.");
     }
 
     @Override

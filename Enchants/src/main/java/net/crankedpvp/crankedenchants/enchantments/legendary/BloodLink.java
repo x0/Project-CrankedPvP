@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.legendary;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.IronGolem;
@@ -14,7 +14,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 public class BloodLink extends Enchantment {
 
     public BloodLink() {
-        super("Blood Link", EnchantTier.LEGENDARY, false, 5, EnchantType.ARMOR, "A chance to heal you for 1-2hp whenever", "your Guardians take damage.");
+        super("Blood Link", EnchantTier.LEGENDARY, false, 5, GearType.ARMOR, "A chance to heal you for 1-2hp whenever", "your Guardians take damage.");
     }
 
     @EventHandler

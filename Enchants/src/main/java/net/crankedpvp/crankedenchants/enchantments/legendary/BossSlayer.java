@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.legendary;
 
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedmasks.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.CrankedUtils;
@@ -17,7 +17,7 @@ public class BossSlayer extends WeaponDamageEventEnchant {
     private double percent = 5;
 
     public BossSlayer() {
-        super("Boss Slayer", EnchantTier.LEGENDARY, 5, EnchantType.WEAPON, "Deal significantly more damage to bosses");
+        super("Boss Slayer", EnchantTier.LEGENDARY, 5, GearType.WEAPON, "Deal significantly more damage to bosses");
     }
 
 

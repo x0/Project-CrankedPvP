@@ -11,7 +11,17 @@ import org.bukkit.Location;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.metadata.FixedMetadataValue;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
 public abstract class UnderworldBoss extends Boss {
+
+    private final Map<UUID, Location> waveSpawnerLocations;
+
+    public UnderworldBoss() {
+        this.waveSpawnerLocations = new HashMap<>();
+    }
 
     public abstract WaveSpawnerTier getWaveSpawnerTier();
 
@@ -20,13 +30,17 @@ public abstract class UnderworldBoss extends Boss {
     public abstract double getMaxExp();
 
     public WaveSpawner getWaveSpawner(LivingEntity entity) {
-        if (!entity.hasMetadata("waveSpawnerLocation")) return null;
-        return UnderworldPlugin.getInstance().getWaveSpawnerManager().getFromCache(LocationSerializerDeserializer.deserialize(String.valueOf(entity.getMetadata("waveSpawnerLocation").get(0).value())));
+        return UnderworldPlugin.getInstance().getWaveSpawnerManager().getFromCache(this.waveSpawnerLocations.get(entity.getUniqueId()));
+    }
+
+    public void removeFromCache(LivingEntity entity) {
+        this.getWaveSpawner(entity).getMobsFromWave().removeIf(entityFromWaveSpawner -> entityFromWaveSpawner.getUniqueId().equals(entity.getUniqueId()));
+        this.waveSpawnerLocations.remove(entity.getUniqueId());
     }
 
     public LivingEntity spawnBoss(Location spawnLocation, Location waveSpawnerLocation) {
         LivingEntity bossEntity = super.spawnBoss(spawnLocation);
-        bossEntity.setMetadata("waveSpawnerLocation", new FixedMetadataValue(UnderworldPlugin.getInstance(), LocationSerializerDeserializer.serialize(waveSpawnerLocation)));
+        this.waveSpawnerLocations.put(bossEntity.getUniqueId(), waveSpawnerLocation);
         return bossEntity;
     }
 }

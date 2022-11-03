@@ -4,11 +4,8 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
-import net.crankedpvp.crankedenchants.struct.EnchantRegister;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.CooldownUtils;
-import net.crankedpvp.crankedutils.utils.PlayerUtils;
-import net.crankedpvp.crankedutils.utils.TimeUtils;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
+import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.storageutils.gson.annotations.JsonAdapter;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
 import net.crankedpvp.underworld.UnderworldPlugin;
@@ -17,12 +14,15 @@ import net.crankedpvp.underworld.struct.typeadapters.UnderworldPlayerGearSeriali
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import net.crankedpvp.underworld.tasks.UnderworldWarpTask;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
+
 @Getter
 @Setter
 public class UnderworldPlayer implements NewKeyToSave<UUID> {
@@ -36,6 +36,7 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     private double exp;
     private WaveSpawnerTier waveSpawnerTier;
     private int mobsKilled;
+    private int essence;
 
     @JsonAdapter(UnderworldPlayerGearSerializer.class)
     private UnderworldPlayerGear gear;
@@ -46,15 +47,15 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
 
     private Set<Integer> notClaimedRewards;
 
-    public UnderworldPlayer(UUID uuid, int level, double exp, WaveSpawnerTier waveSpawnerTier, int mobsKilled, UnderworldPlayerGear gear) {
+    public UnderworldPlayer(UUID uuid) {
         this.notClaimedRewards = new HashSet<>();
-        this.gear = gear;
         this.uuid = uuid;
-        this.level = level;
-        this.exp = exp;
-        this.waveSpawnerTier = waveSpawnerTier;
-        this.mobsKilled = mobsKilled;
+        this.level = 0;
+        this.exp = 0.0;
+        this.waveSpawnerTier = WaveSpawnerTier.TIER_I;
+        this.mobsKilled = 0;
 
+        this.gear = new UnderworldPlayerGear();
         this.resetBanTime();
     }
 
@@ -73,14 +74,35 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
             this.getPlayer().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You were warped instantly because you have the \"cranked.admin\" permission."));
             this.getPlayer().teleport(UnderworldPlugin.UNDERWORLD_SPAWN_LOCATION);
 
-            UnderworldPlayer underworldPlayer = UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate(this.getPlayer());
-
-            underworldPlayer.getGear().getBoots().addEnchantment(EnchantRegister.getInstance().getEnchantmentFromID("gears"), 2);
-            underworldPlayer.giveArmor();
+            this.giveGear();
             return;
         }
 
-        new UnderworldWarpTask(this.getPlayer()).runTaskTimer(UnderworldPlugin.getInstance(), 0L, 20L);
+        new UnderworldWarpTask(this.getPlayer(), this).runTaskTimer(UnderworldPlugin.getInstance(), 0L, 20L);
+    }
+
+    public int giveRandomAmountOfEssence() {
+        int amount = this.getWaveSpawnerTier().ordinal() + 1;
+        int random = ThreadLocalRandom.current().nextInt(amount * 5, amount * 8);
+        this.addEssence(random);
+        return random;
+    }
+
+    public void addEssence(int amount) {
+        this.essence = this.essence + amount;
+    }
+
+    public void removeEssence(int amount) {
+        this.essence = this.essence - amount;
+    }
+
+    public boolean hasEnoughEssence(int price) {
+        return this.essence >= price;
+    }
+
+    public int getMissingAmountOfEssence(int price) {
+        if (hasEnoughEssence(price)) return 0;
+        return price - this.essence;
     }
 
     public Player getPlayer() {
@@ -129,13 +151,23 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
         }
     }
 
+    public void giveGear() {
+        this.giveArmor();
+        this.giveSword();
+        PotionEffectUtils.bless(getPlayer());
+    }
+
+    public void giveSword() {
+        this.getPlayer().getInventory().setItem(0, this.getGear().getItem(GearType.SWORD, Material.GOLD_SWORD).build());
+    }
+
     public void giveArmor() {
         this.getPlayer().getInventory().setArmorContents(
                 new ItemStack[] {
-                        this.getGear().getBoots().build(),
-                        this.getGear().getLeggings().build(),
-                        this.getGear().getChestplate().build(),
-                        this.getGear().getHelmet().build(),
+                        this.getGear().getItem(GearType.BOOTS, Material.LEATHER_BOOTS).build(),
+                        this.getGear().getItem(GearType.LEGGINGS, Material.LEATHER_LEGGINGS).build(),
+                        this.getGear().getItem(GearType.CHESTPLATE, Material.LEATHER_CHESTPLATE).build(),
+                        this.getGear().getItem(GearType.HELMET, Material.LEATHER_HELMET).build()
                 }
         );
         CrankedEnchantsAPI.reprocEnchants(this.getPlayer());

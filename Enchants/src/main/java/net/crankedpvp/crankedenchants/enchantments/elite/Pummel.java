@@ -7,7 +7,7 @@ import net.crankedpvp.crankedenchants.events.SlownessEnchantProcEvent;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Bukkit;
@@ -30,7 +30,7 @@ public class Pummel extends WeaponDamageEventEnchant {
     private int cooldown = 30;
 
     public Pummel() {
-        super("Pummel", EnchantTier.ELITE, 3, EnchantType.AXE, "Chance to slow nearby enemy players", "for a short period of time.");
+        super("Pummel", EnchantTier.ELITE, 3, GearType.AXE, "Chance to slow nearby enemy players", "for a short period of time.");
     }
 
     @Override

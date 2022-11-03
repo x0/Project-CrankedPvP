@@ -7,7 +7,7 @@ import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -26,7 +26,7 @@ import java.util.ArrayList;
 public class PlagueCarrier extends ArmorIncomingPVPDamageEventEnchant {
 
     public PlagueCarrier() {
-        super("Plague Carrier", EnchantTier.UNIQUE, false, 8, EnchantType.LEGGINGS, "When near death summons creepers and debuffs to avenge you.");
+        super("Plague Carrier", EnchantTier.UNIQUE, false, 8, GearType.LEGGINGS, "When near death summons creepers and debuffs to avenge you.");
     }
 
     @Override

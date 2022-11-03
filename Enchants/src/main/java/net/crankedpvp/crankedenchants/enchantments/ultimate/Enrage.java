@@ -2,7 +2,7 @@ package net.crankedpvp.crankedenchants.enchantments.ultimate;
 
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -11,7 +11,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 public class Enrage extends WeaponDamageEventEnchant {
 
     public Enrage() {
-        super("Enrage", EnchantTier.ULTIMATE, 3, EnchantType.SWORD, "The lower your HP is, the more damage you deal.");
+        super("Enrage", EnchantTier.ULTIMATE, 3, GearType.SWORD, "The lower your HP is, the more damage you deal.");
     }
 
     @Override

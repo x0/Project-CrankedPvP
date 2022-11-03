@@ -1,56 +1,54 @@
 package net.crankedpvp.underworld.struct.player;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
 import lombok.Setter;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.storageutils.gson.annotations.JsonAdapter;
-import net.crankedpvp.underworld.struct.typeadapters.EnchantedItemBuilderSerializer;
-import net.crankedpvp.underworld.struct.typeadapters.UnderworldPlayerGearSerializer;
 import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.inventory.ItemFlag;
 
-@Getter
+import java.util.Collection;
+import java.util.HashMap;
+
 @Setter
-@AllArgsConstructor
 public class UnderworldPlayerGear {
 
-    @JsonAdapter(EnchantedItemBuilderSerializer.class)
-    private final EnchantedItemBuilder helmet;
-    @JsonAdapter(EnchantedItemBuilderSerializer.class)
-    private final EnchantedItemBuilder chestplate;
-    @JsonAdapter(EnchantedItemBuilderSerializer.class)
-    private final EnchantedItemBuilder leggings;
-    @JsonAdapter(EnchantedItemBuilderSerializer.class)
-    private final EnchantedItemBuilder boots;
-    @JsonAdapter(EnchantedItemBuilderSerializer.class)
-    private final EnchantedItemBuilder weapon;
-
+    private final HashMap<GearType, EnchantsAndLevels> gearItems;
+    
     public UnderworldPlayerGear() {
-        this.helmet = this.getHelmetItemStack();
-        this.chestplate = this.getChestplateItemStack();
-        this.leggings = this.getLeggingsItemStack();
-        this.boots = this.getBootsItemStack();
-        this.weapon = this.getWeaponItemStack();
+        this.gearItems = new HashMap<>();
+        
+        this.gearItems.put(GearType.HELMET, new EnchantsAndLevels());
+        this.gearItems.put(GearType.CHESTPLATE, new EnchantsAndLevels());
+        this.gearItems.put(GearType.LEGGINGS, new EnchantsAndLevels());
+        this.gearItems.put(GearType.BOOTS, new EnchantsAndLevels());
+        this.gearItems.put(GearType.SWORD, new EnchantsAndLevels());
+    }
+    
+    public EnchantsAndLevels getEnchantsAndLevels(GearType gearType) {
+        return this.gearItems.get(gearType);
     }
 
-    private EnchantedItemBuilder getHelmetItemStack() {
-        return new EnchantedItemBuilder(new ItemBuilder(Material.LEATHER_HELMET).setUnbreakable(true).setName("&c&lUnderworld Helmet").colorize().build());
+    public Collection<GearType> getAllGearTypes() {
+        return this.gearItems.keySet();
     }
 
-    private EnchantedItemBuilder getChestplateItemStack() {
-        return new EnchantedItemBuilder(new ItemBuilder(Material.LEATHER_CHESTPLATE).setUnbreakable(true).setName("&c&lUnderworld Chestplate").colorize().build());
-    }
-
-    private EnchantedItemBuilder getLeggingsItemStack() {
-        return new EnchantedItemBuilder(new ItemBuilder(Material.LEATHER_LEGGINGS).setUnbreakable(true).setName("&c&lUnderworld Leggings").colorize().build());
-    }
-
-    private EnchantedItemBuilder getBootsItemStack() {
-        return new EnchantedItemBuilder(new ItemBuilder(Material.LEATHER_BOOTS).setUnbreakable(true).setName("&c&lUnderworld Boots").colorize().build());
-    }
-
-    private EnchantedItemBuilder getWeaponItemStack() {
-        return new EnchantedItemBuilder(new ItemBuilder(Material.GOLD_SWORD).setUnbreakable(true).setName("&c&lUnderworld Sword").colorize().build());
+    public EnchantedItemBuilder getItem(GearType gearType, Material material) {
+        Enchantment enchantment = gearType == GearType.SWORD ? Enchantment.DAMAGE_ALL : Enchantment.PROTECTION_ENVIRONMENTAL;
+        return new EnchantedItemBuilder(new ItemBuilder(material).setName("&c&lUnderworld " + gearType.getFormatedName())
+                .addEnchantment(enchantment, 5)
+                .addLore(
+                        "",
+                        "&7This &emythical gear&7 was used by",
+                        "&7ancient travellers exploring the &cunderworld&7.",
+                        "&7It can be imbued with magical &nenchantments",
+                        "&7to help kill these corrupted creatures."
+                )
+                .setUnbreakable(true)
+                .addItemFlag(ItemFlag.HIDE_UNBREAKABLE)
+                .colorize()
+                .build()
+        ).addEnchantments(getEnchantsAndLevels(gearType).getEnchantsAndLevelsMap());
     }
 }

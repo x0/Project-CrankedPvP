@@ -2,7 +2,7 @@ package net.crankedpvp.crankedenchants.enchantments.simple;
 
 import net.crankedpvp.crankedenchants.struct.enchantstruct.BlockBreakEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -12,7 +12,7 @@ import org.bukkit.inventory.ItemStack;
 public class AutoSmelt extends BlockBreakEventEnchant {
 
     public AutoSmelt() {
-        super("Auto Smelt", EnchantTier.SIMPLE, 1, EnchantType.PICKAXE, "&fSmelts mined ores into ingots.");
+        super("Auto Smelt", EnchantTier.SIMPLE, 1, GearType.PICKAXE, "&fSmelts mined ores into ingots.");
     }
 
     @Override

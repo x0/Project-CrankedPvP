@@ -5,7 +5,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.SlownessEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.LivingEntity;
@@ -22,7 +22,7 @@ public class Trap extends WeaponDamageEventEnchant implements SlownessEnchant {
     private int slownessAmplifier = 1;
 
     public Trap() {
-        super("Trap", EnchantTier.ELITE, 3, EnchantType.SWORD, "A chance of causing the slowness", "effect to your enemy.");
+        super("Trap", EnchantTier.ELITE, 3, GearType.SWORD, "A chance of causing the slowness", "effect to your enemy.");
     }
 
     @Override

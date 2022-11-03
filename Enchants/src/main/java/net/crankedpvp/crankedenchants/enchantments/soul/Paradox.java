@@ -11,7 +11,7 @@ import net.crankedpvp.crankedenchants.struct.cache.SoulModeCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.SoulEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.souls.SoulManager;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.GameMode;
@@ -40,7 +40,7 @@ public class Paradox extends ArmorIncomingPVPDamageEventEnchant implements SoulE
     private ParticleBuilder lavaParticle;
 
     public Paradox() {
-        super("Paradox", EnchantTier.SOUL, false, 5, EnchantType.ARMOR, "Passive soul enchantment. Heals all nearby allies in a massive area", "around you for a portion of all damage dealt to you.");
+        super("Paradox", EnchantTier.SOUL, false, 5, GearType.ARMOR, "Passive soul enchantment. Heals all nearby allies in a massive area", "around you for a portion of all damage dealt to you.");
         this.soulManager = CrankedEnchants.getInstance().getSoulManager();
         this.initParticles();
     }

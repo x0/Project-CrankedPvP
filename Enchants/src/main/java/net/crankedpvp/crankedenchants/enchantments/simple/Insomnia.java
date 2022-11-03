@@ -4,7 +4,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.SlownessEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.LivingEntity;
@@ -18,7 +18,7 @@ public class Insomnia extends WeaponDamageEventEnchant implements SlownessEnchan
     private double procChance = 0.006;
 
     public Insomnia() {
-        super("Insomnia", EnchantTier.SIMPLE, 7, EnchantType.SWORD, "Chance to proc slowness, mining fatigue", "and confusion against other", "players.");
+        super("Insomnia", EnchantTier.SIMPLE, 7, GearType.SWORD, "Chance to proc slowness, mining fatigue", "and confusion against other", "players.");
     }
 
     @Override

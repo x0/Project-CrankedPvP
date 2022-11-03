@@ -4,7 +4,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorPlayerDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageEvent;
 
@@ -13,7 +13,7 @@ public class AntiLife extends ArmorPlayerDamageEventEnchant {
     private double procChance = 0.025;
 
     public AntiLife() {
-        super("Anti Life", EnchantTier.CURSED, false, 10, EnchantType.HELMET, "Wither and poison damage has a chance", "to heal the wearer");
+        super("Anti Life", EnchantTier.CURSED, false, 10, GearType.HELMET, "Wither and poison damage has a chance", "to heal the wearer");
     }
 
     @Override

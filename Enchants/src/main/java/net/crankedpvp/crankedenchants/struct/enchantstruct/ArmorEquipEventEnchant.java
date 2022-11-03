@@ -1,12 +1,12 @@
 package net.crankedpvp.crankedenchants.struct.enchantstruct;
 
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.entity.Player;
 
 public abstract class ArmorEquipEventEnchant extends Enchantment {
 
-    public ArmorEquipEventEnchant(String name, EnchantTier tier, boolean stackable, int max, EnchantType type, String... description) {
+    public ArmorEquipEventEnchant(String name, EnchantTier tier, boolean stackable, int max, GearType type, String... description) {
         super(name, tier, stackable, max, type, description);
     }
 

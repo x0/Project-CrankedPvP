@@ -8,7 +8,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.BowEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.SoulEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedenchants.struct.souls.SoulManager;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
@@ -33,7 +33,7 @@ public class Teleblock extends BowEventEnchant implements Reloadable, SoulEnchan
     private final SoulManager soulManager;
 
     public Teleblock() {
-        super("Teleblock", EnchantTier.SOUL, 5, EnchantType.BOW, "Active soul enchant. Your bow is enchanted with enderpearl blocking magic,", "damaged players will be unable to use enderpearls for up to 20 seconds,", "and will lose up to 15 enderpearls from their inventory.");
+        super("Teleblock", EnchantTier.SOUL, 5, GearType.BOW, "Active soul enchant. Your bow is enchanted with enderpearl blocking magic,", "damaged players will be unable to use enderpearls for up to 20 seconds,", "and will lose up to 15 enderpearls from their inventory.");
         this.reloadValues();
         this.soulManager = CrankedEnchants.getInstance().getSoulManager();
     }

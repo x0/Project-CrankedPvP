@@ -3,17 +3,16 @@ package net.crankedpvp.crankedenchants.enchantments.legendary;
 import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.RomanNumeral;
 import org.bukkit.entity.Player;
-import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 public class Gears extends ArmorEquipEventEnchant {
 
     public Gears() {
-        super("Gears", EnchantTier.LEGENDARY, false, 3, EnchantType.BOOTS, "&fAdded speed when equipped.");
+        super("Gears", EnchantTier.LEGENDARY, false, 3, GearType.BOOTS, "&fAdded speed when equipped.");
     }
 
     @Override

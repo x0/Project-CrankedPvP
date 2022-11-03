@@ -6,7 +6,7 @@ import net.crankedpvp.crankedenchants.events.EnchantProcEvent;
 import net.crankedpvp.crankedenchants.events.EnchantProcOnEntityEvent;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.LivingEntity;
@@ -16,7 +16,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 public abstract class ArmorIncomingPVPDamageEventEnchant extends Enchantment {
 
-    public ArmorIncomingPVPDamageEventEnchant(String name, EnchantTier tier, boolean stackable, int max, EnchantType type, String... description) {
+    public ArmorIncomingPVPDamageEventEnchant(String name, EnchantTier tier, boolean stackable, int max, GearType type, String... description) {
         super(name, tier, stackable, max, type, description);
     }
 

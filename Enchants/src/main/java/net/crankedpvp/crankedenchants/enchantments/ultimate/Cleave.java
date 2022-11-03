@@ -6,7 +6,7 @@ import com.massivecraft.factions.perms.Relation;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.GameMode;
@@ -22,7 +22,7 @@ public class Cleave extends WeaponDamageEventEnchant {
     private int damageAmount = 3;
 
     public Cleave() {
-        super("Cleave", EnchantTier.ULTIMATE, 7, EnchantType.AXE, "Damages players within a radius that", "increases with the level of enchant.");
+        super("Cleave", EnchantTier.ULTIMATE, 7, GearType.AXE, "Damages players within a radius that", "increases with the level of enchant.");
     }
 
     @Override

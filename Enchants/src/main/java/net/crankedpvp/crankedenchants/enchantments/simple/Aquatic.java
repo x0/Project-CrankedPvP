@@ -2,7 +2,7 @@ package net.crankedpvp.crankedenchants.enchantments.simple;
 
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -10,7 +10,7 @@ import org.bukkit.potion.PotionEffectType;
 public class Aquatic extends ArmorEquipEventEnchant {
 
     public Aquatic() {
-        super("Aquatic", EnchantTier.SIMPLE, false,1, EnchantType.HELMET, "&fAdded water breathing when equipped.");
+        super("Aquatic", EnchantTier.SIMPLE, false,1, GearType.HELMET, "&fAdded water breathing when equipped.");
     }
 
     @Override

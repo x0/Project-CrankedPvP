@@ -7,7 +7,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorPlayerDeathEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
@@ -21,7 +21,7 @@ public class Lifebloom extends ArmorPlayerDeathEventEnchant {
     private int range = 20;
 
     public Lifebloom() {
-        super("Lifebloom", EnchantTier.UNIQUE, false, 5, EnchantType.LEGGINGS, "Completely heals allies and truces on your death.");
+        super("Lifebloom", EnchantTier.UNIQUE, false, 5, GearType.LEGGINGS, "Completely heals allies and truces on your death.");
     }
 
     @Override

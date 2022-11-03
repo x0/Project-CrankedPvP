@@ -7,7 +7,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.GameMode;
 import org.bukkit.entity.LivingEntity;
@@ -28,7 +28,7 @@ public class Protection extends ArmorIncomingPVPDamageEventEnchant {
     private int cooldown = 20;
 
     public Protection() {
-        super("Protection", EnchantTier.LEGENDARY, false, 5, EnchantType.ARMOR, "Automatically heals and buffs all nearby faction allies.");
+        super("Protection", EnchantTier.LEGENDARY, false, 5, GearType.ARMOR, "Automatically heals and buffs all nearby faction allies.");
     }
 
     @Override

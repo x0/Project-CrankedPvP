@@ -7,7 +7,7 @@ import net.crankedpvp.crankedenchants.struct.cache.enchantscache.SilenceCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Silenceable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import org.bukkit.Bukkit;
@@ -29,7 +29,7 @@ public class Silence extends WeaponDamageEventEnchant {
     private String messageVictim = "&5&l* SILENCED &7[{duration}s]&5&l *";
 
     public Silence() {
-        super("Silence", EnchantTier.LEGENDARY, 4, EnchantType.SWORD, "Chance to stop activation of your enemies enchants.");
+        super("Silence", EnchantTier.LEGENDARY, 4, GearType.SWORD, "Chance to stop activation of your enemies enchants.");
     }
 
     @Override

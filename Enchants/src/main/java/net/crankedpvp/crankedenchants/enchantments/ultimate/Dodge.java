@@ -5,7 +5,7 @@ import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
@@ -33,7 +33,7 @@ public class Dodge extends ArmorIncomingPVPDamageEventEnchant implements Reloada
     private double particleSpeed = 0.1;
 
     public Dodge() {
-        super("Dodge", EnchantTier.ULTIMATE, true, 5, EnchantType.ARMOR, "Has a chance to dodge physical", "attacks, increased chance when sneaking.");
+        super("Dodge", EnchantTier.ULTIMATE, true, 5, GearType.ARMOR, "Has a chance to dodge physical", "attacks, increased chance when sneaking.");
         this.reloadValues();
     }
 

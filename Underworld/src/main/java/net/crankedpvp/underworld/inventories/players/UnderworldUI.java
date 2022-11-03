@@ -34,10 +34,15 @@ public class UnderworldUI {
     }
 
     private GuiItem getStatsItem() {
-        ItemBuilder itemBuilder = new ItemBuilder(SkullUtils.getSkullFromPlayer(this.i_really_enjoyed_coding_this_shit_gui));
-        itemBuilder.setName("&d&lStats");
+        ItemBuilder itemBuilder = new ItemBuilder(Material.LEATHER_CHESTPLATE);
+        itemBuilder.setName("&3&lUnderworld Gear");
         itemBuilder.setLore();
-        return new GuiItem(itemBuilder.colorize().build());
+        return new GuiItem(itemBuilder.colorize().build(), event -> {
+            this.i_really_enjoyed_coding_this_shit_gui.closeInventory();
+            UnderworldGearUI underworldGearUI = new UnderworldGearUI(this.i_really_enjoyed_coding_this_shit_gui);
+            underworldGearUI.getUnderworldGearInventory().open(this.i_really_enjoyed_coding_this_shit_gui);
+            this.i_really_enjoyed_coding_this_shit_gui.playSound(this.i_really_enjoyed_coding_this_shit_gui.getLocation(), Sound.BAT_TAKEOFF, 2.0F, 2.0F);
+        });
     }
 
     private GuiItem getLevelsItem() {

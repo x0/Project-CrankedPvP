@@ -124,14 +124,14 @@ public class Imp extends UnderworldBoss {
     @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(200)
+                .outgoingDamageIncrease(30)
                 .build();
     }
 
     @Override
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(200)
+                .outgoingDamageIncrease(35)
                 .potionEffects(Collections.singletonList(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 3, true, false)))
                 .build();
     }
@@ -139,7 +139,7 @@ public class Imp extends UnderworldBoss {
     @Override
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(250)
+                .outgoingDamageIncrease(40)
                 .potionEffects(Collections.singletonList(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 4, true, false)))
                 .build();
     }

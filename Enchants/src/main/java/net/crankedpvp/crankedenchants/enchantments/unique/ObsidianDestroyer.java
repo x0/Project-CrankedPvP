@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.unique;
 import com.massivecraft.factions.*;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
@@ -14,7 +14,7 @@ import org.bukkit.inventory.ItemStack;
 public class ObsidianDestroyer extends Enchantment {
 
     public ObsidianDestroyer() {
-        super("Obsidian Destroyer", EnchantTier.UNIQUE, false, 5, EnchantType.PICKAXE, "Chance to automatically break obsidian", "on swing.");
+        super("Obsidian Destroyer", EnchantTier.UNIQUE, false, 5, GearType.PICKAXE, "Chance to automatically break obsidian", "on swing.");
     }
 
     @EventHandler

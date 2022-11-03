@@ -5,7 +5,7 @@ import net.crankedpvp.crankedenchants.struct.cache.enchantscache.BleedStacksCach
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
@@ -29,7 +29,7 @@ public class Devour extends WeaponDamageEventEnchant implements Reloadable {
     private double particleSpeed = 0.1;
 
     public Devour() {
-        super("Devour", EnchantTier.LEGENDARY, 4, EnchantType.AXE, "Multiplies damage dealt to players with active bleed stacks", "from the Bleed enchantment.");
+        super("Devour", EnchantTier.LEGENDARY, 4, GearType.AXE, "Multiplies damage dealt to players with active bleed stacks", "from the Bleed enchantment.");
     }
 
     @Override

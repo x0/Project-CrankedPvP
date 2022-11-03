@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.heroic;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.BlockBreakEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.HeroicEnchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedenchants.utils.DetonateUtils;
 import org.bukkit.event.block.BlockBreakEvent;
@@ -11,7 +11,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 public class AtomicDetonate extends BlockBreakEventEnchant implements HeroicEnchantment {
 
     public AtomicDetonate() {
-        super("Atomic Detonate", EnchantTier.HEROIC, 2, EnchantType.TOOL, "&fMine blocks in a very large radius.");
+        super("Atomic Detonate", EnchantTier.HEROIC, 2, GearType.TOOL, "&fMine blocks in a very large radius.");
     }
 
     @Override

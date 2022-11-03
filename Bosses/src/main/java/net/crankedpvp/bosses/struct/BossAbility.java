@@ -6,10 +6,11 @@ import org.bukkit.entity.Player;
 
 import java.util.HashMap;
 import java.util.Locale;
+import java.util.UUID;
 
 public abstract class BossAbility {
 
-    private final HashMap<Integer, Long> bossAbilityCooldowns;
+    private final HashMap<UUID, Long> bossAbilityCooldowns;
 
     protected BossAbility() {
         this.bossAbilityCooldowns = new HashMap<>();
@@ -24,15 +25,15 @@ public abstract class BossAbility {
     public abstract double procChance();
 
     public void updateAbilityCooldown(LivingEntity entity) {
-        this.bossAbilityCooldowns.put(entity.getEntityId(), System.currentTimeMillis());
+        this.bossAbilityCooldowns.put(entity.getUniqueId(), System.currentTimeMillis());
     }
 
     public boolean isAbilityOnCooldown(LivingEntity entity) {
-        return (this.getCooldownLength() * 1000L) + this.bossAbilityCooldowns.getOrDefault(entity.getEntityId(), 0L) > System.currentTimeMillis();
+        return (this.getCooldownLength() * 1000L) + this.bossAbilityCooldowns.getOrDefault(entity.getUniqueId(), 0L) > System.currentTimeMillis();
     }
 
     public void removeFromCooldownCache(LivingEntity entity) {
-        this.bossAbilityCooldowns.remove(entity.getEntityId());
+        this.bossAbilityCooldowns.remove(entity.getUniqueId());
     }
 
     public void procAbility(Boss boss, LivingEntity bossEntity, Player player) {

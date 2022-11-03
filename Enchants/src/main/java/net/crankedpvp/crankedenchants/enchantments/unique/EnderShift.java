@@ -5,7 +5,7 @@ import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.Effect;
@@ -37,7 +37,7 @@ public class EnderShift extends ArmorIncomingPVPDamageEventEnchant implements Re
     private double particleSpeed = 0.1;
 
     public EnderShift() {
-        super("Ender Shift", EnchantTier.UNIQUE, false, 3, EnchantType.BOOTS_AND_HELMET, "&fGives speed and health boost when on low health", "&ffor a temporary amount of time.");
+        super("Ender Shift", EnchantTier.UNIQUE, false, 3, GearType.BOOTS_AND_HELMET, "&fGives speed and health boost when on low health", "&ffor a temporary amount of time.");
         this.reloadValues();
     }
 

@@ -41,7 +41,7 @@ public class ConfigManager {
     @RequiredArgsConstructor
     public enum ConfigFile {
 
-        SETTINGS("settings.yml"),
+        GEAR_SETTINGS("gear-settings.yml"),
         ;
 
         private final String fileName;

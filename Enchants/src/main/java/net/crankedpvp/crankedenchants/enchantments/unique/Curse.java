@@ -4,12 +4,11 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 public class Curse extends ArmorIncomingPVPDamageEventEnchant {
@@ -20,7 +19,7 @@ public class Curse extends ArmorIncomingPVPDamageEventEnchant {
     private int cooldown = 50;
 
     public Curse() {
-        super("Curse", EnchantTier.UNIQUE, false, 5, EnchantType.CHESTPLATE, "Gives strength, slowness and resistance at low hp.");
+        super("Curse", EnchantTier.UNIQUE, false, 5, GearType.CHESTPLATE, "Gives strength, slowness and resistance at low hp.");
     }
 
     @Override

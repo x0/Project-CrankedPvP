@@ -5,7 +5,7 @@ import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.DiminishCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -23,7 +23,7 @@ public class Diminish extends ArmorIncomingPVPDamageEventEnchant {
     private DecimalFormat df;
 
     public Diminish() {
-        super("Diminish", EnchantTier.LEGENDARY, false, 6, EnchantType.CHESTPLATE, "When this effect procs, the next", "attack dealt to you cannot deal more", "than the total amount of damage / 2", "you took from the previous attack.");
+        super("Diminish", EnchantTier.LEGENDARY, false, 6, GearType.CHESTPLATE, "When this effect procs, the next", "attack dealt to you cannot deal more", "than the total amount of damage / 2", "you took from the previous attack.");
         this.df = new DecimalFormat("#.##");
     }
 

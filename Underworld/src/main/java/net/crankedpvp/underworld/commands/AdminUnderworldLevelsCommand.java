@@ -20,7 +20,6 @@ import org.bukkit.entity.Player;
 @Command("cul")
 public class AdminUnderworldLevelsCommand extends CommandBase {
 
-
     private final UnderworldLevelManager underworldLevelManager;
     private final UnderworldPlayerManager underworldPlayerManager;
 

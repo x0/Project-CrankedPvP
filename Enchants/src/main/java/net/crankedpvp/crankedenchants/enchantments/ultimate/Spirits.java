@@ -4,7 +4,7 @@ import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.Sound;
 import org.bukkit.entity.Creature;
@@ -19,7 +19,7 @@ import org.bukkit.metadata.FixedMetadataValue;
 public class Spirits extends ArmorIncomingPVPDamageEventEnchant {
 
     public Spirits() {
-        super("Spirits", EnchantTier.ULTIMATE,false,  10, EnchantType.ARMOR, "&fChance to spawn blazes that attack", "&fyour target.");
+        super("Spirits", EnchantTier.ULTIMATE,false,  10, GearType.ARMOR, "&fChance to spawn blazes that attack", "&fyour target.");
     }
 
     @Override

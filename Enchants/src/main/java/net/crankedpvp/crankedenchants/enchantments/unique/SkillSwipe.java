@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.unique;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.XPUtils;
 import org.bukkit.entity.LivingEntity;
@@ -16,7 +16,7 @@ public class SkillSwipe extends WeaponDamageEventEnchant {
     private double procChance = 0.4;
 
     public SkillSwipe() {
-        super("Skill Swipe", EnchantTier.UNIQUE, 5, EnchantType.SWORD, "A chance to steal some of your enemy's EXP every time you damage them.");
+        super("Skill Swipe", EnchantTier.UNIQUE, 5, GearType.SWORD, "A chance to steal some of your enemy's EXP every time you damage them.");
     }
 
     @Override

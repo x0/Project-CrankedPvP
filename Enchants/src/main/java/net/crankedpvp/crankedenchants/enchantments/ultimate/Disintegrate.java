@@ -2,7 +2,7 @@ package net.crankedpvp.crankedenchants.enchantments.ultimate;
 
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.entity.LivingEntity;
@@ -13,7 +13,7 @@ import org.bukkit.inventory.ItemStack;
 public class Disintegrate extends WeaponDamageEventEnchant {
 
     public Disintegrate() {
-        super("Disintegrate", EnchantTier.ULTIMATE, 4, EnchantType.SWORD, "Chance to deal double durability damage to all enemy armor", "with every attack.");
+        super("Disintegrate", EnchantTier.ULTIMATE, 4, GearType.SWORD, "Chance to deal double durability damage to all enemy armor", "with every attack.");
     }
 
     @Override

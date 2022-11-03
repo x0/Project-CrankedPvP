@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.legendary;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.entity.LivingEntity;
@@ -17,7 +17,7 @@ public class Blacksmith extends WeaponDamageEventEnchant {
     private double procChance = 0.06;
 
     public Blacksmith() {
-        super("Blacksmith", EnchantTier.LEGENDARY, 5, EnchantType.AXE, "Chance to heal your most damaged piece of armor", "by 1-2 durability whenever you hit a player,", " but when it procs your attack will", "only deal 50% of the normal damage.");
+        super("Blacksmith", EnchantTier.LEGENDARY, 5, GearType.AXE, "Chance to heal your most damaged piece of armor", "by 1-2 durability whenever you hit a player,", " but when it procs your attack will", "only deal 50% of the normal damage.");
     }
 
     @Override

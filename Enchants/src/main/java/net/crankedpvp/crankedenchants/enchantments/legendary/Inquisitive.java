@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.legendary;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDeathEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -15,7 +15,7 @@ public class Inquisitive extends WeaponDeathEventEnchant {
     private int expMultiplier = 2;
 
     public Inquisitive() {
-        super("Inquisitive", EnchantTier.LEGENDARY, 4, EnchantType.SWORD, "Increases EXP drops from mobs.");
+        super("Inquisitive", EnchantTier.LEGENDARY, 4, GearType.SWORD, "Increases EXP drops from mobs.");
     }
 
     @Override

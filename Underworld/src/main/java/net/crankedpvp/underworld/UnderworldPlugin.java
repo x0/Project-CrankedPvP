@@ -11,6 +11,7 @@ import net.crankedpvp.storageutils.utils.ItemStackDeserializer;
 import net.crankedpvp.storageutils.utils.ItemStackSerializer;
 import net.crankedpvp.storageutils.utils.LocationDeserializer;
 import net.crankedpvp.storageutils.utils.LocationSerializer;
+import net.crankedpvp.underworld.commands.AdminUnderworldEssenceCommand;
 import net.crankedpvp.underworld.commands.AdminUnderworldLevelsCommand;
 import net.crankedpvp.underworld.commands.AdminWaveSpawnerCommand;
 import net.crankedpvp.underworld.commands.UnderworldCommand;
@@ -18,6 +19,8 @@ import net.crankedpvp.underworld.listeners.UnderworldEnchantsListener;
 import net.crankedpvp.underworld.listeners.UnderworldMobListener;
 import net.crankedpvp.underworld.listeners.UnderworldPlayerListeners;
 import net.crankedpvp.underworld.listeners.WaveSpawnerListeners;
+import net.crankedpvp.underworld.struct.config.ConfigManager;
+import net.crankedpvp.underworld.struct.gear.UnderworldGearManager;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
 import net.crankedpvp.underworld.struct.mobs.bosses.*;
@@ -43,6 +46,8 @@ public class UnderworldPlugin extends JavaPlugin {
     private UnderworldLevelManager underworldLevelManager;
     private UnderworldPlayerManager underworldPlayerManager;
     private CommandManager commandManager;
+    private ConfigManager configManager;
+    private UnderworldGearManager underworldGearManager;
 
     private Gson gson;
 
@@ -58,14 +63,16 @@ public class UnderworldPlugin extends JavaPlugin {
                 .newBuilder()
                 .registerTypeAdapter(ItemStack.class, new ItemStackDeserializer()).setLenient()
                 .registerTypeAdapter(ItemStack.class, new ItemStackSerializer()).setLenient()
+                .registerTypeAdapter(Location.class, new UnderworldPlayerGearSerializer()).serializeNulls().setLenient()
                 .registerTypeAdapter(Boss.class, new BossSerializer()).setLenient()
                 .registerTypeAdapter(Boss.class, new BossDeserializer()).setLenient()
                 .registerTypeAdapter(Location.class, new LocationSerializer()).setLenient()
                 .registerTypeAdapter(Location.class, new LocationDeserializer()).setLenient()
-                .registerTypeAdapter(Location.class, new EnchantedItemBuilderSerializer()).setLenient()
-                .registerTypeAdapter(Location.class, new UnderworldPlayerGearSerializer()).setLenient()
                 .create();
 
+
+        this.configManager = new ConfigManager(this);
+        this.configManager.setupFiles();
 
         this.waveSpawnerManager = new WaveSpawnerManager(this);
         this.waveSpawnerManager.loadAll();
@@ -78,8 +85,11 @@ public class UnderworldPlugin extends JavaPlugin {
         this.underworldLevelManager = new UnderworldLevelManager();
         this.underworldLevelManager.loadAll();
 
+        this.underworldGearManager = new UnderworldGearManager(this);
+        this.underworldGearManager.initialisePricesAndTypes();
+
         this.commandManager = new CommandManager(this);
-        this.commandManager.register(new AdminWaveSpawnerCommand(this), new AdminUnderworldLevelsCommand(this), new UnderworldCommand(this));
+        this.commandManager.register(new AdminWaveSpawnerCommand(this), new AdminUnderworldLevelsCommand(this), new UnderworldCommand(this), new AdminUnderworldEssenceCommand(this));
 
         PluginUtils.registerListeners(this, new WaveSpawnerListeners(this), new UnderworldPlayerListeners(this), new UnderworldMobListener(this), new UnderworldEnchantsListener());
 

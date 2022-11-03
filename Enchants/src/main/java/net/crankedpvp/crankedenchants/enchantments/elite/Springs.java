@@ -3,18 +3,17 @@ package net.crankedpvp.crankedenchants.enchantments.elite;
 import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.RomanNumeral;
 import org.bukkit.entity.Player;
-import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 
 public class Springs extends ArmorEquipEventEnchant {
 
     public Springs() {
-        super("Springs", EnchantTier.ELITE, false, 3, EnchantType.BOOTS, "&fAdded extreme jump boost when equipped.");
+        super("Springs", EnchantTier.ELITE, false, 3, GearType.BOOTS, "&fAdded extreme jump boost when equipped.");
     }
 
     @Override

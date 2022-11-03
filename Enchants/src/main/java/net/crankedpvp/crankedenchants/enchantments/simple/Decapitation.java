@@ -2,7 +2,7 @@ package net.crankedpvp.crankedenchants.enchantments.simple;
 
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDeathEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import org.bukkit.entity.LivingEntity;
@@ -12,7 +12,7 @@ import org.bukkit.event.entity.EntityDeathEvent;
 public class Decapitation extends WeaponDeathEventEnchant {
 
     public Decapitation() {
-        super("Decapitation", EnchantTier.SIMPLE, 3, EnchantType.AXE, "Victims have a chance of dropping their head on death.");
+        super("Decapitation", EnchantTier.SIMPLE, 3, GearType.AXE, "Victims have a chance of dropping their head on death.");
     }
 
     @Override

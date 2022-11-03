@@ -4,7 +4,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -18,7 +18,7 @@ public class Judgement extends ArmorIncomingPVPDamageEventEnchant {
     @ConfigValue
     private int durationInSeconds = 3;
     public Judgement() {
-        super("Judgement", EnchantTier.LEGENDARY, false, 5, EnchantType.ARMOR, "Chance of adding regeneration to", "yourself when being attacked");
+        super("Judgement", EnchantTier.LEGENDARY, false, 5, GearType.ARMOR, "Chance of adding regeneration to", "yourself when being attacked");
     }
 
     @Override

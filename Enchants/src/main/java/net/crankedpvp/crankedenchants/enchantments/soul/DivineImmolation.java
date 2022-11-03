@@ -10,7 +10,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnch
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.DrainSoulEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedutils.utils.EssentialsUtils;
@@ -44,7 +44,7 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
     private Essentials essentials;
 
     public DivineImmolation() {
-        super("Divine Immolation", EnchantTier.SOUL, 4, EnchantType.SWORD, "Active soul enchant. Your weapons are imbued with divine fire,", "turning all your physical attacks into Area of Effect spells", "and igniting divine fire upon all nearby enemies.");
+        super("Divine Immolation", EnchantTier.SOUL, 4, GearType.SWORD, "Active soul enchant. Your weapons are imbued with divine fire,", "turning all your physical attacks into Area of Effect spells", "and igniting divine fire upon all nearby enemies.");
         this.reloadValues();
         this.essentials = EssentialsUtils.getEssentials();
         this.particle = new ParticleBuilder(ParticleEffect.LAVA)

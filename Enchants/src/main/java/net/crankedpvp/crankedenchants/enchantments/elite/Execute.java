@@ -4,7 +4,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Effect;
@@ -35,7 +35,7 @@ public class Execute extends WeaponDamageEventEnchant implements Reloadable {
     private double particleSpeed = 0.1;
 
     public Execute() {
-        super("Execute", EnchantTier.ELITE, 7, EnchantType.WEAPON, "Damage buff when your target is at low hp.");
+        super("Execute", EnchantTier.ELITE, 7, GearType.WEAPON, "Damage buff when your target is at low hp.");
     }
 
     @Override

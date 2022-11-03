@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.ultimate;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
@@ -20,7 +20,7 @@ public class Block extends WeaponDamageEventEnchant {
     private int damageDecrease = 20;
 
     public Block() {
-        super("Block", EnchantTier.ULTIMATE, 3, EnchantType.SWORD, "A chance to increase damage and redirect an attack.");
+        super("Block", EnchantTier.ULTIMATE, 3, GearType.SWORD, "A chance to increase damage and redirect an attack.");
     }
 
     @Override

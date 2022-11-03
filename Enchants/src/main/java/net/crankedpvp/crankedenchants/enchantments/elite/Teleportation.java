@@ -7,7 +7,7 @@ import net.crankedpvp.crankedenchants.events.EnchantProcEvent;
 import net.crankedpvp.crankedenchants.events.EnchantProcOnEntityEvent;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
@@ -21,7 +21,7 @@ import org.bukkit.inventory.ItemStack;
 public class Teleportation extends Enchantment {
 
     public Teleportation() {
-        super("Teleportation", EnchantTier.ELITE, false, 5, EnchantType.BOW, "When an ally or faction member is hit", "with your arrow, you teleport to them.");
+        super("Teleportation", EnchantTier.ELITE, false, 5, GearType.BOW, "When an ally or faction member is hit", "with your arrow, you teleport to them.");
     }
 
     @EventHandler

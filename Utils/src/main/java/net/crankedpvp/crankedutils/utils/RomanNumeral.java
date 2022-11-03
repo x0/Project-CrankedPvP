@@ -27,6 +27,7 @@ public class RomanNumeral {
     }
 
     public static String convertToRoman(int N) {
+        if (N == 0) return "0";
         String roman = "";
         for (int i = 0; i < numbers.length; i++) {
             while (N >= numbers[i]) {

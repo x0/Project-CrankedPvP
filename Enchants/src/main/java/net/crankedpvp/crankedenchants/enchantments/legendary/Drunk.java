@@ -3,17 +3,16 @@ package net.crankedpvp.crankedenchants.enchantments.legendary;
 import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.RomanNumeral;
 import org.bukkit.entity.Player;
-import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 public class Drunk extends ArmorEquipEventEnchant {
 
     public Drunk() {
-        super("Drunk", EnchantTier.LEGENDARY, false, 4, EnchantType.HELMET, "Slowness and slow swing with", "buffed strength.");
+        super("Drunk", EnchantTier.LEGENDARY, false, 4, GearType.HELMET, "Slowness and slow swing with", "buffed strength.");
     }
 
     @Override

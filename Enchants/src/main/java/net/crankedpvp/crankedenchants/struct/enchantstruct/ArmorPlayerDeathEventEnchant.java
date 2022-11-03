@@ -5,7 +5,7 @@ import net.crankedpvp.crankedenchants.events.EnchantProcEvent;
 import net.crankedpvp.crankedenchants.events.EnchantProcOnEntityDeathEvent;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -13,7 +13,7 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 
 public abstract class ArmorPlayerDeathEventEnchant extends Enchantment {
 
-    public ArmorPlayerDeathEventEnchant(String name, EnchantTier tier, boolean stackable, int max, EnchantType type, String... description) {
+    public ArmorPlayerDeathEventEnchant(String name, EnchantTier tier, boolean stackable, int max, GearType type, String... description) {
         super(name, tier, stackable, max, type, description);
     }
 

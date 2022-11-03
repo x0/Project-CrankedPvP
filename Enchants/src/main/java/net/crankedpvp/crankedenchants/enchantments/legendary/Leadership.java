@@ -7,7 +7,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorOutgoingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Entity;
@@ -23,7 +23,7 @@ public class Leadership extends ArmorOutgoingPVPDamageEventEnchant {
     private int range = 12;
 
     public Leadership() {
-        super("Leadership", EnchantTier.LEGENDARY, false, 5, EnchantType.ARMOR, "The more allies near you, the more damage you deal.");
+        super("Leadership", EnchantTier.LEGENDARY, false, 5, GearType.ARMOR, "The more allies near you, the more damage you deal.");
     }
 
     @Override

@@ -7,7 +7,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.GameMode;
 import org.bukkit.Sound;
@@ -25,7 +25,7 @@ public class Shockwave extends ArmorIncomingPVPDamageEventEnchant {
     private int range = 5;
 
     public Shockwave() {
-        super("Shockwave", EnchantTier.ELITE, false, 5, EnchantType.CHESTPLATE, "Chance of explosive knockback", "surrounding players when you are hit.");
+        super("Shockwave", EnchantTier.ELITE, false, 5, GearType.CHESTPLATE, "Chance of explosive knockback", "surrounding players when you are hit.");
     }
 
     @Override

@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.legendary;
 import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.RomanNumeral;
 import org.bukkit.entity.Player;
@@ -12,7 +12,7 @@ import org.bukkit.potion.PotionEffectType;
 public class Overload extends ArmorEquipEventEnchant {
 
     public Overload() {
-        super("Overload", EnchantTier.LEGENDARY, false, 3, EnchantType.ARMOR, "Increases the wearer's total health.");
+        super("Overload", EnchantTier.LEGENDARY, false, 3, GearType.ARMOR, "Increases the wearer's total health.");
     }
 
     @Override

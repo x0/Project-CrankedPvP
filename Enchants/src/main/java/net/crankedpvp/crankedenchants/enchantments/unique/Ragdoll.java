@@ -4,7 +4,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.IronGolem;
@@ -19,7 +19,7 @@ public class Ragdoll extends ArmorIncomingPVPDamageEventEnchant {
     private double procChance = 0.05;
 
     public Ragdoll() {
-        super("Ragdoll", EnchantTier.UNIQUE, false, 4, EnchantType.ARMOR, "Whenever you take damage you are pushed far back.");
+        super("Ragdoll", EnchantTier.UNIQUE, false, 4, GearType.ARMOR, "Whenever you take damage you are pushed far back.");
     }
 
     @Override

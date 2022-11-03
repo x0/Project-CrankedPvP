@@ -7,7 +7,7 @@ import net.crankedpvp.crankedenchants.struct.custommobs.EntityTypes;
 import net.crankedpvp.crankedenchants.struct.custommobs.UndeadRuseZombie;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
@@ -25,7 +25,7 @@ public class UndeadRuse extends ArmorIncomingPVPDamageEventEnchant {
     private int cooldown = 200;
 
     public UndeadRuse() {
-        super("Undead Ruse", EnchantTier.ELITE, false, 10, EnchantType.ARMOR, "When hit you have a chance to spawn zombie hordes", "to distract and disorient your opponents.");
+        super("Undead Ruse", EnchantTier.ELITE, false, 10, GearType.ARMOR, "When hit you have a chance to spawn zombie hordes", "to distract and disorient your opponents.");
     }
 
     @Override

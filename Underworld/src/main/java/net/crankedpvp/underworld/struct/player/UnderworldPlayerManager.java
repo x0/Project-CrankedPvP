@@ -15,7 +15,7 @@ public class UnderworldPlayerManager extends NewSaveLoadManager<UUID, Underworld
 
     public UnderworldPlayer getOrCreate(Player player) {
         if (this.getFromCache(player.getUniqueId()) == null) {
-            this.addToCache(new UnderworldPlayer(player.getUniqueId(), 0, 0, WaveSpawnerTier.TIER_I, 0, new UnderworldPlayerGear()));
+            this.addToCache(new UnderworldPlayer(player.getUniqueId()));
         }
 
         return this.getFromCache(player.getUniqueId());

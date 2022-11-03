@@ -160,12 +160,12 @@ public class EnchantedItemBuilder {
 
     }
 
-    public void removeEnchantment(Enchantment enchantment) {
+    public EnchantedItemBuilder removeEnchantment(Enchantment enchantment) {
         this.enchantsCompound.removeKey(enchantment.getID());
         ItemStack item = this.nbtItem.getItem();
         ItemMeta itemMeta = item.getItemMeta();
         List<String> lore = itemMeta.getLore();
-        if (lore == null) return;
+        if (lore == null) return this;
 
         for (int i = 0; i < this.getEnchantments().size() + 1; i++) {
             if (lore.get(i).contains(enchantment.getName())) {
@@ -177,6 +177,7 @@ public class EnchantedItemBuilder {
 
         itemMeta.setLore(lore);
         this.nbtItem.getItem().setItemMeta(itemMeta);
+        return this;
     }
 
     public void removeEnchantment(String enchantmentID) {

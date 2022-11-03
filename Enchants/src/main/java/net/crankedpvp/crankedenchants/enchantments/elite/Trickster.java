@@ -4,7 +4,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -21,7 +21,7 @@ public class Trickster extends ArmorIncomingPVPDamageEventEnchant {
     private double procChance = 0.0125;
 
     public Trickster() {
-        super("Trickster", EnchantTier.ELITE, false, 8, EnchantType.ARMOR, "When hit you have a chance to teleport directly behind", "your opponent and take them by surprise.");
+        super("Trickster", EnchantTier.ELITE, false, 8, GearType.ARMOR, "When hit you have a chance to teleport directly behind", "your opponent and take them by surprise.");
     }
 
     @Override

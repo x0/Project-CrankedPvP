@@ -17,7 +17,7 @@ import net.crankedpvp.crankedenchants.enchantments.legendary.*;
 import net.crankedpvp.crankedenchants.enchantments.simple.*;
 import net.crankedpvp.crankedenchants.enchantments.ultimate.*;
 import net.crankedpvp.crankedenchants.enchantments.unique.*;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
 import org.bukkit.event.HandlerList;
@@ -118,12 +118,12 @@ public class EnchantRegister {
         return getEnchantments().stream().filter(customEnchantment -> (customEnchantment.getTier() == tier)).collect(Collectors.toList());
     }
 
-    public Collection<Enchantment> getEnchantments(EnchantType type) {
+    public Collection<Enchantment> getEnchantments(GearType type) {
         Validate.notNull(type);
         return getEnchantments().stream().filter(customEnchantment -> (customEnchantment.getType() == type)).collect(Collectors.toList());
     }
 
-    public Collection<Enchantment> getOrderedEnchantments(EnchantType type) {
+    public Collection<Enchantment> getOrderedEnchantments(GearType type) {
         Validate.notNull(type);
         return getEnchantments().stream().filter(customEnchantment -> (customEnchantment.getType() == type)).sorted(Comparator.comparing(Enchantment::getTier)).collect(Collectors.toList());
     }

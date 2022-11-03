@@ -6,7 +6,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamag
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Silenceable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Effect;
 import org.bukkit.Material;
@@ -31,7 +31,7 @@ public class Armored extends ArmorIncomingPVPDamageEventEnchant implements Silen
     private double particleSpeed = 0.05;
 
     public Armored() {
-        super("Armored", EnchantTier.LEGENDARY, true, 4, EnchantType.ARMOR, "Decreases damage from enemy swords by", "x1.85 per level");
+        super("Armored", EnchantTier.LEGENDARY, true, 4, GearType.ARMOR, "Decreases damage from enemy swords by", "x1.85 per level");
         this.reloadValues();
     }
 
@@ -39,7 +39,7 @@ public class Armored extends ArmorIncomingPVPDamageEventEnchant implements Silen
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
         if (!(attacker instanceof Player)) return;
         if (((Player) attacker).getItemInHand() == null) return;
-        if (!EnchantType.SWORD.getItems().contains(((Player) attacker).getItemInHand().getType())) return;
+        if (!GearType.SWORD.getItems().contains(((Player) attacker).getItemInHand().getType())) return;
 
         double damageNegation = enchantInfo.getLevel() * damageNegationMultiplier;
         super.getDamageHandler().reduceDamage(damageNegation, event, this.getName());

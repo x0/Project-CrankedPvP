@@ -4,7 +4,7 @@ import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.events.EnchantProcEvent;
 import net.crankedpvp.crankedenchants.events.EnchantProcOnEntityEvent;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
@@ -17,7 +17,7 @@ import org.bukkit.inventory.ItemStack;
 
 public abstract class WeaponDamageEventEnchant extends Enchantment {
 
-    public WeaponDamageEventEnchant(String name, EnchantTier tier, int max, EnchantType type, String... description) {
+    public WeaponDamageEventEnchant(String name, EnchantTier tier, int max, GearType type, String... description) {
         super(name, tier, false, max, type, description);
     }
 

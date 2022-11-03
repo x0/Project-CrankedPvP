@@ -4,7 +4,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -17,7 +17,7 @@ public class Poisoned extends ArmorIncomingPVPDamageEventEnchant {
     private double procChance = 0.003;
 
     public Poisoned() {
-        super("Poisoned", EnchantTier.ELITE, false, 4, EnchantType.ARMOR, " Chance to give poison to your attacker.");
+        super("Poisoned", EnchantTier.ELITE, false, 4, GearType.ARMOR, " Chance to give poison to your attacker.");
     }
 
     @Override

@@ -5,7 +5,7 @@ import net.crankedpvp.crankedenchants.struct.cache.enchantscache.DominateCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
@@ -35,7 +35,7 @@ public class Dominate extends WeaponDamageEventEnchant implements Reloadable {
     private double particleSpeed = 0.1;
 
     public Dominate() {
-        super("Dominate", EnchantTier.ULTIMATE, 4, EnchantType.SWORD, "Chance to weaken enemy players on hit, causing them", "to deal (level x 5%) less damage for (level x 2) seconds.");
+        super("Dominate", EnchantTier.ULTIMATE, 4, GearType.SWORD, "Chance to weaken enemy players on hit, causing them", "to deal (level x 5%) less damage for (level x 2) seconds.");
     }
 
     @Override

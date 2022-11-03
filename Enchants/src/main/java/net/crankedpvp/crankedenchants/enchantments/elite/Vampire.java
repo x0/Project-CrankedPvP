@@ -4,7 +4,7 @@ import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
@@ -20,7 +20,7 @@ public class Vampire extends WeaponDamageEventEnchant {
     private int cooldown = 20;
 
     public Vampire() {
-        super("Vampire", EnchantTier.ELITE, 3, EnchantType.SWORD, "A chance to heal you for up to 3hp", "a few seconds after you strike.");
+        super("Vampire", EnchantTier.ELITE, 3, GearType.SWORD, "A chance to heal you for up to 3hp", "a few seconds after you strike.");
     }
 
     @Override

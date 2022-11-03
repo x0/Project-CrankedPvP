@@ -5,7 +5,7 @@ import net.crankedpvp.crankedenchants.events.EnchantProcOnEntityEvent;
 import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.cache.WeakShotCooldown;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
@@ -24,7 +24,7 @@ public abstract class BowEventEnchant extends Enchantment {
 
     protected boolean hasEnoughPower = false;
 
-    public BowEventEnchant(String name, EnchantTier tier, int max, EnchantType type, String... description) {
+    public BowEventEnchant(String name, EnchantTier tier, int max, GearType type, String... description) {
         super(name, tier, false, max, type, description);
     }
 

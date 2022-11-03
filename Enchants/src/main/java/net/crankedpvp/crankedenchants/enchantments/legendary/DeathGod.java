@@ -4,7 +4,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -19,7 +19,7 @@ public class DeathGod extends ArmorIncomingPVPDamageEventEnchant {
     private String message = "&6&l* DEATH GOD [&6{heal-amount} HP&l] *";
 
     public DeathGod() {
-        super("Death God", EnchantTier.LEGENDARY, false, 3, EnchantType.HELMET, "Attacks that bring your HP to (level+4) hearts or lower", "have a chance to heal you for (level+5) hearts instead.");
+        super("Death God", EnchantTier.LEGENDARY, false, 3, GearType.HELMET, "Attacks that bring your HP to (level+4) hearts or lower", "have a chance to heal you for (level+5) hearts instead.");
     }
 
     @Override

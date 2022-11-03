@@ -7,7 +7,7 @@ import net.crankedpvp.crankedenchants.struct.cache.SoulModeCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.SoulEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.souls.SoulManager;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -44,7 +44,7 @@ public class Phoenix extends ArmorIncomingPVPDamageEventEnchant implements SoulE
 
 
     public Phoenix() {
-        super("Phoenix", EnchantTier.SOUL, false, 3, EnchantType.BOOTS, "Passive soul enchantment. An attack that would normally kill", "you will instead heal you to full HP. Can only be activated", "once every couple minutes.");
+        super("Phoenix", EnchantTier.SOUL, false, 3, GearType.BOOTS, "Passive soul enchantment. An attack that would normally kill", "you will instead heal you to full HP. Can only be activated", "once every couple minutes.");
         this.soulManager = CrankedEnchants.getInstance().getSoulManager();
         this.particle = new ParticleBuilder(ParticleEffect.FLAME)
                 .setAmount(50)

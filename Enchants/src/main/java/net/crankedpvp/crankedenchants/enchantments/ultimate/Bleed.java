@@ -10,7 +10,7 @@ import net.crankedpvp.crankedenchants.struct.cache.enchantscache.BleedStacksCach
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
@@ -30,7 +30,7 @@ public class Bleed extends WeaponDamageEventEnchant {
     private double procChance = 0.006;
 
     public Bleed() {
-        super("Bleed", EnchantTier.ULTIMATE, 6, EnchantType.AXE, "Applies bleed stacks to enemies that", "decrease their movement speed.");
+        super("Bleed", EnchantTier.ULTIMATE, 6, GearType.AXE, "Applies bleed stacks to enemies that", "decrease their movement speed.");
     }
 
     @Override

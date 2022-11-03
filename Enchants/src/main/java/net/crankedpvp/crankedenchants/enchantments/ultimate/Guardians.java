@@ -8,7 +8,7 @@ import net.crankedpvp.crankedenchants.struct.custommobs.GuardiansIronGolem;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
@@ -39,7 +39,7 @@ public class Guardians extends ArmorIncomingPVPDamageEventEnchant implements Rel
     private double particleSpeed = 0.1;
 
     public Guardians() {
-        super("Guardians", EnchantTier.ULTIMATE, false, 10, EnchantType.ARMOR, "Chance to spawn iron golems to assist", "you in combat and watch over you.");
+        super("Guardians", EnchantTier.ULTIMATE, false, 10, GearType.ARMOR, "Chance to spawn iron golems to assist", "you in combat and watch over you.");
     }
 
     @Override

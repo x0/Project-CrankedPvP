@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.unique;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -15,7 +15,7 @@ public class Ravenous extends WeaponDamageEventEnchant {
     private double procChance = 0.05;
 
     public Ravenous() {
-        super("Ravenous", EnchantTier.UNIQUE, 4, EnchantType.AXE, "A chance to regain hunger.");
+        super("Ravenous", EnchantTier.UNIQUE, 4, GearType.AXE, "A chance to regain hunger.");
     }
 
     @Override

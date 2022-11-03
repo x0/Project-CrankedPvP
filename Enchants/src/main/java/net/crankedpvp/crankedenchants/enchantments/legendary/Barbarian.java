@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.legendary;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Material;
@@ -17,7 +17,7 @@ public class Barbarian extends WeaponDamageEventEnchant {
     private int damageBuff = 20;
 
     public Barbarian() {
-        super("Barbarian", EnchantTier.LEGENDARY, 4, EnchantType.AXE, "Multiplies damage against players who are wielding an AXE", " at the time they are hit.");
+        super("Barbarian", EnchantTier.LEGENDARY, 4, GearType.AXE, "Multiplies damage against players who are wielding an AXE", " at the time they are hit.");
     }
 
     @Override

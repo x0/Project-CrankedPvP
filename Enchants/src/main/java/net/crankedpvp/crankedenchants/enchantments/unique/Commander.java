@@ -7,7 +7,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.GameMode;
@@ -26,7 +26,7 @@ public class Commander extends ArmorIncomingPVPDamageEventEnchant {
     private int range = 6;
 
     public Commander() {
-        super("Commander", EnchantTier.UNIQUE, false, 5, EnchantType.ARMOR, "Nearby allies are given haste.");
+        super("Commander", EnchantTier.UNIQUE, false, 5, GearType.ARMOR, "Nearby allies are given haste.");
     }
 
     @Override

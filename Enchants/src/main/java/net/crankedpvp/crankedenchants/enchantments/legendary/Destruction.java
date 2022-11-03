@@ -7,7 +7,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.GameMode;
 import org.bukkit.entity.LivingEntity;
@@ -28,7 +28,7 @@ public class Destruction extends ArmorIncomingPVPDamageEventEnchant {
     private int cooldown = 30;
 
     public Destruction() {
-        super("Destruction", EnchantTier.LEGENDARY, false, 5, EnchantType.HELMET, "Automatically damages and debuffs all nearby enemies.");
+        super("Destruction", EnchantTier.LEGENDARY, false, 5, GearType.HELMET, "Automatically damages and debuffs all nearby enemies.");
     }
 
     @Override

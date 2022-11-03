@@ -1,6 +1,6 @@
 package net.crankedpvp.crankedenchants.struct.items;
 
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.NbtTags;
 import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -76,12 +76,12 @@ public class OrbBuilder extends CustomItem {
     }
 
     public enum OrbType {
-        WEAPON(EnchantType.WEAPON),
-        ARMOR(EnchantType.ARMOR);
+        WEAPON(GearType.WEAPON),
+        ARMOR(GearType.ARMOR);
 
-        final EnchantType applicableItems;
+        final GearType applicableItems;
 
-        OrbType(EnchantType applicableItems) {
+        OrbType(GearType applicableItems) {
             this.applicableItems = applicableItems;
         }
 

@@ -6,7 +6,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamag
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Silenceable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Effect;
 import org.bukkit.Material;
@@ -31,7 +31,7 @@ public class Valor extends ArmorIncomingPVPDamageEventEnchant implements Silence
     private double particleSpeed = 0.05;
 
     public Valor() {
-        super("Valor", EnchantTier.ULTIMATE, true, 5, EnchantType.ARMOR, "Reduces incoming damage while wilding", "a sword up to 22.5%");
+        super("Valor", EnchantTier.ULTIMATE, true, 5, GearType.ARMOR, "Reduces incoming damage while wilding", "a sword up to 22.5%");
         this.reloadValues();
     }
 
@@ -40,7 +40,7 @@ public class Valor extends ArmorIncomingPVPDamageEventEnchant implements Silence
         if (!(attacker instanceof Player)) return;
         Player attackerPlayer = ((Player) attacker);
         if (attackerPlayer.getItemInHand() == null) return;
-        if (!EnchantType.SWORD.getItems().contains(attackerPlayer.getItemInHand().getType())) return;
+        if (!GearType.SWORD.getItems().contains(attackerPlayer.getItemInHand().getType())) return;
         super.getDamageHandler().reduceDamage(damageNegation * enchantInfo.getLevel(), event, this.getName());
         this.particle.setLocation(victim.getLocation()).display(PVPUtils.getNearbyPlayersExceptPlayer(victim, 20));
         victim.playEffect(victim.getLocation(), Effect.STEP_SOUND, Material.GOLD_BLOCK);

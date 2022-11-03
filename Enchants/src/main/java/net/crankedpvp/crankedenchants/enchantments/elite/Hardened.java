@@ -5,7 +5,7 @@ import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.entity.LivingEntity;
@@ -30,7 +30,7 @@ public class Hardened extends ArmorIncomingPVPDamageEventEnchant implements Relo
     private double particleSpeed = 0.1;
 
     public Hardened() {
-        super("Hardened", EnchantTier.ELITE, false, 3, EnchantType.ARMOR, "Armor takes less durability damage.");
+        super("Hardened", EnchantTier.ELITE, false, 3, GearType.ARMOR, "Armor takes less durability damage.");
     }
 
     @Override

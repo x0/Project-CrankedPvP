@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.elite;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
@@ -18,7 +18,7 @@ public class Greatsword extends WeaponDamageEventEnchant {
     private double damageBuff = 20;
 
     public Greatsword() {
-        super("Greatsword", EnchantTier.ELITE, 5, EnchantType.SWORD, "Multiplies damage against players who are wielding a BOW", "at the time they are hit. ");
+        super("Greatsword", EnchantTier.ELITE, 5, GearType.SWORD, "Multiplies damage against players who are wielding a BOW", "at the time they are hit. ");
     }
 
     @Override

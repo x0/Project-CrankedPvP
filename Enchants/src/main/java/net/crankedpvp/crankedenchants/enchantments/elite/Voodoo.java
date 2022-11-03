@@ -5,7 +5,7 @@ import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorOutgoingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -34,7 +34,7 @@ public class Voodoo extends ArmorOutgoingPVPDamageEventEnchant implements Reload
     private double particleSpeed = 0.1;
 
     public Voodoo() {
-        super("Voodoo", EnchantTier.ELITE, false, 6, EnchantType.ARMOR, "Has a chance to deal weakness to", "your enemy.");
+        super("Voodoo", EnchantTier.ELITE, false, 6, GearType.ARMOR, "Has a chance to deal weakness to", "your enemy.");
     }
 
     @Override

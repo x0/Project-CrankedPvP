@@ -2,7 +2,7 @@ package net.crankedpvp.crankedenchants.enchantments.simple;
 
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -10,7 +10,7 @@ import org.bukkit.potion.PotionEffectType;
 public class Glowing extends ArmorEquipEventEnchant {
 
     public Glowing() {
-        super("Glowing", EnchantTier.SIMPLE, false,1, EnchantType.HELMET, "Added Night Vision when equipped.");
+        super("Glowing", EnchantTier.SIMPLE, false,1, GearType.HELMET, "Added Night Vision when equipped.");
     }
 
     @Override

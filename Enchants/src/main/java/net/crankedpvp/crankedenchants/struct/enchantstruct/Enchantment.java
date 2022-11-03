@@ -2,7 +2,7 @@ package net.crankedpvp.crankedenchants.struct.enchantstruct;
 
 import net.crankedpvp.crankedenchants.struct.cache.EnchantCooldownCache;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
@@ -27,10 +27,10 @@ public abstract class Enchantment implements Listener {
     private final EnchantTier tier;
     private final boolean stackable;
     private final int max;
-    private final EnchantType type;
+    private final GearType type;
     private final DamageHandler damageHandler;
 
-    public Enchantment(String name, EnchantTier tier, boolean stackable, int max, EnchantType type, String... description) {
+    public Enchantment(String name, EnchantTier tier, boolean stackable, int max, GearType type, String... description) {
         this.name = name;
         this.description = Arrays.asList(description);
         this.tier = tier;

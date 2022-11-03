@@ -5,7 +5,7 @@ import net.crankedpvp.crankedenchants.struct.cache.enchantscache.RageStacksCache
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
@@ -35,7 +35,7 @@ public class Rage extends WeaponDamageEventEnchant implements Reloadable {
     private double particleSpeed = 0.05;
 
     public Rage() {
-        super("Rage", EnchantTier.LEGENDARY, 6, EnchantType.WEAPON, "More consecutive hits cause more", "damage to be dealt.");
+        super("Rage", EnchantTier.LEGENDARY, 6, GearType.WEAPON, "More consecutive hits cause more", "damage to be dealt.");
         this.reloadValues();
     }
 

@@ -9,7 +9,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamag
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Silenceable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
@@ -39,7 +39,7 @@ public class Cactus extends ArmorIncomingPVPDamageEventEnchant implements Silenc
     private final double particleSpeed = 0.05;
 
     public Cactus() {
-        super("Cactus", EnchantTier.ELITE, false, 2, EnchantType.ARMOR, "Injures your attacker but does not", "affect your durability.");
+        super("Cactus", EnchantTier.ELITE, false, 2, GearType.ARMOR, "Injures your attacker but does not", "affect your durability.");
         this.reloadValues();
     }
 

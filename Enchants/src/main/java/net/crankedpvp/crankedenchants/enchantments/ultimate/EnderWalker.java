@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.ultimate;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -11,7 +11,7 @@ import org.bukkit.event.entity.EntityDamageEvent;
 public class EnderWalker extends Enchantment {
 
     public EnderWalker() {
-        super("Ender Walker", EnchantTier.ULTIMATE, false, 5, EnchantType.BOOTS, "Wither and Poison do not injur and have a chance", "to heal at high levels. ");
+        super("Ender Walker", EnchantTier.ULTIMATE, false, 5, GearType.BOOTS, "Wither and Poison do not injur and have a chance", "to heal at high levels. ");
     }
 
     @EventHandler

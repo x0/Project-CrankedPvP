@@ -4,16 +4,14 @@ import com.massivecraft.factions.*;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.BlockBreakEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.BlockUtil;
-import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.inventory.ItemStack;
 
 import java.util.Arrays;
 import java.util.List;
@@ -23,7 +21,7 @@ public class Tray extends BlockBreakEventEnchant {
     private final FPlayers fPlayers = FPlayers.getInstance();
 
     public Tray() {
-        super("Tray", EnchantTier.LEGENDARY, 1, EnchantType.PICKAXE, "&fMine netherrack blocks in a large radius.");
+        super("Tray", EnchantTier.LEGENDARY, 1, GearType.PICKAXE, "&fMine netherrack blocks in a large radius.");
     }
 
     public static List<Material> trayWhiteListedBlocks = Arrays.asList(Material.NETHERRACK);

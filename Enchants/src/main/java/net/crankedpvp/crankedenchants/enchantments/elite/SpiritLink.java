@@ -7,7 +7,7 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Entity;
@@ -27,7 +27,7 @@ public class SpiritLink extends ArmorIncomingPVPDamageEventEnchant {
     private int healAmount = 5;
 
     public SpiritLink() {
-        super("Spirit Link", EnchantTier.ELITE, false, 5, EnchantType.CHESTPLATE, "Heals nearby faction/allies when you are damaged.");
+        super("Spirit Link", EnchantTier.ELITE, false, 5, GearType.CHESTPLATE, "Heals nearby faction/allies when you are damaged.");
     }
 
     @Override

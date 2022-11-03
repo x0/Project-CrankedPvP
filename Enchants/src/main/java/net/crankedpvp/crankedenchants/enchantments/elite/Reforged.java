@@ -2,7 +2,7 @@ package net.crankedpvp.crankedenchants.enchantments.elite;
 
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -14,7 +14,7 @@ import org.bukkit.inventory.ItemStack;
 public class Reforged extends WeaponDamageEventEnchant {
 
     public Reforged() {
-        super("Reforged", EnchantTier.ELITE,10, EnchantType.WEAPONS_AND_TOOLS, "Protects durability, items will take longer to break.");
+        super("Reforged", EnchantTier.ELITE,10, GearType.WEAPONS_AND_TOOLS, "Protects durability, items will take longer to break.");
     }
 
     @Override

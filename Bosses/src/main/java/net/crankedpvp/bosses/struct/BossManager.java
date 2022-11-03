@@ -6,42 +6,43 @@ import org.bukkit.entity.Player;
 
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.UUID;
 
 public class BossManager {
 
-    private final HashMap<Integer, BossInfo> aliveBosses;
+    private final HashMap<UUID, BossInfo> aliveBosses;
 
     public BossManager() {
         this.aliveBosses = new HashMap<>();
     }
 
     public void addBossToCache(LivingEntity entity, Boss boss) {
-        this.aliveBosses.put(entity.getEntityId(), new BossInfo(boss, entity));
+        this.aliveBosses.put(entity.getUniqueId(), new BossInfo(boss, entity));
     }
 
     public void removeBossFromCache(Entity entity) {
-        this.aliveBosses.remove(entity.getEntityId());
+        this.aliveBosses.remove(entity.getUniqueId());
     }
 
     public Collection<BossInfo> getAllAliveBossesInfo() {
         return this.aliveBosses.values();
     }
 
-    public Collection<Integer> getAllAliveBossesIds() {
+    public Collection<UUID> getAllAliveBossesIds() {
         return this.aliveBosses.keySet();
     }
 
     public boolean isBoss(Entity entity) {
         if (!(entity instanceof LivingEntity)) return false;
-        return this.aliveBosses.containsKey(entity.getEntityId());
+        return this.aliveBosses.containsKey(entity.getUniqueId());
     }
 
     public Boss getBoss(Entity entity) {
-        return this.aliveBosses.get(entity.getEntityId()).getBoss();
+        return this.aliveBosses.get(entity.getUniqueId()).getBoss();
     }
 
     public BossInfo getBossInfo(Entity entity) {
-        return this.aliveBosses.get(entity.getEntityId());
+        return this.aliveBosses.get(entity.getUniqueId());
     }
 
     private void clearCache() {

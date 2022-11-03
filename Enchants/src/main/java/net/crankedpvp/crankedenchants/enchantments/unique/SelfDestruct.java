@@ -7,7 +7,7 @@ import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -26,7 +26,7 @@ import java.util.Random;
 public class SelfDestruct extends ArmorIncomingPVPDamageEventEnchant {
 
     public SelfDestruct() {
-        super("Self Destruct", EnchantTier.UNIQUE, false, 3, EnchantType.ARMOR, "When close to death buffed TnT spawns around you.");
+        super("Self Destruct", EnchantTier.UNIQUE, false, 3, GearType.ARMOR, "When close to death buffed TnT spawns around you.");
     }
 
     @Override

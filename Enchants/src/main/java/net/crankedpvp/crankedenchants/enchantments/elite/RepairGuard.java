@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.elite;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -16,7 +16,7 @@ public class RepairGuard extends ArmorEquipEventEnchant {
     private int duration = 8;
 
     public RepairGuard() {
-        super("Repair Guard", EnchantTier.ELITE, false, 3, EnchantType.ARMOR, "Whenever you remove a low durability piece of armor to repair it,", "ou will get up to 10 absorption hearts (depending on level)", "while you are fixing it.");
+        super("Repair Guard", EnchantTier.ELITE, false, 3, GearType.ARMOR, "Whenever you remove a low durability piece of armor to repair it,", "ou will get up to 10 absorption hearts (depending on level)", "while you are fixing it.");
     }
 
     @Override

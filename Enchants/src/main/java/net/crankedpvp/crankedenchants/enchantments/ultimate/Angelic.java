@@ -5,13 +5,11 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.tasks.AngelicTask;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.scheduler.BukkitTask;
 
 public class Angelic extends ArmorIncomingPVPDamageEventEnchant {
 
@@ -25,7 +23,7 @@ public class Angelic extends ArmorIncomingPVPDamageEventEnchant {
     private long timesItHeals = 4;
 
     public Angelic() {
-        super("Angelic", EnchantTier.ULTIMATE, true, 5, EnchantType.ARMOR, "Heals health over time whenever", "damaged by an enemy.");
+        super("Angelic", EnchantTier.ULTIMATE, true, 5, GearType.ARMOR, "Heals health over time whenever", "damaged by an enemy.");
     }
 
     @Override

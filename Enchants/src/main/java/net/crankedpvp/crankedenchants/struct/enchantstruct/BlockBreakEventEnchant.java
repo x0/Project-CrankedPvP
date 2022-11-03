@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.struct.enchantstruct;
 import net.crankedpvp.crankedenchants.events.EnchantProcEvent;
 import net.crankedpvp.crankedenchants.events.EnchantProcOnBlockEvent;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
@@ -12,7 +12,7 @@ import org.bukkit.inventory.ItemStack;
 
 public abstract class BlockBreakEventEnchant extends Enchantment {
 
-    public BlockBreakEventEnchant(String name, EnchantTier tier, int max, EnchantType type, String... description) {
+    public BlockBreakEventEnchant(String name, EnchantTier tier, int max, GearType type, String... description) {
         super(name, tier, false, max, type, description);
     }
 

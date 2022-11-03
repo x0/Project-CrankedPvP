@@ -12,7 +12,7 @@ import net.crankedpvp.crankedenchants.struct.cache.enchantscache.NaturesWrathCac
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.SoulEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.souls.SoulManager;
 import net.crankedpvp.crankedenchants.tasks.NaturesWrathTask;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
@@ -54,7 +54,7 @@ public class NaturesWrath extends ArmorIncomingPVPDamageEventEnchant implements 
     private final ParticleBuilder lavaParticle;
 
     public NaturesWrath() {
-        super("Natures Wrath", EnchantTier.SOUL, false, 4, EnchantType.ARMOR, "Passive Soul Enchantment. Temporarily freeze all enemies in a massive area around you,", "pushing them back and dealing massive nature damage.");
+        super("Natures Wrath", EnchantTier.SOUL, false, 4, GearType.ARMOR, "Passive Soul Enchantment. Temporarily freeze all enemies in a massive area around you,", "pushing them back and dealing massive nature damage.");
         this.soulManager = CrankedEnchants.getInstance().getSoulManager();
         this.explosionParticle = new ParticleBuilder(ParticleEffect.EXPLOSION_LARGE)
                 .setAmount(5)

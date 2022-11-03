@@ -6,7 +6,7 @@ import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -48,7 +48,7 @@ public class RocketEscape extends ArmorIncomingPVPDamageEventEnchant implements 
     private final List<Player> noFallDamage;
 
     public RocketEscape() {
-        super("Rocket Escape", EnchantTier.ELITE, false, 3, EnchantType.BOOTS, "Chance to blast off into the air", "at low health.");
+        super("Rocket Escape", EnchantTier.ELITE, false, 3, GearType.BOOTS, "Chance to blast off into the air", "at low health.");
         this.noFallDamage = new ArrayList<>();
         this.reloadValues();
     }

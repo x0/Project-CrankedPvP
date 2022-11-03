@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.simple;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -15,7 +15,7 @@ public class Obliterate extends WeaponDamageEventEnchant {
     private double procChance = 0.1;
 
     public Obliterate() {
-        super("Obliterate", EnchantTier.SIMPLE, 5, EnchantType.AXE, "&fChance to give extreme knockback", "&fto your enemy.");
+        super("Obliterate", EnchantTier.SIMPLE, 5, GearType.AXE, "&fChance to give extreme knockback", "&fto your enemy.");
     }
 
     @Override

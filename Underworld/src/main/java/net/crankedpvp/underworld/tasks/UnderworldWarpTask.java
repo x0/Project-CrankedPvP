@@ -14,11 +14,13 @@ import org.bukkit.scheduler.BukkitRunnable;
 public class UnderworldWarpTask extends BukkitRunnable {
 
     private final Player player;
+    private final UnderworldPlayer underworldPlayer;
     private int teleportWarmupTime;
     private final Location location;
 
-    public UnderworldWarpTask(Player player) {
+    public UnderworldWarpTask(Player player, UnderworldPlayer underworldPlayer) {
         this.player = player;
+        this.underworldPlayer = underworldPlayer;
         this.teleportWarmupTime = 5;
         this.location = player.getLocation();
 
@@ -40,6 +42,7 @@ public class UnderworldWarpTask extends BukkitRunnable {
             if (InventoryUtils.isEmptyInventory(this.player)) {
                 this.player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7Pending teleportation request &ccancelled&7, You need an &cempty&7 inventory to warp to the underworld."));
                 CooldownUtils.removeCooldown(this.player, UnderworldWarpCooldown.COOLDOWN_NAME);
+                this.underworldPlayer.giveGear();
                 this.cancel();
                 return;
             }

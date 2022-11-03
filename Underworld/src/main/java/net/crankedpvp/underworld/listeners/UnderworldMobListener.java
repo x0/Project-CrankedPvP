@@ -44,13 +44,11 @@ public class UnderworldMobListener implements Listener {
 
         if (underworldBoss.getWaveSpawner(event.getEntity()) == null) return;
 
-
         WaveSpawner waveSpawner = underworldBoss.getWaveSpawner(event.getEntity());
         Player highestDmgPlayer = BossPlugin.getInstance().getBossManager().getBossInfo(event.getEntity()).getHighestDamage();
+        waveSpawner.addToCanCollectReward(highestDmgPlayer);
 
-        if (waveSpawner != null) {
-            waveSpawner.addToCanCollectReward(highestDmgPlayer);
-        }
+        underworldBoss.removeFromCache(event.getEntity());
 
         if (event.getKiller() == null) return;
 

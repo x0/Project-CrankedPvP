@@ -6,6 +6,7 @@ import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.inventories.wavespawner.WaveSpawnerSettingsUI;
+import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
 import net.crankedpvp.underworld.struct.wavespawner.BossToSpawn;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerManager;
@@ -106,6 +107,7 @@ public class WaveSpawnerListeners implements Listener {
 
         WaveSpawner waveSpawner = this.waveSpawnerManager.getFromCache(location);
         Player player = event.getPlayer();
+        UnderworldPlayer underworldPlayer = UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate(player);
 
         if (waveSpawner.isRewardAvailable()) {
             if (!waveSpawner.canPlayerCollectReward(player)) {
@@ -118,7 +120,8 @@ public class WaveSpawnerListeners implements Listener {
                 if(randomLootItem == null) return;
                 PlayerUtils.giveOrDropProtectedItem(event.getPlayer(), randomLootItem, 10);
             }
-            player.sendMessage(CC.translate("&4&lUnderworld &8➥ &7Reward Collected, the next wave will start shortly"));
+            int amountOfEssenceGiven = underworldPlayer.giveRandomAmountOfEssence();
+            player.sendMessage(CC.translate("&4&lUnderworld &8➥ &7Collected &c" + amountOfEssenceGiven + " essence&7 from the chest, the next wave will start shortly"));
             player.getWorld().playSound(player.getLocation(), Sound.ITEM_PICKUP, 1, 1);
             location.add(0.5, 0.6, 0.5);
             new ParticleBuilder(ParticleEffect.FIREWORKS_SPARK, location).setAmount(100).setSpeed(0.2f).setLocation(location).display(player);

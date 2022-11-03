@@ -3,7 +3,7 @@ package net.crankedpvp.crankedenchants.enchantments.legendary;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponIncomingDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantType;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -17,7 +17,7 @@ public class Inversion extends WeaponIncomingDamageEventEnchant {
     private double procChance = 0.035;
 
     public Inversion() {
-        super("Inversion", EnchantTier.LEGENDARY, 4, EnchantType.SWORD, "Damage dealt to you has a % chance to be blocked", "and heal you for 1-3 HP instead.");
+        super("Inversion", EnchantTier.LEGENDARY, 4, GearType.SWORD, "Damage dealt to you has a % chance to be blocked", "and heal you for 1-3 HP instead.");
     }
 
     @Override

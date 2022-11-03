@@ -1,9 +1,11 @@
 package net.crankedpvp.underworld.struct.typeadapters;
 
-import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
+import net.crankedpvp.crankedenchants.struct.EnchantRegister;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.storageutils.gson.*;
+import net.crankedpvp.underworld.struct.player.EnchantsAndLevels;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayerGear;
-import org.bukkit.inventory.ItemStack;
 
 import java.lang.reflect.Type;
 
@@ -13,34 +15,34 @@ public class UnderworldPlayerGearSerializer implements JsonDeserializer<Underwor
     public JsonElement serialize(UnderworldPlayerGear underworldPlayerGear, Type type, JsonSerializationContext jsonSerializationContext) {
         JsonObject jsonObject = new JsonObject();
 
-        System.out.println("saving gearsssss");
+        for (GearType gearType : underworldPlayerGear.getAllGearTypes()) {
+            JsonObject enchants = new JsonObject();
 
-        jsonObject.add("boots", serializeEnchantedItemBuilder(underworldPlayerGear.getBoots(), jsonSerializationContext));
-        jsonObject.add("leggings", serializeEnchantedItemBuilder(underworldPlayerGear.getLeggings(), jsonSerializationContext));
-        jsonObject.add("chestplate", serializeEnchantedItemBuilder(underworldPlayerGear.getChestplate(), jsonSerializationContext));
-        jsonObject.add("helmet", serializeEnchantedItemBuilder(underworldPlayerGear.getHelmet(), jsonSerializationContext));
-        jsonObject.add("weapon", serializeEnchantedItemBuilder(underworldPlayerGear.getWeapon(), jsonSerializationContext));
+            EnchantsAndLevels enchantsAndLevels = underworldPlayerGear.getEnchantsAndLevels(gearType);
+
+            for (Enchantment enchant : enchantsAndLevels.getEnchants()) {
+                enchants.add(enchant.getID(), new JsonPrimitive(enchantsAndLevels.getEnchantmentLevel(enchant)));
+            }
+
+            jsonObject.add(gearType.name(), enchants);
+        }
 
         return jsonObject;
     }
 
     @Override
     public UnderworldPlayerGear deserialize(JsonElement jsonElement, Type type, JsonDeserializationContext jsonDeserializationContext) throws JsonParseException {
-        JsonObject jsonObject = jsonElement.getAsJsonObject();
-        return new UnderworldPlayerGear(
-                this.deserializeEnchantedItemBuilder(jsonObject.get("helmet"), jsonDeserializationContext),
-                this.deserializeEnchantedItemBuilder(jsonObject.get("chestplate"), jsonDeserializationContext),
-                this.deserializeEnchantedItemBuilder(jsonObject.get("leggings"), jsonDeserializationContext),
-                this.deserializeEnchantedItemBuilder(jsonObject.get("boots"), jsonDeserializationContext),
-                this.deserializeEnchantedItemBuilder(jsonObject.get("weapon"), jsonDeserializationContext)
-        );
-    }
+        JsonObject gearTypeObject = jsonElement.getAsJsonObject();
+        UnderworldPlayerGear underworldPlayerGear = new UnderworldPlayerGear();
 
-    public EnchantedItemBuilder deserializeEnchantedItemBuilder(JsonElement json, JsonDeserializationContext context) {
-        return new EnchantedItemBuilder((ItemStack) context.deserialize(json, ItemStack.class));
-    }
+        for (String gearTypeString : gearTypeObject.keySet()) {
+            GearType gearType = GearType.valueOf(gearTypeString);
+            JsonObject enchantsObject = gearTypeObject.getAsJsonObject(gearTypeString);
+            for (String enchantAsString : enchantsObject.keySet()) {
+                underworldPlayerGear.getEnchantsAndLevels(gearType).addOrUpdateEnchantment(EnchantRegister.getInstance().getEnchantmentFromID(enchantAsString), enchantsObject.get(enchantAsString).getAsJsonPrimitive().getAsInt());
+            }
+        }
 
-    public JsonElement serializeEnchantedItemBuilder(EnchantedItemBuilder src, JsonSerializationContext context) {
-        return context.serialize(src.build(), ItemStack.class);
+        return underworldPlayerGear;
     }
 }
