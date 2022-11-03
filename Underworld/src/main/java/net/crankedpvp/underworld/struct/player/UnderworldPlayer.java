@@ -158,16 +158,16 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     }
 
     public void giveSword() {
-        this.getPlayer().getInventory().setItem(0, this.getGear().getItem(GearType.SWORD, Material.GOLD_SWORD).build());
+        this.getPlayer().getInventory().setItem(0, this.getGear().getItem(this.getWaveSpawnerTier(), GearType.SWORD, Material.GOLD_SWORD).build());
     }
 
     public void giveArmor() {
         this.getPlayer().getInventory().setArmorContents(
                 new ItemStack[] {
-                        this.getGear().getItem(GearType.BOOTS, Material.LEATHER_BOOTS).build(),
-                        this.getGear().getItem(GearType.LEGGINGS, Material.LEATHER_LEGGINGS).build(),
-                        this.getGear().getItem(GearType.CHESTPLATE, Material.LEATHER_CHESTPLATE).build(),
-                        this.getGear().getItem(GearType.HELMET, Material.LEATHER_HELMET).build()
+                        this.getGear().getItem(this.getWaveSpawnerTier(), GearType.BOOTS, Material.LEATHER_BOOTS).build(),
+                        this.getGear().getItem(this.getWaveSpawnerTier(), GearType.LEGGINGS, Material.LEATHER_LEGGINGS).build(),
+                        this.getGear().getItem(this.getWaveSpawnerTier(), GearType.CHESTPLATE, Material.LEATHER_CHESTPLATE).build(),
+                        this.getGear().getItem(this.getWaveSpawnerTier(), GearType.HELMET, Material.LEATHER_HELMET).build()
                 }
         );
         CrankedEnchantsAPI.reprocEnchants(this.getPlayer());

@@ -4,17 +4,32 @@ import lombok.Setter;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemFlag;
 
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.Map;
 
 @Setter
 public class UnderworldPlayerGear {
 
-    private final HashMap<GearType, EnchantsAndLevels> gearItems;
+    private final Map<GearType, EnchantsAndLevels> gearItems;
+
+    private static final Map<WaveSpawnerTier, Color> gearColor;
+
+    static {
+        gearColor = new HashMap<>();
+        gearColor.put(WaveSpawnerTier.TIER_I, Color.GRAY);
+        gearColor.put(WaveSpawnerTier.TIER_II, Color.GREEN);
+        gearColor.put(WaveSpawnerTier.TIER_III, Color.BLUE);
+        gearColor.put(WaveSpawnerTier.TIER_IV, Color.YELLOW);
+        gearColor.put(WaveSpawnerTier.TIER_V, Color.RED);
+        gearColor.put(WaveSpawnerTier.TIER_VI, Color.fromRGB(139, 0, 0));
+    }
     
     public UnderworldPlayerGear() {
         this.gearItems = new HashMap<>();
@@ -34,9 +49,10 @@ public class UnderworldPlayerGear {
         return this.gearItems.keySet();
     }
 
-    public EnchantedItemBuilder getItem(GearType gearType, Material material) {
+    public EnchantedItemBuilder getItem(WaveSpawnerTier waveSpawnerTier, GearType gearType, Material material) {
         Enchantment enchantment = gearType == GearType.SWORD ? Enchantment.DAMAGE_ALL : Enchantment.PROTECTION_ENVIRONMENTAL;
-        return new EnchantedItemBuilder(new ItemBuilder(material).setName("&c&lUnderworld " + gearType.getFormatedName())
+
+        ItemBuilder itemBuilder = new ItemBuilder(material).setName("&c&lUnderworld " + gearType.getFormatedName())
                 .addEnchantment(enchantment, 5)
                 .addLore(
                         "",
@@ -47,8 +63,12 @@ public class UnderworldPlayerGear {
                 )
                 .setUnbreakable(true)
                 .addItemFlag(ItemFlag.HIDE_UNBREAKABLE)
-                .colorize()
-                .build()
-        ).addEnchantments(getEnchantsAndLevels(gearType).getEnchantsAndLevelsMap());
+                .colorize();
+
+        if (gearType != GearType.SWORD) {
+            itemBuilder.setLeatherArmorColor(gearColor.get(waveSpawnerTier));
+        }
+
+        return new EnchantedItemBuilder(itemBuilder.build()).addEnchantments(getEnchantsAndLevels(gearType).getEnchantsAndLevelsMap());
     }
 }
