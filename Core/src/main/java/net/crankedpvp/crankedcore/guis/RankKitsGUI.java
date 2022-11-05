@@ -37,6 +37,9 @@ public class RankKitsGUI {
                     }));
                 } else {
                     gui.addItem(new GuiItem(getAvailableKit(kit, player), event -> {
+                        if(event.isLeftClick()) {
+                            kit.supplyKit(player);
+                        }
                         if (event.isRightClick()) {
                             //open preview
                         }

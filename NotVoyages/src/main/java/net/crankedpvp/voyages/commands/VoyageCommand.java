@@ -25,7 +25,8 @@ public class VoyageCommand extends CommandBase {
     }
 
     @SubCommand("start")
-    public void startCommand(final CommandSender commandSender, @Completion("#voyages") final VoyageRoom voyageRoom) {
+    public void startCommand(final CommandSender commandSender, @Completion("#voyages") final String string) {
+        VoyageRoom voyageRoom = this.plugin.getVoyageRoomRegister().getVoyageRoom(string);
         System.out.println(voyageRoom);
         System.out.println(voyageRoom.getID());
         voyageRoom.startCountdown();
