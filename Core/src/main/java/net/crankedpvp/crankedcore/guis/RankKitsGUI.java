@@ -38,6 +38,7 @@ public class RankKitsGUI {
                 } else {
                     gui.addItem(new GuiItem(getAvailableKit(kit, player), event -> {
                         if(event.isLeftClick()) {
+                            crankedUser.newCooldownOnKit(kit);
                             kit.supplyKit(player);
                         }
                         if (event.isRightClick()) {

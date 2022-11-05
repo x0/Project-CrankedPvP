@@ -52,7 +52,7 @@
         <module>DTC</module>
         <module>Toggles</module>
         <module>StarItems</module>
-        <module>NotVoyages</module>
+        <module>Voyages</module>
     </modules>
 
     <properties>

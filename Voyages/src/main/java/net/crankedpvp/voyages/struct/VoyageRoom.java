@@ -40,6 +40,8 @@ public abstract class VoyageRoom implements Listener {
     @Setter
     private RoomStatus roomStatus;
     private final RoomOptions roomOptions;
+    @Setter
+    private final boolean inUse;
 
     public VoyageRoom(final String name, final Location spawnLocation, final Map<UUID, VoyagePlayer> voyagePlayers, final RoomStatus roomStatus, final RoomTier roomTier, RoomOptions roomOptions) {
         this.plugin = VoyagePlugin.getInstance();
@@ -49,6 +51,7 @@ public abstract class VoyageRoom implements Listener {
         this.roomTier = roomTier;
         this.roomOptions = roomOptions;
         this.roomStatus = roomStatus;
+        this.inUse = false;
     }
 
     public String getID() {
@@ -65,14 +68,19 @@ public abstract class VoyageRoom implements Listener {
         AtomicInteger current = new AtomicInteger(5);
         this.countdownTaskID = this.plugin.getServer().getScheduler().scheduleAsyncRepeatingTask(this.plugin, () -> {
             current.getAndDecrement();
-            if(current.get() == 0) {
-                this.plugin.getServer().getScheduler().cancelTask(this.countdownTaskID);
-                this.sendTitleToAllParticipants("&a&l" + getName() + " Room Starting", "&7This room is now starting");
-                this.setRoomStatus(RoomStatus.IN_PROGRESS);
-                this.startVoyageRoom();
+            if(current.get() == 0)  {
+                this.finishCountdown();
+                return;
             }
-            this.sendTitleToAllParticipants("&c&l" + getName() + "Room", "&7Starting in &n" + current + "&r &7seconds");
+            this.getVoyagePlayers().values().stream().map(VoyagePlayer::getPlayer).forEach(player -> TitleUtils.sendTitle(player, CC.translate("&c&l" + getName() + " Room"), CC.translate("&7Starting in &n" + current + "&r &7seconds"), 0, 1, 0));
         }, 20L, 20L);
+    }
+
+    private void finishCountdown() {
+        this.plugin.getServer().getScheduler().cancelTask(this.countdownTaskID);
+        this.sendTitleToAllParticipants("&a&l" + getName() + " Room Starting", "&7This room is now starting");
+        this.setRoomStatus(RoomStatus.IN_PROGRESS);
+        this.startVoyageRoom();
     }
 
     public boolean tryJoinPlayer(Player player) {
@@ -80,6 +88,17 @@ public abstract class VoyageRoom implements Listener {
         this.addParticipant(new VoyagePlayer(player));
         this.joinVoyageRoom(player);
         return true;
+    }
+
+    public boolean tryLeavePlayer(Player player) {
+        if(this.getVoyagePlayers().isEmpty()) return false;
+        this.removeParticipant(new VoyagePlayer(player));
+        this.leaveVoyageRoom(player);
+        return true;
+    }
+
+    public void leaveVoyageRoom(VoyagePlayer voyagePlayer) {
+        this.leaveVoyageRoom(voyagePlayer.getPlayer());
     }
 
     public void addParticipant(VoyagePlayer participant) {
@@ -108,10 +127,6 @@ public abstract class VoyageRoom implements Listener {
 
     public boolean isFull() {
         return 8 <= this.voyagePlayers.size();
-    }
-
-    public void leaveVoyageRoom(VoyagePlayer voyagePlayer) {
-        this.leaveVoyageRoom(voyagePlayer.getPlayer());
     }
 
     public void sendMessageToAllParticipants(String message) {

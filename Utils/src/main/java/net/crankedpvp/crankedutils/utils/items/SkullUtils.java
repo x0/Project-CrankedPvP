@@ -4,7 +4,6 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
-import org.apache.commons.codec.binary.Base64;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -58,9 +57,26 @@ public class SkullUtils {
         return nbtItem.getItem();
     }
 
-    public static ItemStack getSkull(String skullTexture) {
+    public static ItemStack editSkullTexture(ItemStack itemStack, String skullTexture) {
+        if(itemStack == null || itemStack.getType() != Material.SKULL_ITEM) return null;
         if (skullTexture == null) throw new IllegalStateException("Skull Texture cannot be null!");
 
+        NBTItem nbtItem = new NBTItem(itemStack);
+        NBTCompound skullOwnerCompound = nbtItem.getCompound("SkullOwner");
+        if(skullOwnerCompound == null) return null;
+        if(skullOwnerCompound.hasKey("Id")) return null;
+        if(skullOwnerCompound.getCompound("Properties") == null) return null;
+        NBTCompound propertiesCompound = skullOwnerCompound.getCompound("Properties");
+        if(propertiesCompound == null) return null;
+        if(propertiesCompound.getCompoundList("textures") == null) return null;
+        propertiesCompound.getCompoundList("textures").forEach(nbtListCompound -> {
+            if(nbtListCompound.hasKey("Value")) nbtListCompound.getString("Value");
+        });
+        return nbtItem.getItem();
+    }
+
+    public static ItemStack getSkull(String skullTexture) {
+        if (skullTexture == null) throw new IllegalStateException("Skull Texture cannot be null!");
         return getSkull(DEFAULT_SKULL, skullTexture);
     }
 

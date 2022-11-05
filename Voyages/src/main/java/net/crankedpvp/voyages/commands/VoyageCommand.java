@@ -30,6 +30,7 @@ public class VoyageCommand extends CommandBase {
         System.out.println(voyageRoom);
         System.out.println(voyageRoom.getID());
         voyageRoom.startCountdown();
+        commandSender.sendMessage("started");
     }
 
     @SubCommand("join")
@@ -41,4 +42,16 @@ public class VoyageCommand extends CommandBase {
             player.sendMessage("full");
         }
     }
+
+    @SubCommand("leave")
+    public void leaveCommand(final Player player) {
+        for(VoyageRoom voyageRoom : this.plugin.getVoyageRoomRegister().getVoyageRooms()) {
+            if(!voyageRoom.isParticipant(player)) return;
+            if(voyageRoom.tryLeavePlayer(player)) {
+                player.sendMessage("left voyage room of ID: " + voyageRoom.getID());
+                return;
+            }
+        }
+    }
+
 }
