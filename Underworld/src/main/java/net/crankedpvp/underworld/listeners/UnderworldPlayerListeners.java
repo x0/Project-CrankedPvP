@@ -1,31 +1,50 @@
 package net.crankedpvp.underworld.listeners;
 
+import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.struct.config.ConfigManager;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
+import net.crankedpvp.underworld.struct.items.HealingGemBuilder;
+import net.crankedpvp.underworld.struct.player.HealingGemCooldown;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayerGear;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
+import net.crankedpvp.underworld.utils.UnderworldUtils;
+import org.bukkit.Sound;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryInteractEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.PlayerInventory;
+import xyz.xenondevs.particle.ParticleBuilder;
+import xyz.xenondevs.particle.ParticleEffect;
+
+import java.util.List;
 
 public class UnderworldPlayerListeners implements Listener {
 
     private final UnderworldPlayerManager underworldPlayerManager;
+    private final FileConfiguration config;
 
     public UnderworldPlayerListeners(UnderworldPlugin plugin) {
         this.underworldPlayerManager = plugin.getUnderworldPlayerManager();
+        this.config = plugin.getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS);
     }
 
     @EventHandler
@@ -35,15 +54,74 @@ public class UnderworldPlayerListeners implements Listener {
     }
 
     @EventHandler
-    public void onPlayerLeave(PlayerJoinEvent event) {
+    public void onPlayerInteractWithHealingGem(PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         if (!event.getPlayer().getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) return;
 
-        //TODO: do shit when players leaves underworld
+        Player player = event.getPlayer();
+
+        if (!UnderworldUtils.isHealingGem(player.getItemInHand())) return;
+
+        event.setCancelled(true);
+
+        if (CooldownUtils.isCooldownActive(player, HealingGemCooldown.COOLDOWN_NAME)) {
+            player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7The Healing gem is on cooldown for another &c" + CooldownUtils.getFormattedCooldown(player, HealingGemCooldown.COOLDOWN_NAME) + "&7."));
+            return;
+        }
+
+        HealingGemBuilder healingGemBuilder = new HealingGemBuilder(player.getItemInHand());
+        CrankedUtils.getInstance().getDamageHandler().healEntity(player, healingGemBuilder.getHealAmount(), "HealingGem");
+        player.getWorld().playSound(player.getLocation(), Sound.CHICKEN_EGG_POP, 1.0f, 1.0f);
+
+        new ParticleBuilder(ParticleEffect.HEART, player.getLocation().add(0, 1.5, 0))
+                .setAmount(200)
+                .setSpeed(0.1f)
+                .display(player);
+
+        CooldownUtils.registerCooldown(player, new HealingGemCooldown(healingGemBuilder.getCooldown()));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onPlayerInteractWithArmorInHand(PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        if (!event.getPlayer().getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) return;
+
+
+        Player player = event.getPlayer();
+
+        if (player.hasPermission("cranked.admin")) {
+            return;
+        }
+
+        if (ItemUtils.isArmor(player.getItemInHand())) {
+            event.setCancelled(true);
+        }
     }
 
     @EventHandler
     public void onCommandInUnderworld(PlayerCommandPreprocessEvent event) {
+        if (event.getPlayer().getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) return;
 
+        Player player = event.getPlayer();
+
+        if (player.hasPermission("cranked.admin")) {
+            return;
+        }
+
+        String command = event.getMessage().replace("/", "");
+        List<String> whitelistedCommands = this.config.getConfigurationSection("underworld").getStringList("whitelisted-commands");
+        List<String> blacklistedCommands = this.config.getConfigurationSection("underworld").getStringList("blacklisted-commands");
+
+        if (blacklistedCommands.stream().anyMatch(command::equals)) {
+            event.setCancelled(true);
+            player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7That command is &cnot &7allowed while in the underworld."));
+            return;
+        }
+
+        if (whitelistedCommands.stream().anyMatch(command::startsWith)) return;
+
+        event.setCancelled(true);
+        player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7That command is &cnot &7allowed while in the underworld."));
     }
 
     @EventHandler
@@ -51,11 +129,19 @@ public class UnderworldPlayerListeners implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (!player.getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) return;
 
+        if (player.hasPermission("cranked.admin")) return;
+
         if (event.getSlotType() == InventoryType.SlotType.ARMOR) {
             event.setCancelled(true);
+            return;
         }
 
-        if (event.getSlotType() == InventoryType.SlotType.QUICKBAR && event.getSlot() == 0) {
+        if (event.getSlotType() == InventoryType.SlotType.QUICKBAR && (event.getSlot() == 0 || event.getSlot() == 8)) {
+            event.setCancelled(true);
+            return;
+        }
+
+        if (event.getAction() == InventoryAction.HOTBAR_SWAP && (event.getHotbarButton() == 0 || event.getHotbarButton() == 8)) {
             event.setCancelled(true);
         }
     }

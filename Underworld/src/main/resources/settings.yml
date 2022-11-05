@@ -1,0 +1,5 @@
+underworld:
+  blacklisted-commands:
+    - warp
+  whitelisted-commands:
+    - bless

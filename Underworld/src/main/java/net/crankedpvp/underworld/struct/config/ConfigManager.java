@@ -42,6 +42,7 @@ public class ConfigManager {
     public enum ConfigFile {
 
         GEAR_SETTINGS("gear-settings.yml"),
+        SETTINGS("settings.yml"),
         ;
 
         private final String fileName;
