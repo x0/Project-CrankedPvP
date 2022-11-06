@@ -75,7 +75,7 @@ public class GloopGetaway extends StarItem implements Listener {
         if(!(attacker instanceof Player)) return;
         if (CooldownUtils.isCooldownActive(victim, "gloopGetawayAbility")) return;
         if(victim.getHealth() > victim.getMaxHealth() / 4) return;
-        if(Math.random() < 0.5) return;
+        if(Math.random() > 0.05) return;
         CooldownUtils.registerCooldown(victim, new GloopGetawayCooldown("gloopGetawayAbility", 90));
         victim.setVelocity(new Vector(0, 12, 0));
         PotionEffectUtils.addPotionEffect(victim, PotionEffectType.REGENERATION, 3, "GloopGetawayAbility", 3);
