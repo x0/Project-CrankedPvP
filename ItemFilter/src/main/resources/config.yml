@@ -46,7 +46,7 @@ settings:
         enable: true
         id: STAINED_GLASS_PANE:15
         name: ' '
-        lore: []
+        lore: []t
         glow: false
     items:
       Equipment:

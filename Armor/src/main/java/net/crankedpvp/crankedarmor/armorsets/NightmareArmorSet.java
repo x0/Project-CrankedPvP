@@ -1,12 +1,21 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import de.tr7zw.nbtapi.NBTItem;
+import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.cooldowns.HeadlessAbilityCooldown;
+import net.crankedpvp.crankedarmor.managers.HeadlessAbilityManager;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.minecraft.server.v1_8_R3.EntityPlayer;
+import net.minecraft.server.v1_8_R3.PacketPlayOutEntityEquipment;
+import net.minecraft.server.v1_8_R3.PacketPlayOutSetSlot;
 import org.bukkit.Material;
+import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
+import org.bukkit.craftbukkit.v1_8_R3.inventory.CraftItemStack;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -23,6 +32,13 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
 
     @ConfigValue
     private double damagePercentDecreaseFromPlayers = 10;
+
+    @ConfigValue
+    private double headlessAbilityChance = 2;
+
+    private HeadlessAbilityManager headlessAbilityManager = CrankedArmor.getInstance().getHeadlessAbilityManager();
+
+
 
     @Override
     public String getName() {
@@ -69,7 +85,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
         message.add(CC.translate("&8 ● &8+15% Outgoing Damage."));
         message.add(CC.translate("&8 ● &8-10% Incoming Damage."));
         message.add(CC.translate("&8 ● &8Headless Ability."));
-        message.add(CC.translate("&8 ● &8Chance to revert Negative Effects."));
+        message.add(CC.translate("&8 ● &8Negative effects have a chance to heal you."));
         message.add("");
         return message;
     }
@@ -85,7 +101,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&8 ● &8+15% Outgoing Damage."));
         lore.add(CC.translate("&8 ● &8-10% Incoming Damage."));
         lore.add(CC.translate("&8 ● &8Headless Ability."));
-        lore.add(CC.translate("&8 ● &8Chance to revert Negative Effects."));
+        lore.add(CC.translate("&8 ● &8Negative effects have a chance to heal you."));
         lore.add(CC.translate("&7(&oRequires all 4 nightmare set items.&7)"));
         return lore;
     }
@@ -93,8 +109,12 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "NightmareSet");
+            if (Math.random() < headlessAbilityChance * 0.01) {
+                headlessAbilityManager.activateAbility(attacker, (Player) attacked);
+            }
         }
     }
+
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
@@ -102,8 +122,10 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
         }
     }
 
-    //TODO chance to revert neg effects
+    //TODO Negative effects have a chance to heal you
     //TODO Headless ability
+
+
 
     @Override
     public Material getDisplayMaterial() {
@@ -146,7 +168,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate(""));
         lore.add(CC.translate("&7&oTeamwork makes the dream work,"));
         lore.add(CC.translate("&7&out a vision becomes a nightmare when"));
-        lore.add(CC.translate("&7&the leader has a big dream and a bad team."));
+        lore.add(CC.translate("&7the leader has a big dream and a bad team."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&8&lNIGHTMARE WEAPON BONUS"));
         lore.add(CC.translate("&8 ● &8+10% Outgoing Damage"));

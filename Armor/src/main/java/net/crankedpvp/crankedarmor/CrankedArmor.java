@@ -5,6 +5,7 @@ import net.crankedpvp.crankedarmor.commands.DebugArmorSetCommand;
 import net.crankedpvp.crankedarmor.listeners.LootboxListener;
 import net.crankedpvp.crankedarmor.language.LanguageHandler;
 import net.crankedpvp.crankedarmor.listeners.PlayerListener;
+import net.crankedpvp.crankedarmor.managers.HeadlessAbilityManager;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import lombok.Getter;
@@ -26,14 +27,14 @@ public class CrankedArmor extends JavaPlugin {
     private ArmorSetRegister armorSetRegister;
     private LanguageHandler languageHandler;
     private ArmorConfigManager armorConfigManager;
+    private  HeadlessAbilityManager headlessAbilityManager;
 
     @Override
     public void onEnable() {
         instance = this;
-
         this.languageHandler = new LanguageHandler(this);
         this.languageHandler.load();
-
+        this.headlessAbilityManager = new HeadlessAbilityManager();
         this.armorSetRegister = new ArmorSetRegister();
         this.armorSetRegister.initialize();
 
@@ -45,7 +46,6 @@ public class CrankedArmor extends JavaPlugin {
         this.registerCommandCompletion();
         this.commandManager.register(new AdminArmorSetCommand(this));
         this.commandManager.register(new DebugArmorSetCommand());
-
         this.registerListeners();
 
 
@@ -59,6 +59,8 @@ public class CrankedArmor extends JavaPlugin {
     private void registerListeners() {
         this.getServer().getPluginManager().registerEvents(new PlayerListener(), this);
         this.getServer().getPluginManager().registerEvents(new LootboxListener(this), this);
+        this.getServer().getPluginManager().registerEvents(headlessAbilityManager, this);
+
     }
 
 
