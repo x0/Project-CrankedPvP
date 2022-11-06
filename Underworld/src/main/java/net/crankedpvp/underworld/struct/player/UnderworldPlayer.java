@@ -9,6 +9,7 @@ import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.storageutils.gson.annotations.JsonAdapter;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.struct.items.HealingGemBuilder;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
 import net.crankedpvp.underworld.struct.typeadapters.UnderworldPlayerGearSerializer;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
@@ -62,6 +63,11 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     public void warpToTheUnderworld() {
         if (CooldownUtils.isCooldownActive(this.getPlayer(), UnderworldWarpCooldown.COOLDOWN_NAME)) {
             this.getPlayer().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You already have an active teleportation request."));
+            return;
+        }
+
+        if (this.getPlayer().getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) {
+            this.getPlayer().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You are already in the underworld."));
             return;
         }
 
@@ -154,7 +160,15 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     public void giveGear() {
         this.giveArmor();
         this.giveSword();
-        PotionEffectUtils.bless(getPlayer());
+        this.giveGem();
+
+        Bukkit.getScheduler().runTaskLater(UnderworldPlugin.getInstance(), () -> {
+            PotionEffectUtils.bless(getPlayer());
+        }, 1L);
+    }
+
+    public void giveGem() {
+        this.getPlayer().getInventory().setItem(8, new HealingGemBuilder().build());
     }
 
     public void giveSword() {
