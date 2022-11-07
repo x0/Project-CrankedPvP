@@ -46,8 +46,8 @@ public class WarzoneClaimListener implements Listener {
     public WarzoneClaimListener() {
         this.regions = new HashMap<>();
         this.regions.put("spawn_warzone", "spawnwarzoneclaimlimiter");
-        //this.regions.put("desert_warzone", "desertwarzoneclaimlimiter");
-        //this.regions.put("flat_warzone", "flatwarzoneclaimlimiter");
+        this.regions.put("desert_warzone", "desertwarzoneclaimlimiter");
+        this.regions.put("demonic_warzone", "demonicwarzoneclaimlimiter");
 
     }
 
