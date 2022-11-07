@@ -53,6 +53,7 @@
         <module>Toggles</module>
         <module>StarItems</module>
         <module>Voyages</module>
+        <module>CagePvP</module>
     </modules>
 
     <properties>
