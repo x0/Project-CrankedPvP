@@ -2,8 +2,8 @@ package net.crankedpvp.wildpvp.listeners;
 
 import net.crankedpvp.wildpvp.CagePvPPlugin;
 import net.crankedpvp.wildpvp.immune.ImmuneManager;
-import net.crankedpvp.wildpvp.wildpvp.WildPvP;
-import net.crankedpvp.wildpvp.wildpvp.WildPvPManager;
+import net.crankedpvp.wildpvp.wildpvp.CageMatch;
+import net.crankedpvp.wildpvp.wildpvp.CageMatchManager;
 import org.bukkit.ChatColor;
 import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -48,7 +48,7 @@ public class EntityListener implements Listener {
             }
          }
 
-         WildPvPManager wildPvPManager = this.instance.getWildPvPManager();
+         CageMatchManager cageMatchManager = this.instance.getWildPvPManager();
          ImmuneManager immuneManager = this.instance.getImmuneManager();
          FileConfiguration configLoad = this.instance.getConfig();
          if (immuneManager.hasImmune(damager)) {
@@ -59,10 +59,10 @@ public class EntityListener implements Listener {
             event.setCancelled(true);
             damager.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Damage.Immune.Player.Message")));
             damager.playSound(damager.getLocation(), Sound.VILLAGER_NO, 1.0F, 1.0F);
-         } else if (wildPvPManager.hasWildPvP(damager)) {
-            WildPvP wildPvP = wildPvPManager.getWildPvP(damager);
-            if (wildPvP.isParticipant(damaged)) {
-               if (wildPvP.isGrace()) {
+         } else if (cageMatchManager.hasWildPvP(damager)) {
+            CageMatch cageMatch = cageMatchManager.getWildPvP(damager);
+            if (cageMatch.isParticipant(damaged)) {
+               if (cageMatch.isGrace()) {
                   event.setCancelled(true);
                   damager.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Damage.Grace.Message")));
                   damager.playSound(damager.getLocation(), Sound.VILLAGER_NO, 1.0F, 1.0F);
@@ -73,7 +73,7 @@ public class EntityListener implements Listener {
                damager.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Damage.Match.Participant.Message")));
                damager.playSound(damager.getLocation(), Sound.VILLAGER_NO, 1.0F, 1.0F);
             }
-         } else if (wildPvPManager.hasWildPvP(damaged)) {
+         } else if (cageMatchManager.hasWildPvP(damaged)) {
             event.setCancelled(true);
             damager.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Damage.Match.Player.Message")));
             damager.playSound(damager.getLocation(), Sound.VILLAGER_NO, 1.0F, 1.0F);

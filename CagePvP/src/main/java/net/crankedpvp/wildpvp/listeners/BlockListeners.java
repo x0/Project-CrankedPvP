@@ -1,7 +1,7 @@
 package net.crankedpvp.wildpvp.listeners;
 
 import net.crankedpvp.wildpvp.CagePvPPlugin;
-import net.crankedpvp.wildpvp.wildpvp.WildPvPManager;
+import net.crankedpvp.wildpvp.wildpvp.CageMatchManager;
 import org.bukkit.ChatColor;
 import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -25,13 +25,13 @@ public class BlockListeners implements Listener {
    @EventHandler(priority = EventPriority.LOWEST)
    public void onBlockPlace(BlockPlaceEvent event) {
       Player player = event.getPlayer();
-      WildPvPManager wildPvPManager = this.instance.getWildPvPManager();
+      CageMatchManager cageMatchManager = this.instance.getWildPvPManager();
       FileConfiguration configLoad = this.instance.getConfig();
-      if (wildPvPManager.hasWildPvP(player)) {
+      if (cageMatchManager.hasWildPvP(player)) {
          event.setCancelled(true);
          player.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Block.Place.Match.Message")));
          player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1.0F, 1.0F);
-      } else if (wildPvPManager.hasWildPvP(event.getBlock().getChunk())) {
+      } else if (cageMatchManager.hasWildPvP(event.getBlock().getChunk())) {
          event.setCancelled(true);
          player.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Block.Place.Chunk.Message")));
          player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1.0F, 1.0F);
@@ -42,13 +42,13 @@ public class BlockListeners implements Listener {
    @EventHandler(priority = EventPriority.LOWEST)
    public void onBlockBreak(BlockBreakEvent event) {
       Player player = event.getPlayer();
-      WildPvPManager wildPvPManager = this.instance.getWildPvPManager();
+      CageMatchManager cageMatchManager = this.instance.getWildPvPManager();
       FileConfiguration configLoad = this.instance.getConfig();
-      if (wildPvPManager.hasWildPvP(player)) {
+      if (cageMatchManager.hasWildPvP(player)) {
          event.setCancelled(true);
          player.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Block.Break.Match.Message")));
          player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1.0F, 1.0F);
-      } else if (wildPvPManager.hasWildPvP(event.getBlock().getChunk())) {
+      } else if (cageMatchManager.hasWildPvP(event.getBlock().getChunk())) {
          event.setCancelled(true);
          player.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Block.Break.Chunk.Message")));
          player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1.0F, 1.0F);
@@ -58,13 +58,13 @@ public class BlockListeners implements Listener {
 
    @EventHandler(priority = EventPriority.LOWEST)
    public void onEntityExplode(EntityExplodeEvent event) {
-      WildPvPManager wildPvPManager = this.instance.getWildPvPManager();
+      CageMatchManager cageMatchManager = this.instance.getWildPvPManager();
       if (!this.instance.getConfig().getBoolean("WildPvP.EntityExplosion.Enable")) {
          Iterator blockListIterator = event.blockList().iterator();
 
          while(blockListIterator.hasNext()) {
             org.bukkit.block.Block block = (org.bukkit.block.Block)blockListIterator.next();
-            if (wildPvPManager.hasWildPvP(block.getChunk())) {
+            if (cageMatchManager.hasWildPvP(block.getChunk())) {
                blockListIterator.remove();
             }
          }

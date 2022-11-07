@@ -1,5 +1,6 @@
 package net.crankedpvp.lootfilter.guis;
 
+import com.massivecraft.factions.util.CC;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
@@ -20,7 +21,7 @@ public class LootFilterSubGUI {
     private final PaginatedGui lootFilterSubGUI;
 
     public LootFilterSubGUI(UUID uuid, LootTable lootTable) {
-        this.lootFilterSubGUI = new PaginatedGui(6, 54, lootTable.getFancyName() + " Filter");
+        this.lootFilterSubGUI = new PaginatedGui(6, 54, CC.strip(lootTable.getFancyName())+ " Filter");
         this.lootFilterSubGUI.setDefaultClickAction(event -> event.setCancelled(true));
 
         LootFilterData data = LootFilterPlugin.getInstance().getLootFilterManager().getLootFilterData(uuid);

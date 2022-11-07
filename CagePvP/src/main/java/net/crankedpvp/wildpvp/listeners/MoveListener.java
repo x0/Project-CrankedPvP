@@ -1,8 +1,8 @@
 package net.crankedpvp.wildpvp.listeners;
 
 import net.crankedpvp.wildpvp.CagePvPPlugin;
-import net.crankedpvp.wildpvp.wildpvp.WildPvP;
-import net.crankedpvp.wildpvp.wildpvp.WildPvPManager;
+import net.crankedpvp.wildpvp.wildpvp.CageMatch;
+import net.crankedpvp.wildpvp.wildpvp.CageMatchManager;
 import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -25,11 +25,11 @@ public class MoveListener implements Listener {
       Player player = event.getPlayer();
       Location fromLocation = event.getFrom();
       Location toLocation = event.getTo();
-      WildPvPManager wildPvPManager = this.instance.getWildPvPManager();
-      if (wildPvPManager.hasWildPvP(player)) {
+      CageMatchManager cageMatchManager = this.instance.getWildPvPManager();
+      if (cageMatchManager.hasWildPvP(player)) {
          if (player.hasPermission("cranked.admin")) return;
-         WildPvP wildPvP = wildPvPManager.getWildPvP(player);
-         if (fromLocation.getChunk().getX() == wildPvP.getChunk().getX() && fromLocation.getChunk().getZ() == wildPvP.getChunk().getZ() && (toLocation.getChunk().getX() != wildPvP.getChunk().getX() || toLocation.getChunk().getZ() != wildPvP.getChunk().getZ())) {
+         CageMatch cageMatch = cageMatchManager.getWildPvP(player);
+         if (fromLocation.getChunk().getX() == cageMatch.getChunk().getX() && fromLocation.getChunk().getZ() == cageMatch.getChunk().getZ() && (toLocation.getChunk().getX() != cageMatch.getChunk().getX() || toLocation.getChunk().getZ() != cageMatch.getChunk().getZ())) {
             Location location = player.getLocation().clone().add(fromLocation.toVector().subtract(toLocation.toVector()).normalize().multiply(2.0D));
             if (location.getBlock().getType().isSolid()) {
                location.setY(location.getWorld().getHighestBlockYAt(location));
@@ -48,13 +48,13 @@ public class MoveListener implements Listener {
       if (player.getGameMode() != GameMode.SPECTATOR) {
          Location fromLocation = event.getFrom();
          Location toLocation = event.getTo();
-         WildPvPManager wildPvPManager = this.instance.getWildPvPManager();
-         if (wildPvPManager.hasWildPvP(toLocation.getChunk())) {
+         CageMatchManager cageMatchManager = this.instance.getWildPvPManager();
+         if (cageMatchManager.hasWildPvP(toLocation.getChunk())) {
             if (player.hasPermission("cranked.admin")) return;
             if (player.hasPermission("essentials.tp.others")) return;
 
-            WildPvP wildPvP = wildPvPManager.getWildPvP(toLocation.getChunk());
-            if (!wildPvP.isParticipant(player)) {
+            CageMatch cageMatch = cageMatchManager.getWildPvP(toLocation.getChunk());
+            if (!cageMatch.isParticipant(player)) {
                Location location = player.getLocation().clone().add(fromLocation.toVector().subtract(toLocation.toVector()).normalize().multiply(2.0D));
                if (location.getBlock().getType().isSolid()) {
                   location.setY(location.getWorld().getHighestBlockYAt(location));

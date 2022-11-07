@@ -8,8 +8,8 @@ import net.crankedpvp.wildpvp.playerdata.PlayerData;
 import net.crankedpvp.wildpvp.utils.*;
 import net.crankedpvp.wildpvp.utils.inventory.Placeholder;
 import net.crankedpvp.wildpvp.utils.inventory.nInventoryUtil;
-import net.crankedpvp.wildpvp.wildpvp.WildPvP;
-import net.crankedpvp.wildpvp.wildpvp.WildPvPManager;
+import net.crankedpvp.wildpvp.wildpvp.CageMatch;
+import net.crankedpvp.wildpvp.wildpvp.CageMatchManager;
 import net.crankedpvp.wildpvp.worldguard.WorldGuardManager;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -41,7 +41,7 @@ public class Matches {
             final WorldGuardManager worldGuardManager = instance.getWorldGuardManager();
             final CombatTagManager combatTagManager = instance.getCombatTagManager();
             final FactionsManager factionsManager = instance.getFactionsManager();
-            final WildPvPManager wildPvPManager = instance.getWildPvPManager();
+            final CageMatchManager cageMatchManager = instance.getWildPvPManager();
             final ImmuneManager immuneManager = instance.getImmuneManager();
             final FileConfiguration configLoad = instance.getConfig();
             final PlayerData playerData = instance.getPlayerDataManager().getPlayerData(player);
@@ -67,7 +67,7 @@ public class Matches {
                } else if (is.getType() == Material.BOOK) {
                   event.setWillClose(false);
                   event.setWillDestroy(false);
-                  if (wildPvPManager.hasWildPvP(player)) {
+                  if (cageMatchManager.hasWildPvP(player)) {
                      Bukkit.getServer().dispatchCommand(player, "1v1 leave");
                      Matches.this.open(player);
                      return;
@@ -97,7 +97,7 @@ public class Matches {
                      return;
                   }
 
-                  if (wildPvPManager.hasWildPvP(player.getLocation().getChunk())) {
+                  if (cageMatchManager.hasWildPvP(player.getLocation().getChunk())) {
                      player.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Inventory.Matches.Chunk.Message")));
                      player.playSound(player.getLocation(), Sound.ANVIL_LAND, 1.0F, 1.0F);
                      return;
@@ -109,7 +109,7 @@ public class Matches {
                      return;
                   }
 
-                  WildPvP wildPvPx = wildPvPManager.createWildPvP(player, true);
+                  CageMatch wildPvPx = cageMatchManager.createWildPvP(player, true);
                   wildPvPx.showBorder(player);
                   player.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Inventory.Matches.Queued.Player.Message")));
                   player.playSound(player.getLocation(), Sound.ENDERDRAGON_GROWL, 1.0F, 1.0F);
@@ -135,22 +135,22 @@ public class Matches {
                   event.setWillDestroy(false);
                   UUID uuid = UUID.fromString(Objects.requireNonNull(NBTUtil.getTag(is, "Match")));
                   Player creator = Bukkit.getServer().getPlayer(uuid);
-                  if (wildPvPManager.hasWildPvP(creator)) {
-                     final WildPvP wildPvP = wildPvPManager.getWildPvP(creator);
-                     if (wildPvP.isParticipant(player)) {
+                  if (cageMatchManager.hasWildPvP(creator)) {
+                     final CageMatch cageMatch = cageMatchManager.getWildPvP(creator);
+                     if (cageMatch.isParticipant(player)) {
                         Bukkit.getServer().dispatchCommand(player, "1v1 leave");
                         Matches.this.open(player);
                         return;
                      }
 
                      if (event.getClick() == ClickType.LEFT) {
-                        if (wildPvPManager.hasWildPvP(player)) {
+                        if (cageMatchManager.hasWildPvP(player)) {
                            player.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Inventory.Matches.Already.Message")));
                            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 1.0F, 1.0F);
                            return;
                         }
 
-                        if (wildPvP.hasJoined()) {
+                        if (cageMatch.hasJoined()) {
                            player.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Inventory.Matches.Started.Message")));
                            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 1.0F, 1.0F);
                            return;
@@ -168,13 +168,13 @@ public class Matches {
                            return;
                         }
 
-                        wildPvP.setJoinLocation(player.getLocation().clone());
-                        wildPvP.teleport(player);
-                        wildPvP.setJoined(player);
-                        wildPvP.startMatch();
+                        cageMatch.setJoinLocation(player.getLocation().clone());
+                        cageMatch.teleport(player);
+                        cageMatch.setJoined(player);
+                        cageMatch.startMatch();
                         Bukkit.getServer().getScheduler().runTaskLater(instance, new Runnable() {
                            public void run() {
-                              wildPvP.showBorder(player);
+                              cageMatch.showBorder(player);
                            }
                         }, 30L);
                      } else if (event.getClick() == ClickType.RIGHT) {
@@ -191,39 +191,39 @@ public class Matches {
             });
             inv.setTitle(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Menus.Matches.Title")));
             inv.setRows(3);
-            if (wildPvPManager.hasWildPvP(player)) {
-               inv.addItem(inv.createItem(new ItemStack(Material.BOOK), ChatColor.translateAlternateColorCodes('&', configLoad.getString("Menus.Matches.Items.Information.Displayname")), configLoad.getStringList("Menus.Matches.Items.Information.Leave.Lore"), new Placeholder[]{new Placeholder("%active", NumberUtil.formatNumberByCommas(wildPvPManager.getActiveWildPvPs().size())), new Placeholder("%queued", NumberUtil.formatNumberByCommas(wildPvPManager.getPendingWildPvPs().size()))}, null, null), 22);
+            if (cageMatchManager.hasWildPvP(player)) {
+               inv.addItem(inv.createItem(new ItemStack(Material.BOOK), ChatColor.translateAlternateColorCodes('&', configLoad.getString("Menus.Matches.Items.Information.Displayname")), configLoad.getStringList("Menus.Matches.Items.Information.Leave.Lore"), new Placeholder[]{new Placeholder("%active", NumberUtil.formatNumberByCommas(cageMatchManager.getActiveWildPvPs().size())), new Placeholder("%queued", NumberUtil.formatNumberByCommas(cageMatchManager.getPendingWildPvPs().size()))}, null, null), 22);
             } else {
-               inv.addItem(inv.createItem(new ItemStack(Material.BOOK), ChatColor.translateAlternateColorCodes('&', configLoad.getString("Menus.Matches.Items.Information.Displayname")), configLoad.getStringList("Menus.Matches.Items.Information.Create.Lore"), new Placeholder[]{new Placeholder("%active", NumberUtil.formatNumberByCommas(wildPvPManager.getActiveWildPvPs().size())), new Placeholder("%queued", NumberUtil.formatNumberByCommas(wildPvPManager.getPendingWildPvPs().size()))}, null, null), 22);
+               inv.addItem(inv.createItem(new ItemStack(Material.BOOK), ChatColor.translateAlternateColorCodes('&', configLoad.getString("Menus.Matches.Items.Information.Displayname")), configLoad.getStringList("Menus.Matches.Items.Information.Create.Lore"), new Placeholder[]{new Placeholder("%active", NumberUtil.formatNumberByCommas(cageMatchManager.getActiveWildPvPs().size())), new Placeholder("%queued", NumberUtil.formatNumberByCommas(cageMatchManager.getPendingWildPvPs().size()))}, null, null), 22);
             }
 
             int index = playerData.getPage() * 36 - 36;
-            int endIndex = index >= wildPvPManager.getPendingWildPvPs().size() ? wildPvPManager.getPendingWildPvPs().size() - 1 : index + 36;
+            int endIndex = index >= cageMatchManager.getPendingWildPvPs().size() ? cageMatchManager.getPendingWildPvPs().size() - 1 : index + 36;
             int invSlot = -1;
             int nextEndIndex = 0;
                for(; index < endIndex; ++index) {
-                  if (wildPvPManager.getPendingWildPvPs().size() > index) {
+                  if (cageMatchManager.getPendingWildPvPs().size() > index) {
                      ++invSlot;
-                     WildPvP wildPvP = wildPvPManager.getPendingWildPvPs().get(index);
+                     CageMatch cageMatch = cageMatchManager.getPendingWildPvPs().get(index);
                      Placeholder[] placeholder;
                      if (factionsManager.hasFactions()) {
-                        placeholder = new Placeholder[]{new Placeholder("%playersnearby", String.valueOf(EntityUtil.getPlayersNearby(wildPvP.getLocation(), configLoad.getInt("WildPvP.Queued.PlayersNearby.Radius")).size() - 1)), new Placeholder("%player", wildPvP.getCreator().getName()), new Placeholder("%health", String.valueOf((int)wildPvP.getCreator().getHealth())), new Placeholder("%faction", factionsManager.getFactionName(wildPvP.getCreator()))};
+                        placeholder = new Placeholder[]{new Placeholder("%playersnearby", String.valueOf(EntityUtil.getPlayersNearby(cageMatch.getLocation(), configLoad.getInt("WildPvP.Queued.PlayersNearby.Radius")).size() - 1)), new Placeholder("%player", cageMatch.getCreator().getName()), new Placeholder("%health", String.valueOf((int) cageMatch.getCreator().getHealth())), new Placeholder("%faction", factionsManager.getFactionName(cageMatch.getCreator()))};
                      } else {
-                        placeholder = new Placeholder[]{new Placeholder("%playersnearby", String.valueOf(EntityUtil.getPlayersNearby(wildPvP.getLocation(), configLoad.getInt("WildPvP.Queued.PlayersNearby.Radius")).size() - 1)), new Placeholder("%player", wildPvP.getCreator().getName()), new Placeholder("%health", String.valueOf((int)wildPvP.getCreator().getHealth())), new Placeholder("%faction", "")};
+                        placeholder = new Placeholder[]{new Placeholder("%playersnearby", String.valueOf(EntityUtil.getPlayersNearby(cageMatch.getLocation(), configLoad.getInt("WildPvP.Queued.PlayersNearby.Radius")).size() - 1)), new Placeholder("%player", cageMatch.getCreator().getName()), new Placeholder("%health", String.valueOf((int) cageMatch.getCreator().getHealth())), new Placeholder("%faction", "")};
                      }
 
-                     if (wildPvP.isCreator(player)) {
-                        inv.addItem(inv.createItem(SkullUtil.getPlayerSkull(wildPvP.getCreator()), ChatColor.translateAlternateColorCodes('&', configLoad.getString("Menus.Matches.Items.Match.Displayname").replace("%player", wildPvP.getCreator().getName())), configLoad.getStringList("Menus.Matches.Items.Match.Leave.Lore"), placeholder, null, null), invSlot);
+                     if (cageMatch.isCreator(player)) {
+                        inv.addItem(inv.createItem(SkullUtil.getPlayerSkull(cageMatch.getCreator()), ChatColor.translateAlternateColorCodes('&', configLoad.getString("Menus.Matches.Items.Match.Displayname").replace("%player", cageMatch.getCreator().getName())), configLoad.getStringList("Menus.Matches.Items.Match.Leave.Lore"), placeholder, null, null), invSlot);
                      } else {
-                        inv.addItem(inv.createItem(SkullUtil.getPlayerSkull(wildPvP.getCreator()), ChatColor.translateAlternateColorCodes('&', configLoad.getString("Menus.Matches.Items.Match.Displayname").replace("%player", wildPvP.getCreator().getName())), configLoad.getStringList("Menus.Matches.Items.Match.Enter.Lore"), placeholder, null, null), invSlot);
+                        inv.addItem(inv.createItem(SkullUtil.getPlayerSkull(cageMatch.getCreator()), ChatColor.translateAlternateColorCodes('&', configLoad.getString("Menus.Matches.Items.Match.Displayname").replace("%player", cageMatch.getCreator().getName())), configLoad.getStringList("Menus.Matches.Items.Match.Enter.Lore"), placeholder, null, null), invSlot);
                      }
 
                      inv.createInventory();
-                     inv.addItemStack(NBTUtil.addTag(inv.getInventory().getItem(invSlot), "Match", wildPvP.getCreator().getUniqueId().toString()), invSlot);
+                     inv.addItemStack(NBTUtil.addTag(inv.getInventory().getItem(invSlot), "Match", cageMatch.getCreator().getUniqueId().toString()), invSlot);
                   }
 
 
-               nextEndIndex = wildPvPManager.getPendingWildPvPs().size() - playerData.getPage() * 36;
+               nextEndIndex = cageMatchManager.getPendingWildPvPs().size() - playerData.getPage() * 36;
             }
 
             if (playerData.getPage() == 1) {

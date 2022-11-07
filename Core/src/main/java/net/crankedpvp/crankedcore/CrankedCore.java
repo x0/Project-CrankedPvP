@@ -105,6 +105,7 @@ public class CrankedCore extends JavaPlugin {
                 , new ServerStatsListener()
                 , new GoldenAppleSicknessListener()
                 , new FirstJoinListener(this)
+                , new WarpAliasListener()
 
         );
 
