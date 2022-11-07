@@ -5,8 +5,8 @@ import net.crankedpvp.wildpvp.combattag.CombatTagManager;
 import net.crankedpvp.wildpvp.immune.Immune;
 import net.crankedpvp.wildpvp.immune.ImmuneManager;
 import net.crankedpvp.wildpvp.utils.TitleManager;
-import net.crankedpvp.wildpvp.wildpvp.WildPvP;
-import net.crankedpvp.wildpvp.wildpvp.WildPvPManager;
+import net.crankedpvp.wildpvp.wildpvp.CageMatch;
+import net.crankedpvp.wildpvp.wildpvp.CageMatchManager;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Sound;
@@ -33,7 +33,7 @@ public class QuitListener implements Listener {
       Player player = event.getPlayer();
       this.instance.getPlayerDataManager().removePlayerData(player);
       CombatTagManager combatTagManager = this.instance.getCombatTagManager();
-      WildPvPManager wildPvPManager = this.instance.getWildPvPManager();
+      CageMatchManager cageMatchManager = this.instance.getWildPvPManager();
       ImmuneManager immuneManager = this.instance.getImmuneManager();
       FileConfiguration configLoad = this.instance.getConfig();
       if (immuneManager.hasImmune(player)) {
@@ -42,23 +42,23 @@ public class QuitListener implements Listener {
          immuneManager.removeImmune(immune);
       }
 
-      if (wildPvPManager.hasWildPvP(player)) {
-         WildPvP wildPvP = wildPvPManager.getWildPvP(player);
-         wildPvP.setEnded(true);
-         if (wildPvP.hasJoined()) {
+      if (cageMatchManager.hasWildPvP(player)) {
+         CageMatch cageMatch = cageMatchManager.getWildPvP(player);
+         cageMatch.setEnded(true);
+         if (cageMatch.hasJoined()) {
             Player joined;
             if (!combatTagManager.isTagged(player)) {
-               if (wildPvP.isJoined(player)) {
-                  joined = wildPvP.getCreator();
-                  wildPvP.teleportToJoinLocation(player);
-                  wildPvP.hideBorder(joined);
+               if (cageMatch.isJoined(player)) {
+                  joined = cageMatch.getCreator();
+                  cageMatch.teleportToJoinLocation(player);
+                  cageMatch.hideBorder(joined);
                   joined.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Quit.Left.Message").replace("%player", player.getName())));
                   joined.playSound(joined.getLocation(), Sound.IRONGOLEM_HIT, 1.0F, 1.0F);
 
                } else {
-                  joined = wildPvP.getJoined();
-                  wildPvP.teleportToJoinLocation(joined);
-                  wildPvP.hideBorder(joined);
+                  joined = cageMatch.getJoined();
+                  cageMatch.teleportToJoinLocation(joined);
+                  cageMatch.hideBorder(joined);
                   joined.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Quit.Left.Message").replace("%player", player.getName())));
                   joined.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Quit.Teleported.Message").replace("%player", player.getName())));
                   joined.playSound(joined.getLocation(), Sound.ENDERMAN_TELEPORT, 1.0F, 1.0F);
@@ -71,14 +71,14 @@ public class QuitListener implements Listener {
                Immune immune;
                Iterator var10;
                Player all;
-               if (wildPvP.isJoined(player)) {
-                  joined = wildPvP.getCreator();
+               if (cageMatch.isJoined(player)) {
+                  joined = cageMatch.getCreator();
 
                } else {
-                  joined = wildPvP.getJoined();
+                  joined = cageMatch.getJoined();
 
                }
-               wildPvP.hideBorder(joined);
+               cageMatch.hideBorder(joined);
                joined.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Quit.Won.Message").replace("%player", player.getName())));
                joined.playSound(joined.getLocation(), Sound.ENDERDRAGON_GROWL, 1.0F, 5.0F);
                if (configLoad.getBoolean("WildPvP.Match.Title")) {
@@ -100,7 +100,7 @@ public class QuitListener implements Listener {
             }
          }
 
-         wildPvPManager.removeWildPvP(wildPvP);
+         cageMatchManager.removeWildPvP(cageMatch);
       }
 
    }

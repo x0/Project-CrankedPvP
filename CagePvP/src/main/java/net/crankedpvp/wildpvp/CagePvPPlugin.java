@@ -2,13 +2,13 @@ package net.crankedpvp.wildpvp;
 
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.wildpvp.combattag.CombatTagManager;
-import net.crankedpvp.wildpvp.commands.WildPvPCommand;
+import net.crankedpvp.wildpvp.commands.CageMatchCommand;
 import net.crankedpvp.wildpvp.factions.FactionsManager;
 import net.crankedpvp.wildpvp.immune.ImmuneManager;
 import net.crankedpvp.wildpvp.listeners.*;
 import net.crankedpvp.wildpvp.playerdata.PlayerDataManager;
 import net.crankedpvp.wildpvp.tasks.MatchesTask;
-import net.crankedpvp.wildpvp.wildpvp.WildPvPManager;
+import net.crankedpvp.wildpvp.wildpvp.CageMatchManager;
 import net.crankedpvp.wildpvp.worldguard.WorldGuardManager;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -22,7 +22,7 @@ public class CagePvPPlugin extends JavaPlugin {
 
     private FileConfiguration configLoad;
 
-    private WildPvPManager wildPvPManager;
+    private CageMatchManager cageMatchManager;
 
     private PlayerDataManager playerDataManager;
 
@@ -39,7 +39,7 @@ public class CagePvPPlugin extends JavaPlugin {
         instance = this;
         saveDefaultConfig();
         this.configLoad = YamlConfiguration.loadConfiguration(new File(getDataFolder(), "config.yml"));
-        this.wildPvPManager = new WildPvPManager(this);
+        this.cageMatchManager = new CageMatchManager(this);
         this.playerDataManager = new PlayerDataManager();
         this.factionsManager = new FactionsManager();
         this.immuneManager = new ImmuneManager(this);
@@ -61,12 +61,12 @@ public class CagePvPPlugin extends JavaPlugin {
         pluginManager.registerEvents(new InteractListener(this), this);
         pluginManager.registerEvents(new TeleportListener(this), this);
         CommandManager commandManager = new CommandManager(this);
-        commandManager.register(new WildPvPCommand(this));
+        commandManager.register(new CageMatchCommand(this));
     }
 
     public void onDisable() {
-        if (this.wildPvPManager != null)
-            this.wildPvPManager.onDisable();
+        if (this.cageMatchManager != null)
+            this.cageMatchManager.onDisable();
     }
 
     public FileConfiguration getConfig() {
@@ -77,8 +77,8 @@ public class CagePvPPlugin extends JavaPlugin {
         this.configLoad = YamlConfiguration.loadConfiguration(new File(getDataFolder(), "config.yml"));
     }
 
-    public WildPvPManager getWildPvPManager() {
-        return this.wildPvPManager;
+    public CageMatchManager getWildPvPManager() {
+        return this.cageMatchManager;
     }
 
     public PlayerDataManager getPlayerDataManager() {

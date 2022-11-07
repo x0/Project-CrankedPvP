@@ -5,8 +5,8 @@ import net.crankedpvp.wildpvp.combattag.CombatTagManager;
 import net.crankedpvp.wildpvp.immune.Immune;
 import net.crankedpvp.wildpvp.immune.ImmuneManager;
 import net.crankedpvp.wildpvp.utils.TitleManager;
-import net.crankedpvp.wildpvp.wildpvp.WildPvP;
-import net.crankedpvp.wildpvp.wildpvp.WildPvPManager;
+import net.crankedpvp.wildpvp.wildpvp.CageMatch;
+import net.crankedpvp.wildpvp.wildpvp.CageMatchManager;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Sound;
@@ -29,21 +29,21 @@ public class DeathListener implements Listener {
    public void onPlayerDeath(PlayerDeathEvent event) {
       Player player = event.getEntity();
       CombatTagManager combatTagManager = this.instance.getCombatTagManager();
-      WildPvPManager wildPvPManager = this.instance.getWildPvPManager();
+      CageMatchManager cageMatchManager = this.instance.getWildPvPManager();
       ImmuneManager immuneManager = this.instance.getImmuneManager();
       FileConfiguration configLoad = this.instance.getConfig();
-      if (wildPvPManager.hasWildPvP(player)) {
-         WildPvP wildPvP = wildPvPManager.getWildPvP(player);
-         if (wildPvP.hasJoined()) {
-            wildPvP.setEnded(true);
+      if (cageMatchManager.hasWildPvP(player)) {
+         CageMatch cageMatch = cageMatchManager.getWildPvP(player);
+         if (cageMatch.hasJoined()) {
+            cageMatch.setEnded(true);
             Player creator;
             Immune immune;
             Iterator var10;
             Player all;
-            if (wildPvP.isJoined(player)) {
-               creator = wildPvP.getCreator();
-               wildPvP.hideBorder(player);
-               wildPvP.hideBorder(creator);
+            if (cageMatch.isJoined(player)) {
+               creator = cageMatch.getCreator();
+               cageMatch.hideBorder(player);
+               cageMatch.hideBorder(creator);
                player.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Death.Lost.Message").replace("%player", creator.getName())));
                player.playSound(player.getLocation(), Sound.ENDERDRAGON_GROWL, 1.0F, 5.0F);
                if (configLoad.getBoolean("WildPvP.Match.Title")) {
@@ -71,9 +71,9 @@ public class DeathListener implements Listener {
                   combatTagManager.removeTag(creator);
                }
             } else {
-               creator = wildPvP.getJoined();
-               wildPvP.hideBorder(player);
-               wildPvP.hideBorder(creator);
+               creator = cageMatch.getJoined();
+               cageMatch.hideBorder(player);
+               cageMatch.hideBorder(creator);
                player.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Death.Lost.Message").replace("%player", creator.getName())));
                player.playSound(player.getLocation(), Sound.ENDERDRAGON_GROWL, 1.0F, 5.0F);
                if (configLoad.getBoolean("WildPvP.Match.Title")) {
@@ -106,7 +106,7 @@ public class DeathListener implements Listener {
             player.playSound(player.getLocation(), Sound.IRONGOLEM_HIT, 1.0F, 1.0F);
          }
 
-         wildPvPManager.removeWildPvP(wildPvP);
+         cageMatchManager.removeWildPvP(cageMatch);
       }
    }
 }
