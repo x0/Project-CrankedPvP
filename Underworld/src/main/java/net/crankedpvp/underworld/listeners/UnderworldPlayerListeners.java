@@ -100,7 +100,7 @@ public class UnderworldPlayerListeners implements Listener {
 
     @EventHandler
     public void onCommandInUnderworld(PlayerCommandPreprocessEvent event) {
-        if (event.getPlayer().getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) return;
+        if (!event.getPlayer().getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) return;
 
         Player player = event.getPlayer();
 
