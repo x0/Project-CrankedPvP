@@ -1,0 +1,31 @@
+package net.crankedpvp.combatlog;
+
+import net.crankedpvp.combatlog.language.Language;
+import net.crankedpvp.combatlog.tasks.CombatTimer;
+import net.crankedpvp.crankedutils.utils.CC;
+import org.bukkit.entity.Player;
+
+public class CombatTagAPI {
+    public static void putPlayerInCombat(Player player) {
+        if (player == null) return;
+
+        if (player.getAllowFlight()) {
+            player.setAllowFlight(false);
+        }
+        if (player.isFlying()) {
+            player.setFlying(false);
+        }
+
+        CombatTimer.playersInCombat.put(player, 0);
+        player.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
+    }
+
+    public static void removePlayerFromCombat(Player player) {
+        CombatTimer.playersInCombat.remove(player);
+        player.sendMessage(CC.translate(Language.LEFT_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
+    }
+
+    public static boolean isInCombat(Player player) {
+        return CombatTimer.playersInCombat.containsKey(player);
+    }
+}

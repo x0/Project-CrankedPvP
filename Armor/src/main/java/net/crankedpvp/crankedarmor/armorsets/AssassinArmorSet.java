@@ -91,8 +91,8 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&3&lASSASSIN SET BONUS"));
-        message.add(CC.translate("&8 ● &3+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
-        message.add(CC.translate("&8 ● &3+" + this.damagePercentIncreaseToPlayersBehind + "% Outgoing Damage from behind"));
+        message.add(CC.translate("&8 ● &3+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
+        message.add(CC.translate("&8 ● &3+" + (int) this.damagePercentIncreaseToPlayersBehind + "% Outgoing Damage from behind"));
         message.add(CC.translate("&8 ● &3Permanent Speed IV."));
         message.add("");
         return message;
@@ -106,8 +106,8 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
         lore.add(CC.translate("&7&ofor a fresh start."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&3&lASSASSIN SET BONUS"));
-        lore.add(CC.translate("&8 ● &3+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
-        lore.add(CC.translate("&8 ● &3+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage from behind"));
+        lore.add(CC.translate("&8 ● &3+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
+        lore.add(CC.translate("&8 ● &3+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage from behind"));
         lore.add(CC.translate("&8 ● &3Permanent Speed IV."));
         lore.add(CC.translate("&7(&oRequires all 4 assassin set items.&7)"));
         return lore;
