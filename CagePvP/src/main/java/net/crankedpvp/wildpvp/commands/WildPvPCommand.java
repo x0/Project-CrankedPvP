@@ -16,7 +16,7 @@ import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 
-@Command("pvp")
+@Command("1v1")
 public class WildPvPCommand extends CommandBase {
 
    private final CagePvPPlugin plugin;
