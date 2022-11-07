@@ -11,7 +11,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import java.util.Random;
 
 
-public class WildPvP {
+public class CageMatch {
    private final CagePvPPlugin instance;
    private final Player creator;
    private Player joined;
@@ -20,7 +20,7 @@ public class WildPvP {
    private boolean grace = true;
    private boolean ended = false;
 
-   public WildPvP(CagePvPPlugin instance, Player creator, Location location) {
+   public CageMatch(CagePvPPlugin instance, Player creator, Location location) {
       this.instance = instance;
       this.creator = creator;
       this.location = location;
@@ -69,7 +69,7 @@ public class WildPvP {
    public void teleportToJoinLocation(Player player) {
       Location location = this.joinLocation.clone();
       if (location.getBlock().getType().isSolid() || location.clone().add(0.0D, 1.0D, 0.0D).getBlock().getType().isSolid()) {
-         location.setY((double)location.getWorld().getHighestBlockYAt(location));
+         location.setY(location.getWorld().getHighestBlockYAt(location));
       }
 
       player.teleport(location, TeleportCause.UNKNOWN);
@@ -172,7 +172,7 @@ public class WildPvP {
    public void teleport(Player player) {
       Random random = new Random();
       Location location = this.getChunk().getBlock(random.nextInt(14) + 1, 0, random.nextInt(14) + 1).getLocation().clone();
-      location.setY((double)location.getWorld().getHighestBlockYAt(location));
+      location.setY(location.getWorld().getHighestBlockYAt(location));
       player.teleport(location, TeleportCause.UNKNOWN);
    }
 
@@ -191,30 +191,30 @@ public class WildPvP {
             int countdown = 10;
 
             public void run() {
-               if (!WildPvP.this.ended && this.countdown >= 0) {
+               if (!CageMatch.this.ended && this.countdown >= 0) {
                   if (this.countdown == 8) {
-                     TitleManager.sendTitle(WildPvP.this.creator, ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Versus.Title.Title").replace("%creator", WildPvP.this.creator.getName()).replace("%joined", WildPvP.this.joined.getName())), ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Versus.Title.SubTitle").replace("%creator", WildPvP.this.creator.getName()).replace("%joined", WildPvP.this.joined.getName())), 10, 30, 10);
-                     TitleManager.sendTitle(WildPvP.this.joined, ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Versus.Title.Title").replace("%creator", WildPvP.this.creator.getName()).replace("%joined", WildPvP.this.joined.getName())), ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Versus.Title.SubTitle").replace("%creator", WildPvP.this.creator.getName()).replace("%joined", WildPvP.this.joined.getName())), 10, 30, 10);
-                     WildPvP.this.creator.playSound(WildPvP.this.creator.getLocation(), Sound.VILLAGER_YES, 0.5F, 1.0F);
-                     WildPvP.this.joined.playSound(WildPvP.this.joined.getLocation(), Sound.VILLAGER_YES, 0.5F, 1.0F);
+                     TitleManager.sendTitle(CageMatch.this.creator, ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Versus.Title.Title").replace("%creator", CageMatch.this.creator.getName()).replace("%joined", CageMatch.this.joined.getName())), ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Versus.Title.SubTitle").replace("%creator", CageMatch.this.creator.getName()).replace("%joined", CageMatch.this.joined.getName())), 10, 30, 10);
+                     TitleManager.sendTitle(CageMatch.this.joined, ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Versus.Title.Title").replace("%creator", CageMatch.this.creator.getName()).replace("%joined", CageMatch.this.joined.getName())), ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Versus.Title.SubTitle").replace("%creator", CageMatch.this.creator.getName()).replace("%joined", CageMatch.this.joined.getName())), 10, 30, 10);
+                     CageMatch.this.creator.playSound(CageMatch.this.creator.getLocation(), Sound.VILLAGER_YES, 0.5F, 1.0F);
+                     CageMatch.this.joined.playSound(CageMatch.this.joined.getLocation(), Sound.VILLAGER_YES, 0.5F, 1.0F);
                   } else if (this.countdown > 0 && this.countdown <= 5) {
-                     WildPvP.this.creator.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ending.Message").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", WildPvP.this.creator.getName()).replace("%joined", WildPvP.this.joined.getName()).replace("%versus", WildPvP.this.joined.getName())));
-                     WildPvP.this.joined.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ending.Message").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", WildPvP.this.creator.getName()).replace("%joined", WildPvP.this.joined.getName()).replace("%versus", WildPvP.this.creator.getName())));
-                     TitleManager.sendTitle(WildPvP.this.creator, ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ending.Title.Title").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", WildPvP.this.creator.getName()).replace("%joined", WildPvP.this.joined.getName()).replace("%versus", WildPvP.this.joined.getName())), ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ending.Title.SubTitle").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", WildPvP.this.creator.getName()).replace("%joined", WildPvP.this.joined.getName()).replace("%versus", WildPvP.this.joined.getName())), 0, 30, 0);
-                     TitleManager.sendTitle(WildPvP.this.joined, ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ending.Title.Title").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", WildPvP.this.creator.getName()).replace("%joined", WildPvP.this.joined.getName()).replace("%versus", WildPvP.this.creator.getName())), ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ending.Title.SubTitle").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", WildPvP.this.creator.getName()).replace("%joined", WildPvP.this.joined.getName()).replace("%versus", WildPvP.this.creator.getName())), 0, 30, 0);
-                     WildPvP.this.creator.playSound(WildPvP.this.creator.getLocation(), Sound.NOTE_STICKS, 1.0F, 1.0F);
-                     WildPvP.this.joined.playSound(WildPvP.this.joined.getLocation(), Sound.NOTE_STICKS, 1.0F, 1.0F);
+                     CageMatch.this.creator.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ending.Message").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", CageMatch.this.creator.getName()).replace("%joined", CageMatch.this.joined.getName()).replace("%versus", CageMatch.this.joined.getName())));
+                     CageMatch.this.joined.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ending.Message").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", CageMatch.this.creator.getName()).replace("%joined", CageMatch.this.joined.getName()).replace("%versus", CageMatch.this.creator.getName())));
+                     TitleManager.sendTitle(CageMatch.this.creator, ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ending.Title.Title").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", CageMatch.this.creator.getName()).replace("%joined", CageMatch.this.joined.getName()).replace("%versus", CageMatch.this.joined.getName())), ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ending.Title.SubTitle").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", CageMatch.this.creator.getName()).replace("%joined", CageMatch.this.joined.getName()).replace("%versus", CageMatch.this.joined.getName())), 0, 30, 0);
+                     TitleManager.sendTitle(CageMatch.this.joined, ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ending.Title.Title").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", CageMatch.this.creator.getName()).replace("%joined", CageMatch.this.joined.getName()).replace("%versus", CageMatch.this.creator.getName())), ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ending.Title.SubTitle").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", CageMatch.this.creator.getName()).replace("%joined", CageMatch.this.joined.getName()).replace("%versus", CageMatch.this.creator.getName())), 0, 30, 0);
+                     CageMatch.this.creator.playSound(CageMatch.this.creator.getLocation(), Sound.NOTE_STICKS, 1.0F, 1.0F);
+                     CageMatch.this.joined.playSound(CageMatch.this.joined.getLocation(), Sound.NOTE_STICKS, 1.0F, 1.0F);
                   } else if (this.countdown == 0) {
-                     WildPvP.this.grace = false;
+                     CageMatch.this.grace = false;
                      this.cancel();
-                     WildPvP.this.creator.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ended.Message").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", WildPvP.this.creator.getName()).replace("%joined", WildPvP.this.joined.getName()).replace("%versus", WildPvP.this.joined.getName())));
-                     WildPvP.this.joined.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ended.Message").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", WildPvP.this.creator.getName()).replace("%joined", WildPvP.this.joined.getName()).replace("%versus", WildPvP.this.creator.getName())));
-                     TitleManager.sendTitle(WildPvP.this.creator, ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ended.Title.Title").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", WildPvP.this.creator.getName()).replace("%joined", WildPvP.this.joined.getName()).replace("%versus", WildPvP.this.joined.getName())), ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ended.Title.SubTitle").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", WildPvP.this.creator.getName()).replace("%joined", WildPvP.this.joined.getName()).replace("%versus", WildPvP.this.joined.getName()).replace("%versus", WildPvP.this.joined.getName())), 0, 30, 10);
-                     TitleManager.sendTitle(WildPvP.this.joined, ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ended.Title.Title").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", WildPvP.this.creator.getName()).replace("%joined", WildPvP.this.joined.getName()).replace("%versus", WildPvP.this.creator.getName())), ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ended.Title.SubTitle").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", WildPvP.this.creator.getName()).replace("%joined", WildPvP.this.joined.getName()).replace("%versus", WildPvP.this.creator.getName())), 0, 30, 10);
-                     WildPvP.this.creator.playSound(WildPvP.this.creator.getLocation(), Sound.WITHER_SHOOT, 1.0F, 10.0F);
-                     WildPvP.this.joined.playSound(WildPvP.this.joined.getLocation(), Sound.WITHER_SHOOT, 1.0F, 10.0F);
-                     instance.getCombatTagManager().giveTag(WildPvP.this.creator);
-                     instance.getCombatTagManager().giveTag(WildPvP.this.joined);
+                     CageMatch.this.creator.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ended.Message").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", CageMatch.this.creator.getName()).replace("%joined", CageMatch.this.joined.getName()).replace("%versus", CageMatch.this.joined.getName())));
+                     CageMatch.this.joined.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ended.Message").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", CageMatch.this.creator.getName()).replace("%joined", CageMatch.this.joined.getName()).replace("%versus", CageMatch.this.creator.getName())));
+                     TitleManager.sendTitle(CageMatch.this.creator, ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ended.Title.Title").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", CageMatch.this.creator.getName()).replace("%joined", CageMatch.this.joined.getName()).replace("%versus", CageMatch.this.joined.getName())), ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ended.Title.SubTitle").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", CageMatch.this.creator.getName()).replace("%joined", CageMatch.this.joined.getName()).replace("%versus", CageMatch.this.joined.getName()).replace("%versus", CageMatch.this.joined.getName())), 0, 30, 10);
+                     TitleManager.sendTitle(CageMatch.this.joined, ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ended.Title.Title").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", CageMatch.this.creator.getName()).replace("%joined", CageMatch.this.joined.getName()).replace("%versus", CageMatch.this.creator.getName())), ChatColor.translateAlternateColorCodes('&', configLoad.getString("WildPvP.Countdown.Grace.Ended.Title.SubTitle").replace("%countdown", String.valueOf(this.countdown)).replace("%creator", CageMatch.this.creator.getName()).replace("%joined", CageMatch.this.joined.getName()).replace("%versus", CageMatch.this.creator.getName())), 0, 30, 10);
+                     CageMatch.this.creator.playSound(CageMatch.this.creator.getLocation(), Sound.WITHER_SHOOT, 1.0F, 10.0F);
+                     CageMatch.this.joined.playSound(CageMatch.this.joined.getLocation(), Sound.WITHER_SHOOT, 1.0F, 10.0F);
+                     instance.getCombatTagManager().giveTag(CageMatch.this.creator);
+                     instance.getCombatTagManager().giveTag(CageMatch.this.joined);
 
                   }
 

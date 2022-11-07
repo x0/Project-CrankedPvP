@@ -2,8 +2,8 @@ package net.crankedpvp.wildpvp.listeners;
 
 import net.crankedpvp.wildpvp.CagePvPPlugin;
 import net.crankedpvp.wildpvp.immune.ImmuneManager;
-import net.crankedpvp.wildpvp.wildpvp.WildPvP;
-import net.crankedpvp.wildpvp.wildpvp.WildPvPManager;
+import net.crankedpvp.wildpvp.wildpvp.CageMatch;
+import net.crankedpvp.wildpvp.wildpvp.CageMatchManager;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.ThrownPotion;
@@ -24,19 +24,19 @@ public class PotionListener implements Listener {
    public void onPotionSplash(PotionSplashEvent event) {
       if (event.getAffectedEntities().size() != 0) {
          ThrownPotion thrownPotion = event.getPotion();
-         WildPvPManager wildPvPManager = this.instance.getWildPvPManager();
+         CageMatchManager cageMatchManager = this.instance.getWildPvPManager();
          ImmuneManager immuneManager = this.instance.getImmuneManager();
          Iterator<LivingEntity> affectedEntitiesIterator = event.getAffectedEntities().iterator();
          if (thrownPotion.getShooter() != null && thrownPotion.getShooter() instanceof Player) {
             Player shooter = (Player)thrownPotion.getShooter();
-            if (wildPvPManager.hasWildPvP(shooter)) {
-               WildPvP wildPvP = wildPvPManager.getWildPvP(shooter);
+            if (cageMatchManager.hasWildPvP(shooter)) {
+               CageMatch cageMatch = cageMatchManager.getWildPvP(shooter);
 
                while(affectedEntitiesIterator.hasNext()) {
                   LivingEntity livingEntity = (LivingEntity)affectedEntitiesIterator.next();
                   if (livingEntity instanceof Player) {
                      Player player = (Player)livingEntity;
-                     if (!player.getUniqueId().equals(shooter.getUniqueId()) && !wildPvP.isParticipant(player)) {
+                     if (!player.getUniqueId().equals(shooter.getUniqueId()) && !cageMatch.isParticipant(player)) {
                         affectedEntitiesIterator.remove();
                         event.setIntensity(livingEntity, 0.0D);
                      }
@@ -70,7 +70,7 @@ public class PotionListener implements Listener {
 
                            player = (Player)livingEntity;
                         } while(player.getUniqueId().equals(shooter.getUniqueId()));
-                     } while(!wildPvPManager.hasWildPvP(player) && !immuneManager.hasImmune(player));
+                     } while(!cageMatchManager.hasWildPvP(player) && !immuneManager.hasImmune(player));
 
                      affectedEntitiesIterator.remove();
                      event.setIntensity(livingEntity, 0.0D);
@@ -91,7 +91,7 @@ public class PotionListener implements Listener {
                   } while(!(livingEntity instanceof Player));
 
                   player = (Player)livingEntity;
-               } while(!wildPvPManager.hasWildPvP(player) && !immuneManager.hasImmune(player));
+               } while(!cageMatchManager.hasWildPvP(player) && !immuneManager.hasImmune(player));
 
                affectedEntitiesIterator.remove();
                event.setIntensity(livingEntity, 0.0D);

@@ -1,7 +1,7 @@
 package net.crankedpvp.wildpvp.listeners;
 
 import net.crankedpvp.wildpvp.CagePvPPlugin;
-import net.crankedpvp.wildpvp.wildpvp.WildPvPManager;
+import net.crankedpvp.wildpvp.wildpvp.CageMatchManager;
 import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
 import org.bukkit.Sound;
@@ -40,11 +40,11 @@ public class TeleportListener implements Listener {
             Player player = event.getPlayer();
             if (player.getGameMode() != GameMode.SPECTATOR) {
 
-               WildPvPManager wildPvPManager = this.instance.getWildPvPManager();
-               if (wildPvPManager.hasWildPvP(event.getTo().getChunk())) {
+               CageMatchManager cageMatchManager = this.instance.getWildPvPManager();
+               if (cageMatchManager.hasWildPvP(event.getTo().getChunk())) {
                   if (player.isOp()) return;
 
-                  if (!wildPvPManager.getWildPvP(event.getTo().getChunk()).isParticipant(player)) {
+                  if (!cageMatchManager.getWildPvP(event.getTo().getChunk()).isParticipant(player)) {
                      event.setCancelled(true);
                      player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.instance.getConfig().getString("Listeners.Teleport.Match.Match.Message")));
                      player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1.0F, 1.0F);
