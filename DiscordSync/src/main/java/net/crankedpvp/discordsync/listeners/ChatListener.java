@@ -4,6 +4,7 @@ package net.crankedpvp.discordsync.listeners;
 
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.discordsync.DiscordSyncPlugin;
+import net.crankedpvp.discordsync.utils.DiscordSettings;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.User;
@@ -20,7 +21,6 @@ import java.util.Set;
 import java.util.UUID;
 
 public class ChatListener implements Listener {
-    private static final long ASTRO_GUILD_ID = 470324147411615744L;
     public static final String LEADER_BADGE = CC.translate("&9&l❖");
     public static final String BOOSTER_BADGE = CC.translate("&d&l✪");
     private static final Set<UUID> nitroBoosterList = new HashSet<>();
@@ -28,22 +28,14 @@ public class ChatListener implements Listener {
     private static final Set<UUID> youtuberList =  new HashSet<>();
     private static final Set<UUID> famousList =  new HashSet<>();
 
-    private final String nitroBoosterRole;
-    private final String factionLeaderRole;
-    private final String mediaRole;
-    private final String famousRole;
 
-
-    private final Guild astroDiscord;
+    private final Guild crankedDiscord;
     private final DiscordSyncPlugin plugin;
 
     public ChatListener(DiscordSyncPlugin plugin) {
         this.plugin = plugin;
-        this.astroDiscord = plugin.getJda().getGuildById(ASTRO_GUILD_ID);
-        this.nitroBoosterRole = "646509833448587325";
-        this.factionLeaderRole = "709442838592618608";
-        this.mediaRole = "517312548136026112";
-        this.famousRole = "981939448755392512";
+        this.crankedDiscord = plugin.getJda().getGuildById(DiscordSettings.serverID);
+
 
         (new BukkitRunnable() {
             public void run() {
@@ -56,7 +48,7 @@ public class ChatListener implements Listener {
         if (this.plugin.getDatabaseManager().isConnected()) {
             Bukkit.getScheduler().runTaskAsynchronously(this.plugin, () -> {
                 Map<UUID, Long> uuidUserMap = this.plugin.getDatabaseManager().fetchMap();
-                Set<UUID> toAdd =  new HashSet<>();
+                Set<UUID> toAddBoosters =  new HashSet<>();
                 Set<UUID> toAddLeaders =  new HashSet<>();
                 Set<UUID> toAddYoutubers =  new HashSet<>();
                 Set<UUID> toAddFamous =  new HashSet<>();
@@ -64,22 +56,22 @@ public class ChatListener implements Listener {
                 for (UUID uuid : uuidUserMap.keySet()) {
                     Long discordId = uuidUserMap.get(uuid);
                     User user = this.plugin.getJda().getUserById(discordId);
-                    this.plugin.getJda().getGuilds().stream().filter((g) -> g.getName().equals("AstroPvP - Factions")).findFirst().ifPresent((g) -> {
+                    this.plugin.getJda().getGuilds().stream().filter((g) -> g.getName().equals(DiscordSettings.discordName)).findFirst().ifPresent((g) -> {
                         Member member = this.getMemberById(user, g);
                         if (user != null && member != null) {
-                            if (member.getRoles().stream().anyMatch((r) -> r.getId().equals(nitroBoosterRole))) {
-                                toAdd.add(uuid);
+                            if (member.getRoles().stream().anyMatch((r) -> r.getId().equals(DiscordSettings.nitroBoosterRole))) {
+                                toAddBoosters.add(uuid);
                             }
 
-                            if (member.getRoles().stream().anyMatch((r) -> r.getId().equals(factionLeaderRole))) {
+                            if (member.getRoles().stream().anyMatch((r) -> r.getId().equals(DiscordSettings.factionLeaderRole))) {
                                 toAddLeaders.add(uuid);
                             }
 
-                            if (member.getRoles().stream().anyMatch((r) -> r.getId().equals(mediaRole))) {
+                            if (member.getRoles().stream().anyMatch((r) -> r.getId().equals(DiscordSettings.mediaRole))) {
                                 toAddYoutubers.add(uuid);
                             }
 
-                            if (member.getRoles().stream().anyMatch((r) -> r.getId().equals(famousRole))) {
+                            if (member.getRoles().stream().anyMatch((r) -> r.getId().equals(DiscordSettings.famousRole))) {
                                 toAddFamous.add(uuid);
                             }
                         }
@@ -90,7 +82,7 @@ public class ChatListener implements Listener {
                     factionLeaderList.addAll(toAddLeaders);
                 });
                 Bukkit.getScheduler().runTask(this.plugin, () -> {
-                    nitroBoosterList.addAll(toAdd);
+                    nitroBoosterList.addAll(toAddBoosters);
                 });
                 Bukkit.getScheduler().runTask(this.plugin, () -> {
                     youtuberList.addAll(toAddYoutubers);
@@ -119,37 +111,37 @@ public class ChatListener implements Listener {
     }
 
     private void checkPermissions(Player player) {
-        if (player.hasPermission("essentials.kit.nitro") && !isNitroBooster(player)) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set essentials.kit.nitro false");
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set essentials.kits.nitro false");
+        if (player.hasPermission("cranked.kit.nitro") && !isNitroBooster(player)) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set cranked.kit.nitro false");
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set cranked.kit.nitro false");
 
-        } else if (isNitroBooster(player) && !player.hasPermission("essentials.kit.nitro")) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set essentials.kits.nitro true");
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set essentials.kit.nitro true");
+        } else if (isNitroBooster(player) && !player.hasPermission("cranked.kit.nitro")) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set cranked.kit.nitro true");
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set cranked.kit.nitro true");
         }
-        if (player.hasPermission("essentials.kit.faction") && !isFactionLeader(player)) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set essentials.kit.faction false");
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set essentials.kits.faction false");
-        } else if (isFactionLeader(player) && !player.hasPermission("essentials.kit.faction")) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set essentials.kits.faction true");
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set essentials.kit.faction true");                        }
+        if (player.hasPermission("cranked.kit.faction") && !isFactionLeader(player)) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set cranked.kit.faction false");
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set cranked.kit.faction false");
+        } else if (isFactionLeader(player) && !player.hasPermission("cranked.kit.faction")) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set cranked.kit.faction true");
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set cranked.kit.faction true");                        }
 
-        if (player.hasPermission("essentials.kit.media") && !isYoutuber(player)) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent set apollo");
-        } else if (isYoutuber(player) && !player.hasPermission("essentials.kit.media")) {
+        if (player.hasPermission("cranked.kit.media") && !isYoutuber(player) && !player.isOp()) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent set explorer");
+        } else if (isYoutuber(player) && !player.hasPermission("cranked.kit.media") && !player.isOp()) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent set media");
         }
 
-        if (player.hasPermission("essentials.kit.famous") && !isFamous(player)) {
+        if (player.hasPermission("cranked.kit.famous") && !isFamous(player) && !player.isOp()) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent set apollo");
-        } else if (isFamous(player) && !player.hasPermission("essentials.kit.famous")) {
+        } else if (isFamous(player) && !player.hasPermission("cranked.kit.famous") && !player.isOp()) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent set famous");
         }
     }
 
     public Member getMember(User user) {
         try {
-            return this.astroDiscord.getMember(user);
+            return this.crankedDiscord.getMember(user);
         } catch (Exception var3) {
             return null;
         }
@@ -162,23 +154,6 @@ public class ChatListener implements Listener {
             return null;
         }
     }
-
-
-
-/*    @EventHandler(
-            priority = EventPriority.HIGH
-    )
-    public void onPlayerChat(AsyncPlayerChatEvent event) {
-        Player player = event.getPlayer();
-        if (isFactionLeader(player)) {
-            event.setFormat(LEADER_BADGE + event.getFormat());
-        }
-
-        if (isNitroBooster(player)) {
-            event.setFormat(BOOSTER_BADGE + event.getFormat());
-        }
-
-    }*/
 
     public static boolean isNitroBooster(Player player) {
         return nitroBoosterList.contains(player.getUniqueId());

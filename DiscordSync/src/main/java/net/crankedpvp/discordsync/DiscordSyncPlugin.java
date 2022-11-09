@@ -2,10 +2,13 @@ package net.crankedpvp.discordsync;
 
 
 import me.mattstudios.mf.base.CommandManager;
+import net.crankedpvp.discordsync.commands.SyncCommand;
+import net.crankedpvp.discordsync.commands.UnSyncCommand;
 import net.crankedpvp.discordsync.listeners.ChatListener;
 import net.crankedpvp.discordsync.listeners.DiscordListener;
 import net.crankedpvp.discordsync.managers.DatabaseManager;
 import net.crankedpvp.discordsync.managers.SyncManager;
+import net.crankedpvp.discordsync.utils.DiscordSettings;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
 import net.dv8tion.jda.api.OnlineStatus;
@@ -18,7 +21,7 @@ import javax.security.auth.login.LoginException;
 import java.sql.SQLException;
 
 public class DiscordSyncPlugin extends JavaPlugin {
-    private static final String TOKEN = "OTM1ODU1NzI3ODk2MDY4MTQ2.Gvat2I.aZvGBUsFLZ7MXLjjf9AhXmAb1NNG1ar9FpLhdo";
+    private static final String TOKEN = DiscordSettings.discordBotToken;
     private JDA jda;
     private SyncManager syncManager;
     private CommandManager commandManager;
@@ -45,7 +48,7 @@ public class DiscordSyncPlugin extends JavaPlugin {
     public void onEnable() {
         Bukkit.getScheduler().runTaskAsynchronously(this, (Runnable)(() -> {
             try {
-                this.jda = (new JDABuilder()).setToken(TOKEN).setActivity(Activity.playing("play.astropvp.net")).setStatus(OnlineStatus.ONLINE).build();
+                this.jda = (new JDABuilder()).setToken(TOKEN).setActivity(Activity.playing("play.crankedpvp.org")).setStatus(OnlineStatus.ONLINE).build();
             } catch (LoginException var2) {
                 Bukkit.getScheduler().runTask(this, (Runnable)(() -> {
                     Bukkit.getPluginManager().disablePlugin(this);
@@ -65,21 +68,18 @@ public class DiscordSyncPlugin extends JavaPlugin {
             }));
         }));
         this.databaseManager = new DatabaseManager(this);
-        (new BukkitRunnable() {
-            public void run() {
-                try {
-                    DiscordSyncPlugin.this.databaseManager.connect();
-                    DiscordSyncPlugin.this.databaseManager.createTable();
-                    Bukkit.getScheduler().runTaskLater(DiscordSyncPlugin.this, (Runnable)(() -> {
-                        DiscordSyncPlugin.this.databaseManager.fetchMap();
-                    }), 5L);
-                    DiscordSyncPlugin.this.databaseManager.autoReconnect(850);
-                } catch (Exception var2) {
-                    var2.printStackTrace();
-                }
-
+        Bukkit.getScheduler().runTaskAsynchronously(this, ()-> {
+            try {
+                DiscordSyncPlugin.this.databaseManager.connect();
+                DiscordSyncPlugin.this.databaseManager.createTable();
+                Bukkit.getScheduler().runTaskLater(DiscordSyncPlugin.this, (Runnable)(() -> {
+                    DiscordSyncPlugin.this.databaseManager.fetchMap();
+                }), 5L);
+                DiscordSyncPlugin.this.databaseManager.autoReconnect(850);
+            } catch (Exception var2) {
+                var2.printStackTrace();
             }
-        }).runTaskAsynchronously(this);
+        });
     }
 
     public void onDisable() {

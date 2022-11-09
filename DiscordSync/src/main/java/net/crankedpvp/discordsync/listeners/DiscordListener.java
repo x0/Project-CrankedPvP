@@ -3,6 +3,7 @@ package net.crankedpvp.discordsync.listeners;
 
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.discordsync.DiscordSyncPlugin;
+import net.crankedpvp.discordsync.utils.DiscordSettings;
 import net.dv8tion.jda.api.entities.User;
 import net.dv8tion.jda.api.events.GenericEvent;
 import net.dv8tion.jda.api.events.message.priv.PrivateMessageReceivedEvent;
@@ -27,7 +28,6 @@ public class DiscordListener implements EventListener {
             User user = event.getAuthor();
             String message = event.getMessage().getContentStripped();
             if (message.startsWith("!verify ")) {
-                //int codeEntered = CommonsUtil.tryParseInt(message.split(" ")[1]);
                 int codeEntered = Integer.parseInt(message.split(" ")[1]);
                 if (this.plugin.getDatabaseManager().contains(user.getIdLong())) {
                     event.getChannel().sendMessage("Your discord account is already linked!").queue();
@@ -39,9 +39,9 @@ public class DiscordListener implements EventListener {
                     if (player == null) {
                         event.getChannel().sendMessage("That player isn't online anymore!").queue();
                     } else {
-                        event.getChannel().sendMessage("Congrats! You have successfully linked your account to " + player.getName() + " on AstroPvP.").queue();
-                        Objects.requireNonNull(Objects.requireNonNull(this.plugin.getJda().getGuildById("470324147411615744")).getMember(user)).modifyNickname(player.getName()).queue();
-                        this.plugin.getJda().getGuildById("470324147411615744").addRoleToMember(user.getId(), Objects.requireNonNull(this.plugin.getJda().getGuildById("470324147411615744").getRoleById("980116575736696853"))).queue();
+                        event.getChannel().sendMessage("Congrats! You have successfully linked your account to " + player.getName() + " on CrankedPvP! It can take up to 5 minutes to apply ingame.").queue();
+                        Objects.requireNonNull(Objects.requireNonNull(this.plugin.getJda().getGuildById(DiscordSettings.serverID)).getMember(user)).modifyNickname(player.getName()).queue();
+                        this.plugin.getJda().getGuildById(DiscordSettings.serverID).addRoleToMember(user.getId(), Objects.requireNonNull(this.plugin.getJda().getGuildById(DiscordSettings.serverID).getRoleById(DiscordSettings.syncedRole))).queue();
 
                         this.plugin.getSyncManager().getActiveSyncMap().remove(codeEntered, playerId);
                         player.sendMessage(CC.translate("&a&l(!)&a You have successfully linked your account to &f&n" + user.getAsTag() + "&a."));

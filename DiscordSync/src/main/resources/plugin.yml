@@ -1,0 +1,7 @@
+name: CrankedDiscordSync
+main: net.crankedpvp.discordsync.DiscordSyncPlugin
+version: ${git.total.commit.count}.0
+description: "§fCommit ID: §a${git.commit.id.abbrev}"
+website: https://crankedpvp.net/
+depend:
+  - CrankedUtils

@@ -1,6 +1,13 @@
 package net.crankedpvp.discordsync.commands;
 
 
+import me.mattstudios.mf.annotations.Alias;
+import me.mattstudios.mf.annotations.Command;
+import me.mattstudios.mf.annotations.Default;
+import me.mattstudios.mf.base.CommandBase;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.discordsync.DiscordSyncPlugin;
+import net.crankedpvp.discordsync.managers.SyncManager;
 import net.dv8tion.jda.api.entities.Guild;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -8,22 +15,21 @@ import org.bukkit.entity.Player;
 
 import java.util.Objects;
 
-public class UnSyncCommand extends BaseCommand {
+@Command("unsync")
+@Alias({"unsyncaccount", "unsyncaccount", "unsyncdiscord"})
+public class UnSyncCommand extends CommandBase {
     private DiscordSyncPlugin plugin;
     private SyncManager syncManager;
-    private static final long ASTRO_GUILD_ID = 470324147411615744L;
-    private final Guild astroDiscord;
     public UnSyncCommand(DiscordSyncPlugin plugin) {
         this.plugin = plugin;
         this.syncManager = plugin.getSyncManager();
-        this.astroDiscord = plugin.getJda().getGuildById(ASTRO_GUILD_ID);
 
     }
 
-    @CommandAlias("unsync|unsyncaccount|unsyncdiscord")
+    @Default
     public void onCommand(Player player, String toUnsync) {
         if (!player.isOp()) {
-            player.sendMessage(CC.translate("&c&l(!)&c Only administrators can unsync your account, open a #general-support ticket in the astropvp /discord!"));
+            player.sendMessage(CC.translate("&c&l(!)&c Only administrators can unsync your account, open a #general-support ticket in the crankedpvp /discord!"));
             return;
         }
         OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(toUnsync);

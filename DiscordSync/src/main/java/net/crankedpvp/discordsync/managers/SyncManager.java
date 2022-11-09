@@ -1,6 +1,7 @@
 package net.crankedpvp.discordsync.managers;
 
 import net.crankedpvp.discordsync.DiscordSyncPlugin;
+import net.crankedpvp.discordsync.utils.DiscordSettings;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.User;
 import org.bukkit.entity.Player;
@@ -12,8 +13,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public class SyncManager {
     private final DiscordSyncPlugin plugin;
     private final HashMap<Integer, UUID> activeSyncMap = new HashMap<>();
-    private static final long ASTRO_GUILD_ID = 470324147411615744L;
-    private final Guild astroDiscord;
+    private final Guild crankedDiscord;
 
     public HashMap<Integer, UUID> getActiveSyncMap() {
         return this.activeSyncMap;
@@ -21,7 +21,7 @@ public class SyncManager {
 
     public SyncManager(DiscordSyncPlugin plugin) {
         this.plugin = plugin;
-        this.astroDiscord = plugin.getJda().getGuildById(ASTRO_GUILD_ID);
+        this.crankedDiscord = plugin.getJda().getGuildById(DiscordSettings.serverID);
     }
 
     public int getRandomCode() {
@@ -66,8 +66,8 @@ public class SyncManager {
         return this.plugin;
     }
 
-    public Guild getAstroDiscord() {
-        return this.astroDiscord;
+    public Guild getCrankedDiscord() {
+        return this.crankedDiscord;
     }
 
 }
