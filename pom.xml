@@ -54,6 +54,7 @@
         <module>StarItems</module>
         <module>Voyages</module>
         <module>CagePvP</module>
+        <module>DiscordSync</module>
     </modules>
 
     <properties>

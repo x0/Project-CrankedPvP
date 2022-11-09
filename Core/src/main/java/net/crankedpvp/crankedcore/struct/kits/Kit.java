@@ -31,7 +31,6 @@ public class Kit implements NewKeyToSave<String>, Cloneable {
         for(ItemStack itemStack : lootList) {
             PlayerUtils.giveOrDropProtectedItem(player, itemStack, 5);
         }
-        //player.getInventory().addItem(this.lootList);
     }
 
     public String getPermission() {

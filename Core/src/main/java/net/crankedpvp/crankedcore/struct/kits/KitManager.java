@@ -3,6 +3,7 @@ package net.crankedpvp.crankedcore.struct.kits;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.struct.NewSaveLoadManager;
+import org.jetbrains.annotations.NotNull;
 
 public class KitManager extends NewSaveLoadManager<String, Kit> {
 
@@ -19,5 +20,6 @@ public class KitManager extends NewSaveLoadManager<String, Kit> {
     public String deserialize(String s) {
         return s;
     }
+
 
 }
