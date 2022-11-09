@@ -27,10 +27,7 @@ import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryInteractEvent;
 import org.bukkit.event.inventory.InventoryType;
-import org.bukkit.event.player.PlayerCommandPreprocessEvent;
-import org.bukkit.event.player.PlayerDropItemEvent;
-import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.*;
 import org.bukkit.inventory.PlayerInventory;
 import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
@@ -79,6 +76,13 @@ public class UnderworldPlayerListeners implements Listener {
                 .display(player);
 
         CooldownUtils.registerCooldown(player, new HealingGemCooldown(healingGemBuilder.getCooldown()));
+    }
+
+    @EventHandler
+    public void onPlayerChangeWorld(PlayerChangedWorldEvent event) {
+        if (event.getFrom().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) {
+            this.underworldPlayerManager.getOrCreate(event.getPlayer()).removeGear();
+        }
     }
 
     @EventHandler(priority = EventPriority.LOWEST)

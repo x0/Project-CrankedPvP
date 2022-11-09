@@ -81,8 +81,8 @@ public class Imp extends UnderworldBoss {
     @Override
     public List<PotionEffect> getEffects() {
         return Arrays.asList(
-                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 2, true, false),
-                new PotionEffect(PotionEffectType.INCREASE_DAMAGE, Integer.MAX_VALUE, 10, true, false)
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1, true, false),
+                new PotionEffect(PotionEffectType.INCREASE_DAMAGE, Integer.MAX_VALUE, 6, true, false)
         );
     }
 
@@ -108,7 +108,7 @@ public class Imp extends UnderworldBoss {
 
     @Override
     public double getMaxHealth() {
-        return 100;
+        return 80;
     }
 
     @Override
@@ -124,23 +124,23 @@ public class Imp extends UnderworldBoss {
     @Override
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(30)
+                .outgoingDamageIncrease(6)
                 .build();
     }
 
     @Override
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(35)
-                .potionEffects(Collections.singletonList(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 3, true, false)))
+                .outgoingDamageIncrease(8)
+                .potionEffects(Collections.singletonList(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 2, true, false)))
                 .build();
     }
 
     @Override
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
-                .outgoingDamageIncrease(40)
-                .potionEffects(Collections.singletonList(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 4, true, false)))
+                .outgoingDamageIncrease(12)
+                .potionEffects(Collections.singletonList(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 3, true, false)))
                 .build();
     }
 

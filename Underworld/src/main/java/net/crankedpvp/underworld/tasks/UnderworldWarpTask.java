@@ -1,6 +1,5 @@
 package net.crankedpvp.underworld.tasks;
 
-import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
@@ -39,16 +38,16 @@ public class UnderworldWarpTask extends BukkitRunnable {
 
         if (this.teleportWarmupTime <= 0) {
 
-            if (InventoryUtils.isEmptyInventory(this.player)) {
+            if (!InventoryUtils.isEmptyInventory(this.player)) {
                 this.player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7Pending teleportation request &ccancelled&7, You need an &cempty&7 inventory to warp to the underworld."));
                 CooldownUtils.removeCooldown(this.player, UnderworldWarpCooldown.COOLDOWN_NAME);
-                this.underworldPlayer.giveGear();
                 this.cancel();
                 return;
             }
 
             this.player.teleport(UnderworldPlugin.UNDERWORLD_SPAWN_LOCATION);
             this.player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7Warping you to the &cUnderworld&7."));
+            this.underworldPlayer.giveGear();
             this.cancel();
             return;
         }

@@ -62,12 +62,12 @@ public class UnderworldPlayerGear {
                 )
                 .setUnbreakable(true)
                 .addItemFlag(ItemFlag.HIDE_UNBREAKABLE)
-                .addItemFlag(ItemFlag.HIDE_ATTRIBUTES)
+                .addItemFlag(ItemFlag.HIDE_PLACED_ON)
                 .addEnchantment(enchantment, 5)
                 .colorize();
 
         if (gearType != GearType.SWORD) {
-            itemBuilder.setLeatherArmorColor(gearColor.get(waveSpawnerTier));
+            itemBuilder.setLeatherArmorColor(gearColor.get(waveSpawnerTier)).addItemFlag(ItemFlag.HIDE_ATTRIBUTES);
         }
 
         return new EnchantedItemBuilder(itemBuilder.build()).addEnchantments(getEnchantsAndLevels(gearType).getEnchantsAndLevelsMap());

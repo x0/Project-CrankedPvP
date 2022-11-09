@@ -1,5 +1,8 @@
 underworld:
   blacklisted-commands:
-    - warp
+    - f claim
   whitelisted-commands:
     - bless
+    - spawn
+    - warp
+    - home

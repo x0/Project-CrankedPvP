@@ -84,6 +84,12 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
             return;
         }
 
+        if (!InventoryUtils.isEmptyInventory(this.getPlayer())) {
+            this.getPlayer().sendMessage(CC.translate("&c&lUnderworld &8➥ &7Pending teleportation request &ccancelled&7, You need an &cempty&7 inventory to warp to the underworld."));
+            CooldownUtils.removeCooldown(this.getPlayer(), UnderworldWarpCooldown.COOLDOWN_NAME);
+            return;
+        }
+
         new UnderworldWarpTask(this.getPlayer(), this).runTaskTimer(UnderworldPlugin.getInstance(), 0L, 20L);
     }
 
@@ -155,6 +161,12 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
         for (String command : underworldLevel.getReward().getCommandsOnClaim()) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("{player}", player.getName()));
         }
+    }
+
+    public void removeGear() {
+        this.getPlayer().getInventory().setItem(8, null);
+        this.getPlayer().getInventory().setItem(0, null);
+        this.getPlayer().getInventory().setArmorContents(new ItemStack[]{null, null, null, null});
     }
 
     public void giveGear() {

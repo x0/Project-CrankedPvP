@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedutils.utils;
 
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
@@ -50,7 +51,15 @@ public final class InventoryUtils {
 
     public static boolean isEmptyInventory(Player player) {
         if(isWearingArmor(player)) return false;
-        return player.getInventory().firstEmpty() == 0;
+
+        Inventory inv = player.getInventory();
+        for (ItemStack item : inv.getContents()) {
+            if(!ItemUtils.isAirOrNull(item)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public static boolean isWearingArmor(Player player) {
