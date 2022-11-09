@@ -142,6 +142,7 @@ public class WarzoneClaimListener implements Listener {
         }
         if (regionName.equalsIgnoreCase("Spa"))
             regionName = "Spawn";
+        regionName = regionName.replace("_", "");
         return regionName;
     }
 }

@@ -32,7 +32,8 @@ public class RankKitsGUI {
                 if (crankedUser.hasCooldownOnKit(kit)) {
                     gui.addItem(new GuiItem(getCooldownKit(kit, player, crankedUser.getSecondsTillKitAvailable(kit)), event -> {
                         if (event.isRightClick()) {
-                            //open preview
+                            KitPreviewGUI kitPreviewGUI = new KitPreviewGUI(player, kit);
+                            kitPreviewGUI.getGui().open(player);
                         }
                     }));
                 } else {
@@ -40,16 +41,24 @@ public class RankKitsGUI {
                         if(event.isLeftClick()) {
                             crankedUser.newCooldownOnKit(kit);
                             kit.supplyKit(player);
+                            gui.updateItem(event.getSlot(), new GuiItem(getCooldownKit(kit, player, crankedUser.getSecondsTillKitAvailable(kit)), evente -> {
+                                if (evente.isRightClick()) {
+                                    KitPreviewGUI kitPreviewGUI = new KitPreviewGUI(player, kit);
+                                    kitPreviewGUI.getGui().open(player);
+                                }
+                            }));
                         }
                         if (event.isRightClick()) {
-                            //open preview
+                            KitPreviewGUI kitPreviewGUI = new KitPreviewGUI(player, kit);
+                            kitPreviewGUI.getGui().open(player);
                         }
                     }));
                 }
             } else {
                 gui.addItem(new GuiItem(getUnavailableKit(kit, player), event -> {
                     if (event.isRightClick()) {
-                        //open preview
+                       KitPreviewGUI kitPreviewGUI = new KitPreviewGUI(player, kit);
+                       kitPreviewGUI.getGui().open(player);
                     }
                 }));
             }
