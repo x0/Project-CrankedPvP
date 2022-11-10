@@ -12,7 +12,7 @@ import org.bukkit.potion.PotionEffectType;
 public class AntiGravity extends ArmorEquipEventEnchant {
 
     public AntiGravity() {
-        super("Anti Gravity", EnchantTier.ELITE, false,3, GearType.BOOTS, "&fAdded extreme jump boost when equipped.");
+        super("Anti Gravity", EnchantTier.ELITE, false,3, GearType.BOOTS, "Added extreme jump boost when equipped.");
     }
 
     @Override

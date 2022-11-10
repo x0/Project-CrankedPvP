@@ -17,8 +17,8 @@ public class Platemail extends ArmorEquipEventEnchant {
 
     @Override
     public void runArmorEquipEvent(Player player, int level) {
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, "PlatemailEnchantRes",level);
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW, Integer.MAX_VALUE, "PlatemailEnchantSlow",level);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.DAMAGE_RESISTANCE, level, "PlatemailEnchantRes");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW, level, "PlatemailEnchantSlow");
 
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str

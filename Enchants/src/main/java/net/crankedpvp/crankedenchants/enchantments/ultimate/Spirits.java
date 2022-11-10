@@ -19,7 +19,7 @@ import org.bukkit.metadata.FixedMetadataValue;
 public class Spirits extends ArmorIncomingPVPDamageEventEnchant {
 
     public Spirits() {
-        super("Spirits", EnchantTier.ULTIMATE,false,  10, GearType.ARMOR, "&fChance to spawn blazes that attack", "&fyour target.");
+        super("Spirits", EnchantTier.ULTIMATE,false,  10, GearType.ARMOR, "Chance to spawn blazes that attack", "your target.");
     }
 
     @Override

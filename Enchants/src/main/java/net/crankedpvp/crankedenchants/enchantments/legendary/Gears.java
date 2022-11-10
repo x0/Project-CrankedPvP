@@ -12,7 +12,7 @@ import org.bukkit.potion.PotionEffectType;
 public class Gears extends ArmorEquipEventEnchant {
 
     public Gears() {
-        super("Gears", EnchantTier.LEGENDARY, false, 3, GearType.BOOTS, "&fAdded speed when equipped.");
+        super("Gears", EnchantTier.LEGENDARY, false, 3, GearType.BOOTS, "Added speed when equipped.");
     }
 
     @Override

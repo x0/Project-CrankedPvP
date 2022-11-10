@@ -15,7 +15,7 @@ public class ThunderingBlow extends WeaponDamageEventEnchant {
     private double procChance = 0.06;
 
     public ThunderingBlow() {
-        super("Thundering Blow", EnchantTier.SIMPLE, 3, GearType.SWORD, "&fChance to smite ur victim", "during combat.");
+        super("Thundering Blow", EnchantTier.SIMPLE, 3, GearType.SWORD, "Chance to smite ur victim", "during combat.");
     }
 
     @Override

@@ -10,7 +10,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 public class Detonate extends BlockBreakEventEnchant {
 
     public Detonate() {
-        super("Detonate", EnchantTier.ULTIMATE, 5, GearType.PICKAXE_SHOVEL, "&fMine blocks in a large radius.");
+        super("Detonate", EnchantTier.ULTIMATE, 5, GearType.PICKAXE_SHOVEL, "Mine blocks in a large radius.");
     }
 
 

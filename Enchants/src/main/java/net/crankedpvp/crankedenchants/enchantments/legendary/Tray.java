@@ -21,7 +21,7 @@ public class Tray extends BlockBreakEventEnchant {
     private final FPlayers fPlayers = FPlayers.getInstance();
 
     public Tray() {
-        super("Tray", EnchantTier.LEGENDARY, 1, GearType.PICKAXE, "&fMine netherrack blocks in a large radius.");
+        super("Tray", EnchantTier.LEGENDARY, 1, GearType.PICKAXE, "Mine netherrack blocks in a large radius.");
     }
 
     public static List<Material> trayWhiteListedBlocks = Arrays.asList(Material.NETHERRACK);

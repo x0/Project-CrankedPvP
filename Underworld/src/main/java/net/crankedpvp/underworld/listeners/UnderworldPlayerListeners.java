@@ -3,6 +3,7 @@ package net.crankedpvp.underworld.listeners;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
@@ -82,6 +83,7 @@ public class UnderworldPlayerListeners implements Listener {
     public void onPlayerChangeWorld(PlayerChangedWorldEvent event) {
         if (event.getFrom().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) {
             this.underworldPlayerManager.getOrCreate(event.getPlayer()).removeGear();
+            PotionEffectUtils.clearPlayerEffects(event.getPlayer());
         }
     }
 

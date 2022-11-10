@@ -14,7 +14,7 @@ public class FeatherWeight extends WeaponDamageEventEnchant {
 
 
     public FeatherWeight() {
-        super("Feather Weight", EnchantTier.UNIQUE,  3, GearType.SWORD, "&fHas a chance to give a burst of haste");
+        super("Feather Weight", EnchantTier.UNIQUE,  3, GearType.SWORD, "Has a chance to give a burst of haste");
     }
 
     @Override

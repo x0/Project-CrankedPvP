@@ -37,7 +37,7 @@ public class EnderShift extends ArmorIncomingPVPDamageEventEnchant implements Re
     private double particleSpeed = 0.1;
 
     public EnderShift() {
-        super("Ender Shift", EnchantTier.UNIQUE, false, 3, GearType.BOOTS_AND_HELMET, "&fGives speed and health boost when on low health", "&ffor a temporary amount of time.");
+        super("Ender Shift", EnchantTier.UNIQUE, false, 3, GearType.BOOTS_AND_HELMET, "Gives speed and health boost when on low health", "for a temporary amount of time.");
         this.reloadValues();
     }
 

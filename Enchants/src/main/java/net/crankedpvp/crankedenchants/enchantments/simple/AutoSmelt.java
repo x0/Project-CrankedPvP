@@ -12,7 +12,7 @@ import org.bukkit.inventory.ItemStack;
 public class AutoSmelt extends BlockBreakEventEnchant {
 
     public AutoSmelt() {
-        super("Auto Smelt", EnchantTier.SIMPLE, 1, GearType.PICKAXE, "&fSmelts mined ores into ingots.");
+        super("Auto Smelt", EnchantTier.SIMPLE, 1, GearType.PICKAXE, "Smelts mined ores into ingots.");
     }
 
     @Override

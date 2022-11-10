@@ -11,7 +11,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 public class AtomicDetonate extends BlockBreakEventEnchant implements HeroicEnchantment {
 
     public AtomicDetonate() {
-        super("Atomic Detonate", EnchantTier.HEROIC, 2, GearType.TOOL, "&fMine blocks in a very large radius.");
+        super("Atomic Detonate", EnchantTier.HEROIC, 2, GearType.TOOL, "Mine blocks in a very large radius.");
     }
 
     @Override

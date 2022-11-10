@@ -10,7 +10,7 @@ import org.bukkit.potion.PotionEffectType;
 public class Aquatic extends ArmorEquipEventEnchant {
 
     public Aquatic() {
-        super("Aquatic", EnchantTier.SIMPLE, false,1, GearType.HELMET, "&fAdded water breathing when equipped.");
+        super("Aquatic", EnchantTier.SIMPLE, false,1, GearType.HELMET, "Added water breathing when equipped.");
     }
 
     @Override

@@ -10,7 +10,7 @@ import org.bukkit.event.entity.EntityDamageEvent;
 public class CreeperArmor extends ArmorPlayerDamageEventEnchant {
 
     public CreeperArmor() {
-        super("Creeper Armor", EnchantTier.ULTIMATE, false,1, GearType.ARMOR, "&fWearer gains immunity to explosions.");
+        super("Creeper Armor", EnchantTier.ULTIMATE, false,1, GearType.ARMOR, "Wearer gains immunity to explosions.");
     }
 
 
