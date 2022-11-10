@@ -37,11 +37,11 @@ import java.util.List;
 public class UnderworldPlayerListeners implements Listener {
 
     private final UnderworldPlayerManager underworldPlayerManager;
-    private final FileConfiguration config;
+    private final ConfigManager config;
 
     public UnderworldPlayerListeners(UnderworldPlugin plugin) {
         this.underworldPlayerManager = plugin.getUnderworldPlayerManager();
-        this.config = plugin.getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS);
+        this.config = plugin.getConfigManager();
     }
 
     @EventHandler
@@ -113,8 +113,8 @@ public class UnderworldPlayerListeners implements Listener {
         }
 
         String command = event.getMessage().replace("/", "");
-        List<String> whitelistedCommands = this.config.getConfigurationSection("underworld").getStringList("whitelisted-commands");
-        List<String> blacklistedCommands = this.config.getConfigurationSection("underworld").getStringList("blacklisted-commands");
+        List<String> whitelistedCommands = this.config.getConfig(ConfigManager.ConfigFile.SETTINGS).getConfigurationSection("underworld").getStringList("whitelisted-commands");
+        List<String> blacklistedCommands = this.config.getConfig(ConfigManager.ConfigFile.SETTINGS).getConfigurationSection("underworld").getStringList("blacklisted-commands");
 
         if (blacklistedCommands.stream().anyMatch(command::equals)) {
             event.setCancelled(true);
