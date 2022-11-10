@@ -10,6 +10,7 @@ import com.comphenix.protocol.events.PacketEvent;
 import com.comphenix.protocol.reflect.FieldAccessException;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
+import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedcore.commands.*;
 import net.crankedpvp.crankedcore.data.CrankedUserManager;
 import net.crankedpvp.crankedcore.language.LanguageHandler;
@@ -17,9 +18,11 @@ import net.crankedpvp.crankedcore.listeners.*;
 import net.crankedpvp.crankedcore.managers.CommandBlockerManager;
 import net.crankedpvp.crankedcore.managers.HelmetSkinManager;
 import net.crankedpvp.crankedcore.managers.StaffChatManager;
+import net.crankedpvp.crankedcore.struct.crystals.EnchantEnum;
 import net.crankedpvp.crankedcore.struct.kits.KitManager;
 import net.crankedpvp.crankedcore.tasks.AutoBroadcastTask;
 import net.crankedpvp.crankedcore.utils.ConfigManager;
+import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
@@ -106,12 +109,18 @@ public class CrankedCore extends JavaPlugin {
                 , new GoldenAppleSicknessListener()
                 , new FirstJoinListener(this)
                 , new WarpAliasListener()
+                , new CrystalListener()
 
         );
 
     }
 
     private void registerCommands() {
+        this.commandManager.getParameterHandler().register(EnchantEnum.class, argument -> {
+            EnchantEnum enchantEnum = EnchantEnum.valueOf(String.valueOf(argument).toUpperCase());
+            return new TypeResult(enchantEnum, argument);
+        });
+
         this.commandManager.register(new BlessCommand(this));
         this.commandManager.register(new InvseeCommand(this));
         this.commandManager.register(new StaffChatCommand(this));
@@ -130,6 +139,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new AdminKitCommand(this));
         this.commandManager.register(new KitCommand());
         this.commandManager.register(new PotsCommand());
+        this.commandManager.register(new CrystalCommand());
     }
 
     private void setupEconomy() {
