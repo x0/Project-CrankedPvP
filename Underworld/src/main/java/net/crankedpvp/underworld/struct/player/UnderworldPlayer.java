@@ -38,6 +38,7 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     private WaveSpawnerTier waveSpawnerTier;
     private int mobsKilled;
     private int essence;
+    private int healingGemLevel;
 
     @JsonAdapter(UnderworldPlayerGearSerializer.class)
     private UnderworldPlayerGear gear;
@@ -55,6 +56,7 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
         this.exp = 0.0;
         this.waveSpawnerTier = WaveSpawnerTier.TIER_I;
         this.mobsKilled = 0;
+        this.healingGemLevel = 0;
 
         this.gear = new UnderworldPlayerGear();
         this.resetBanTime();
@@ -100,6 +102,10 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
         return random;
     }
 
+    public HealingGemBuilder getHealingGem() {
+        return new HealingGemBuilder(this.getHealingGemLevel());
+    }
+
     public void addEssence(int amount) {
         this.essence = this.essence + amount;
     }
@@ -115,6 +121,10 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     public int getMissingAmountOfEssence(int price) {
         if (hasEnoughEssence(price)) return 0;
         return price - this.essence;
+    }
+
+    public void incrementHealingGemLevel() {
+        this.healingGemLevel++;
     }
 
     public Player getPlayer() {
@@ -180,7 +190,7 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     }
 
     public void giveGem() {
-        this.getPlayer().getInventory().setItem(8, new HealingGemBuilder().build());
+        this.getPlayer().getInventory().setItem(8, this.getHealingGem().build());
     }
 
     public void giveSword() {
@@ -197,6 +207,10 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
                 }
         );
         CrankedEnchantsAPI.reprocEnchants(this.getPlayer());
+    }
+
+    public boolean isInUnderworld() {
+        return this.getPlayer().getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME);
     }
 
     public void incrementLevel() {

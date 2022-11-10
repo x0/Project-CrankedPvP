@@ -14,13 +14,13 @@ public class UnderworldGearManager {
 
     private final Map<Enchantment, PricesPerLevels> enchantUpgradePrice;
     private final Map<GearType, Set<Enchantment>> typeEnchants;
-    private final FileConfiguration config;
+    private final ConfigManager config;
     private final EnchantRegister enchantRegister;
 
     public UnderworldGearManager(UnderworldPlugin plugin) {
         this.enchantUpgradePrice = new HashMap<>();
         this.typeEnchants = new HashMap<>();
-        this.config = plugin.getConfigManager().getConfig(ConfigManager.ConfigFile.GEAR_SETTINGS);
+        this.config = plugin.getConfigManager();
         this.enchantRegister = EnchantRegister.getInstance();
     }
 
@@ -34,7 +34,7 @@ public class UnderworldGearManager {
     }
 
     public void initialisePricesAndTypes() {
-        ConfigurationSection enchantPricesConfigSection = this.config.getConfigurationSection("enchants");
+        ConfigurationSection enchantPricesConfigSection = this.config.getConfig(ConfigManager.ConfigFile.GEAR_SETTINGS).getConfigurationSection("enchants");
         for (String enchantmentString : enchantPricesConfigSection.getKeys(false)) {
             PricesPerLevels pricesPerLevels = new PricesPerLevels();
             for (String enchantPriceAndLevel : enchantPricesConfigSection.getStringList(enchantmentString + ".levels")) {

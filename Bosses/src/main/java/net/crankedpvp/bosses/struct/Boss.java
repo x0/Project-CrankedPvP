@@ -151,8 +151,6 @@ public abstract class Boss implements Listener {
         if (this.getEffects() != null)
             this.getEffects().forEach(boss::addPotionEffect);
 
-        Bukkit.getLogger().log(Level.INFO, "spawning boss " + this.getID() + " at location: " + spawnLocation);
-
         if (this.getSpawnSound() != null)
             spawnLocation.getWorld().playSound(spawnLocation, this.getSpawnSound(), 1, 1);
 

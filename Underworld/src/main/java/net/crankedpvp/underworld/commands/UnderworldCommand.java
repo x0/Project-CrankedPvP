@@ -30,6 +30,7 @@ public class UnderworldCommand extends CommandBase {
     public void reloadCommand(final CommandSender sender) {
         sender.sendMessage(CC.translate("&aReloading the shit... be patient..."));
         this.plugin.getConfigManager().reloadFiles();
+        this.plugin.getUnderworldGearManager().reloadPricesAndTypes();
         sender.sendMessage(CC.translate("&aReloaded"));
     }
 }

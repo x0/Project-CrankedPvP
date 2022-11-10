@@ -24,16 +24,19 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 
+import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class UnderworldMobListener implements Listener {
 
     private final UnderworldPlayerManager underworldPlayerManager;
     private final UnderworldLevelManager underworldLevelManager;
+    private final BossManager bossManager;
 
     public UnderworldMobListener(UnderworldPlugin plugin) {
         this.underworldPlayerManager = plugin.getUnderworldPlayerManager();
         this.underworldLevelManager = plugin.getUnderworldLevelManager();
+        this.bossManager = BossPlugin.getInstance().getBossManager();
     }
 
     @EventHandler(priority = EventPriority.LOW)
@@ -53,13 +56,22 @@ public class UnderworldMobListener implements Listener {
         if (event.getKiller() == null) return;
 
         double exp = ThreadLocalRandom.current().nextDouble(underworldBoss.getMinExp(), underworldBoss.getMaxExp());
-        UnderworldPlayer underworldPlayer = this.underworldPlayerManager.getOrCreate(event.getKiller());
-        UnderworldLevel underworldLevel = this.underworldLevelManager.getFromCache(underworldPlayer.getNextLevel());
+        List<Player> topPlayerDamage = this.bossManager.getBossInfo(event.getEntity()).getTop3HighestDamage();
 
-        DamageIndicatorsUtil.showToPlayer(event.getEntity(), underworldPlayer.getPlayer(), CC.translate("&a&l+" + NumberUtils.formatMoney(exp) + " EXP"));
+        for (Player player : topPlayerDamage) {
+            UnderworldPlayer underworldPlayer = this.underworldPlayerManager.getOrCreate(player);
+            UnderworldLevel underworldLevel = this.underworldLevelManager.getFromCache(underworldPlayer.getNextLevel());
 
-        underworldPlayer.addMobKill();
-        this.updatePlayerExpAndLevel(underworldPlayer, underworldLevel, exp);
+
+            if (player.isOnline() && underworldPlayer.isInUnderworld())
+                DamageIndicatorsUtil.showToPlayer(event.getEntity(), player, CC.translate("&a&l+" + NumberUtils.formatMoney(exp) + " EXP"));
+
+            underworldPlayer.addMobKill();
+            this.updatePlayerExpAndLevel(underworldPlayer, underworldLevel, exp);
+        }
+
+        if (!topPlayerDamage.contains(event.getKiller()))
+            event.getKiller().sendMessage(CC.translate("&4&lUnderworld &8➥ &7You did not do enough &cdamage&7 to this mob to receive a &creward&7."));
     }
 
     @EventHandler
@@ -101,7 +113,7 @@ public class UnderworldMobListener implements Listener {
         if (underworldPlayer.getWaveSpawnerTier().isHigherOrEqualThan(underworldBoss.getWaveSpawnerTier())) return;
 
         event.setCancelled(true);
-        player.sendMessage(CC.translate("&4&lUnderworld &8➥ &7You are not the right tier to fight this mob"));
+        player.sendMessage(CC.translate("&4&lUnderworld &8➥ &7You are not a high enough tier to fight this mob."));
         player.getWorld().playSound(player.getLocation(), Sound.VILLAGER_NO, 1, 1);
     }
 

@@ -4,12 +4,15 @@ import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.GuiUtil;
+import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 public class UnderworldUI {
 
@@ -25,8 +28,9 @@ public class UnderworldUI {
 
         this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(3, 3, getInformationItem());
         this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(3, 7, getLevelsItem());
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(4, 5, getGearItem());
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(6, 5, getWarpItem());
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(4, 4, getGearItem());
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(4, 6, getWarpItem());
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(6, 5, createUserInfoItem(UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate(player)));
     }
 
     private GuiItem getGearItem() {
@@ -49,6 +53,19 @@ public class UnderworldUI {
             underworldGearUI.getUnderworldGearInventory().open(this.i_really_enjoyed_coding_this_shit_gui);
             this.i_really_enjoyed_coding_this_shit_gui.playSound(this.i_really_enjoyed_coding_this_shit_gui.getLocation(), Sound.BAT_TAKEOFF, 2.0F, 2.0F);
         });
+    }
+
+    public GuiItem createUserInfoItem(UnderworldPlayer underworldPlayer) {
+        return new GuiItem(new ItemBuilder(SkullUtils.getSkullFromPlayer(underworldPlayer.getPlayer()))
+                .setName("&b&l" + underworldPlayer.getPlayer().getName() + "'s Levels Info")
+                .addLore("")
+                .addLore("&3&lPlayer Info")
+                .addLore("&b&l * &fLevel&7: &b" + NumberUtils.formatMoney(underworldPlayer.getLevel()))
+                .addLore("&b&l * &fTier&7: &b" + underworldPlayer.getWaveSpawnerTier().getFormatedName())
+                .addLore("&b&l * &fExperience&7: &b" + NumberUtils.formatMoney(underworldPlayer.getExp()))
+                .addLore("&b&l * &fEssence&7: &b" + NumberUtils.formatMoney(underworldPlayer.getEssence()))
+                .colorize()
+                .build());
     }
 
     private GuiItem getLevelsItem() {

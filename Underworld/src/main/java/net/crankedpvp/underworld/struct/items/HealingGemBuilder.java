@@ -6,14 +6,19 @@ import lombok.Getter;
 import net.crankedpvp.crankedenchants.struct.items.CustomItem;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
+import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.UUID;
 
 public class HealingGemBuilder extends CustomItem {
 
-    public HealingGemBuilder(int cooldown, int healAmount, int level) {
+    public HealingGemBuilder(int level) {
         super("healing-gem");
+
+        int cooldown = 20 - level;
+        int healAmount = 5 + level;
 
         ItemStack itemStack = new ItemBuilder(this.getHealGemTier(level).getSkull())
                 .setName("&a&lHealing Gem")
@@ -40,7 +45,7 @@ public class HealingGemBuilder extends CustomItem {
     }
 
     public HealingGemBuilder() {
-        this(15, 5, 1);
+        this(1);
     }
 
     public HealingGemBuilder(ItemStack itemStack) {
@@ -83,6 +88,16 @@ public class HealingGemBuilder extends CustomItem {
         return this;
     }
 
+
+    public int getUpgradePrice() {
+        if (this.getLevel() == 15) {
+            return -1;
+        }
+
+        return this.getLevel() * 10;
+    }
+
+
     public int getLevel() {
         return this.nbtItem.getInteger("healing-level");
     }
@@ -96,19 +111,23 @@ public class HealingGemBuilder extends CustomItem {
     }
 
     public HealGemTier getHealGemTier(int level) {
-
-        if (level <= 5) {
+        if (level < 5) {
             return HealGemTier.TIER_I;
         }
 
-        if (level <= 10) {
+        if (level < 10) {
             return HealGemTier.TIER_II;
         }
 
         if (level <= 15) {
             return HealGemTier.TIER_III;
         }
+
         return HealGemTier.TIER_I;
+    }
+
+    public WaveSpawnerTier getRequiredTier() {
+        return this.getHealGemTier().getWaveSpawnerTier();
     }
 
     public HealGemTier getHealGemTier() {
@@ -118,15 +137,19 @@ public class HealingGemBuilder extends CustomItem {
     @Getter
     @AllArgsConstructor
     public enum HealGemTier {
-        TIER_I("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTFmMzI1ZTJmZjRkNzZjODZiNjFlYzc3YTlmNWMyNDE2MmFhZmZhZDUzYWE3OWNlNTQ5NjJmNzQzOGM0NGNlOSJ9fX0="),
-        TIER_II("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGViMDVkY2U2ZTg2YmZhM2Q3NWJmZDFlMDE1ZDM0ZjRhNzMxYTllNzA5ZmJkYTYxMWE2ODRjYjU2ZDdhNDU3NiJ9fX0="),
-        TIER_III("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzIzYjQ4YjllZGI5MTBlYWNmZmNmMDc4MmE0YzljMWRhZDY5ODVlYmQ0MmY2OTA4ZDY4YmFlNzUyYjRiNmVkMiJ9fX0=")
+        TIER_I(WaveSpawnerTier.TIER_I, "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTFmMzI1ZTJmZjRkNzZjODZiNjFlYzc3YTlmNWMyNDE2MmFhZmZhZDUzYWE3OWNlNTQ5NjJmNzQzOGM0NGNlOSJ9fX0="),
+        TIER_II(WaveSpawnerTier.TIER_III, "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGViMDVkY2U2ZTg2YmZhM2Q3NWJmZDFlMDE1ZDM0ZjRhNzMxYTllNzA5ZmJkYTYxMWE2ODRjYjU2ZDdhNDU3NiJ9fX0="),
+        TIER_III(WaveSpawnerTier.TIER_V, "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzIzYjQ4YjllZGI5MTBlYWNmZmNmMDc4MmE0YzljMWRhZDY5ODVlYmQ0MmY2OTA4ZDY4YmFlNzUyYjRiNmVkMiJ9fX0=")
         ;
-
+        private final WaveSpawnerTier waveSpawnerTier;
         private final String skullTexture;
 
         public ItemStack getSkull() {
             return SkullUtils.getSkull(this.getSkullTexture()).clone();
+        }
+
+        public int getLevelForTier() {
+            return this.ordinal() * 5;
         }
     }
 }

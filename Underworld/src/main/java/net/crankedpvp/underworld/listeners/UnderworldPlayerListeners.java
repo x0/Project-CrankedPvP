@@ -175,8 +175,8 @@ public class UnderworldPlayerListeners implements Listener {
     @EventHandler
     public void onPlayerLevelUp(UnderworldPlayerLevelUpEvent event) {
         event.getUnderworldPlayer().setWaveSpawnerTier(this.getPlayerTier(event.getUnderworldPlayer().getLevel()));
-        if (!event.getUnderworldPlayer().getPlayer().getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) return;
-        event.getUnderworldPlayer().giveArmor();
+        if (!event.getUnderworldPlayer().isInUnderworld()) return;
+        event.getUnderworldPlayer().giveGear();
     }
 
     private WaveSpawnerTier getPlayerTier(double level) {

@@ -14,4 +14,4 @@ commands:
   removecollector:
     aliases: [removechunkcollector]
   creload:
-    permission: astro.admin
+    permission: cranked.admin
