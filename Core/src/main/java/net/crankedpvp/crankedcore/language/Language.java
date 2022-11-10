@@ -24,6 +24,11 @@ public enum Language {
     KIT_INVALID_NAME,
     KIT_NO_ACCESS,
 
+    WAND_REMOVED_SAND,
+
+    WRONG_TERRITORY,
+    NEED_FACTION_TO_USE,
+
     BLESS,
     MOTD,
     NO_PERMISSION,

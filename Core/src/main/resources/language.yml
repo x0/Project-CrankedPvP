@@ -8,6 +8,11 @@ MOTD:
   - "&cCranked"
 NO_PERMISSION: "&cYou do not have permission to do this"
 
+NEED_FACTION_TO_USE: "&8(&c!&8) &7You need to be in a faction to use this"
+WRONG_TERRITORY: "&8(&c!&8) &7You can can only use this in your factions territory"
+
+WAND_REMOVED_SAND: "&8(&a!&8) &7Removed %count% Sand Blocks"
+
 CANNOT_INVSEE_YOURSELF: "&a&lCore &8➥ &7You cannot /invsee yourself!"
 CANNOT_INVSEE_GHOST_MASK: "&a&lCore &8➥ &7You cannot invsee this player because he is wearing a Ghost Mask!"
 

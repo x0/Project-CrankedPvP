@@ -13,6 +13,10 @@ import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedcore.commands.*;
 import net.crankedpvp.crankedcore.data.CrankedUserManager;
+import net.crankedpvp.crankedcore.items.IceWandItem;
+import net.crankedpvp.crankedcore.items.MagicalLavaBucketItem;
+import net.crankedpvp.crankedcore.items.MagicalWaterBucketItem;
+import net.crankedpvp.crankedcore.items.SandWandItem;
 import net.crankedpvp.crankedcore.language.LanguageHandler;
 import net.crankedpvp.crankedcore.listeners.*;
 import net.crankedpvp.crankedcore.managers.CommandBlockerManager;
@@ -110,6 +114,10 @@ public class CrankedCore extends JavaPlugin {
                 , new FirstJoinListener(this)
                 , new WarpAliasListener()
                 , new CrystalListener()
+                , new SandWandItem(this)
+                , new IceWandItem()
+                , new MagicalLavaBucketItem(this)
+                , new MagicalWaterBucketItem()
 
         );
 
@@ -140,6 +148,10 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new KitCommand());
         this.commandManager.register(new PotsCommand());
         this.commandManager.register(new CrystalCommand());
+        this.commandManager.register(new SandWandCommand());
+        this.commandManager.register(new IceWandCommand());
+        this.commandManager.register(new MagicalLavaBucketCommand());
+        this.commandManager.register(new MagicalWaterBucketCommand());
     }
 
     private void setupEconomy() {
