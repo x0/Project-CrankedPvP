@@ -4,7 +4,6 @@ import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -24,12 +23,12 @@ public class ExpBottleAPI {
         return item.getItem();
     }
 
-    public static boolean isXpBottle(ItemStack i) {
-        if (i==null) return false;
-        if (i.getType() != Material.EXP_BOTTLE) return false;
-        if (!i.hasItemMeta()) return false;
-        if (!i.getItemMeta().hasLore()) return false;
-        NBTItem nbtItem = new NBTItem(i);
+    public static boolean isXpBottle(ItemStack itemStack) {
+        if (itemStack==null) return false;
+        if (itemStack.getType() != Material.EXP_BOTTLE) return false;
+        if (!itemStack.hasItemMeta()) return false;
+        if (!itemStack.getItemMeta().hasLore()) return false;
+        NBTItem nbtItem = new NBTItem(itemStack);
         return nbtItem.getCompound("EXP_BOTTLE") != null;
     }
 

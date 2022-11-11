@@ -5,6 +5,7 @@ import net.crankedpvp.duels.DuelsPlugin;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 public class PlayerDisconnectListener implements Listener {
@@ -20,7 +21,17 @@ public class PlayerDisconnectListener implements Listener {
         Player player = event.getPlayer();
         if(!DuelsAPI.isPlayerInDuel(player)) return;
         DuelsAPI.eliminate(player);
-        /*
+    }
+
+    @EventHandler
+    public void kickPlayer(PlayerKickEvent event) {
+        if(event.getPlayer() == null) return;
+        Player player = event.getPlayer();
+        if(!DuelsAPI.isPlayerInDuel(player)) return;
+        DuelsAPI.eliminate(player);
+    }
+
+            /*
         DuelsAPI.getDuelTeamByPlayer(player).getDuelPlayerFromPlayer(player).setDead(true);
         player.getInventory().clear();
         player.getInventory().setHelmet(null);
@@ -29,5 +40,4 @@ public class PlayerDisconnectListener implements Listener {
         player.getInventory().setBoots(null);
 
          */
-    }
 }
