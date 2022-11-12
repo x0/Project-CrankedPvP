@@ -210,7 +210,7 @@ public class BookListeners implements Listener {
             }
         }
 
-        if (bookBuilder.getSuccessRate() > this.generateChance()) {
+        if (bookBuilder.getSuccessRate() >= this.generateChance()) {
             return EnchantResult.SUCCESS;
         }
 
@@ -231,7 +231,7 @@ public class BookListeners implements Listener {
     }
 
     private int generateChance() {
-        return ThreadLocalRandom.current().nextInt(35, 101);
+        return ThreadLocalRandom.current().nextInt(1, 101);
     }
 
     private void initParticles() {

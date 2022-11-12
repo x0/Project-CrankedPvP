@@ -94,7 +94,7 @@ public class CrazedWerewolf extends Boss {
 
     @Override
     public int getRewardAmount() {
-        return 1;
+        return 10;
     }
 
     @Override

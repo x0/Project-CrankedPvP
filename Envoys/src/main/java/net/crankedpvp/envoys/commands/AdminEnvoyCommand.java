@@ -13,8 +13,6 @@ import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import java.util.Objects;
-
 @Command("aenvoy")
 public class AdminEnvoyCommand extends CommandBase {
 
@@ -69,10 +67,13 @@ public class AdminEnvoyCommand extends CommandBase {
         }
 
         this.plugin.getEnvoyManager().setActive(true);
+        /*
         this.plugin.getServer().getOnlinePlayers()
                 .stream()
                 .filter(Objects::nonNull) //TODO filter people with envoy messages enabled
                 .forEach(player -> player.sendMessage(CC.translate(EnvoyManager.prefix + "&aAn envoy event has just started")));
+
+         */
         this.plugin.getEnvoyManager().startEnvoyEvent();
     }
 
@@ -86,10 +87,13 @@ public class AdminEnvoyCommand extends CommandBase {
         }
 
         this.plugin.getEnvoyManager().setActive(false);
+        /*
         this.plugin.getServer().getOnlinePlayers()
                 .stream()
                 .filter(Objects::nonNull) //TODO filter people with envoy messages enabled
                 .forEach(player -> player.sendMessage(CC.translate(EnvoyManager.prefix + "&cThe envoy event has ended")));
+
+         */
         this.plugin.getEnvoyManager().endEnvoyEvent();
     }
 

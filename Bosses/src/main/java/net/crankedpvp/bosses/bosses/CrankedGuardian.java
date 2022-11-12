@@ -95,7 +95,7 @@ public class CrankedGuardian extends Boss implements TrapAttributes {
 
     @Override
     public int getRewardAmount() {
-        return 2;
+        return 10;
     }
 
     @Override

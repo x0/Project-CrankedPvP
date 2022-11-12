@@ -72,7 +72,7 @@ public class BookBuilder extends CustomItem {
     }
 
     private int generateChance() {
-        return ThreadLocalRandom.current().nextInt(35, 101);
+        return ThreadLocalRandom.current().nextInt(70, 101);
     }
 
     private int generateDustValue() {

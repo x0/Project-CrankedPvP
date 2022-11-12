@@ -34,7 +34,7 @@ public class OpenEnvoyCrateListener implements Listener {
         }
         Player player = event.getPlayer();
         player.playSound(player.getLocation(), Sound.FIZZ, 2.0F, 2.0F);
-        PlayerUtils.giveOrDropProtectedItem(player, LootTableAPI.getRandomLootItem(LootTableType.ENVOY), 15);
+        PlayerUtils.dropProtectedItem(player, clickedBlockLocation, LootTableAPI.getRandomLootItem(LootTableType.ENVOY), 15);
 
     }
 }

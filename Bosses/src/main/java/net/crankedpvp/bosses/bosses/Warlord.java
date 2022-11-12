@@ -97,7 +97,7 @@ public class Warlord extends Boss {
 
     @Override
     public int getRewardAmount() {
-        return 1;
+        return 10;
     }
 
     @Override

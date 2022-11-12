@@ -26,12 +26,12 @@ public class CommandJackpot
                 return true;
             }
             sender.sendMessage("");
-            sender.sendMessage(ChatColor.LIGHT_PURPLE + ChatColor.BOLD.toString() + "Astro Jackpot");
-            sender.sendMessage(ChatColor.AQUA + ChatColor.BOLD.toString() + "  Jackpot Value: " + ChatColor.LIGHT_PURPLE + ChatColor.BOLD.toString() + "$" + ChatColor.LIGHT_PURPLE + manager.getMoneyFormat().format(current.getPlayerWinnings()) + ChatColor.GRAY + " (-" + (int) (Jackpot.TAX * 100.0) + "% tax)");
-            sender.sendMessage(ChatColor.AQUA + ChatColor.BOLD.toString() + "  Tickets Sold: " + ChatColor.YELLOW + manager.getMoneyFormat().format(current.getTicketsSold()));
-            sender.sendMessage(ChatColor.AQUA + ChatColor.BOLD.toString() + "  Your Tickets: " + ChatColor.GREEN + current.getTicketsPurchased((Player) sender) + ChatColor.GRAY + " (" + manager.getMoneyFormat().format(current.getPercentHolder((Player) sender)) + "%)");
+            sender.sendMessage(ChatColor.DARK_RED + ChatColor.BOLD.toString() + "Cranked Jackpot");
+            sender.sendMessage(ChatColor.RED + ChatColor.BOLD.toString() + "  Jackpot Value: " + ChatColor.DARK_RED + ChatColor.BOLD + "$" + ChatColor.DARK_RED + manager.getMoneyFormat().format(current.getPlayerWinnings()) + ChatColor.GRAY + " (-" + (int) (Jackpot.TAX * 100.0) + "% tax)");
+            sender.sendMessage(ChatColor.RED + ChatColor.BOLD.toString() + "  Tickets Sold: " + ChatColor.YELLOW + manager.getMoneyFormat().format(current.getTicketsSold()));
+            sender.sendMessage(ChatColor.RED + ChatColor.BOLD.toString() + "  Your Tickets: " + ChatColor.GREEN + current.getTicketsPurchased((Player) sender) + ChatColor.GRAY + " (" + manager.getMoneyFormat().format(current.getPercentHolder((Player) sender)) + "%)");
             sender.sendMessage("");
-            sender.sendMessage(ChatColor.AQUA + ChatColor.BOLD.toString() + "(!) " + ChatColor.AQUA + "Next Winner in " + ChatColor.AQUA + ChatColor.UNDERLINE + TimeUtils.formatSeconds(current.getSecondsLeft()));
+            sender.sendMessage(ChatColor.RED + ChatColor.BOLD.toString() + "(!) " + ChatColor.RED + "Next Winner in " + ChatColor.RED + ChatColor.UNDERLINE + TimeUtils.formatSeconds(current.getSecondsLeft()));
             sender.sendMessage("");
             return true;
         }
@@ -57,7 +57,7 @@ public class CommandJackpot
                 }
                 sender.sendMessage("");
                 sender.sendMessage(ChatColor.GREEN + "Confirm purchase of " + ChatColor.AQUA + ChatColor.BOLD + ChatColor.UNDERLINE + tickets + ChatColor.GREEN + " Jackpot Ticket(s)");
-                sender.sendMessage(ChatColor.GREEN + "for " + ChatColor.AQUA + ChatColor.BOLD.toString() + "$" + ChatColor.AQUA + manager.getMoneyFormat().format(totalPrice) + (tickets > 1 ? ChatColor.GREEN + " at " + ChatColor.AQUA + ChatColor.BOLD + "$" + ChatColor.AQUA + manager.getMoneyFormat().format(current.getTicketPrice()) + "/ea" : "!"));
+                sender.sendMessage(ChatColor.GREEN + "for " + ChatColor.AQUA + ChatColor.BOLD + "$" + ChatColor.AQUA + manager.getMoneyFormat().format(totalPrice) + (tickets > 1 ? ChatColor.GREEN + " at " + ChatColor.AQUA + ChatColor.BOLD + "$" + ChatColor.AQUA + manager.getMoneyFormat().format(current.getTicketPrice()) + "/ea" : "!"));
                 sender.sendMessage("");
                 player.setMetadata("jackpotTicket", new FixedMetadataValue(GamblingPlugin.getInstance(), tickets));
                 player.openInventory(manager.getJackpotConfirmMenu(tickets, totalPrice));
@@ -79,11 +79,11 @@ public class CommandJackpot
             Player pl = (Player) sender;
             GambleUser history = GamblingPlugin.getInstance().getGambleManager().getGambleUser(pl.getUniqueId());
             sender.sendMessage("");
-            sender.sendMessage(ChatColor.LIGHT_PURPLE + ChatColor.BOLD.toString() + "Astro Jackpot Stats");
-            String moneyString = ChatColor.LIGHT_PURPLE.toString() + ChatColor.BOLD + "$" + ChatColor.LIGHT_PURPLE + "%s";
-            sender.sendMessage(ChatColor.AQUA + "Total Winnings: " + String.format(moneyString, manager.getMoneyFormat().format(history.getJackpotWinnings())));
-            sender.sendMessage(ChatColor.AQUA + "Total Tickets Purchased: " + ChatColor.LIGHT_PURPLE + manager.getMoneyFormat().format(history.getJackpotTicketsPurchased()));
-            sender.sendMessage(ChatColor.AQUA + "Total Jackpot Wins: " + ChatColor.LIGHT_PURPLE + manager.getMoneyFormat().format(history.getJackpotWins()));
+            sender.sendMessage(ChatColor.DARK_RED + ChatColor.BOLD.toString() + "Cranked Jackpot Stats");
+            String moneyString = ChatColor.LIGHT_PURPLE.toString() + ChatColor.BOLD + "$" + ChatColor.DARK_RED + "%s";
+            sender.sendMessage(ChatColor.RED + "Total Winnings: " + String.format(moneyString, manager.getMoneyFormat().format(history.getJackpotWinnings())));
+            sender.sendMessage(ChatColor.RED + "Total Tickets Purchased: " + ChatColor.DARK_RED + manager.getMoneyFormat().format(history.getJackpotTicketsPurchased()));
+            sender.sendMessage(ChatColor.RED + "Total Jackpot Wins: " + ChatColor.DARK_RED + manager.getMoneyFormat().format(history.getJackpotWins()));
             sender.sendMessage("");
             return true;
         }
@@ -94,7 +94,7 @@ public class CommandJackpot
         }
 
         sender.sendMessage("");
-        sender.sendMessage(ChatColor.AQUA + ChatColor.BOLD.toString() + "Jackpot Commands");
+        sender.sendMessage(ChatColor.RED + ChatColor.BOLD.toString() + "Jackpot Commands");
         sender.sendMessage(ChatColor.WHITE + "/jackpot");
         sender.sendMessage(ChatColor.GRAY + "View current Jackpot information.");
         sender.sendMessage("");
