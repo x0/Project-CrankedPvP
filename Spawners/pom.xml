@@ -59,5 +59,9 @@
             <artifactId>Armor</artifactId>
             <groupId>net.crankedpvp</groupId>
         </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Shards</artifactId>
+        </dependency>
     </dependencies>
 </project>

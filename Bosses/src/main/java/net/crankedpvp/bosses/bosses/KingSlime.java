@@ -93,7 +93,7 @@ public class KingSlime extends Boss {
 
     @Override
     public int getRewardAmount() {
-        return 1;
+        return 4;
     }
 
     @Override

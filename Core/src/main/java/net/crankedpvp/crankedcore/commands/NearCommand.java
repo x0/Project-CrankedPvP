@@ -13,7 +13,6 @@ import net.crankedpvp.crankedutils.utils.SortUtils;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import java.text.DecimalFormat;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -39,6 +38,7 @@ public class NearCommand extends CommandBase {
                 .stream()
                 .filter(entity -> entity instanceof Player)
                 .filter(entity -> !CrankedMasksAPI.hasMaskEquipped((Player) entity, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("ghost")))
+                .filter(entity -> !entity.hasMetadata("NPC"))
                 .map(entity -> (Player) entity)
                 .forEach(nearbyPlayer -> nearbyPlayers.put(nearbyPlayer, player.getLocation().distance(nearbyPlayer.getLocation())));
 

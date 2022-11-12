@@ -92,7 +92,7 @@ public class BroodMother extends Boss {
 
     @Override
     public int getRewardAmount() {
-        return 1;
+        return 3;
     }
 
     @Override

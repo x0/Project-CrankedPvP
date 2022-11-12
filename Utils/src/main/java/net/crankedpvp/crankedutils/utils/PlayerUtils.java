@@ -16,10 +16,14 @@ public class PlayerUtils {
             player.getInventory().addItem(item);
             return;
         }
-        Item itemEntity = player.getWorld().dropItem(player.getLocation(), item);
+        dropProtectedItem(player, player.getLocation(), item, protectionTimer);
+
+    }
+
+    public static void dropProtectedItem(Player player, Location location, ItemStack itemStack, int protectionTimer) {
+        Item itemEntity = location.getWorld().dropItem(location, itemStack);
         itemEntity.setMetadata("protectedItem", new FixedMetadataValue(CrankedUtils.getInstance(), protectionTimer == -1 ? (long) protectionTimer : System.currentTimeMillis() + (protectionTimer * 1000L)));
         itemEntity.setMetadata("protectedOwner", new FixedMetadataValue(CrankedUtils.getInstance(), player.getUniqueId().toString()));
-
     }
 
     public static boolean isPlayerBehind(final Player player, final Entity theEntity) {

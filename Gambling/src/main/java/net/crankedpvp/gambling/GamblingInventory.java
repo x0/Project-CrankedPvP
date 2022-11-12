@@ -6,7 +6,6 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.gambling.bombs.inventory.BombsInformationInventory;
 import net.crankedpvp.gambling.crash.inventory.CrashInventory;
 import net.crankedpvp.gambling.mines.inventory.MinesInformationInventory;
-import net.crankedpvp.gambling.roulette.inventory.RouletteInformationInventory;
 import net.crankedpvp.gambling.tower.inventory.TowerInformationInventory;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -33,8 +32,8 @@ public class GamblingInventory {
                 "&7Click to enter the mines menu");
         ItemBuilder towerBuilder = new ItemBuilder(Material.ARMOR_STAND, "&d&lTowers",
                 "&7Click to enter the towers menu");
-        ItemBuilder rouletteBuilder = new ItemBuilder(Material.STONE_BUTTON, "&a&lRoulette",
-                "&7Click to enter the roulette menu");
+        //ItemBuilder rouletteBuilder = new ItemBuilder(Material.STONE_BUTTON, "&a&lRoulette",
+                //"&7Click to enter the roulette menu");
 
         ItemBuilder coinflipBuilder = new ItemBuilder(Material.GOLD_INGOT, "&b&lCoinflip",
                 "&7Click to enter the coinflip menu");
@@ -57,10 +56,13 @@ public class GamblingInventory {
             TowerInformationInventory towerInformationInventory = new TowerInformationInventory(player);
             towerInformationInventory.getUI().open(player);
         }));
+        /*
         this.gamblingInventory.addItem(new GuiItem(rouletteBuilder.colorize().build(), event -> {
             RouletteInformationInventory rouletteInformationInventory = new RouletteInformationInventory(player);
             rouletteInformationInventory.getUI().open(player);
         }));
+
+         */
 
         this.gamblingInventory.addItem(new GuiItem(coinflipBuilder.colorize().build()));
         this.gamblingInventory.addItem(new GuiItem(jackpotBuilder.colorize().build()));

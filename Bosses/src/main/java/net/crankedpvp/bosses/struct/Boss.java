@@ -25,7 +25,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 
 import java.util.*;
-import java.util.logging.Level;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -168,8 +167,10 @@ public abstract class Boss implements Listener {
     public void giveLootToPlayer(final Player player, final LootTableType lootTableType) {
         //final ItemStack itemStack = LootTableAPI.getRandomLootItem(lootTableType);
         //PlayerUtils.giveOrDropProtectedItem(player, itemStack, 5);
-        PlayerUtils.giveOrDropProtectedItem(player, CrateKeyItem.getItem(CrateKeyType.valueOf(lootTableType.name())), 5);
-        player.getLocation().getWorld().playSound(player.getLocation(), this.getDeathSound(), 1, 1);
+        for(int i = 0; i < this.getRewardAmount(); i++) {
+            PlayerUtils.giveOrDropProtectedItem(player, CrateKeyItem.getItem(CrateKeyType.valueOf(lootTableType.name())), 5);
+            player.getLocation().getWorld().playSound(player.getLocation(), this.getDeathSound(), 1, 1);
+        }
     }
 
     public void updateBossDisplayNameAndHealthDisplay(LivingEntity entity, double entityHealth) {

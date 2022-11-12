@@ -34,6 +34,7 @@ public class OpenLootboxListener implements Listener {
             event.setCancelled(true);
             final NBTItem nbtItem = new NBTItem(itemStack);
             final Lootbox lootbox = plugin.getLootboxRegister().getLootbox(nbtItem.getOrCreateCompound("cosmicData").getString("lootboxID"));
+            if(lootbox == null) return;
             if(lootbox.getRewards().isEmpty()) return;
             if(!InventoryUtils.hasAvaliableSlot(event.getPlayer(), lootbox.getAmountOfRewards())) {
                 event.getPlayer().sendMessage(Language.PREFIX.getMessage() + Language.FULL_INVENTORY.getMessage());

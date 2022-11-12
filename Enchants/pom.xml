@@ -37,5 +37,12 @@
             <groupId>net.crankedpvp</groupId>
             <artifactId>StarItems</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.earth2me.essentials</groupId>
+            <artifactId>EssentialsX</artifactId>
+            <version>1.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/../.lib/EssentialsX-2.19.7.jar</systemPath>
+        </dependency>
     </dependencies>
 </project>

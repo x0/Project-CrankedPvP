@@ -103,7 +103,7 @@ public class Gauntlet extends Boss implements TrapAttributes {
 
     @Override
     public int getRewardAmount() {
-        return 3;
+        return 8;
     }
 
     @Override

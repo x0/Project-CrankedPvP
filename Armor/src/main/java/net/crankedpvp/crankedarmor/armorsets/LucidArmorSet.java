@@ -178,7 +178,7 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate(""));
         lore.add(CC.translate("&5&lLUCID WEAPON BONUS"));
         lore.add(CC.translate("&8 ● &5+10% Outgoing Damage"));
-        lore.add(CC.translate("&7(&oRequires all 4 nightmare set items.&7)"));
+        lore.add(CC.translate("&7(&oRequires all 4 lucid set items.&7)"));
         return lore;
     }
 

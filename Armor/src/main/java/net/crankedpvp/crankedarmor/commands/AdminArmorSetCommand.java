@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Command("ca")
-@Alias({"sets", "na", "crankedarmor", "armorset"})
+@Alias({"sets", "na", "crankedarmor", "armorset", "armorsets"})
 public class AdminArmorSetCommand extends CommandBase {
 
     private final ArmorConfigManager armorConfigManager;
