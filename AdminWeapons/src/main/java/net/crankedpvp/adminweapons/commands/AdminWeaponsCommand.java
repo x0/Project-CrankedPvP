@@ -37,6 +37,5 @@ public class AdminWeaponsCommand extends CommandBase {
         PlayerUtils.giveOrDropProtectedItem(player, adminWeapon.buildItem(), 5);
         player.sendMessage(CC.translate("&aYou have received an " + adminWeapon.getDisplayName() + "&r &aadmin weapon"));
 
-
     }
 }

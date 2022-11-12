@@ -2,6 +2,9 @@ package net.crankedpvp.adminweapons.adminweapons;
 
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
 import org.bukkit.Material;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 import java.util.Arrays;
 import java.util.List;
@@ -35,5 +38,12 @@ public class Hofund extends AdminWeapon {
                 "&3are you worthy enough to wield his sword",
                 "&3and protect the &bbifrost bridge"
         );
+    }
+
+    @Override
+    public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
+        if(attacker instanceof Player) {
+            super.getDamageHandler().reduceDamage(7.5D, event, this.getName());
+        }
     }
 }

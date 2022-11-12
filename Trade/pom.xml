@@ -21,10 +21,6 @@
             <artifactId>Utils</artifactId>
             <groupId>net.crankedpvp</groupId>
         </dependency>
-        <dependency>
-            <artifactId>EssentialsX</artifactId>
-            <groupId>net.ess3</groupId>
-        </dependency>
 
     </dependencies>
 

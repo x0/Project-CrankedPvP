@@ -101,8 +101,8 @@ public class TradeMenu extends CosmicGUI {
 
             Integer slot;
             InventoryItem invItem;
-            for(Iterator var5 = slotsToUse.iterator(); var5.hasNext(); this.setItem(slot, invItem)) {
-                slot = (Integer)var5.next();
+            for(Iterator<Integer> var5 = slotsToUse.iterator(); var5.hasNext(); this.setItem(slot, invItem)) {
+                slot = var5.next();
                 if (itemIndex >= itemsInTrade.size()) {
                     break;
                 }
