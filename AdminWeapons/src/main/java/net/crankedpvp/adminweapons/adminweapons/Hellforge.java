@@ -2,6 +2,9 @@ package net.crankedpvp.adminweapons.adminweapons;
 
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
 import org.bukkit.Material;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 import java.util.Arrays;
 import java.util.List;
@@ -36,5 +39,13 @@ public class Hellforge extends AdminWeapon {
                 "&4of those around it. It's power is immense.",
                 "&4It cannot, and will not, be stopped."
         );
+    }
+
+    @Override
+    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
+        if (victim instanceof Player) {
+            if(attacker.getLocation().getBlock().isLiquid())
+                super.getDamageHandler().increaseDamage(10, event, this.getName() + " Lava");
+        }
     }
 }

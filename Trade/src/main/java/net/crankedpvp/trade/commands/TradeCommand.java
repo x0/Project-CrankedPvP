@@ -12,7 +12,6 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.metadata.FixedMetadataValue;
-import org.bukkit.metadata.MetadataValue;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -31,57 +30,57 @@ public class TradeCommand implements CommandExecutor {
         } else {
             Player pl = (Player)sender;
             if (args.length != 1) {
-                pl.sendMessage((String)(ChatColor.GOLD.toString() + ChatColor.BOLD.toString() + ChatColor.UNDERLINE.toString() + "Trade Commands"));
-                pl.sendMessage((String)(ChatColor.GOLD.toString() + "/trade <player>"));
-                pl.sendMessage((String)(ChatColor.GRAY + "Sends a trade request to the specified <player>."));
+                pl.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + ChatColor.UNDERLINE + "Trade Commands");
+                pl.sendMessage(ChatColor.GOLD + "/trade <player>");
+                pl.sendMessage(ChatColor.GRAY + "Sends a trade request to the specified <player>.");
                 return true;
 
             } else {
                 PlayerTrade trade = this.betterTradeInstance.getCurrentTrade(pl);
                 if (trade != null) {
-                    pl.sendMessage((String)(CC.RedB + "(!) " + CC.Red + "You already had an active trade!"));
+                    pl.sendMessage(CC.RedB + "(!) " + CC.Red + "You already had an active trade!");
                     trade.cancelTrade(pl);
                     return true;
                 } else {
                     String tradie = args[0];
                     if (tradie.equalsIgnoreCase(pl.getName())) {
-                        pl.sendMessage((String)(ChatColor.RED + "'If a man loves the labour of his trade, apart from any question of success or fame, the gods have called him.'"));
+                        pl.sendMessage(ChatColor.RED + "'If a man loves the labour of his trade, apart from any question of success or fame, the gods have called him.'");
                         return true;
                     } else {
                         Player p_tradie = Bukkit.getPlayer(tradie);
                         if (p_tradie == null) {
-                            pl.sendMessage((String)(ChatColor.RED.toString() + ChatColor.BOLD.toString() + "(!)" + ChatColor.RED + " " + ChatColor.RED + "You aren't close enough to " + tradie + " to send a /trade."));
+                            pl.sendMessage(ChatColor.RED.toString() + ChatColor.BOLD + "(!)" + ChatColor.RED + " " + ChatColor.RED + "You aren't close enough to " + tradie + " to send a /trade.");
                             return true;
                         } else if (p_tradie.getName().equalsIgnoreCase(pl.getName())) {
-                            pl.sendMessage((String)(ChatColor.RED + "'If a man loves the labour of his trade, apart from any question of success or fame, the gods have called him.'"));
+                            pl.sendMessage(ChatColor.RED + "'If a man loves the labour of his trade, apart from any question of success or fame, the gods have called him.'");
                             return true;
                         } else if (!p_tradie.getWorld().getName().equalsIgnoreCase(pl.getWorld().getName())) {
-                            pl.sendMessage((String)(ChatColor.RED.toString() + ChatColor.BOLD.toString() + "(!)" + ChatColor.RED + " " + ChatColor.RED + "You aren't close enough to " + tradie + " to send a /trade."));
+                            pl.sendMessage(ChatColor.RED.toString() + ChatColor.BOLD + "(!)" + ChatColor.RED + " " + ChatColor.RED + "You aren't close enough to " + tradie + " to send a /trade.");
                             return true;
                         } else if (p_tradie.getLocation().distanceSquared(pl.getLocation()) > Math.pow(10.0D, 2.0D)) {
-                            pl.sendMessage((String)(ChatColor.RED.toString() + ChatColor.BOLD.toString() + "(!)" + ChatColor.RED + " " + ChatColor.RED + "You aren't close enough to " + tradie + " to send a /trade."));
-                            pl.sendMessage((String)(ChatColor.GRAY + "Move within 10 blocks of them and try again."));
+                            pl.sendMessage(ChatColor.RED.toString() + ChatColor.BOLD + "(!)" + ChatColor.RED + " " + ChatColor.RED + "You aren't close enough to " + tradie + " to send a /trade.");
+                            pl.sendMessage(ChatColor.GRAY + "Move within 10 blocks of them and try again.");
                             return true;
                         } else {
                             if (pl.hasMetadata("trade_request") || p_tradie.hasMetadata("trade_request")) {
                                 if (pl.hasMetadata("trade_request")) {
-                                    String stored_tradie = ((MetadataValue)pl.getMetadata("trade_request").get(0)).asString();
+                                    String stored_tradie = pl.getMetadata("trade_request").get(0).asString();
                                     if (stored_tradie.equalsIgnoreCase(tradie)) {
-                                        if (p_tradie.hasMetadata("trade_request") && ((MetadataValue)p_tradie.getMetadata("trade_request").get(0)).asString().equalsIgnoreCase(pl.getName())) {
+                                        if (p_tradie.hasMetadata("trade_request") && p_tradie.getMetadata("trade_request").get(0).asString().equalsIgnoreCase(pl.getName())) {
                                             pl.removeMetadata("trade_request", betterTradeInstance);
                                             p_tradie.removeMetadata("trade_request", betterTradeInstance);
                                             this.betterTradeInstance.startPlayerTrade(pl, p_tradie);
                                             return true;
                                         }
 
-                                        pl.sendMessage((String)(ChatColor.RED + p_tradie.getName() + "'s trade request has timed out."));
+                                        pl.sendMessage(ChatColor.RED + p_tradie.getName() + "'s trade request has timed out.");
                                         pl.removeMetadata("trade_request", betterTradeInstance);
                                         return true;
                                     }
                                 }
 
                                 if (p_tradie.hasMetadata("trade_request")) {
-                                    if (((MetadataValue)p_tradie.getMetadata("trade_request").get(0)).asString().equalsIgnoreCase(pl.getName())) {
+                                    if (p_tradie.getMetadata("trade_request").get(0).asString().equalsIgnoreCase(pl.getName())) {
                                         pl.removeMetadata("trade_request", betterTradeInstance);
                                         p_tradie.removeMetadata("trade_request", betterTradeInstance);
                                         this.betterTradeInstance.startPlayerTrade(pl, p_tradie);
@@ -92,8 +91,8 @@ public class TradeCommand implements CommandExecutor {
                             }
 
                             pl.setMetadata("trade_request", new FixedMetadataValue(betterTradeInstance, p_tradie.getName()));
-                            pl.sendMessage((String)(ChatColor.GOLD.toString() + ChatColor.BOLD.toString() + "(!)" + ChatColor.GOLD + " You have sent a trade request to " + p_tradie.getName() + "!"));
-                            Clickable clickable = new Clickable((ChatColor.GOLD.toString() + ChatColor.BOLD.toString() + "TRADE " + ChatColor.YELLOW + pl.getName() + ChatColor.GOLD + " wants to trade with you. " + ChatColor.YELLOW + "/trade " + pl.getName()), "&7Click to accept trade.", "/trade " + pl.getName());
+                            pl.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "(!)" + ChatColor.GOLD + " You have sent a trade request to " + p_tradie.getName() + "!");
+                            Clickable clickable = new Clickable((ChatColor.GOLD.toString() + ChatColor.BOLD + "TRADE " + ChatColor.YELLOW + pl.getName() + ChatColor.GOLD + " wants to trade with you. " + ChatColor.YELLOW + "/trade " + pl.getName()), "&7Click to accept trade.", "/trade " + pl.getName());
                             clickable.sendToPlayer(p_tradie);
                             return true;
                         }

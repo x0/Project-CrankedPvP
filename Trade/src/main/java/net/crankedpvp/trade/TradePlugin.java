@@ -7,7 +7,6 @@ import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.EssentialsUtils;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.trade.commands.TradeCommand;
-
 import net.crankedpvp.trade.listeners.GUIListener;
 import net.crankedpvp.trade.listeners.TradeListener;
 import net.crankedpvp.trade.struct.PlayerTrade;
@@ -54,7 +53,7 @@ public class TradePlugin extends JavaPlugin {
         if (this.playerTradeMap.size() > 0) {
             Bukkit.getLogger().info("Cancelling " + this.playerTradeMap.values() + " player trades.");
             this.playerTradeMap.values().forEach((trade) -> {
-                trade.cancelTrade((Player)null);
+                trade.cancelTrade(null);
             });
         }
 
@@ -83,17 +82,17 @@ public class TradePlugin extends JavaPlugin {
         this.playerTradeMap.put(player2.getUniqueId(), trade);
         trade.openTradeMenu();
         trade.playSound(Sound.WOOD_CLICK, 1.0F, 0.8F);
-        player.sendMessage((String)(ChatColor.YELLOW + "Trading with " + ChatColor.BOLD + player2.getName() + ChatColor.YELLOW + "..."));
-        player2.sendMessage((String)(ChatColor.YELLOW + "Trading with " + ChatColor.BOLD + player.getName() + ChatColor.YELLOW + "..."));
+        player.sendMessage(ChatColor.YELLOW + "Trading with " + ChatColor.BOLD + player2.getName() + ChatColor.YELLOW + "...");
+        player2.sendMessage(ChatColor.YELLOW + "Trading with " + ChatColor.BOLD + player.getName() + ChatColor.YELLOW + "...");
     }
 
     private void clearTeleportRequests(Player p) {
         if (this.ess != null) {
             try {
-                User u = this.ess.getUser(p);
-                if (u.getTeleportRequest() != null) {
-                    u.requestTeleport(null, false);
-                }
+                User user = this.ess.getUser(p);
+                user.requestTeleport(null, false);
+                //if (u.getTeleportRequest() != null) {
+                //}
             } catch (Exception var3) {
                 var3.printStackTrace();
             }

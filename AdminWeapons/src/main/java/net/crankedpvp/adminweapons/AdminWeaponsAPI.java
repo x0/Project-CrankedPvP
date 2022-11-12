@@ -27,6 +27,13 @@ public class AdminWeaponsAPI {
         NBTCompound nbtCompound = nbtItem.getCompound("cosmicData");
         if(!AdminWeaponsPlugin.getInstance().getAdminWeaponRegister().isAdminWeapon(nbtCompound.getString("adminWeaponType"))) return null;
         return AdminWeaponsPlugin.getInstance().getAdminWeaponRegister().getAdminWeaponFromID(nbtCompound.getString("adminWeaponType"));
+    }
 
+    public static boolean hasAdminWeaponEquipped(Player player, String adminWeaponString) {
+        AdminWeapon playersWeapon = getPlayersHeldAdminWeapon(player);
+        if(playersWeapon == null) return false;
+        AdminWeapon adminWeapon = AdminWeaponsPlugin.getInstance().getAdminWeaponRegister().getAdminWeaponFromID(adminWeaponString);
+        if(adminWeapon == null) return false;
+        return playersWeapon == adminWeapon;
     }
 }

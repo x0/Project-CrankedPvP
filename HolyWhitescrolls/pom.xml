@@ -29,5 +29,9 @@
             <groupId>net.crankedpvp</groupId>
             <artifactId>Masks</artifactId>
         </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>AdminWeapons</artifactId>
+        </dependency>
     </dependencies>
 </project>

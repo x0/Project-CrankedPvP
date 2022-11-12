@@ -28,7 +28,6 @@ public class Shigenjo extends AdminWeapon {
         return Arrays.asList(
                 "",
                 "&bAbilities:",
-                " &f• +10% Outgoing damage while submerged in lava",
                 " &f• +15% Outgoing damage while behind your enemy",
                 " &f• Ninja Ability",
                 "",
