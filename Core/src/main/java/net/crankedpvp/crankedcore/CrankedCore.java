@@ -29,7 +29,6 @@ import net.crankedpvp.crankedcore.struct.kits.KitManager;
 import net.crankedpvp.crankedcore.struct.reboot.Reboot;
 import net.crankedpvp.crankedcore.tasks.AutoBroadcastTask;
 import net.crankedpvp.crankedcore.utils.ConfigManager;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
@@ -163,6 +162,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new MagicalWaterBucketCommand());
         this.commandManager.register(new RebootCommand(this));
         this.commandManager.register(new GiveAwayCommand());
+        this.commandManager.register(new BroadcastCommand());
 
     }
 

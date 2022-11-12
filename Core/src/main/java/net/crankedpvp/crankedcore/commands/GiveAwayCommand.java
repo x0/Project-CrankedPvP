@@ -1,11 +1,9 @@
 package net.crankedpvp.crankedcore.commands;
 
-import jdk.jfr.Category;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedutils.utils.CC;
-import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -35,7 +33,7 @@ public class GiveAwayCommand extends CommandBase {
 
     @SubCommand("start")
     @Permission("cranked.giveaway")
-    public void onGaStart(CommandSender sender, int winners, int timeInS) {
+    public void onGaStart(CommandSender sender, Integer winners, Integer timeInS) {
         CrankedCore.getInstance().getGiveAwayManager().startGiveAway((Player) sender, winners, ((Player) sender).getItemInHand(), timeInS);
 
     }

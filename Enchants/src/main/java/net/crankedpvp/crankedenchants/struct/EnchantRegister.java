@@ -56,9 +56,10 @@ public class EnchantRegister {
                 new Commander(), new Trickster(), new Tray(), new Detonate(), new Teleblock(), new Paradox(), new NaturesWrath(), new DeathGod(), new Barbarian(),
                 new Inversion(), new Devour(), new Cleave(), new SpiritLink(), new Leadership(), new Disintegrate(), new Protection(), new Blacksmith(), new EnderWalker(),
                 new Assassin(), new Destruction(), new PlagueCarrier(), new SelfDestruct(), new UndeadRuse(), new Heavy(), new ArrowDeflect(), new Block(), new SmokeBomb(),
-                new Enrage(), new Immortal(), new AntiGank(), new Headless(), new Lucky(), new Abyss(), new AntiLife(), new Fat(), new KeyGrind(), new Judgement(), new Platemail(),
+                new Enrage(), new Immortal(), new AntiGank(), new Headless(), new Lucky(), new Abyss(), new AntiLife(), new Fat(), new KeyGrind(), new Judgement(),
                 new AtomicDetonate()
         );
+        //new Platemail()
     }
 
     public void registerAll(Enchantment... enchantments) {
