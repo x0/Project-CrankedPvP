@@ -107,7 +107,7 @@ public class BroodMother extends Boss {
 
     @Override
     public BossRewardSystem getBossRewardSystem() {
-        return BossRewardSystem.GIVE_TO_TOP_PLAYER;
+        return BossRewardSystem.GIVE_TO_TOP_3_PLAYERS;
     }
 
     @Override
