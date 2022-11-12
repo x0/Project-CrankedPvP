@@ -21,6 +21,7 @@ import net.crankedpvp.crankedcore.items.SandWandItem;
 import net.crankedpvp.crankedcore.language.LanguageHandler;
 import net.crankedpvp.crankedcore.listeners.*;
 import net.crankedpvp.crankedcore.managers.CommandBlockerManager;
+import net.crankedpvp.crankedcore.managers.GiveAwayManager;
 import net.crankedpvp.crankedcore.managers.HelmetSkinManager;
 import net.crankedpvp.crankedcore.managers.StaffChatManager;
 import net.crankedpvp.crankedcore.struct.crystals.EnchantEnum;
@@ -49,6 +50,7 @@ public class CrankedCore extends JavaPlugin {
     private ConfigManager configManager;
     private KitManager kitManager;
     private HelmetSkinManager helmetSkinManager;
+    private GiveAwayManager giveAwayManager;
 
     @Setter
     private Reboot reboot;
@@ -69,6 +71,8 @@ public class CrankedCore extends JavaPlugin {
         this.configManager = new ConfigManager(this);
         this.configManager.setupFiles();
         this.commandBlockerManager.loadCommands(this);
+        this.giveAwayManager = new GiveAwayManager(this);
+
         this.setupEconomy();
         this.registerCommands();
         this.registerListeners();
@@ -158,6 +162,8 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new MagicalLavaBucketCommand());
         this.commandManager.register(new MagicalWaterBucketCommand());
         this.commandManager.register(new RebootCommand(this));
+        this.commandManager.register(new GiveAwayCommand());
+
     }
 
     private void setupEconomy() {
