@@ -121,8 +121,8 @@ public final class Collector {
 
         for (BlockState blockState : location.getChunk().getTileEntities()) {
             if (blockState instanceof CreatureSpawner) {
-                if (SpawnerPlugin.getInstance().getSpawnersMap().containsKey(blockState.getLocation())) {
-                    SpawnerData data = SpawnerPlugin.getInstance().getSpawnersMap().get(blockState.getLocation());
+                if (SpawnerPlugin.getInstance().getSpawnerManager().getSpawnerData(blockState.getLocation()) != null) {
+                    SpawnerData data = SpawnerPlugin.getInstance().getSpawnerManager().getSpawnerData(blockState.getLocation());
                     if (data.getEntityType() == EntityType.BLAZE) continue;
                     this.spawnersInChunk.put(data.getEntityType(), data.getSpawnerAmount());
                 }

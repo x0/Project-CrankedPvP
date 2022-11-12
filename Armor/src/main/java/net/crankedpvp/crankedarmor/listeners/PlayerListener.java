@@ -57,16 +57,16 @@ public class PlayerListener  implements Listener {
         Entity attacker = event.getDamager();
         Entity attacked = event.getEntity();
         if (attacked instanceof Player) {
+            if (!WorldGuardUtils.canPvPInRegion(attacked.getLocation()) || !WorldGuardUtils.canPvPInRegion(attacker.getLocation())) return;
             ArmorSetCache cache = (ArmorSetCache) CacheManager.getInstance().getCachedPlayer((Player) attacked).getCache("armor_set");
             if (cache.getCurrentArmorSet() != null) {
-                if (!WorldGuardUtils.canPvPInRegion(attacked.getLocation()) || !WorldGuardUtils.canPvPInRegion(attacker.getLocation())) return;
                 cache.getCurrentArmorSet().onAttacked((Player) attacked, attacker, event);
             }
         }
         if (attacker instanceof Player) {
+            if (!WorldGuardUtils.canPvPInRegion(attacked.getLocation()) || !WorldGuardUtils.canPvPInRegion(attacker.getLocation())) return;
             ArmorSetCache cache = (ArmorSetCache) CacheManager.getInstance().getCachedPlayer((Player) attacker).getCache("armor_set");
             if (cache.getCurrentArmorSet() != null) {
-                if (!WorldGuardUtils.canPvPInRegion(attacked.getLocation()) || !WorldGuardUtils.canPvPInRegion(attacker.getLocation())) return;
                 cache.getCurrentArmorSet().onAttack((Player) attacker, attacked, event);
             }
         }
