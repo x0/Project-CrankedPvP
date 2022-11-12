@@ -3,6 +3,7 @@ package net.crankedpvp.shards.data;
 import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.shards.ShardsPlugin;
+import net.crankedpvp.shards.ShardsPlugin;
 import net.crankedpvp.shards.struct.ShardTransaction;
 import net.crankedpvp.storageutils.utils.KeyToSave;
 import org.bukkit.Bukkit;
@@ -72,6 +73,6 @@ public class ShardsUser implements KeyToSave {
     }
 
     public OfflinePlayer getOfflinePlayer() {
-       return Bukkit.getOfflinePlayer(uuid);
+        return Bukkit.getOfflinePlayer(uuid);
     }
 }

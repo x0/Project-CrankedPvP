@@ -19,7 +19,6 @@ public class ShardsShopManager {
     private Map<ItemStack, Double> shopItems;
     public ShardsShopManager(ShardsPlugin plugin) {
         this.shopItems = new HashMap<>();
-        this.shopItems.put(new ItemStack(Material.GRASS, 1), 400.0);
         load(plugin);
 
     }
