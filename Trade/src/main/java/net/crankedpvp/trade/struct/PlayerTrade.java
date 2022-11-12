@@ -11,7 +11,6 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.trade.TradePlugin;
 import net.crankedpvp.trade.guis.TradeMenu;
-import org.apache.commons.lang.StringUtils;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
@@ -21,11 +20,11 @@ import org.bukkit.inventory.ItemStack;
 import java.util.*;
 
 public class PlayerTrade {
-    private Player player1;
-    private Player player2;
+    private final Player player1;
+    private final Player player2;
     private TradeMenu player1Menu;
     private TradeMenu player2Menu;
-    private Map<UUID, LinkedList<ItemStack>> currentlyTradedItems = new HashMap();
+    private final Map<UUID, LinkedList<ItemStack>> currentlyTradedItems = new HashMap<>();
     private int tradeCountdown = 10;
     private boolean tradeSuccess = false;
     private boolean cancelled = false;
@@ -55,8 +54,8 @@ public class PlayerTrade {
                 }
 
             } else {
-                this.cancelTrade((Player) null);
-                Bukkit.getLogger().info("Unable to finish trade due to player being invalid: " + this.toString());
+                this.cancelTrade(null);
+                Bukkit.getLogger().info("Unable to finish trade due to player being invalid: " + this);
             }
         }
     }
@@ -78,8 +77,8 @@ public class PlayerTrade {
             this.tradeSuccess = true;
             int p1Sent = this.giveTradeItems(this.player1, this.player2);
             int p2Sent = this.giveTradeItems(this.player2, this.player1);
-            this.player1.sendMessage((String) (CC.GreenB + "Trade Accepted (" + CC.Green + "Received " + CC.GreenB + p2Sent + CC.Green + " item" + (p2Sent > 1 ? "s" : "") + ", gave " + CC.GreenB + p1Sent + CC.Green + " item" + (p1Sent > 1 ? "s" : "") + CC.GreenB + ")"));
-            this.player2.sendMessage((String) (CC.GreenB + "Trade Accepted (" + CC.Green + "Received " + CC.GreenB + p1Sent + CC.Green + " item" + (p1Sent > 1 ? "s" : "") + ", gave " + CC.GreenB + p2Sent + CC.Green + " item" + (p2Sent > 1 ? "s" : "") + CC.GreenB + ")"));
+            this.player1.sendMessage(CC.GreenB + "Trade Accepted (" + CC.Green + "Received " + CC.GreenB + p2Sent + CC.Green + " item" + (p2Sent > 1 ? "s" : "") + ", gave " + CC.GreenB + p1Sent + CC.Green + " item" + (p1Sent > 1 ? "s" : "") + CC.GreenB + ")");
+            this.player2.sendMessage(CC.GreenB + "Trade Accepted (" + CC.Green + "Received " + CC.GreenB + p1Sent + CC.Green + " item" + (p1Sent > 1 ? "s" : "") + ", gave " + CC.GreenB + p2Sent + CC.Green + " item" + (p2Sent > 1 ? "s" : "") + CC.GreenB + ")");
             this.unregister();
             this.player1.closeInventory();
             this.player2.closeInventory();
@@ -89,7 +88,7 @@ public class PlayerTrade {
     }
 
     private int giveTradeItems(Player playersTradeItems, Player playerToReceiveItems) {
-        List<ItemStack> items = (List) this.currentlyTradedItems.get(playersTradeItems.getUniqueId());
+        List<ItemStack> items = this.currentlyTradedItems.get(playersTradeItems.getUniqueId());
         if (items != null && !items.isEmpty()) {
 
             for (ItemStack toReceive : items) {
@@ -107,33 +106,31 @@ public class PlayerTrade {
     }
 
     private void returnItems(Player player) {
-        List<ItemStack> itemsToReturn = (List) this.currentlyTradedItems.get(player.getUniqueId());
+        List<ItemStack> itemsToReturn = this.currentlyTradedItems.get(player.getUniqueId());
         if (itemsToReturn != null) {
 
             for (ItemStack toRetr : itemsToReturn) {
                 PlayerUtils.giveOrDropProtectedItem(player, toRetr, 60);
                 player.playSound(player.getLocation(), Sound.ANVIL_LAND, 1.0F, 1.0F);
             }
-        }
 
-        if (itemsToReturn.size() > 0) {
-            Bukkit.getLogger().info("Returning " + Arrays.toString(itemsToReturn.toArray(new ItemStack[0])));
-        }
+            if (itemsToReturn.size() > 0) {
+                Bukkit.getLogger().info("Returning " + Arrays.toString(itemsToReturn.toArray(new ItemStack[0])));
+            }
 
-        itemsToReturn.clear();
+            itemsToReturn.clear();
+        }
     }
 
 
     public void addItemToTradeList(Player player, ItemStack item) {
-        LinkedList<ItemStack> list = (LinkedList) this.currentlyTradedItems.computeIfAbsent(player.getUniqueId(), (l) -> {
-            return new LinkedList();
-        });
+        LinkedList<ItemStack> list = this.currentlyTradedItems.computeIfAbsent(player.getUniqueId(), (l) -> new LinkedList<>());
         list.add(item);
         this.onTradeUpdate(player);
     }
 
     public void returnItemFromTradeList(Player player, ItemStack item) {
-        List<ItemStack> itemsStillTrading = (List) this.currentlyTradedItems.get(player.getUniqueId());
+        List<ItemStack> itemsStillTrading = this.currentlyTradedItems.get(player.getUniqueId());
         if (itemsStillTrading != null && itemsStillTrading.contains(item)) {
             itemsStillTrading.remove(item);
 
@@ -147,11 +144,11 @@ public class PlayerTrade {
     }
 
     public boolean canTradeItem(Player player, ItemStack item) {
-        List<ItemStack> alreadyTrading = (List) this.getCurrentlyTradedItems().get(player.getUniqueId());
+        List<ItemStack> alreadyTrading = this.getCurrentlyTradedItems().get(player.getUniqueId());
         int limit = TradeMenu.leftTradingSlots.size();
         if (alreadyTrading != null && alreadyTrading.size() >= limit) {
-            player.sendMessage((String) (CC.RedB + "(!) " + CC.Red + "You can only trade " + limit + " items at once!"));
-            player.sendMessage((String) (CC.Gray + "Remove some items from the trade window and try again."));
+            player.sendMessage(CC.RedB + "(!) " + CC.Red + "You can only trade " + limit + " items at once!");
+            player.sendMessage(CC.Gray + "Remove some items from the trade window and try again.");
             return false;
         } else {
             return true;
@@ -220,12 +217,12 @@ public class PlayerTrade {
 
     private void onTradeUpdate(Player whoUpdated) {
         if (this.player1Accepted) {
-            this.player1.sendMessage((String) (CC.Yellow + "Trade modified, re-accept the trade."));
+            this.player1.sendMessage(CC.Yellow + "Trade modified, re-accept the trade.");
             this.player1.playSound(this.player1.getLocation(), Sound.NOTE_PIANO, 3.0F, 1.05F);
         }
 
         if (this.player2Accepted) {
-            this.player2.sendMessage((String) (CC.Yellow + "Trade modified, re-accept the trade."));
+            this.player2.sendMessage(CC.Yellow + "Trade modified, re-accept the trade.");
             this.player2.playSound(this.player2.getLocation(), Sound.NOTE_PIANO, 3.0F, 1.05F);
         }
 
@@ -259,8 +256,8 @@ public class PlayerTrade {
     }
 
     private void sendMessage(String msg) {
-        this.player1.sendMessage((String) msg);
-        this.player2.sendMessage((String) msg);
+        this.player1.sendMessage(msg);
+        this.player2.sendMessage(msg);
     }
 
     private String getTradeInventoryTitle(Player toShowNameOnRight) {
