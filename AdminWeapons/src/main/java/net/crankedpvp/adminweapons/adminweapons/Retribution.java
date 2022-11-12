@@ -2,6 +2,9 @@ package net.crankedpvp.adminweapons.adminweapons;
 
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
 import org.bukkit.Material;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 import java.util.Arrays;
 import java.util.List;
@@ -28,7 +31,7 @@ public class Retribution extends AdminWeapon {
         return Arrays.asList(
                 "",
                 "&cAbilities:",
-                " &f• +5% Outgoing Damage to enemy players",
+                " &f• +5% Outgoing damage to enemy players",
                 " &f• +10% Chance to negate enemy holy white scrolls",
                 " &f• Tribute Ability",
                 "",
@@ -36,6 +39,13 @@ public class Retribution extends AdminWeapon {
                 "&csword is significant. It's vengeance",
                 "&cbrings you fear. Be aware.."
         );
+    }
+
+    @Override
+    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
+        if (victim instanceof Player) {
+            super.getDamageHandler().increaseDamage(10, event, this.getName());
+        }
     }
 
 }
