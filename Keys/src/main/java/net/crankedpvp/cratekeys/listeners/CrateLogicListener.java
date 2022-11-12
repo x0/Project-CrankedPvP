@@ -6,6 +6,7 @@ import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.cratekeys.inventory.LootPreviewGUI;
 import net.crankedpvp.cratekeys.items.CratePlacementItem;
 import net.crankedpvp.cratekeys.managers.CrateDataManager;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.Chest;
 import org.bukkit.entity.Player;
@@ -27,6 +28,16 @@ public class CrateLogicListener implements Listener {
             return;
         final Block block = event.getBlock();
         CrateDataManager.newInstance(type, block.getLocation());
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void placeKey(PlayerInteractEvent event) {
+        if(event.getItem() == null || event.getItem().getType() == Material.AIR) return;
+        if(event.getItem().getType() != Material.TRIPWIRE_HOOK) return;
+        if(CrankedCrateKeysAPI.isCrateKey(event.getItem())) {
+            event.setCancelled(true);
+            return;
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
