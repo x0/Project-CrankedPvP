@@ -55,6 +55,7 @@
         <module>Voyages</module>
         <module>CagePvP</module>
         <module>DiscordSync</module>
+        <module>AdminWeapons</module>
     </modules>
 
     <properties>

@@ -15,18 +15,20 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-public class RankKitsGUI {
+import java.util.stream.Collectors;
+
+public class RankedKitsGUI {
     private final Player player;
     private KitManager kitManager = CrankedCore.getInstance().getKitManager();
 
     @Getter
     private final Gui gui;
 
-    public RankKitsGUI(Player player) {
+    public RankedKitsGUI(Player player) {
         this.player = player;
-        this.gui = new Gui(1, "Rank Kits Menu");
+        this.gui = new Gui(1, "Ranked Kits");
         this.gui.setDefaultClickAction(event -> event.setCancelled(true));
-        for (Kit kit : kitManager.getCacheValues()) {
+        for (Kit kit : kitManager.getCacheValues().stream().filter(kit -> !kit.isGkit()).collect(Collectors.toList())) {
             if (kit.hasAccess(player)) {
                 CrankedUser crankedUser = CrankedCore.getInstance().getCrankedUserManager().getCrankedUser(player.getUniqueId());
                 if (crankedUser.hasCooldownOnKit(kit)) {

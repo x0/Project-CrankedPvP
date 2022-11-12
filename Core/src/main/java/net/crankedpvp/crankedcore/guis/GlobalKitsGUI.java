@@ -3,7 +3,6 @@ package net.crankedpvp.crankedcore.guis;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
-import net.crankedpvp.crankedenchants.inventories.GkitsUI;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -28,19 +27,19 @@ public class GlobalKitsGUI {
                 "&7Click to view the default",
                 "&7kits on cranked");
         this.gui.setItem(1, 4, new GuiItem(itemBuilder.colorize().build(), event -> {
-            RankKitsGUI rankKitsGUI = new RankKitsGUI(player);
+            RankedKitsGUI rankKitsGUI = new RankedKitsGUI(player);
             rankKitsGUI.getGui().open(player);
         }));
     }
 
     private void setupGodlyKitsItem() {
         ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, "&c&lGodly Kits",
-                "&7Click to view the default",
+                "&7Click to view the godly",
                 "&7kits on cranked");
         this.gui.setItem(1, 6, new GuiItem(itemBuilder.colorize().build(), event -> {
             this.player.closeInventory();
-            GkitsUI gkitsUI = new GkitsUI(this.player);
-            gkitsUI.getGkitsUI().open(this.player);
+            GodlyKitsGUI godlyKitsGUI = new GodlyKitsGUI(player);
+            godlyKitsGUI.getGui().open(player);
         }));
     }
 }

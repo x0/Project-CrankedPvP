@@ -329,7 +329,7 @@ public class AdminEnchantsCommand extends CommandBase {
             level = enchantment.getMax();
         }
 
-        if (level < 1 || level > enchantment.getMax()) {
+        if (level < 1) { // || level > enchantment.getMax()
             Language.INVALID_ENCHANTMENT_LEVEL.send(sender, s -> s.replace("{max}", String.valueOf(enchantment.getMax())));
             return;
         }

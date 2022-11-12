@@ -1,0 +1,89 @@
+package net.crankedpvp.adminweapons.struct;
+
+import com.google.common.collect.Maps;
+import lombok.Getter;
+import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
+import net.crankedpvp.adminweapons.adminweapons.*;
+import org.apache.commons.lang.Validate;
+import org.bukkit.entity.Player;
+
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Locale;
+import java.util.Map;
+
+public class AdminWeaponRegister {
+
+    private AdminWeaponsPlugin plugin;
+    private Map<String, AdminWeapon> adminWeapons;
+    @Getter
+    private Map<Player, AdminWeapon> cachedPlayers;
+    public AdminWeaponRegister(AdminWeaponsPlugin plugin) {
+        this.plugin = plugin;
+        this.adminWeapons = Maps.newConcurrentMap();
+        this.cachedPlayers = Maps.newConcurrentMap();
+    }
+
+    public void initialize() {
+        this.registerAll(
+                new Trixary(), new Hellforge(), new Hofund(),
+                new Retribution(), new Shigenjo(), new Purifier()
+        );
+    }
+
+    public void registerAll(AdminWeapon... adminWeapons) {
+        for (AdminWeapon adminWeapon : adminWeapons) {
+            this.register(adminWeapon);
+        }
+    }
+
+    public void register(AdminWeapon adminWeapon) {
+        try {
+            this.adminWeapons.put(adminWeapon.getID(), adminWeapon);
+            this.plugin.getServer().getPluginManager().registerEvents(adminWeapon, this.plugin);
+            this.plugin.getLogger().info("Successfully registered admin weapon: " + adminWeapon.getID());
+        } catch (Exception e) {
+            this.plugin.getLogger().warning("Failed to register admin weapon: " + adminWeapon.getID());
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public void unregisterAll() {
+        this.adminWeapons.clear();
+    }
+
+    public void unregister(AdminWeapon adminWeapon) {
+        this.adminWeapons.remove(adminWeapon.getID());
+    }
+
+    public void reload() {
+        this.unregisterAll();
+        this.initialize();
+    }
+
+    public boolean isAdminWeapon(String name) {
+        return (this.getAdminWeaponFromID(name) != null);
+    }
+
+    public AdminWeapon getAdminWeaponFromID(String id) {
+        Validate.notNull(id);
+        Validate.notEmpty(id);
+        return this.adminWeapons.get(id.toLowerCase());
+    }
+
+    public AdminWeapon getAdminWeaponFromName(String name) {
+        Validate.notNull(name);
+        Validate.notEmpty(name);
+        name = this.getAdminWeaponIDFromName(name);
+        return this.adminWeapons.get(name.toLowerCase());
+    }
+
+    public String getAdminWeaponIDFromName(String name) {
+        return name.replace(" ", "").toLowerCase(Locale.ROOT);
+    }
+
+    public Collection<AdminWeapon> getAdminWeapons() {
+        return Collections.unmodifiableCollection(this.adminWeapons.values());
+    }
+
+}

@@ -14,6 +14,7 @@ public class Kit implements NewKeyToSave<String>, Cloneable {
 
     private final ItemStack[] lootList;
     private final long cooldown;
+    private final boolean gkit;
 
     private String key;
 

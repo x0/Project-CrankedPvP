@@ -76,7 +76,12 @@ public class GodsetUtils {
                 "rage",
                 "bleed",
                 "cleave",
-                "hex"
+                "barbarian",
+                "devour",
+                "insanity",
+                "antigank",
+                "silence",
+                "solitude"
         ));
     }
 }

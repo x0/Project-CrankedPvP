@@ -77,7 +77,8 @@ public class CrankedEnchants extends JavaPlugin {
         this.commandManager = new CommandManager(this);
         this.registerCommandParameters();
         this.registerCommandCompletion();
-        this.commandManager.register(new AdminEnchantsCommand(this), new EnchantsCommand(), new EnchanterCommand(), new ApplyCommand(), new GkitCommand(this), new Tinkerer(), new SplitSoulsCommand(), new WithdrawSoulsCommand());
+        //new GkitCommand(this)
+        this.commandManager.register(new AdminEnchantsCommand(this), new EnchantsCommand(), new EnchanterCommand(), new ApplyCommand(), new Tinkerer(), new SplitSoulsCommand(), new WithdrawSoulsCommand());
 
         this.registerListeners();
 

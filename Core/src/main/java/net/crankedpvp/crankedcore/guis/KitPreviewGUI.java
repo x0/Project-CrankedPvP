@@ -4,12 +4,10 @@ import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
 import net.crankedpvp.crankedcore.struct.kits.Kit;
-import net.crankedpvp.crankedenchants.inventories.GkitsUI;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.PlayerInventory;
 
 public class KitPreviewGUI {
     private final Player player;
@@ -26,8 +24,13 @@ public class KitPreviewGUI {
         }
         ItemStack backPage = new ItemBuilder(Material.ARROW, "&c<- Go Back", "&7Right-Click&7 to go back.").colorize().build();
         gui.setItem(35, new GuiItem(backPage, event -> {
-            RankKitsGUI rankKitsGUI = new RankKitsGUI(player);
-            rankKitsGUI.getGui().open(player);
+            if(kit.isGkit()) {
+                GodlyKitsGUI godlyKitsGUI = new GodlyKitsGUI(player);
+                godlyKitsGUI.getGui().open(player);
+            } else {
+                RankedKitsGUI rankedKitsGUI = new RankedKitsGUI(player);
+                rankedKitsGUI.getGui().open(player);
+            }
         }));
 
         gui.setItem(34, getFillterItem());
