@@ -167,7 +167,7 @@ public class DatabaseManager {
             } else {
                 Class.forName("com.mysql.jdbc.Driver");
                 //this.connection = DriverManager.getConnection("jdbc:mysql://u4_1KRTto7gWF:96+HGu!c8h5Tt0PZ^5Nc=l3+@127.0.0.1:3306/s4_DiscordSync");
-                this.connection = DriverManager.getConnection("jdbc:mysql://172.18.0.1:3306/s4_DiscordSync", DiscordSettings.database_username, DiscordSettings.database_password);
+                this.connection = DriverManager.getConnection("jdbc:mysql://172.18.0.1:3306/s4_discordsync", DiscordSettings.database_username, DiscordSettings.database_password);
                 System.out.println("DB connected!");
             }
         }
