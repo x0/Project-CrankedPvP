@@ -284,7 +284,8 @@ public final class Collector {
         return jsonObject;
     }
 
-    private void updateHologramLine( int line, String newText) {
+    private void updateHologramLine(int line, String newText) {
+        if (this.hologram.size() == 0) return;
         final TextLine textLine = (TextLine)this.hologram.getLine(line);
         textLine.setText(newText);
     }
