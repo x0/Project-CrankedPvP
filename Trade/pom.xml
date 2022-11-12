@@ -21,6 +21,7 @@
             <artifactId>Utils</artifactId>
             <groupId>net.crankedpvp</groupId>
         </dependency>
+
         <dependency>
             <groupId>com.earth2me.essentials</groupId>
             <artifactId>EssentialsX</artifactId>
@@ -28,7 +29,6 @@
             <scope>system</scope>
             <systemPath>${project.basedir}/../.lib/EssentialsX-2.19.7.jar</systemPath>
         </dependency>
-
     </dependencies>
 
 </project>
