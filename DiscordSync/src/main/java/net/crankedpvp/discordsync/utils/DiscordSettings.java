@@ -9,7 +9,7 @@ public class DiscordSettings {
     public static String discordName = "CrankedPvP - Factions";
     public static String serverID = "1020057161948217495";
     public static String discordBotToken = "MTAzOTk1NTkzNzA0MzE2MTE3OA.G3pu91.BnteWWBhtiueVMKi0Ydh4hla0gYXVbfXqxaFoI";
-    public static String database_username = "";
-    public static String database_password = "";
+    public static String database_username = "u4_ViERKcPbaQ";
+    public static String database_password = "!Hjzx42w@Of0E0nQUT9oAQ@q";
 
 }
