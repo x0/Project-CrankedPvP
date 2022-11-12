@@ -168,7 +168,11 @@ public class ItemListener implements Listener {
             return;
         }
 
-        event.setCursor(null);
+        if (event.getCursor().getAmount() > 1) {
+            event.getCursor().setAmount(event.getCursor().getAmount() - 1);
+        } else {
+            event.setCursor(null);
+        }
 
         if (success < this.generateChance()) {
             return;
