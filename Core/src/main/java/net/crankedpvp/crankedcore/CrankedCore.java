@@ -9,6 +9,7 @@ import com.comphenix.protocol.events.PacketContainer;
 import com.comphenix.protocol.events.PacketEvent;
 import com.comphenix.protocol.reflect.FieldAccessException;
 import lombok.Getter;
+import lombok.Setter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedcore.commands.*;
@@ -24,6 +25,7 @@ import net.crankedpvp.crankedcore.managers.HelmetSkinManager;
 import net.crankedpvp.crankedcore.managers.StaffChatManager;
 import net.crankedpvp.crankedcore.struct.crystals.EnchantEnum;
 import net.crankedpvp.crankedcore.struct.kits.KitManager;
+import net.crankedpvp.crankedcore.struct.reboot.Reboot;
 import net.crankedpvp.crankedcore.tasks.AutoBroadcastTask;
 import net.crankedpvp.crankedcore.utils.ConfigManager;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
@@ -47,6 +49,9 @@ public class CrankedCore extends JavaPlugin {
     private ConfigManager configManager;
     private KitManager kitManager;
     private HelmetSkinManager helmetSkinManager;
+
+    @Setter
+    private Reboot reboot;
 
     @Getter
     private static CrankedCore instance;
@@ -152,6 +157,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new IceWandCommand());
         this.commandManager.register(new MagicalLavaBucketCommand());
         this.commandManager.register(new MagicalWaterBucketCommand());
+        this.commandManager.register(new RebootCommand(this));
     }
 
     private void setupEconomy() {
