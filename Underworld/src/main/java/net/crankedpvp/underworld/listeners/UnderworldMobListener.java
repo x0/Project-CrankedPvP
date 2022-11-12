@@ -7,6 +7,7 @@ import net.crankedpvp.bosses.struct.BossManager;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageIndicatorsUtil;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
+import net.crankedpvp.shards.ShardsAPI;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
@@ -68,6 +69,10 @@ public class UnderworldMobListener implements Listener {
 
             underworldPlayer.addMobKill();
             this.updatePlayerExpAndLevel(underworldPlayer, underworldLevel, exp);
+
+            int shardAmount = ThreadLocalRandom.current().nextInt(15, 20);
+            ShardsAPI.addShards(player, shardAmount);
+            player.sendMessage(CC.translate("&b&l+" + shardAmount + "&3&l♦"));
         }
 
         if (!topPlayerDamage.contains(event.getKiller()))

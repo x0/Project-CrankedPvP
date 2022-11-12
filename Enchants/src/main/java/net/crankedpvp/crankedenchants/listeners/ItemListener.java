@@ -130,7 +130,7 @@ public class ItemListener implements Listener {
 
         BlackScrollBuilder blackScrollBuilder = new BlackScrollBuilder(event.getCursor());
         Enchantment enchantToRemove = enchantedItemBuilder.selectRandomEnchantment();
-        BookBuilder bookBuilder = new BookBuilder(enchantToRemove, enchantedItemBuilder.getEnchantmentLevel(enchantToRemove));
+        BookBuilder bookBuilder = new BookBuilder(enchantToRemove, Math.min(enchantedItemBuilder.getEnchantmentLevel(enchantToRemove), enchantToRemove.getMax()));
 
         enchantedItemBuilder.removeEnchantment(enchantToRemove);
 
