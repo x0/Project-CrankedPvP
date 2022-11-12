@@ -22,6 +22,12 @@ POTS_TOO_EXPENSIVE: "&cYou require &a$%price% &cto purchase &7%amount%x &epotion
 STAFF_CHAT_JOIN: "&aYou have join staffchat"
 STAFF_CHAT_LEAVE: "&cYou have left staffchat"
 
+REBOOT_SCHEDULED: "&8(&a!&8) &7Scheduled the server to reboot in %time% seconds"
+REBOOT_CANCEL: "&8(&a!&8) &7The server reboot has been successfully canceled"
+REBOOT_NOT_SCHEDULED: "&8(&a!&8) &7This server is not scheduled to reboot"
+REBOOT_IN: "&8(&4!&8) &7The server will reboot in %time% seconds"
+REBOOT_CAN_NOT_DO_THIS: "&8(&c!&8) &7You cannot do this while the server is rebooting"
+
 FULL_INVENTORY: "&cClear some inventory space and try again"
 
 GODSET_SUCCESS: "&eYou have successfully enchanted this item"

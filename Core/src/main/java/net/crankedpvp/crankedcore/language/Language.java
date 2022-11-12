@@ -29,6 +29,12 @@ public enum Language {
     WRONG_TERRITORY,
     NEED_FACTION_TO_USE,
 
+    REBOOT_SCHEDULED,
+    REBOOT_CANCEL,
+    REBOOT_NOT_SCHEDULED,
+    REBOOT_IN,
+    REBOOT_CAN_NOT_DO_THIS,
+
     BLESS,
     MOTD,
     NO_PERMISSION,
@@ -70,6 +76,8 @@ public enum Language {
     HEALED,
     HEAL_COOLDOWN,
     ADMIN_RELOADED
+
+
 
     ;
 
