@@ -24,9 +24,10 @@ public class InvseeCommand extends CommandBase {
 
     @Default
     @WrongUsage("&c/invsee <Player>")
-    public void defaultCommand(CommandSender commandSender, @Completion("#players") Player player) {
-        Player sender = (Player)commandSender;
-        if(player.getName().equals(commandSender.getName())) {
+    public void defaultCommand(Player sender, @Completion("#players") Player player) {
+        if (player == null) return;
+
+        if(player.getName().equals(sender.getName())) {
             Language.CANNOT_INVSEE_YOURSELF.send(sender);
             sender.playSound(sender.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
             return;
@@ -36,6 +37,7 @@ public class InvseeCommand extends CommandBase {
             Language.CANNOT_INVSEE_GHOST_MASK.send(sender);
             return;
         }
+
         InvseeGUI invseeGUI = new InvseeGUI(sender, player);
         invseeGUI.getGui().open(sender);
     }
