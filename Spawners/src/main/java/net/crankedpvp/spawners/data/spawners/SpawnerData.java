@@ -34,13 +34,13 @@ public class SpawnerData implements KeyToSave {
 
 
     public static String locationToString(Location location) {
-        return location.getWorld().getName() + "_" + location.getBlockX()+ "_" + location.getBlockY()+ "_" + location.getBlockZ();
+        return location.getWorld().getName().replace("_","|") + "_" + location.getBlockX()+ "_" + location.getBlockY()+ "_" + location.getBlockZ();
     }
 
 
     public static Location locationFromString(String location) {
         String[] locationSplit = location.split("_");
-        World world = Bukkit.getWorld(locationSplit[0]);
+        World world = Bukkit.getWorld(locationSplit[0].replace("|", "_"));
         double x = Double.parseDouble(locationSplit[1]);
         double y = Double.parseDouble(locationSplit[2]);
         double z = Double.parseDouble(locationSplit[3]);

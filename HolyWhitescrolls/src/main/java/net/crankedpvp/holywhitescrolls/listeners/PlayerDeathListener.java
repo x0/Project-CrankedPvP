@@ -59,6 +59,12 @@ public class PlayerDeathListener implements Listener {
                     tryAddNegatedItem(attacker, itemStack, "&2&l[&a&lGloop Getaway&2&l]");
                 }
             }
+            if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("rustyblindfold"))) {
+                for(ItemStack itemStack : finalHoliedItems) {
+                    if(Math.random() > 0.15) continue; //15% chance to negate
+                    tryAddNegatedItem(attacker, itemStack, "&e&l[&6&lRusty Blindfold&e&l]");
+                }
+            }
         }
 
         if(CrankedMasksAPI.hasMaskEquipped(attacker, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("davyjones"))) {
@@ -70,7 +76,7 @@ public class PlayerDeathListener implements Listener {
 
         if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "hellforge")) {
             for(ItemStack itemStack : finalHoliedItems) {
-                if(Math.random() > 0.15) continue; //10% chance to negate
+                if(Math.random() > 0.15) continue; //15% chance to negate
                 tryAddNegatedItem(attacker, itemStack, "&c&l[&4&lHELLFORGE&c&l]");
             }
         }

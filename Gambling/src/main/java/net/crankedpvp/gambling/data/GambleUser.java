@@ -172,7 +172,7 @@ public class GambleUser implements KeyToSave {
     public void addMinesLoss(double amountLost) {
         this.minesLosses++;
         this.minesLosings +=amountLost;
-        GamblingPlugin.getInstance().setOverallMinesWinnings(Math.round(GamblingPlugin.getInstance().getOverallMinesWinnings() + amountLost));
+        GamblingPlugin.getInstance().setOverallMinesLosings(Math.round(GamblingPlugin.getInstance().getOverallMinesLosings() + amountLost));
     }
 
     public String getMinesWinLossRatio(String delimeter) {

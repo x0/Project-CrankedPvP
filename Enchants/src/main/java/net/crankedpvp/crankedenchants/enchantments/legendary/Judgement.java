@@ -14,9 +14,9 @@ import org.bukkit.potion.PotionEffectType;
 public class Judgement extends ArmorIncomingPVPDamageEventEnchant {
 
     @ConfigValue
-    private double procChance = 0.075;
+    private double procChance = 0.01;
     @ConfigValue
-    private int durationInSeconds = 3;
+    private int durationInSeconds = 2;
     public Judgement() {
         super("Judgement", EnchantTier.LEGENDARY, false, 5, GearType.ARMOR, "Chance of adding regeneration to", "yourself when being attacked");
     }
@@ -25,8 +25,9 @@ public class Judgement extends ArmorIncomingPVPDamageEventEnchant {
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
         if (super.isOnCooldown(victim)) return;
 
+        int level = enchantInfo.getLevel() <= 3 ? 0 : enchantInfo.getLevel() - 3;
         if (Math.random() < procChance * enchantInfo.getLevel()) {
-            PotionEffectUtils.addPotionEffect(victim, PotionEffectType.REGENERATION, enchantInfo.getLevel(), "JudgementEnchant", durationInSeconds);
+            PotionEffectUtils.addPotionEffect(victim, PotionEffectType.REGENERATION, level, "JudgementEnchant", durationInSeconds);
             super.registerCooldown(victim, 30);
         }
     }

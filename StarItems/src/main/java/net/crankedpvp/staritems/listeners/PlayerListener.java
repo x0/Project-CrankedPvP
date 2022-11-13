@@ -14,6 +14,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 
 public class PlayerListener implements Listener {
@@ -23,6 +24,14 @@ public class PlayerListener implements Listener {
         this.plugin = plugin;
     }
 
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void placeStarItem(PlayerInteractEvent event) {
+        if(event.getItem() == null || event.getItem().getType() == Material.AIR) return;
+        if(StarItemsAPI.isStarItem(event.getItem())) {
+            event.setCancelled(true);
+        }
+    }
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onJoin(PlayerJoinEvent event) {

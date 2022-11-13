@@ -1,0 +1,7 @@
+name: CrankedXPShop
+main: net.crankedpvp.xpshop.XPShopPlugin
+version: ${git.total.commit.count}.0
+description: "§fCommit ID: §a${git.commit.id.abbrev}"
+website: https://crankedpvp.net/
+depend:
+  - CrankedUtils

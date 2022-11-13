@@ -34,18 +34,18 @@ public class ArmorSetSubCategory {
 
         ArmorSet armorSet = CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID(setName);
         armorSet.getSetItemsWithData().forEach(itemStack -> this.armorSetsInventory.addItem(new GuiItem(itemStack, event -> {
-            if(player.isOp()) player.getInventory().addItem(event.getCurrentItem());
+            if(player.hasPermission("cranked.admin")) player.getInventory().addItem(event.getCurrentItem());
         })));
         if(armorSet instanceof Weapon) {
             Weapon weapon = (Weapon) armorSet;
             Arrays.stream(weapon.getWeaponMaterials()).forEach(material -> this.armorSetsInventory.addItem(new GuiItem(armorSet.buildWeaponItem(material), event -> {
-                if(player.isOp()) player.getInventory().addItem(event.getCurrentItem());
+                if(player.hasPermission("cranked.admin")) player.getInventory().addItem(event.getCurrentItem());
             })));
         }
-        if(player.isOp()) this.armorSetsInventory.addItem(new GuiItem(collectSetButton(setName), event -> armorSet.getSetItemsWithData().forEach(itemStack -> player.getInventory().addItem(itemStack))));
-        if(player.isOp()) this.armorSetsInventory.addItem(new GuiItem(getPlainLootboxButton(setName), event -> armorSet.givePlayerArmorSetLootbox(player, false, false)));
-        if(player.isOp()) this.armorSetsInventory.addItem(new GuiItem(getEnchantedLootboxButton(setName), event -> armorSet.givePlayerArmorSetLootbox(player, true, false)));
-        if(player.isOp()) this.armorSetsInventory.addItem(new GuiItem(getEnchantedLootboxButtonRandom(setName), event -> armorSet.givePlayerArmorSetLootbox(player, true, true)));
+        if(player.hasPermission("cranked.admin")) this.armorSetsInventory.addItem(new GuiItem(collectSetButton(setName), event -> armorSet.getSetItemsWithData().forEach(itemStack -> player.getInventory().addItem(itemStack))));
+        if(player.hasPermission("cranked.admin")) this.armorSetsInventory.addItem(new GuiItem(getPlainLootboxButton(setName), event -> armorSet.givePlayerArmorSetLootbox(player, false, false)));
+        if(player.hasPermission("cranked.admin")) this.armorSetsInventory.addItem(new GuiItem(getEnchantedLootboxButton(setName), event -> armorSet.givePlayerArmorSetLootbox(player, true, false)));
+        if(player.hasPermission("cranked.admin")) this.armorSetsInventory.addItem(new GuiItem(getEnchantedLootboxButtonRandom(setName), event -> armorSet.givePlayerArmorSetLootbox(player, true, true)));
     }
 
     private ItemStack createBackButton() {

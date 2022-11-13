@@ -1,5 +1,6 @@
 package net.crankedpvp.gambling.mines.inventory;
 
+import com.google.common.util.concurrent.AtomicDouble;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Setter;
@@ -10,7 +11,6 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.gambling.data.GambleUser;
 import net.crankedpvp.gambling.mines.enums.DifficultyType;
-import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -53,17 +53,16 @@ public class MinesGameInventory {
             }
         });
 
-        double amountOfMines = difficultyType.getMines();
 
         ItemBuilder unknownBuilder = new ItemBuilder(Material.ENDER_CHEST, "&f&l???");
         ItemBuilder safeBuilder = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, (short)5, "&a&lSAFE",
                 "&7This tile was safe!").setGlowing();
 
 
-        double chance = amountOfMines / (45 - (currentCashout * 3.5));
+        AtomicDouble chance = new AtomicDouble(getMinesAmount(difficultyType) / 28.0);
         for(int i = 0; i < 45; i++) {
             this.mineInventory.addItem(new GuiItem(unknownBuilder.colorize().build(), event -> {
-                if(Math.random() < chance) {
+                if(Math.random() < chance.get()) {
                     setHasLost(true);
                     this.gambleUser.addMinesLoss(bet);
                     player.closeInventory();
@@ -72,6 +71,8 @@ public class MinesGameInventory {
                     setHasLost(true);
                 } else {
                     currentCashout++;
+                    chance.set(getMinesAmount(difficultyType) / 28.0);
+                    System.out.println(chance);
                     event.setCurrentItem(safeBuilder.colorize().build());
                     setMiddleButton(player, bet, difficultyType);
                 }
@@ -80,6 +81,11 @@ public class MinesGameInventory {
         setMiddleButton(player, bet, difficultyType);
     }
 
+    private int getMinesAmount(DifficultyType difficultyType) {
+        int mines = difficultyType.getMines();
+        mines = mines + currentCashout;
+        return mines;
+    }
 
     private void setMiddleButton(Player player, double bet, DifficultyType difficultyType) {
         ItemBuilder middleButton = new ItemBuilder(Material.DIAMOND, "&a&lCASHOUT",

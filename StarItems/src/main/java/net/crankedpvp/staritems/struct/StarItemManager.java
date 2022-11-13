@@ -30,7 +30,8 @@ public class StarItemManager {
                 new GalacticVisor(),
                 new PicloramMadness(),
                 new GloopGetaway(),
-                new Discharge()
+                new Discharge(),
+                new RustyBlindfold()
         );
     }
 

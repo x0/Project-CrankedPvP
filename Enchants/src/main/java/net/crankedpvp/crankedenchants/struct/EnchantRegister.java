@@ -59,7 +59,7 @@ public class EnchantRegister {
                 new Enrage(), new Immortal(), new AntiGank(), new Headless(), new Lucky(), new Abyss(), new AntiLife(), new Fat(), new KeyGrind(), new Judgement(),
                 new AtomicDetonate()
         );
-        //new Platemail()
+        this.register(new Platemail());
     }
 
     public void registerAll(Enchantment... enchantments) {
