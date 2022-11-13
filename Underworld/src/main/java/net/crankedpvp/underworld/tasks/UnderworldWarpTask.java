@@ -47,6 +47,8 @@ public class UnderworldWarpTask extends BukkitRunnable {
 
             this.player.teleport(UnderworldPlugin.UNDERWORLD_SPAWN_LOCATION);
             this.player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7Warping you to the &cUnderworld&7."));
+            this.player.setFlying(false);
+            this.player.setAllowFlight(false);
             this.underworldPlayer.giveGear();
             this.cancel();
             return;
