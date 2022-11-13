@@ -2,7 +2,6 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import de.tr7zw.nbtapi.NBTItem;
 import io.netty.util.internal.ThreadLocalRandom;
-import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.LucidAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
@@ -16,6 +15,8 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -82,7 +83,7 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
         message.add(CC.translate("&5&lLUCID SET BONUS"));
         message.add(CC.translate("&8 ● &5+20% Outgoing Damage."));
         message.add(CC.translate("&8 ● &5-10% Incoming Damage."));
-        message.add(CC.translate("&8 ● &5Invisibility Ability."));
+        message.add(CC.translate("&8 ● &5Blinding Ability."));
         message.add("");
         return message;
     }
@@ -96,7 +97,7 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&5&lLUCID SET BONUS"));
         lore.add(CC.translate("&8 ● &5+20% Outgoing Damage."));
         lore.add(CC.translate("&8 ● &5-10% Incoming Damage."));
-        lore.add(CC.translate("&8 ● &5Invisibility Ability."));
+        lore.add(CC.translate("&8 ● &5Blinding Ability."));
         lore.add(CC.translate("&7(&oRequires all 4 lucid set items.&7)"));
         return lore;
     }
@@ -112,11 +113,7 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
                         .stream().filter(entity -> entity instanceof Player)
                         .map(entity -> (Player)entity)
                         .collect(Collectors.toList());
-        players.forEach(loopPlayer -> loopPlayer.hidePlayer(player));
-        CrankedArmor.getInstance().getServer().getScheduler().runTaskLater(CrankedArmor.getInstance(), () -> {
-            player.sendMessage(CC.translate("&5&lLucid &8➥ &cYour body fades back into existence."));
-            players.forEach(loopPlayer -> loopPlayer.showPlayer(player));
-        }, this.abilityDuration * 20L);
+        players.forEach(loopPlayer -> loopPlayer.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 5, 1, false, false)));
     }
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {

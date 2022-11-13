@@ -33,7 +33,7 @@ public class Dodge extends ArmorIncomingPVPDamageEventEnchant implements Reloada
     private double particleSpeed = 0.1;
 
     public Dodge() {
-        super("Dodge", EnchantTier.ULTIMATE, true, 5, GearType.ARMOR, "Has a chance to dodge physical", "attacks, increased chance when sneaking.");
+        super("Dodge", EnchantTier.ULTIMATE, false, 5, GearType.ARMOR, "Has a chance to dodge physical", "attacks, increased chance when sneaking.");
         this.reloadValues();
     }
 
