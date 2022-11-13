@@ -122,6 +122,8 @@ public class CrankedCore extends JavaPlugin {
                 , new FirstJoinListener(this)
                 , new WarpAliasListener()
                 , new CrystalListener()
+                , new EnderpearlFixesListener()
+                , new AntiDoorHitListener()
                 , new SandWandItem(this)
                 , new IceWandItem()
                 , new MagicalLavaBucketItem(this)

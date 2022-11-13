@@ -16,6 +16,6 @@ public class BroadcastCommand extends CommandBase {
     @Default
     @Permission("cranked.admin")
     public void broadcastCommand(final CommandSender commandSender, String[] messages) {
-        Bukkit.broadcastMessage(CC.translate("&c&lAlert &8➥ " + String.join(" ", messages)));
+        Bukkit.broadcastMessage(CC.translate("&c&lAlert &8➥ &c" + String.join(" ", messages)));
     }
 }

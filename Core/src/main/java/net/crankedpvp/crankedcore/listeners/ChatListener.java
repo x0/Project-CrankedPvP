@@ -172,11 +172,12 @@ public class ChatListener extends CurrentCooldown implements Listener {
                 message = message.replace("[brag]", "").replace("[BRAG]", "");
             }
 
-            if (!player.isOp()) {
-                CooldownUtils.registerCooldown(player, this);
-            }
+
             clickable.add(chatcolor +  message);
             clickable.sendToPlayer(recipient);
+        }
+        if (!player.isOp()) {
+            CooldownUtils.registerCooldown(player, this);
         }
     }
 
