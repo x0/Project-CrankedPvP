@@ -8,14 +8,22 @@ import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.xpshop.XPShopPlugin;
+import net.crankedpvp.xpshop.inventory.XPShopInventory;
 import net.crankedpvp.xpshop.language.Language;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 @Command("xpshop")
 public class XPShopCommand extends CommandBase {
+
+    @Default
+    public void onDefault(CommandSender sender) {
+        XPShopInventory xpShopInventory = new XPShopInventory((Player) sender);
+        xpShopInventory.getShardsGUI().open((HumanEntity) sender);
+    }
 
     @SubCommand("reload")
     @Permission("cranked.admin")

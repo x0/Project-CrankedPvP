@@ -2,6 +2,7 @@ package net.crankedpvp.xpshop.inventory;
 
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
+import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -16,6 +17,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Map;
 
+@Getter
 public class XPShopInventory {
 
     private final Player player;
@@ -33,10 +35,10 @@ public class XPShopInventory {
 
         this.shardsGUI.updateItem(6, 5, new GuiItem(createUserInfoItem()));
 
-        for (Map.Entry<ItemStack, Float> entry : XPShopPlugin.getInstance().getXpShopManager().getShopItems().entrySet()) {
+        for (Map.Entry<ItemStack, Float> entry : shardsManager.getShopItems().entrySet()) {
             float price = entry.getValue();
             ItemStack item = entry.getKey();
-            this.shardsGUI.addItem(new GuiItem(new ItemBuilder(item.clone()).addLore("").addLore("&a&l* &fPrice: &2EXP&b" + price).colorize().build(), event -> {
+            this.shardsGUI.addItem(new GuiItem(new ItemBuilder(item.clone()).addLore("").addLore("&a&l* &fPrice: &a" + price + " EXP").colorize().build(), event -> {
                 XPShopPlugin.getInstance().getXpShopManager().purchaseItem(player, item, price);
                 this.shardsGUI.updateItem(6, 5, new GuiItem(createUserInfoItem()));
 
@@ -46,19 +48,15 @@ public class XPShopInventory {
     }
 
     public ItemStack createUserInfoItem() {
-        return new ItemBuilder(SkullUtils.getSkullFromPlayer(Bukkit.getPlayer(this.player.getUniqueId())))
+        return new ItemBuilder(Material.EXP_BOTTLE)
                 .setName("&a&l"+this.player.getName() + "'s EXP Info")
                 .addLore("")
                 .addLore("&3&lPlayer Info")
-                .addLore("&a&l * &fBalance&7: &a" + NumberUtils.formatMoney(this.player.getExp()) + " &2EXP")
+                .addLore("&a&l * &fExperience&7: &a" + NumberUtils.formatMoney(this.player.getExp()) + " &2EXP")
                 .colorize()
                 .build();
     }
 
-    public ItemStack createNextItem() {
-        return new ItemBuilder(Material.ARROW, CC.translate("&aNext Page ->"), "&7Right-Click&7 to go to the next page.").colorize().build();
-
-    }
 
     public ItemStack createFillerItem() {
         return new ItemBuilder(new ItemStack(Material.STAINED_GLASS_PANE, 1, DyeColor.GRAY.getData())).setName("&7").colorize().build();

@@ -29,6 +29,7 @@ public class XPShopPlugin extends JavaPlugin {
         this.configManager = new ConfigManager(this);
         configManager.setupFiles();
         this.xpShopManager = new XPShopManager(this);
+        this.commandManager = new CommandManager(this, false);
         this.commandManager.register(new XPShopCommand());
     }
 
