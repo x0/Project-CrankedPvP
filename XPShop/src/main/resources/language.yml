@@ -1,0 +1,13 @@
+HELP:
+  - "&a&lXPShop Help"
+  - "&7Add help message here bro, don't be lazy"
+NO_PERMISSION: "&cYou do not have permission to do this"
+BALANCE: "&a&lXPShop &8➥ &7You have &a%balance%&7 &2EXP&7."
+ADMIN_RELOADING: "&a&lXPShop &8➥ &7Reloading configs now..."
+ADMIN_RELOADED: "&a&lXPShop &8➥ &7Reloaded configs and other cool stuff. Took &d%took%ms&7."
+SUCCESSFUL_ITEM_PURCHASE: "&a&lXPShop &8➥ &7You have successfuly purchased %itemName%&7 for &a%price%&7 &2EXP&7."
+NOT_ENOUGH_EXP: "&a&lXPShop &8➥ &7You need &a%missing%&7 Shards to purchase %itemName%"
+EMPTY_HAND: "&cPlease hold the item you wish to add/remove to the shop"
+NOT_IN_SHOP: "&cThis item is not in the shards shop!"
+REMOVED_ITEM_SHOP: "&cRemoved the item in your hand from the EXP shop!"
+ADDED_ITEM_SHOP: "&cAdded the item in your hand to the EXP shop!"

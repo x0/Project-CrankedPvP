@@ -1,4 +1,108 @@
 package net.crankedpvp.xpshop.struct;
 
+
+import lombok.Getter;
+import lombok.Setter;
+import net.crankedpvp.crankedutils.utils.NumberUtils;
+import net.crankedpvp.crankedutils.utils.PlayerUtils;
+import net.crankedpvp.crankedutils.utils.StringUtils;
+import net.crankedpvp.xpshop.language.Language;
+import net.crankedpvp.xpshop.utils.ConfigManager;
+import net.crankedpvp.crankedutils.utils.serializer.item.ItemStackSerializer;
+import net.crankedpvp.xpshop.XPShopPlugin;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@Getter
+@Setter
 public class XPShopManager {
+
+    private Map<ItemStack, Float> shopItems;
+    public XPShopManager(XPShopPlugin plugin) {
+        this.shopItems = new HashMap<>();
+        load(plugin);
+
+    }
+    public int getPurchaseAbleItemsAmount(long balance) {
+        int amount = 0;
+        for (Float price : shopItems.values()) {
+            if (balance >= price) {
+                amount++;
+            }
+        }
+        return amount;
+    }
+    public void reload(XPShopPlugin plugin) {
+        this.shopItems.clear();
+        plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.SHOP).reloadConfig();
+        load(plugin);
+    }
+    public void load(XPShopPlugin plugin) {
+        ConfigManager configmanager = plugin.getConfigManager();
+        FileConfiguration config = configmanager.getConfig(ConfigManager.ConfigFile.SHOP);
+        ConfigurationSection configurationSection = config.getConfigurationSection("shop.items");
+        for (String key : configurationSection.getKeys(false)) {
+            float price = configurationSection.getFloat(key);
+            ItemStack item = ItemStackSerializer.deserialize(key);
+            this.shopItems.put(item, price);
+        }
+    }
+    public void save(XPShopPlugin plugin) {
+        ConfigManager configmanager = plugin.getConfigManager();
+        FileConfiguration config = configmanager.getConfig(ConfigManager.ConfigFile.SHOP);
+        ConfigurationSection configurationSection = config.getConfigurationSection("shop.items");
+        for (Map.Entry<ItemStack, Float> entry : this.shopItems.entrySet()) {
+            double price = entry.getValue();
+            ItemStack item = entry.getKey();
+            configurationSection.set(ItemStackSerializer.serialize(item), price);
+        }
+
+        XPShopPlugin.getInstance().getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.SHOP).saveConfig();
+    }
+
+    public void deleteItemStack(ItemStack item) {
+        ConfigManager configmanager = XPShopPlugin.getInstance().getConfigManager();
+        FileConfiguration config = configmanager.getConfig(ConfigManager.ConfigFile.SHOP);
+        ConfigurationSection configurationSection = config.getConfigurationSection("shop.items");
+        configurationSection.set(ItemStackSerializer.serialize(item), null);
+        XPShopPlugin.getInstance().getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.SHOP).saveConfig();
+    }
+
+    public void addItemStack(ItemStack item, double price) {
+        ConfigManager configmanager = XPShopPlugin.getInstance().getConfigManager();
+        FileConfiguration config = configmanager.getConfig(ConfigManager.ConfigFile.SHOP);
+        ConfigurationSection configurationSection = config.getConfigurationSection("shop.items");
+        configurationSection.set(ItemStackSerializer.serialize(item), price);
+        XPShopPlugin.getInstance().getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.SHOP).saveConfig();
+    }
+
+    public void purchaseItem(Player player, ItemStack item, float price) {
+        if (canAfford(player, price)) {
+            removeExp(player, price);
+
+            String message = Language.SUCCESSFUL_ITEM_PURCHASE.getMessage().replace("%price%", NumberUtils.formatMoney(price));
+            message = message.replace("%itemName%", item.getItemMeta().getDisplayName() == null ? StringUtils.getProperCase(item.getType().name()) : item.getItemMeta().getDisplayName());
+            player.sendMessage(message);
+            PlayerUtils.giveOrDropProtectedItem(player, item, 60);
+        } else {
+            double missing = price - player.getExp();
+            String message = Language.NOT_ENOUGH_EXP.getMessage().replace("%missing%", NumberUtils.formatMoney(missing));
+            message = message.replace("%itemName%", item.getItemMeta().getDisplayName() == null ? StringUtils.getProperCase(item.getType().name()) : item.getItemMeta().getDisplayName());
+            player.sendMessage(message);
+        }
+    }
+
+    public boolean canAfford(Player player, float price) {
+        return player.getExp() >= price;
+    }
+
+    public void removeExp(Player player, float price) {
+        player.setExp(player.getExp() - price);
+    }
+
 }
