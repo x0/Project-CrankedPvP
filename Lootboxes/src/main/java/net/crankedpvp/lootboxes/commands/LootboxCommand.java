@@ -196,7 +196,6 @@ public class LootboxCommand extends CommandBase {
     @Permission("lootboxes.admin")
     @WrongUsage("&eUsage: /lootbox give <player> <lootbox> [amount]")
     public void giveCommand(CommandSender commandSender, @Completion("#players")Player player, @Completion("#lootboxes") String lootbox, @Optional Integer amount) {
-        Player sender = (Player) commandSender;
         if(amount == null) amount = 1;
 
         if(!player.isOnline()) {
@@ -206,15 +205,15 @@ public class LootboxCommand extends CommandBase {
         }
 
         if(!this.plugin.getLootboxRegister().isLootbox(lootbox)) {
-            sender.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_INVALID.getMessage().replace("%lootbox%", lootbox));
-            sender.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            commandSender.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_INVALID.getMessage().replace("%lootbox%", lootbox));
+            //sender.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
             return;
         }
 
         this.plugin.getLootboxManager().giveLootbox(player, this.plugin.getLootboxRegister().getLootbox(lootbox), amount);
-        sender.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_GIVEN.getMessage().replace("%lootbox%", lootbox));
-        sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
-        player.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+        commandSender.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_GIVEN.getMessage().replace("%lootbox%", lootbox));
+        //sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+        //player.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
         player.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_RECEIVED.getMessage().replace("%lootbox%", this.plugin.getLootboxRegister().getLootbox(lootbox).getDisplayname()));
     }
 

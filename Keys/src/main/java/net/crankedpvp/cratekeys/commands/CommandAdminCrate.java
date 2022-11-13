@@ -78,14 +78,15 @@ public class CommandAdminCrate extends CommandBase {
     @Permission("cratekeys.admin")
     @SubCommand("givekey")
     public void giveKey(CommandSender sender, @Completion("#enum") CrateKeyType type, Integer amount, @Optional Player forPlayer) {
-        Player player = ((Player)sender);
         if (amount == null) {
             amount = 1;
         }
         if (forPlayer == null) {
-            CrankedCrateKeysAPI.givePlayerKeys(player, type, amount);
-            player.sendMessage(CC.translate("&a&l(!)&a You have received " + amount + " &a " + type.getPrefixedName() + " &acratekeys."));
-
+            if (sender instanceof Player) {
+                Player player = ((Player) sender);
+                CrankedCrateKeysAPI.givePlayerKeys(player, type, amount);
+                player.sendMessage(CC.translate("&a&l(!)&a You have received " + amount + " &a " + type.getPrefixedName() + " &acratekeys."));
+            }
         } else {
             CrankedCrateKeysAPI.givePlayerKeys(forPlayer, type, amount);
             forPlayer.sendMessage(CC.translate("&a&l(!)&a You have received " + amount + " &a " + type.getPrefixedName() + " &acratekeys."));
@@ -97,10 +98,9 @@ public class CommandAdminCrate extends CommandBase {
     @Permission("cratekeys.admin")
     @SubCommand("givecrate")
     public void giveCrate(Player sender, @Completion("#enum") CrateKeyType type) {
-        Player player = ((Player)sender);
-        player.sendMessage(CC.translate("&a&l(!)&a You have received a " +type.getName() + " Crate."));
+        sender.sendMessage(CC.translate("&a&l(!)&a You have received a " +type.getName() + " Crate."));
         ItemStack item = CratePlacementItem.getItem(type);
-        PlayerUtils.giveOrDropProtectedItem(player, item, 60);
+        PlayerUtils.giveOrDropProtectedItem(sender, item, 60);
 
     }
 
