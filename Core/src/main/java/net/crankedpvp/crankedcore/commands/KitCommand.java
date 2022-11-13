@@ -1,21 +1,40 @@
 package net.crankedpvp.crankedcore.commands;
 
+import com.massivecraft.factions.util.CC;
 import me.mattstudios.mf.annotations.Alias;
 import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
+import me.mattstudios.mf.annotations.Optional;
 import me.mattstudios.mf.base.CommandBase;
+import net.crankedpvp.crankedcore.CrankedCore;
+import net.crankedpvp.crankedcore.data.CrankedUser;
 import net.crankedpvp.crankedcore.guis.GlobalKitsGUI;
-import org.bukkit.command.CommandSender;
+import net.crankedpvp.crankedcore.struct.kits.Kit;
 import org.bukkit.entity.Player;
 
 @Command("kit")
 @Alias({"ekit", "kits", "ekits", "gkit"})
 public class KitCommand extends CommandBase {
     @Default
-    public void defaultCommand(final CommandSender commandSender) {
-        Player player = (Player) commandSender;
-        GlobalKitsGUI globalKitsGUI = new GlobalKitsGUI(player);
-        globalKitsGUI.getGui().open(player);
+    public void defaultCommand(final Player player, @Optional String kitName) {
+        if(kitName == null) {
+            GlobalKitsGUI globalKitsGUI = new GlobalKitsGUI(player);
+            globalKitsGUI.getGui().open(player);
+            return;
+        }
+
+        Kit kit = CrankedCore.getInstance().getKitManager().getFromCache(kitName);
+        if(kit == null) {
+            player.sendMessage(CC.translate("&cThat is not a valid kit name"));
+            return;
+        }
+        if(!kit.hasAccess(player)) {
+            player.sendMessage(CC.translate("&cYou do not have permission to access this kit"));
+            return;
+        }
+        CrankedUser crankedUser = CrankedCore.getInstance().getCrankedUserManager().getCrankedUser(player.getUniqueId());
+        crankedUser.newCooldownOnKit(kit);
+        kit.supplyKit(player);
     }
 
 }
