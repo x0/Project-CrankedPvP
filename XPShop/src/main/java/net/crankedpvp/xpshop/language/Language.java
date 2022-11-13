@@ -25,9 +25,6 @@ public enum Language {
     NOT_IN_SHOP,
     REMOVED_ITEM_SHOP,
     ADDED_ITEM_SHOP,
-    REWARD_ON_COOLDOWN,
-    DAILY_SHARDS,
-    SHARDS_GIVING
 
     ;
 
