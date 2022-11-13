@@ -12,6 +12,7 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedarmor.struct.config.ArmorConfigManager;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
@@ -47,8 +48,6 @@ public class CrankedArmor extends JavaPlugin {
         this.commandManager.register(new AdminArmorSetCommand(this));
         this.commandManager.register(new DebugArmorSetCommand());
         this.registerListeners();
-
-
     }
 
     @Override
