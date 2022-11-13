@@ -5,6 +5,7 @@ import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
+import net.crankedpvp.crankedutils.utils.XPUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.xpshop.XPShopPlugin;
@@ -35,7 +36,7 @@ public class XPShopInventory {
 
         this.shardsGUI.updateItem(6, 5, new GuiItem(createUserInfoItem()));
 
-        for (Map.Entry<ItemStack, Float> entry : shardsManager.getShopItems().entrySet()) {
+        for (Map.Entry<ItemStack, Integer> entry : shardsManager.getShopItems().entrySet()) {
             float price = entry.getValue();
             ItemStack item = entry.getKey();
             this.shardsGUI.addItem(new GuiItem(new ItemBuilder(item.clone()).addLore("").addLore("&a&l* &fPrice: &a" + price + " EXP").colorize().build(), event -> {
@@ -52,7 +53,7 @@ public class XPShopInventory {
                 .setName("&a&l"+this.player.getName() + "'s EXP Info")
                 .addLore("")
                 .addLore("&3&lPlayer Info")
-                .addLore("&a&l * &fExperience&7: &a" + NumberUtils.formatMoney(this.player.getExp()) + " &2EXP")
+                .addLore("&a&l * &fExperience&7: &a" + NumberUtils.formatMoney(XPUtils.getTotalExperience(this.player)) + " &2EXP")
                 .colorize()
                 .build();
     }

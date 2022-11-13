@@ -40,7 +40,7 @@ public class XPShopCommand extends CommandBase {
 
     @SubCommand("additem")
     @Permission("cranked.admin")
-    public void onAddItem(CommandSender sender, Float price) {
+    public void onAddItem(CommandSender sender, Integer price) {
         Player player = ((Player)sender);
         ItemStack item = player.getItemInHand().clone();
         if (item == null || player.getItemInHand().getType() == Material.AIR) {
