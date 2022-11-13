@@ -70,7 +70,7 @@ public class UnderworldMobListener implements Listener {
             underworldPlayer.addMobKill();
             this.updatePlayerExpAndLevel(underworldPlayer, underworldLevel, exp);
 
-            int shardAmount = ThreadLocalRandom.current().nextInt(15, 20);
+            int shardAmount = ThreadLocalRandom.current().nextInt(15, 20) + 3 * (underworldBoss.getWaveSpawnerTier().ordinal() + 1);
             ShardsAPI.addShards(player, shardAmount);
             player.sendMessage(CC.translate("&b&l+" + shardAmount + "&3&l♦"));
         }
