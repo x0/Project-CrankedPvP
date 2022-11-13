@@ -2,11 +2,13 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.cooldowns.LucidAbilityCooldown;
 import net.crankedpvp.crankedarmor.listeners.SpectreSetListener;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -125,7 +127,12 @@ public class SpectreArmorSet extends ArmorSet implements Weapon {
         if (attacker instanceof Player) {
             super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "SpectreSet");
 
-            if (Math.random() < this.spectreAbilityChancePercent*0.01) {
+            if (CooldownUtils.isCooldownActive(attacked, "spectreAbility")) {
+                return;
+            }
+
+            if (Math.random() < this.spectreAbilityChancePercent) {
+                CooldownUtils.registerCooldown(attacked, new LucidAbilityCooldown("spectreAbility", 60));
                 procSpectreAbility(attacked);
             }
         }

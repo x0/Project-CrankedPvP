@@ -88,7 +88,7 @@ public class EnvoyManager {
     }
 
     public void endEnvoyEvent() {
-        this.plugin.getEnvoyManager().setActive(false);
+        this.setActive(false);
         this.plugin.getServer().getOnlinePlayers()
                 .stream()
                 .filter(Objects::nonNull) //TODO filter people with envoy messages enabled
@@ -99,7 +99,7 @@ public class EnvoyManager {
 
     public void startEnvoyEvent() {
         if(this.isActive()) return;
-        this.plugin.getEnvoyManager().setActive(true);
+        this.setActive(true);
         this.handleCrateSpawning();
         this.plugin.getServer().getOnlinePlayers()
                 .stream()

@@ -47,7 +47,8 @@ public class RustyBlindfold extends StarItem {
                 "Permanent Speed IV effect",
                 "15% Chance to negate enemy holy white scrolls",
                 "+10% Outgoing damage to enemy players",
-                "Chance to land a double strike while blinded"
+                "Chance to land a double strike while blinded",
+                "Increased dodge chance"
         );
     }
 

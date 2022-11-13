@@ -31,7 +31,8 @@ public class StarItemManager {
                 new PicloramMadness(),
                 new GloopGetaway(),
                 new Discharge(),
-                new RustyBlindfold()
+                new RustyBlindfold(),
+                new DeterioratedGolem()
         );
     }
 
