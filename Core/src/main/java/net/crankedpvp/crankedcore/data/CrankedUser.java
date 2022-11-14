@@ -22,6 +22,7 @@ public class CrankedUser implements KeyToSave {
     private boolean killTitleEnabled;
     private boolean isCombatTagTimerEnabled;
     private boolean ciConfirmEnabled;
+    private boolean bossDeathMessagesEnabled;
     private HashMap<String, Long> kitCooldownMap;
     private UUID uuid;
 

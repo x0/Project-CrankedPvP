@@ -28,15 +28,15 @@ public class PlayerQuitListener implements Listener {
         if(plugin.getTournamentManager().getTournamentMatchList().size() < 1) return;
         for(TournamentMatch tournamentMatch : plugin.getTournamentManager().getTournamentMatchList()) {
             if(plugin.getTournamentManager().getTournamentTeamSize() == 1) {
-                if(tournamentMatch.getTeamOne().getLeader().equals(player1) || tournamentMatch.getTeamTwo().getLeader().equals(player1)) {
+                if(tournamentMatch.getTeamOne().getTournamentTeamLeader().equals(player1) || tournamentMatch.getTeamTwo().getTournamentTeamLeader().equals(player1)) {
 
                     player1.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
 
-                    if(tournamentMatch.getTeamOne().getLeader().equals(player1)) {
-                        player2 = tournamentMatch.getTeamTwo().getLeader();
+                    if(tournamentMatch.getTeamOne().getTournamentTeamLeader().equals(player1)) {
+                        player2 = tournamentMatch.getTeamTwo().getTournamentTeamLeader();
                     } else {
-                        player1 = tournamentMatch.getTeamTwo().getLeader();
-                        player2 = tournamentMatch.getTeamOne().getLeader();
+                        player1 = tournamentMatch.getTeamTwo().getTournamentTeamLeader();
+                        player2 = tournamentMatch.getTeamOne().getTournamentTeamLeader();
                     }
 
                     for(Player player : plugin.getTournamentManager().getTournamentParticipants()) {

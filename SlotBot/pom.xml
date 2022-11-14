@@ -25,6 +25,10 @@
             <artifactId>LootTable</artifactId>
             <groupId>net.crankedpvp</groupId>
         </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>LootFilter</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

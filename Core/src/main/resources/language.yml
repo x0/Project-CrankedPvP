@@ -89,3 +89,6 @@ KIT_RECEIVED: "&a&lKit &8➥ &7You have received the %kit% kit"
 KIT_COOLDOWN: "&c&lKit &8➥ &7You have to wait another %time%"
 KIT_INVALID_NAME: "&c&lKit &8➥ &7Invalid kit name"
 KIT_NO_ACCESS: "&c&lKit &8➥ &7You do not have access to this kit"
+
+ENABLED_BOSS_DEATH_MESSAGES: "&a&lCore &8➥ &7You &a&lENABLED&7 Boss Death Messages"
+DISABLED_BOSS_DEATH_MESSAGES: "&a&lCore &8➥ &7You &c&lDISABLED&7 Boss Death Messages"

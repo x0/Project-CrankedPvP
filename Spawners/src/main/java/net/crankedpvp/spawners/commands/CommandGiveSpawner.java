@@ -30,5 +30,4 @@ public class CommandGiveSpawner extends CommandBase {
         sender.sendMessage(CC.translate("&a&l(!)&a Given " + forPlayer.getName() + " " + amount + "x " + type.getName() + " Spawners."));
 
     }
-
 }

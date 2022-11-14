@@ -5,6 +5,9 @@ import lombok.Getter;
 import net.crankedpvp.bosses.events.BossDeathEvent;
 import net.crankedpvp.bosses.events.BossSpawnEvent;
 import net.crankedpvp.bosses.language.Language;
+import net.crankedpvp.crankedcore.CrankedCore;
+import net.crankedpvp.crankedcore.data.CrankedUser;
+import net.crankedpvp.crankedcore.data.CrankedUserManager;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
@@ -189,19 +192,17 @@ public abstract class Boss implements Listener {
         return color + "" + (int) entityHealth + "&8/&a" + (int) entityMaxHealth + "&r";
     }
 
-    //TODO: get players who want to receive the message
     public void handleBossDeath(BossDeathEvent event, BossInfo bossInfo) {
-
         switch (this.getBossRewardSystem()) {
             case GIVE_TO_TOP_PLAYER:
                 if (this.showDeathMessage())
-                    Language.BOSS_DAMAGE_TITLE.sendPlayers(Bukkit.getOnlinePlayers(), s -> s.replace("{boss}", event.getBoss().getName()));
+                    Language.BOSS_DAMAGE_TITLE.sendPlayers(this.getPlayersWhoReceiveBossDeathMessage(), s -> s.replace("{boss}", event.getBoss().getName()));
                 this.giveRewardsToOnePlayer(event, bossInfo, 1, bossInfo.getHighestDamage());
                 break;
             case GIVE_TO_TOP_3_PLAYERS:
                 int i = 1;
                 if (this.showDeathMessage())
-                    Language.BOSS_DAMAGE_TITLE.sendPlayers(Bukkit.getOnlinePlayers(), s -> s.replace("{boss}", event.getBoss().getName()));
+                    Language.BOSS_DAMAGE_TITLE.sendPlayers(this.getPlayersWhoReceiveBossDeathMessage(), s -> s.replace("{boss}", event.getBoss().getName()));
                 for (Player player : bossInfo.getTop3HighestDamage()) {
                     this.giveRewardsToOnePlayer(event, bossInfo, i, player);
                     System.out.println(player.getName() + " damage: " + (int) bossInfo.getDamageDealtByPlayer(player));
@@ -209,8 +210,13 @@ public abstract class Boss implements Listener {
                 }
                 break;
         }
+    }
 
-
+    private List<Player> getPlayersWhoReceiveBossDeathMessage() {
+        return Bukkit.getOnlinePlayers().stream().filter(player -> {
+            CrankedUser crankedUser = CrankedCore.getInstance().getCrankedUserManager().getCrankedUser(player.getUniqueId());
+            return crankedUser.isBossDeathMessagesEnabled();
+        }).collect(Collectors.toList());
     }
 
     private void giveRewardsToOnePlayer(BossDeathEvent event, BossInfo bossInfo, int rank, Player player) {

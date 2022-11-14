@@ -6,6 +6,7 @@ import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.StringUtils;
+import net.crankedpvp.crankedutils.utils.XPUtils;
 import net.crankedpvp.xpshop.language.Language;
 import net.crankedpvp.xpshop.utils.ConfigManager;
 import net.crankedpvp.crankedutils.utils.serializer.item.ItemStackSerializer;
@@ -22,7 +23,7 @@ import java.util.Map;
 @Setter
 public class XPShopManager {
 
-    private Map<ItemStack, Float> shopItems;
+    private Map<ItemStack, Integer> shopItems;
     public XPShopManager(XPShopPlugin plugin) {
         this.shopItems = new HashMap<>();
         load(plugin);
@@ -30,7 +31,7 @@ public class XPShopManager {
     }
     public int getPurchaseAbleItemsAmount(long balance) {
         int amount = 0;
-        for (Float price : shopItems.values()) {
+        for (Integer price : shopItems.values()) {
             if (balance >= price) {
                 amount++;
             }
@@ -47,7 +48,7 @@ public class XPShopManager {
         FileConfiguration config = configmanager.getConfig(ConfigManager.ConfigFile.SHOP);
         ConfigurationSection configurationSection = config.getConfigurationSection("shop.items");
         for (String key : configurationSection.getKeys(false)) {
-            float price = configurationSection.getFloat(key);
+            int price = configurationSection.getInt(key);
             ItemStack item = ItemStackSerializer.deserialize(key);
             this.shopItems.put(item, price);
         }
@@ -56,7 +57,7 @@ public class XPShopManager {
         ConfigManager configmanager = plugin.getConfigManager();
         FileConfiguration config = configmanager.getConfig(ConfigManager.ConfigFile.SHOP);
         ConfigurationSection configurationSection = config.getConfigurationSection("shop.items");
-        for (Map.Entry<ItemStack, Float> entry : this.shopItems.entrySet()) {
+        for (Map.Entry<ItemStack, Integer> entry : this.shopItems.entrySet()) {
             double price = entry.getValue();
             ItemStack item = entry.getKey();
             configurationSection.set(ItemStackSerializer.serialize(item), price);
@@ -98,11 +99,11 @@ public class XPShopManager {
     }
 
     public boolean canAfford(Player player, float price) {
-        return player.getExp() >= price;
+        return XPUtils.getTotalExperience(player) >= price;
     }
 
     public void removeExp(Player player, float price) {
-        player.setExp(player.getExp() - price);
+        XPUtils.removeExperience(player, (int) price);
     }
 
 }

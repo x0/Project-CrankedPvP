@@ -12,6 +12,9 @@ import net.crankedpvp.itemfilter.ItemFilterPlugin;
 import net.crankedpvp.itemfilter.data.FilterUser;
 import org.bukkit.entity.Player;
 
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+
 @Getter @AllArgsConstructor
 public enum Toggle {
     MSG("Private Messages", "msgtoggle"),
@@ -22,16 +25,16 @@ public enum Toggle {
     KILL_LAND_TITLE("Kill Title", "togglekilltitle"),
     SCOREBOARD("Scoreboard", "sb"),
     CONFIRM_CI("Confirm Inventory Clear", "confirminventoryclear"),
+    BOSS_DEATH_MESSAGES("Boss Death Messages", "togglebossdeath")
 
     ;
 
     private final String displayName;
     private final String command;
 
+    //TODO: future me (Alan) please fix this shit it hurts my head, just use a Consumer<Player> set toggle and a Predicate<Player> for get Toggle
     public boolean getToggle(Player player) {
         //IS ENABLED
-
-
         if (this == MSG) {
             return !EssentialsUtils.getEssentials().getUser(player).isIgnoreMsg();
         }
@@ -67,11 +70,14 @@ public enum Toggle {
             return crankedUser.isCiConfirmEnabled();
         }
 
+        if (this == BOSS_DEATH_MESSAGES) {
+            return crankedUser.isBossDeathMessagesEnabled();
+        }
+
         return false;
     }
 
     public void setToggle(Player player) {
-
         if (this == MSG) {
             EssentialsUtils.getEssentials().getUser(player).setIgnoreMsg(!EssentialsUtils.getEssentials().getUser(player).isIgnoreMsg());
         }
@@ -106,6 +112,10 @@ public enum Toggle {
 
         if (this == CONFIRM_CI) {
             crankedUser.setCiConfirmEnabled(!crankedUser.isCiConfirmEnabled());
+        }
+
+        if (this == BOSS_DEATH_MESSAGES) {
+            crankedUser.setBossDeathMessagesEnabled(!crankedUser.isBossDeathMessagesEnabled());
         }
     }
 
