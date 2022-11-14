@@ -5,6 +5,10 @@ import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.lootfilter.LootFilterAPI;
+import net.crankedpvp.lootfilter.struct.LootTable;
+import net.crankedpvp.loottable.LootTableAPI;
+import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.slotbot.SlotBotAPI;
 import net.crankedpvp.slotbot.SlotBotPlugin;
 import net.crankedpvp.slotbot.struct.GameStatus;
@@ -15,7 +19,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class SlotBotInventory {
@@ -96,7 +103,9 @@ public class SlotBotInventory {
             for(int i = 0; i < rewards; i++) {
                 ItemStack randomReward = SlotBotAPI.getRandomItem();
                 this.slotBotInventory.updateItem(12 + i, new GuiItem(randomReward));
-                this.player.getInventory().addItem(randomReward);
+                LootFilterAPI.giveLootTableItem(player, LootTable.SLOT_BOT, LootTableAPI.getRandomLootItem(LootTableType.SLOTBOT));
+                //PlayerUtils.giveOrDropProtectedItem(player, randomReward, 5);
+                //this.player.getInventory().addItem(randomReward);
             }
             resetSlotBotInventory();
             return;
@@ -169,9 +178,7 @@ public class SlotBotInventory {
             if(this.gameStatus == GameStatus.FINISHING) return;
             ItemStack clickedItem = event.getCurrentItem();
             if(!SlotBotAPI.isSlotBot(clickedItem)) return;
-            System.out.println("finally");
             if(this.insertedTickets == 3) return;
-            System.out.println("4");
             this.insertedTickets++;
             final int amount = clickedItem.getAmount();
             if (amount <= 1) {
