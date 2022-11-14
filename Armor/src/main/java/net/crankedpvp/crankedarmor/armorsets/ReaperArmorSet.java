@@ -17,6 +17,7 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
@@ -116,6 +117,8 @@ public class ReaperArmorSet extends ArmorSet implements Weapon {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "ReaperSet");
 
             if (Math.random() < hellTrapAbilityChance/100) {
+                if (!PVPUtils.canPVP(attacker, (LivingEntity) attacked)) return;
+
                 if (CooldownUtils.isCooldownActive(attacker, "reaperAbility")) {
                     return;
                 }

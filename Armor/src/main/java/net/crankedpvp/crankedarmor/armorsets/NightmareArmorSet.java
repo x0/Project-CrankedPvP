@@ -9,6 +9,7 @@ import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.minecraft.server.v1_8_R3.EntityPlayer;
 import net.minecraft.server.v1_8_R3.PacketPlayOutEntityEquipment;
@@ -18,6 +19,7 @@ import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.craftbukkit.v1_8_R3.inventory.CraftItemStack;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
@@ -110,6 +112,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "NightmareSet");
             if (Math.random() < headlessAbilityChance * 0.01) {
+                if (!PVPUtils.canPVP(attacker, (LivingEntity) attacked)) return;
                 headlessAbilityManager.activateAbility(attacker, (Player) attacked);
             }
         }
@@ -121,10 +124,6 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
             super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "NightmareSet");
         }
     }
-
-    //TODO Negative effects have a chance to heal you
-    //TODO Headless ability
-
 
 
     @Override

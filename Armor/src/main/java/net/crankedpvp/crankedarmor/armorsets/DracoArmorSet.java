@@ -9,6 +9,7 @@ import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
@@ -17,6 +18,7 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
@@ -165,6 +167,7 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "DracoSet");
             if (ThreadLocalRandom.current().nextDouble(100) < abilityChance) {
+                if (!PVPUtils.canPVP(attacker, (LivingEntity) attacked)) return;
                 procDracoAbility(attacker, (Player) attacked);
             }
         }
