@@ -66,7 +66,7 @@ public abstract class StarItem implements Listener {
             itemBuilder.addLoreLine(" &f• " + ability);
         });
         itemBuilder.addLore("", "&7&oAttach this item to any helmet",
-                "&7to give it a visual override!",
+                "&7&oto give it a visual override!",
                 "",
                 "&7To attach, place this item on a helmet",
                 "&7Once attached, it cannot be removed!");

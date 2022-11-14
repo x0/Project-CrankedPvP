@@ -44,7 +44,7 @@ public class PetsRegister {
             this.pets.put(pet.getID(), pet);
             CrankedPets.getInstance().getServer().getPluginManager().registerEvents(pet, CrankedPets.getInstance());
         } catch (Exception e) {
-            Bukkit.getLogger().warning("Failed to register armor set " + pet.getID());
+            Bukkit.getLogger().warning("Failed to register pet " + pet.getID());
             System.out.println(e.getMessage());
         }
     }

@@ -30,7 +30,8 @@ public class MasksRegister {
                 new VampireMask(),
                 new ZeusMask(),
                 new MonopolyMask(),
-                new BossMask()
+                new BossMask(),
+                new LeviathanMask()
         );
     }
 
@@ -45,7 +46,7 @@ public class MasksRegister {
             this.masks.put(mask.getID(), mask);
             CrankedMasks.getInstance().getServer().getPluginManager().registerEvents(mask, CrankedMasks.getInstance());
         } catch (Exception e) {
-            Bukkit.getLogger().warning("Failed to register armor set " + mask.getID());
+            Bukkit.getLogger().warning("Failed to register mask " + mask.getID());
             System.out.println(e.getMessage());
         }
     }
