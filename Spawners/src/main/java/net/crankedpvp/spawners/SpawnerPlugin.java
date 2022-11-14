@@ -5,6 +5,7 @@ import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.spawners.commands.*;
+import net.crankedpvp.spawners.guis.AntiAFKGrindingGUI;
 import net.crankedpvp.spawners.language.LanguageHandler;
 import net.crankedpvp.spawners.listeners.*;
 import net.crankedpvp.spawners.struct.ftop.FactionsTopManager;
@@ -30,7 +31,10 @@ public class SpawnerPlugin extends JavaPlugin {
 
     @Getter
     public static List<Player> coolDownSpawnerPlace = new ArrayList<>();
-
+    @Getter
+    private List<UUID> waitingForAfkGrindingVerification;
+    @Getter
+    private Map<UUID, Integer> afkGrinders;
     private LanguageHandler languagehandler;
     private ConfigManager configManager;
     private FactionsTopManager factionsTopManager;
@@ -65,6 +69,8 @@ public class SpawnerPlugin extends JavaPlugin {
         new RecalculationTask(this).runTaskTimerAsynchronously(this, 100L, 18000L);
 
         this.registerListeners();
+        this.afkGrinders = new HashMap<>();
+        this.waitingForAfkGrindingVerification = new ArrayList<>();
     }
 
     @Override
@@ -90,6 +96,25 @@ public class SpawnerPlugin extends JavaPlugin {
             EntityType type = EntityType.valueOf(String.valueOf(argument).toUpperCase());
             return new TypeResult(type, argument);
         });
+    }
+
+    public void addPlayerToAfkGrinding(Player p) {
+        UUID uuid = p.getUniqueId();
+
+        if (afkGrinders.containsKey(uuid)) {
+            int amount = afkGrinders.get(uuid);
+            afkGrinders.put(uuid, amount+1);
+        } else {
+            afkGrinders.put(uuid, 1);
+        }
+
+        int amount = afkGrinders.get(uuid);
+        if (amount >= 3000) {
+            AntiAFKGrindingGUI antiAFKGrindingGUI = new AntiAFKGrindingGUI(p);
+            antiAFKGrindingGUI.getAntiAfkGrindingGui().open(p);
+        }
+
+
     }
 
 

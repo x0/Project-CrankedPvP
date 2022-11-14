@@ -81,6 +81,13 @@ public class EntityStackerListener implements Listener {
                 if (event.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FIRE) return;
                 if (event.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FIRE_TICK) return;
             }
+
+            if (plugin.getWaitingForAfkGrindingVerification().contains(event.getDamager().getUniqueId())) {
+                event.setCancelled(true);
+                event.getDamager().sendMessage(CC.translate("&c&l(!)&c You cannot interact with blazes until you have solved the captcha, if you think there is an issue, relog and it will resolve it."));
+                return;
+            }
+
             double exp = event.getExp(entity.getType());
             Player p = (Player) event.getDamager();
 
@@ -114,6 +121,7 @@ public class EntityStackerListener implements Listener {
                 }
                 XPUtils.addExperience(p, (int) exp);
             }
+            plugin.addPlayerToAfkGrinding(p);
         }
 
 
