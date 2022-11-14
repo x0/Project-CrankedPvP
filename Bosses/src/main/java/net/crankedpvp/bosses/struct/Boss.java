@@ -224,7 +224,7 @@ public abstract class Boss implements Listener {
         double damage = ( bossInfo.getDamageDealtByPlayer(player) / event.getEntity().getMaxHealth()) * 100;
 
         if (!this.showDeathMessage()) return;
-        Language.BOSS_DAMAGE_LINE.sendPlayers(Bukkit.getOnlinePlayers(), s -> s.replace("{rank}", String.valueOf(rank)).replace("{player}", player.getName()).replace("{damage}", NumberUtils.formatMoney(damage)));
+        Language.BOSS_DAMAGE_LINE.sendPlayers(getPlayersWhoReceiveBossDeathMessage(), s -> s.replace("{rank}", String.valueOf(rank)).replace("{player}", player.getName()).replace("{damage}", NumberUtils.formatMoney(damage)));
     }
 
     public Set<BossAbility> getBossAbilities() {
