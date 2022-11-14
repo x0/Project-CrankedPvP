@@ -29,6 +29,11 @@ public class UnderworldWarpTask extends BukkitRunnable {
 
     @Override
     public void run() {
+        if (!this.location.getWorld().getName().equals(this.player.getLocation().getWorld().getName())) {
+            this.cancel();
+            return;
+        }
+
         if (this.location.distance(this.player.getLocation()) > 0.5) {
             this.player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7Pending teleportation request &ccancelled&7."));
             CooldownUtils.removeCooldown(this.player, UnderworldWarpCooldown.COOLDOWN_NAME);
