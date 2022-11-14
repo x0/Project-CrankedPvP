@@ -17,7 +17,7 @@ public class AntiGank extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (!(victim instanceof Player)) return;
 
         Player victimPlayer = ((Player) victim);
@@ -31,7 +31,7 @@ public class AntiGank extends WeaponDamageEventEnchant {
             return;
         }
 
-        if (antiGankCache.getAmountOfPlayers() >= 6 - enchantedItemBuilder.getEnchantmentLevel(this)) {
+        if (antiGankCache.getAmountOfPlayers() >= 6 - level) {
             super.getDamageHandler().increaseDamage(50, event, this.getName());
         }
     }

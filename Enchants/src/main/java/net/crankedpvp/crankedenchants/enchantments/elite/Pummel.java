@@ -34,16 +34,15 @@ public class Pummel extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (super.isOnCooldown(attacker)) return;
         if (Math.random() < procChance) {
-            SlownessEnchantProcEvent slownessEnchantProcEvent = new SlownessEnchantProcEvent(attacker, victim, this, enchantedItemBuilder.getEnchantmentLevel(this));
+            SlownessEnchantProcEvent slownessEnchantProcEvent = new SlownessEnchantProcEvent(attacker, victim, this, level);
             Bukkit.getPluginManager().callEvent(slownessEnchantProcEvent);
 
             if (event.isCancelled()) return;
 
             FPlayer fPlayer = FPlayers.getInstance().getByPlayer(attacker);
-            int level = enchantedItemBuilder.getEnchantmentLevel(this);
             attacker.getNearbyEntities(range, range, range).forEach(entity -> {
                 if (!(entity instanceof Player)) return;
                 Player nearbyPlayer = (Player) entity;

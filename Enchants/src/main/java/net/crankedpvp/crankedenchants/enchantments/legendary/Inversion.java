@@ -21,8 +21,8 @@ public class Inversion extends WeaponIncomingDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantedItemBuilder enchantedItemBuilder) {
-        if (Math.random() < procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, int level) {
+        if (Math.random() < procChance * level) {
             super.getDamageHandler().cancelDamage(event, this.getName());
             super.getDamageHandler().healEntity(victim, ThreadLocalRandom.current().nextInt(1, 4), this.getName());
         }

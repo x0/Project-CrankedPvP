@@ -26,10 +26,9 @@ public class Cleave extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (Math.random() < procChance) {
             FPlayer fPlayer = FPlayers.getInstance().getByPlayer(attacker);
-            int level = enchantedItemBuilder.getEnchantmentLevel(this);
             attacker.getNearbyEntities(level, 10.0, level).forEach(entity -> {
                 if (!(entity instanceof Player)) return;
                 Player nearbyPlayer = (Player) entity;

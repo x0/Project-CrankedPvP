@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedenchants.enchantments.legendary;
 
 import net.crankedpvp.crankedenchants.CrankedEnchants;
+import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.events.EnchantProcOnEntityEvent;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.SilenceCache;
@@ -33,20 +34,20 @@ public class Silence extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (!(victim instanceof Player)) return;
         if (super.isOnCooldown(attacker)) return;
 
         
 
-        if (Math.random() < this.procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
+        if (Math.random() < this.procChance * level) {
             SilenceCache silenceCache = CacheUtils.getSilenceCache((Player) victim);
             if (silenceCache.isSilenced()) return;
             silenceCache.setSilenced(true);
-            int silenceTime = enchantedItemBuilder.getEnchantmentLevel(this);
+            int silenceTime = level;
 
-            if (enchantedItemBuilder.hasEnchantment("solitude")) {
-                silenceTime += enchantedItemBuilder.getEnchantmentLevel("solitude");
+            if (CrankedEnchantsAPI.hasEnchantment(attacker, "solitude")) {
+                silenceTime += CrankedEnchantsAPI.getEnchantmentLevel(attacker, "solitude");
             }
 
             Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> silenceCache.setSilenced(false), silenceTime * 20L);

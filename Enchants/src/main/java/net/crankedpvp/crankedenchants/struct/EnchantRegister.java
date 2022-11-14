@@ -97,10 +97,10 @@ public class EnchantRegister {
         return (getEnchantmentFromID(name) != null);
     }
 
-    public Enchantment getEnchantmentFromID(String name) {
-        Validate.notNull(name);
-        Validate.notEmpty(name);
-        return this.enchantments.get(name.toLowerCase());
+    public Enchantment getEnchantmentFromID(String id) {
+        Validate.notNull(id);
+        Validate.notEmpty(id);
+        return this.enchantments.get(id.toLowerCase());
     }
 
     public Enchantment getEnchantmentFromName(String name) {

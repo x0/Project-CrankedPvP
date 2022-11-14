@@ -21,8 +21,8 @@ public class DoubleStrike extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
-        if (Math.random() < procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
+        if (Math.random() < procChance * level) {
             Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {
                 if (victim == null || victim.isDead()) return;
                 victim.damage(event.getFinalDamage(), attacker);

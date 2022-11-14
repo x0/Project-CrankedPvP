@@ -21,9 +21,9 @@ public class Poison extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
-        if (Math.random() < procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
-            victim.addPotionEffect(new PotionEffect(PotionEffectType.POISON, 5, enchantedItemBuilder.getEnchantmentLevel(this) - 1), true);
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
+        if (Math.random() < procChance * level) {
+            victim.addPotionEffect(new PotionEffect(PotionEffectType.POISON, 5, level - 1), true);
         }
     }
 }

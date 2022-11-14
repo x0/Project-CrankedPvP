@@ -22,11 +22,10 @@ public class Paralyze extends WeaponDamageEventEnchant implements SlownessEnchan
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (!(victim instanceof Player)) return;
         if (Math.random() < procChance) {
             Player playerVictim = ((Player) victim);
-            int level = enchantedItemBuilder.getEnchantmentLevel(this);
             playerVictim.getLocation().getWorld().strikeLightningEffect(playerVictim.getLocation());
             playerVictim.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 100, level > 2 ? 1 : 0));
             if (level == 4) {

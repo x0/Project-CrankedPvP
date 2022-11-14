@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedenchants.struct.enchantstruct;
 
 import net.crankedpvp.crankedenchants.CrankedEnchants;
+import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.events.EnchantProcEvent;
 import net.crankedpvp.crankedenchants.events.EnchantProcOnEntityEvent;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
@@ -12,6 +13,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 
@@ -20,12 +22,11 @@ import java.util.UUID;
 
 public abstract class WeaponDamageEventEnchant extends Enchantment {
 
-
     public WeaponDamageEventEnchant(String name, EnchantTier tier, int max, GearType type, String... description) {
         super(name, tier, false, max, type, description);
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGH)
     public void damageEvent(EntityDamageByEntityEvent event) {
         if (event.isCancelled()) return;
         if (event.getDamage() <= 0) return;
@@ -38,25 +39,35 @@ public abstract class WeaponDamageEventEnchant extends Enchantment {
 
         LivingEntity victim = (LivingEntity) event.getEntity();
 
-        if (!(victim instanceof Player)) {
-            //check in cache
-        }
-
         if (!PVPUtils.canPVP(attacker, victim)) return;
 
-        EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
+        int level;
 
-        if (!enchantedItemBuilder.hasEnchantment(this)) return;
+        if (CrankedEnchantsAPI.hasWeaponEnchantment(attacker, this) && CrankedEnchantsAPI.getWeaponSlot(attacker) == attacker.getInventory().getHeldItemSlot()) {
 
-        EnchantProcEvent procEvent = new EnchantProcOnEntityEvent(attacker, victim, this, enchantedItemBuilder.getEnchantmentLevel(this));
+            if (CrankedEnchantsAPI.getWeaponEnchantCache(attacker).shouldRefreshCash()) {
+                CrankedEnchantsAPI.cacheWeaponEnchants(attacker, new EnchantedItemBuilder(itemStack));
+            }
+
+            level = CrankedEnchantsAPI.getWeaponEnchantmentLevel(attacker, this);
+        } else {
+            EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
+            if (!enchantedItemBuilder.hasEnchantment(this)) return;
+            level = enchantedItemBuilder.getEnchantmentLevel(this);
+
+            CrankedEnchantsAPI.cacheWeaponEnchants(attacker, enchantedItemBuilder);
+        }
+
+
+        EnchantProcEvent procEvent = new EnchantProcOnEntityEvent(attacker, victim, this, level);
         Bukkit.getPluginManager().callEvent(procEvent);
 
         if (procEvent.isCancelled()) return;
 
         if (this.getTier() == EnchantTier.SOUL && !CrankedEnchants.getInstance().getSoulManager().isInSoulMode(attacker)) return;
 
-        this.runEntityDamageByEntityEvent(event, victim, attacker, enchantedItemBuilder);
+        this.runEntityDamageByEntityEvent(event, victim, attacker, level);
     }
 
-    public abstract void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder);
+    public abstract void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int enchantLevel);
 }

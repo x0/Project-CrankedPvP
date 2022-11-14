@@ -15,7 +15,7 @@ public class Enrage extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         double hpPercent = attacker.getHealth() / attacker.getMaxHealth();
         double multi = 0;
         if (hpPercent <= 0.75D)

@@ -19,8 +19,8 @@ public class Ravenous extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
-        if (Math.random() < procChance * enchantedItemBuilder.getEnchantmentLevel(this) && attacker.getFoodLevel() < 20) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
+        if (Math.random() < procChance * level && attacker.getFoodLevel() < 20) {
             attacker.setFoodLevel(attacker.getFoodLevel() + 1);
         }
     }

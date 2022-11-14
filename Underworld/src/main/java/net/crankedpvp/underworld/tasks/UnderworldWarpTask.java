@@ -27,6 +27,8 @@ public class UnderworldWarpTask extends BukkitRunnable {
         CooldownUtils.registerCooldown(this.player, new UnderworldWarpCooldown());
     }
 
+
+    //TODO: gotta look into this, was causing a distance error cause in other world
     @Override
     public void run() {
         if (!this.location.getWorld().getName().equals(this.player.getLocation().getWorld().getName())) {

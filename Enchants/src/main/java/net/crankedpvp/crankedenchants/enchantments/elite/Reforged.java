@@ -18,7 +18,7 @@ public class Reforged extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         ItemStack itemStack = attacker.getItemInHand();
         itemStack.setDurability((short) (itemStack.getDurability() - 2));
         attacker.setItemInHand(itemStack);

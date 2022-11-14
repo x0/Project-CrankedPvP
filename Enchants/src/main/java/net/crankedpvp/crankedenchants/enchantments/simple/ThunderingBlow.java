@@ -19,10 +19,10 @@ public class ThunderingBlow extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (Math.random() < procChance) {
             victim.getWorld().strikeLightningEffect(victim.getLocation());
-            victim.setHealth(victim.getHealth() - enchantedItemBuilder.getEnchantmentLevel(this));
+            victim.setHealth(victim.getHealth() - level);
         }
     }
 }

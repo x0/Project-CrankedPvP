@@ -23,8 +23,8 @@ public class Blessed extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
-        if (Math.random() < (this.procChance * enchantedItemBuilder.getEnchantmentLevel(this))) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
+        if (Math.random() < (this.procChance * level)) {
             super.sendMessage(attacker, this.message);
             attacker.playSound(attacker.getLocation(), Sound.SPLASH, 1.2f, 2.0f);
             PotionEffectUtils.bless(attacker);

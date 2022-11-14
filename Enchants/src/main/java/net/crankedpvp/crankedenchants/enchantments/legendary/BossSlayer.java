@@ -22,8 +22,8 @@ public class BossSlayer extends WeaponDamageEventEnchant {
 
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if(victim instanceof Player) return;
-        CrankedUtils.getInstance().getDamageHandler().increaseDamage(percent * enchantedItemBuilder.getEnchantmentLevel(this), event, "Boss Slayer");
+        CrankedUtils.getInstance().getDamageHandler().increaseDamage(percent * level, event, "Boss Slayer");
     }
 }

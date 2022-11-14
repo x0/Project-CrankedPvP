@@ -16,7 +16,7 @@ public class Headless extends WeaponDeathEventEnchant {
     }
 
     @Override
-    public void runEntityDeathEvent(EntityDeathEvent event, Player killer, LivingEntity victim, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDeathEvent(EntityDeathEvent event, Player killer, LivingEntity victim, int level) {
         if (!(victim instanceof Player)) return;
         killer.getInventory().addItem(SkullUtils.getSkullFromPlayer(((Player) victim)));
     }

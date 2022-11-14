@@ -39,13 +39,13 @@ public class Dominate extends WeaponDamageEventEnchant implements Reloadable {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (super.isOnCooldown(attacker)) return;
         if (Math.random() < this.procChance) {
             if (!(victim instanceof Player)) return;
             Player victimPlayer = ((Player) victim);
             DominateCache dominateCache = CacheUtils.getDominateCache(victimPlayer);
-            dominateCache.procDominate(enchantedItemBuilder.getEnchantmentLevel(this));
+            dominateCache.procDominate(level);
             super.sendMessage(victim, this.message, str -> str
                             .replace("{dmg-reduction}", String.valueOf(dominateCache.getDamageReduction()))
                             .replace("{time}", String.valueOf(dominateCache.getDuration()))

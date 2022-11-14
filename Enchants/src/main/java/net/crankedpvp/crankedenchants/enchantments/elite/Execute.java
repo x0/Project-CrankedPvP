@@ -39,10 +39,10 @@ public class Execute extends WeaponDamageEventEnchant implements Reloadable {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (!(victim instanceof Player)) return;
         if (victim.getHealth() > requiredHealthForActivation) return;
-        if (Math.random() < procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
+        if (Math.random() < procChance * level) {
             Player victimPlayer = (Player) victim;
             super.getDamageHandler().increaseDamage(damageBuff, event, this.getName());
             victimPlayer.getWorld().playEffect(victimPlayer.getEyeLocation(), Effect.STEP_SOUND, Material.REDSTONE_WIRE);

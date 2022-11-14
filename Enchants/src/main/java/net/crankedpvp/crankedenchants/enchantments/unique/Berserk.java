@@ -21,13 +21,13 @@ public class Berserk extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (!(victim instanceof Player)) return;
-        if (Math.random() < procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
+        if (Math.random() < procChance * level) {
             if (!attacker.hasPotionEffect(PotionEffectType.INCREASE_DAMAGE))
-                PotionEffectUtils.addPotionEffect(attacker, PotionEffectType.INCREASE_DAMAGE, 1, "berserk", enchantedItemBuilder.getEnchantmentLevel(this) * 20);
+                PotionEffectUtils.addPotionEffect(attacker, PotionEffectType.INCREASE_DAMAGE, 1, "berserk", level * 20);
 
-            //attacker.addPotionEffect(new PotionEffect(PotionEffectType.INCREASE_DAMAGE, enchantedItemBuilder.getEnchantmentLevel(this) * 20, 1));
+            //attacker.addPotionEffect(new PotionEffect(PotionEffectType.INCREASE_DAMAGE, level * 20, 1));
         }
     }
 }

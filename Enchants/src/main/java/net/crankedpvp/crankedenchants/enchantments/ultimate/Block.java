@@ -24,15 +24,15 @@ public class Block extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (!(victim instanceof Player)) return;
         if (super.isOnCooldown(attacker)) return;
 
-        if (Math.random() < this.procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
+        if (Math.random() < this.procChance * level) {
             Player victimPlayer = ((Player) victim);
             super.getDamageHandler().reduceDamage(this.damageDecrease, event, this.getName());
             super.registerCooldown(attacker, this.cooldown);
-            if (Math.random() < this.procChance * enchantedItemBuilder.getEnchantmentLevel(this) && victimPlayer.isBlocking()) {
+            if (Math.random() < this.procChance * level && victimPlayer.isBlocking()) {
                 victimPlayer.playSound(victimPlayer.getLocation(), Sound.ITEM_BREAK, 0.7f, 0.2f);
             }
         }

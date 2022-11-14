@@ -25,13 +25,13 @@ public class Lifesteal extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (!(victim instanceof Player)) return;
         if (super.isOnCooldown(attacker)) return;
         if (CrankedMasksAPI.hasMaskEquipped((Player) victim, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("vampire"))) {
             return;
         }
-        if (Math.random() < this.procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
+        if (Math.random() < this.procChance * level) {
             super.getDamageHandler().healEntity(attacker, this.healAmount, this.getName());
             super.registerCooldown(attacker, this.cooldown);
         }

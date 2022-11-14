@@ -24,12 +24,12 @@ public class Vampire extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (super.isOnCooldown(attacker)) return;
 
-        if (Math.random() < procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
+        if (Math.random() < procChance * level) {
             Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {
-                super.getDamageHandler().healEntity(attacker, enchantedItemBuilder.getEnchantmentLevel(this), this.getName());
+                super.getDamageHandler().healEntity(attacker, level, this.getName());
             }, 30L);
             attacker.playSound(attacker.getLocation(), Sound.FIREWORK_LAUNCH, 0.75f, 2.0f);
             super.registerCooldown(attacker, cooldown);

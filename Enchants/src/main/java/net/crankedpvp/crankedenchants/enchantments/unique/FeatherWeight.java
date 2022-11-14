@@ -18,11 +18,10 @@ public class FeatherWeight extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (attacker.hasPotionEffect(PotionEffectType.FAST_DIGGING)) return;
 
-        if (Math.random() <= enchantedItemBuilder.getEnchantmentLevel(this) * 0.2) {
-            int level = enchantedItemBuilder.getEnchantmentLevel(this);
+        if (Math.random() <= level * 0.2) {
             PotionEffectUtils.addPotionEffect(attacker, PotionEffectType.FAST_DIGGING, level - 1, "featherweight", level* 20);
             //attacker.addPotionEffect(new PotionEffect(PotionEffectType.FAST_DIGGING, level* 20, level - 1), true);
         }

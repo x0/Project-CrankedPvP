@@ -40,7 +40,7 @@ public class Rage extends WeaponDamageEventEnchant implements Reloadable {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (!(victim instanceof Player)) return;
 
         Player victimPlayer = (Player) victim;
@@ -54,7 +54,7 @@ public class Rage extends WeaponDamageEventEnchant implements Reloadable {
         }
 
         super.getDamageHandler().increaseDamage(this.damageExpression
-                .setVariable("level", enchantedItemBuilder.getEnchantmentLevel(this))
+                .setVariable("level", level)
                 .setVariable("rageStack", rageStacksCache.getRageStack())
                 .evaluate(), event, this.getName());
 

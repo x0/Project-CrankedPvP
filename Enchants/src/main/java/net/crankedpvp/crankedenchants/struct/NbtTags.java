@@ -4,6 +4,7 @@ public class NbtTags {
 
     public static final String DATA_STRING = "cosmicData";
     public static final String ENCHANTMENT_CACHE_ID = "enchantments";
+    public static final String WEAPON_ENCHANTMENT_CACHE_ID = "weaponEnchantments";
     public static final String WEAK_SHOT_CACHE_ID = "weak_shot";
     public static final String BLACK_SCROLL_DATA_STRING = "blackScroll";
     public static final String ENCHANT_BOOK_DATA_STRING = "enchantBook";

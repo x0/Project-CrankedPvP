@@ -19,11 +19,11 @@ public class Insanity extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (!(victim instanceof Player)) return;
         Player playerVictim = (Player) victim;
         if (playerVictim.getItemInHand() == null) return;
         if (!GearType.SWORD.getItems().contains(playerVictim.getItemInHand().getType())) return;
-        super.getDamageHandler().increaseDamage(damageBuff * enchantedItemBuilder.getEnchantmentLevel(this), event, this.getName());
+        super.getDamageHandler().increaseDamage(damageBuff * level, event, this.getName());
     }
 }

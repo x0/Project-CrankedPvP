@@ -22,9 +22,9 @@ public class Insomnia extends WeaponDamageEventEnchant implements SlownessEnchan
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if(!(victim instanceof Player))return;
-        if (Math.random() < procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
+        if (Math.random() < procChance * level) {
             Player victim2 = (Player) victim;
             PotionEffectUtils.addPotionEffect(victim2, PotionEffectType.SLOW, 0, "insomnia_slow", 80);
             PotionEffectUtils.addPotionEffect(victim2, PotionEffectType.SLOW, 0, "insomnia_slowdigging", 80);

@@ -4,6 +4,7 @@ import net.crankedpvp.crankedenchants.events.EnchantProcEvent;
 import net.crankedpvp.crankedenchants.events.EnchantProcOnEquipEvent;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantmentCache;
+import net.crankedpvp.crankedenchants.struct.cache.WeaponEnchantCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
@@ -190,9 +191,11 @@ public class CrankedEnchantsAPI {
     private static EnchantmentCache getEnchantCache(Player player) {
         EnchantmentCache enchantmentCache = (EnchantmentCache) CacheManager.getInstance().getCachedPlayer(player).getCache(NbtTags.ENCHANTMENT_CACHE_ID);
 
-        if (enchantmentCache == null) CacheManager.getInstance().getCachedPlayer(player).registerCache(new EnchantmentCache());
+        if (enchantmentCache == null) {
+            enchantmentCache = (EnchantmentCache) CacheManager.getInstance().getCachedPlayer(player).registerCache(new EnchantmentCache());
+        }
 
-        return(EnchantmentCache) CacheManager.getInstance().getCachedPlayer(player).getCache(NbtTags.ENCHANTMENT_CACHE_ID);
+        return enchantmentCache;
     }
 
     public static void clearEnchantsFromCache(Player player) {
@@ -244,5 +247,60 @@ public class CrankedEnchantsAPI {
             }
             addEnchantmentToPlayer(player, enchant, level);
         });
+    }
+
+    public static WeaponEnchantCache getWeaponEnchantCache(Player player) {
+        WeaponEnchantCache enchantmentCache = (WeaponEnchantCache) CacheManager.getInstance().getCachedPlayer(player).getCache(NbtTags.WEAPON_ENCHANTMENT_CACHE_ID);
+
+        if (enchantmentCache == null) {
+            enchantmentCache = (WeaponEnchantCache) CacheManager.getInstance().getCachedPlayer(player).registerCache(new WeaponEnchantCache());
+        }
+
+        return enchantmentCache;
+    }
+
+    public static Set<Enchantment> getWeaponEnchantments(Player player) {
+        WeaponEnchantCache enchantmentCache = getWeaponEnchantCache(player);
+        return enchantmentCache.getEnchants();
+    }
+
+    public static void addWeaponEnchantmentToPlayer(Player player, Enchantment enchantment, int level) {
+        WeaponEnchantCache enchantmentCache = getWeaponEnchantCache(player);
+        enchantmentCache.addEnchantment(enchantment, level);
+    }
+
+    public static void removeEnchantmentFromPlayer(Player player, Enchantment enchantment) {
+        WeaponEnchantCache enchantmentCache = getWeaponEnchantCache(player);
+        enchantmentCache.removeEnchantment(enchantment);
+    }
+
+    public static boolean hasWeaponEnchantment(Player player, Enchantment enchantment) {
+        WeaponEnchantCache enchantmentCache = getWeaponEnchantCache(player);
+        return enchantmentCache.hasEnchantment(enchantment);
+    }
+
+    public static boolean hasWeaponEnchantment(Player player, String enchantmentID) {
+        WeaponEnchantCache enchantmentCache = getWeaponEnchantCache(player);
+        return enchantmentCache.hasEnchantment(enchantmentID);
+    }
+
+    public static Integer getWeaponEnchantmentLevel(Player player, Enchantment enchantment) {
+        WeaponEnchantCache enchantmentCache = getWeaponEnchantCache(player);
+        return enchantmentCache.getEnchantLevel(enchantment);
+    }
+
+    public static int getWeaponSlot(Player player) {
+        return getWeaponEnchantCache(player).getSwordSlot();
+    }
+
+    public static Integer getWeaponEnchantmentLevel(Player player, String enchantmentID) {
+        WeaponEnchantCache enchantmentCache = getWeaponEnchantCache(player);
+        return enchantmentCache.getEnchantLevel(enchantmentID);
+    }
+
+    public static void cacheWeaponEnchants(Player player, EnchantedItemBuilder enchantedItemBuilder) {
+        WeaponEnchantCache enchantmentCache = getWeaponEnchantCache(player);
+        enchantedItemBuilder.getEnchantments().forEach(enchantmentCache::addEnchantment);
+        enchantmentCache.setSwordSlot(player.getInventory().getHeldItemSlot());
     }
 }

@@ -56,9 +56,8 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (!(victim instanceof Player)) return;
-        int level = enchantedItemBuilder.getEnchantmentLevel(this);
         FPlayer fPlayer = FPlayers.getInstance().getByPlayer(attacker);
         List<Entity> nearbyPlayers = victim.getNearbyEntities(level, level, level);
         nearbyPlayers.add(victim);

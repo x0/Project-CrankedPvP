@@ -34,10 +34,9 @@ public class Bleed extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (!(victim instanceof Player)) return;
-        int level = enchantedItemBuilder.getEnchantmentLevel(this);
-        int deepWoundsLevel = enchantedItemBuilder.getEnchantmentLevel("deepwounds");
+        int deepWoundsLevel = CrankedEnchantsAPI.hasEnchantment(attacker, "deepwounds") ? CrankedEnchantsAPI.getEnchantmentLevel(attacker, "deepwounds") : 0;
         if (Math.random() < (this.procChance * (level + deepWoundsLevel))) {
             Player victimPlayer = (Player) victim;
             BleedStacksCache victimBleedStack = CacheUtils.getBleedStackCache(victimPlayer);
