@@ -15,7 +15,11 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Map;
+import java.util.UUID;
+
 public abstract class WeaponDamageEventEnchant extends Enchantment {
+
 
     public WeaponDamageEventEnchant(String name, EnchantTier tier, int max, GearType type, String... description) {
         super(name, tier, false, max, type, description);
@@ -33,6 +37,10 @@ public abstract class WeaponDamageEventEnchant extends Enchantment {
         if (!ItemUtils.isWeapon(itemStack)) return;
 
         LivingEntity victim = (LivingEntity) event.getEntity();
+
+        if (!(victim instanceof Player)) {
+            //check in cache
+        }
 
         if (!PVPUtils.canPVP(attacker, victim)) return;
 

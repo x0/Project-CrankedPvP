@@ -166,6 +166,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new GiveAwayCommand());
         this.commandManager.register(new BroadcastCommand());
         this.commandManager.register(new ListCommand());
+        this.commandManager.register(new DiscordCommand());
 
 
     }
