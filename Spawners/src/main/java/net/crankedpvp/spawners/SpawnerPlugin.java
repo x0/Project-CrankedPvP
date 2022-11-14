@@ -87,6 +87,7 @@ public class SpawnerPlugin extends JavaPlugin {
                 new EntityStackerListener(this),
                 new MobSpawnerListener(this),
                 new FtopCommandListener(this),
+                new GrindingGuiClose(),
                 new SpawnerSpawnListener(this)
         );
     }
