@@ -1,15 +1,27 @@
 package net.crankedpvp.staritems.staritems;
 
+import com.massivecraft.factions.util.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import net.crankedpvp.crankedutils.utils.TitleUtils;
+import net.crankedpvp.staritems.cooldowns.ShackleAbilityCooldown;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
 import java.util.List;
 
 public class DeterioratedGolem extends StarItem {
+
+    private final static double ABILITY_CHANCE = 0.05;
+    private final static int ABILITY_DURATION = 3;
+    private final static int ABILITY_COOLDOWN = 90;
+
     @Override
     public String getName() {
         return "Deteriorated Golem";
@@ -43,15 +55,27 @@ public class DeterioratedGolem extends StarItem {
     @Override
     public List<String> getAbilities() {
         return Arrays.asList(
-                "-15% Incoming damage from enemy players",
-                "Negative potion effects have a chance to heal you"
+                "-10% Incoming damage from enemy players",
+                "Negative potion effects have a chance to heal you",
+                "Shackle Ability"
         );
     }
 
     @Override
     public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
         if(attacker instanceof Player) {
-            super.getDamageHandler().reduceDamage(15, event, this.getName());
+            super.getDamageHandler().reduceDamage(10, event, this.getName());
+
+            if(Math.random() > ABILITY_CHANCE) return;
+            if (CooldownUtils.isCooldownActive(victim, "shackleAbility")) return;
+            CooldownUtils.registerCooldown(victim, new ShackleAbilityCooldown("shackleAbility", ABILITY_COOLDOWN));
+            Player att = (Player) attacker;
+            att.setWalkSpeed(0.0F);
+            PotionEffectUtils.addPotionEffect(att, PotionEffectType.JUMP, Integer.MAX_VALUE, "shackleAbility", 5);
+            att.playSound(att.getLocation(), Sound.PISTON_RETRACT, 2.0F, 3.0F);
+            TitleUtils.sendTitle(att, CC.translate("&7&lSHACKLED"), CC.translate("&fYou have been shackled in place"), 1, 2, 1);
+            super.getStarItemsPlugin().getServer().getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> att.setWalkSpeed(0.2F), 5 * 20L);
+
         }
     }
 }
