@@ -11,6 +11,7 @@ import net.crankedpvp.staritems.StarItemsPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.inventory.ItemStack;
@@ -29,7 +30,7 @@ public class PlayerDeathListener implements Listener {
 
     private List<ItemStack> negatedItems = new ArrayList<>();
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOWEST)
     public void playerDeathListener(PlayerDeathEvent event) {
         if(event.getEntity() == null) return;
 

@@ -64,7 +64,6 @@ public abstract class Pet implements Listener {
                     .addLore("&7" + TimeUtils.formatSeconds(this.getCooldownInSeconds()))
                     .addLore("")
                     .addLore("&a&lACTIVE")
-
                     .colorize()
                     .build();
             NBTItem wrapper = new NBTItem(skull);

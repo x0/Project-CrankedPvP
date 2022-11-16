@@ -78,14 +78,11 @@ public class KrakenPet extends Pet {
 
         if (!(event.getDamager() instanceof Player)) return;
         Player damager = (Player) event.getDamager();
-        if(event.getEntity() instanceof Player) {
-            Player victim = (Player) event.getEntity();
-            if(CrankedMasksAPI.hasMaskEquipped(victim, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("leviathan"))) {
-                event.setCancelled(true);
-                return;
-            }
-        }
         if(CrankedPets.getInstance().getPassivePetManager().getPassivePets(damager).contains(this)) {
+            if(event.getEntity() instanceof Player) {
+                Player victim = (Player) event.getEntity();
+                if(CrankedMasksAPI.hasMaskEquipped(victim, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("leviathan"))) return;
+            }
             if(damager.getLocation().getBlock().isLiquid()) {
                 super.getDamageHandler().increaseDamage(this.outgoingDamageWhileInWater, event, "KrakenPet");
             }

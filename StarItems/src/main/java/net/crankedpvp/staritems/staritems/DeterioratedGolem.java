@@ -74,7 +74,7 @@ public class DeterioratedGolem extends StarItem {
             PotionEffectUtils.addPotionEffect(att, PotionEffectType.JUMP, Integer.MAX_VALUE, "shackleAbility", 5);
             att.playSound(att.getLocation(), Sound.PISTON_RETRACT, 2.0F, 3.0F);
             TitleUtils.sendTitle(att, CC.translate("&7&lSHACKLED"), CC.translate("&fYou have been shackled in place"), 1, 2, 1);
-            super.getStarItemsPlugin().getServer().getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> att.setWalkSpeed(0.2F), 5 * 20L);
+            super.getStarItemsPlugin().getServer().getScheduler().runTaskLaterAsynchronously(super.getStarItemsPlugin(), () -> att.setWalkSpeed(0.2F), 5 * 20L);
 
         }
     }

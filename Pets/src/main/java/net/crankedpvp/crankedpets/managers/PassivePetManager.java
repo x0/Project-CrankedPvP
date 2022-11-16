@@ -1,13 +1,12 @@
 package net.crankedpvp.crankedpets.managers;
 
-import lombok.Getter;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.struct.Pet;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class PassivePetManager {
 
