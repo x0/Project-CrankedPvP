@@ -9,14 +9,17 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnch
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Silenceable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
-import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
+import net.crankedpvp.staritems.StarItemsAPI;
+import net.crankedpvp.staritems.StarItemsPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+
+import java.util.Objects;
 
 public class Silence extends WeaponDamageEventEnchant {
 
@@ -48,6 +51,10 @@ public class Silence extends WeaponDamageEventEnchant {
 
             if (CrankedEnchantsAPI.hasEnchantment(attacker, "solitude")) {
                 silenceTime += CrankedEnchantsAPI.getEnchantmentLevel(attacker, "solitude");
+            }
+
+            if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("modernblindfold"))) {
+                silenceTime += 2;
             }
 
             Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> silenceCache.setSilenced(false), silenceTime * 20L);

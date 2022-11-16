@@ -3,9 +3,7 @@ package net.crankedpvp.staritems.staritems;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
@@ -45,23 +43,20 @@ public class ModernBlindfold extends StarItem {
     public List<String> getAbilities() {
         return Arrays.asList(
                 "Immune to blindness",
-                "Increased outgoing silence time",
+                "+2 seconds increased silence duration",
                 "10% Chance to negate enemy holy white scrolls",
                 "Permanent Speed IV effect",
                 "10% Chance to block solar ability"
         );
     }
 
-    @Override
-    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
-        if(victim instanceof Player) {
-        }
-    }
 
+    @Override
     public void onEquip(Player player) {
         PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, 4, "ModernBlindfold");
     }
 
+    @Override
     public void onUnequip(Player player) {
         PotionEffectUtils.removePotionEffect(player, "ModernBlindfold");
     }

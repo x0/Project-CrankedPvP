@@ -54,16 +54,22 @@ public class PlayerDeathListener implements Listener {
                     tryAddNegatedItem(attacker, itemStack, "&d&l[&5&lGalactic Visor&d&l]");
                 }
             }
-            if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("gloopgetaway"))) {
+            else if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("gloopgetaway"))) {
                 for(ItemStack itemStack : finalHoliedItems) {
                     if(Math.random() > 0.1) continue; //10% chance to negate
                     tryAddNegatedItem(attacker, itemStack, "&2&l[&a&lGloop Getaway&2&l]");
                 }
             }
-            if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("rustyblindfold"))) {
+            else if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("rustyblindfold"))) {
                 for(ItemStack itemStack : finalHoliedItems) {
                     if(Math.random() > 0.15) continue; //15% chance to negate
                     tryAddNegatedItem(attacker, itemStack, "&e&l[&6&lRusty Blindfold&e&l]");
+                }
+            }
+            else if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("modernblindfold"))) {
+                for(ItemStack itemStack : finalHoliedItems) {
+                    if(Math.random() > 0.10) continue; //10% chance to negate
+                    tryAddNegatedItem(attacker, itemStack, "&e&l[&6&lModern Blindfold&e&l]");
                 }
             }
         }

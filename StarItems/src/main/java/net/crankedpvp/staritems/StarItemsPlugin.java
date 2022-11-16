@@ -7,6 +7,7 @@ import net.crankedpvp.staritems.commands.StarItemsAdminCommand;
 import net.crankedpvp.staritems.commands.StarItemsCommand;
 import net.crankedpvp.staritems.listeners.ApplyStarItemListener;
 import net.crankedpvp.staritems.listeners.PlayerListener;
+import net.crankedpvp.staritems.listeners.PotionAddListener;
 import net.crankedpvp.staritems.struct.StarItem;
 import net.crankedpvp.staritems.struct.StarItemManager;
 import org.bukkit.plugin.PluginManager;
@@ -48,6 +49,7 @@ public class StarItemsPlugin extends JavaPlugin {
         PluginManager pluginManager = this.getServer().getPluginManager();
         pluginManager.registerEvents(new PlayerListener(this), this);
         pluginManager.registerEvents(new ApplyStarItemListener(this), this);
+        pluginManager.registerEvents(new PotionAddListener(), this);
     }
 
 
