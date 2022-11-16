@@ -31,7 +31,7 @@ public class MonthlyCrateCommand extends CommandBase {
     }
 
     @Default
-    @Permission("monthlycrates.*")
+    @Permission("cranked.admin")
     public void defaultCommand(CommandSender commandSender) {
         Player player = (Player)commandSender;
         AdminInventory adminInventory = new AdminInventory(player);
@@ -39,7 +39,7 @@ public class MonthlyCrateCommand extends CommandBase {
     }
 
     @SubCommand("list")
-    @Permission("monthlycrates.*")
+    @Permission("cranked.admin")
     public void listCommand(CommandSender commandSender) {
         Player player = (Player)commandSender;
         commandSender.sendMessage("");
@@ -49,7 +49,7 @@ public class MonthlyCrateCommand extends CommandBase {
     }
 
     @SubCommand("reload")
-    @Permission("monthlycrates.*")
+    @Permission("cranked.admin")
     public void reloadCommand(CommandSender commandSender, @Optional @Completion("#monthlycrates") String monthlycrate) {
         Player sender = (Player) commandSender;
         sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
@@ -66,7 +66,7 @@ public class MonthlyCrateCommand extends CommandBase {
     }
 
     @SubCommand("create")
-    @Permission("monthlycrates.*")
+    @Permission("cranked.admin")
     public void createCommand(CommandSender commandSender, String name) {
         Player sender = (Player)commandSender;
         if (this.monthlyCrateManager.isMonthlyCrate(name)) {
@@ -82,7 +82,7 @@ public class MonthlyCrateCommand extends CommandBase {
     }
 
     @SubCommand("delete")
-    @Permission("monthlycrates.*")
+    @Permission("cranked.admin")
     public void deleteCommand(CommandSender commandSender, @Completion("#monthlycrates") String name) {
         Player player = (Player)commandSender;
         if (this.monthlyCrateManager.isMonthlyCrate(name)) {
@@ -98,7 +98,7 @@ public class MonthlyCrateCommand extends CommandBase {
 
     @SubCommand("addreward")
     @Alias({"additem", "addloot"})
-    @Permission("monhtlycrates.*")
+    @Permission("cranked.admin")
     @WrongUsage("/monthlycrate additem [monthlycrate] [chance] [loot-type]")
     public void addItemCommand(CommandSender commandSender, @Completion("#monthlycrates") final String name, final Integer chance, @Completion("#enum") final LootType lootType) throws IOException {
 
@@ -126,7 +126,7 @@ public class MonthlyCrateCommand extends CommandBase {
     @SneakyThrows
     @SubCommand("removereward")
     @Alias({"removeitem", "removeloot"})
-    @Permission("monhtlycrates.*")
+    @Permission("cranked.admin")
     @WrongUsage("/monthlycrate removeitem [monthlycrate]")
     public void removeItemCommand(CommandSender commandSender, @Completion("#monthlycrates") String name) {
         Player player = (Player)commandSender;
@@ -155,7 +155,7 @@ public class MonthlyCrateCommand extends CommandBase {
 
 
     @SubCommand("give")
-    @Permission("monthlycrates.*")
+    @Permission("cranked.admin")
     public void giveCommand(CommandSender commandSender, @Completion("#players") final Player player, @Completion("#monthlycrates") final String name, Integer amount) {
         if (!player.isOnline()) {
             commandSender.sendMessage(Utils.fixColor("&cThat player is not online"));
@@ -177,7 +177,7 @@ public class MonthlyCrateCommand extends CommandBase {
     }
 
     @SubCommand("disable")
-    @Permission("monthlycrates.*")
+    @Permission("cranked.admin")
     public void disableCommand(CommandSender commandSender, @Completion("#monthlycrates") String name) {
         if (!this.monthlyCrateManager.isMonthlyCrate(name))
             return;
@@ -191,7 +191,7 @@ public class MonthlyCrateCommand extends CommandBase {
     }
 
     @SubCommand("enable")
-    @Permission("monthlycrates.*")
+    @Permission("cranked.admin")
     public void enableCommand(CommandSender commandSender, String name) {
         if (this.monthlyCrateManager.isMonthlyCrate(name))
             return;
@@ -205,7 +205,7 @@ public class MonthlyCrateCommand extends CommandBase {
     }
 
     @SubCommand("help")
-    @Permission("monthlycrates.*")
+    @Permission("cranked.admin")
     public void helpMessage(CommandSender commandSender) {
         commandSender.sendMessage(Utils.fixColor("&a-------[ &2MonthlyCrates &a]-------"));
         commandSender.sendMessage(Utils.fixColor("&a[] &8- &7Optional argument"));

@@ -40,7 +40,7 @@ public class AdminInventory {
         for (MonthlyCrate monthlyCrate : this.monthlyCrateMap.values()) {
             ItemStack item = monthlyCrate.createMonthlyCrate(1, player);
             this.adminInventory.addItem(new GuiItem(item, event -> {
-                if(player.hasPermission("monthlycrate.*")) player.getInventory().addItem(item);
+                if(player.hasPermission("cranked.admin")) player.getInventory().addItem(item);
             }));
         }
     }
