@@ -101,7 +101,7 @@ public class Discharge extends StarItem implements Listener {
         CooldownUtils.registerCooldown(victim, new HotPotatoCooldown("hotPotatoAbility", 90));
         PotionEffectUtils.addPotionEffect(victim, PotionEffectType.SPEED, 5, "hotPotatoAbility", 5);
         this.hotPotatoPlayers.add(victim);
-        super.getStarItemsPlugin().getServer().getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> this.hotPotatoPlayers.remove(victim), 5 * 20L);
+        Bukkit.getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> this.hotPotatoPlayers.remove(victim), 5 * 20L);
         victim.sendMessage(CC.translate("&c&lDischarge &8➥ &eYour have became a &cHot Potato&e, strike while it lasts."));
     }
 

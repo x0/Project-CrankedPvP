@@ -6,6 +6,7 @@ import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.TitleUtils;
 import net.crankedpvp.staritems.cooldowns.ShackleAbilityCooldown;
 import net.crankedpvp.staritems.struct.StarItem;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Entity;
@@ -72,11 +73,10 @@ public class DeterioratedGolem extends StarItem {
 
             Player att = (Player) attacker;
             att.setWalkSpeed(0.0F);
-            PotionEffectUtils.addPotionEffect(att, PotionEffectType.JUMP, Integer.MAX_VALUE, "shackleAbility", 5);
+            PotionEffectUtils.addPotionEffect(att, PotionEffectType.JUMP, 129, "shackleAbility", 5);
             att.playSound(att.getLocation(), Sound.PISTON_RETRACT, 2.0F, 3.0F);
-            TitleUtils.sendTitle(att, CC.translate("&7&lSHACKLED"), CC.translate("&fYou have been shackled in place"), 1, 2, 1);
-            super.getStarItemsPlugin().getServer().getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> att.setWalkSpeed(0.2F), ABILITY_DURATION * 20L);
-
+            TitleUtils.sendTitle(att, CC.translate("&7&l* SHACKLED *"), CC.translate("&fYou have been shackled in place"), 1, 2, 1);
+            Bukkit.getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> att.setWalkSpeed(0.2F), ABILITY_DURATION * 20L);
         }
     }
 }

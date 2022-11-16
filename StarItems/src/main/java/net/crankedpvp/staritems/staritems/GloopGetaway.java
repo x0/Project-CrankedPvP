@@ -7,6 +7,7 @@ import net.crankedpvp.crankedutils.utils.TitleUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.cooldowns.GloopGetawayCooldown;
 import net.crankedpvp.staritems.struct.StarItem;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -98,7 +99,7 @@ public class GloopGetaway extends StarItem implements Listener {
             event.setCancelled(true);
             if(Math.random() < 0.01) {
                 this.gloopGetawayAbility.add(player);
-                super.getStarItemsPlugin().getServer().getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> this.gloopGetawayAbility.remove(player), 5 * 20L);
+                Bukkit.getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> this.gloopGetawayAbility.remove(player), 5 * 20L);
             }
         }
     }
