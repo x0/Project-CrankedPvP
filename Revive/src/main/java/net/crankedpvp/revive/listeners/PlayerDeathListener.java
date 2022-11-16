@@ -3,7 +3,6 @@ package net.crankedpvp.revive.listeners;
 import net.crankedpvp.revive.CrankedRevivePlugin;
 import net.crankedpvp.revive.data.ReviveLog;
 import net.crankedpvp.revive.managers.ReviveManager;
-import net.crankedpvp.revive.data.ReviveUser;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -22,7 +21,7 @@ public class PlayerDeathListener implements Listener {
         this.reviveManager = CrankedRevivePlugin.getInstance().getReviveManager();
     }
 
-    @EventHandler()
+    @EventHandler(priority = EventPriority.LOW)
     public void onPlayerDeath(PlayerDeathEvent event) {
         if (event.getDrops().isEmpty()) return;
         final List<ItemStack> items =  event.getDrops();

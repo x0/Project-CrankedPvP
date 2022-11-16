@@ -1,0 +1,82 @@
+package net.crankedpvp.crankedcore.listeners;
+
+import com.massivecraft.factions.util.CC;
+import net.crankedpvp.crankedcore.CrankedCore;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.Pair;
+import net.crankedpvp.staritems.cooldowns.ShackleAbilityCooldown;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerPickupItemEvent;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.UUID;
+
+public class ProtectLootListener implements Listener {
+
+    private final CrankedCore plugin;
+    public ProtectLootListener(CrankedCore plugin) {
+        this.plugin = plugin;
+    }
+
+    private final HashMap<Item, Pair<UUID, Long>> protectedLoot = new HashMap<>();
+    private final int pickupDelay = 60 * 20;
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPlayerDeath(PlayerDeathEvent event) {
+        if (event.getDrops().size() == 0) return;
+
+        Player victim = event.getEntity();
+        Player killer = victim.getKiller();
+        if (killer == null) return;
+
+        UUID uuid = killer.getUniqueId();
+        List<Item> items = new ArrayList<>();
+        for (ItemStack drop : event.getDrops()) {
+            Item item = victim.getWorld().dropItemNaturally(victim.getLocation(), drop);
+            protectedLoot.put(item, new Pair<>(uuid, System.currentTimeMillis()));
+            items.add(item);
+        }
+
+        event.getDrops().clear();
+        killer.sendMessage(CC.translate("&6&lLoot Protection &8➥ &eThe player &6" + event.getEntity().getName() + "'s &eloot is protected for 60 seconds"));
+        //Language.LOOTPROTECT_STARTED.send(killer, str -> str.replace("%victim%", victim.getName()).replace("%seconds%", String.valueOf(pickupDelay / 20)));
+
+        this.plugin.getServer().getScheduler().runTaskLater(this.plugin, () -> {
+            // Check if items are removed
+            for (Item item : items) {
+                if (item.isDead()) continue;
+                killer.sendMessage(CC.translate(""));
+                break;
+            }
+
+            items.forEach(protectedLoot::remove);
+            killer.sendMessage(CC.translate("&6&lLoot Protection &8➥ &cThe player &4" + event.getEntity().getName() + "'s &cloot is no longer protected"));
+        }, pickupDelay);
+    }
+
+    @EventHandler
+    public void onPickup(PlayerPickupItemEvent event) {
+        if (!protectedLoot.containsKey(event.getItem())) return;
+
+        Pair<UUID, Long> valuePair = protectedLoot.get(event.getItem());
+        if (valuePair.getLeft().equals(event.getPlayer().getUniqueId())) {
+            protectedLoot.remove(event.getItem());
+            return;
+        }
+
+        event.setCancelled(true);
+        if (CooldownUtils.isCooldownActive(event.getPlayer(), "lootprotect-pickup-notify")) return;
+        long timeLeft = pickupDelay - (int) Math.floor((System.currentTimeMillis() - valuePair.getRight()) / 50d);
+        CooldownUtils.registerCooldown(event.getPlayer(), new ShackleAbilityCooldown("lootprotect-pickup-notify", 3));
+        event.getPlayer().sendMessage(CC.translate("&6&lLoot Protection &8➥ &cYou cannot pick this item up for " + timeLeft + "s"));
+    }
+
+}

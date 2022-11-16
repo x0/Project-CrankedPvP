@@ -101,7 +101,7 @@ public class Discharge extends StarItem implements Listener {
         CooldownUtils.registerCooldown(victim, new HotPotatoCooldown("hotPotatoAbility", 90));
         PotionEffectUtils.addPotionEffect(victim, PotionEffectType.SPEED, 5, "hotPotatoAbility", 5);
         this.hotPotatoPlayers.add(victim);
-        super.getStarItemsPlugin().getServer().getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> this.hotPotatoPlayers.remove(victim), 5 * 20L);
+        Bukkit.getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> this.hotPotatoPlayers.remove(victim), 5 * 20L);
         victim.sendMessage(CC.translate("&c&lDischarge &8➥ &eYour have became a &cHot Potato&e, strike while it lasts."));
     }
 
@@ -110,7 +110,7 @@ public class Discharge extends StarItem implements Listener {
         if (CooldownUtils.isCooldownActive(player, "dirtyBombAbility")) return;
         CooldownUtils.registerCooldown(player, new DirtyBombCooldown("dirtyBombAbility", 120));
         for(int i = 0; i < ThreadLocalRandom.current().nextInt(3, 6); i++) {
-            this.spawnExplosion(player, this.getNearbyLocation(player.getLocation(), 10, 8), 6);
+            this.spawnExplosion(player, this.getNearbyLocation(player.getLocation(), 10, 8), 5*20);
             //super.getStarItemsPlugin().getServer().getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> this.spawnExplosion(player, this.getNearbyLocation(player.getLocation(), 10, 8), 6), 25L);
         }
     }

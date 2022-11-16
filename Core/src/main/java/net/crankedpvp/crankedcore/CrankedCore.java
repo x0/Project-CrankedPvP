@@ -78,7 +78,7 @@ public class CrankedCore extends JavaPlugin {
         this.crankedUserManager.loadAll();
         this.autoBroadcastTask = new AutoBroadcastTask(this);
         this.autoBroadcastTask.setupMessages();
-        this.autoBroadcastTask.runTaskTimerAsynchronously(this, 20, 90*20);
+        this.autoBroadcastTask.runTaskTimerAsynchronously(this, 2, 90*20);
         this.protocolFix();
 
         this.helmetSkinManager = new HelmetSkinManager();
@@ -94,41 +94,41 @@ public class CrankedCore extends JavaPlugin {
     }
 
     private void registerListeners() {
-        PluginUtils.registerListeners(this
-                , new ChatListener(this)
-                , new AntiBoatListener()
-                , new AntiMinecartListener()
-                , new AntiBookEnchantListener()
-                , new AlwaysSunnyListener()
-                , new AntiBedListener()
-                , new AntiBlockGlitchListener()
-                , new AntiDroppedItemRemoveListener()
-                , new AntiDrownListener()
-                , new AntiFallDamageListener()
-                , new AntiHopperListener()
-                , new AntiMinecartListener()
-                , new AntiSlimeSplitListener()
-                , new NoHungerListener()
-                , new AutoFlyListener()
-                , new ExpBottleListener()
-                , new MoneyNoteListener()
-                , new EnderpearlStackListener()
-                , new MOTDListener()
-                , new WarzoneClaimListener()
-                , new KillTitleMessageListener()
-                , new BlockCommandListener()
-                , new ServerStatsListener()
-                , new GoldenAppleSicknessListener()
-                , new FirstJoinListener(this)
-                , new WarpAliasListener()
-                , new CrystalListener()
-                , new EnderpearlFixesListener()
-                , new AntiDoorHitListener()
-                , new SandWandItem(this)
-                , new IceWandItem()
-                , new MagicalLavaBucketItem(this)
-                , new MagicalWaterBucketItem()
-
+        PluginUtils.registerListeners(this,
+                new ChatListener(this),
+                new AntiBoatListener(),
+                new AntiMinecartListener(),
+                new AntiBookEnchantListener(),
+                new AlwaysSunnyListener(),
+                new AntiBedListener(),
+                new AntiBlockGlitchListener(),
+                new AntiDroppedItemRemoveListener(),
+                new AntiDrownListener(),
+                new AntiFallDamageListener(),
+                new AntiHopperListener(),
+                new AntiMinecartListener(),
+                new AntiSlimeSplitListener(),
+                new NoHungerListener(),
+                new AutoFlyListener(),
+                new ExpBottleListener(),
+                new MoneyNoteListener(),
+                new EnderpearlStackListener(),
+                new MOTDListener(),
+                new WarzoneClaimListener(),
+                new KillTitleMessageListener(),
+                new BlockCommandListener(),
+                new ServerStatsListener(),
+                new GoldenAppleSicknessListener(),
+                new FirstJoinListener(this),
+                new WarpAliasListener(),
+                new CrystalListener(),
+                new EnderpearlFixesListener(),
+                new AntiDoorHitListener(),
+                new SandWandItem(this),
+                new IceWandItem(),
+                new MagicalLavaBucketItem(this),
+                new MagicalWaterBucketItem(),
+                new ProtectLootListener(this)
         );
 
     }

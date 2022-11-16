@@ -32,7 +32,8 @@ public class StarItemManager {
                 new GloopGetaway(),
                 new Discharge(),
                 new RustyBlindfold(),
-                new DeterioratedGolem()
+                new DeterioratedGolem(),
+                new ModernBlindfold()
         );
     }
 

@@ -12,7 +12,6 @@ import java.util.List;
 public class PassivePetTask extends BukkitRunnable {
     private final PassivePetManager passivePetManager = CrankedPets.instance.getPassivePetManager();
 
-
     @Override
     public void run() {
         for (Player player : Bukkit.getOnlinePlayers()) {

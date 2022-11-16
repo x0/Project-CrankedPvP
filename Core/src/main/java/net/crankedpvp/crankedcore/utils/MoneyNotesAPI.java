@@ -16,7 +16,7 @@ public class MoneyNotesAPI {
                 .colorize()
                 .build();
         NBTItem item = new NBTItem(expBottle);
-        NBTCompound compound = item.getOrCreateCompound("MONEY_NOTE");
+        NBTCompound compound = item.addCompound("MONEY_NOTE");
         compound.setInteger("moneyAmount", moneyAmount);
         return item.getItem();
     }

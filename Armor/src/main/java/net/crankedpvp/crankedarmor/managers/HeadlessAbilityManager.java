@@ -3,8 +3,7 @@ package net.crankedpvp.crankedarmor.managers;
 import com.massivecraft.factions.util.CC;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.HeadlessAbilityCooldown;
-import net.crankedpvp.crankedutils.enums.ArmorType;
-import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
+import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
@@ -13,9 +12,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -50,7 +49,18 @@ public class HeadlessAbilityManager implements Listener {
             attacked.getInventory().setHelmet(headless.get(attacked.getUniqueId()));
             attacked.sendMessage(CC.translate("&6&l** HEADLESS ABILITY &7Expired &6&l**"));
             headless.remove(attacked.getUniqueId());
-        }, 6 * 20L);
+        }, 5 * 20L);
+    }
+
+    @EventHandler
+    public void onDamageWhileHeadlessed(EntityDamageByEntityEvent event) {
+        if(event.getEntity() != null && !(event.getEntity() instanceof Player)) return;
+        if(event.getDamager()!= null && !(event.getDamager() instanceof Player)) return;
+
+        Player victim = ((Player) event.getEntity());
+        if(this.headless.containsKey(victim.getUniqueId())) {
+            CrankedUtils.instance.getDamageHandler().reduceDamage(20, event, "HeadlessAbilityNerf");
+        }
     }
 
     @EventHandler

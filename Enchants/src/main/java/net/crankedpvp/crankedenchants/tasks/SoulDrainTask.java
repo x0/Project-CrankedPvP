@@ -39,23 +39,26 @@ public class SoulDrainTask extends BukkitRunnable {
 
             if (!CrankedEnchantsAPI.isSoulGem(itemStack)) {
                 this.soulManager.disableSoulMode(player);
-                return;
+                continue;
             }
 
-            if (player.getItemInHand() == null) return;
-            if (!ItemUtils.isWeapon(player.getItemInHand())) return;
+            if (player.getItemInHand() == null) continue;
+            if (!ItemUtils.isWeapon(player.getItemInHand())) continue;
 
             EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(player.getItemInHand());
             int soulCost = 0;
 
             for (Enchantment enchantment : enchantedItemBuilder.getEnchantments().keySet()) {
                 if (enchantment instanceof DrainSoulEnchant) {
-                    SoulEnchant soulEnchant = ((DrainSoulEnchant) enchantment);
+                    DrainSoulEnchant soulEnchant = ((DrainSoulEnchant) enchantment);
+                    soulCost += soulEnchant.getSoulCost();
+                } else if (enchantment instanceof SoulEnchant) {
+                    SoulEnchant soulEnchant = ((SoulEnchant) enchantment);
                     soulCost += soulEnchant.getSoulCost();
                 }
             }
 
-            if (soulCost == 0) return;
+            if (soulCost == 0) continue;
 
             soulModeCache.getSoulGemBuilder().removeSouls(soulCost);
             player.playSound(player.getLocation(), Sound.EAT, 0.4F, 0.2F);

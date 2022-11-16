@@ -23,6 +23,10 @@ public class CommandSplitSpawners extends CommandBase {
     public void onCommand(CommandSender sender, Integer amount) {
         Player player = (Player) sender;
         ItemStack item = player.getItemInHand();
+        if(amount <= 0) {
+            player.sendMessage(CC.RedB + "(!) " + CC.Red + "You cannot split 0 or less spawners");
+            return;
+        }
         int count = ItemSpawner.getSpawnerAmount(item);
         EntityType type = ItemSpawner.getEntityTypeFromItem(item);
         if(type == null || count <= -1) {

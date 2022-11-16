@@ -41,7 +41,7 @@ EXP_BOTTLE_HELP:
 EXP_BOTTLE_NOT_ENOUGH: "&a&lCore &8➥ &7You do not have have enough exp to bottle this amount."
 
 NOTE_WITHDRAW: "&c&l- &c$%amount%"
-NOTE_DEPOSIT: "&a&l+ &a$%amount%"
+NOTE_DEPOSIT: '&a&l+ $%money% &7(x%amount%)'
 NOTE_HELP:
   - "&e/withdraw <amount/all>"
   - "&7Converts <amount> into a bank note."
