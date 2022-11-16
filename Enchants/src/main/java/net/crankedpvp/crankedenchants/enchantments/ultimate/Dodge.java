@@ -21,6 +21,8 @@ public class Dodge extends ArmorIncomingPVPDamageEventEnchant implements Reloada
     @ConfigValue
     private double procChanceWhenSneaking = 0.002;
     @ConfigValue
+    private long cooldown = 5;
+    @ConfigValue
     private String message = "&e*DODGED*";
 
     private ParticleBuilder particle;
@@ -39,13 +41,16 @@ public class Dodge extends ArmorIncomingPVPDamageEventEnchant implements Reloada
 
     @Override
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
+        if (this.isOnCooldown(victim)) return;
+
         double chance = victim.isSneaking() ? this.procChanceWhenSneaking * enchantInfo.getLevel() : this.procChance * enchantInfo.getLevel();
 
         if (Math.random() < chance) {
-            event.setCancelled(true);
+            super.getDamageHandler().cancelDamage(event, this.getName());
             super.sendMessage(victim, this.message);
             victim.getWorld().playSound(victim.getLocation(), Sound.BAT_TAKEOFF, 1.0f, 0.75f);
             this.particle.setLocation(victim.getLocation()).display(PVPUtils.getNearbyPlayersExceptPlayer(victim, 30));
+            super.registerCooldown(victim, this.cooldown);
         }
     }
 
