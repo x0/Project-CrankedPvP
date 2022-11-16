@@ -110,7 +110,7 @@ public class Discharge extends StarItem implements Listener {
         if (CooldownUtils.isCooldownActive(player, "dirtyBombAbility")) return;
         CooldownUtils.registerCooldown(player, new DirtyBombCooldown("dirtyBombAbility", 120));
         for(int i = 0; i < ThreadLocalRandom.current().nextInt(3, 6); i++) {
-            this.spawnExplosion(player, this.getNearbyLocation(player.getLocation(), 10, 8), 5*20);
+            this.spawnExplosion(player, this.getNearbyLocation(player.getLocation(), 10, 8), 3*20);
             //super.getStarItemsPlugin().getServer().getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> this.spawnExplosion(player, this.getNearbyLocation(player.getLocation(), 10, 8), 6), 25L);
         }
     }

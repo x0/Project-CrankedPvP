@@ -21,6 +21,10 @@
             <groupId>net.crankedpvp</groupId>
             <artifactId>Utils</artifactId>
         </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Enchants</artifactId>
+        </dependency>
     </dependencies>
 
 </project>
