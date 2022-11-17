@@ -1,14 +1,13 @@
 package net.crankedpvp.revive.managers;
 
 import lombok.Getter;
-import net.crankedpvp.collect.struct.PlayerCollect;
 import net.crankedpvp.revive.CrankedRevivePlugin;
 import net.crankedpvp.revive.data.ReviveLog;
 import net.crankedpvp.revive.data.ReviveUser;
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.utils.SaveLoadManager;
 
-import java.util.*;
+import java.util.UUID;
 
 @Getter
 public class ReviveManager extends SaveLoadManager<ReviveUser> {

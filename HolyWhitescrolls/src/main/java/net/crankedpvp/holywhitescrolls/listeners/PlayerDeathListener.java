@@ -90,6 +90,13 @@ public class PlayerDeathListener implements Listener {
             }
         }
 
+        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "deathraze")) {
+            for(ItemStack itemStack : finalHoliedItems) {
+                if(Math.random() > 0.075) continue; //7.5% chance to negate
+                tryAddNegatedItem(attacker, itemStack, "&b&l[&3&lDEATHRAZE&b&l]");
+            }
+        }
+
         if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "retribution")) {
             for(ItemStack itemStack : finalHoliedItems) {
                 if(Math.random() > 0.1) continue; //10% chance to negate

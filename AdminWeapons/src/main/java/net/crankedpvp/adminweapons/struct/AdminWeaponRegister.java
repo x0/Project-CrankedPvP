@@ -27,7 +27,8 @@ public class AdminWeaponRegister {
     public void initialize() {
         this.registerAll(
                 new Trixary(), new Hellforge(), new Hofund(),
-                new Retribution(), new Shigenjo(), new Purifier()
+                new Retribution(), new Shigenjo(), new Purifier(),
+                new Deathraze()
         );
     }
 

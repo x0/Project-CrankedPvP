@@ -17,7 +17,11 @@ public class ItemStackArrayDeserializer implements JsonDeserializer<ItemStack[]>
         List<ItemStack> items = new ArrayList<>();
 
         for (JsonElement element : jsonArray) {
-            items.add(jsonDeserializationContext.deserialize(element.getAsJsonPrimitive(), ItemStack.class));
+            try {
+                items.add(jsonDeserializationContext.deserialize(element.getAsJsonPrimitive(), ItemStack.class));
+            } catch (IllegalStateException exception) {
+                exception.printStackTrace();
+            }
         }
 
 

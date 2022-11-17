@@ -1,0 +1,85 @@
+package net.crankedpvp.adminweapons.adminweapons;
+
+import net.crankedpvp.adminweapons.struct.AdminWeapon;
+import net.crankedpvp.adminweapons.struct.CustomEnchantments;
+import net.crankedpvp.adminweapons.struct.VanillaEnchantments;
+import net.crankedpvp.crankedenchants.struct.EnchantRegister;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
+import org.bukkit.Material;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class Deathraze extends AdminWeapon implements VanillaEnchantments, CustomEnchantments {
+
+    @Override
+    public String getName() {
+        return "Death Raze";
+    }
+
+    @Override
+    public Material getMaterial() {
+        return Material.DIAMOND_AXE;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "&f&ki&r&b✦&f&ki&r &b&lD&3&le&b&la&3&lt&b&lh&3&lR&b&la&3&lz&b&lE &f&ki&r&b✦&f&ki&r";
+    }
+
+    @Override
+    public List<String> getLore() {
+        return Arrays.asList(
+                "",
+                "&3Abilities:",
+                " &f• +10% Outgoing damage to players wielding swords",
+                " &f• +7.5% Holy white scroll negation",
+                " &f• Thunderous Striking Ability",
+                "",
+                "&3A weapon of mass destruction",
+                "&3that razes its opponents to the ground.",
+                "&3Wield only with &nbravery&r&3."
+
+        );
+    }
+
+    @Override
+    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
+        if (victim instanceof Player) {
+            Player vic = (Player) victim;
+            if(vic.getItemInHand() == null) return;
+            if(vic.getItemInHand().getType() == Material.AIR) return;
+            if(!vic.getItemInHand().getType().name().endsWith("_SWORD")) return;
+            super.getDamageHandler().increaseDamage(10, event, this.getName() + " Wielding Sword");
+        }
+    }
+
+    @Override
+    public Map<Enchantment, Integer> getCustomEnchantments() {
+        return new HashMap<Enchantment, Integer>() {{
+            put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("lifesteal"), 5);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("antigank"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 9);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("barbarian"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("enrage"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("cleave"), 7);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("solitude"), 3);
+        }};
+    }
+
+    @Override
+    public Map<org.bukkit.enchantments.Enchantment, Integer> getVanillaEnchantments() {
+        return new HashMap<org.bukkit.enchantments.Enchantment, Integer>() {{
+            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 6);
+            put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
+        }};
+    }
+}

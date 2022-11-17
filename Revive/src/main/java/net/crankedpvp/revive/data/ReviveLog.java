@@ -25,6 +25,7 @@ public class ReviveLog implements Serializable {
     private final String killerName;
     private final double lastDamage;
     private final Location location;
+    private final LocalDateTime localDateTime;
 
     public ReviveLog(UUID uuid, long time, List<ItemStack> items, String killerName, double lastDamage, Location location) {
         this.uuid = uuid;
@@ -33,6 +34,7 @@ public class ReviveLog implements Serializable {
         this.killerName = killerName;
         this.lastDamage = lastDamage;
         this.location = location;
+        this.localDateTime = LocalDateTime.now(ZoneId.of("America/New_York"));
     }
 
     public ReviveLog(UUID uuid, long time, List<ItemStack> items , double lastDamage, Location location) {
@@ -42,10 +44,10 @@ public class ReviveLog implements Serializable {
         this.killerName = "none";
         this.lastDamage = lastDamage;
         this.location = location;
+        this.localDateTime = LocalDateTime.now(ZoneId.of("America/New_York"));
     }
 
     public void revivePlayer(Player whoRevived) {
-        LocalDateTime localDateTime = LocalDateTime.now(ZoneId.of("America/New_York"));
         DateTimeFormatter formattedDate = DateTimeFormatter.ofPattern("EEE, MMM dd | HH:mm");
         String date = localDateTime.format(formattedDate);
         if (CrankedRevivePlugin.getInstance().getReviveManager().getReviveUser(uuid).getPlayer() != null) {

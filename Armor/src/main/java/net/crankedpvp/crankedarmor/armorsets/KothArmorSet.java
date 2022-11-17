@@ -29,6 +29,9 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon {
     private double damagePercentIncreaseToPlayers = 20;
 
     @ConfigValue
+    private double damagePercentDecreaseFromPlayers = 15;
+
+    @ConfigValue
     private double damagePercentIncreaseToMobs = 20;
 
     @Override
@@ -57,8 +60,9 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lSET BONUS"));
-        message.add(CC.translate("&8 ● &b+10% Outgoing Damage."));
-        message.add(CC.translate("&8 ● &b-10% Incoming Damage."));
+        message.add(CC.translate("&8 ● &b+20% Outgoing Damage."));
+        message.add(CC.translate("&8 ● &b-15% Incoming Damage."));
+        message.add(CC.translate("&8 ● &b+20% Outgoing Damage to mobs"));
         message.add(CC.translate("&8 ● &bPermanent Speed IV."));
         message.add(CC.translate("&8 ● &bAuto Bless."));
         message.add("");
@@ -71,8 +75,9 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon {
         lore.add(CC.translate("&7&oObtained from open the KOTH Lootbag."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lSET BONUS"));
-        lore.add(CC.translate("&8 ● &b+10% Outgoing Damage."));
-        lore.add(CC.translate("&8 ● &b-10% Incoming Damage."));
+        lore.add(CC.translate("&8 ● &b+20% Outgoing Damage."));
+        lore.add(CC.translate("&8 ● &b-15% Incoming Damage."));
+        lore.add(CC.translate("&8 ● &b+20% Outgoing Damage to mobs"));
         lore.add(CC.translate("&8 ● &bPermanent Speed IV."));
         lore.add(CC.translate("&8 ● &bAuto Bless."));
         lore.add(CC.translate("&7(&oRequires all 4 koth set items.&7)"));
@@ -81,9 +86,16 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon {
     
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "KothSet");
+            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "KothSetIncrease");
         } else {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToMobs, event, "KothSetMob");
+        }
+    }
+
+    @Override
+    public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
+        if(attacker instanceof Player) {
+            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "KothSetReduce");
         }
     }
 

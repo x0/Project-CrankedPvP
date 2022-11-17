@@ -59,7 +59,7 @@ public abstract class AdminWeapon implements Listener {
         cosmicData.setString("adminWeaponType", this.getID());
         ItemStack itemStack = wrapper.getItem();
 
-        if(this instanceof VanillaEnchantments) itemStack.addEnchantments(((VanillaEnchantments) this).getVanillaEnchantments());
+        if(this instanceof VanillaEnchantments) itemStack.addUnsafeEnchantments(((VanillaEnchantments) this).getVanillaEnchantments());
         if(this instanceof CustomEnchantments) {
             EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
             enchantedItemBuilder.addEnchantments(((CustomEnchantments) this).getCustomEnchantments());

@@ -32,7 +32,7 @@ public class PetsInventory {
 
         for(Pet pet : pets) {
             this.petsInventory.addItem(new GuiItem(pet.getItem(), event -> {
-                if(player.hasPermission("pets.admin")) player.getInventory().addItem(pet.getItem());
+                if(player.hasPermission("cranked.admin")) player.getInventory().addItem(pet.getItem());
             }));
         }
     }
