@@ -17,6 +17,9 @@ import org.bukkit.scheduler.BukkitRunnable;
 import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class SoulDrainTask extends BukkitRunnable {
 
     private final SoulManager soulManager;
@@ -32,6 +35,7 @@ public class SoulDrainTask extends BukkitRunnable {
 
     @Override
     public void run() {
+        List<Player> ranOutOfSouls = new ArrayList<>();
         for (SoulModeCache soulModeCache : this.soulManager.getPlayersInSoulMode()) {
             Player player = soulModeCache.getPlayer();
 
@@ -72,8 +76,9 @@ public class SoulDrainTask extends BukkitRunnable {
             if (soulModeCache.getSoulGemBuilder().getSouls() <= 0) {
                 player.playSound(player.getLocation(), Sound.FIRE_IGNITE, 1.0F, 1.2F);
                 soulModeCache.updateSoulGem();
-                this.soulManager.disableSoulMode(player);
+                ranOutOfSouls.add(player);
             }
         }
+        ranOutOfSouls.forEach(this.soulManager::disableSoulMode);
     }
 }

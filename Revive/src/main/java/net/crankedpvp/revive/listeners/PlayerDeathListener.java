@@ -10,6 +10,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -21,10 +22,10 @@ public class PlayerDeathListener implements Listener {
         this.reviveManager = CrankedRevivePlugin.getInstance().getReviveManager();
     }
 
-    @EventHandler(priority = EventPriority.LOW)
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onPlayerDeath(PlayerDeathEvent event) {
         if (event.getDrops().isEmpty()) return;
-        final List<ItemStack> items =  event.getDrops();
+        final List<ItemStack> items =  new ArrayList<>(event.getDrops());
         items.removeIf(itemStack -> itemStack.getType() == Material.POTION);
         if (blockedWorlds.contains(event.getEntity().getLocation().getWorld().getName())) return;
         ReviveLog reviveLog;
