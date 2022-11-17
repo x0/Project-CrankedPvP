@@ -4,6 +4,7 @@ import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
 import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
+import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -56,7 +57,15 @@ public abstract class AdminWeapon implements Listener {
         wrapper.setString("cosmicType", "adminWeapon");
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
         cosmicData.setString("adminWeaponType", this.getID());
-        return wrapper.getItem();
+        ItemStack itemStack = wrapper.getItem();
+
+        if(this instanceof VanillaEnchantments) itemStack.addEnchantments(((VanillaEnchantments) this).getVanillaEnchantments());
+        if(this instanceof CustomEnchantments) {
+            EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
+            enchantedItemBuilder.addEnchantments(((CustomEnchantments) this).getCustomEnchantments());
+            itemStack = enchantedItemBuilder.build();
+        }
+        return itemStack;
     }
 
 

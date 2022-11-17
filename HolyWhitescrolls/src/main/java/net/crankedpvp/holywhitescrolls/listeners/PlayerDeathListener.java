@@ -7,7 +7,6 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.holywhitescrolls.HolyWhitescrollAPI;
 import net.crankedpvp.holywhitescrolls.HolyWhitescrollsPlugin;
 import net.crankedpvp.staritems.StarItemsAPI;
-import net.crankedpvp.staritems.StarItemsPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -18,7 +17,6 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class PlayerDeathListener implements Listener {
@@ -48,25 +46,29 @@ public class PlayerDeathListener implements Listener {
         List<ItemStack> finalHoliedItems = holiedItems.stream().map(HolyWhitescrollAPI::removeHolyWhitescrollFromItem).collect(Collectors.toList());
 
         if(StarItemsAPI.playerHasStarItemInCache(attacker)) {
-            if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("galacticvisor"))) {
+            if(StarItemsAPI.playerHasStarItem(attacker, "galacticvisor")) {
+            //if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("galacticvisor"))) {
                 for(ItemStack itemStack : finalHoliedItems) {
                     if(Math.random() > 0.75) continue; //75% chance to negate
                     tryAddNegatedItem(attacker, itemStack, "&d&l[&5&lGalactic Visor&d&l]");
                 }
             }
-            else if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("gloopgetaway"))) {
+            else if(StarItemsAPI.playerHasStarItem(attacker, "gloopgetaway")) {
+            //else if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("gloopgetaway"))) {
                 for(ItemStack itemStack : finalHoliedItems) {
                     if(Math.random() > 0.1) continue; //10% chance to negate
                     tryAddNegatedItem(attacker, itemStack, "&2&l[&a&lGloop Getaway&2&l]");
                 }
             }
-            else if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("rustyblindfold"))) {
+            else if(StarItemsAPI.playerHasStarItem(attacker, "rustyblindfold")) {
+            //else if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("rustyblindfold"))) {
                 for(ItemStack itemStack : finalHoliedItems) {
                     if(Math.random() > 0.15) continue; //15% chance to negate
                     tryAddNegatedItem(attacker, itemStack, "&e&l[&6&lRusty Blindfold&e&l]");
                 }
             }
-            else if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("modernblindfold"))) {
+            else if(StarItemsAPI.playerHasStarItem(attacker, "modernblindfold")) {
+            //else if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("modernblindfold"))) {
                 for(ItemStack itemStack : finalHoliedItems) {
                     if(Math.random() > 0.10) continue; //10% chance to negate
                     tryAddNegatedItem(attacker, itemStack, "&e&l[&6&lModern Blindfold&e&l]");

@@ -80,4 +80,16 @@ public class StarItemsAPI {
     public static boolean playerHasStarItemInCache(Player player) {
         return StarItemsPlugin.getInstance().getStarItemManager().getCachedPlayers().containsKey(player);
     }
+
+    public static boolean playerHasStarItem(Player player, StarItem starItem) {
+        if(!playerHasStarItemInCache(player)) return false;
+        return getStarItemFromCache(player) == starItem;
+    }
+
+    public static boolean playerHasStarItem(Player player, String starItemString) {
+        StarItem starItem = StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID(starItemString);
+        if(starItem == null) return false;
+        if(!playerHasStarItem(player, starItem)) return false;
+        return getStarItemFromCache(player) == starItem;
+    }
 }

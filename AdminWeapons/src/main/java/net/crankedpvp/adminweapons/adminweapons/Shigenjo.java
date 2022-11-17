@@ -1,12 +1,18 @@
 package net.crankedpvp.adminweapons.adminweapons;
 
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
+import net.crankedpvp.adminweapons.struct.CustomEnchantments;
+import net.crankedpvp.adminweapons.struct.VanillaEnchantments;
+import net.crankedpvp.crankedenchants.struct.EnchantRegister;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import org.bukkit.Material;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-public class Shigenjo extends AdminWeapon {
+public class Shigenjo extends AdminWeapon implements CustomEnchantments, VanillaEnchantments {
 
     @Override
     public String getName() {
@@ -35,5 +41,28 @@ public class Shigenjo extends AdminWeapon {
                 "&bHe diligently conquered no mans land",
                 "&bwith his ability to disguise in plain sight"
         );
+    }
+
+    @Override
+    public Map<Enchantment, Integer> getCustomEnchantments() {
+        return new HashMap<Enchantment, Integer>() {{
+            put(EnchantRegister.getInstance().getEnchantmentFromID("divineimmolation"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("inversion"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 5);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("doublestrike"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("enrage"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("dominate"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("solitude"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("execute"), 7);
+        }};
+    }
+
+    @Override
+    public Map<org.bukkit.enchantments.Enchantment, Integer> getVanillaEnchantments() {
+        return new HashMap<org.bukkit.enchantments.Enchantment, Integer>() {{
+            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 6);
+            put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
+        }};
     }
 }
