@@ -19,7 +19,7 @@ public class UndeadRuseZombie  extends EntityZombie {
     public UndeadRuseZombie(World world, Player zombieOwner, Player target) {
         super(((CraftWorld) world).getHandle());
 
-        List<?> goalB = (List<?>) NmsUtils.getPrivateField("b", PathfinderGoalSelector.class, goalSelector);
+/*        List<?> goalB = (List<?>) NmsUtils.getPrivateField("b", PathfinderGoalSelector.class, goalSelector);
         goalB.clear();
         List<?> goalC = (List<?>) NmsUtils.getPrivateField("c", PathfinderGoalSelector.class, goalSelector);
         goalC.clear();
@@ -37,7 +37,7 @@ public class UndeadRuseZombie  extends EntityZombie {
         this.targetSelector.a(2, new PathfinderGoalNearestAttackableTarget<>(this, EntityHuman.class, true));
 
         this.fireProof = true;
-        this.expToDrop = 0;
+        this.expToDrop = 0;*/
         this.setCustomName(CC.translate("&b" + zombieOwner.getName() + "'s Zombie"));
         this.setCustomNameVisible(true);
 

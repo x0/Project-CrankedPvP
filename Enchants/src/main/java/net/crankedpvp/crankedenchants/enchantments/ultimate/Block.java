@@ -2,6 +2,7 @@ package net.crankedpvp.crankedenchants.enchantments.ultimate;
 
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponIncomingDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
@@ -9,8 +10,9 @@ import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 
-public class Block extends WeaponDamageEventEnchant {
+public class Block extends WeaponIncomingDamageEventEnchant {
 
     @ConfigValue
     private double procChance = 0.045;
@@ -24,17 +26,13 @@ public class Block extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
-        if (!(victim instanceof Player)) return;
-        if (super.isOnCooldown(attacker)) return;
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, int level) {
+        if (super.isOnCooldown(victim)) return;
 
         if (Math.random() < this.procChance * level) {
-            Player victimPlayer = ((Player) victim);
-            super.getDamageHandler().reduceDamage(this.damageDecrease, event, this.getName());
-            super.registerCooldown(attacker, this.cooldown);
-            if (Math.random() < this.procChance * level && victimPlayer.isBlocking()) {
-                victimPlayer.playSound(victimPlayer.getLocation(), Sound.ITEM_BREAK, 0.7f, 0.2f);
-            }
+            super.getDamageHandler().damage(attacker, event.getDamage(EntityDamageEvent.DamageModifier.BASE), this.getName());
+            super.getDamageHandler().cancelDamage(event, this.getName());
+            super.registerCooldown(victim, this.cooldown);
         }
     }
 }
