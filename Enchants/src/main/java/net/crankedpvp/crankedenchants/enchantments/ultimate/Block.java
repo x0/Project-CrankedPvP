@@ -1,16 +1,12 @@
 package net.crankedpvp.crankedenchants.enchantments.ultimate;
 
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
-import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponIncomingDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
-import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
-import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.EntityDamageEvent;
 
 public class Block extends WeaponIncomingDamageEventEnchant {
 
@@ -30,7 +26,7 @@ public class Block extends WeaponIncomingDamageEventEnchant {
         if (super.isOnCooldown(victim)) return;
 
         if (Math.random() < this.procChance * level) {
-            super.getDamageHandler().damage(attacker, event.getDamage(EntityDamageEvent.DamageModifier.BASE), this.getName());
+            //super.getDamageHandler().damage(attacker, event.getDamage(EntityDamageEvent.DamageModifier.BASE), this.getName());
             super.getDamageHandler().cancelDamage(event, this.getName());
             super.registerCooldown(victim, this.cooldown);
         }

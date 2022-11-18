@@ -7,12 +7,8 @@ import net.crankedpvp.bosses.events.BossSpawnEvent;
 import net.crankedpvp.bosses.language.Language;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.data.CrankedUser;
-import net.crankedpvp.crankedcore.data.CrankedUserManager;
 import net.crankedpvp.crankedutils.CrankedUtils;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.DamageHandler;
-import net.crankedpvp.crankedutils.utils.NumberUtils;
-import net.crankedpvp.crankedutils.utils.PlayerUtils;
+import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.cratekeys.items.CrateKeyItem;
@@ -140,6 +136,11 @@ public abstract class Boss implements Listener {
     }
 
     public LivingEntity spawnBoss(Location spawnLocation) {
+        String[] disabledWorlds = new String[]{"world_outpost", "desert_world", "Desert"};
+        if(Arrays.stream(disabledWorlds).anyMatch(worldName -> worldName.equals(spawnLocation.getWorld().getName()))) {
+            System.out.println("Disabling boss spawn of boss: " + this.getName() + " at " + LocationUtils.locationToFancy(spawnLocation) + " due to being a disabled world");
+            return null;
+        }
         LivingEntity boss = (LivingEntity) spawnLocation.getWorld().spawnEntity(spawnLocation, this.getEntityType());
 
         boss.setRemoveWhenFarAway(false);

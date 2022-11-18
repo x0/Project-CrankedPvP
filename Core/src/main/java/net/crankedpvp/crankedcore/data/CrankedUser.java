@@ -47,7 +47,7 @@ public class CrankedUser implements KeyToSave {
     }
 
     public void newCooldownOnKit(Kit kit) {
-        this.kitCooldownMap.put(kit.getKey(),System.currentTimeMillis());
+        this.kitCooldownMap.put(kit.getKey(), System.currentTimeMillis());
     }
 
     public long getSecondsTillKitAvailable(Kit kit) {

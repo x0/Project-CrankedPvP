@@ -29,7 +29,7 @@ public class Deathraze extends AdminWeapon implements VanillaEnchantments, Custo
 
     @Override
     public String getDisplayName() {
-        return "&f&ki&r&b✦&f&ki&r &b&lD&3&le&b&la&3&lt&b&lh&3&lR&b&la&3&lz&b&lE &f&ki&r&b✦&f&ki&r";
+        return "&f&ki&r&b✦&f&ki&r &b&lD&3&le&b&la&3&lt&b&lh &3&lR&b&la&3&lz&b&le &f&ki&r&b✦&f&ki&r";
     }
 
     @Override
@@ -63,7 +63,6 @@ public class Deathraze extends AdminWeapon implements VanillaEnchantments, Custo
     public Map<Enchantment, Integer> getCustomEnchantments() {
         return new HashMap<Enchantment, Integer>() {{
             put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("lifesteal"), 5);
             put(EnchantRegister.getInstance().getEnchantmentFromID("antigank"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 9);
@@ -72,6 +71,7 @@ public class Deathraze extends AdminWeapon implements VanillaEnchantments, Custo
             put(EnchantRegister.getInstance().getEnchantmentFromID("enrage"), 3);
             put(EnchantRegister.getInstance().getEnchantmentFromID("cleave"), 7);
             put(EnchantRegister.getInstance().getEnchantmentFromID("solitude"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("bleed"), 6);
         }};
     }
 

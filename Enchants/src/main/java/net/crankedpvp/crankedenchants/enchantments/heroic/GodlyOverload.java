@@ -1,0 +1,48 @@
+package net.crankedpvp.crankedenchants.enchantments.heroic;
+
+import net.crankedpvp.crankedenchants.language.Language;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.HeroicEnchantment;
+import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import net.crankedpvp.crankedutils.utils.RomanNumeral;
+import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffectType;
+
+public class GodlyOverload extends ArmorEquipEventEnchant implements HeroicEnchantment {
+
+    public GodlyOverload() {
+        super("Godly Overload", EnchantTier.HEROIC, false, 1, GearType.ARMOR, "Increases the wearer's total health.");
+    }
+
+    @Override
+    public void runArmorEquipEvent(Player player, int level) {
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.HEALTH_BOOST, level, "GodlyOverloadEnchant");
+
+        Language.EQUIP_POTION_ENCHANT.send(player,
+                str -> str
+                        .replace("{effect}", "Health Boost")
+                        .replace("{effect-level}", RomanNumeral.convertToRoman(level))
+                        .replace("{enchant}", this.getName())
+                        .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
+        );
+    }
+
+    @Override
+    public void runArmorUnEquipEvent(Player player, int level) {
+        PotionEffectUtils.removePotionEffect(player, "GodlyOverloadEnchant");
+
+        Language.UNEQUIP_POTION_ENCHANT.send(player,
+                str -> str
+                        .replace("{effect}", "Health Boost")
+                        .replace("{enchant}", this.getName())
+                        .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
+        );
+    }
+
+    @Override
+    public String getBaseEnchantment() {
+        return "overload";
+    }
+}

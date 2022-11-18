@@ -28,11 +28,19 @@ public class KitCommand extends CommandBase {
             player.sendMessage(CC.translate("&cThat is not a valid kit name"));
             return;
         }
+
         if(!kit.hasAccess(player)) {
             player.sendMessage(CC.translate("&cYou do not have permission to access this kit"));
             return;
         }
+
         CrankedUser crankedUser = CrankedCore.getInstance().getCrankedUserManager().getCrankedUser(player.getUniqueId());
+
+        if(crankedUser.hasCooldownOnKit(kit)) {
+            player.sendMessage(CC.translate("&cYou are currently on coolkdown for this kit"));
+            return;
+        }
+
         crankedUser.newCooldownOnKit(kit);
         kit.supplyKit(player);
     }

@@ -38,6 +38,10 @@
             <artifactId>StarItems</artifactId>
         </dependency>
         <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>AdminWeapons</artifactId>
+        </dependency>
+        <dependency>
             <groupId>com.earth2me.essentials</groupId>
             <artifactId>EssentialsX</artifactId>
             <version>1.0</version>

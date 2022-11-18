@@ -4,9 +4,7 @@ import com.massivecraft.factions.util.CC;
 import me.mattstudios.mf.annotations.Alias;
 import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
-import me.mattstudios.mf.annotations.Permission;
 import me.mattstudios.mf.base.CommandBase;
-import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 
 @Command("discord")

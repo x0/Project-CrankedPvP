@@ -1,12 +1,12 @@
 package net.crankedpvp.crankedenchants.enchantments.legendary;
 
+import net.crankedpvp.adminweapons.AdminWeaponsAPI;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.RageStacksCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
-import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.objecthunter.exp4j.Expression;
@@ -53,10 +53,12 @@ public class Rage extends WeaponDamageEventEnchant implements Reloadable {
             return;
         }
 
-        super.getDamageHandler().increaseDamage(this.damageExpression
+        double rageDamage = this.damageExpression
                 .setVariable("level", level)
                 .setVariable("rageStack", rageStacksCache.getRageStack())
-                .evaluate(), event, this.getName());
+                .evaluate();
+        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "nanoblackreaper")) rageDamage *= 1.075;
+        super.getDamageHandler().increaseDamage(rageDamage, event, this.getName());
 
         if (rageStacksCache.getRageStack() > 1) {
             this.particle.setLocation(victim.getLocation()).display(PVPUtils.getNearbyPlayersExceptPlayer(victimPlayer, 20));
