@@ -14,8 +14,6 @@ public class Block extends WeaponIncomingDamageEventEnchant {
     private double procChance = 0.045;
     @ConfigValue
     private int cooldown = 10;
-    @ConfigValue
-    private int damageDecrease = 20;
 
     public Block() {
         super("Block", EnchantTier.ULTIMATE, 3, GearType.SWORD, "A chance to increase damage and redirect an attack.");

@@ -3,7 +3,11 @@ package net.crankedpvp.crankedenchants.listeners;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.events.EnchantProcEvent;
 import net.crankedpvp.crankedenchants.events.EnchantProcOnEquipEvent;
+import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.HeroicEnchantment;
+import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
@@ -50,6 +54,13 @@ public class EnchantmentListener implements Listener {
             }
             CrankedEnchantsAPI.addEnchantmentToPlayer(event.getPlayer(), enchantment, level);
         }));
+
+        for (Enchantment enchantment : CrankedEnchantsAPI.getEnchantments(event.getPlayer())) {
+            if (enchantment.getTier() == EnchantTier.HEROIC && !enchantment.isStackable()) {
+                Enchantment baseEnchantment = EnchantRegister.getInstance().getEnchantmentFromID(((HeroicEnchantment) enchantment).getBaseEnchantment());
+                CrankedEnchantsAPI.removeEnchantmentFromPlayer(event.getPlayer(), baseEnchantment);
+            }
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH)
