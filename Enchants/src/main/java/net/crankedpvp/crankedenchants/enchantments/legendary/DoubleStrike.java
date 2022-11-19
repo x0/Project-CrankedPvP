@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedenchants.enchantments.legendary;
 
+import com.massivecraft.factions.util.CC;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.cooldowns.DoubleDamageCooldown;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
@@ -33,6 +34,7 @@ public class DoubleStrike extends WeaponDamageEventEnchant {
                 Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {
                     if(victim.isDead()) return;
                     victim.damage(event.getFinalDamage(), attacker);
+                    attacker.sendMessage(CC.translate("&6&l** DOUBLE STRIKE **"));
                 }, 2L);
             }
         }
