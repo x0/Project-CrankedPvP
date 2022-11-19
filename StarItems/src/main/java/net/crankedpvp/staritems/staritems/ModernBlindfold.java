@@ -44,7 +44,7 @@ public class ModernBlindfold extends StarItem {
         return Arrays.asList(
                 "Immune to blindness",
                 "+2 seconds increased silence duration",
-                "+2.5% Chance to bypass enemy armored enchant",
+                "-5% Incoming damage from enemies",
                 "Permanent Speed IV effect",
                 "10% Chance to block solar ability"
         );

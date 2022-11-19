@@ -11,7 +11,7 @@ import java.util.*;
 
 public class IronGolemPet extends Pet {
     @ConfigValue
-    private int healthBoostLevel = 5;
+    private int potionLevel = 5;
 
     @ConfigValue
     private int duration = 10;
@@ -66,8 +66,8 @@ public class IronGolemPet extends Pet {
 
     @Override
     public void procAbility(Player player) {
-        PotionEffectUtils.addExtraPotionEffect(player, PotionEffectType.HEALTH_BOOST, healthBoostLevel, "IronGolemPet", duration);
-        player.setHealth(player.getHealth() + 20);
+        PotionEffectUtils.addExtraPotionEffect(player, PotionEffectType.ABSORPTION, potionLevel, "IronGolemPet", duration);
+        //player.setHealth(player.getHealth() + 20);
         CrankedPetsAPI.enterCooldown(player);
     }
 

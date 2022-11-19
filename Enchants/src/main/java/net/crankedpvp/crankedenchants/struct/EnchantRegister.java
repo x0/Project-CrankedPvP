@@ -2,22 +2,22 @@ package net.crankedpvp.crankedenchants.struct;
 
 
 import com.google.common.collect.ImmutableList;
+import lombok.Getter;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.enchantments.cursed.Abyss;
 import net.crankedpvp.crankedenchants.enchantments.cursed.AntiLife;
 import net.crankedpvp.crankedenchants.enchantments.cursed.Fat;
 import net.crankedpvp.crankedenchants.enchantments.cursed.KeyGrind;
+import net.crankedpvp.crankedenchants.enchantments.elite.*;
 import net.crankedpvp.crankedenchants.enchantments.heroic.AtomicDetonate;
 import net.crankedpvp.crankedenchants.enchantments.heroic.GodlyOverload;
-import net.crankedpvp.crankedenchants.enchantments.soul.*;
-import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import lombok.Getter;
-import net.crankedpvp.crankedenchants.enchantments.elite.*;
 import net.crankedpvp.crankedenchants.enchantments.legendary.*;
 import net.crankedpvp.crankedenchants.enchantments.simple.*;
+import net.crankedpvp.crankedenchants.enchantments.soul.*;
 import net.crankedpvp.crankedenchants.enchantments.ultimate.*;
 import net.crankedpvp.crankedenchants.enchantments.unique.*;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
+import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;

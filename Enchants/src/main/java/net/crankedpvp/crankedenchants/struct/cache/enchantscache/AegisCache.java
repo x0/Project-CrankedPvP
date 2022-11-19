@@ -41,6 +41,8 @@ public class AegisCache extends Cache {
     }
 
     public int getAmountOfPlayers() {
-        return this.playerHits.size();
+        int players = this.playerHits.size();
+        if(players > 5) players = 5;
+        return players;
     }
 }

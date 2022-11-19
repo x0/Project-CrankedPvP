@@ -21,6 +21,7 @@ public class CommandListener implements Listener {
    @EventHandler
    public void onPlayerCommandPreprocess(PlayerCommandPreprocessEvent event) {
       if (!event.getMessage().toLowerCase().startsWith("/wildpvp") && !event.getMessage().toLowerCase().startsWith("/1v1")) {
+         if(event.getPlayer().hasPermission("cranked.admin")) return;
          Player player = event.getPlayer();
          FileConfiguration configLoad = this.instance.getConfig();
          Iterator var4 = configLoad.getStringList("Listeners.Command.AllowedCommands").iterator();

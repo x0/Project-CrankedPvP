@@ -129,10 +129,10 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
         target.setVelocity(new Vector(0, 0.8, 0));
 
         Block topBlock = location.clone().add(0, 2, 0).getBlock();
-        Block underBlock = location.clone().add(0, 1, 0).getBlock();
+        //Block underBlock = location.clone().add(0, 1, 0).getBlock();
 
         Material topBlockType = topBlock.getType();
-        Material underBlockType = underBlock.getType();
+        //Material underBlockType = underBlock.getType();
 
         boolean setAtLeastOne = false;
 
@@ -140,10 +140,13 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
             topBlock.setType(Material.WEB);
             setAtLeastOne = true;
         }
+        /*
         if (underBlockType == Material.AIR) {
             underBlock.setType(Material.WEB);
             setAtLeastOne = true;
         }
+
+         */
 
         target.damage(ThreadLocalRandom.current().nextDouble(abilityDamageMinHP, abilityDamageMaxHP), performer);
         PotionEffectUtils.addPotionEffect(target, PotionEffectType.BLINDNESS,5, "DracoAbility", (int) abilityDuration);
@@ -153,10 +156,12 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
                 if (topBlock.getType() == Material.WEB) {
                     topBlock.setType(Material.AIR);
                 }
-
+                /*
                 if (underBlock.getType() == Material.WEB) {
                     underBlock.setType(Material.AIR);
                 }
+
+                 */
             }, abilityDuration * 20);
 
         }

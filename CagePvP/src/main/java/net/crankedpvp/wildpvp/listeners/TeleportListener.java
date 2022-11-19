@@ -24,7 +24,7 @@ public class TeleportListener implements Listener {
          if (event.getCause() != TeleportCause.UNKNOWN) {
             Player player = event.getPlayer();
             if (this.instance.getWildPvPManager().hasWildPvP(player)) {
-               if (player.isOp()) return;
+               if(event.getPlayer().hasPermission("cranked.admin")) return;
                event.setCancelled(true);
                player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.instance.getConfig().getString("Listeners.Teleport.Match.Participant.Message")));
                player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1.0F, 1.0F);
@@ -42,8 +42,7 @@ public class TeleportListener implements Listener {
 
                CageMatchManager cageMatchManager = this.instance.getWildPvPManager();
                if (cageMatchManager.hasWildPvP(event.getTo().getChunk())) {
-                  if (player.isOp()) return;
-
+                  if(event.getPlayer().hasPermission("cranked.admin")) return;
                   if (!cageMatchManager.getWildPvP(event.getTo().getChunk()).isParticipant(player)) {
                      event.setCancelled(true);
                      player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.instance.getConfig().getString("Listeners.Teleport.Match.Match.Message")));

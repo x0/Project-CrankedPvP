@@ -3,6 +3,7 @@ package net.crankedpvp.lootboxes.commands;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.lootboxes.CrankedLootboxes;
 import net.crankedpvp.lootboxes.inventory.AdminLootboxInventory;
 import net.crankedpvp.lootboxes.inventory.CurrentLootboxInventory;
@@ -222,12 +223,11 @@ public class LootboxCommand extends CommandBase {
     @Permission("lootboxes.admin")
     @WrongUsage("&eUsage: /lootbox giveall <lootbox> [amount]")
     public void giveCommand(CommandSender commandSender, @Completion("#lootboxes") String lootbox, @Optional Integer amount) {
-        Player sender = (Player) commandSender;
         if(amount == null) amount = 1;
 
         if(!this.plugin.getLootboxRegister().isLootbox(lootbox)) {
-            sender.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_INVALID.getMessage().replace("%lootbox%", lootbox));
-            sender.playSound(sender.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            commandSender.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_INVALID.getMessage().replace("%lootbox%", lootbox));
+            SoundUtils.tryPlayErrorSound(commandSender);
             return;
         }
 
@@ -238,8 +238,8 @@ public class LootboxCommand extends CommandBase {
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
         });
 
-        sender.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_GIVEN.getMessage().replace("%lootbox%", lootbox));
-        sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+        commandSender.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_GIVEN.getMessage().replace("%lootbox%", lootbox));
+        SoundUtils.tryPlaySuccessSound(commandSender);
     }
 
 

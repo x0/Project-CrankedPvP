@@ -56,7 +56,8 @@ public class Lootbox {
     }
 
     public ItemStack createLootbox(int amount) {
-        ItemBuilder itemBuilder = this.skullValue.equals("???") ? new ItemBuilder(material, amount, (short) 0) : new ItemBuilder(SkullUtils.getSkullFromSkin(this.skullValue));
+        ItemBuilder itemBuilder = this.skullValue.equals("???") ? new ItemBuilder(material) : new ItemBuilder(SkullUtils.getSkullFromSkin(this.skullValue));
+        itemBuilder.setAmount(amount);
         itemBuilder.setName(this.displayname);
         itemBuilder.setLore(this.getLore()).colorize();
         if (glowing) itemBuilder.setGlowing();

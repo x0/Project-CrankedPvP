@@ -18,7 +18,7 @@ public class GodlyOverload extends ArmorEquipEventEnchant implements HeroicEncha
 
     @Override
     public void runArmorEquipEvent(Player player, int level) {
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.HEALTH_BOOST, level, "GodlyOverloadEnchant");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.HEALTH_BOOST, 3+level, "GodlyOverloadEnchant");
 
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
