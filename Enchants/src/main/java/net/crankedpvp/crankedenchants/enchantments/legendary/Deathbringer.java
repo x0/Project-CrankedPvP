@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedenchants.enchantments.legendary;
 
+import com.massivecraft.factions.util.CC;
 import net.crankedpvp.crankedenchants.cooldowns.DoubleDamageCooldown;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
@@ -30,6 +31,7 @@ public class Deathbringer extends ArmorOutgoingPVPDamageEventEnchant {
             if (CooldownUtils.isCooldownActive(attacker, "doubleDamageCooldown")) return;
             CooldownUtils.registerCooldown(attacker, new DoubleDamageCooldown("doubleDamageCooldown", cooldown));
             super.getDamageHandler().increaseDamage(damageBuff, event, this.getName());
+            attacker.sendMessage(CC.translate("&6&l** DEATHBRINGER **"));
         }
     }
 }

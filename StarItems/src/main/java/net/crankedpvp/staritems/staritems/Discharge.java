@@ -110,7 +110,7 @@ public class Discharge extends StarItem implements Listener {
         if (CooldownUtils.isCooldownActive(player, "dirtyBombAbility")) return;
         CooldownUtils.registerCooldown(player, new DirtyBombCooldown("dirtyBombAbility", 120));
         for(int i = 0; i < ThreadLocalRandom.current().nextInt(3, 6); i++) {
-            this.spawnExplosion(player, this.getNearbyLocation(player.getLocation(), 10, 8), 3*20);
+            this.spawnExplosion(player, this.getNearbyLocation(player.getLocation(), 10, 8), 2*20);
             //super.getStarItemsPlugin().getServer().getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> this.spawnExplosion(player, this.getNearbyLocation(player.getLocation(), 10, 8), 6), 25L);
         }
     }
@@ -130,11 +130,14 @@ public class Discharge extends StarItem implements Listener {
             Player pExploder = Bukkit.getPlayer(exploder);
             FPlayer fp = pExploder != null ? FPlayers.getInstance().getByPlayer(pExploder) : null;
             for (Entity ent : event.getEntity().getNearbyEntities(6, 6, 6)) {
-                if (!(ent instanceof Player) || fp != null && fp.getRelationTo(FPlayers.getInstance().getByPlayer((Player) ent)).isAtLeast(Relation.TRUCE) || !PVPUtils.canPvPInRegion(ent.getLocation())) continue;
+                if(!(ent instanceof Player)) continue;
+                if(fp == null) continue;
+                if(!fp.getRelationTo(FPlayers.getInstance().getByPlayer((Player) ent)).isAtLeast(Relation.TRUCE)) continue;
+                if(!PVPUtils.canPvPInRegion(ent.getLocation())) continue;
                 Player loopPlayer = (Player)ent;
                 loopPlayer.sendMessage(CC.translate("&c&lDischarge &8➥ &eYou have been struck by a &cDirty Bomb"));
                 loopPlayer.setFireTicks(40);
-                loopPlayer.damage(16.0);
+                loopPlayer.damage(8.0);
                 loopPlayer.playSound(loopPlayer.getLocation(), Sound.EXPLODE, 1.0F, 1.0F);
                 PotionEffectUtils.addPotionEffect(loopPlayer, PotionEffectType.SLOW, 4, "DirtyBomb", 3);
             }
