@@ -74,6 +74,7 @@ public class MobStackerUtils {
     public void stackMobs(SpawnerSpawnEvent event) {
         Chunk chunk = ChunkUtils.getChunkIfLoaded((int) Math.floor(event.getEntity().getLocation().getX()), (int) Math.floor(event.getEntity().getLocation().getX()), event.getLocation().getWorld());
         if (chunk == null) {
+            System.out.println("[Spawners] Skipping because chunk is null");
             event.setCancelled(true);
             return;
         }
