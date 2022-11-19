@@ -128,9 +128,7 @@ public class MobStackerUtils {
             highestStackedEntity = nearbyEntity;
             stackSize = getStackSize(highestStackedEntity);
         }
-        if (highestStackedEntity == null) {
-            setStackSize(highestStackedEntity, getStackSize(entity));
-        } else {
+        if (highestStackedEntity != null) {
             setStackSize(highestStackedEntity, stackSize + getStackSize(entity));
             removeStackedMob(entity);
         }
