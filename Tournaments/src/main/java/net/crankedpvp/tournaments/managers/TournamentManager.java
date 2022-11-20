@@ -1,15 +1,27 @@
 package net.crankedpvp.tournaments.managers;
 
+import de.tr7zw.nbtapi.NBTCompound;
+import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
 import lombok.Setter;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.InventoryUtils;
-import net.crankedpvp.crankedutils.utils.Pair;
-import net.crankedpvp.crankedutils.utils.Queue;
+import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
+import net.crankedpvp.adminweapons.struct.AdminWeapon;
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
+import net.crankedpvp.crankedenchants.struct.EnchantRegister;
+import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
+import net.crankedpvp.crankedmasks.struct.Mask;
+import net.crankedpvp.crankedmasks.struct.MasksRegister;
+import net.crankedpvp.crankedutils.enums.ArmorType;
+import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
+import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.staritems.StarItemsPlugin;
+import net.crankedpvp.staritems.struct.StarItem;
+import net.crankedpvp.teams.TeamsAPI;
+import net.crankedpvp.teams.struct.Team;
 import net.crankedpvp.tournaments.CrankedTournaments;
 import net.crankedpvp.tournaments.objects.TournamentMatch;
-import net.crankedpvp.tournaments.objects.TournamentTeam;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -23,6 +35,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.StringJoiner;
 
+@Getter
 public class TournamentManager {
 
     private final CrankedTournaments plugin;
@@ -30,51 +43,50 @@ public class TournamentManager {
         this.plugin = plugin;
     }
 
-    @Getter @Setter
+    @Setter
+    private StarItem starItem;
+    @Setter
+    private Mask mask;
+    @Setter
+    private AdminWeapon adminWeapon;
+    @Setter
+    private ArmorSet armorSet;
+
+    @Setter
     private boolean active;
-
-    @Getter @Setter
+    @Setter
     private boolean joinable;
-
-    @Getter @Setter
+    @Setter
     private int tournamentTeamSize;
-
-    public String  getTournamentTeamSizeFixedString() {
-        return tournamentTeamSize + "v" + tournamentTeamSize;
-    }
-
-
-    @Getter @Setter
-    public Queue<TournamentTeam> teamQueue;
-
-    @Getter
-    private final List<Player> tournamentParticipants = new ArrayList<>();
-
-    @Getter
-    private final List<TournamentTeam> teamParticipants = new ArrayList<>();
-
-    @Getter
-    private final List<TournamentMatch> tournamentMatchList = new ArrayList<>();
-
-    @Getter @Setter
+    @Setter
+    public Queue<Team> teamQueue;
+    @Setter
     private Location waitingRoomLocation;
+
+    private final List<Player> tournamentParticipants = new ArrayList<>();
+    private final List<Team> teamParticipants = new ArrayList<>();
+    private final List<TournamentMatch> tournamentMatchList = new ArrayList<>();
 
     public void setupQueue() {
         teamParticipants.forEach(team -> teamQueue.enqueue(team));
+    }
+
+    public String getTournamentTeamSizeFixedString() {
+        return tournamentTeamSize + "v" + tournamentTeamSize;
     }
 
 
 
     public void putNextPlayersInArenas() {
 
-        Queue<TournamentTeam> teamsInTournament = getTeamQueue();
+        Queue<Team> teamsInTournament = getTeamQueue();
 
         this.plugin.getArenaRegister().getArenas().values().forEach(arena -> {
 
             if(plugin.getTournamentManager().getTournamentParticipants().size() == plugin.getTournamentManager().getTournamentTeamSize()) {
-                TournamentTeam winningTeam = plugin.getTournamentManager().getTeamParticipants().get(0);
-                List<Player> winners = winningTeam.getTournamentPlayersAsPlayers();
-                Player winner = plugin.getTournamentManager().getTeamParticipants().get(0).getTournamentTeamLeader();
+                Team winningTeam = plugin.getTournamentManager().getTeamParticipants().get(0);
+                List<Player> winners = TeamsAPI.getAllPlayersInTeam(winningTeam);
+                Player winner = plugin.getTournamentManager().getTeamParticipants().get(0).getLeader();
                 StringJoiner stringJoiner = new StringJoiner(", ");
                 winners.forEach(member -> stringJoiner.add(member.getName()));
                 Bukkit.broadcastMessage("");
@@ -92,42 +104,40 @@ public class TournamentManager {
                 plugin.getTournamentManager().getTournamentParticipants().clear();
                 plugin.getTournamentManager().setJoinable(false);
                 plugin.getTournamentManager().setActive(false);
-                winners.forEach(player -> player.teleport(Bukkit.getWorld("spawn").getSpawnLocation()));
+                winner.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
                 return;
             }
 
             if(!arena.isInUse() && teamsInTournament.size() >= 2) {
-                /*
                 if(plugin.getTournamentManager().getTournamentTeamSize() == 1) {
 
-                    Player player1 = teamsInTournament.dequeue().getTournamentTeamLeader();
-                    Player player2 = teamsInTournament.dequeue().getTournamentTeamLeader();
+                    Player player1 = teamsInTournament.dequeue().getLeader();
+                    Player player2 = teamsInTournament.dequeue().getLeader();
 
                     setupPlayer(player1, arena.getLocations().getLeft());
                     setupPlayer(player2, arena.getLocations().getRight());
 
-                    arena.setCurrentlyFighting(new Pair<>(TournamentsAPI.getTournamentTeamFromPlayer(player1), TournamentsAPI.getTournamentTeamFromPlayer(player2)));
+                    arena.setCurrentlyFighting(new Pair<>(TeamsAPI.getTeamFromPlayer(player1), TeamsAPI.getTeamFromPlayer(player2)));
                     arena.setInUse(true);
 
-                    this.plugin.getTournamentManager().getTournamentMatchList().add(new TournamentMatch(TournamentsAPI.getTournamentTeamFromPlayer(player1), TournamentsAPI.getTournamentTeamFromPlayer(player2), arena));
+                    this.plugin.getTournamentManager().getTournamentMatchList().add(new TournamentMatch(TeamsAPI.getTeamFromPlayer(player1), TeamsAPI.getTeamFromPlayer(player2), arena, plugin.getTournamentManager().getTournamentTeamSize(), plugin.getTournamentManager().getTournamentTeamSize()));
                     return;
                 }
-                 */
 
-                TournamentTeam teamOne = teamsInTournament.dequeue();
-                teamOne.getTournamentPlayersAsPlayers().forEach(teamPlayer -> {
+                Team teamOne = teamsInTournament.dequeue();
+                TeamsAPI.getAllPlayersInTeam(teamOne).forEach(teamPlayer -> {
                     setupPlayer(teamPlayer, arena.getLocations().getLeft());
                 });
 
-                TournamentTeam teamTwo = teamsInTournament.dequeue();
-                teamTwo.getTournamentPlayersAsPlayers().forEach(teamPlayer -> {
+                Team teamTwo = teamsInTournament.dequeue();
+                TeamsAPI.getAllPlayersInTeam(teamTwo).forEach(teamPlayer -> {
                     setupPlayer(teamPlayer, arena.getLocations().getRight());
                 });
 
                 arena.setCurrentlyFighting(new Pair<>(teamOne, teamTwo));
                 arena.setInUse(true);
 
-                this.plugin.getTournamentManager().getTournamentMatchList().add(new TournamentMatch(teamOne, teamTwo, arena));
+                this.plugin.getTournamentManager().getTournamentMatchList().add(new TournamentMatch(teamOne, teamTwo, arena, plugin.getTournamentManager().getTournamentTeamSize(), plugin.getTournamentManager().getTournamentTeamSize()));
            }
 
 
@@ -137,23 +147,66 @@ public class TournamentManager {
 
     private void setupPlayer(Player player, Location location) {
         player.teleport(location);
-        player.setMaxHealth(20);
-        player.setHealth(20);
         giveLoot(player);
+        player.setHealth(player.getMaxHealth());
     }
 
     private void giveLoot(Player player) {
-        player.getInventory().setBoots(new ItemBuilder(Material.DIAMOND_BOOTS, "&6Tournament Armor").addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 2).setUnbreakable(true).build());
-        player.getInventory().setLeggings(new ItemBuilder(Material.DIAMOND_LEGGINGS, "&6Tournament Armor").addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 2).setUnbreakable(true).build());
-        player.getInventory().setChestplate(new ItemBuilder(Material.DIAMOND_CHESTPLATE, "&6Tournament Armor").addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 2).setUnbreakable(true).build());
-        player.getInventory().setHelmet(new ItemBuilder(Material.DIAMOND_HELMET, "&6Tournament Armor").addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 2).setUnbreakable(true).build());
-        player.getInventory().setItem(0, new ItemBuilder(Material.DIAMOND_SWORD, "&6Tournament Weapon").addEnchantment(Enchantment.DAMAGE_ALL, 3).build());
+        ArmorSet armorSet = this.armorSet == null ? ArmorSetRegister.getInstance().getArmorSetFromID("lucid") : this.armorSet;
+        StarItem starItem = this.starItem == null ? StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("blurredsoaker") : this.starItem;
+        AdminWeapon adminWeapon = this.adminWeapon == null ? AdminWeaponsPlugin.getInstance().getAdminWeaponRegister().getAdminWeaponFromID("hofund") : this.adminWeapon;
+        Mask mask = this.mask == null ? MasksRegister.getInstance().getMaskFromID("reindeer") : this.mask;
+
+        List<ItemStack> finalItems = new ArrayList<>();
+        List<ItemStack> items = armorSet.getSetItemsWithData();
+        for(ItemStack itemStack : items) {
+            ItemBuilder itemBuilder = new ItemBuilder(itemStack);
+            itemBuilder.setName("&6&lTournament " + StringUtils.getProperCase(itemStack.getType().name().split("_")[1]));
+            ItemStack finalItemStack = itemBuilder.colorize().build();
+            EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(finalItemStack);
+            for(String enchantName : GodsetUtils.enchantments.get(finalItemStack.getType().name().split("_")[1].toLowerCase())) {
+                net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment enchantment = EnchantRegister.getInstance().getEnchantmentFromID(enchantName);
+                enchantedItemBuilder.addEnchantment(enchantment, enchantment.getMax());
+            }
+            enchantedItemBuilder.sortEnchantLore();
+            enchantedItemBuilder.setProtected(true);
+            if(enchantedItemBuilder.hasEnchantment("gears")) enchantedItemBuilder.removeEnchantment("gears");
+
+            ItemStack finalItem = enchantedItemBuilder.build();
+            if(itemStack.getType() == Material.DIAMOND_HELMET) {
+                ItemBuilder itemBuilder1 = new ItemBuilder(finalItem);
+                itemBuilder1.addLore("&f&lSTAR ITEM: " + starItem.getDisplayName());
+                itemBuilder1.addLore("&7&lATTACHED: " + mask.getDisplayName());
+                NBTItem nbtItem = new NBTItem(itemBuilder1.colorize().build());
+                nbtItem.setString("starItem", starItem.getID());
+                NBTCompound cosmicData = nbtItem.getOrCreateCompound("cosmicData");
+                cosmicData.setString("maskType", mask.getID());
+                finalItem = nbtItem.getItem();
+            }
+
+            finalItems.add(finalItem);
+        }
+        player.getInventory().addItem(adminWeapon.buildItem());
+        player.getInventory().setHelmet(finalItems.get(0));
+        player.getInventory().setChestplate(finalItems.get(1));
+        player.getInventory().setLeggings(finalItems.get(2));
+        player.getInventory().setBoots(finalItems.get(3));
         player.getInventory().setItem(1, new ItemStack(Material.ENDER_PEARL, 16));
         Potion splash = new Potion(PotionType.INSTANT_HEAL, 2);
         splash.setSplash(true);
         while(InventoryUtils.hasAvailableSlot(player)) {
             player.getInventory().addItem(splash.toItemStack(1));
         }
+        ArmorEquipEvent armorEquipEvent1 = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.BOOTS, new ItemStack(Material.AIR), finalItems.get(0));
+        Bukkit.getServer().getPluginManager().callEvent(armorEquipEvent1);
+        ArmorEquipEvent armorEquipEvent2 = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.LEGGINGS, new ItemStack(Material.AIR), finalItems.get(1));
+        Bukkit.getServer().getPluginManager().callEvent(armorEquipEvent2);
+        ArmorEquipEvent armorEquipEvent3 = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.CHESTPLATE, new ItemStack(Material.AIR), finalItems.get(2));
+        Bukkit.getServer().getPluginManager().callEvent(armorEquipEvent3);
+        ArmorEquipEvent armorEquipEvent4 = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.HELMET, new ItemStack(Material.AIR), finalItems.get(3));
+        Bukkit.getServer().getPluginManager().callEvent(armorEquipEvent4);
+
+        Bukkit.getServer().getScheduler().runTaskLater(this.plugin, () -> PotionEffectUtils.bless(player), 1L);
     }
 
 
