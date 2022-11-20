@@ -72,7 +72,7 @@ public class DestroyCoreListener implements Listener {
 
     private void handleRewards(Location location, int max) {
         AtomicInteger test = new AtomicInteger(0);
-        this.taskID = this.plugin.getServer().getScheduler().scheduleAsyncRepeatingTask(this.plugin, () -> {
+        this.taskID = this.plugin.getServer().getScheduler().scheduleSyncRepeatingTask(this.plugin, () -> {
             test.addAndGet(1);
             if(test.get() >= max) {
                 location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.SEASON_KEY));
