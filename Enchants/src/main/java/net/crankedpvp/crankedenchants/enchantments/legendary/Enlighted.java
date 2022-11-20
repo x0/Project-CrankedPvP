@@ -12,9 +12,9 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 public class Enlighted extends ArmorIncomingPVPDamageEventEnchant {
 
     @ConfigValue
-    private double procChance = 0.075;
+    public double procChance = 0.075;
     @ConfigValue
-    private int cooldown = 20;
+    public int cooldown = 20;
 
     public Enlighted() {
         super("Enlighted", EnchantTier.LEGENDARY, true, 3, GearType.ARMOR, "Has a chance to heal you", "while taking damage");

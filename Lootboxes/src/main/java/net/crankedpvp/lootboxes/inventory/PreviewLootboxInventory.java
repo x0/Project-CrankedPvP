@@ -25,7 +25,7 @@ public class PreviewLootboxInventory {
         this.previewInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.previewInventory.getFiller().fillBorder(new GuiItem(GuiUtil.createFillerItem()));
         ItemBuilder info = new ItemBuilder(Material.BOOK_AND_QUILL, "&aPreview Loot");
-        if (player.hasPermission("preview.*")) {
+        if (player.hasPermission("cranked.admin")) {
             info.addLoreLine("&7Left-Click to add reward to your inventory");
             info.addLoreLine("&7Right-Click to remove a reward");
         }
@@ -43,7 +43,7 @@ public class PreviewLootboxInventory {
         for (Reward reward : plugin.getLootboxRegister().getLootbox(name).getRewards()) {
             ItemStack item = reward.getItemStack();
             this.previewInventory.addItem(new GuiItem(item, event -> {
-                if (player.hasPermission("lootboxes.admin")) {
+                if (player.hasPermission("cranked.admin")) {
                     if (event.isShiftClick() && event.isRightClick()) {
                         plugin.getLootboxManager().removeItemFromLootbox(player, item, name);
                         ItemStack itemStack = item.clone();

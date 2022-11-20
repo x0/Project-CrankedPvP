@@ -18,9 +18,7 @@ import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.entity.ExplosionPrimeEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 
-import java.io.File;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -58,12 +56,12 @@ public class TntListener implements Listener {
 
     @EventHandler(priority=EventPriority.MONITOR, ignoreCancelled=true)
     public void onTNTBreak(BlockBreakEvent e) {
-        if (e.getBlock().getType() == Material.TNT && tnt_tracker.containsKey((Object)e.getBlock().getLocation())) {
+        if (e.getBlock().getType() == Material.TNT && tnt_tracker.containsKey(e.getBlock().getLocation())) {
             e.setCancelled(true);
             Location loc = e.getBlock().getLocation();
             e.getBlock().setType(Material.AIR);
-            e.getBlock().getWorld().dropItemNaturally(loc, tnt_tracker.get((Object)loc).getTNTItem());
-            tnt_tracker.remove((Object)loc);
+            e.getBlock().getWorld().dropItemNaturally(loc, tnt_tracker.get(loc).getTNTItem());
+            tnt_tracker.remove(loc);
         }
     }
 
@@ -77,7 +75,7 @@ public class TntListener implements Listener {
                 return;
             }
             Location loc = tntPrimed.getSource().getBukkitEntity().getLocation();
-            TNTTypes tnt_type = tnt_tracker.remove((Object)loc);
+            TNTTypes tnt_type = tnt_tracker.remove(loc);
             if (tnt_type != null) {
                 customTnt.put(e.getEntity().getUniqueId(), tnt_type);
             }
@@ -115,17 +113,17 @@ public class TntListener implements Listener {
                     break;
                 case MIMIC:
                     final Location l = tnt.getLocation();
-                    Bukkit.getScheduler().runTaskLater((Plugin)CustomExplosionsPlugin.getInstance(), new Runnable() {
+                    Bukkit.getScheduler().runTaskLater(CustomExplosionsPlugin.getInstance(), new Runnable() {
                         public void run() {
                             TntListener.this.spawnFastExplosion(l);
                         }
                     },100L);
-                    Bukkit.getScheduler().runTaskLater((Plugin)CustomExplosionsPlugin.getInstance(), new Runnable() {
+                    Bukkit.getScheduler().runTaskLater(CustomExplosionsPlugin.getInstance(), new Runnable() {
                         public void run() {
                             spawnFastExplosion(l);
                         }
                     },200L);
-                    Bukkit.getScheduler().runTaskLater((Plugin)CustomExplosionsPlugin.getInstance(), new Runnable() {
+                    Bukkit.getScheduler().runTaskLater(CustomExplosionsPlugin.getInstance(), new Runnable() {
                         public void run() {
                             spawnFastExplosion(l);
                         }
@@ -159,7 +157,7 @@ public class TntListener implements Listener {
 
     private void spawnFastExplosion(Location l, boolean onlyAir) {
         Material type = l.getBlock().getType();
-        if (onlyAir && type != Material.AIR || !this.nonSolidBlocks.contains((Object)type)) {
+        if (onlyAir && type != Material.AIR || !this.nonSolidBlocks.contains(type)) {
             return;
         }
         TNTPrimed tnt = (TNTPrimed)l.getWorld().spawnEntity(l, EntityType.PRIMED_TNT);

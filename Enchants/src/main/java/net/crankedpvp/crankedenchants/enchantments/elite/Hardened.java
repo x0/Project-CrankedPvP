@@ -18,16 +18,16 @@ import xyz.xenondevs.particle.ParticleEffect;
 public class Hardened extends ArmorIncomingPVPDamageEventEnchant implements Reloadable {
 
     @ConfigValue
-    private double procChance = 0.2;
+    public double procChance = 0.2;
 
-    private ParticleBuilder particle;
+    public ParticleBuilder particle;
 
     @ConfigValue
-    private int particleAmount = 10;
+    public int particleAmount = 10;
     @ConfigValue
-    private double particleYoffset = 0.3;
+    public double particleYoffset = 0.3;
     @ConfigValue
-    private double particleSpeed = 0.1;
+    public double particleSpeed = 0.1;
 
     public Hardened() {
         super("Hardened", EnchantTier.ELITE, false, 3, GearType.ARMOR, "Armor takes less durability damage.");
@@ -39,7 +39,7 @@ public class Hardened extends ArmorIncomingPVPDamageEventEnchant implements Relo
             this.particle.setLocation(victim.getLocation()).display(PVPUtils.getNearbyPlayersExceptPlayer(victim, 30));
             for (ItemStack itemStack : victim.getInventory().getArmorContents()) {
                 if (!ItemUtils.isArmor(itemStack)) continue;
-                itemStack.setDurability((short) (itemStack.getDurability() - enchantInfo.getLevel() + 2));
+                itemStack.setDurability((short) (itemStack.getDurability() - (enchantInfo.getLevel() + 2)));
             }
         }
     }

@@ -15,11 +15,11 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 public class Deathbringer extends ArmorOutgoingPVPDamageEventEnchant {
 
     @ConfigValue
-    private double procChance = 0.03;
+    public double procChance = 0.03;
     @ConfigValue
-    private double damageBuff = 25;
+    public double damageBuff = 25;
     @ConfigValue
-    private int cooldown = 5;
+    public int cooldown = 5;
 
     public Deathbringer() {
         super("Deathbringer", EnchantTier.LEGENDARY, false, 3, GearType.ARMOR, "Has a chance to deal double damage", "to your target.");

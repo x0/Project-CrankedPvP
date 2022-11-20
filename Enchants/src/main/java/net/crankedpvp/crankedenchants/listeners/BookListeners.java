@@ -122,7 +122,7 @@ public class BookListeners implements Listener {
             case FAIL:
                 event.setCancelled(true);
                 event.setCursor(null);
-                player.playSound(player.getLocation(), Sound.ANVIL_LAND, 5.0F, 0.1F);
+                player.playSound(player.getLocation(), Sound.ANVIL_LAND, 3.0F, 0.1F);
                 break;
             case SUCCESS:
                 event.setCancelled(true);

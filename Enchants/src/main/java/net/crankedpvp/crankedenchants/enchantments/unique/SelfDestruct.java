@@ -47,6 +47,7 @@ public class SelfDestruct extends ArmorIncomingPVPDamageEventEnchant {
         if (event.getEntity() != null && event.getEntity().hasMetadata("SelfDestructTNT")) {
             event.setYield(0.0f);
             event.blockList().clear();
+            event.setCancelled(true);
             if (!PVPUtils.canPvPInRegion(event.getLocation())) return;
             Location loc = event.getLocation();
             loc.getWorld().playSound(loc, Sound.EXPLODE, 1.0f, 1.0f);

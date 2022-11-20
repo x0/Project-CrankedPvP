@@ -29,7 +29,7 @@ public class AdminLootboxInventory {
 
         Map<String, Lootbox> lootboxObjectMap = plugin.getLootboxRegister().getLootboxes();
 
-        this.lootboxMenu = new PaginatedGui(6, 36, "Cranked Lootboxes");
+        this.lootboxMenu = new PaginatedGui(6, 28, "Cranked Lootboxes");
         this.lootboxMenu.setDefaultClickAction(event -> event.setCancelled(true));
         this.lootboxMenu.getFiller().fillBorder(new GuiItem(GuiUtil.createFillerItem()));
         ItemStack info = new ItemBuilder(Material.BOOK_AND_QUILL, CC.translate("&cCranked&fPvP &cLootboxes")).build();
@@ -52,7 +52,7 @@ public class AdminLootboxInventory {
                 .forEach(lootbox -> {
                     ItemStack itemStack = lootbox.getValue().createLootbox(1);
                     this.lootboxMenu.addItem(new GuiItem(itemStack, event -> {
-                        if(player.hasPermission("lootboxes.admin")) {
+                        if(player.hasPermission("cranked.admin")) {
                             player.getInventory().addItem(itemStack);
                             player.sendMessage(CC.translate(Language.PREFIX.getMessage() + "&aYou have been given a " + lootbox.getKey() + " lootbox"));
                             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);

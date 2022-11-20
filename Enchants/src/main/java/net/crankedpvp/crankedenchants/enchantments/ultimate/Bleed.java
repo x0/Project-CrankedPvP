@@ -11,7 +11,6 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
-import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Effect;
@@ -27,7 +26,7 @@ import org.bukkit.potion.PotionEffectType;
 public class Bleed extends WeaponDamageEventEnchant {
 
     @ConfigValue
-    private double procChance = 0.006;
+    public double procChance = 0.006;
 
     public Bleed() {
         super("Bleed", EnchantTier.ULTIMATE, 6, GearType.AXE, "Applies bleed stacks to enemies that", "decrease their movement speed.");
