@@ -6,6 +6,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.teams.TeamsAPI;
 import net.crankedpvp.tournaments.CrankedTournaments;
+import net.crankedpvp.tournaments.TournamentsAPI;
 import net.crankedpvp.tournaments.inventory.TournamentInventory;
 import net.crankedpvp.tournaments.tasks.TournamentStartTask;
 import org.bukkit.Bukkit;
@@ -129,10 +130,10 @@ public class TournamentCommand extends CommandBase {
         player.teleport(plugin.getTournamentManager().getWaitingRoomLocation());
         player.sendMessage(CC.translate("&aYou have successfully joined the tournament"));
         if(!TeamsAPI.hasTeam(player)) {
-            plugin.getTournamentManager().getTeamParticipants().add(TeamsAPI.createTeam(player));
+            plugin.getTournamentManager().getTeamParticipants().add(TournamentsAPI.createTournamentTeam(player));
             return;
         }
-        plugin.getTournamentManager().getTeamParticipants().add(TeamsAPI.getTeamFromPlayer(player));
+        plugin.getTournamentManager().getTeamParticipants().add(TournamentsAPI.getTournamentTeamFromPlayer(player));
     }
 
     @SubCommand("leave")
@@ -169,7 +170,7 @@ public class TournamentCommand extends CommandBase {
         }
 
         plugin.getTournamentManager().getTournamentParticipants().remove(player);
-        plugin.getTournamentManager().getTeamQueue().removeFromQueue(TeamsAPI.getTeamFromPlayer(player));
+        plugin.getTournamentManager().getTeamQueue().removeFromQueue(TournamentsAPI.getTournamentTeamFromPlayer(player));
         player.playSound(player.getLocation(), Sound.CHICKEN_EGG_POP, 2.0F, 2.0F);
         player.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
         player.sendMessage(CC.translate("&aYou have successfully left the tournament"));

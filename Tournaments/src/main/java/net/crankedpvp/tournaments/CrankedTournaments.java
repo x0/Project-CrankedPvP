@@ -16,6 +16,9 @@ import org.bukkit.plugin.java.JavaPlugin;
 public class CrankedTournaments extends JavaPlugin {
 
     @Getter
+    private static CrankedTournaments instance;
+
+    @Getter
     private TournamentManager tournamentManager;
 
     @Getter
@@ -23,6 +26,8 @@ public class CrankedTournaments extends JavaPlugin {
 
     @Override
     public void onEnable() {
+
+        instance = this;
 
         saveDefaultConfig();
 

@@ -11,7 +11,5 @@ public class TournamentMatch {
     private TournamentTeam teamOne;
     private TournamentTeam teamTwo;
     private Arena arena;
-    private int teamOneLives;
-    private int teamTwoLives;
 
 }

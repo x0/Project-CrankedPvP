@@ -4,7 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.Pair;
-import net.crankedpvp.teams.struct.Team;
 import org.bukkit.Location;
 
 @Getter @AllArgsConstructor @Setter
@@ -12,7 +11,7 @@ public class Arena {
 
     private String id;
     private Pair<Location, Location> locations;
-    private Pair<Team, Team> currentlyFighting;
+    private Pair<TournamentTeam, TournamentTeam> currentlyFighting;
     private int currentTimeStamp;
     private boolean inUse;
 

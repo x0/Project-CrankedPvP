@@ -35,8 +35,8 @@ public class TournamentInventory {
             ItemBuilder itemBuilder = new ItemBuilder(Material.WOOL, "&fArena: " + arena.getId());
             itemBuilder.setColor(DyeColor.WHITE);
             if(arena.isInUse()) {
-                Player player1 = arena.getCurrentlyFighting().getLeft().getLeader();
-                Player player2 = arena.getCurrentlyFighting().getRight().getLeader();
+                Player player1 = arena.getCurrentlyFighting().getLeft().getTournamentTeamLeader();
+                Player player2 = arena.getCurrentlyFighting().getRight().getTournamentTeamLeader();
                 itemBuilder.setColor(DyeColor.RED);
                 itemBuilder.setLore(Arrays.asList(
                         "&bTeam One: &f" + player1.getName() + " &7&o(" + NumberUtils.round(player1.getHealth(), 1) + ")",
