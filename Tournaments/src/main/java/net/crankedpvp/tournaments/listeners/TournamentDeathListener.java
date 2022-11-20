@@ -173,4 +173,5 @@ public class TournamentDeathListener implements Listener {
         player.removePotionEffect(PotionEffectType.SPEED);
     }
 
+
 }

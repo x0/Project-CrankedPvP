@@ -5,6 +5,7 @@ import net.crankedpvp.teams.TeamsAPI;
 import net.crankedpvp.teams.struct.Team;
 import net.crankedpvp.tournaments.CrankedTournaments;
 import net.crankedpvp.tournaments.objects.TournamentMatch;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -30,7 +31,7 @@ public class PlayerQuitListener implements Listener {
             if(plugin.getTournamentManager().getTournamentTeamSize() == 1) {
                 if(tournamentMatch.getTeamOne().getLeader().equals(player1) || tournamentMatch.getTeamTwo().getLeader().equals(player1)) {
 
-                    player1.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
+                    player1.teleport(Bukkit.getWorld("world").getSpawnLocation());
 
                     if(tournamentMatch.getTeamOne().getLeader().equals(player1)) {
                         player2 = tournamentMatch.getTeamTwo().getLeader();
@@ -40,7 +41,7 @@ public class PlayerQuitListener implements Listener {
                     }
 
                     for(Player player : plugin.getTournamentManager().getTournamentParticipants()) {
-                        player.sendMessage(CC.translate("&6Tournaments &8| &7" + player2.getName() + " &ehas beaten the player &7" + player1.getName() + " &ein a tournament match"));
+                        player.sendMessage(CC.translate("&6&lTournaments &8➥ &eThe player &6" + player2.getName() + " &ehas beaten &6" + player1.getName() + " &ein a tournament match"));
                     }
 
                     tournamentMatch.getArena().reset();
@@ -71,7 +72,7 @@ public class PlayerQuitListener implements Listener {
 
                 if(plugin.getTournamentManager().getTournamentParticipants().contains(player1)) {
 
-                    player1.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
+                    player1.teleport(Bukkit.getWorld("world").getSpawnLocation());
                     if(plugin.getTournamentManager().getTeamQueue().contains(TeamsAPI.getTeamFromPlayer(player1)))
                         plugin.getTournamentManager().getTeamQueue().removeFromQueue(TeamsAPI.getTeamFromPlayer(player1));
                     plugin.getTournamentManager().getTournamentParticipants().remove(player1);

@@ -4,6 +4,7 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.crankedutils.utils.Queue;
 import net.crankedpvp.tournaments.commands.TournamentCommand;
+import net.crankedpvp.tournaments.listeners.PlayerKickListener;
 import net.crankedpvp.tournaments.listeners.PlayerQuitListener;
 import net.crankedpvp.tournaments.listeners.TempFix;
 import net.crankedpvp.tournaments.listeners.TournamentDeathListener;
@@ -51,6 +52,7 @@ public class CrankedTournaments extends JavaPlugin {
         pluginManager.registerEvents(new TournamentDeathListener(this), this);
         pluginManager.registerEvents(new PlayerQuitListener(this), this);
         pluginManager.registerEvents(new TempFix(this), this);
+        pluginManager.registerEvents(new PlayerKickListener(this), this);
     }
 
     public Location getLocationFromString(String string) {

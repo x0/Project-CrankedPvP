@@ -70,7 +70,7 @@ public class TournamentInventory {
     }
 
     private ItemStack buildMaskPickerItem() {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.SKULL, "&d&lMask",
+        ItemBuilder itemBuilder = new ItemBuilder(Material.SKULL_ITEM, "&d&lMask",
                 "&7Admins can click here to choose",
                 "&7which mask should be used for",
                 "&7the tournament");
@@ -95,12 +95,14 @@ public class TournamentInventory {
                 "&7event and prove to the players that",
                 "&7you are the best.");
 
+
         Map<String, Arena> arenaMap = CrankedTournaments.getInstance().getArenaRegister().getArenas();
         arenaMap.values().forEach(arena -> {
             String inUse = arena.isInUse() ? "&c&lACTIVE" : "&a&lOPEN";
             itemBuilder.addLoreLine("");
             itemBuilder.addLoreLine("&c&l" + arena.getId());
-            itemBuilder.addLoreLine(" &f* &c" + arena.getCurrentlyFighting().getLeft().getLeader().getName() + "'s Team &fvs &c" + arena.getCurrentlyFighting().getLeft().getLeader().getName() + "'s team");
+            if(arena.isInUse())
+                itemBuilder.addLoreLine(" &f* &c" + arena.getCurrentlyFighting().getLeft().getLeader().getName() + "'s Team &fvs &c" + arena.getCurrentlyFighting().getRight().getLeader().getName() + "'s team");
             itemBuilder.addLore(" &f* &f&lStatus: " + inUse);
         });
 

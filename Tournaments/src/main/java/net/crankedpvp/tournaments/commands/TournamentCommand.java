@@ -232,6 +232,7 @@ public class TournamentCommand extends CommandBase {
         this.tournamentStartTask.cancel();
         plugin.getTournamentManager().getTournamentParticipants().clear();
         plugin.getTournamentManager().getTeamQueue().clear();
+        plugin.getTournamentManager().getTournamentMatchList().clear();
         player.sendMessage(CC.translate("&aYou have successfully ended a tournament"));
         player.playSound(player.getLocation(), Sound.BAT_TAKEOFF, 2.0F, 2.0F);
         plugin.getTournamentManager().setActive(false);
@@ -270,7 +271,7 @@ public class TournamentCommand extends CommandBase {
         commandSender.sendMessage("");
         commandSender.sendMessage(CC.translate(" &2* &a/tournament start <type>"));
         commandSender.sendMessage(CC.translate(" &2* &a/tournament end"));
-        commandSender.sendMessage(CC.translate(" &2* &a/tournament reload"));
+        //commandSender.sendMessage(CC.translate(" &2* &a/tournament reload"));
         commandSender.sendMessage(CC.translate("&a-------[ &2Tournaments  &a]-------"));
     }
 
