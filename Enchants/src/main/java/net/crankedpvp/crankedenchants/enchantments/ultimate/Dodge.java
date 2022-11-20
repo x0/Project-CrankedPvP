@@ -17,22 +17,22 @@ import xyz.xenondevs.particle.ParticleEffect;
 public class Dodge extends ArmorIncomingPVPDamageEventEnchant implements Reloadable {
 
     @ConfigValue
-    private double procChance = 0.0008;
+    public double procChance = 0.0008;
     @ConfigValue
-    private double procChanceWhenSneaking = 0.002;
+    public double procChanceWhenSneaking = 0.002;
     @ConfigValue
-    private long cooldown = 5;
+    public long cooldown = 5;
     @ConfigValue
     private String message = "&e*DODGED*";
 
-    private ParticleBuilder particle;
+    public ParticleBuilder particle;
 
     @ConfigValue
-    private int particleAmount = 50;
+    public int particleAmount = 50;
     @ConfigValue
-    private double particleYoffset = 1.0;
+    public double particleYoffset = 1.0;
     @ConfigValue
-    private double particleSpeed = 0.1;
+    public double particleSpeed = 0.1;
 
     public Dodge() {
         super("Dodge", EnchantTier.ULTIMATE, false, 5, GearType.ARMOR, "Has a chance to dodge physical", "attacks, increased chance when sneaking.");

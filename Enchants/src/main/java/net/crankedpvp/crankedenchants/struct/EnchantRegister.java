@@ -9,8 +9,7 @@ import net.crankedpvp.crankedenchants.enchantments.cursed.AntiLife;
 import net.crankedpvp.crankedenchants.enchantments.cursed.Fat;
 import net.crankedpvp.crankedenchants.enchantments.cursed.KeyGrind;
 import net.crankedpvp.crankedenchants.enchantments.elite.*;
-import net.crankedpvp.crankedenchants.enchantments.heroic.AtomicDetonate;
-import net.crankedpvp.crankedenchants.enchantments.heroic.GodlyOverload;
+import net.crankedpvp.crankedenchants.enchantments.heroic.*;
 import net.crankedpvp.crankedenchants.enchantments.legendary.*;
 import net.crankedpvp.crankedenchants.enchantments.simple.*;
 import net.crankedpvp.crankedenchants.enchantments.soul.*;
@@ -61,7 +60,8 @@ public class EnchantRegister {
         );
 
         //register heroic enchantments
-        registerAll(new AtomicDetonate(), new GodlyOverload());
+        registerAll(new AtomicDetonate(), new GodlyOverload(), new DivineEnlighted(), new EtherealDodge(), new PlanetaryDeathbringer(), new SoulHardened(),
+                new DeepBleed());
         this.register(new Platemail());
     }
 

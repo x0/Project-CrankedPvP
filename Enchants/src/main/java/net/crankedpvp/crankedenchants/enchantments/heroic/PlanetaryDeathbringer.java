@@ -1,9 +1,9 @@
 package net.crankedpvp.crankedenchants.enchantments.heroic;
 
 import com.massivecraft.factions.util.CC;
+import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.cooldowns.DoubleDamageCooldown;
-import net.crankedpvp.crankedenchants.struct.EnchantRegister;
-import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedenchants.enchantments.legendary.Deathbringer;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorOutgoingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
@@ -17,27 +17,22 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 public class PlanetaryDeathbringer  extends ArmorOutgoingPVPDamageEventEnchant implements HeroicEnchantment {
 
-    @ConfigValue
-    private double procChance = 0.03;
-    @ConfigValue
-    private double damageBuff = 30;
-    @ConfigValue
-    private int cooldown = 4;
 
-    private Enchantment baseEnchantment;
+    private Deathbringer baseEnchantment;
 
     public PlanetaryDeathbringer() {
-        super("Planetary Deathbringer", EnchantTier.HEROIC, false, 3, GearType.ARMOR, "Has a chance to deal 2.5 damage", "to your target.");
-        this.baseEnchantment = EnchantRegister.getInstance().getEnchantmentFromID(this.getBaseEnchantment());
+        super("Planetary Deathbringer", EnchantTier.HEROIC, false, 3, GearType.ARMOR, "Has a chance to deal 2.5x damage", "to your target.");
+        Enchantment enchantment = CrankedEnchants.getInstance().getEnchantRegister().getEnchantmentFromID(this.getBaseEnchantment());
+        if(enchantment instanceof Deathbringer) this.baseEnchantment = (Deathbringer) enchantment;
     }
 
     @Override
     public void runOutgoingDamageEvent(EntityDamageByEntityEvent event, Player attacker, LivingEntity victim, EnchantInfo enchantInfo) {
-        if (Math.random() < procChance * (this.baseEnchantment.getMax() + enchantInfo.getLevel())) {
+        if (Math.random() < this.baseEnchantment.procChance * (this.baseEnchantment.getMax() + enchantInfo.getLevel())) {
             if (CooldownUtils.isCooldownActive(attacker, "doubleDamageCooldown")) return;
-            CooldownUtils.registerCooldown(attacker, new DoubleDamageCooldown("doubleDamageCooldown", cooldown));
-            super.getDamageHandler().increaseDamage(damageBuff, event, this.getName());
-            attacker.sendMessage(CC.translate("&6&l** PLANETARY DEATHBRINGER **"));
+            CooldownUtils.registerCooldown(attacker, new DoubleDamageCooldown("doubleDamageCooldown", this.baseEnchantment.cooldown));
+            super.getDamageHandler().increaseDamage(this.baseEnchantment.damageBuff, event, this.getName());
+            attacker.sendMessage(CC.translate("&d&l** PLANETARY DEATHBRINGER **"));
         }
     }
 

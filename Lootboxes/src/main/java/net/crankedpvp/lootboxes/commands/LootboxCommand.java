@@ -8,11 +8,14 @@ import net.crankedpvp.lootboxes.CrankedLootboxes;
 import net.crankedpvp.lootboxes.inventory.AdminLootboxInventory;
 import net.crankedpvp.lootboxes.inventory.CurrentLootboxInventory;
 import net.crankedpvp.lootboxes.language.Language;
+import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import java.io.File;
+import java.util.HashMap;
+import java.util.Map;
 
 @Command("lootbox")
 @Alias({"lootboxes", "lb", "crankedlootbox"})
@@ -27,7 +30,7 @@ public class LootboxCommand extends CommandBase {
     public void defaultCommand(CommandSender commandSender) {
         Player player = (Player) commandSender;
 
-        if(player.hasPermission("lootboxes.admin")) {
+        if(player.hasPermission("cranked.admin")) {
             sendAdminHelpMessage(player);
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
             return;
@@ -41,7 +44,7 @@ public class LootboxCommand extends CommandBase {
     @SubCommand("help")
     @Alias("support")
     @WrongUsage("&eUsage: /lootbox help")
-    @Permission("lootboxes.admin")
+    @Permission("cranked.admin")
     public void helpCommand(CommandSender commandSender) {
         Player player = (Player) commandSender;
 
@@ -51,7 +54,7 @@ public class LootboxCommand extends CommandBase {
 
     @SubCommand("create")
     @Alias({"make", "new"})
-    @Permission("lootboxes.admin")
+    @Permission("cranked.admin")
     @WrongUsage("&eUsage: /lootbox create <name> [amount of rewards]")
     public void createCommand(CommandSender commandSender, String lootbox, @Optional Integer amountOfRewards) {
         Player player = (Player) commandSender;
@@ -70,7 +73,7 @@ public class LootboxCommand extends CommandBase {
 
     @SubCommand("delete")
     @Alias({"remove", "del"})
-    @Permission("lootboxes.admin")
+    @Permission("cranked.admin")
     @WrongUsage("&eUsage: /lootbox delete <lootbox>")
     public void deleteCommand(CommandSender commandSender, @Completion("#lootboxes") String lootbox) {
         Player player = (Player) commandSender;
@@ -88,7 +91,7 @@ public class LootboxCommand extends CommandBase {
 
     @SubCommand("disable")
     @Alias("unload")
-    @Permission("lootboxes.admin")
+    @Permission("cranked.admin")
     @WrongUsage("&eUsage: /lootbox disable <lootbox>")
     public void disableCommand(CommandSender commandSender, @Completion("#lootboxes") String lootbox) {
         Player player = (Player) commandSender;
@@ -109,7 +112,7 @@ public class LootboxCommand extends CommandBase {
 
     @SubCommand("enable")
     @Alias("load")
-    @Permission("lootboxes.admin")
+    @Permission("cranked.admin")
     @WrongUsage("&eUsage: /lootbox enable <lootbox>")
     public void enableCommand(CommandSender commandSender, @Completion("#lootboxes") String lootbox) {
         Player player = (Player) commandSender;
@@ -129,7 +132,7 @@ public class LootboxCommand extends CommandBase {
 
     @SubCommand("reload")
     @Alias("restart")
-    @Permission("lootboxes.admin")
+    @Permission("cranked.admin")
     @WrongUsage("&eUsage: /lootbox reload [lootbox]")
     public void reloadCommand(CommandSender commandSender, @Optional @Completion("#lootboxes") String lootbox) {
         Player player = (Player) commandSender;
@@ -155,7 +158,7 @@ public class LootboxCommand extends CommandBase {
 
     @SubCommand("list")
     @Alias({"all", "view"})
-    @Permission("lootboxes.admin")
+    @Permission("cranked.admin")
     @WrongUsage("&eUsage: /lootbox list")
     public void listCommand(CommandSender commandSender) {
         Player player = (Player) commandSender;
@@ -178,6 +181,7 @@ public class LootboxCommand extends CommandBase {
     @SubCommand("setweekly")
     @Alias({"setweekly", "setweeklylootbox"})
     @WrongUsage("&eUsage: /lootbox setweekly <lootbox>")
+    @Permission("cranked.admin")
     public void setWeeklyCommand(CommandSender commandSender, @Completion("#lootboxes") String lootbox) {
         Player player = (Player) commandSender;
 
@@ -194,7 +198,7 @@ public class LootboxCommand extends CommandBase {
 
     @SubCommand("give")
     @Alias("send")
-    @Permission("lootboxes.admin")
+    @Permission("cranked.admin")
     @WrongUsage("&eUsage: /lootbox give <player> <lootbox> [amount]")
     public void giveCommand(CommandSender commandSender, @Completion("#players")Player player, @Completion("#lootboxes") String lootbox, @Optional Integer amount) {
         if(amount == null) amount = 1;
@@ -215,12 +219,12 @@ public class LootboxCommand extends CommandBase {
         commandSender.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_GIVEN.getMessage().replace("%lootbox%", lootbox));
         //sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
         //player.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
-        player.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_RECEIVED.getMessage().replace("%lootbox%", this.plugin.getLootboxRegister().getLootbox(lootbox).getDisplayname()));
+        player.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_RECEIVED.getMessage().replace("%lootbox%", CC.translate(this.plugin.getLootboxRegister().getLootbox(lootbox).getDisplayname())));
     }
 
     @SubCommand("giveall")
     @Alias("sendall")
-    @Permission("lootboxes.admin")
+    @Permission("cranked.admin")
     @WrongUsage("&eUsage: /lootbox giveall <lootbox> [amount]")
     public void giveCommand(CommandSender commandSender, @Completion("#lootboxes") String lootbox, @Optional Integer amount) {
         if(amount == null) amount = 1;
@@ -231,21 +235,31 @@ public class LootboxCommand extends CommandBase {
             return;
         }
 
-        Integer finalAmount = amount;
-        this.plugin.getServer().getOnlinePlayers().forEach(player -> {
-            this.plugin.getLootboxManager().giveLootbox(player, this.plugin.getLootboxRegister().getLootbox(lootbox), finalAmount);
-            player.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_RECEIVED.getMessage().replace("%lootbox%",  this.plugin.getLootboxRegister().getLootbox(lootbox).getDisplayname()));
-            player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
-        });
-
         commandSender.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_GIVEN.getMessage().replace("%lootbox%", lootbox));
         SoundUtils.tryPlaySuccessSound(commandSender);
+
+        final Map<String, Integer> ipMap = new HashMap<>();
+        for (final Player p : Bukkit.getOnlinePlayers()) {
+            if (p.getUniqueId().toString().equals(((Player) commandSender).getUniqueId().toString())) {
+                continue;
+            }
+            final String ip = p.getAddress().getAddress().toString();
+            if (ipMap.containsKey(ip) && ipMap.get(ip) > 0) {
+                continue;
+            }
+
+            this.plugin.getLootboxManager().giveLootbox(p, this.plugin.getLootboxRegister().getLootbox(lootbox), amount);
+            p.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_RECEIVED.getMessage().replace("%lootbox%",  CC.translate(this.plugin.getLootboxRegister().getLootbox(lootbox).getDisplayname())));
+
+            p.playSound(p.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+            ipMap.put(ip, ipMap.getOrDefault(ip, 0) + 1);
+        }
     }
 
 
     @SubCommand("addreward")
     @Alias({"additem", "addloot"})
-    @Permission("lootboxes.admin")
+    @Permission("cranked.admin")
     @WrongUsage("&eUsage: /lootbox addreward <lootbox> <chance> [jackpot]")
     public void addItemCommand(CommandSender commandSender, @Completion("#lootboxes") String lootbox, Double chance, @Optional Boolean jackpot) {
         if (jackpot == null)
@@ -255,7 +269,7 @@ public class LootboxCommand extends CommandBase {
 
     @SubCommand("removereward")
     @Alias({"removeitem", "removeloot"})
-    @Permission("lootboxes.admin")
+    @Permission("cranked.admin")
     public void removeItemCommand(CommandSender commandSender, @Completion("#lootboxes") String lootbox) {
         Player player = (Player)commandSender;
         this.plugin.getLootboxManager().removeItemFromLootbox(player, player.getItemInHand(), lootbox);

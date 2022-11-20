@@ -1,7 +1,10 @@
 package net.crankedpvp.crankedenchants.enchantments.heroic;
 
+import net.crankedpvp.crankedenchants.CrankedEnchants;
+import net.crankedpvp.crankedenchants.enchantments.legendary.Overload;
 import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.HeroicEnchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
@@ -12,18 +15,22 @@ import org.bukkit.potion.PotionEffectType;
 
 public class GodlyOverload extends ArmorEquipEventEnchant implements HeroicEnchantment {
 
+    private Overload baseEnchantment;
+
     public GodlyOverload() {
         super("Godly Overload", EnchantTier.HEROIC, false, 1, GearType.ARMOR, "Increases the wearer's total health.");
+        Enchantment enchantment = CrankedEnchants.getInstance().getEnchantRegister().getEnchantmentFromID(this.getBaseEnchantment());
+        if(enchantment instanceof Overload) this.baseEnchantment = (Overload) enchantment;
     }
 
     @Override
     public void runArmorEquipEvent(Player player, int level) {
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.HEALTH_BOOST, 3+level, "GodlyOverloadEnchant");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.HEALTH_BOOST, baseEnchantment.getMax()+level, "GodlyOverloadEnchant");
 
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Health Boost")
-                        .replace("{effect-level}", RomanNumeral.convertToRoman(level))
+                        .replace("{effect-level}", RomanNumeral.convertToRoman(baseEnchantment.getMax()+level))
                         .replace("{enchant}", this.getName())
                         .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
         );

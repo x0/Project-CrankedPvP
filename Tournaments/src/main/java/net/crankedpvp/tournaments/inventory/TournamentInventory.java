@@ -2,16 +2,13 @@ package net.crankedpvp.tournaments.inventory;
 
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
-import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.tournaments.CrankedTournaments;
 import net.crankedpvp.tournaments.objects.Arena;
-import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.Arrays;
 import java.util.Map;
 
 
@@ -24,32 +21,94 @@ public class TournamentInventory {
 
 
     public TournamentInventory(CrankedTournaments plugin, Player player) {
-        Map<String, Arena> arenaMap = plugin.getArenaRegister().getArenas();
-        this.crankedTournamenmtsInventory = new Gui(1, "Cranked Tournaments");
+        this.crankedTournamenmtsInventory = new Gui(3, "Cranked Tournaments");
         this.crankedTournamenmtsInventory.setDefaultClickAction(event -> event.setCancelled(true));
-        this.crankedTournamenmtsInventory.setItem(1, 9, new GuiItem(createExitItem(), event -> {
-            player.closeInventory();
-        }));
+        this.crankedTournamenmtsInventory.setItem(2, 5, new GuiItem(buildTournamentInfoItem()));
 
+        if(player.hasPermission("cranked.admin")) {
+            CrankedTournaments crankedTournaments = CrankedTournaments.getInstance();
+            this.crankedTournamenmtsInventory.setItem(3, 9, new GuiItem(buildArmorSetPickerItem(), event -> {
+                player.closeInventory();
+                AdminArmorSetPickerInventory adminArmorSetPickerInventory = new AdminArmorSetPickerInventory(crankedTournaments, player);
+                adminArmorSetPickerInventory.getUI().open(player);
+            }));
+
+            this.crankedTournamenmtsInventory.setItem(3, 8, new GuiItem(buildMaskPickerItem(), event -> {
+                player.closeInventory();
+                AdminMaskPickerInventory adminMaskPickerInventory = new AdminMaskPickerInventory(crankedTournaments, player);
+                adminMaskPickerInventory.getUI().open(player);
+            }));
+
+            this.crankedTournamenmtsInventory.setItem(3, 7, new GuiItem(buildStarItemPickerItem(), event -> {
+                player.closeInventory();
+                AdminStarItemPickerInventory adminStarItemPickerInventory = new AdminStarItemPickerInventory(crankedTournaments, player);
+                adminStarItemPickerInventory.getUI().open(player);
+            }));
+
+            this.crankedTournamenmtsInventory.setItem(3, 6, new GuiItem(buildAdminWeaponPickerItem(), event -> {
+                player.closeInventory();
+                AdminAdminWeaponPickerInventory adminAdminWeaponPickerInventory = new AdminAdminWeaponPickerInventory(crankedTournaments, player);
+                adminAdminWeaponPickerInventory.getUI().open(player);
+            }));
+        }
+    }
+
+    private ItemStack buildArmorSetPickerItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.DIAMOND_CHESTPLATE, "&c&lArmor Set",
+                "&7Admins can click here to choose",
+                "&7which armor set should be used for",
+                "&7the tournament");
+        return itemBuilder.colorize().build();
+    }
+
+    private ItemStack buildStarItemPickerItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.SPONGE, 1, (short) 1, "&b&lStar Item",
+                "&7Admins can click here to choose",
+                "&7which star item should be used for",
+                "&7the tournament");
+        return itemBuilder.colorize().build();
+    }
+
+    private ItemStack buildMaskPickerItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.SKULL, "&d&lMask",
+                "&7Admins can click here to choose",
+                "&7which mask should be used for",
+                "&7the tournament");
+        return itemBuilder.colorize().build();
+    }
+
+    private ItemStack buildAdminWeaponPickerItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.DIAMOND_SWORD, "&3&lAdmin Weapon",
+                "&7Admins can click here to choose",
+                "&7which admin weapon should be used",
+                "&7for the tournament");
+        return itemBuilder.colorize().build();
+    }
+
+    private ItemStack buildTournamentInfoItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.EYE_OF_ENDER, "&c&lCranked Tournaments",
+                "&7Tournaments are a series of duels until",
+                "&7one team or player is the only one",
+                "&7remaining.",
+                "",
+                "&7Compete for the best rewards in this",
+                "&7event and prove to the players that",
+                "&7you are the best.");
+
+        Map<String, Arena> arenaMap = CrankedTournaments.getInstance().getArenaRegister().getArenas();
         arenaMap.values().forEach(arena -> {
-            ItemBuilder itemBuilder = new ItemBuilder(Material.WOOL, "&fArena: " + arena.getId());
-            itemBuilder.setColor(DyeColor.WHITE);
-            if(arena.isInUse()) {
-                Player player1 = arena.getCurrentlyFighting().getLeft().getLeader();
-                Player player2 = arena.getCurrentlyFighting().getRight().getLeader();
-                itemBuilder.setColor(DyeColor.RED);
-                itemBuilder.setLore(Arrays.asList(
-                        "&bTeam One: &f" + player1.getName() + " &7&o(" + NumberUtils.round(player1.getHealth(), 1) + ")",
-                        "&bTeam Two: &f" + player2.getName() + " &7&o(" + NumberUtils.round(player2.getHealth(), 1) + ")"
-
-                ));
-            }
-            this.crankedTournamenmtsInventory.addItem(new GuiItem(itemBuilder.colorize().build()));
+            String inUse = arena.isInUse() ? "&c&lACTIVE" : "&a&lOPEN";
+            itemBuilder.addLoreLine("");
+            itemBuilder.addLoreLine("&c&l" + arena.getId());
+            itemBuilder.addLoreLine(" &f* &c" + arena.getCurrentlyFighting().getLeft().getLeader().getName() + "'s Team &fvs &c" + arena.getCurrentlyFighting().getLeft().getLeader().getName() + "'s team");
+            itemBuilder.addLore(" &f* &f&lStatus: " + inUse);
         });
+
+        itemBuilder.addLoreLine("");
+        itemBuilder.addLoreLine("&fPlayers Remaining: &c" +CrankedTournaments.getInstance().getTournamentManager().getTournamentParticipants().size());
+        return itemBuilder.setGlowing().colorize().build();
+
     }
 
-    private ItemStack createExitItem() {
-        return new ItemBuilder(Material.FENCE_GATE, "&cExit tournament menu", "&7You can execute /tournament leave", "&7to leave the tournament event").colorize().build();
-    }
 
 }

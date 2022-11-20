@@ -27,15 +27,18 @@ public class MobStackerUtils {
 
     public MobStackerUtils() {
         this.mobMap = new HashMap<>();
-        int delayS = 30;
+        int delayS = 15;
+
         Bukkit.getScheduler().scheduleSyncRepeatingTask(SpawnerPlugin.getInstance(), () -> {
-            for (Entity entity : mobMap.keySet()) {
+            for (int i = 0; i < mobMap.keySet().size(); i++) {
+                Entity entity  = (Entity) mobMap.keySet().toArray()[i];
                 if (!entity.isValid() || entity.isDead()) {
                     mobMap.remove(entity);
                     continue;
                 }
                 stackMobs(entity);
             }
+            System.out.println("[Spawner] Attempting to stack nearby entities!");
         }, 40L, delayS * 20L);
     }
 
@@ -54,7 +57,7 @@ public class MobStackerUtils {
     }
 
     public int getStackSize(Entity entity) {
-        return mobMap.getOrDefault(entity.getUniqueId(), 1);
+        return mobMap.getOrDefault(entity, 1);
     }
 
     public void setStackSize(Entity entity, int size) {
@@ -63,17 +66,17 @@ public class MobStackerUtils {
     }
 
     public boolean isStackedMob(Entity entity) {
-        return mobMap.containsKey(entity.getUniqueId());
+        return mobMap.containsKey(entity);
     }
 
     public void removeStackedMob(Entity entity) {
         if (!entity.isDead()) entity.remove();
-        mobMap.remove(entity.getUniqueId());
+        mobMap.remove(entity);
     }
 
     public void stackMobs(SpawnerSpawnEvent event) {
-        //Chunk chunk = ChunkUtils.getChunkIfLoaded((int) Math.floor(event.getEntity().getLocation().getX()), (int) Math.floor(event.getEntity().getLocation().getX()), event.getLocation().getWorld());
-        Chunk chunk = event.getLocation().getChunk();
+        Chunk chunk = ChunkUtils.getChunkIfLoaded((int) Math.floor(event.getEntity().getLocation().getChunk().getX()), (int) Math.floor(event.getEntity().getLocation().getChunk().getZ()), event.getLocation().getWorld());
+        //Chunk chunk = event.getLocation().getChunk();
 
         if (chunk == null) {
             System.out.println("[Spawners] Skipping because chunk is null");
@@ -89,7 +92,7 @@ public class MobStackerUtils {
         int size;
 
         if (entity.getType() == EntityType.BLAZE) {
-            size = entityStack + (data != null ? (data.getSpawnerAmount()*10)+100 : 100);
+            size = entityStack + (data != null ? (data.getSpawnerAmount() * 10) + 100 : 100);
 
 
         } else {
@@ -109,7 +112,6 @@ public class MobStackerUtils {
         }
         if (highestStackedEntity == null) {
             setStackSize(entity, size);
-
         } else {
             setStackSize(highestStackedEntity, stackSize + size);
             removeStackedMob(entity);
@@ -118,18 +120,20 @@ public class MobStackerUtils {
     }
 
     public void stackMobs(Entity entity) {
-        int stackSize = 0;
-        Entity highestStackedEntity = null;
+        int stack = getStackSize(entity);
+        Entity highestStackEntity = entity;
 
-        for (Entity nearbyEntity : entity.getNearbyEntities(8, 3, 8)) {
+        for (Entity nearbyEntity : entity.getNearbyEntities(10, 4, 10)) {
             if (nearbyEntity.getType() != entity.getType()) continue;
             if (!isStackedMob(nearbyEntity)) continue;
-            if (getStackSize(nearbyEntity) <= stackSize) continue;
-            highestStackedEntity = nearbyEntity;
-            stackSize = getStackSize(highestStackedEntity);
+            int nearbyStack = getStackSize(nearbyEntity);
+            if (nearbyStack >= stack) {
+                highestStackEntity = nearbyEntity;
+            }
+
         }
-        if (highestStackedEntity != null) {
-            setStackSize(highestStackedEntity, stackSize + getStackSize(entity));
+        if (highestStackEntity.getUniqueId() != entity.getUniqueId()) {
+            setStackSize(highestStackEntity, stack + getStackSize(highestStackEntity));
             removeStackedMob(entity);
         }
     }

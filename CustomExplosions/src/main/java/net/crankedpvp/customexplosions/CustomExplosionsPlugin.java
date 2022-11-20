@@ -44,7 +44,7 @@ public class CustomExplosionsPlugin extends JavaPlugin {
 
 
     private void registerListeners() {
-        this.getServer().getPluginManager().registerEvents((Listener)new TntListener(), (Plugin)this);
+        //this.getServer().getPluginManager().registerEvents((Listener)new TntListener(), (Plugin)this);
         this.getServer().getPluginManager().registerEvents((Listener)new CreeperListener(), (Plugin)this);
 
     }
