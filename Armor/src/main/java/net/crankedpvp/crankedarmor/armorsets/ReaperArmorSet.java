@@ -1,13 +1,15 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import com.google.common.collect.Lists;
-import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.ReaperAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
-import net.crankedpvp.crankedutils.utils.*;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
+import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -234,6 +236,8 @@ public class ReaperArmorSet extends ArmorSet implements Weapon {
 
     }
 
+
+    /*
     @Override
     public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
         String name = enchanted ? "&d&lEnchanted Lootbox (&4&lReaper&d&l)" : "&f&lArmor Lootbox (&4&lReaper&f&l)";
@@ -254,6 +258,8 @@ public class ReaperArmorSet extends ArmorSet implements Weapon {
         player.getInventory().addItem(nbtItem.getItem());
     }
 
+
+     */
 
     @Override
     public String getWeaponName() {

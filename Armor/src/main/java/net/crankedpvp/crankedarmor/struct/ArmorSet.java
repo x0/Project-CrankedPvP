@@ -45,8 +45,6 @@ public abstract class ArmorSet implements Listener {
 
     public abstract String getDisplayName();
 
-    public abstract void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random);
-
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {}
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {}
@@ -105,4 +103,47 @@ public abstract class ArmorSet implements Listener {
         return nbtItem.getItem();
     }
 
+    public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
+        String color = this.getDisplayName().split("&l")[0];
+        String enchantedString = "&f&ki&r"+color+"✧&f&ki&r &f&lPremade " + this.getDisplayName() + " Piece &f&l&nGenerator&r &f&ki&r"+color+"✧&f&ki&r";
+        String regularString = "&f&ki&r"+color+"✧&f&ki&r " + this.getDisplayName() + " Piece &f&l&nGenerator&r &f&ki&r"+color+"✧&f&ki&r";
+        String name = enchanted ? enchantedString : regularString;
+        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
+                "&7to receive a random armor piece",
+                "&7from the " + this.getDisplayName().replace("&l", "").toLowerCase(Locale.ROOT) + " &7set collection",
+                "");
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getBoots().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getChestplate().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getHelmet().getItemMeta().getDisplayName());
+
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        nbtItem.setString("crankedCustomItem", "armorSetLootbox");
+        nbtItem.setString("armorSetLootboxType", getID());
+        nbtItem.setBoolean("enchanted", enchanted);
+        nbtItem.setBoolean("random", random);
+        player.getInventory().addItem(nbtItem.getItem());
+    }
+
+    public void givePlayerArmorSetBundle(Player player, boolean enchanted, boolean random) {
+        String color = this.getDisplayName().split("&l")[0];
+        String enchantedString = "&f&ki&r"+color+"☣&f&ki&r &f&lPremade " + this.getDisplayName() + " Godset &f&ki&r"+color+"☣&f&ki&r";
+        String regularString = "&f&ki&r"+color+"☣&f&ki&r " + this.getDisplayName() + " Set Bundle &f&ki&r"+color+"☣&f&ki&r";
+        String name = enchanted ? enchantedString : regularString;
+        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_PORTAL_FRAME, name,
+                "&7Right-Click this bundle of treasures",
+                "&7to receive ALL of the following rewards",
+                "").setGlowing();
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getBoots().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getChestplate().getItemMeta().getDisplayName());
+        itemBuilder.addLoreLine("&f&l * 1x " + this.getHelmet().getItemMeta().getDisplayName());
+
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        nbtItem.setString("crankedCustomItem", "armorSetBundle");
+        nbtItem.setString("armorSetBundleType", getID());
+        nbtItem.setBoolean("enchanted", enchanted);
+        nbtItem.setBoolean("random", random);
+        player.getInventory().addItem(nbtItem.getItem());
+    }
 }

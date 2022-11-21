@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
-import de.tr7zw.nbtapi.NBTItem;
 import io.netty.util.internal.ThreadLocalRandom;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.GamblerAbilityCooldown;
@@ -136,6 +135,7 @@ public class JuggernautArmorSet extends ArmorSet implements Weapon {
         return lore;
     }
 
+    /*
     @Override
     public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
         String name = enchanted ? "&d&lEnchanted Lootbox (&6&lJuggernaut&d&l)" : "&f&lArmor Lootbox (&6&lJuggernaut&f&l)";
@@ -155,6 +155,8 @@ public class JuggernautArmorSet extends ArmorSet implements Weapon {
         nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
     }
+
+     */
 
     @Override
     public Material getDisplayMaterial() {

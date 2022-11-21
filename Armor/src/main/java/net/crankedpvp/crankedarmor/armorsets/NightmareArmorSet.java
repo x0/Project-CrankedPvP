@@ -1,22 +1,14 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
-import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.CrankedArmor;
-import net.crankedpvp.crankedarmor.cooldowns.HeadlessAbilityCooldown;
 import net.crankedpvp.crankedarmor.managers.HeadlessAbilityManager;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.minecraft.server.v1_8_R3.EntityPlayer;
-import net.minecraft.server.v1_8_R3.PacketPlayOutEntityEquipment;
-import net.minecraft.server.v1_8_R3.PacketPlayOutSetSlot;
 import org.bukkit.Material;
-import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
-import org.bukkit.craftbukkit.v1_8_R3.inventory.CraftItemStack;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -136,6 +128,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
         return "&8&lNightmare";
     }
 
+    /*
     @Override
     public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
         String name = enchanted ? "&d&lEnchanted Lootbox (&8&lNightmare&d&l)" : "&f&lArmor Lootbox (&8&lNightmare&f&l)";
@@ -155,6 +148,8 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
         nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
     }
+
+     */
 
     @Override
     public String getWeaponName() {

@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
-import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
@@ -120,6 +119,7 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon {
         return "&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH";
     }
 
+    /*
     @Override
     public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
         String name = enchanted ? "&d&lEnchanted Lootbox (&c&lK&6&l&e&lo&a&l&b&lt&5&l&d&lh&d&l)" : "&f&lArmor Lootbox (&c&lK&6&l&e&lo&a&l&b&lt&5&l&d&lh&f&l)";
@@ -139,6 +139,8 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon {
         nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
     }
+
+     */
 
     @EventHandler
     public void onPotionEffectInKothSet(PotionEffectAddEvent event) {

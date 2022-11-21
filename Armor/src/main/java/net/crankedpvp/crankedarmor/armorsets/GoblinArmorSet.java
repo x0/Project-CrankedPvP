@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
-import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -95,9 +94,9 @@ public class GoblinArmorSet extends ArmorSet implements Weapon {
     }
 
     //TODO exp boost
-    //TODO kill more mobs at once
-    //TODO increased % for keys
 
+
+    /*
     @Override
     public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
         String name = enchanted ? "&d&lEnchanted Lootbox (&6&lGoblin&d&l)" : "&f&lArmor Lootbox (&6&lGoblin&f&l)";
@@ -117,6 +116,8 @@ public class GoblinArmorSet extends ArmorSet implements Weapon {
         nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
     }
+
+     */
 
     @Override
     public Material getDisplayMaterial() {

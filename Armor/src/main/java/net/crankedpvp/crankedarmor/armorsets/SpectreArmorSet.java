@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
-import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.LucidAbilityCooldown;
 import net.crankedpvp.crankedarmor.listeners.SpectreSetListener;
@@ -153,6 +152,7 @@ public class SpectreArmorSet extends ArmorSet implements Weapon {
     }
 
 
+    /*
     @Override
     public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
         String name = enchanted ? "&d&lEnchanted Lootbox (&d&lSpectre&d&l)" : "&f&lArmor Lootbox (&d&lSpectre&f&l)";
@@ -172,6 +172,8 @@ public class SpectreArmorSet extends ArmorSet implements Weapon {
         nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
     }
+
+     */
 
     @Override
     public String getWeaponName() {

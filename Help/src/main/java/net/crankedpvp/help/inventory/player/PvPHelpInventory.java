@@ -3,6 +3,7 @@ package net.crankedpvp.help.inventory.player;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
+import net.crankedpvp.adminweapons.inventory.AdminWeaponsInventory;
 import net.crankedpvp.bosses.inventory.BossesInventory;
 import net.crankedpvp.crankedarmor.inventory.ArmorSetsInventory;
 import net.crankedpvp.crankedenchants.inventories.MainEnchantsUI;
@@ -10,6 +11,7 @@ import net.crankedpvp.crankedmasks.inventory.MasksInventory;
 import net.crankedpvp.crankedpets.inventory.PetsInventory;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import net.crankedpvp.staritems.inventory.StarItemsInventory;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -33,6 +35,8 @@ public class PvPHelpInventory {
         this.setupMasksItem();
         this.setupBossesItem();
         this.setupPetsItem();
+        this.setupStarItemsItem();
+        this.setupAdminWeaponsItem();
         this.setupGoBackButton();
     }
 
@@ -126,6 +130,44 @@ public class PvPHelpInventory {
             this.player.closeInventory();
             MasksInventory masksInventory = new MasksInventory(this.player);
             masksInventory.getUI().open(this.player);
+        }));
+    }
+
+    private void setupStarItemsItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.SPONGE, 1, (short) 1);
+        itemBuilder.setName("&d&lStar Items");
+        itemBuilder.setLore(
+                "&7Star items are items that can be",
+                "&7applied onto any &fhelmet &7to give",
+                "&7it a &fvisual override",
+                "",
+                "&7There are different types of",
+                "&7star items, each with it's own",
+                "&eabilities &7and &fvisual overrides",
+                "",
+                "&a&l(!) &f&nClick&r &fto view ALL star items");
+        this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
+            this.player.closeInventory();
+            StarItemsInventory starItemsInventory = new StarItemsInventory(this.player);
+            starItemsInventory.getUI().open(this.player);
+        }));
+    }
+
+    private void setupAdminWeaponsItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.DIAMOND_SWORD);
+        itemBuilder.setName("&c&lAdmin Weapons");
+        itemBuilder.setLore(
+                "&7Admin weapons are special weapons",
+                "&7that have individual abilities",
+                "",
+                "&7These admin weapons can be used with",
+                "&7any set type.",
+                "",
+                "&a&l(!) &f&nClick&r &fto view ALL admin weapons");
+        this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
+            this.player.closeInventory();
+            AdminWeaponsInventory adminWeaponsInventory = new AdminWeaponsInventory(this.player);
+            adminWeaponsInventory.getUI().open(this.player);
         }));
     }
 

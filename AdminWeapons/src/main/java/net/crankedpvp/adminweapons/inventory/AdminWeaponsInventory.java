@@ -14,7 +14,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.Collection;
 
-public class AdminItemsInventory {
+public class AdminWeaponsInventory {
     private final Gui adminWeaponsInventory;
 
     public Gui getUI() {
@@ -23,7 +23,7 @@ public class AdminItemsInventory {
 
     Collection<AdminWeapon> adminWeapons = AdminWeaponsPlugin.getInstance().getAdminWeaponRegister().getAdminWeapons();
 
-    public AdminItemsInventory(Player player) {
+    public AdminWeaponsInventory(Player player) {
         this.adminWeaponsInventory = new Gui(6, "Cranked Admin Weapons");
         this.adminWeaponsInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.adminWeaponsInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));

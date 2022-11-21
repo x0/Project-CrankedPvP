@@ -195,6 +195,45 @@ public class AdminArmorSetCommand extends CommandBase {
         }
     }
 
+    @SubCommand("bundle")
+    @WrongUsage("&cUsage: /ca bundle <armorset> [player]")
+    @Permission("cranked.admin")
+    public void bundleCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Optional @Completion("#players") Player player) {
+
+        if(player == null) player = (Player) sender;
+
+        if (armorSet == null) {
+            Language.INVALID_ARMOR_SET.send(sender);
+            return;
+        }
+
+        armorSet.givePlayerArmorSetBundle(player, false, false);
+    }
+
+
+    @SubCommand("ebundle")
+    @Alias("enchantedbundle")
+    @WrongUsage("&cUsage: /ca ebundle <armorset> <player> [random]")
+    @Permission("cranked.admin")
+    public void bundleCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#players") Player player, @Completion("#boolean") @Optional Boolean random) {
+
+        if(random == null) random = false;
+
+        if (armorSet == null) {
+            Language.INVALID_ARMOR_SET.send(sender);
+            return;
+        }
+
+        if (player != null) {
+            armorSet.givePlayerArmorSetBundle(player, true, random);
+            return;
+        }
+
+        if (sender instanceof Player) {
+            armorSet.givePlayerArmorSetBundle((Player) sender, true, random);
+        }
+    }
+
     @SubCommand("reload")
     @WrongUsage("&cUsage: /ca reload")
     @Permission("cranked.admin")

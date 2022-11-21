@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
-import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
@@ -113,6 +112,7 @@ public class SacredArmorSet extends ArmorSet implements Weapon {
         return "&b&lSacred";
     }
 
+    /*
     @Override
     public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
         String name = enchanted ? "&d&lEnchanted Lootbox (&b&lSacred&d&l)" : "&f&lArmor Lootbox (&b&lSacred&f&l)";
@@ -132,6 +132,8 @@ public class SacredArmorSet extends ArmorSet implements Weapon {
         nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
     }
+
+     */
 
     @Override
     public String getWeaponName() {

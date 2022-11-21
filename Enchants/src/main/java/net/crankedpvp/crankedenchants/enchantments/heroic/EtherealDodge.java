@@ -19,7 +19,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 public class EtherealDodge extends ArmorIncomingPVPDamageEventEnchant implements Reloadable, HeroicEnchantment {
 
     @ConfigValue
-    private String message = "&6*ETHEREAL DODGED*";
+    private String message = "&d&l** ETHEREAL DODGED **";
 
 
     private Dodge baseEnchantment;

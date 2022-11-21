@@ -3,7 +3,7 @@ package net.crankedpvp.adminweapons.commands;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
-import net.crankedpvp.adminweapons.inventory.AdminItemsInventory;
+import net.crankedpvp.adminweapons.inventory.AdminWeaponsInventory;
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
@@ -21,7 +21,7 @@ public class AdminWeaponsCommand extends CommandBase {
 
     @Default
     public void defaultCommand(final Player player) {
-        AdminItemsInventory adminItemsInventory = new AdminItemsInventory(player);
+        AdminWeaponsInventory adminItemsInventory = new AdminWeaponsInventory(player);
         adminItemsInventory.getUI().open(player);
     }
 

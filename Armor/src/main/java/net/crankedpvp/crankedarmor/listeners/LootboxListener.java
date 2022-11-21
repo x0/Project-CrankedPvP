@@ -10,6 +10,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.GodsetUtils;
+import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -17,7 +18,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.concurrent.ThreadLocalRandom;
@@ -41,10 +41,11 @@ public class LootboxListener implements Listener {
 
         if(nbtItem.hasNBTData() &&
                 nbtItem.hasKey("crankedCustomItem") &&
-                nbtItem.getString("crankedCustomItem").equals("armorSetLootbox") &&
-                nbtItem.hasKey("armorSetLootboxType")) {
+                (nbtItem.getString("crankedCustomItem").equals("armorSetLootbox") || nbtItem.getString("crankedCustomItem").equals("armorSetBundle")) &&
+                (nbtItem.hasKey("armorSetLootboxType") || nbtItem.hasKey("armorSetBundleType"))) {
 
-            if(!hasAvaliableSlot(event.getPlayer())) {
+            int slotsNeeded = nbtItem.getString("crankedCustomItem").equals("armorSetBundle") ? 4 : 1;
+            if(!InventoryUtils.hasAvaliableSlot(event.getPlayer(), slotsNeeded)) {
                 event.getPlayer().sendMessage(CC.translate("&cYour inventory does not have enough open slots to open this"));
                 event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.LAVA_POP, 1.0F, 1.0F);
                 return;
@@ -60,26 +61,24 @@ public class LootboxListener implements Listener {
             }
 
 
-            String armorSetType = nbtItem.getString("armorSetLootboxType");
-            ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID(armorSetType);
-            ItemStack randomPiece = armorSet.applyData(armorSet.getArmorSet().get(ThreadLocalRandom.current().nextInt(4)));
-            randomPiece = nbtItem.getBoolean("enchanted") ? nbtItem.getBoolean("random") ? applyRandomEnchants(randomPiece) : applyEnchants(randomPiece) : randomPiece;
-            player.getInventory().addItem(randomPiece);
-            player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
-
-        }
-
-    }
-
-    private boolean hasAvaliableSlot(Player player){
-        int amountOpen = 0;
-        Inventory inv = player.getInventory();
-        for (ItemStack item : inv.getContents()) {
-            if(item == null) {
-                amountOpen += 1;
+            if(nbtItem.getString("crankedCustomItem").equals("armorSetLootbox")) {
+                String armorSetType = nbtItem.getString("armorSetLootboxType");
+                ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID(armorSetType);
+                ItemStack randomPiece = armorSet.applyData(armorSet.getArmorSet().get(ThreadLocalRandom.current().nextInt(4)));
+                randomPiece = nbtItem.getBoolean("enchanted") ? nbtItem.getBoolean("random") ? applyRandomEnchants(randomPiece) : applyEnchants(randomPiece) : randomPiece;
+                player.getInventory().addItem(randomPiece);
+                player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+            } else if(nbtItem.getString("crankedCustomItem").equals("armorSetBundle")) {
+                String armorSetType = nbtItem.getString("armorSetBundleType");
+                ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID(armorSetType);
+                for(ItemStack armorPiece : armorSet.getSetItemsWithData()) {
+                    armorPiece = nbtItem.getBoolean("enchanted") ? nbtItem.getBoolean("random") ? applyRandomEnchants(armorPiece) : applyEnchants(armorPiece) : armorPiece;
+                    player.getInventory().addItem(armorPiece);
+                }
+                player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
             }
+
         }
-        return amountOpen >= 1;
     }
 
     private ItemStack applyEnchants(ItemStack itemStack) {
