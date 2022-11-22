@@ -15,7 +15,7 @@ public class AdminMaskPickerInventory {
     }
 
 
-    public AdminMaskPickerInventory(CrankedTournaments plugin, Player player) {
+    public AdminMaskPickerInventory(Player player) {
         this.crankedTournamenmtsInventory = new Gui(3, "Pick Mask to be used");
         this.crankedTournamenmtsInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
@@ -26,7 +26,7 @@ public class AdminMaskPickerInventory {
                     crankedTournaments.getTournamentManager().setMask(mask);
                     player.sendMessage(CC.translate("&aThe tournament will now use the " + mask.getName() + " mask"));
                     player.closeInventory();
-                    TournamentInventory tournamentInventory = new TournamentInventory(crankedTournaments, player);
+                    TournamentInventory tournamentInventory = new TournamentInventory(player);
                     tournamentInventory.getUI().open(player);
                 }));
             });

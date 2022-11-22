@@ -15,7 +15,7 @@ public class AdminStarItemPickerInventory {
     }
 
 
-    public AdminStarItemPickerInventory(CrankedTournaments plugin, Player player) {
+    public AdminStarItemPickerInventory(Player player) {
         this.crankedTournamenmtsInventory = new Gui(3, "Pick Star Item to be used");
         this.crankedTournamenmtsInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
@@ -26,7 +26,7 @@ public class AdminStarItemPickerInventory {
                     crankedTournaments.getTournamentManager().setStarItem(starItem);
                     player.sendMessage(CC.translate("&aThe tournament will now use the " + starItem.getName() + " star item"));
                     player.closeInventory();
-                    TournamentInventory tournamentInventory = new TournamentInventory(crankedTournaments, player);
+                    TournamentInventory tournamentInventory = new TournamentInventory(player);
                     tournamentInventory.getUI().open(player);
                 }));
             });

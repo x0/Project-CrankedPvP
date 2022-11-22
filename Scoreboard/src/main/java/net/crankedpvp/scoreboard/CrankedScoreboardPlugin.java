@@ -51,8 +51,8 @@ public class CrankedScoreboardPlugin extends JavaPlugin {
 
     public double getPlayerKDR(Player player) {
         double kdr;
-        double kills = FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getKills();
-        double deaths = FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getDeaths();
+        double kills = FPlayers.getInstance().getByPlayer(player.getPlayer()).getKills();
+        double deaths = FPlayers.getInstance().getByPlayer(player.getPlayer()).getDeaths();
 
         if (deaths == 0) {
             kdr = kills;

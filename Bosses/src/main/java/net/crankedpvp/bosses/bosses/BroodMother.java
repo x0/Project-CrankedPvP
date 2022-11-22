@@ -11,7 +11,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.Arrays;
 import java.util.List;
 
-public class BroodMother extends Boss {
+public class BroodMother extends Boss implements Incrementable{
     @Override
     public String getName() {
         return "Brood Mother";

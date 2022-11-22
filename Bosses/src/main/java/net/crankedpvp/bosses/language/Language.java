@@ -15,6 +15,8 @@ import java.util.stream.Collectors;
 
 public enum Language {
 
+    MAX_BOSSES,
+
     CBO_COMMAND_HELP,
 
     BOSS_DAMAGE_TITLE,
@@ -23,6 +25,8 @@ public enum Language {
 
     ADMIN_RELOADING,
     ADMIN_RELOADED,
+
+    TOO_MANY_BOSSES,
     ;
 
     private String value;

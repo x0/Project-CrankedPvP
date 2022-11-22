@@ -14,7 +14,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-public class Warlord extends Boss {
+public class Warlord extends Boss implements Incrementable {
     @Override
     public String getName() {
         return "Warlord";

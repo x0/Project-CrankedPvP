@@ -15,7 +15,7 @@ public class AdminArmorSetPickerInventory {
     }
 
 
-    public AdminArmorSetPickerInventory(CrankedTournaments plugin, Player player) {
+    public AdminArmorSetPickerInventory(Player player) {
         this.crankedTournamenmtsInventory = new Gui(3, "Pick Armor Set to be used");
         this.crankedTournamenmtsInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
@@ -26,7 +26,7 @@ public class AdminArmorSetPickerInventory {
                     crankedTournaments.getTournamentManager().setArmorSet(armorSet);
                     player.sendMessage(CC.translate("&aThe tournament will now use the " + armorSet.getName() + " armor set"));
                     player.closeInventory();
-                    TournamentInventory tournamentInventory = new TournamentInventory(crankedTournaments, player);
+                    TournamentInventory tournamentInventory = new TournamentInventory(player);
                     tournamentInventory.getUI().open(player);
                 }));
             });

@@ -12,7 +12,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-public class FireLord extends Boss {
+public class FireLord extends Boss implements Incrementable{
     @Override
     public String getName() {
         return "Fire Lord";

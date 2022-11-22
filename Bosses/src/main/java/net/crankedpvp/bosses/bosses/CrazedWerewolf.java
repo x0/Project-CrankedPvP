@@ -13,7 +13,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-public class CrazedWerewolf extends Boss {
+public class CrazedWerewolf extends Boss implements Incrementable {
     @Override
     public String getName() {
         return "Crazed Werewolf";

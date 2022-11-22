@@ -32,6 +32,14 @@ public class BossManager {
         return this.aliveBosses.keySet();
     }
 
+    public int getAliveBossesAmount() {
+        int alive = 0;
+        for(BossInfo boss : this.getAllAliveBossesInfo()) {
+            if(boss.getBoss() instanceof Incrementable) alive++;
+        }
+        return alive;
+    }
+
     public boolean isBoss(Entity entity) {
         if (!(entity instanceof LivingEntity)) return false;
         return this.aliveBosses.containsKey(entity.getUniqueId());

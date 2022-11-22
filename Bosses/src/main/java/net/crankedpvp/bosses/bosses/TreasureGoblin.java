@@ -13,7 +13,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.Arrays;
 import java.util.List;
 
-public class TreasureGoblin extends Boss {
+public class TreasureGoblin extends Boss implements Incrementable {
     @Override
     public String getName() {
         return "Treasure Goblin";

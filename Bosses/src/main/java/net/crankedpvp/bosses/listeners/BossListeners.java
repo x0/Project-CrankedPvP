@@ -79,6 +79,10 @@ public class BossListeners implements Listener {
                 Language.SPAWN_BOSS_IN_WARZONE.send(event.getPlayer());
                 return;
             }
+            if(this.bossManager.getAliveBossesAmount() >= Integer.parseInt(Language.MAX_BOSSES.getValue())) {
+                Language.TOO_MANY_BOSSES.send(event.getPlayer());
+                return;
+            }
             event.getPlayer().setItemInHand(ItemUtils.decreaseItemStackAmountByOne(event.getItem()));
             boss.spawnBoss(event.getClickedBlock().getLocation().add(0.5, 1, 0.5));
         });

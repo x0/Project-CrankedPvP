@@ -15,7 +15,7 @@ public class AdminAdminWeaponPickerInventory {
     }
 
 
-    public AdminAdminWeaponPickerInventory(CrankedTournaments plugin, Player player) {
+    public AdminAdminWeaponPickerInventory(Player player) {
         this.crankedTournamenmtsInventory = new Gui(3, "Pick Admin Weapon to be used");
         this.crankedTournamenmtsInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
@@ -26,7 +26,7 @@ public class AdminAdminWeaponPickerInventory {
                     crankedTournaments.getTournamentManager().setAdminWeapon(adminWeapon);
                     player.sendMessage(CC.translate("&aThe tournament will now use the " + adminWeapon.getName() + " admin weapon"));
                     player.closeInventory();
-                    TournamentInventory tournamentInventory = new TournamentInventory(crankedTournaments, player);
+                    TournamentInventory tournamentInventory = new TournamentInventory(player);
                     tournamentInventory.getUI().open(player);
                 }));
             });

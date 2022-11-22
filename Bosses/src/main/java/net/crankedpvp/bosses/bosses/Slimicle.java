@@ -13,7 +13,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-public class Slimicle extends Boss {
+public class Slimicle extends Boss implements Incrementable {
     @Override
     public String getName() {
         return "Slimicle";

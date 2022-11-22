@@ -16,7 +16,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.Arrays;
 import java.util.List;
 
-public class Gauntlet extends Boss implements TrapAttributes {
+public class Gauntlet extends Boss implements TrapAttributes, Incrementable {
     @Override
     public String getName() {
         return "Gauntlet";

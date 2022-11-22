@@ -20,7 +20,6 @@ public class BossRegister {
     private final BossPlugin plugin;
     private final Map<String, Boss> registeredBosses;
 
-
     public BossRegister(BossPlugin plugin) {
         instance = this;
         this.plugin = plugin;

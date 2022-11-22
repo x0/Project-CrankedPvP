@@ -30,7 +30,7 @@ public class TournamentCommand extends CommandBase {
     @Default
     public void defaultCommand(CommandSender commandSender) {
         Player player = (Player)commandSender;
-        TournamentInventory tournamentInventory = new TournamentInventory(plugin, player);
+        TournamentInventory tournamentInventory = new TournamentInventory(player);
         tournamentInventory.getUI().open(player);
         player.playSound(player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
     }

@@ -8,3 +8,6 @@ BOSS_DAMAGE_TITLE:
   - "&7Top Damage:"
 BOSS_DAMAGE_LINE: "&6Rank: #{rank} &8- &7{player} &4Damage: &c{damage}%"
 SPAWN_BOSS_IN_WARZONE: "&4&lBosses &8➥ &7Boss eggs can only be used in warzone."
+TOO_MANY_BOSSES: "&4&lBosses &8➥ &7There are too many bosses spawned in"
+
+MAX_BOSSES: 100

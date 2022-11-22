@@ -12,7 +12,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.Arrays;
 import java.util.List;
 
-public class CrankedGuardian extends Boss implements TrapAttributes {
+public class CrankedGuardian extends Boss implements TrapAttributes, Incrementable {
     @Override
     public String getName() {
         return "Cranked Guardian";

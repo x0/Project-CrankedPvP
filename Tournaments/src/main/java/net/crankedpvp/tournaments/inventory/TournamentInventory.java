@@ -20,7 +20,7 @@ public class TournamentInventory {
     }
 
 
-    public TournamentInventory(CrankedTournaments plugin, Player player) {
+    public TournamentInventory(Player player) {
         this.crankedTournamenmtsInventory = new Gui(3, "Cranked Tournaments");
         this.crankedTournamenmtsInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.crankedTournamenmtsInventory.setItem(2, 5, new GuiItem(buildTournamentInfoItem()));
@@ -29,25 +29,25 @@ public class TournamentInventory {
             CrankedTournaments crankedTournaments = CrankedTournaments.getInstance();
             this.crankedTournamenmtsInventory.setItem(3, 9, new GuiItem(buildArmorSetPickerItem(), event -> {
                 player.closeInventory();
-                AdminArmorSetPickerInventory adminArmorSetPickerInventory = new AdminArmorSetPickerInventory(crankedTournaments, player);
+                AdminArmorSetPickerInventory adminArmorSetPickerInventory = new AdminArmorSetPickerInventory(player);
                 adminArmorSetPickerInventory.getUI().open(player);
             }));
 
             this.crankedTournamenmtsInventory.setItem(3, 8, new GuiItem(buildMaskPickerItem(), event -> {
                 player.closeInventory();
-                AdminMaskPickerInventory adminMaskPickerInventory = new AdminMaskPickerInventory(crankedTournaments, player);
+                AdminMaskPickerInventory adminMaskPickerInventory = new AdminMaskPickerInventory(player);
                 adminMaskPickerInventory.getUI().open(player);
             }));
 
             this.crankedTournamenmtsInventory.setItem(3, 7, new GuiItem(buildStarItemPickerItem(), event -> {
                 player.closeInventory();
-                AdminStarItemPickerInventory adminStarItemPickerInventory = new AdminStarItemPickerInventory(crankedTournaments, player);
+                AdminStarItemPickerInventory adminStarItemPickerInventory = new AdminStarItemPickerInventory(player);
                 adminStarItemPickerInventory.getUI().open(player);
             }));
 
             this.crankedTournamenmtsInventory.setItem(3, 6, new GuiItem(buildAdminWeaponPickerItem(), event -> {
                 player.closeInventory();
-                AdminAdminWeaponPickerInventory adminAdminWeaponPickerInventory = new AdminAdminWeaponPickerInventory(crankedTournaments, player);
+                AdminAdminWeaponPickerInventory adminAdminWeaponPickerInventory = new AdminAdminWeaponPickerInventory(player);
                 adminAdminWeaponPickerInventory.getUI().open(player);
             }));
         }
