@@ -10,6 +10,7 @@ import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.staritems.StarItemsPlugin;
 import net.crankedpvp.staritems.cooldowns.DirtyBombCooldown;
 import net.crankedpvp.staritems.cooldowns.HotPotatoCooldown;
+import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -69,6 +70,13 @@ public class Discharge extends StarItem implements Listener {
     @Override
     public List<String> getAbilities() {
         return Arrays.asList("Permanent Speed IV effect", "+5% Outgoing Damage", "Hot Potato Ability", "Dirty Bomb Ability");
+    }
+
+    @Override
+    public List<ArmorType> getArmorTypes() {
+        return Arrays.asList(
+                ArmorType.HELMET
+        );
     }
 
     public void onEquip(Player player) {

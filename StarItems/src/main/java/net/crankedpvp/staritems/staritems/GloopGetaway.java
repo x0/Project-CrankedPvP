@@ -6,6 +6,7 @@ import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.TitleUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.cooldowns.GloopGetawayCooldown;
+import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -62,6 +63,13 @@ public class GloopGetaway extends StarItem implements Listener {
     @Override
     public List<String> getAbilities() {
         return Arrays.asList("10% Holy White Scroll Negation", "Immune to fall damage", "Slime Fall Ability", "Gloop Getaway Ability");
+    }
+
+    @Override
+    public List<ArmorType> getArmorTypes() {
+        return Arrays.asList(
+                ArmorType.HELMET
+        );
     }
 
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {

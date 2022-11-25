@@ -1,7 +1,6 @@
 package net.crankedpvp.crankedarmor.listeners;
 
 import de.tr7zw.nbtapi.NBTItem;
-import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
@@ -11,6 +10,9 @@ import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.GodsetUtils;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
+import net.crankedpvp.crankedutils.utils.StringUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -24,10 +26,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class LootboxListener implements Listener {
 
-    private final CrankedArmor plugin;
-    public LootboxListener(CrankedArmor plugin) {
-        this.plugin = plugin;
-    }
+    public LootboxListener() {}
 
     @EventHandler
     public void armorLootboxInteract(PlayerInteractEvent event) {
@@ -39,47 +38,71 @@ public class LootboxListener implements Listener {
         ItemStack itemStack = event.getItem();
         NBTItem nbtItem = new NBTItem(itemStack);
 
-        if(nbtItem.hasNBTData() &&
-                nbtItem.hasKey("crankedCustomItem") &&
-                (nbtItem.getString("crankedCustomItem").equals("armorSetLootbox") || nbtItem.getString("crankedCustomItem").equals("armorSetBundle")) &&
-                (nbtItem.hasKey("armorSetLootboxType") || nbtItem.hasKey("armorSetBundleType"))) {
-
-            int slotsNeeded = nbtItem.getString("crankedCustomItem").equals("armorSetBundle") ? 4 : 1;
-            if(!InventoryUtils.hasAvaliableSlot(event.getPlayer(), slotsNeeded)) {
-                event.getPlayer().sendMessage(CC.translate("&cYour inventory does not have enough open slots to open this"));
-                event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.LAVA_POP, 1.0F, 1.0F);
-                return;
-            }
+        if(this.hasChecks(nbtItem)) {
+            if(!this.hasSlots(nbtItem, event.getPlayer())) return;
 
             event.setCancelled(true);
-            int amount = itemStack.getAmount();
-            if (amount <= 1) {
-                event.getPlayer().setItemInHand(null);
-            } else {
-                itemStack.setAmount(amount - 1);
-                event.getPlayer().setItemInHand(itemStack);
-            }
+            event.getPlayer().setItemInHand(ItemUtils.decreaseItemStackAmountByOne(event.getItem()));
 
+            String armorSetType = nbtItem.hasKey("armorSetLootboxType") ? nbtItem.getString("armorSetLootboxType") : nbtItem.getString("armorSetBundleType");
+            ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID(armorSetType);
 
             if(nbtItem.getString("crankedCustomItem").equals("armorSetLootbox")) {
-                String armorSetType = nbtItem.getString("armorSetLootboxType");
-                ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID(armorSetType);
-                ItemStack randomPiece = armorSet.applyData(armorSet.getArmorSet().get(ThreadLocalRandom.current().nextInt(4)));
-                randomPiece = nbtItem.getBoolean("enchanted") ? nbtItem.getBoolean("random") ? applyRandomEnchants(randomPiece) : applyEnchants(randomPiece) : randomPiece;
-                player.getInventory().addItem(randomPiece);
-                player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+                this.runLootboxCode(nbtItem, armorSet, player);
             } else if(nbtItem.getString("crankedCustomItem").equals("armorSetBundle")) {
-                String armorSetType = nbtItem.getString("armorSetBundleType");
-                ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID(armorSetType);
-                for(ItemStack armorPiece : armorSet.getSetItemsWithData()) {
-                    armorPiece = nbtItem.getBoolean("enchanted") ? nbtItem.getBoolean("random") ? applyRandomEnchants(armorPiece) : applyEnchants(armorPiece) : armorPiece;
-                    player.getInventory().addItem(armorPiece);
-                }
-                player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+                this.runBundleCode(nbtItem, armorSet, player);
             }
 
         }
     }
+
+    private void runBundleCode(NBTItem nbtItem, ArmorSet armorSet, Player player) {
+        for(ItemStack armorPiece : armorSet.getSetItemsWithData()) {
+            armorPiece = nbtItem.getBoolean("enchanted") ? nbtItem.getBoolean("random") ? applyRandomEnchants(armorPiece) : applyEnchants(armorPiece) : armorPiece;
+            if(nbtItem.getBoolean("enchanted"))
+                armorPiece = getItemWithEditedName(nbtItem, armorSet, armorPiece);
+            player.getInventory().addItem(armorPiece);
+        }
+        player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+    }
+
+    private void runLootboxCode(NBTItem nbtItem, ArmorSet armorSet, Player player) {
+        ItemStack randomPiece = armorSet.applyData(armorSet.getArmorSet().get(ThreadLocalRandom.current().nextInt(4)));
+        randomPiece = nbtItem.getBoolean("enchanted") ? nbtItem.getBoolean("random") ? applyRandomEnchants(randomPiece) : applyEnchants(randomPiece) : randomPiece;
+        if(nbtItem.getBoolean("enchanted"))
+            randomPiece = getItemWithEditedName(nbtItem, armorSet, randomPiece);
+
+        player.getInventory().addItem(randomPiece);
+        player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+    }
+
+    private ItemStack getItemWithEditedName(NBTItem nbtItem, ArmorSet armorSet, ItemStack itemStack) {
+        String editName = nbtItem.getBoolean("random") ?
+                "&f&ki&r"+armorSet.getColorAsString()+"✧&f&ki&r &f&l&nRandomised&r " + armorSet.getDisplayName() + " " + armorSet.getColorAsString() + "&l" + StringUtils.getProperCase(itemStack.getType().name().split("_")[1]) + "&r &f&ki&r"+armorSet.getColorAsString()+"✧&f&ki&r" :
+                "&f&ki&r"+armorSet.getColorAsString()+"✧&f&ki&r &f&l&nPremade&r " + armorSet.getDisplayName() + " " + armorSet.getColorAsString() + "&l" + StringUtils.getProperCase(itemStack.getType().name().split("_")[1]) + "&r &f&ki&r"+armorSet.getColorAsString()+"✧&f&ki&r";
+
+        ItemBuilder itemBuilder = new ItemBuilder(itemStack);
+        itemBuilder.setName(editName);
+        return itemBuilder.colorize().build();
+    }
+
+    private boolean hasSlots(NBTItem nbtItem, Player player) {
+        int slotsNeeded = nbtItem.getString("crankedCustomItem").equals("armorSetBundle") ? 4 : 1;
+        if(!InventoryUtils.hasAvaliableSlot(player, slotsNeeded)) {
+            player.sendMessage(CC.translate("&cYour inventory does not have enough open slots to open this"));
+            player.playSound(player.getLocation(), Sound.LAVA_POP, 1.0F, 1.0F);
+            return false;
+        }
+        return true;
+    }
+
+    private boolean hasChecks(NBTItem nbtItem) {
+        return nbtItem.hasNBTData() &&
+                nbtItem.hasKey("crankedCustomItem") &&
+                (nbtItem.getString("crankedCustomItem").equals("armorSetLootbox") || nbtItem.getString("crankedCustomItem").equals("armorSetBundle")) &&
+                (nbtItem.hasKey("armorSetLootboxType") || nbtItem.hasKey("armorSetBundleType"));
+    }
+
 
     private ItemStack applyEnchants(ItemStack itemStack) {
         EnchantRegister enchantRegister = CrankedEnchants.getInstance().getEnchantRegister();

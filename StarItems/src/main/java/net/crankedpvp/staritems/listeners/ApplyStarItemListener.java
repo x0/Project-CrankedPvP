@@ -1,8 +1,6 @@
 package net.crankedpvp.staritems.listeners;
 
-import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.StarItemsPlugin;
@@ -14,6 +12,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
+
+import java.util.Locale;
 
 public class ApplyStarItemListener implements Listener {
 
@@ -32,8 +32,9 @@ public class ApplyStarItemListener implements Listener {
         StarItem starItem = StarItemsAPI.getStarItemFromItemStack(cursor);
 
         Player player = (Player) event.getWhoClicked();
-        if(!event.getCurrentItem().getType().name().endsWith("HELMET")) {
-            player.sendMessage(CC.translate(StarItemsPlugin.prefix + "&cThis star item can only be applied to helmets"));
+        assert starItem != null;
+        if(starItem.getArmorTypes().stream().map(armorType -> armorType.name().toUpperCase(Locale.ROOT)).noneMatch(string -> event.getCurrentItem().getType().name().endsWith(string))) {
+            player.sendMessage(CC.translate(StarItemsPlugin.prefix + "&cThis star item cannot be applied to this item type"));
             player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
             return;
         }
@@ -46,13 +47,7 @@ public class ApplyStarItemListener implements Listener {
         }
 
         event.setCursor(ItemUtils.decreaseItemStackAmountByOne(cursor));
-
-        ItemBuilder clickedItem = new ItemBuilder(event.getCurrentItem());
-        assert starItem != null;
-        clickedItem.addLore("&f&lSTAR ITEM: " + starItem.getDisplayName());
-        NBTItem clickedItemNBT = new NBTItem(clickedItem.colorize().build());
-        clickedItemNBT.setString("starItem", starItem.getID());
-        event.setCurrentItem(clickedItemNBT.getItem());
+        event.setCurrentItem(starItem.apply(event.getCurrentItem()));
         player.updateInventory();
     }
 }

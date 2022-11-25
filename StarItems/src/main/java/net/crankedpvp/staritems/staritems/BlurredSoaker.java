@@ -1,6 +1,7 @@
 package net.crankedpvp.staritems.staritems;
 
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
@@ -44,6 +45,13 @@ public class BlurredSoaker extends StarItem {
     @Override
     public List<String> getAbilities() {
         return Arrays.asList("Permanent Speed IV effect.", "+15% Damage while in water", "Immune to new debuffs while in water");
+    }
+
+    @Override
+    public List<ArmorType> getArmorTypes() {
+        return Arrays.asList(
+                ArmorType.HELMET
+        );
     }
 
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {

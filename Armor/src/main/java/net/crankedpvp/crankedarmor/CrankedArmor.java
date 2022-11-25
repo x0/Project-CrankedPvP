@@ -12,7 +12,6 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedarmor.struct.config.ArmorConfigManager;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
@@ -57,7 +56,7 @@ public class CrankedArmor extends JavaPlugin {
 
     private void registerListeners() {
         this.getServer().getPluginManager().registerEvents(new PlayerListener(), this);
-        this.getServer().getPluginManager().registerEvents(new LootboxListener(this), this);
+        this.getServer().getPluginManager().registerEvents(new LootboxListener(), this);
         this.getServer().getPluginManager().registerEvents(headlessAbilityManager, this);
 
     }

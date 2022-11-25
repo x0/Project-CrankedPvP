@@ -89,6 +89,10 @@ public abstract class ArmorSet implements Listener {
         return itemBuilder.colorize().build();
     }
 
+    public String getColorAsString() {
+        return this.getDisplayName().split("&l")[0];
+    }
+
     public ItemStack buildWeaponItem(Material material) {
         if(!(this instanceof Weapon))return null;
         Weapon weapon = (Weapon) this;
@@ -104,7 +108,7 @@ public abstract class ArmorSet implements Listener {
     }
 
     public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
-        String color = this.getDisplayName().split("&l")[0];
+        String color = getColorAsString();
         String enchantedString = "&f&ki&r"+color+"✧&f&ki&r &f&lPremade " + this.getDisplayName() + " Piece &f&l&nGenerator&r &f&ki&r"+color+"✧&f&ki&r";
         String regularString = "&f&ki&r"+color+"✧&f&ki&r " + this.getDisplayName() + " Piece &f&l&nGenerator&r &f&ki&r"+color+"✧&f&ki&r";
         String name = enchanted ? enchantedString : regularString;

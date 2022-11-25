@@ -5,6 +5,7 @@ import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.TitleUtils;
 import net.crankedpvp.staritems.cooldowns.ShackleAbilityCooldown;
+import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -59,6 +60,13 @@ public class DeterioratedGolem extends StarItem {
                 "-10% Incoming damage from enemy players",
                 "Negative potion effects have a chance to heal you",
                 "Shackle Ability"
+        );
+    }
+
+    @Override
+    public List<ArmorType> getArmorTypes() {
+        return Arrays.asList(
+                ArmorType.HELMET
         );
     }
 

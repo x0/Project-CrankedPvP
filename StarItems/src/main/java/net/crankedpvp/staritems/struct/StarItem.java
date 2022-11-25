@@ -42,6 +42,8 @@ public abstract class StarItem implements Listener {
 
     public abstract List<String> getAbilities();
 
+    public abstract List<ArmorType> getArmorTypes();
+
     public String getID() {
         return this.getName().toLowerCase(Locale.ROOT).replace(" ", "");
     }
@@ -76,6 +78,14 @@ public abstract class StarItem implements Listener {
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
         cosmicData.setString("starItemType", this.getID());
         return wrapper.getItem();
+    }
+
+    public ItemStack apply(ItemStack itemStack) {
+        ItemBuilder clickedItem = new ItemBuilder(itemStack);
+        clickedItem.addLore("&f&lSTAR ITEM: " + this.getDisplayName());
+        NBTItem clickedItemNBT = new NBTItem(clickedItem.colorize().build());
+        clickedItemNBT.setString("starItem", this.getID());
+        return clickedItemNBT.getItem();
     }
 
 }

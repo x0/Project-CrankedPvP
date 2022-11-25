@@ -33,7 +33,8 @@ public class StarItemManager {
                 new Discharge(),
                 new RustyBlindfold(),
                 new DeterioratedGolem(),
-                new ModernBlindfold()
+                new ModernBlindfold(),
+                new HermesBoots()
         );
     }
 

@@ -1,5 +1,6 @@
 package net.crankedpvp.staritems.staritems;
 
+import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
@@ -42,6 +43,13 @@ public class PicloramMadness extends StarItem {
     @Override
     public List<String> getAbilities() {
         return Arrays.asList("Immunity to cactus enchant", "+5% Outgoing Damage");
+    }
+
+    @Override
+    public List<ArmorType> getArmorTypes() {
+        return Arrays.asList(
+                ArmorType.HELMET
+        );
     }
 
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {

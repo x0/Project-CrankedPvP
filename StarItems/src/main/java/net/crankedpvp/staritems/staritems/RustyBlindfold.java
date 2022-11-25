@@ -1,6 +1,7 @@
 package net.crankedpvp.staritems.staritems;
 
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
@@ -49,6 +50,13 @@ public class RustyBlindfold extends StarItem {
                 "+10% Outgoing damage to enemy players",
                 "Chance to land a double strike while blinded",
                 "Increased dodge chance"
+        );
+    }
+
+    @Override
+    public List<ArmorType> getArmorTypes() {
+        return Arrays.asList(
+                ArmorType.HELMET
         );
     }
 

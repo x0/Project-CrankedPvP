@@ -3,14 +3,9 @@ package net.crankedpvp.crankedmasks.masks;
 
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 public class SantaMask extends Mask {
@@ -44,11 +39,11 @@ public class SantaMask extends Mask {
 
     @Override
     public void onEquip(Player player) {
-        PotionEffectUtils.addExtraPotionEffect(player, PotionEffectType.HEALTH_BOOST, 1, "SantaMask");
+        //PotionEffectUtils.addExtraPotionEffect(player, PotionEffectType.HEALTH_BOOST, 1, "SantaMask");
     }
 
     @Override
     public void onUnequip(Player player) {
-        PotionEffectUtils.removePotionEffect(player, "SantaMask");
+        //PotionEffectUtils.removePotionEffect(player, "SantaMask");
     }
 }

@@ -1,6 +1,7 @@
 package net.crankedpvp.staritems.staritems;
 
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -47,6 +48,13 @@ public class ModernBlindfold extends StarItem {
                 "-5% Incoming damage from enemies",
                 "Permanent Speed IV effect",
                 "10% Chance to block solar ability"
+        );
+    }
+
+    @Override
+    public List<ArmorType> getArmorTypes() {
+        return Arrays.asList(
+                ArmorType.HELMET
         );
     }
 

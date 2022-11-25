@@ -4,6 +4,7 @@ import com.massivecraft.factions.util.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.cooldowns.SolarAbilityCooldown;
+import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -47,6 +48,13 @@ public class GalacticVisor extends StarItem {
     @Override
     public List<String> getAbilities() {
         return Arrays.asList("75% Holy White Scroll Negation", "Solar Ability");
+    }
+
+    @Override
+    public List<ArmorType> getArmorTypes() {
+        return Arrays.asList(
+                ArmorType.HELMET
+        );
     }
 
     @Override
