@@ -63,7 +63,9 @@ public class UnderworldLevelsUI {
 
     public void fillGUI(UnderworldPlayer underworldPlayer) {
         for (UnderworldLevel underworldLevel : this.underworldLevelManager.getCacheValues()) {
-            this.levelsUI.addItem(new GuiItem(this.createLevelItem(underworldLevel, underworldPlayer), this.getLevelItemOnCLickRedeemReward(underworldLevel, underworldPlayer)));
+            this.levelsUI.addItem(new GuiItem(
+                    this.createLevelItem(underworldLevel, underworldPlayer), this.getLevelItemOnCLickRedeemReward(underworldLevel, underworldPlayer))
+            );
         }
     }
 
@@ -99,6 +101,7 @@ public class UnderworldLevelsUI {
                 .setName("&f&lLevel " + underworldLevel.getLevel())
                 .addLore(
                         "",
+                        "&f&lTier: &a" + underworldLevel.getWaveSpawnerTier().getColor() + underworldLevel.getWaveSpawnerTier().getFormatedName(),
                         "&f&lEXP: &a" + NumberUtils.formatMoney(exp) + "&8/&c" + NumberUtils.formatMoney(underworldLevel.getRequiredExp()),
                         ""
                 )

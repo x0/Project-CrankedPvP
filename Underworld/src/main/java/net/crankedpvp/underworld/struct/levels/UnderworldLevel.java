@@ -4,6 +4,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NonNull;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
+import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 
 @Getter
 @Builder
@@ -14,6 +15,9 @@ public class UnderworldLevel implements NewKeyToSave<Integer> {
 
     @NonNull
     private Double requiredExp;
+
+    @NonNull
+    private final WaveSpawnerTier waveSpawnerTier;
 
     private UnderworldLevelRewards reward;
 
