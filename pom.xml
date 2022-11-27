@@ -58,6 +58,7 @@
         <module>AdminWeapons</module>
         <module>XPShop</module>
         <module>Auctionhouse</module>
+        <module>Staff</module>
     </modules>
 
     <properties>
