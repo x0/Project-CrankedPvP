@@ -85,10 +85,11 @@ public class TradePlugin extends JavaPlugin {
     private void clearTeleportRequests(Player p) {
         if (this.ess != null) {
             try {
-                User user = this.ess.getUser(p);
-                user.requestTeleport(null, false);
-                //if (u.getTeleportRequest() != null) {
-                //}
+                User u = this.ess.getUser(p);
+                if (u.getTeleport() != null || u.getAsyncTeleport() != null) {
+                    u.requestTeleport((User)null, false);
+                    Bukkit.getLogger().info("[Arkkit (Trade)] Cleared Teleport Request for " + p.getName());
+                }
             } catch (Exception var3) {
                 var3.printStackTrace();
             }
