@@ -31,7 +31,7 @@ public class ApplyStarItemListener implements Listener {
 
         Player player = (Player) event.getWhoClicked();
         assert starItem != null;
-        if(event.getCurrentItem().getType().name().endsWith(starItem.getArmorType().name())) {
+        if(!event.getCurrentItem().getType().name().endsWith(starItem.getArmorType().name())) {
         //if(starItem.getArmorTypes().stream().map(armorType -> armorType.name().toUpperCase(Locale.ROOT)).noneMatch(string -> event.getCurrentItem().getType().name().endsWith(string))) {
             player.sendMessage(CC.translate(StarItemsPlugin.prefix + "&cThis star item cannot be applied to this item type"));
             player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
