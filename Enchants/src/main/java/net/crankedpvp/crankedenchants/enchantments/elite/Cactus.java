@@ -23,8 +23,6 @@ import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 import xyz.xenondevs.particle.data.texture.BlockTexture;
 
-import java.util.Objects;
-
 public class Cactus extends ArmorIncomingPVPDamageEventEnchant implements Silenceable, Reloadable {
 
     @ConfigValue
@@ -48,7 +46,7 @@ public class Cactus extends ArmorIncomingPVPDamageEventEnchant implements Silenc
         if (!(attacker instanceof Player)) return;
         Player attackerPlayer = ((Player) attacker);
         if(StarItemsAPI.playerHasStarItemInCache(attackerPlayer)) {
-            if(Objects.equals(StarItemsAPI.getStarItemFromCache(attackerPlayer), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("piclorammadness"))) return;
+            if(StarItemsAPI.getStarItemFromCache(attackerPlayer).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("piclorammadness"))) return;
         }
         ArmorSet currentArmorSet = CrankedArmorAPI.getCurrentArmorSet(attackerPlayer);
         if(currentArmorSet != null)

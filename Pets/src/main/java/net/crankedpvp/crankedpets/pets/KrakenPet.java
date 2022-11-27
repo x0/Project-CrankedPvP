@@ -3,6 +3,7 @@ package net.crankedpvp.crankedpets.pets;
 import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedpets.CrankedPets;
+import net.crankedpvp.crankedpets.struct.PassivePet;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import org.bukkit.entity.Player;
@@ -12,7 +13,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import java.util.Arrays;
 import java.util.List;
 
-public class KrakenPet extends Pet {
+public class KrakenPet extends Pet implements PassivePet {
 
     @ConfigValue
     private int outgoingDamageWhileInWater;
@@ -47,11 +48,6 @@ public class KrakenPet extends Pet {
                 "&7&oin the form of a pocket",
                 "&7&osized inventory pet."
         );
-    }
-
-    @Override
-    public boolean isActivePet() {
-        return false;
     }
 
     @Override

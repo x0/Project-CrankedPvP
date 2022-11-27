@@ -68,12 +68,6 @@ public class CagePet extends Pet {
     }
 
     @Override
-    public boolean isActivePet() {
-        return true;
-    }
-
-
-    @Override
     public int getCooldownInSeconds() {
         return cooldown;
     }
@@ -128,11 +122,6 @@ public class CagePet extends Pet {
         target.sendMessage("");
 
         cagePlayer(target);
-    }
-
-    @Override
-    public void passiveAbility(Player player) {
-
     }
 
     public void cagePlayer(Player affected) {
@@ -218,7 +207,4 @@ public class CagePet extends Pet {
         return filteredLocations;
     }
 
-    @Override
-    public void disablePassiveAbility(Player player) {
-    }
 }

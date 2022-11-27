@@ -49,15 +49,6 @@ public class IronGolemPet extends Pet {
                 "&7&ocreated to protect it's owner.");
     }
 
-    @Override
-    public boolean isActivePet() {
-        return true;
-    }
-
-    @Override
-    public void passiveAbility(Player player) {
-
-    }
 
     @Override
     public int getCooldownInSeconds() {
@@ -69,9 +60,5 @@ public class IronGolemPet extends Pet {
         PotionEffectUtils.addExtraPotionEffect(player, PotionEffectType.ABSORPTION, potionLevel, "IronGolemPet", duration);
         //player.setHealth(player.getHealth() + 20);
         CrankedPetsAPI.enterCooldown(player);
-    }
-
-    @Override
-    public void disablePassiveAbility(Player player) {
     }
 }

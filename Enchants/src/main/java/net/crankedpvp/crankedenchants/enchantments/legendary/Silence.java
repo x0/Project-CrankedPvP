@@ -19,8 +19,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
-import java.util.Objects;
-
 public class Silence extends WeaponDamageEventEnchant {
 
     @ConfigValue
@@ -53,7 +51,7 @@ public class Silence extends WeaponDamageEventEnchant {
                 silenceTime += CrankedEnchantsAPI.getWeaponEnchantmentLevel(attacker, "solitude");
             }
 
-            if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("modernblindfold"))) {
+            if(StarItemsAPI.getStarItemFromCache(attacker).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("modernblindfold"))) {
                 silenceTime += 2;
             }
 

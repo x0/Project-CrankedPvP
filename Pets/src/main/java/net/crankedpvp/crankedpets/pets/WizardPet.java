@@ -51,20 +51,12 @@ public class WizardPet extends Pet {
         );
     }
 
-    @Override
-    public boolean isActivePet() {
-        return true;
-    }
 
     @Override
     public int getCooldownInSeconds() {
         return cooldown;
     }
 
-    @Override
-    public void passiveAbility(Player player) {
-
-    }
 
     @Override
     public void procAbility(Player player) {
@@ -80,7 +72,4 @@ public class WizardPet extends Pet {
         return splash.toItemStack(1);
     }
 
-    @Override
-    public void disablePassiveAbility(Player player) {
-    }
 }

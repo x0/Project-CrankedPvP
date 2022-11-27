@@ -1,14 +1,13 @@
 package net.crankedpvp.crankedpets.pets;
 
+import net.crankedpvp.crankedpets.struct.PassivePet;
 import net.crankedpvp.crankedpets.struct.Pet;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.Player;
-import org.bukkit.potion.PotionEffectType;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
 
-public class CowPet extends Pet {
+public class CowPet extends Pet implements PassivePet {
 
 
     @Override
@@ -41,11 +40,6 @@ public class CowPet extends Pet {
                 "&7&owhen it did nothing wrong",
                 "&7&oto them. It's just tasty."
         );
-    }
-
-    @Override
-    public boolean isActivePet() {
-        return false;
     }
 
     @Override

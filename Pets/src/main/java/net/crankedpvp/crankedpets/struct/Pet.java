@@ -34,17 +34,9 @@ public abstract class Pet implements Listener {
 
     public abstract List<String> getLore();
 
-    public abstract boolean isActivePet();
-
     public abstract int getCooldownInSeconds();
 
     public abstract void procAbility(Player player);
-
-    public abstract void passiveAbility(Player player);
-
-    public abstract void disablePassiveAbility(Player player);
-
-
 
     public String getID() {
         return this.getName().toLowerCase(Locale.ROOT).replace(" ", "");
@@ -52,7 +44,7 @@ public abstract class Pet implements Listener {
 
 
     public ItemStack getItem() {
-        if (isActivePet()) {
+        if (this instanceof PassivePet) {
             ItemStack skull = SkullUtils.getSkull(this.getTexture());
             skull = new ItemBuilder(skull).setName(this.getDisplayName())
                     .addLore(this.getLore())

@@ -61,16 +61,6 @@ public class ExperiencePet extends Pet {
     }
 
     @Override
-    public boolean isActivePet() {
-        return true;
-    }
-
-    @Override
-    public void passiveAbility(Player player) {
-
-    }
-
-    @Override
     public int getCooldownInSeconds() {
         return cooldown;
     }
@@ -83,7 +73,4 @@ public class ExperiencePet extends Pet {
         Bukkit.getScheduler().runTaskLaterAsynchronously(CrankedPets.getInstance(), ()-> playersUsingExpPet.remove(uuid), 20L * duration);
     }
 
-    @Override
-    public void disablePassiveAbility(Player player) {
-    }
 }

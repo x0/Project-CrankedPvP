@@ -4,6 +4,7 @@ import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.language.Language;
 import net.crankedpvp.crankedpets.managers.PassivePetManager;
+import net.crankedpvp.crankedpets.struct.PassivePet;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -30,13 +31,13 @@ public class PetListeners implements Listener {
         Player player = event.getPlayer();
         Pet pet = CrankedPetsAPI.getPetFromItem(event.getItem());
 
-        if (!WorldGuardUtils.canPvPInRegion(player) && pet.isActivePet()) {
+        if (!WorldGuardUtils.canPvPInRegion(player) && !(pet instanceof PassivePet)) {
             Language.PVP_DISABLED_REGION.send(player);
             event.setCancelled(true);
             return;
         }
 
-        if (!pet.isActivePet()) {
+        if (pet instanceof PassivePet) {
             Language.PASSIVE_PET.send(player);
         } else {
             if (CrankedPetsAPI.isPetOnCooldown(event.getItem())) {

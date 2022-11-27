@@ -24,7 +24,6 @@ import org.bukkit.util.Vector;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 
 public class GloopGetaway extends StarItem implements Listener {
 
@@ -103,7 +102,7 @@ public class GloopGetaway extends StarItem implements Listener {
         final Player player = (Player) event.getEntity();
         if(event.getCause() == EntityDamageEvent.DamageCause.FALL) {
             if(!StarItemsAPI.playerHasStarItemInCache(player)) return;
-            if(!Objects.equals(StarItemsAPI.getStarItemFromCache(player), this)) return;
+            if(!StarItemsAPI.getStarItemFromCache(player).contains(this)) return;
             event.setCancelled(true);
             if(Math.random() < 0.01) {
                 this.gloopGetawayAbility.add(player);

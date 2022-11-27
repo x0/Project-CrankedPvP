@@ -49,15 +49,6 @@ public class ShieldPet extends Pet {
                 "&7&oancient warriors from camelot.");
     }
 
-    @Override
-    public boolean isActivePet() {
-        return true;
-    }
-
-    @Override
-    public void passiveAbility(Player player) {
-
-    }
 
     @Override
     public int getCooldownInSeconds() {
@@ -71,7 +62,4 @@ public class ShieldPet extends Pet {
 
     }
 
-    @Override
-    public void disablePassiveAbility(Player player) {
-    }
 }

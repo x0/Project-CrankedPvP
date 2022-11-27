@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedpets.managers;
 
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
+import net.crankedpvp.crankedpets.struct.PassivePet;
 import net.crankedpvp.crankedpets.struct.Pet;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -16,7 +17,7 @@ public class PassivePetManager {
         for (ItemStack item : player.getInventory().getContents().clone()) {
             if (CrankedPetsAPI.isPet(item)) {
                 Pet pet = CrankedPetsAPI.getPetFromItem(item);
-                if (!pet.isActivePet()) {
+                if (pet instanceof PassivePet) {
                     pets.add(pet);
                 }
             }

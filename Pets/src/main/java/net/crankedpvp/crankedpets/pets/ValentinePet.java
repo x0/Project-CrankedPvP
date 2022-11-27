@@ -53,28 +53,15 @@ public class ValentinePet extends Pet {
     }
 
     @Override
-    public boolean isActivePet() {
-        return true;
-    }
-
-    @Override
     public int getCooldownInSeconds() {
         return cooldown;
     }
 
-    @Override
-    public void passiveAbility(Player player) {
-
-    }
 
     @Override
     public void procAbility(Player player) {
         PotionEffectUtils.addPotionEffect(player, PotionEffectType.REGENERATION, regenLevel, "ValentinePet", regenDuration);
         CrankedPetsAPI.enterCooldown(player);
 
-    }
-
-    @Override
-    public void disablePassiveAbility(Player player) {
     }
 }

@@ -3,7 +3,7 @@ package net.crankedpvp.staritems.staritems;
 import com.massivecraft.factions.util.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
-import net.crankedpvp.staritems.cooldowns.SolarAbilityCooldown;
+import net.crankedpvp.staritems.cooldowns.PhoenixAbilityCooldown;
 import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
@@ -47,7 +47,7 @@ public class GalacticVisor extends StarItem {
 
     @Override
     public List<String> getAbilities() {
-        return Arrays.asList("75% Holy White Scroll Negation", "Solar Ability");
+        return Arrays.asList("75% Holy White Scroll Negation", "Phoenix Ability");
     }
 
     @Override
@@ -62,18 +62,18 @@ public class GalacticVisor extends StarItem {
         if(attacker instanceof Player) {
             if(victim.getHealth() < 5) {
                 if(Math.random() > 0.03) return;
-                if(CooldownUtils.isCooldownActive(victim, "SolarAbility")) return;
-                CooldownUtils.registerCooldown(victim, new SolarAbilityCooldown("SolarAbility", 120));
+                if(CooldownUtils.isCooldownActive(victim, "PhoenixAbility")) return;
+                CooldownUtils.registerCooldown(victim, new PhoenixAbilityCooldown("PhoenixAbility", 120));
                 Player attackingPlayer = (Player)attacker;
                 if(StarItemsAPI.playerHasStarItemInCache(attackingPlayer)) {
-                    if(StarItemsAPI.getStarItemFromCache(attackingPlayer) == super.getStarItemsPlugin().getStarItemManager().getStarItemFromID("modernblindfold")) {
-                        victim.sendMessage(CC.translate("&5&lGalactic Visor &8➥ &cYour solar ability has been &nblocked&r &cby " + attackingPlayer.getName() + "'s modern blindfold"));
+                    if(StarItemsAPI.getStarItemFromCache(attackingPlayer).contains(super.getStarItemsPlugin().getStarItemManager().getStarItemFromID("modernblindfold"))) {
+                        victim.sendMessage(CC.translate("&5&lGalactic Visor &8➥ &cYour phoenix ability has been &nblocked&r &cby " + attackingPlayer.getName() + "'s modern blindfold"));
                         victim.playSound(victim.getLocation(), Sound.ANVIL_BREAK, 1.0F, 1.0F);
                         return;
                     }
                 }
                 victim.setHealth(victim.getMaxHealth());
-                victim.sendMessage(CC.translate("&5&lGalactic Visor &8➥ &eYour solar ability has &ahealed &eyou to full health"));
+                victim.sendMessage(CC.translate("&5&lGalactic Visor &8➥ &eYour phoenix ability has &a&lHEALED &eyou to full health"));
                 victim.playSound(victim.getLocation(), Sound.GHAST_DEATH, 1.0F, 1.0F);
             }
         }
