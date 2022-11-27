@@ -3,6 +3,7 @@ package net.crankedpvp.underworld.utils;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
+import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.DyeColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -33,5 +34,11 @@ public class WaveSpawnerUtils {
 
     public static ItemStack createFillerItem() {
         return new ItemBuilder(new ItemStack(Material.STAINED_GLASS_PANE, 1, DyeColor.GRAY.getData())).setName("&7").colorize().build();
+    }
+
+
+    public static WaveSpawnerTier getTierFromLevel(double level) {
+        int tierValue = (int) Math.min(Math.floor(level / 16), 5);
+        return WaveSpawnerTier.values()[tierValue];
     }
 }

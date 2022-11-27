@@ -35,6 +35,8 @@ import xyz.xenondevs.particle.ParticleEffect;
 
 import java.util.List;
 
+import static net.crankedpvp.underworld.utils.WaveSpawnerUtils.getTierFromLevel;
+
 public class UnderworldPlayerListeners implements Listener {
 
     private final UnderworldPlayerManager underworldPlayerManager;
@@ -176,13 +178,8 @@ public class UnderworldPlayerListeners implements Listener {
 
     @EventHandler
     public void onPlayerLevelUp(UnderworldPlayerLevelUpEvent event) {
-        event.getUnderworldPlayer().setWaveSpawnerTier(this.getPlayerTier(event.getUnderworldPlayer().getLevel()));
+        event.getUnderworldPlayer().setWaveSpawnerTier(getTierFromLevel(event.getUnderworldPlayer().getLevel()));
         if (!event.getUnderworldPlayer().isInUnderworld()) return;
         event.getUnderworldPlayer().giveGear();
-    }
-
-    private WaveSpawnerTier getPlayerTier(double level) {
-        int tierValue = (int) Math.min(Math.floor(level / 16), 5);
-        return WaveSpawnerTier.values()[tierValue];
     }
 }
