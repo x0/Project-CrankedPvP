@@ -5,3 +5,4 @@ commands:
   trade:
 depend:
   - CrankedUtils
+  - Essentials
