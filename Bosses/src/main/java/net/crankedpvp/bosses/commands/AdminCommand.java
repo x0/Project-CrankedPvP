@@ -4,27 +4,46 @@ import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.bosses.BossPlugin;
 import net.crankedpvp.bosses.language.Language;
+import net.crankedpvp.bosses.language.LanguageHandler;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossManager;
-import net.crankedpvp.bosses.struct.BossRegister;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 @Command("cbo")
+@Alias({"cboss", "cbosses"})
 public class AdminCommand extends CommandBase {
+
+    private final LanguageHandler languageHandler;
+
+
 
     private final BossManager bossManager;
 
     public AdminCommand(BossPlugin plugin) {
         this.bossManager = plugin.getBossManager();
+        this.languageHandler = plugin.getLanguageHandler();
     }
 
     @Default
     @Permission("cranked.admin")
     public void mainCommand(CommandSender sender)  {
         Language.CBO_COMMAND_HELP.send(sender);
+    }
+
+    @SubCommand("reload")
+    @WrongUsage("&cUsage: /cbo reload")
+    @Permission("cranked.admin")
+    public void reloadCommand(Player sender) {
+        Language.ADMIN_RELOADING.send(sender);
+        long then = System.currentTimeMillis();
+
+        this.languageHandler.load();
+
+        long diff = System.currentTimeMillis() - then;
+        Language.ADMIN_RELOADED.send(sender, str -> str.replace("%took%", String.valueOf(diff)));
     }
 
     @SubCommand("egg")

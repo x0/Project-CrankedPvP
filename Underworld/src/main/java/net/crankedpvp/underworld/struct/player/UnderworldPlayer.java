@@ -234,8 +234,4 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     public void setKey(UUID uuid) {
         this.uuid = uuid;
     }
-
-    private void initArmor() {
-
-    }
 }

@@ -57,6 +57,7 @@
         <module>DiscordSync</module>
         <module>AdminWeapons</module>
         <module>XPShop</module>
+        <module>Auctionhouse</module>
     </modules>
 
     <properties>

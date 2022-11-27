@@ -3,10 +3,11 @@ package net.crankedpvp.trade.guis;
 
 import com.google.common.collect.Lists;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.cosmicgui.CosmicGUI;
+import net.crankedpvp.crankedutils.utils.cosmicgui.InventoryItem;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.trade.struct.PlayerTrade;
-import net.crankedpvp.trade.utils.CosmicGUI;
-import net.crankedpvp.trade.utils.InventoryItem;
+
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;

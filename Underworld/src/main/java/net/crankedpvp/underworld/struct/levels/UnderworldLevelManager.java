@@ -2,6 +2,7 @@ package net.crankedpvp.underworld.struct.levels;
 
 import net.crankedpvp.storageutils.struct.NewSaveLoadManager;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
 
 public class UnderworldLevelManager extends NewSaveLoadManager<Integer, UnderworldLevel> {
 
@@ -16,6 +17,7 @@ public class UnderworldLevelManager extends NewSaveLoadManager<Integer, Underwor
                 this.addToCache(UnderworldLevel.builder()
                         .level(i)
                         .requiredExp((double) (i * 215))
+                        .waveSpawnerTier(WaveSpawnerUtils.getTierFromLevel(i))
                         .reward(new UnderworldLevelRewards())
                         .build());
             }

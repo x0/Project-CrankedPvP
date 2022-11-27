@@ -7,7 +7,6 @@ import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.EssentialsUtils;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.trade.commands.TradeCommand;
-import net.crankedpvp.trade.listeners.GUIListener;
 import net.crankedpvp.trade.listeners.TradeListener;
 import net.crankedpvp.trade.struct.PlayerTrade;
 import org.bukkit.Bukkit;
@@ -34,9 +33,6 @@ public class TradePlugin extends JavaPlugin {
         saveDefaultConfig();
         instance = this;
         this.ess = EssentialsUtils.getEssentials();
-
-
-        PluginUtils.registerListeners(this, new TradeListener(this), new GUIListener());
 
         this.tradeTask = (new BukkitRunnable() {
             public void run() {
@@ -89,10 +85,11 @@ public class TradePlugin extends JavaPlugin {
     private void clearTeleportRequests(Player p) {
         if (this.ess != null) {
             try {
-                User user = this.ess.getUser(p);
-                user.requestTeleport(null, false);
-                //if (u.getTeleportRequest() != null) {
-                //}
+                User u = this.ess.getUser(p);
+                if (u.getTeleport() != null || u.getAsyncTeleport() != null) {
+                    u.requestTeleport((User)null, false);
+                    Bukkit.getLogger().info("[Arkkit (Trade)] Cleared Teleport Request for " + p.getName());
+                }
             } catch (Exception var3) {
                 var3.printStackTrace();
             }

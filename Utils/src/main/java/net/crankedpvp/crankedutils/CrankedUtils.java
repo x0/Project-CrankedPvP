@@ -12,6 +12,7 @@ import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import net.crankedpvp.crankedutils.utils.config.ConfigManager;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
+import net.crankedpvp.crankedutils.utils.cosmicgui.GUIListener;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -43,6 +44,8 @@ public class CrankedUtils extends JavaPlugin {
 
         PluginManager pm = Bukkit.getPluginManager();
         pm.registerEvents(new ArmorListener(), this);
+        pm.registerEvents(new GUIListener(), this);
+
         //pm.registerEvents(new PotionEffectListener(), this);
 
         this.commandManager = new CommandManager(this);

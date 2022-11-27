@@ -12,6 +12,9 @@ public class LuckyBotPet extends Pet {
     @ConfigValue
     private double slotBotRetrievalChance = 0.325;
 
+    @ConfigValue
+    private int cooldownInSeconds = 300;
+
     @Override
     public String getName() {
         return "LuckyBot";
@@ -46,7 +49,7 @@ public class LuckyBotPet extends Pet {
 
     @Override
     public int getCooldownInSeconds() {
-        return 1;
+        return cooldownInSeconds;
     }
 
 
