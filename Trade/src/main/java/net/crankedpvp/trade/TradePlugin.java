@@ -1,6 +1,8 @@
 package net.crankedpvp.trade;
 
 import com.earth2me.essentials.Essentials;
+import com.earth2me.essentials.IUser;
+import com.earth2me.essentials.Teleport;
 import com.earth2me.essentials.User;
 import com.google.common.collect.MapMaker;
 import lombok.Getter;
@@ -13,6 +15,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
+import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
@@ -69,8 +72,8 @@ public class TradePlugin extends JavaPlugin {
     }
 
     public void startPlayerTrade(Player player, Player player2) {
-        this.clearTeleportRequests(player);
-        this.clearTeleportRequests(player2);
+        EssentialsUtils.clearTeleportRequests(player);
+        EssentialsUtils.clearTeleportRequests(player2);
         player.closeInventory();
         player2.closeInventory();
         PlayerTrade trade = new PlayerTrade(player, player2);
@@ -80,21 +83,6 @@ public class TradePlugin extends JavaPlugin {
         trade.playSound(Sound.WOOD_CLICK, 1.0F, 0.8F);
         player.sendMessage(ChatColor.YELLOW + "Trading with " + ChatColor.BOLD + player2.getName() + ChatColor.YELLOW + "...");
         player2.sendMessage(ChatColor.YELLOW + "Trading with " + ChatColor.BOLD + player.getName() + ChatColor.YELLOW + "...");
-    }
-
-    private void clearTeleportRequests(Player p) {
-        if (this.ess != null) {
-            try {
-                User u = this.ess.getUser(p);
-                if (u.getTeleport() != null || u.getAsyncTeleport() != null) {
-                    u.requestTeleport((User)null, false);
-                    Bukkit.getLogger().info("[Arkkit (Trade)] Cleared Teleport Request for " + p.getName());
-                }
-            } catch (Exception var3) {
-                var3.printStackTrace();
-            }
-        }
-
     }
 
     public Map<UUID, PlayerTrade> getPlayerTradeMap() {

@@ -83,7 +83,7 @@ public class PlayerTrade {
             this.player1.closeInventory();
             this.player2.closeInventory();
             this.playSound(Sound.BLAZE_HIT, 1.0F, 1.5F);
-            Bukkit.getLogger().info("[CosmicTrade] " + this.player1.getName() + " has traded " + this.player2.getName() + " successfully!");
+            Bukkit.getLogger().info("[CrankedTrade] " + this.player1.getName() + " has traded " + this.player2.getName() + " successfully!");
         }
     }
 
@@ -95,7 +95,7 @@ public class PlayerTrade {
                 PlayerUtils.giveOrDropProtectedItem(playerToReceiveItems, toReceive, 60);
             }
 
-            Bukkit.getLogger().info("[CosmicTrade] Giving " + playerToReceiveItems.getName() + " trade items of " + playersTradeItems.getName() + " : " + Arrays.toString(items.toArray(new ItemStack[items.size()])));
+            Bukkit.getLogger().info("[CrankedTrade] Giving " + playerToReceiveItems.getName() + " trade items of " + playersTradeItems.getName() + " : " + Arrays.toString(items.toArray(new ItemStack[items.size()])));
             int size = items.size();
             playerToReceiveItems.updateInventory();
             items.clear();
@@ -139,7 +139,7 @@ public class PlayerTrade {
 
             this.onTradeUpdate(player);
         } else {
-            Bukkit.getLogger().info("[CosmicTrade] Not removing " + item + " for " + player.getName() + " due to list not having any trade items!");
+            Bukkit.getLogger().info("[CrankedTrade] Not removing " + item + " for " + player.getName() + " due to list not having any trade items!");
         }
     }
 
