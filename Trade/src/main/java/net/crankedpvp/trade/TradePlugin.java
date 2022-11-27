@@ -7,7 +7,6 @@ import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.EssentialsUtils;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.trade.commands.TradeCommand;
-import net.crankedpvp.trade.listeners.GUIListener;
 import net.crankedpvp.trade.listeners.TradeListener;
 import net.crankedpvp.trade.struct.PlayerTrade;
 import org.bukkit.Bukkit;
@@ -34,9 +33,6 @@ public class TradePlugin extends JavaPlugin {
         saveDefaultConfig();
         instance = this;
         this.ess = EssentialsUtils.getEssentials();
-
-
-        PluginUtils.registerListeners(this, new TradeListener(this), new GUIListener());
 
         this.tradeTask = (new BukkitRunnable() {
             public void run() {
