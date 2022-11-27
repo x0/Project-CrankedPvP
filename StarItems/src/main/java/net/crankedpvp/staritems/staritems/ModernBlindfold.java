@@ -50,10 +50,8 @@ public class ModernBlindfold extends StarItem {
     }
 
     @Override
-    public List<ArmorType> getArmorTypes() {
-        return Arrays.asList(
-                ArmorType.HELMET
-        );
+    public ArmorType getArmorType() {
+        return ArmorType.HELMET;
     }
 
 

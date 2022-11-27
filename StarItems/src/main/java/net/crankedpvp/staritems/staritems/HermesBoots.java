@@ -47,10 +47,8 @@ public class HermesBoots extends StarItem {
     }
 
     @Override
-    public List<ArmorType> getArmorTypes() {
-        return Arrays.asList(
-                ArmorType.BOOTS
-        );
+    public ArmorType getArmorType() {
+        return ArmorType.BOOTS;
     }
 
     public void onEquip(Player player) {

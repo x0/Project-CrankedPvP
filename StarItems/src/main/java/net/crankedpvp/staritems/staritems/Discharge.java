@@ -73,10 +73,8 @@ public class Discharge extends StarItem implements Listener {
     }
 
     @Override
-    public List<ArmorType> getArmorTypes() {
-        return Arrays.asList(
-                ArmorType.HELMET
-        );
+    public ArmorType getArmorType() {
+        return ArmorType.HELMET;
     }
 
     public void onEquip(Player player) {

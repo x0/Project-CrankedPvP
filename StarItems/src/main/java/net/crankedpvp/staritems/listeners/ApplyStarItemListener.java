@@ -13,8 +13,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.Locale;
-
 public class ApplyStarItemListener implements Listener {
 
     private StarItemsPlugin plugin;
@@ -33,7 +31,8 @@ public class ApplyStarItemListener implements Listener {
 
         Player player = (Player) event.getWhoClicked();
         assert starItem != null;
-        if(starItem.getArmorTypes().stream().map(armorType -> armorType.name().toUpperCase(Locale.ROOT)).noneMatch(string -> event.getCurrentItem().getType().name().endsWith(string))) {
+        if(event.getCurrentItem().getType().name().endsWith(starItem.getArmorType().name())) {
+        //if(starItem.getArmorTypes().stream().map(armorType -> armorType.name().toUpperCase(Locale.ROOT)).noneMatch(string -> event.getCurrentItem().getType().name().endsWith(string))) {
             player.sendMessage(CC.translate(StarItemsPlugin.prefix + "&cThis star item cannot be applied to this item type"));
             player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
             return;

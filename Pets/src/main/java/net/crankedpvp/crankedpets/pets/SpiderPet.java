@@ -1,6 +1,6 @@
 package net.crankedpvp.crankedpets.pets;
 
-import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import org.bukkit.Bukkit;
@@ -93,7 +93,7 @@ public class SpiderPet extends Pet {
             }
 
             if(setAtLeastOne) {
-                Bukkit.getScheduler().runTaskLater(CrankedArmor.getInstance(), () -> {
+                Bukkit.getScheduler().runTaskLater(CrankedPets.getInstance(), () -> {
                     if(topBlock.getType() == Material.WEB) {
                         topBlock.setType(Material.AIR);
                     }

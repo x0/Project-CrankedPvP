@@ -19,9 +19,7 @@ public class StarItemsAPI {
         return Objects.requireNonNull(getPlayersEquippedStarItems(player)).size() > 0;
     }
 
-    @Nullable
     public static List<StarItem> getPlayersEquippedStarItems(Player player) {
-        if(!playerHasStarItemEquipped(player)) return null;
         List<StarItem> starItems = new ArrayList<>();
         for(ItemStack armorContent : player.getInventory().getArmorContents()) {
             starItems.add(getEquippedStarItem(armorContent));
@@ -37,6 +35,7 @@ public class StarItemsAPI {
     }
 
     public static boolean itemHasStarItemEquipped(ItemStack itemStack) {
+        if(itemStack == null || itemStack.getType() == Material.AIR) return false;
         NBTItem nbtItem = new NBTItem(itemStack);
         if(!nbtItem.hasNBTData()) return false;
         return nbtItem.hasKey("starItem");

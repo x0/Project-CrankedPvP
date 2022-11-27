@@ -42,7 +42,7 @@ public abstract class StarItem implements Listener {
 
     public abstract List<String> getAbilities();
 
-    public abstract List<ArmorType> getArmorTypes();
+    public abstract ArmorType getArmorType();
 
     public String getID() {
         return this.getName().toLowerCase(Locale.ROOT).replace(" ", "");
@@ -64,14 +64,12 @@ public abstract class StarItem implements Listener {
         ItemBuilder itemBuilder = new ItemBuilder(getMaterial(), 1, getData(), getDisplayName());
         itemBuilder.setLore(getLore());
         itemBuilder.addLoreLine("&eAbilities:");
-        getAbilities().forEach(ability -> {
-            itemBuilder.addLoreLine(" &f• " + ability);
-        });
-        itemBuilder.addLore("", "&7&oAttach this item to any helmet",
+        getAbilities().forEach(ability -> itemBuilder.addLoreLine(" &f• " + ability));
+        itemBuilder.addLore("", "&7&oAttach this item to any " + getMaterialStringForLore(),
                 "&7&oto give it a visual override!",
                 "",
-                "&7To attach, place this item on a " + getMaterialStringForLore(),
-                "&7Once attached, it cannot be removed!");
+                "&7&oTo attach, place this item on a " + getMaterialStringForLore(),
+                "&7&oOnce attached, it cannot be removed!");
 
         NBTItem wrapper = new NBTItem(itemBuilder.colorize().build());
         wrapper.setString("cosmicType", "staritem");
@@ -81,11 +79,19 @@ public abstract class StarItem implements Listener {
     }
 
     private String getMaterialStringForLore() {
-        return getMaterial().name().toUpperCase(Locale.ROOT).equals("BOW") ? "bow" :
-                (getMaterial().name().split("_")[1].toUpperCase(Locale.ROOT).equals("LEGGINGS") || getMaterial().name().split("_")[1].toUpperCase(Locale.ROOT).equals("BOOTS"))
-                        ? "pair of " +  getMaterial().name().split("_")[1].toLowerCase(Locale.ROOT) :
-                        getMaterial().name().split("_")[1].toLowerCase(Locale.ROOT);
+        return this.isWeapon() ? this.getArmorType().name().toLowerCase(Locale.ROOT) : this.isBow() ? "bow" :
+                (this.getArmorType() == ArmorType.LEGGINGS || this.getArmorType() == ArmorType.BOOTS)
+                        ? "pair of " + this.getArmorType().name().toLowerCase(Locale.ROOT) :
+                        this.getArmorType().name().toLowerCase(Locale.ROOT);
 
+    }
+
+    private boolean isBow() {
+        return this.getArmorType() == ArmorType.BOW;
+    }
+
+    private boolean isWeapon() {
+        return (this.getArmorType() == ArmorType.AXE || this.getArmorType() == ArmorType.SWORD || this.getArmorType() == ArmorType.WEAPON);
     }
 
     public ItemStack apply(ItemStack itemStack) {
