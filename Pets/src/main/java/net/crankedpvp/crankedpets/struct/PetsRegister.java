@@ -31,7 +31,8 @@ public class PetsRegister {
                 new WizardPet(),
                 new KrakenPet(),
                 new LuckyBotPet(),
-                new SpiderPet()
+                new SpiderPet(),
+                new TitanPet()
         );
     }
 

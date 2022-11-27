@@ -5,9 +5,7 @@ import com.earth2me.essentials.User;
 import com.google.common.collect.MapMaker;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.EssentialsUtils;
-import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.trade.commands.TradeCommand;
-import net.crankedpvp.trade.listeners.TradeListener;
 import net.crankedpvp.trade.struct.PlayerTrade;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -87,7 +85,7 @@ public class TradePlugin extends JavaPlugin {
             try {
                 User u = this.ess.getUser(p);
                 if (u.getTeleport() != null || u.getAsyncTeleport() != null) {
-                    u.requestTeleport((User)null, false);
+                    u.requestTeleport(u, false);
                     Bukkit.getLogger().info("[Arkkit (Trade)] Cleared Teleport Request for " + p.getName());
                 }
             } catch (Exception var3) {

@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedpets.pets;
 
+import net.crankedpvp.crankedpets.struct.PassivePet;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import org.bukkit.entity.Player;
@@ -7,7 +8,7 @@ import org.bukkit.entity.Player;
 import java.util.Arrays;
 import java.util.List;
 
-public class LuckyBotPet extends Pet {
+public class LuckyBotPet extends Pet implements PassivePet {
 
     @ConfigValue
     private double slotBotRetrievalChance = 0.325;
@@ -34,7 +35,7 @@ public class LuckyBotPet extends Pet {
     public List<String> getPerks() {
         return Arrays.asList(
                 "&7+" + this.slotBotRetrievalChance + "% chance to retrieve",
-                "&7our slot bot back upon use"
+                "&7your slot bot back upon use"
         );
     }
 
@@ -55,6 +56,16 @@ public class LuckyBotPet extends Pet {
 
     @Override
     public void procAbility(Player player) {
+
+    }
+
+    @Override
+    public void passiveAbility(Player player) {
+
+    }
+
+    @Override
+    public void disablePassiveAbility(Player player) {
 
     }
 }

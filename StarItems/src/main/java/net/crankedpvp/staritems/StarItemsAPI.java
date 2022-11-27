@@ -7,7 +7,6 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -27,7 +26,6 @@ public class StarItemsAPI {
         return starItems;
     }
 
-    @Nullable
     public static StarItem getEquippedStarItem(ItemStack itemStack) {
         if(!itemHasStarItemEquipped(itemStack)) return null;
         NBTItem nbtItem = new NBTItem(itemStack);

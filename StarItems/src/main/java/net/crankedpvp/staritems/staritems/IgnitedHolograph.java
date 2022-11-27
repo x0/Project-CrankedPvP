@@ -1,5 +1,7 @@
 package net.crankedpvp.staritems.staritems;
 
+import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
@@ -9,8 +11,9 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
-public class SpookyHolographic extends StarItem {
+public class IgnitedHolograph extends StarItem {
     @Override
     public String getName() {
         return "Ignited Holograph";
@@ -56,7 +59,9 @@ public class SpookyHolographic extends StarItem {
 
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
         if (victim instanceof Player) {
-            if(victim.getFireTicks() <= 0) return;
+            Player playerVictim = (Player) victim;
+            if(playerVictim.getFireTicks() <= 0) return;
+            if(Objects.equals(CrankedArmorAPI.getCurrentArmorSet(playerVictim), CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("nightmare"))) return;
             super.getDamageHandler().increaseDamage(15, event, "Ignited Holograph");
         }
     }

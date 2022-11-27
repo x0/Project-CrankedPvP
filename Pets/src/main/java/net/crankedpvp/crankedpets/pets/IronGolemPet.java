@@ -1,5 +1,7 @@
 package net.crankedpvp.crankedpets.pets;
 
+import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
@@ -57,8 +59,10 @@ public class IronGolemPet extends Pet {
 
     @Override
     public void procAbility(Player player) {
+        int potionLevel = this.potionLevel;
+        if(Objects.equals(CrankedArmorAPI.getCurrentArmorSet(player), CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("reaper")))
+            potionLevel += 2;
         PotionEffectUtils.addExtraPotionEffect(player, PotionEffectType.ABSORPTION, potionLevel, "IronGolemPet", duration);
-        //player.setHealth(player.getHealth() + 20);
         CrankedPetsAPI.enterCooldown(player);
     }
 }
