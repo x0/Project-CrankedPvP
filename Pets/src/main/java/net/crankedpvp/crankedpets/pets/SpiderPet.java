@@ -3,6 +3,7 @@ package net.crankedpvp.crankedpets.pets;
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -22,6 +23,9 @@ public class SpiderPet extends Pet {
 
     @ConfigValue
     private int cooldown = 900;
+
+    @ConfigValue
+    private int radius = 10;
 
     @Override
     public String getName() {
@@ -63,13 +67,7 @@ public class SpiderPet extends Pet {
 
     @Override
     public void procAbility(Player player) {
-        for(Player target : player.getNearbyEntities(10D, 10D, 10D)
-                .stream()
-                .filter(Objects::nonNull)
-                .filter(entity -> entity instanceof Player)
-                .map(entity -> (Player)entity)
-                .filter(Player::isOnline)
-                .collect(Collectors.toList())) {
+        for(Player target : PVPUtils.getNearbyEnemyPlayersExceptPlayer(player, radius)) {
 
             Location location = target.getLocation();
             target.setVelocity(new Vector(0, 0.8, 0));
