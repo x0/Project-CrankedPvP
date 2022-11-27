@@ -18,18 +18,20 @@ public class PotionAddListener implements Listener {
         if (!(event.getEntity() instanceof Player)) return;
         Player player = ((Player) event.getEntity());
         if (StarItemsAPI.getStarItemFromCache(player) == null) return;
-        if(Objects.equals(StarItemsAPI.getStarItemFromCache(player), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("blurredsoaker"))) {
+        if(Objects.requireNonNull(StarItemsAPI.getStarItemFromCache(player)).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("blurredsoaker"))) {
             if(!player.getLocation().getBlock().isLiquid()) return;
             if (PotionEffectUtils.getDebuffsList().contains(event.getEffect().getType()))
                 event.setCancelled(true);
         }
 
-        if (Objects.equals(StarItemsAPI.getStarItemFromCache(player), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("deterioratedgolem"))) {
+        /*
+        if (Objects.requireNonNull(StarItemsAPI.getStarItemFromCache(player)).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("detioratedgolem"))) {
             if (PotionEffectUtils.getDebuffsList().contains(event.getEffect().getType()))
                 event.setCancelled(true);
         }
+         */
 
-        if (Objects.equals(StarItemsAPI.getStarItemFromCache(player), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("modernblindfold"))) {
+        if (Objects.requireNonNull(StarItemsAPI.getStarItemFromCache(player)).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("modernblindfold"))) {
             if(event.getEffect().getType() != PotionEffectType.BLINDNESS) return;
             event.setCancelled(true);
         }

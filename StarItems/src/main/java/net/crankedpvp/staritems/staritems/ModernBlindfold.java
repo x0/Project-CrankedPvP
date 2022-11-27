@@ -28,14 +28,14 @@ public class ModernBlindfold extends StarItem {
 
     @Override
     public String getDisplayName() {
-        return "&6&lModern Blindfold";
+        return "&c&lBlackout Blindfold";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&fA modernised blindfold that",
-                "&fallows you to see through it",
+                "&fA pitch-black blindfold that",
+                "&fenlightens your body",
                 ""
         );
     }
@@ -45,8 +45,6 @@ public class ModernBlindfold extends StarItem {
         return Arrays.asList(
                 "Immune to blindness",
                 "+2 seconds increased silence duration",
-                "-5% Incoming damage from enemies",
-                "Permanent Speed IV effect",
                 "10% Chance to block solar ability"
         );
     }

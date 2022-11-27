@@ -2,25 +2,31 @@ package net.crankedpvp.staritems;
 
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
-import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 public class StarItemsAPI {
 
     public static boolean playerHasStarItemEquipped(Player player) {
-        return itemHasStarItemEquipped(player.getInventory().getHelmet());
+        return Objects.requireNonNull(getPlayersEquippedStarItems(player)).size() > 0;
     }
 
     @Nullable
-    public static StarItem getPlayersEquippedStarItem(Player player) {
+    public static List<StarItem> getPlayersEquippedStarItems(Player player) {
         if(!playerHasStarItemEquipped(player)) return null;
-        return getEquippedStarItem(player.getInventory().getHelmet());
+        List<StarItem> starItems = new ArrayList<>();
+        for(ItemStack armorContent : player.getInventory().getArmorContents()) {
+            starItems.add(getEquippedStarItem(armorContent));
+        }
+        return starItems;
     }
 
     @Nullable
@@ -31,7 +37,6 @@ public class StarItemsAPI {
     }
 
     public static boolean itemHasStarItemEquipped(ItemStack itemStack) {
-        if(!ItemUtils.isHelmet(itemStack)) return false;
         NBTItem nbtItem = new NBTItem(itemStack);
         if(!nbtItem.hasNBTData()) return false;
         return nbtItem.hasKey("starItem");
@@ -51,7 +56,6 @@ public class StarItemsAPI {
         return starItem != null;
     }
 
-    @Nullable
     public static StarItem getStarItemFromItemStack(ItemStack itemStack) {
         if(!isStarItem(itemStack)) return null;
         NBTItem nbtItem = new NBTItem(itemStack);
@@ -63,16 +67,15 @@ public class StarItemsAPI {
 
     public static void refreshStarItemForPlayer(Player player) {
         if(!playerHasStarItemEquipped(player)) {
-            StarItemsPlugin.getInstance().getStarItemManager().getCachedPlayers().remove(player);
+            StarItemsPlugin.getInstance().getStarItemManager().removeFromCacheCompletely(player);
             return;
         }
-        StarItem starItem = getPlayersEquippedStarItem(player);
-        StarItemsPlugin.getInstance().getStarItemManager().getCachedPlayers().put(player, starItem);
+        List<StarItem> starItems = getPlayersEquippedStarItems(player);
+        StarItemsPlugin.getInstance().getStarItemManager().addToCache(player, starItems);
     }
 
-    @Nullable
-    public static StarItem getStarItemFromCache(Player player) {
-        Map<Player, StarItem> cachedPlayers = StarItemsPlugin.getInstance().getStarItemManager().getCachedPlayers();
+    public static List<StarItem> getStarItemFromCache(Player player) {
+        Map<Player, List<StarItem>> cachedPlayers = StarItemsPlugin.getInstance().getStarItemManager().getCachedPlayers();
         if(!cachedPlayers.containsKey(player)) return null;
         return cachedPlayers.get(player);
     }
@@ -83,13 +86,13 @@ public class StarItemsAPI {
 
     public static boolean playerHasStarItem(Player player, StarItem starItem) {
         if(!playerHasStarItemInCache(player)) return false;
-        return getStarItemFromCache(player) == starItem;
+        return getStarItemFromCache(player).contains(starItem);
     }
 
     public static boolean playerHasStarItem(Player player, String starItemString) {
         StarItem starItem = StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID(starItemString);
         if(starItem == null) return false;
         if(!playerHasStarItem(player, starItem)) return false;
-        return getStarItemFromCache(player) == starItem;
+        return getStarItemFromCache(player).contains(starItem);
     }
 }

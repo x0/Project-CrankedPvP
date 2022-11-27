@@ -7,17 +7,14 @@ import net.crankedpvp.staritems.staritems.*;
 import org.apache.commons.lang.Validate;
 import org.bukkit.entity.Player;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Locale;
-import java.util.Map;
+import java.util.*;
 
 public class StarItemManager {
 
     private StarItemsPlugin plugin;
     private Map<String, StarItem> starItems;
     @Getter
-    private Map<Player, StarItem> cachedPlayers;
+    private Map<Player, List<StarItem>> cachedPlayers;
     public StarItemManager(StarItemsPlugin plugin) {
         this.plugin = plugin;
         this.starItems = Maps.newConcurrentMap();
@@ -31,11 +28,44 @@ public class StarItemManager {
                 new PicloramMadness(),
                 new GloopGetaway(),
                 new Discharge(),
-                new RustyBlindfold(),
-                new DeterioratedGolem(),
+                new GoldenEyeBandage(),
+                //new DeterioratedGolem(),
                 new ModernBlindfold(),
                 new HermesBoots()
         );
+    }
+
+    public void removeFromCacheCompletely(Player player) {
+        this.cachedPlayers.remove(player);
+    }
+
+    public void addToCache(Player player, List<StarItem> starItems) {
+        this.cachedPlayers.put(player, starItems);
+    }
+
+    public void addToCache(Player player, StarItem starItem) {
+        if(this.cachedPlayers.containsKey(player)) {
+            if(this.cachedPlayers.get(player).size() <= 0) {
+                this.cachedPlayers.put(player, Arrays.asList(starItem));
+                return;
+            }
+            List<StarItem> starItems = this.cachedPlayers.get(player);
+            if(!starItems.contains(starItem)) starItems.add(starItem);
+            this.cachedPlayers.put(player, starItems);
+            return;
+        }
+        this.cachedPlayers.put(player, Arrays.asList(starItem));
+    }
+
+    public void removeFromCache(Player player, StarItem starItem) {
+        if(this.cachedPlayers.containsKey(player)) {
+            if(this.cachedPlayers.get(player).contains(starItem)) {
+                List<StarItem> starItems = this.cachedPlayers.get(player);
+                starItems.remove(starItem);
+                this.cachedPlayers.put(player, starItems);
+            }
+            this.removeFromCacheCompletely(player);
+        }
     }
 
     public void registerAll(StarItem... starItems) {

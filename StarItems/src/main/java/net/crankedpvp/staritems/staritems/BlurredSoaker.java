@@ -7,7 +7,6 @@ import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
 import java.util.List;
@@ -44,7 +43,10 @@ public class BlurredSoaker extends StarItem {
 
     @Override
     public List<String> getAbilities() {
-        return Arrays.asList("Permanent Speed IV effect.", "+15% Damage while in water", "Immune to new debuffs while in water");
+        return Arrays.asList(
+                "+15% Damage while in water",
+                "Immune to new debuffs while in water"
+        );
     }
 
     @Override
@@ -63,10 +65,6 @@ public class BlurredSoaker extends StarItem {
 
     public void onEquip(Player player) {
         PotionEffectUtils.bless(player);
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, 4, "BlurredSoaker");
     }
 
-    public void onUnequip(Player player) {
-        PotionEffectUtils.removePotionEffect(player, "BlurredSoaker");
-    }
 }

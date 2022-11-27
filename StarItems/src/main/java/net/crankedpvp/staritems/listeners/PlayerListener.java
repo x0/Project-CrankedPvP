@@ -17,6 +17,8 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 
+import java.util.List;
+
 public class PlayerListener implements Listener {
 
     private StarItemsPlugin plugin;
@@ -57,7 +59,8 @@ public class PlayerListener implements Listener {
                 StarItem starItem = StarItemsAPI.getEquippedStarItem(event.getOldArmorPiece());
                 assert starItem != null;
                 starItem.onUnequip(event.getPlayer());
-                StarItemsPlugin.getInstance().getStarItemManager().getCachedPlayers().remove(event.getPlayer());
+                //StarItemsPlugin.getInstance().getStarItemManager().getCachedPlayers().remove(event.getPlayer());
+                StarItemsPlugin.getInstance().getStarItemManager().removeFromCache(event.getPlayer(), starItem);
             }
         }
         if (event.getNewArmorPiece() != null && event.getNewArmorPiece().getType() != Material.AIR) {
@@ -65,7 +68,8 @@ public class PlayerListener implements Listener {
                 StarItem starItem = StarItemsAPI.getEquippedStarItem(event.getNewArmorPiece());
                 assert starItem != null;
                 starItem.onEquip(event.getPlayer());
-                StarItemsPlugin.getInstance().getStarItemManager().getCachedPlayers().put(event.getPlayer(), starItem);
+                StarItemsPlugin.getInstance().getStarItemManager().addToCache(event.getPlayer(), starItem);
+                //StarItemsPlugin.getInstance().getStarItemManager().getCachedPlayers().put(event.getPlayer(), starItem);
             }
         }
     }
@@ -78,18 +82,20 @@ public class PlayerListener implements Listener {
         if (victim instanceof Player) {
             Player player = (Player) victim;
             if(!StarItemsAPI.playerHasStarItemInCache(player)) return;
-            StarItem starItem = StarItemsAPI.getStarItemFromCache(player);
-            if(starItem == null) return;
+            List<StarItem> starItems = StarItemsAPI.getStarItemFromCache(player);
+            if(starItems == null) return;
             if (!WorldGuardUtils.canPvPInRegion(victim.getLocation()) || !WorldGuardUtils.canPvPInRegion(damager.getLocation())) return;
-            starItem.onIncomingDamage(player, damager, event);
+            for(StarItem starItem : starItems)
+                starItem.onIncomingDamage(player, damager, event);
         }
         if (damager instanceof Player) {
             Player player = (Player) damager;
             if(!StarItemsAPI.playerHasStarItemInCache(player)) return;
-            StarItem starItem = StarItemsAPI.getStarItemFromCache(player);
-            if(starItem == null) return;
+            List<StarItem> starItems = StarItemsAPI.getStarItemFromCache(player);
+            if(starItems == null) return;
             if (!WorldGuardUtils.canPvPInRegion(victim.getLocation()) || !WorldGuardUtils.canPvPInRegion(damager.getLocation())) return;
-            starItem.onOutgoingDamage(player, victim, event);
+            for(StarItem starItem : starItems)
+                starItem.onOutgoingDamage(player, victim, event);
         }
     }
 
