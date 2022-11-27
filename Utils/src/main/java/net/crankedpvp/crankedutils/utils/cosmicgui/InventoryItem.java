@@ -1,4 +1,4 @@
-package net.crankedpvp.trade.utils;
+package net.crankedpvp.crankedutils.utils.cosmicgui;
 
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;

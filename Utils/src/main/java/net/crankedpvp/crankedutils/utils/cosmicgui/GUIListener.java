@@ -1,10 +1,8 @@
 /*
  * Decompiled with CFR 0.150.
  */
-package net.crankedpvp.trade.listeners;
+package net.crankedpvp.crankedutils.utils.cosmicgui;
 
-import net.crankedpvp.trade.utils.CosmicGUI;
-import net.crankedpvp.trade.utils.InventoryItem;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
