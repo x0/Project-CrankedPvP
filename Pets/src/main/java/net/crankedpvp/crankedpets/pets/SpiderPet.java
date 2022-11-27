@@ -3,6 +3,8 @@ package net.crankedpvp.crankedpets.pets;
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedutils.utils.BlockUtil;
+import net.crankedpvp.crankedutils.utils.NmsUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -68,7 +70,6 @@ public class SpiderPet extends Pet {
     @Override
     public void procAbility(Player player) {
         for(Player target : PVPUtils.getNearbyEnemyPlayersExceptPlayer(player, radius)) {
-
             Location location = target.getLocation();
             target.setVelocity(new Vector(0, 0.8, 0));
 
@@ -81,23 +82,29 @@ public class SpiderPet extends Pet {
             boolean setAtLeastOne = false;
 
             if(topBlockType == Material.AIR) {
-                topBlock.setType(Material.WEB);
+                BlockUtil.setBlockFast(topBlock, Material.WEB.getId(), (byte) 0, false);
+                //topBlock.setType(Material.WEB);
                 setAtLeastOne = true;
             }
 
             if(underBlockType == Material.AIR) {
-                underBlock.setType(Material.WEB);
+                //underBlock.setType(Material.WEB);
+                BlockUtil.setBlockFast(underBlock, Material.WEB.getId(), (byte) 0, false);
                 setAtLeastOne = true;
             }
 
             if(setAtLeastOne) {
                 Bukkit.getScheduler().runTaskLater(CrankedPets.getInstance(), () -> {
                     if(topBlock.getType() == Material.WEB) {
-                        topBlock.setType(Material.AIR);
+                        //topBlock.setType(Material.AIR);
+                        BlockUtil.setAir(topBlock, true);
+
                     }
 
                     if (underBlock.getType() == Material.WEB) {
-                        underBlock.setType(Material.AIR);
+                        //underBlock.setType(Material.AIR);
+                        BlockUtil.setAir(underBlock, true);
+
                     }
                 }, abilityDuration * 20L);
 
