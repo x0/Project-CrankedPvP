@@ -1,24 +1,24 @@
 package net.crankedpvp.staritems.staritems;
 
-import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.potion.PotionEffectType;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 import java.util.Arrays;
 import java.util.List;
 
-public class ModernBlindfold extends StarItem {
+public class SpookyHolographic extends StarItem {
     @Override
     public String getName() {
-        return "Modern Blindfold";
+        return "Ignited Holograph";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.IRON_PLATE;
+        return Material.JACK_O_LANTERN;
     }
 
     @Override
@@ -28,14 +28,15 @@ public class ModernBlindfold extends StarItem {
 
     @Override
     public String getDisplayName() {
-        return "&c&lBlackout Blindfold";
+        return "&6&lIgnited Holograph";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&fA pitch-black blindfold that",
-                "&fenlightens your body",
+                "&fIt may scare you at first, but",
+                "&fit holds immense power and must",
+                "&fnot be looked past",
                 ""
         );
     }
@@ -43,9 +44,8 @@ public class ModernBlindfold extends StarItem {
     @Override
     public List<String> getAbilities() {
         return Arrays.asList(
-                "Immune to blindness",
-                "+2 seconds increased silence duration",
-                "10% Chance to block solar ability"
+                "Immune to spider pet",
+                "+12.5% Outgoing damage to burning enemies"
         );
     }
 
@@ -54,14 +54,10 @@ public class ModernBlindfold extends StarItem {
         return ArmorType.HELMET;
     }
 
-
-    @Override
-    public void onEquip(Player player) {
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, 4, "ModernBlindfold");
-    }
-
-    @Override
-    public void onUnequip(Player player) {
-        PotionEffectUtils.removePotionEffect(player, "ModernBlindfold");
+    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
+        if (victim instanceof Player) {
+            if(victim.getFireTicks() <= 0) return;
+            super.getDamageHandler().increaseDamage(15, event, "Ignited Holograph");
+        }
     }
 }
