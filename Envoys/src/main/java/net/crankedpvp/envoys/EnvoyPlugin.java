@@ -5,6 +5,7 @@ import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
 import net.crankedpvp.envoys.commands.AdminEnvoyCommand;
 import net.crankedpvp.envoys.commands.EnvoyCommand;
+import net.crankedpvp.envoys.language.LanguageHandler;
 import net.crankedpvp.envoys.listeners.AddCrateLocationListener;
 import net.crankedpvp.envoys.listeners.EnvoySummonerListener;
 import net.crankedpvp.envoys.listeners.OpenEnvoyCrateListener;
@@ -26,9 +27,15 @@ public class EnvoyPlugin extends JavaPlugin {
     @Getter
     private CommandManager commandManager;
 
+    @Getter
+    private LanguageHandler languageHandler;
+
+
     @Override
     public void onEnable() {
         instance = this;
+        this.languageHandler = new LanguageHandler(this);
+        this.languageHandler.load();
         this.registerListeners(this.getServer().getPluginManager());
         this.commandManager = new CommandManager(this);
         this.commandManager.register(new EnvoyCommand(this));

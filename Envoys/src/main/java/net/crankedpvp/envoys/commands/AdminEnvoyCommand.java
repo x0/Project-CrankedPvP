@@ -8,6 +8,7 @@ import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.envoys.EnvoyPlugin;
+import net.crankedpvp.envoys.language.Language;
 import net.crankedpvp.envoys.struct.EnvoyManager;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
@@ -43,6 +44,19 @@ public class AdminEnvoyCommand extends CommandBase {
         player.sendMessage(CC.translate("&aYou have been given a crate to edit crate locations"));
     }
 
+    @SubCommand("reload")
+    @WrongUsage("&cUsage: /aenvoy reload")
+    @Permission("cranked.admin")
+    public void reloadCommand(Player sender) {
+        Language.ADMIN_RELOADING.send(sender);
+        long then = System.currentTimeMillis();
+
+        EnvoyPlugin.getInstance().getLanguageHandler().load();
+
+        long diff = System.currentTimeMillis() - then;
+        Language.ADMIN_RELOADED.send(sender, str -> str.replace("%took%", String.valueOf(diff)));
+    }
+
     @SubCommand("summoner")
     @Permission("cranked.admin")
     public void summonerCommand(final CommandSender commandSender, @Optional @Completion("#players") Player player) {
@@ -66,7 +80,6 @@ public class AdminEnvoyCommand extends CommandBase {
             return;
         }
 
-        this.plugin.getEnvoyManager().setActive(true);
         /*
         this.plugin.getServer().getOnlinePlayers()
                 .stream()
@@ -86,7 +99,6 @@ public class AdminEnvoyCommand extends CommandBase {
             return;
         }
 
-        this.plugin.getEnvoyManager().setActive(false);
         /*
         this.plugin.getServer().getOnlinePlayers()
                 .stream()
