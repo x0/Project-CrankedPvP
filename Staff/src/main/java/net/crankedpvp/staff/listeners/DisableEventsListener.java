@@ -21,6 +21,6 @@ public class DisableEventsListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if(!this.plugin.getStaffManager().isPlayerInStaffMode(player)) return;
         event.setCancelled(true);
-        player.sendMessage(CC.translate("&cYou cannot pursue this action in staff mode"));
+        player.sendMessage(CC.translate(StaffPlugin.prefix + "&cYou cannot pursue this action in staff mode"));
     }
 }

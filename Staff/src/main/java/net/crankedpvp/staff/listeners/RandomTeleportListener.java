@@ -48,7 +48,7 @@ public class RandomTeleportListener implements Listener {
                 .collect(Collectors.toList());
         Player selectedPlayer = possibleSelectedPlayers.get(ThreadLocalRandom.current().nextInt(possibleSelectedPlayers.size()));
         player.teleport(selectedPlayer, PlayerTeleportEvent.TeleportCause.UNKNOWN);
-        player.sendMessage(CC.translate("&eYou have been randomly teleported to the player &6" + selectedPlayer.getName()));
+        player.sendMessage(CC.translate(StaffPlugin.prefix + "&eYou have been teleported to &6" + selectedPlayer.getName()));
         player.playSound(player.getLocation(), Sound.ORB_PICKUP, 1.0f, 1.0f);
     }
 }

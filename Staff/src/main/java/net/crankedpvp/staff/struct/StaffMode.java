@@ -24,7 +24,7 @@ public class StaffMode {
 
     public void putPlayerInStaffMode() {
         this.staffManager.putPlayerInStaffMode(this.player, this);
-        this.player.sendMessage(CC.translate("&eYou have entered staff mode"));
+        this.player.sendMessage(CC.translate(StaffPlugin.prefix + "&eYou have entered staff mode"));
         this.player.playSound(this.player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
         this.completelyClearPlayersInventory();
         this.player.setGameMode(GameMode.CREATIVE);
@@ -33,7 +33,7 @@ public class StaffMode {
     }
 
     public void removePlayerFromStaffMode() {
-        this.player.sendMessage(CC.translate("&eYou have left staff mode"));
+        this.player.sendMessage(CC.translate(StaffPlugin.prefix + "&eYou have left staff mode"));
         this.player.playSound(this.player.getLocation(), Sound.BAT_TAKEOFF, 2.0F, 2.0F);
         this.staffManager.removePlayerFromStaffMode(this.player);
         this.player.setGameMode(GameMode.SURVIVAL);

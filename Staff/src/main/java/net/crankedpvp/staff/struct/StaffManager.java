@@ -1,6 +1,7 @@
 package net.crankedpvp.staff.struct;
 
 import com.google.common.collect.Maps;
+import lombok.Getter;
 import net.crankedpvp.staff.StaffPlugin;
 import org.bukkit.entity.Player;
 
@@ -14,6 +15,7 @@ public class StaffManager {
         this.playersInStaffMode = Maps.newConcurrentMap();
     }
 
+    @Getter
     private final Map<Player, StaffMode> playersInStaffMode;
 
     public StaffMode getStaffModeFromPlayer(Player player) {

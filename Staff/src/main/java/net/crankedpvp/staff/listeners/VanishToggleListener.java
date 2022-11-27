@@ -32,6 +32,6 @@ public class VanishToggleListener implements Listener {
         User user = EssentialsUtils.getEssentials().getUser(player);
         user.setVanished(!user.isVanished());
         String toggleString = user.isVanished() ? "&a&lON" : "&c&lOFF";
-        player.sendMessage(CC.translate("&eYou have toggled vanish " + toggleString + " &ewith staff mode"));
+        player.sendMessage(CC.translate(StaffPlugin.prefix + "&eYou have toggled vanish " + toggleString + " &ewith staff mode"));
     }
 }

@@ -3,13 +3,14 @@ package net.crankedpvp.staff;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.staff.commands.StaffModeCommand;
-import net.crankedpvp.staff.listeners.DisableEventsListener;
-import net.crankedpvp.staff.listeners.VanishToggleListener;
+import net.crankedpvp.staff.listeners.*;
 import net.crankedpvp.staff.struct.StaffManager;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class StaffPlugin extends JavaPlugin {
+
+    public static String prefix = "&a&lStaff &8➥ ";
 
     @Getter
     private static StaffPlugin instance;
@@ -30,12 +31,15 @@ public class StaffPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
-
+        this.staffManager.getPlayersInStaffMode().forEach((player, staffMode) -> staffMode.removePlayerFromStaffMode());
     }
 
     private void registerListeners() {
         PluginManager pluginManager = this.getServer().getPluginManager();
         pluginManager.registerEvents(new VanishToggleListener(this), this);
+        pluginManager.registerEvents(new RandomTeleportListener(this), this);
         pluginManager.registerEvents(new DisableEventsListener(this), this);
+        pluginManager.registerEvents(new PlayerKickListener(this), this);
+        pluginManager.registerEvents(new PlayerQuitListener(this), this);
     }
 }
