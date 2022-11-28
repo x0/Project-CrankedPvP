@@ -1,0 +1,88 @@
+package net.crankedpvp.crankedpets.pets;
+
+import net.crankedpvp.crankedpets.CrankedPets;
+import net.crankedpvp.crankedpets.CrankedPetsAPI;
+import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.Repairable;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+public class TitanPet extends Pet implements Listener {
+
+    @ConfigValue
+    private int duration = 5;
+
+    @ConfigValue
+    private int cooldown = 300;
+
+    private List<Player> titanAbility = new ArrayList<>();
+
+    @Override
+    public String getName() {
+        return "Titan";
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "&4&lTitan Pet";
+    }
+
+    @Override
+    public String getTexture() {
+        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzJlNWE5ODRjMzZlZTczMjE3Y2I0YjAzMmQyMTM2MDk2YWZiMWQ3NjEwNDU1OWExNTM5OWI5YzBjNGQyN2NmNiJ9fX0=";
+    }
+
+    @Override
+    public List<String> getPerks() {
+        return Arrays.asList(
+                "&7Clear all debuffs",
+                "&71.25x Outgoing damage (5s)",
+                "&7Automatic /fix all"
+        );
+    }
+
+    @Override
+    public List<String> getLore() {
+        return Arrays.asList(
+                "&7&oMark your target for assured destruction");
+    }
+
+
+    @Override
+    public int getCooldownInSeconds() {
+        return cooldown;
+    }
+
+    @Override
+    public void procAbility(Player player) {
+        this.titanAbility.add(player);
+        for(ItemStack itemStack : player.getInventory().getArmorContents())
+            if(itemStack instanceof Repairable) itemStack.setDurability((short) 0);
+        for(ItemStack itemStack : player.getInventory().getContents())
+            if(itemStack instanceof Repairable) itemStack.setDurability((short) 0);
+        PotionEffectUtils.bless(player);
+        CrankedPetsAPI.enterCooldown(player);
+
+        Bukkit.getScheduler().runTaskLater(CrankedPets.getInstance(), () -> this.titanAbility.remove(player), this.cooldown * 20L);
+    }
+
+    @EventHandler
+    public void extraDamageOnTitanPet(EntityDamageByEntityEvent event) {
+        if(event.getEntity() == null) return;
+        if(event.getDamager() == null) return;
+        if(!(event.getDamager() instanceof Player)) return;
+        Player player = (Player)event.getDamager();
+        if(!this.titanAbility.contains(player)) return;
+        super.getDamageHandler().increaseDamage(25, event, "TitanPet");
+    }
+}

@@ -26,6 +26,10 @@
             <artifactId>Factions</artifactId>
         </dependency>
         <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Armor</artifactId>
+        </dependency>
+        <dependency>
             <groupId>com.golfing.wineSpigot</groupId>
             <artifactId>winespigot</artifactId>
             <version>1.0</version>

@@ -94,9 +94,10 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&c&lDRACO SET BONUS"));
-        message.add(CC.translate("&8 ● &c+25% Outgoing Damage."));
+        message.add(CC.translate("&8 ● &c+30% Outgoing Damage."));
         message.add(CC.translate("&8 ● &c-20% Incoming Damage."));
-        message.add(CC.translate("&8 ● &cDraco Fire Blast Ability."));
+        message.add(CC.translate("&8 ● &cDraco's Web Stickler"));
+        message.add(CC.translate("&8 ● &cBlock phoenix ability"));
         message.add(CC.translate("&8 ● &cBypass enemy cactus enchant"));
         message.add("");
         return message;
@@ -112,7 +113,8 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&c&lDRACO SET BONUS"));
         lore.add(CC.translate("&8 ● &c+25% Outgoing Damage."));
         lore.add(CC.translate("&8 ● &c-20% Incoming Damage."));
-        lore.add(CC.translate("&8 ● &cDraco Fire Blast Ability."));
+        lore.add(CC.translate("&8 ● &cDraco's Web Stickler"));
+        lore.add(CC.translate("&8 ● &cBlock phoenix ability"));
         lore.add(CC.translate("&8 ● &cBypass enemy cactus enchant"));
         lore.add(CC.translate("&7(&oRequires all 4 draco set items.&7)"));
         return lore;

@@ -83,7 +83,7 @@ public class PlayerListener implements Listener {
             Player player = (Player) victim;
             if(!StarItemsAPI.playerHasStarItemInCache(player)) return;
             List<StarItem> starItems = StarItemsAPI.getStarItemFromCache(player);
-            if(starItems == null) return;
+            if(starItems == null || starItems.size() == 0) return;
             if (!WorldGuardUtils.canPvPInRegion(victim.getLocation()) || !WorldGuardUtils.canPvPInRegion(damager.getLocation())) return;
             for(StarItem starItem : starItems)
                 starItem.onIncomingDamage(player, damager, event);
@@ -92,7 +92,7 @@ public class PlayerListener implements Listener {
             Player player = (Player) damager;
             if(!StarItemsAPI.playerHasStarItemInCache(player)) return;
             List<StarItem> starItems = StarItemsAPI.getStarItemFromCache(player);
-            if(starItems == null) return;
+            if(starItems == null || starItems.size() == 0) return;
             if (!WorldGuardUtils.canPvPInRegion(victim.getLocation()) || !WorldGuardUtils.canPvPInRegion(damager.getLocation())) return;
             for(StarItem starItem : starItems)
                 starItem.onOutgoingDamage(player, victim, event);

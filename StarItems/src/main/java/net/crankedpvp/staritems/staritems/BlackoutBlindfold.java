@@ -10,10 +10,10 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.Arrays;
 import java.util.List;
 
-public class ModernBlindfold extends StarItem {
+public class BlackoutBlindfold extends StarItem {
     @Override
     public String getName() {
-        return "Modern Blindfold";
+        return "Blackout Blindfold";
     }
 
     @Override

@@ -30,8 +30,9 @@ public class StarItemManager {
                 new Discharge(),
                 new GoldenEyeBandage(),
                 //new DeterioratedGolem(),
-                new ModernBlindfold(),
-                new HermesBoots()
+                new BlackoutBlindfold(),
+                new HermesBoots(),
+                new IgnitedHolograph()
         );
     }
 
@@ -61,11 +62,15 @@ public class StarItemManager {
         if(this.cachedPlayers.containsKey(player)) {
             if(this.cachedPlayers.get(player).contains(starItem)) {
                 List<StarItem> starItems = this.cachedPlayers.get(player);
+                if(starItems.size() == 1) {
+                    this.removeFromCacheCompletely(player);
+                    return;
+                }
                 starItems.remove(starItem);
                 this.cachedPlayers.put(player, starItems);
             }
-            this.removeFromCacheCompletely(player);
         }
+        this.removeFromCacheCompletely(player);
     }
 
     public void registerAll(StarItem... starItems) {

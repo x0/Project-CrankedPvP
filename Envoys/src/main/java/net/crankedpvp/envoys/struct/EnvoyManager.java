@@ -2,13 +2,13 @@ package net.crankedpvp.envoys.struct;
 
 import lombok.Getter;
 import lombok.Setter;
+import net.crankedpvp.crankedutils.utils.BlockUtil;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.envoys.EnvoyPlugin;
+import net.crankedpvp.envoys.language.Language;
+import net.crankedpvp.envoys.tasks.FireworkTask;
 import org.bukkit.*;
-import org.bukkit.entity.ArmorStand;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Firework;
+import org.bukkit.entity.*;
 import org.bukkit.inventory.meta.FireworkMeta;
 
 import java.util.ArrayList;
@@ -22,10 +22,7 @@ public class EnvoyManager {
     public static String prefix = "&d&lEnvoys &8➥ ";
 
     private EnvoyPlugin plugin;
-    public EnvoyManager(EnvoyPlugin plugin) {
-        this.plugin = plugin;
-        this.active = false;
-    }
+
 
     @Getter @Setter
     private int remainingCrates = 0;
@@ -33,13 +30,24 @@ public class EnvoyManager {
     @Getter @Setter
     private boolean active;
 
+    private FireworkTask fireworkTask;
+
     @Getter @Setter
     private List<Location> locations = new ArrayList<>();
+
+    @Getter @Setter
+    private List<Location> currentChests = new ArrayList<>();
+
+    public EnvoyManager(EnvoyPlugin plugin) {
+        this.plugin = plugin;
+        this.active = false;
+    }
 
 
     public void handleCrateSpawning() {
         List<Location> locations = new ArrayList<>(getLocations());
         List<Location> finalLocations = new ArrayList<>();
+        this.currentChests = new ArrayList<>();
         int crates = Bukkit.getOnlinePlayers().size() > 15 ? Bukkit.getOnlinePlayers().size() / 3 : 7;
         for(int i = 0; i < crates; i++) {
             Location location = locations.get(ThreadLocalRandom.current().nextInt(0, locations.size() - 1));
@@ -47,11 +55,13 @@ public class EnvoyManager {
             finalLocations.add(location);
         }
         this.remainingCrates = finalLocations.size();
+        this.currentChests = finalLocations;
         finalLocations.stream()
                 .filter(location -> location.getBlock().getType() == Material.AIR)
                 .collect(Collectors.toList())
                 .forEach(crateLocation -> {
-                    crateLocation.getBlock().setType(Material.CHEST);
+                    //crateLocation.getBlock().setType(Material.CHEST);
+                    BlockUtil.setBlockFast(crateLocation.getBlock(), Material.CHEST.getId(), (byte)0, false);
                     ArmorStand armorStand = (ArmorStand)crateLocation.getWorld().spawnEntity(crateLocation.clone().add(0.5D, 0.1D, 0.5D), EntityType.ARMOR_STAND);
                     armorStand.setCustomName(CC.translate("&6✧ &e&lEnvoy Crate &6✧"));
                     armorStand.setCustomNameVisible(true);
@@ -60,11 +70,14 @@ public class EnvoyManager {
                     armorStand.setSmall(true);
                     Firework firework = crateLocation.getWorld().spawn(crateLocation.clone().add(0.5D, 0.0D, 0.5D), Firework.class);
                     FireworkMeta fireworkMeta = firework.getFireworkMeta();
-                    fireworkMeta.setPower(0);
-                    fireworkMeta.addEffect(FireworkEffect.builder().withColor(Color.RED).withFade(Color.WHITE)
-                            .with(FireworkEffect.Type.BALL_LARGE).flicker(true).build());
+                    fireworkMeta.addEffect(FireworkEffect.builder().withColor(Color.YELLOW).withFade(Color.WHITE)
+                            .with(FireworkEffect.Type.BALL_LARGE).flicker(true).withTrail().build());
                     firework.setFireworkMeta(fireworkMeta);
+                    fireworkMeta.setPower(5);
+                    Bukkit.getScheduler().runTaskLater(EnvoyPlugin.getInstance(), firework::detonate, 20L);
                 });
+        this.fireworkTask = new FireworkTask();
+        fireworkTask.runTaskTimer(plugin, 0, 5*20);
     }
 
     public void handleCrateRemoving() {
@@ -72,11 +85,14 @@ public class EnvoyManager {
                 .filter(Objects::nonNull)
                 .filter(location -> location.getBlock().getType() == Material.CHEST)
                 .forEach(this::removeCrateAt);
+        this.currentChests.clear();
     }
 
     public void removeCrateAt(Location location) {
-        location.getBlock().setType(Material.AIR);
+        //location.getBlock().setType(Material.AIR);
+        BlockUtil.setAir(location.getBlock(), false);
         removeNearbyHologram(location);
+        this.currentChests.remove(location);
     }
 
     public void removeNearbyHologram(Location location) {
@@ -94,16 +110,27 @@ public class EnvoyManager {
                 .filter(Objects::nonNull) //TODO filter people with envoy messages enabled
                 .forEach(player -> player.sendMessage(CC.translate(EnvoyManager.prefix + "&cThe envoy event has ended")));
         this.handleCrateRemoving();
+        this.fireworkTask.cancel();
+        this.fireworkTask = null;
         this.plugin.getServer().getScheduler().runTaskLater(this.plugin, this::startEnvoyEvent, 20L * 60 * ThreadLocalRandom.current().nextInt(25, 35));
     }
 
     public void startEnvoyEvent() {
-        if(this.isActive()) return;
+        if(this.isActive()) {
+            System.out.println("[Envoy] Cannot start new envoy event because there is already one running");
+        }
         this.setActive(true);
         this.handleCrateSpawning();
         this.plugin.getServer().getOnlinePlayers()
                 .stream()
                 .filter(Objects::nonNull) //TODO filter people with envoy messages enabled
-                .forEach(player -> player.sendMessage(CC.translate(EnvoyManager.prefix + "&aAn envoy event has just started &7(" + this.getRemainingCrates() + " Crates)")));
+                .forEach(player -> sendEnvoyStartMessage(player, this.remainingCrates));
+    }
+
+    private void sendEnvoyStartMessage(Player player, int chests) {
+        for (String line : Language.ENVOY_STARTED.getValuesAsList()) {
+            line = line.replace("{chests}", String.valueOf(chests));
+            player.sendMessage(CC.translate(line));
+        }
     }
 }

@@ -75,53 +75,10 @@ public class CagePet extends Pet {
     @Override
     public void procAbility(Player player) {
         CrankedPetsAPI.enterCooldown(player);
-        Faction faction = FactionUtils.getFaction(player);
-        Player target = null;
-        for (Entity other : player.getNearbyEntities(6.0D, 6.0D, 6.0D)) {
-            if (other instanceof Player) {
-                Player nearPlayer = (Player) other;
-                if (!WorldGuardUtils.canPvPInRegion(nearPlayer.getLocation())) {
-                    continue;
-                }
-                if (!player.canSee(nearPlayer)) {
-                    continue;
-                }
-                if (nearPlayer.getGameMode() == GameMode.CREATIVE) {
-                    continue;
-                }
-                Faction nearFac = FactionUtils.getFaction(nearPlayer);
-                Relation rel = nearFac.getRelationTo( faction);
-                if (rel.isAlly() || rel.isTruce()) {
-                    continue;
-                }
-                if (rel.isMember()) {
-                    continue;
-                }
-                double distance = 6.9D;
-                if (player.getLocation().distance(other.getLocation()) < distance) {
-                    target = nearPlayer;
-                    break;
-                }
-            }
-        }
-
-        if (target == null) {
-            player.sendMessage(CC.translate("&c&lPET: &cNo nearby target found!"));
-            return;
-        }
-
         player.playSound(player.getLocation(), Sound.DIG_SNOW, 1.1F, 3.0F);
         player.playSound(player.getLocation(), Sound.WITHER_SHOOT, 1.1F, 3.0F);
 
-        player.sendMessage("");
-        player.sendMessage(CC.translate("&a&l*** CAGE PET [&f" + target.getName() + "&a&l] - CAGED! **"));
-        player.sendMessage("");
-
-        target.sendMessage("");
-        target.sendMessage(CC.translate("&a&l*** " + player.getName() + "&a&l's CAGE PET [&f" + cageDuration + "s&a&l] - CAGE! **"));
-        target.sendMessage("");
-
-        cagePlayer(target);
+        cagePlayer(player);
     }
 
     public void cagePlayer(Player affected) {
@@ -139,13 +96,9 @@ public class CagePet extends Pet {
         scheduler.scheduleSyncDelayedTask(CrankedPets.getInstance(), (Runnable)new BukkitRunnable() {
             int count = 0;
             public void run() {
-                if (this.count >= 6) {
+                if (this.count >= cageDuration) {
                     removeBlocks(list);
                     this.cancel();
-                }
-                if (!affected.isDead() && WorldGuardUtils.canPvPInRegion(affected.getLocation())) {
-                    final int dmg = 2;
-                    damageHandler.damage(affected, dmg, "CagePetTicks");
                 }
                 if (affected.getHealth() <= 0.0 || affected.isDead()) {
                     removeBlocks(list);

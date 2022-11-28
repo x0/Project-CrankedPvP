@@ -17,7 +17,7 @@ public class GoldenEyeBandage extends StarItem {
 
     @Override
     public String getName() {
-        return "Rusty Blindfold";
+        return "Golden Eye Bandage";
     }
 
     @Override

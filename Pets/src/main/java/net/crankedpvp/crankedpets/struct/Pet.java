@@ -44,7 +44,7 @@ public abstract class Pet implements Listener {
 
 
     public ItemStack getItem() {
-        if (this instanceof PassivePet) {
+        if (!(this instanceof PassivePet)) {
             ItemStack skull = SkullUtils.getSkull(this.getTexture());
             skull = new ItemBuilder(skull).setName(this.getDisplayName())
                     .addLore(this.getLore())

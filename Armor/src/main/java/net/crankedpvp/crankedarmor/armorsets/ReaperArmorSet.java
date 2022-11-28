@@ -92,9 +92,11 @@ public class ReaperArmorSet extends ArmorSet implements Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&4&lREAPER SET BONUS"));
-        message.add(CC.translate("&8 ● &4+20% Outgoing Damage."));
-        message.add(CC.translate("&8 ● &4-15% Incoming Damage."));
+        message.add(CC.translate("&8 ● &4+25% Outgoing Damage."));
+        message.add(CC.translate("&8 ● &4-20% Incoming Damage."));
         message.add(CC.translate("&8 ● &4Reaper Hell Trap Ability."));
+        message.add(CC.translate("&8 ● &4Chance to bypass armored"));
+        message.add(CC.translate("&8 ● &4Extra hearts from iron golem pet"));
         message.add("");
         return message;
     }
@@ -107,9 +109,11 @@ public class ReaperArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&oby living well and living fully."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&4&lREAPER SET BONUS"));
-        lore.add(CC.translate("&8 ● &4+20% Outgoing Damage."));
-        lore.add(CC.translate("&8 ● &4-15% Incoming Damage."));
+        lore.add(CC.translate("&8 ● &4+25% Outgoing Damage."));
+        lore.add(CC.translate("&8 ● &4-20% Incoming Damage."));
         lore.add(CC.translate("&8 ● &4Reaper Hell Trap Ability."));
+        lore.add(CC.translate("&8 ● &4Chance to bypass armored"));
+        lore.add(CC.translate("&8 ● &4Extra hearts from iron golem pet"));
         lore.add(CC.translate("&7(&oRequires all 4 reaper set items.&7)"));
         return lore;
     }
