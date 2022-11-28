@@ -1,11 +1,12 @@
 package net.crankedpvp.voyages.struct;
 
-import com.google.common.collect.Maps;
 import net.crankedpvp.voyages.VoyagePlugin;
-import net.crankedpvp.voyages.struct.rooms.TestRoom;
+import net.crankedpvp.voyages.rooms.TestRoom;
+import net.crankedpvp.voyages.struct.room.VoyageRoom;
 import org.bukkit.event.HandlerList;
 
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.Map;
 
 public class VoyageRoomRegister {
@@ -15,7 +16,7 @@ public class VoyageRoomRegister {
 
     public VoyageRoomRegister(VoyagePlugin plugin) {
         this.plugin = plugin;
-        this.voyageRooms = Maps.newConcurrentMap();
+        this.voyageRooms = new HashMap<>();
     }
 
     public void initialize() {

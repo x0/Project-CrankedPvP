@@ -1,4 +1,4 @@
-package net.crankedpvp.voyages.struct;
+package net.crankedpvp.voyages.struct.room;
 
 import lombok.Builder;
 import lombok.Getter;

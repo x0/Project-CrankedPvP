@@ -1,10 +1,12 @@
-package net.crankedpvp.voyages.struct;
+package net.crankedpvp.voyages.struct.room;
 
 import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.TitleUtils;
 import net.crankedpvp.voyages.VoyagePlugin;
+import net.crankedpvp.voyages.struct.annotations.ConfigValue;
+import net.crankedpvp.voyages.struct.player.VoyagePlayer;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -21,37 +23,32 @@ import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
-import java.util.Arrays;
-import java.util.Locale;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Getter
-public abstract class VoyageRoom implements Listener {
+public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
 
     private final VoyagePlugin plugin;
     private int countdownTaskID;
 
-    private final String name;
-    private final Location spawnLocation;
-    private final Map<UUID, VoyagePlayer> voyagePlayers;
-    private final RoomTier roomTier;
+    @Setter
+    private boolean inUse;
     @Setter
     private RoomStatus roomStatus;
-    private final RoomOptions roomOptions;
-    @Setter
-    private final boolean inUse;
 
-    public VoyageRoom(final String name, final Location spawnLocation, final Map<UUID, VoyagePlayer> voyagePlayers, final RoomStatus roomStatus, final RoomTier roomTier, RoomOptions roomOptions) {
+    private final String name;
+    private final Map<UUID, T> voyagePlayers;
+    private final RoomOptions roomOptions;
+
+    public VoyageRoom(final String name, final RoomOptions roomOptions) {
         this.plugin = VoyagePlugin.getInstance();
         this.name = name;
-        this.spawnLocation = spawnLocation;
-        this.voyagePlayers = voyagePlayers;
-        this.roomTier = roomTier;
         this.roomOptions = roomOptions;
-        this.roomStatus = roomStatus;
+
+        this.roomStatus = RoomStatus.NOT_STARTED;
         this.inUse = false;
+        this.voyagePlayers = new HashMap<>();
     }
 
     public String getID() {
@@ -59,8 +56,11 @@ public abstract class VoyageRoom implements Listener {
     }
 
     public abstract void startVoyageRoom();
+
     public abstract void stopVoyageRoom();
+
     public abstract void joinVoyageRoom(Player player);
+
     public abstract void leaveVoyageRoom(Player player);
 
     public void startCountdown() {
@@ -72,7 +72,11 @@ public abstract class VoyageRoom implements Listener {
                 this.finishCountdown();
                 return;
             }
-            this.getVoyagePlayers().values().stream().map(VoyagePlayer::getPlayer).forEach(player -> TitleUtils.sendTitle(player, CC.translate("&c&l" + getName() + " Room"), CC.translate("&7Starting in &n" + current + "&r &7seconds"), 0, 1, 0));
+            this.getVoyagePlayers().values()
+                    .stream()
+                    .map(VoyagePlayer::getPlayer)
+                    .forEach(player -> TitleUtils.sendTitle(player, CC.translate("&c&l" + getName() + " Room"), CC.translate("&7Starting in &n" + current + "&r &7seconds"), 0, 1, 0));
+
         }, 20L, 20L);
     }
 
@@ -83,25 +87,11 @@ public abstract class VoyageRoom implements Listener {
         this.startVoyageRoom();
     }
 
-    public boolean tryJoinPlayer(Player player) {
-        if(this.isFull()) return false;
-        this.addParticipant(new VoyagePlayer(player));
-        this.joinVoyageRoom(player);
-        return true;
-    }
-
-    public boolean tryLeavePlayer(Player player) {
-        if(this.getVoyagePlayers().isEmpty()) return false;
-        this.removeParticipant(new VoyagePlayer(player));
-        this.leaveVoyageRoom(player);
-        return true;
-    }
-
-    public void leaveVoyageRoom(VoyagePlayer voyagePlayer) {
+    public void leaveVoyageRoom(T voyagePlayer) {
         this.leaveVoyageRoom(voyagePlayer.getPlayer());
     }
 
-    public void addParticipant(VoyagePlayer participant) {
+    public void addParticipant(T participant) {
         this.voyagePlayers.put(participant.getUUID(), participant);
     }
 
@@ -109,7 +99,7 @@ public abstract class VoyageRoom implements Listener {
         this.voyagePlayers.remove(player.getUniqueId());
     }
 
-    protected void removeParticipant(VoyagePlayer participant) {
+    protected void removeParticipant(T participant) {
         this.voyagePlayers.remove(participant.getPlayer().getUniqueId());
     }
 
@@ -121,7 +111,7 @@ public abstract class VoyageRoom implements Listener {
         return this.voyagePlayers.containsKey(player.getUniqueId());
     }
 
-    public VoyagePlayer getParticipant(Player player) {
+    public T getParticipant(Player player) {
         return this.voyagePlayers.get(player.getUniqueId());
     }
 
@@ -137,7 +127,6 @@ public abstract class VoyageRoom implements Listener {
         this.getVoyagePlayers().forEach((uuid, player) -> TitleUtils.sendTitle(player.getPlayer(), CC.translate(title), CC.translate(subtitle), 1, 3, 1));
     }
 
-
     private boolean isValidParticipant(Player player) {
         if (!this.isParticipant(player)) return false;
         if (player.isOp()) return false;
@@ -148,12 +137,6 @@ public abstract class VoyageRoom implements Listener {
         if (!(entity instanceof Player)) return false;
         return this.isValidParticipant((Player) entity);
     }
-
-
-
-
-
-
 
     @EventHandler
     public void onPlayerLeave(PlayerQuitEvent event) {

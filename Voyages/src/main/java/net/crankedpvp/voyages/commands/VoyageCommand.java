@@ -6,8 +6,8 @@ import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.annotations.SubCommand;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.voyages.VoyagePlugin;
-import net.crankedpvp.voyages.struct.RoomStatus;
-import net.crankedpvp.voyages.struct.VoyageRoom;
+import net.crankedpvp.voyages.struct.room.RoomStatus;
+import net.crankedpvp.voyages.struct.room.VoyageRoom;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -32,26 +32,4 @@ public class VoyageCommand extends CommandBase {
         voyageRoom.startCountdown();
         commandSender.sendMessage("started");
     }
-
-    @SubCommand("join")
-    public void joinCommand(final Player player,  @Completion("#voyages") final VoyageRoom voyageRoom) {
-        if(voyageRoom.getRoomStatus() != RoomStatus.STARTING) return;
-        if(voyageRoom.tryJoinPlayer(player)) {
-            player.sendMessage("joined");
-        } else {
-            player.sendMessage("full");
-        }
-    }
-
-    @SubCommand("leave")
-    public void leaveCommand(final Player player) {
-        for(VoyageRoom voyageRoom : this.plugin.getVoyageRoomRegister().getVoyageRooms()) {
-            if(!voyageRoom.isParticipant(player)) return;
-            if(voyageRoom.tryLeavePlayer(player)) {
-                player.sendMessage("left voyage room of ID: " + voyageRoom.getID());
-                return;
-            }
-        }
-    }
-
 }

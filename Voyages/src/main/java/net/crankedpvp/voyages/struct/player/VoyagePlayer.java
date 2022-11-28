@@ -1,4 +1,4 @@
-package net.crankedpvp.voyages.struct;
+package net.crankedpvp.voyages.struct.player;
 
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -11,11 +11,9 @@ import java.util.UUID;
 public class VoyagePlayer {
 
     private final Player player;
-    private final PlayerInventoryContents playerInventoryContents;
 
     public VoyagePlayer(final Player player) {
         this.player = player;
-        this.playerInventoryContents = new PlayerInventoryContents(player.getInventory().getContents().clone(), player.getInventory().getArmorContents().clone());
     }
 
     public void sendMessage(String text) {
