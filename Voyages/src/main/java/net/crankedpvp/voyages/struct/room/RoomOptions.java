@@ -6,8 +6,7 @@ import lombok.Getter;
 @Builder
 @Getter
 public class RoomOptions {
-    @Builder.Default
-    private final boolean foodLoss = false;
+
     @Builder.Default
     private final boolean blockPlace = false;
     @Builder.Default

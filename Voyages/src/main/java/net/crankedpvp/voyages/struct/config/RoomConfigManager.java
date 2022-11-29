@@ -11,10 +11,10 @@ import java.util.Map;
 public class RoomConfigManager {
 
     @Getter
-    private final Map<VoyageRoom, RoomConfig> configs = new HashMap<>();
+    private final Map<VoyageRoom<?>, RoomConfig> configs = new HashMap<>();
 
     public RoomConfigManager(VoyagePlugin plugin) {
-        for (VoyageRoom room : plugin.getVoyageRoomRegister().getVoyageRooms()) {
+        for (VoyageRoom<?> room : plugin.getVoyageRoomRegister().getVoyageRooms()) {
             RoomConfig roomConfig = new RoomConfig(plugin, "rooms/" + room.getID() + ".yml", room);
             configs.put(room, roomConfig);
         }
@@ -28,11 +28,11 @@ public class RoomConfigManager {
         configs.values().forEach(RoomConfig::reloadConfig);
     }
 
-    public RoomConfig getAbstractConfig(VoyageRoom voyageRoom) {
+    public RoomConfig getAbstractConfig(VoyageRoom<?> voyageRoom) {
         return configs.get(voyageRoom);
     }
 
-    public FileConfiguration getConfig(VoyageRoom voyageRoom) {
+    public FileConfiguration getConfig(VoyageRoom<?> voyageRoom) {
         return getAbstractConfig(voyageRoom).getConfig();
     }
 }

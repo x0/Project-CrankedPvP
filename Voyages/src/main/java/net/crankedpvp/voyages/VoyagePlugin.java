@@ -4,11 +4,15 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
+import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.voyages.commands.VoyageCommand;
+import net.crankedpvp.voyages.listeners.PortalListeners;
 import net.crankedpvp.voyages.struct.VoyageRoomRegister;
+import net.crankedpvp.voyages.struct.config.ConfigManager;
 import net.crankedpvp.voyages.struct.config.RoomConfig;
 import net.crankedpvp.voyages.struct.config.RoomConfigManager;
 import net.crankedpvp.voyages.struct.room.VoyageRoom;
+import net.crankedpvp.voyages.struct.voyage.VoyageManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
@@ -24,7 +28,9 @@ public class VoyagePlugin extends JavaPlugin {
     @Getter(AccessLevel.PRIVATE)
     private CommandManager commandManager;
     private VoyageRoomRegister voyageRoomRegister;
+    private VoyageManager voyageManager;
     private RoomConfigManager roomConfigManager;
+    private ConfigManager configManager;
 
     @Override
     public void onEnable() {
@@ -41,6 +47,13 @@ public class VoyagePlugin extends JavaPlugin {
 
         this.roomConfigManager = new RoomConfigManager(this);
         this.roomConfigManager.setupFiles();
+
+        this.voyageManager = new VoyageManager(this);
+
+        this.configManager = new ConfigManager(this);
+        this.configManager.setupFiles();
+
+        PluginUtils.registerListeners(this, new PortalListeners(this));
     }
 
     @Override
@@ -50,7 +63,7 @@ public class VoyagePlugin extends JavaPlugin {
 
     private void registerCommandParameters() {
         this.commandManager.getParameterHandler().register(VoyageRoom.class, argument -> {
-            VoyageRoom voyageRoom = this.voyageRoomRegister.getVoyageRoom(String.valueOf(argument));
+            VoyageRoom<?> voyageRoom = this.voyageRoomRegister.getVoyageRoom(String.valueOf(argument));
             return new TypeResult(voyageRoom, argument);
         });
     }

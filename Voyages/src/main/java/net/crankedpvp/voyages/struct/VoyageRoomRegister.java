@@ -12,7 +12,7 @@ import java.util.Map;
 public class VoyageRoomRegister {
 
     private final VoyagePlugin plugin;
-    private final Map<String, VoyageRoom> voyageRooms;
+    private final Map<String, VoyageRoom<?>> voyageRooms;
 
     public VoyageRoomRegister(VoyagePlugin plugin) {
         this.plugin = plugin;
@@ -23,13 +23,13 @@ public class VoyageRoomRegister {
         this.registerAll(new TestRoom());
     }
 
-    private void registerAll(VoyageRoom... voyageRooms) {
-        for (VoyageRoom voyageRoom : voyageRooms) {
+    private void registerAll(VoyageRoom<?>... voyageRooms) {
+        for (VoyageRoom<?> voyageRoom : voyageRooms) {
             register(voyageRoom);
         }
     }
 
-    private void register(VoyageRoom voyageRoom) {
+    private void register(VoyageRoom<?> voyageRoom) {
         try {
             this.voyageRooms.put(voyageRoom.getID(), voyageRoom);
             plugin.getServer().getPluginManager().registerEvents(voyageRoom, plugin);
@@ -47,7 +47,7 @@ public class VoyageRoomRegister {
         this.voyageRooms.clear();
     }
 
-    private void unregister(VoyageRoom voyageRoom) {
+    private void unregister(VoyageRoom<?> voyageRoom) {
         voyageRoom.stopVoyageRoom();
         HandlerList.unregisterAll(voyageRoom);
         this.voyageRooms.remove(voyageRoom.getID());
@@ -58,12 +58,12 @@ public class VoyageRoomRegister {
         this.initialize();
     }
 
-    public VoyageRoom getVoyageRoom(String roomID) {
+    public VoyageRoom<?> getVoyageRoom(String roomID) {
         if(!this.voyageRooms.containsKey(roomID)) return null;
         return this.voyageRooms.get(roomID);
     }
 
-    public Collection<VoyageRoom> getVoyageRooms() {
+    public Collection<VoyageRoom<?>> getVoyageRooms() {
         return this.voyageRooms.values();
     }
 }

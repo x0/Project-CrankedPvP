@@ -26,14 +26,14 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import static net.crankedpvp.voyages.struct.voyage.Voyage.MAX_AMOUNT_OF_PARTICIPANTS;
+
 @Getter
 public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
 
     private final VoyagePlugin plugin;
     private int countdownTaskID;
 
-    @Setter
-    private boolean inUse;
     @Setter
     private RoomStatus roomStatus;
 
@@ -47,7 +47,6 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
         this.roomOptions = roomOptions;
 
         this.roomStatus = RoomStatus.NOT_STARTED;
-        this.inUse = false;
         this.voyagePlayers = new HashMap<>();
     }
 
@@ -87,6 +86,10 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
         this.startVoyageRoom();
     }
 
+    public boolean isAvailable() {
+        return this.roomStatus == RoomStatus.NOT_STARTED;
+    }
+
     public void leaveVoyageRoom(T voyagePlayer) {
         this.leaveVoyageRoom(voyagePlayer.getPlayer());
     }
@@ -116,7 +119,7 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
     }
 
     public boolean isFull() {
-        return 8 <= this.voyagePlayers.size();
+        return MAX_AMOUNT_OF_PARTICIPANTS <= this.voyagePlayers.size();
     }
 
     public void sendMessageToAllParticipants(String message) {
@@ -142,14 +145,6 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
     public void onPlayerLeave(PlayerQuitEvent event) {
         if (!this.isParticipant(event.getPlayer())) return;
         this.leaveVoyageRoom(event.getPlayer());
-    }
-
-    @EventHandler
-    public void onFoodLossWhileInGame(FoodLevelChangeEvent event) {
-        if (!this.isValidParticipant(event.getEntity())) return;
-        if (this.roomOptions.isFoodLoss()) return;
-        ((Player) event.getEntity()).setFoodLevel(20);
-        event.setCancelled(true);
     }
 
     @EventHandler

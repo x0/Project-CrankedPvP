@@ -1,13 +1,10 @@
 package net.crankedpvp.voyages.commands;
 
-import me.mattstudios.mf.annotations.Command;
-import me.mattstudios.mf.annotations.Completion;
-import me.mattstudios.mf.annotations.Default;
-import me.mattstudios.mf.annotations.SubCommand;
+import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
+import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.voyages.VoyagePlugin;
-import net.crankedpvp.voyages.struct.room.RoomStatus;
-import net.crankedpvp.voyages.struct.room.VoyageRoom;
+import net.crankedpvp.voyages.struct.items.PortalSummoner;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -15,6 +12,7 @@ import org.bukkit.entity.Player;
 public class VoyageCommand extends CommandBase {
 
     private final VoyagePlugin plugin;
+
     public VoyageCommand(VoyagePlugin plugin) {
         this.plugin = plugin;
     }
@@ -24,12 +22,22 @@ public class VoyageCommand extends CommandBase {
 
     }
 
-    @SubCommand("start")
-    public void startCommand(final CommandSender commandSender, @Completion("#voyages") final String string) {
-        VoyageRoom voyageRoom = this.plugin.getVoyageRoomRegister().getVoyageRoom(string);
-        System.out.println(voyageRoom);
-        System.out.println(voyageRoom.getID());
-        voyageRoom.startCountdown();
-        commandSender.sendMessage("started");
+    @SubCommand("reload")
+    @Permission("cranked.admin")
+    public void reloadCommand(final CommandSender commandSender) {
+
+    }
+
+    @SubCommand("summoner")
+    @Permission("cranked.admin")
+    public void summonerCommand(final CommandSender sender, @Optional Player player) {
+        if (player != null) {
+            player.getInventory().addItem(PortalSummoner.getItem());
+            return;
+        }
+
+        if (sender instanceof Player) {
+            InventoryUtils.giveItemToPlayer(((Player) sender), PortalSummoner.getItem());
+        }
     }
 }
