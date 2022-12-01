@@ -32,7 +32,8 @@ public class StarItemManager {
                 //new DeterioratedGolem(),
                 new BlackoutBlindfold(),
                 new HermesBoots(),
-                new IgnitedHolograph()
+                new IgnitedHolograph(),
+                new Frostbite()
         );
     }
 

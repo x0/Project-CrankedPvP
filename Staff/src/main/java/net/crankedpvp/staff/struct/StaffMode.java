@@ -16,6 +16,7 @@ public class StaffMode {
     private final Player player;
     private final StaffManager staffManager;
     private final PlayerInventoryContents playerInventoryContents;
+
     public StaffMode(Player player) {
         this.player = player;
         this.staffManager = StaffPlugin.getInstance().getStaffManager();

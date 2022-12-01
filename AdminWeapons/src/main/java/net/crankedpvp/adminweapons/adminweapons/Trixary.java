@@ -65,14 +65,10 @@ public class Trixary extends AdminWeapon implements CustomEnchantments, VanillaE
     public Map<Enchantment, Integer> getCustomEnchantments() {
         return new HashMap<Enchantment, Integer>() {{
             put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("antigank"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
             put(EnchantRegister.getInstance().getEnchantmentFromID("barbarian"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("bleed"), 6);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("cleave"), 7);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("solitude"), 3);
         }};
     }
 

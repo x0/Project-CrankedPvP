@@ -59,6 +59,7 @@
         <module>XPShop</module>
         <module>Auctionhouse</module>
         <module>Staff</module>
+        <module>AdminArmor</module>
     </modules>
 
     <properties>

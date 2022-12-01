@@ -63,7 +63,6 @@ public class Hofund extends AdminWeapon implements VanillaEnchantments, CustomEn
             put(EnchantRegister.getInstance().getEnchantmentFromID("enrage"), 3);
             put(EnchantRegister.getInstance().getEnchantmentFromID("paralyze"), 5);
             put(EnchantRegister.getInstance().getEnchantmentFromID("solitude"), 3);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("thunderingblow"), 3);
         }};
     }
 
