@@ -16,6 +16,7 @@ public class SpawnPortalTask extends BukkitRunnable {
     private boolean finishedPlacingEndPortal;
     private boolean finishedPlacingEndPortalFrame;
     private final ParticleBuilder particleBuilder;
+    private final ParticleBuilder finalParticleBuilder;
 
     private int i;
     private int y;
@@ -28,14 +29,16 @@ public class SpawnPortalTask extends BukkitRunnable {
         this.i = -1;
         this.y = -1;
         this.particleBuilder = new ParticleBuilder(ParticleEffect.SPELL_WITCH);
+        this.finalParticleBuilder = new ParticleBuilder(ParticleEffect.FIREWORKS_SPARK);
     }
 
     @Override
     public void run() {
-
         if (finishedPlacingEndPortal && finishedPlacingEndPortalFrame) {
-            UpdatePortalTask updatePortalTask = new UpdatePortalTask(this.location, this.voyage);
+            UpdatePortalTask updatePortalTask = new UpdatePortalTask(this.voyage);
             updatePortalTask.runTaskTimer(VoyagePlugin.getInstance(), 0L, 20L);
+            this.location.getWorld().playSound(this.location, Sound.PORTAL_TRAVEL, 0.5f, 0.5f);
+            this.finalParticleBuilder.setAmount(100).setSpeed(0.1f).setLocation(this.location.clone().add(0.5, 1, 0.5)).display();
             this.cancel();
             return;
         }

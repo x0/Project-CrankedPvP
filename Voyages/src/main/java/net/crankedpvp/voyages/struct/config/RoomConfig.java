@@ -26,9 +26,9 @@ public class RoomConfig {
     private final String path;
     private FileConfiguration config;
     private final File configFile;
-    private final VoyageRoom voyageRoom;
+    private final VoyageRoom<?> voyageRoom;
 
-    public RoomConfig(VoyagePlugin plugin, String path, VoyageRoom voyageRoom) {
+    public RoomConfig(VoyagePlugin plugin, String path, VoyageRoom<?> voyageRoom) {
         this.plugin = plugin;
         this.path = path;
         this.voyageRoom = voyageRoom;
@@ -107,15 +107,9 @@ public class RoomConfig {
 
                     if (configValue instanceof String) {
                         configValue = CC.translate((String) configValue);
-
-                        if (field.getType() == Location.class) {
-                            field.set(this.voyageRoom, LocationSerializerDeserializer.deserialize((String) configValue));
-                        }
                     }
 
-                    if (field.getType() != Location.class) {
-                        field.set(this.voyageRoom, configValue);
-                    }
+                    field.set(this.voyageRoom, configValue);
                 }
             } catch (IllegalAccessException | NullPointerException | IllegalArgumentException e) {
                 Bukkit.getConsoleSender().sendMessage(CC.translate("&c[Voyages] - Error invalid config value for room " + voyageRoom.getName()));

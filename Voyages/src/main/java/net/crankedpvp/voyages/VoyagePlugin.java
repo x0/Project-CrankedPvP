@@ -12,6 +12,7 @@ import net.crankedpvp.voyages.struct.config.ConfigManager;
 import net.crankedpvp.voyages.struct.config.RoomConfig;
 import net.crankedpvp.voyages.struct.config.RoomConfigManager;
 import net.crankedpvp.voyages.struct.room.VoyageRoom;
+import net.crankedpvp.voyages.struct.voyage.Voyage;
 import net.crankedpvp.voyages.struct.voyage.VoyageManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -45,10 +46,10 @@ public class VoyagePlugin extends JavaPlugin {
         this.voyageRoomRegister = new VoyageRoomRegister(this);
         this.voyageRoomRegister.initialize();
 
+        this.voyageManager = new VoyageManager(this);
+
         this.roomConfigManager = new RoomConfigManager(this);
         this.roomConfigManager.setupFiles();
-
-        this.voyageManager = new VoyageManager(this);
 
         this.configManager = new ConfigManager(this);
         this.configManager.setupFiles();
@@ -58,7 +59,9 @@ public class VoyagePlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
-
+        for (Voyage activeVoyage : this.voyageManager.getActiveVoyages()) {
+            activeVoyage.getPortal().delete();
+        }
     }
 
     private void registerCommandParameters() {
@@ -69,7 +72,7 @@ public class VoyagePlugin extends JavaPlugin {
     }
 
     private void registerCommandCompletion() {
-        this.commandManager.getCompletionHandler().register("#voyages", input -> this.voyageRoomRegister.getVoyageRooms().stream().map(VoyageRoom::getID).collect(Collectors.toList()));
+        this.commandManager.getCompletionHandler().register("#rooms", input -> this.voyageRoomRegister.getVoyageRooms().stream().map(VoyageRoom::getID).collect(Collectors.toList()));
         this.commandManager.getCompletionHandler().register("#boolean", input -> Arrays.asList("true", "false"));
     }
 }

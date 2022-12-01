@@ -32,8 +32,8 @@ public class PortalListeners implements Listener {
         Player player = ((Player) event.getEntity());
 
         for (Voyage activeVoyage : this.voyageManager.getActiveVoyages()) {
-            if (!activeVoyage.getPortalLocation().getWorld().equals(event.getLocation().getWorld())) continue;
-            if (activeVoyage.getPortalLocation().distance(event.getLocation()) > 2) continue;
+            if (!activeVoyage.getPortal().getLocation().getWorld().equals(event.getLocation().getWorld())) continue;
+            if (activeVoyage.getPortal().getLocation().distance(event.getLocation()) > 2) continue;
 
             if (activeVoyage.isAlreadyParticipant(player)) {
                 System.out.println("how tf did that happen");
@@ -46,13 +46,8 @@ public class PortalListeners implements Listener {
             }
 
             activeVoyage.addParticipant(player);
-
-            String waitingRoomLocationString = this.configManager.getConfig(ConfigManager.ConfigFile.SETTINGS).getString("settings.waiting-room-location");
-            Location location = LocationSerializerDeserializer.deserialize(waitingRoomLocationString);
-
-            player.teleport(location);
+            activeVoyage.warpPlayerToWaitingRoom(player);
             System.out.println("added to the voyage");
-
             return;
         }
     }

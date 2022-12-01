@@ -1,11 +1,14 @@
 package net.crankedpvp.voyages.struct.voyage;
 
 import lombok.Getter;
-import lombok.Setter;
+import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
 import net.crankedpvp.voyages.VoyagePlugin;
+import net.crankedpvp.voyages.struct.config.ConfigManager;
+import net.crankedpvp.voyages.struct.portal.Portal;
 import net.crankedpvp.voyages.struct.room.VoyageRoom;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,27 +20,20 @@ public class Voyage {
     public static int MAX_AMOUNT_OF_PARTICIPANTS = 8;
 
     @Getter
-    private int timeUtilPortalCloses;
-    @Getter
-    private final Location portalLocation;
+    private final Portal portal;
     private final List<Player> participants;
     private final List<VoyageRoom<?>> availableRoms;
 
     public Voyage(Location portalLocation) {
+        this.portal = new Portal(portalLocation);
         this.participants = new ArrayList<>(MAX_AMOUNT_OF_PARTICIPANTS);
         this.availableRoms = new ArrayList<>();
-        this.portalLocation = portalLocation;
-        this.timeUtilPortalCloses = 45;
         this.populateAvailableRoomsList();
     }
 
     public void addParticipant(Player player) {
         if (this.participants.size() == MAX_AMOUNT_OF_PARTICIPANTS) return;
         this.participants.add(player);
-    }
-
-    public void decrementTimeBeforePortalCloses() {
-        this.timeUtilPortalCloses--;
     }
 
     public int getAmountOfParticipants() {
@@ -52,6 +48,29 @@ public class Voyage {
         return this.participants.size() >= MAX_AMOUNT_OF_PARTICIPANTS;
     }
 
+    public void startVoyageRoom() {
+        VoyageRoom<?> voyageRoom = this.getRandomRoom();
+
+        if (voyageRoom == null) {
+            System.out.println("room is null");
+            //TODO: somehow handle when there are no available rooms (should never happen but u never know I guess)
+            return;
+        }
+
+        System.out.println("started countdown");
+        voyageRoom.setVoyage(this);
+        voyageRoom.joinVoyageRoom(this.participants);
+        voyageRoom.startCountdown();
+    }
+
+    public void warpPlayerToWaitingRoom(Player player) {
+        String waitingRoomLocationString = VoyagePlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getString("settings.waiting-room-location");
+        Location location = LocationSerializerDeserializer.deserialize(waitingRoomLocationString);
+
+        player.teleport(location);
+    }
+
+    @Nullable
     private VoyageRoom<?> getRandomRoom() {
         if (this.availableRoms.isEmpty()) {
             this.populateAvailableRoomsList();
@@ -63,7 +82,8 @@ public class Voyage {
                 .collect(Collectors.toList());
 
         if (rooms.isEmpty()) {
-            //TODO: somehow handle when there are no available rooms (should never happen but u never know I guess)
+            System.out.println("no rooms");
+            return null;
         }
 
         Random rand = new Random();

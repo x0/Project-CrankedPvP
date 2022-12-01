@@ -5,9 +5,10 @@ import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.TitleUtils;
 import net.crankedpvp.voyages.VoyagePlugin;
-import net.crankedpvp.voyages.struct.annotations.ConfigValue;
 import net.crankedpvp.voyages.struct.player.VoyagePlayer;
-import org.bukkit.Location;
+import net.crankedpvp.voyages.struct.voyage.Voyage;
+import net.crankedpvp.voyages.tasks.VoyageRoomCountdownTask;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -16,26 +17,24 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.*;
-import java.util.concurrent.atomic.AtomicInteger;
-
-import static net.crankedpvp.voyages.struct.voyage.Voyage.MAX_AMOUNT_OF_PARTICIPANTS;
 
 @Getter
 public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
 
     private final VoyagePlugin plugin;
-    private int countdownTaskID;
 
     @Setter
     private RoomStatus roomStatus;
+    @Setter
+    private Voyage voyage;
 
     private final String name;
     private final Map<UUID, T> voyagePlayers;
@@ -45,42 +44,41 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
         this.plugin = VoyagePlugin.getInstance();
         this.name = name;
         this.roomOptions = roomOptions;
+        this.voyage = null;
 
         this.roomStatus = RoomStatus.NOT_STARTED;
         this.voyagePlayers = new HashMap<>();
     }
 
-    public String getID() {
-        return this.name.toLowerCase(Locale.ROOT).replace(" ", "");
-    }
-
-    public abstract void startVoyageRoom();
+    protected abstract void startVoyageRoom();
 
     public abstract void stopVoyageRoom();
 
-    public abstract void joinVoyageRoom(Player player);
+    public abstract void joinVoyageRoom(List<Player> participants);
 
-    public abstract void leaveVoyageRoom(Player player);
+    public void nextRoom() {
+        this.stopVoyageRoom();
+        this.clearParticipants();
+        this.voyage.startVoyageRoom();
+        this.voyage = null;
+        this.setRoomStatus(RoomStatus.NOT_STARTED);
+    }
+
+    public void kickFromVoyageRoom(Player player) {
+        this.removeParticipant(player);
+        player.getInventory().setContents(new ItemStack[]{});
+        player.getInventory().setArmorContents(new ItemStack[]{});
+        player.teleport(Bukkit.getWorld("world").getSpawnLocation());
+        player.teleport(Bukkit.getWorld("world").getSpawnLocation());
+    }
 
     public void startCountdown() {
         this.setRoomStatus(RoomStatus.STARTING);
-        AtomicInteger current = new AtomicInteger(5);
-        this.countdownTaskID = this.plugin.getServer().getScheduler().scheduleAsyncRepeatingTask(this.plugin, () -> {
-            current.getAndDecrement();
-            if(current.get() == 0)  {
-                this.finishCountdown();
-                return;
-            }
-            this.getVoyagePlayers().values()
-                    .stream()
-                    .map(VoyagePlayer::getPlayer)
-                    .forEach(player -> TitleUtils.sendTitle(player, CC.translate("&c&l" + getName() + " Room"), CC.translate("&7Starting in &n" + current + "&r &7seconds"), 0, 1, 0));
-
-        }, 20L, 20L);
+        VoyageRoomCountdownTask voyageRoomCountdownTask = new VoyageRoomCountdownTask(this);
+        voyageRoomCountdownTask.runTaskTimer(this.plugin, 20L, 20L);
     }
 
-    private void finishCountdown() {
-        this.plugin.getServer().getScheduler().cancelTask(this.countdownTaskID);
+    public void finishCountdown() {
         this.sendTitleToAllParticipants("&a&l" + getName() + " Room Starting", "&7This room is now starting");
         this.setRoomStatus(RoomStatus.IN_PROGRESS);
         this.startVoyageRoom();
@@ -90,8 +88,8 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
         return this.roomStatus == RoomStatus.NOT_STARTED;
     }
 
-    public void leaveVoyageRoom(T voyagePlayer) {
-        this.leaveVoyageRoom(voyagePlayer.getPlayer());
+    public void kickFromVoyageRoom(T voyagePlayer) {
+        this.kickFromVoyageRoom(voyagePlayer.getPlayer());
     }
 
     public void addParticipant(T participant) {
@@ -106,7 +104,7 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
         this.voyagePlayers.remove(participant.getPlayer().getUniqueId());
     }
 
-    protected void clearParticipants() {
+    public void clearParticipants() {
         this.voyagePlayers.clear();
     }
 
@@ -118,10 +116,6 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
         return this.voyagePlayers.get(player.getUniqueId());
     }
 
-    public boolean isFull() {
-        return MAX_AMOUNT_OF_PARTICIPANTS <= this.voyagePlayers.size();
-    }
-
     public void sendMessageToAllParticipants(String message) {
         this.getVoyagePlayers().forEach((uuid, player) -> player.sendMessage(CC.translate(message)));
     }
@@ -130,6 +124,7 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
         this.getVoyagePlayers().forEach((uuid, player) -> TitleUtils.sendTitle(player.getPlayer(), CC.translate(title), CC.translate(subtitle), 1, 3, 1));
     }
 
+    //TODO: pretty shit name for this, I might wanna rename this
     private boolean isValidParticipant(Player player) {
         if (!this.isParticipant(player)) return false;
         if (player.isOp()) return false;
@@ -144,7 +139,7 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
     @EventHandler
     public void onPlayerLeave(PlayerQuitEvent event) {
         if (!this.isParticipant(event.getPlayer())) return;
-        this.leaveVoyageRoom(event.getPlayer());
+        this.kickFromVoyageRoom(event.getPlayer());
     }
 
     @EventHandler
@@ -206,5 +201,7 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
             event.setCancelled(true);
     }
 
-
+    public String getID() {
+        return this.name.toLowerCase(Locale.ROOT).replace(" ", "");
+    }
 }

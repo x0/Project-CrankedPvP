@@ -4,7 +4,9 @@ import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.voyages.VoyagePlugin;
+import net.crankedpvp.voyages.struct.VoyageRoomRegister;
 import net.crankedpvp.voyages.struct.items.PortalSummoner;
+import net.crankedpvp.voyages.struct.room.VoyageRoom;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -12,9 +14,11 @@ import org.bukkit.entity.Player;
 public class VoyageCommand extends CommandBase {
 
     private final VoyagePlugin plugin;
+    private final VoyageRoomRegister voyageRoomRegister;
 
     public VoyageCommand(VoyagePlugin plugin) {
         this.plugin = plugin;
+        this.voyageRoomRegister = plugin.getVoyageRoomRegister();
     }
 
     @Default
@@ -26,6 +30,12 @@ public class VoyageCommand extends CommandBase {
     @Permission("cranked.admin")
     public void reloadCommand(final CommandSender commandSender) {
 
+    }
+
+    @SubCommand("stoproom")
+    @Permission("cranked.admin")
+    public void stopRoomCommand(final CommandSender commandSender, @Completion("#rooms") VoyageRoom<?> voyageRoom) {
+        voyageRoom.stopVoyageRoom();
     }
 
     @SubCommand("summoner")
