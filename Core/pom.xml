@@ -58,6 +58,14 @@
             <version>1.0</version>
         </dependency>
         <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>AdminWeapons</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>AdminArmor</artifactId>
+        </dependency>
+        <dependency>
             <groupId>com.sk89q</groupId>
             <artifactId>worldguard</artifactId>
             <scope>provided</scope>

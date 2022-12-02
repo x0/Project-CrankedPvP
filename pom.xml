@@ -231,6 +231,11 @@
                 <version>1.0</version>
             </dependency>
             <dependency>
+                <artifactId>AdminArmor</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
                 <artifactId>ChatTitles</artifactId>
                 <groupId>net.crankedpvp</groupId>
                 <version>1.0</version>

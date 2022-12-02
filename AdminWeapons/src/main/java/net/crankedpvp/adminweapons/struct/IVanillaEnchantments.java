@@ -4,6 +4,6 @@ import org.bukkit.enchantments.Enchantment;
 
 import java.util.Map;
 
-public interface VanillaEnchantments {
+public interface IVanillaEnchantments {
     Map<Enchantment, Integer> getVanillaEnchantments();
 }

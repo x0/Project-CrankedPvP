@@ -6,11 +6,9 @@ import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.holywhitescrolls.HolyWhitescrollAPI;
 import org.bukkit.Material;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
@@ -29,28 +27,19 @@ public abstract class AdminArmor implements Listener {
         this.adminArmorPlugin = AdminArmorPlugin.getInstance();
     }
 
-
     public abstract String getName();
-
     public abstract Material getMaterial();
-
     public abstract String getDisplayName();
-
     public abstract List<String> getLore();
 
     public String getID() { return this.getName().toLowerCase(Locale.ROOT).replace(" ", ""); }
 
-
-    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {}
-    public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {}
-
-
     public ItemStack buildItem() {
         ItemBuilder itemBuilder = new ItemBuilder(getMaterial(), getDisplayName());
         ItemStack itemStack = itemBuilder.colorize().build();
-        if(this instanceof CustomSet) {
-            itemStack = ((CustomSet)this).getArmorSet().applyData(itemStack);
-        }
+        if(this instanceof CustomEnchantments)
+            if(((CustomEnchantments)this).getArmorSet() != null)
+                ((CustomEnchantments)this).getArmorSet().applyData(itemStack);
         ItemBuilder newItemBuilder = new ItemBuilder(itemStack);
         newItemBuilder.addLore(getLore());
         ItemStack newItemStack = newItemBuilder.colorize().build();
@@ -65,11 +54,14 @@ public abstract class AdminArmor implements Listener {
         enchantedItemBuilder.addEnchantments(((CustomEnchantments) this).getCustomEnchantments());
         enchantedItemBuilder.sortEnchantLore();
         if(customEnchantments.isWhitescrolled()) enchantedItemBuilder.setProtected(true);
+
         if(customEnchantments.getArmorOrbLevel() > 9) {
             enchantedItemBuilder.setSlots(customEnchantments.getArmorOrbLevel());
             enchantedItemBuilder.updateSlotsLore(customEnchantments.getArmorOrbLevel());
         }
-        return enchantedItemBuilder.build();
+        ItemStack finalItemStack = enchantedItemBuilder.build();
+        if(customEnchantments.isHolyWhitescrolled()) return HolyWhitescrollAPI.addHolyWhitescrollToItem(finalItemStack);
+        return finalItemStack;
     }
 
 

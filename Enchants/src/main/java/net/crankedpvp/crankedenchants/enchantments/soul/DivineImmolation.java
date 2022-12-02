@@ -5,6 +5,7 @@ import com.earth2me.essentials.User;
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
 import com.massivecraft.factions.perms.Relation;
+import net.crankedpvp.adminweapons.AdminWeaponsAPI;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.DrainSoulEnchant;
@@ -59,6 +60,8 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (!(victim instanceof Player)) return;
         FPlayer fPlayer = FPlayers.getInstance().getByPlayer(attacker);
+
+        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "elementalexcalibur")) level++;
         List<Entity> nearbyPlayers = victim.getNearbyEntities(level, level, level);
         nearbyPlayers.add(victim);
 

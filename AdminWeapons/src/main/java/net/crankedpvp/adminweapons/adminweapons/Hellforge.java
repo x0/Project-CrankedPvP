@@ -1,8 +1,8 @@
 package net.crankedpvp.adminweapons.adminweapons;
 
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
-import net.crankedpvp.adminweapons.struct.CustomEnchantments;
-import net.crankedpvp.adminweapons.struct.VanillaEnchantments;
+import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
+import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import org.bukkit.Material;
@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Hellforge extends AdminWeapon implements VanillaEnchantments, CustomEnchantments {
+public class Hellforge extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments {
 
     @Override
     public String getName() {

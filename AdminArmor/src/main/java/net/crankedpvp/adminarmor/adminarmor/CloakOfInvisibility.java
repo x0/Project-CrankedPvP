@@ -3,7 +3,6 @@ package net.crankedpvp.adminarmor.adminarmor;
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
 import net.crankedpvp.adminarmor.struct.CustomEnchantments;
-import net.crankedpvp.adminarmor.struct.CustomSet;
 import net.crankedpvp.adminarmor.struct.VanillaEnchantments;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
@@ -15,7 +14,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class CloakOfInvisibility extends AdminArmor implements CustomEnchantments, VanillaEnchantments, CustomSet {
+public class CloakOfInvisibility extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
     @Override
     public String getName() {
         return "Cloak Of Invisibility";
@@ -33,7 +32,7 @@ public class CloakOfInvisibility extends AdminArmor implements CustomEnchantment
 
     @Override
     public List<String> getLore() {
-        return Arrays.asList("", "&7&oI &c&osolemnly &7&oswear that I am &c&o&mup to no good.");
+        return Arrays.asList("", "&7&oI &c&osolemnly &7&oswear that I am &c&o&mup to no good.", "");
     }
 
     @Override
@@ -53,6 +52,11 @@ public class CloakOfInvisibility extends AdminArmor implements CustomEnchantment
     @Override
     public boolean isWhitescrolled() {
         return true;
+    }
+
+    @Override
+    public boolean isHolyWhitescrolled() {
+        return false;
     }
 
     @Override

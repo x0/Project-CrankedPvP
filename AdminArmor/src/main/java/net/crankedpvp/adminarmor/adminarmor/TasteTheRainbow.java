@@ -3,7 +3,6 @@ package net.crankedpvp.adminarmor.adminarmor;
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
 import net.crankedpvp.adminarmor.struct.CustomEnchantments;
-import net.crankedpvp.adminarmor.struct.CustomSet;
 import net.crankedpvp.adminarmor.struct.VanillaEnchantments;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
@@ -15,7 +14,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class TasteTheRainbow extends AdminArmor implements CustomEnchantments, VanillaEnchantments, CustomSet {
+public class TasteTheRainbow extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
     @Override
     public String getName() {
         return "Taste The Rainbow";
@@ -33,7 +32,7 @@ public class TasteTheRainbow extends AdminArmor implements CustomEnchantments, V
 
     @Override
     public List<String> getLore() {
-        return Arrays.asList("", "&fYes, it's &c&l&nB&6&l&nR&e&l&nO&a&l&nK&b&l&nE&d&l&nN&5&l&n!&r &fWanna &9CRY?");
+        return Arrays.asList("", "&fYes, it's &c&l&nB&6&l&nR&e&l&nO&a&l&nK&b&l&nE&d&l&nN&5&l&n!&r &fWanna &9CRY?", "");
     }
 
     @Override
@@ -51,6 +50,11 @@ public class TasteTheRainbow extends AdminArmor implements CustomEnchantments, V
 
     @Override
     public boolean isWhitescrolled() {
+        return true;
+    }
+
+    @Override
+    public boolean isHolyWhitescrolled() {
         return true;
     }
 
