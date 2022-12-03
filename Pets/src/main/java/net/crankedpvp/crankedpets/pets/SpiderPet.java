@@ -4,8 +4,8 @@ import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.BlockUtil;
-import net.crankedpvp.crankedutils.utils.NmsUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
+import net.crankedpvp.staritems.StarItemsAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -15,8 +15,6 @@ import org.bukkit.util.Vector;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
-import java.util.stream.Collectors;
 
 public class SpiderPet extends Pet {
 
@@ -70,6 +68,7 @@ public class SpiderPet extends Pet {
     @Override
     public void procAbility(Player player) {
         for(Player target : PVPUtils.getNearbyEnemyPlayersExceptPlayer(player, radius)) {
+            if(StarItemsAPI.playerHasStarItem(target, "frostbite")) continue;
             Location location = target.getLocation();
             target.setVelocity(new Vector(0, 0.8, 0));
 

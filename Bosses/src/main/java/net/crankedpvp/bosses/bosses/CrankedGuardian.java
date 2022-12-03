@@ -90,12 +90,12 @@ public class CrankedGuardian extends Boss implements TrapAttributes, Incrementab
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.MYTHIC_KEY;
+        return LootTableType.SEASON_KEY;
     }
 
     @Override
     public int getRewardAmount() {
-        return 10;
+        return 1;
     }
 
     @Override

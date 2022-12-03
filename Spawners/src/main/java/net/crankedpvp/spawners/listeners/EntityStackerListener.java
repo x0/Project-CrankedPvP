@@ -20,7 +20,6 @@ import net.crankedpvp.spawners.language.Language;
 import net.crankedpvp.spawners.utils.MobStackerUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.Sound;
 import org.bukkit.entity.Creature;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -30,10 +29,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 
 import java.text.DecimalFormat;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class EntityStackerListener implements Listener {
@@ -46,11 +42,13 @@ public class EntityStackerListener implements Listener {
 
     private final Map<UUID, Long> blazeCooldown;
     private final Map<UUID, Double> playerMoneyMap;
+    private final Map<UUID, Map<CrateKeyType, Integer>> playerKeyMap;
 
     public EntityStackerListener(SpawnerPlugin plugin) {
         this.plugin = plugin;
         this.mobStackerUtils = plugin.getMobStackerUtils();
         this.blazeCooldown = new HashMap<>();
+        this.playerKeyMap = new HashMap<>();
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(plugin, this.blazeCooldown::clear, 10, 5 * 20 * 60);
         this.playerMoneyMap = new HashMap<>();
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(plugin, ()-> {
@@ -63,6 +61,21 @@ public class EntityStackerListener implements Listener {
                 }
             }
             playerMoneyMap.clear();
+
+
+            for (Map.Entry<UUID,  Map<CrateKeyType, Integer>> entry : playerKeyMap.entrySet()) {
+                UUID uuid = entry.getKey();
+                for(CrateKeyType crateKeyType : entry.getValue().keySet()) {
+                    int amount = entry.getValue().get(crateKeyType);
+
+                    Player player = Bukkit.getPlayer(uuid);
+                    if (player != null) {
+                        CrankedCrateKeysAPI.givePlayerKeys(player, crateKeyType, amount);
+                        player.sendMessage(CC.translate("&6&lGrinding &8➥ &7You have received &f" + amount + "x " + crateKeyType.getName() + " &7key(s) while grinding"));
+                    }
+                }
+            }
+            playerKeyMap.clear();
         }, 60L, 15*20L);
     }
 
@@ -163,76 +176,72 @@ public class EntityStackerListener implements Listener {
         event.setCancelled(true);
     }
 
+    private final double shardPercentChance = 0.2;
+
     private void attemptGiveShard(Player p) {
-        if(Math.random() > 0.2) return;
-        ShardsAPI.addShards(p, 1);
-        p.sendMessage(CC.translate("&b&lShards &8➥ &7You have received &b1 &7shard while grinding"));
+        if(Math.random() * 100 > this.shardPercentChance) return;
+
+        int amount = new Random().nextInt(3);
+        ShardsAPI.addShards(p, amount);
+        p.sendMessage(CC.translate("&b&lShards &8➥ &7You have received &b" + amount + " &7shard(s) while grinding"));
     }
 
-    /*
-    private void attemptGiveKey(Player player) {
-        if(player.getItemInHand() == null || player.getItemInHand().getType() == Material.AIR) return;
-        EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(player.getItemInHand());
-        double level = enchantedItemBuilder.hasEnchantment("keygrind") ? (1 + (enchantedItemBuilder.getEnchantmentLevel("keygrind") * 0.04)) : 1;
-        if(Objects.equals(CrankedArmorAPI.getCurrentArmorSet(player), CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("goblin")))
-            level = level + 0.1;
-
-        ArmorSet armorSet = CrankedArmorAPI.getArmorSetFromWeaponInHand(player);
-        if(armorSet != null && Objects.equals(armorSet, CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("goblin")))
-            level = level + 0.1;
-
-        double chance = ThreadLocalRandom.current().nextDouble(100 * level);
-        // chance = chance + 20% per level
-        if(chance > 119.98) {
-            CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.LEGENDARY_KEY, 1);
-            player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 1.0F, 1.0F);
-            player.sendMessage(CC.translate("&6&lGrinding &8➥ &7You have received a &6Legendary &7key while grinding"));
-            return;
-        }
-        if(chance > 119.1) {
-            CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.RARE_KEY, 1);
-            player.playSound(player.getLocation(), Sound.ITEM_PICKUP, 1.0F, 1.0F);
-            return;
-        }
-        if(chance > 99) {
-            CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.COMMON_KEY, 1);
-            player.playSound(player.getLocation(), Sound.ITEM_PICKUP, 1.0F, 1.0F);
-            return;
-        }
-    }
-
-     */
 
     private void attemptGiveKey(Player player) {
         if(player.getItemInHand() == null || player.getItemInHand().getType() == Material.AIR) return;
         EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(player.getItemInHand());
-        double level = enchantedItemBuilder.hasEnchantment("keygrind") ? (1 + (enchantedItemBuilder.getEnchantmentLevel("keygrind") * 0.04)) : 1;
+        double level = enchantedItemBuilder.hasEnchantment("keygrind") ? (1 + (enchantedItemBuilder.getEnchantmentLevel("keygrind"))) : 1;
         if(Objects.equals(CrankedArmorAPI.getCurrentArmorSet(player), CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("goblin")))
-            level = level + 0.1;
+            level = level + 5;
 
         ArmorSet armorSet = CrankedArmorAPI.getArmorSetFromWeaponInHand(player);
         if(armorSet != null && Objects.equals(armorSet, CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("goblin")))
-            level = level + 0.1;
+            level = level + 5;
 
-        double chance = ThreadLocalRandom.current().nextDouble(100 * level);
-        // chance = chance + 20% per level
-        if(chance > 119.9) {
+        double chance = (Math.random() * 100);
+        if(chance > 99.6) {
+            addKey(player, CrateKeyType.RARE_KEY);
+            return;
+            /*
+            CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.RARE_KEY, 1);
+            player.playSound(player.getLocation(), Sound.ITEM_PICKUP, 1.0F, 1.0F);
+             */
+        }
+        if(chance > 98.5) {
+            addKey(player, CrateKeyType.COMMON_KEY);
+            return;
+            /*
+            CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.COMMON_KEY, 1);
+            player.playSound(player.getLocation(), Sound.ITEM_PICKUP, 1.0F, 1.0F);
+
+             */
+        }
+
+        if(level <= 1) return;
+        if(level < ThreadLocalRandom.current().nextInt(10000)) {
+            addKey(player, CrateKeyType.LEGENDARY_KEY);
+            /*
             CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.LEGENDARY_KEY, 1);
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 1.0F, 1.0F);
             player.sendMessage(CC.translate("&6&lGrinding &8➥ &7You have received a &6Legendary &7key while grinding"));
-            return;
-        }
-        if(chance > 115) {
-            CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.RARE_KEY, 1);
-            player.playSound(player.getLocation(), Sound.ITEM_PICKUP, 1.0F, 1.0F);
-            return;
-        }
-        if(chance > 98) {
-            CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.COMMON_KEY, 1);
-            player.playSound(player.getLocation(), Sound.ITEM_PICKUP, 1.0F, 1.0F);
-            return;
+             */
         }
     }
+
+    private void addKey(Player player, CrateKeyType keyType) {
+        UUID uuid = player.getUniqueId();
+        if(this.playerKeyMap.containsKey(uuid)) {
+            if(this.playerKeyMap.get(uuid).containsKey(keyType)) {
+                int amount = this.playerKeyMap.get(uuid).get(keyType);
+                this.playerKeyMap.get(uuid).put(keyType, amount);
+            }
+            this.playerKeyMap.get(uuid).put(keyType, 1);
+        }
+        Map<CrateKeyType, Integer> keyMap = new HashMap<>();
+        keyMap.put(keyType, 1);
+        this.playerKeyMap.put(uuid, keyMap);
+    }
+
 
     public void addMoney(Player player, double money) {
         UUID uuid = player.getUniqueId();

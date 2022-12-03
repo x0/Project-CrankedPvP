@@ -47,7 +47,12 @@ public class AdminWeaponsInventory {
 
     private ItemStack createInformationItem() {
         return new ItemBuilder(Material.BOOK, "&a&lCranked Admin Weapons",
-                "")
+                "&7Admin weapons are special weapons",
+                "&7hand-crafted by the best warriors.",
+                "",
+                "&7Each weapon has it's own effects and",
+                "&7abilities, and also may have over-leveled",
+                "&7enchantments.")
                 .colorize().build();
     }
 

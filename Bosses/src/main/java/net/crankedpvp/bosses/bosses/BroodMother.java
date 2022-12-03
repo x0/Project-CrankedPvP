@@ -92,7 +92,7 @@ public class BroodMother extends Boss implements Incrementable{
 
     @Override
     public int getRewardAmount() {
-        return 3;
+        return 1;
     }
 
     @Override

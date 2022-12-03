@@ -1,8 +1,8 @@
 package net.crankedpvp.adminweapons.adminweapons;
 
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
-import net.crankedpvp.adminweapons.struct.CustomEnchantments;
-import net.crankedpvp.adminweapons.struct.VanillaEnchantments;
+import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
+import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import org.bukkit.Material;
@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class NanoblackReaper extends AdminWeapon implements VanillaEnchantments, CustomEnchantments {
+public class NanoblackReaper extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments {
 
     @Override
     public String getName() {
@@ -60,7 +60,7 @@ public class NanoblackReaper extends AdminWeapon implements VanillaEnchantments,
     public Map<Enchantment, Integer> getCustomEnchantments() {
         return new HashMap<Enchantment, Integer>() {{
             put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 5);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("divineimmolation"), 3);
             put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
             put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
@@ -76,7 +76,6 @@ public class NanoblackReaper extends AdminWeapon implements VanillaEnchantments,
         return new HashMap<org.bukkit.enchantments.Enchantment, Integer>() {{
             put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 6);
             put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
-            put(org.bukkit.enchantments.Enchantment.FIRE_ASPECT, 2);
         }};
     }
 }

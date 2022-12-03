@@ -98,10 +98,7 @@ public class DuelsAPI {
 
     public static void eliminate(Player player) {
         player.getInventory().clear();
-        player.getInventory().setHelmet(null);
-        player.getInventory().setChestplate(null);
-        player.getInventory().setLeggings(null);
-        player.getInventory().setBoots(null);
+        player.getInventory().setArmorContents(new ItemStack[4]);
         player.teleport(Bukkit.getWorld("world").getSpawnLocation());
         SoundUtils.tryPlayErrorSound(player);
         setPlayerDeadInDuel(player);

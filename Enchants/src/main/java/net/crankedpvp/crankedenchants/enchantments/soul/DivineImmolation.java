@@ -5,6 +5,7 @@ import com.earth2me.essentials.User;
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
 import com.massivecraft.factions.perms.Relation;
+import net.crankedpvp.adminweapons.AdminWeaponsAPI;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.DrainSoulEnchant;
@@ -14,6 +15,7 @@ import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedutils.utils.EssentialsUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
+import net.crankedpvp.staritems.StarItemsAPI;
 import net.objecthunter.exp4j.Expression;
 import net.objecthunter.exp4j.ExpressionBuilder;
 import org.bukkit.GameMode;
@@ -58,6 +60,8 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (!(victim instanceof Player)) return;
         FPlayer fPlayer = FPlayers.getInstance().getByPlayer(attacker);
+
+        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "elementalexcalibur")) level++;
         List<Entity> nearbyPlayers = victim.getNearbyEntities(level, level, level);
         nearbyPlayers.add(victim);
 
@@ -68,7 +72,8 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
             User user = this.essentials.getUser(nearbyPlayer);
             if (user.isGodModeEnabled() || user.isVanished()) continue;
             if (nearbyPlayer.getGameMode() != GameMode.SURVIVAL) continue;
-            if (!PVPUtils.canPvPInRegion(nearbyPlayer)) return;
+            if (!PVPUtils.canPvPInRegion(nearbyPlayer)) continue;
+            if(StarItemsAPI.playerHasStarItemInCache(nearbyPlayer) && StarItemsAPI.playerHasStarItem(nearbyPlayer, "frostbite")) continue;
 
             FPlayer fPlayerNearby = FPlayers.getInstance().getByPlayer(nearbyPlayer);
 
@@ -88,6 +93,7 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
         Player player = ((Player) event.getEntity());
 
         if (CacheUtils.getDivineCache(player).isDivineActive()) {
+            if(StarItemsAPI.playerHasStarItemInCache(player) && StarItemsAPI.playerHasStarItem(player, "frostbite")) return;
             super.getDamageHandler().damage(player, this.damageExpression.setVariable("level", 4).evaluate(), "&c&lDivine Tick");
             player.playSound(player.getLocation(), Sound.ZOMBIE_PIG_ANGRY, 0.8f, 0.5f);
             super.sendMessage(player, this.message);

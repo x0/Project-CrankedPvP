@@ -14,10 +14,10 @@ import java.util.Map;
 
 public class AdminWeaponRegister {
 
-    private AdminWeaponsPlugin plugin;
-    private Map<String, AdminWeapon> adminWeapons;
+    private final AdminWeaponsPlugin plugin;
+    private final Map<String, AdminWeapon> adminWeapons;
     @Getter
-    private Map<Player, AdminWeapon> cachedPlayers;
+    private final Map<Player, AdminWeapon> cachedPlayers;
     public AdminWeaponRegister(AdminWeaponsPlugin plugin) {
         this.plugin = plugin;
         this.adminWeapons = Maps.newConcurrentMap();
@@ -28,7 +28,7 @@ public class AdminWeaponRegister {
         this.registerAll(
                 new Trixary(), new Hellforge(), new Hofund(),
                 new Retribution(), new Shigenjo(), new Purifier(),
-                new Deathraze(), new NanoblackReaper()
+                new Deathraze(), new NanoblackReaper(), new ElementalExcalibur()
         );
     }
 

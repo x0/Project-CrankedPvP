@@ -60,20 +60,14 @@ public class PlayerDeathListener implements Listener {
                     tryAddNegatedItem(attacker, itemStack, "&2&l[&a&lGloop Getaway&2&l]");
                 }
             }
-            else if(StarItemsAPI.playerHasStarItem(attacker, "rustyblindfold")) {
+            else if(StarItemsAPI.playerHasStarItem(attacker, "goldeneyebandage")) {
             //else if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("rustyblindfold"))) {
                 for(ItemStack itemStack : finalHoliedItems) {
                     if(Math.random() > 0.15) continue; //15% chance to negate
                     tryAddNegatedItem(attacker, itemStack, "&e&l[&6&lRusty Blindfold&e&l]");
                 }
             }
-            else if(StarItemsAPI.playerHasStarItem(attacker, "modernblindfold")) {
-            //else if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("modernblindfold"))) {
-                for(ItemStack itemStack : finalHoliedItems) {
-                    if(Math.random() > 0.10) continue; //10% chance to negate
-                    tryAddNegatedItem(attacker, itemStack, "&e&l[&6&lModern Blindfold&e&l]");
-                }
-            }
+
         }
 
         if(CrankedMasksAPI.hasMaskEquipped(attacker, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("davyjones"))) {
@@ -100,7 +94,7 @@ public class PlayerDeathListener implements Listener {
         if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "nanoblackreaper")) {
             for(ItemStack itemStack : finalHoliedItems) {
                 if(Math.random() > 0.065) continue; //7.5% chance to negate
-                tryAddNegatedItem(attacker, itemStack, "&b&l[&3&lDEATHRAZE&b&l]");
+                tryAddNegatedItem(attacker, itemStack, "&5&l[&d&lNANOBLACK&5&l]");
             }
         }
 

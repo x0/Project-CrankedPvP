@@ -94,7 +94,7 @@ public class CrazedWerewolf extends Boss implements Incrementable {
 
     @Override
     public int getRewardAmount() {
-        return 10;
+        return 5;
     }
 
     @Override

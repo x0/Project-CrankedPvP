@@ -93,7 +93,7 @@ public class KingSlime extends Boss implements Incrementable {
 
     @Override
     public int getRewardAmount() {
-        return 4;
+        return 1;
     }
 
     @Override

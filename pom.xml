@@ -59,6 +59,7 @@
         <module>XPShop</module>
         <module>Auctionhouse</module>
         <module>Staff</module>
+        <module>AdminArmor</module>
     </modules>
 
     <properties>
@@ -226,6 +227,11 @@
             </dependency>
             <dependency>
                 <artifactId>Toggles</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
+                <artifactId>AdminArmor</artifactId>
                 <groupId>net.crankedpvp</groupId>
                 <version>1.0</version>
             </dependency>

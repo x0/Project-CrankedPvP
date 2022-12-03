@@ -1,4 +1,4 @@
-package net.crankedpvp.adminweapons.struct;
+package net.crankedpvp.adminarmor.struct;
 
 import org.bukkit.enchantments.Enchantment;
 
