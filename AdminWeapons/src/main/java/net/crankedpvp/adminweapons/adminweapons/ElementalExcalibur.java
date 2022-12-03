@@ -84,7 +84,7 @@ public class ElementalExcalibur extends AdminWeapon implements ICustomEnchantmen
         return new HashMap<org.bukkit.enchantments.Enchantment, Integer>() {{
             put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 6);
             put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
-            put(org.bukkit.enchantments.Enchantment.FIRE_ASPECT, 3);
+            put(org.bukkit.enchantments.Enchantment.FIRE_ASPECT, 2);
         }};
     }
 }

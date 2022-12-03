@@ -8,7 +8,7 @@ public enum CrateKeyType {
     RARE_KEY("Rare", "&b", ""),
     LEGENDARY_KEY("Legendary", "&6", ""),
     MYTHIC_KEY("Mythic", "&e", ""),
-    SEASON_KEY("Autumn", "&6", "&2"),
+    SEASON_KEY("Winter", "&3", "&b"),
     BOSS_KEY("Boss", "&4", "");
     private final String name;
 

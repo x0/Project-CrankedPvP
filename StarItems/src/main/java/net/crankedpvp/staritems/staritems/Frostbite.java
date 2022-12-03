@@ -36,7 +36,7 @@ public class Frostbite extends StarItem {
         return Arrays.asList(
                 "&fHarness the power of indestructible ice.",
                 "&fProtect yourself with layers of ice",
-                "&7and trap others in it's path",
+                "&fand trap others in it's path",
                 ""
         );
     }
