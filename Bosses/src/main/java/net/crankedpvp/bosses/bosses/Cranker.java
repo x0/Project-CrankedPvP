@@ -102,12 +102,12 @@ public class Cranker extends Boss implements TrapAttributes, Incrementable {
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.MYTHIC_KEY;
+        return LootTableType.SEASON_KEY;
     }
 
     @Override
     public int getRewardAmount() {
-        return 16;
+        return 2;
     }
 
     @Override
