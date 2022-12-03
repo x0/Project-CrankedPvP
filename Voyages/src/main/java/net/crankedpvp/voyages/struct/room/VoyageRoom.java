@@ -54,14 +54,18 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
 
     public abstract void stopVoyageRoom();
 
-    public abstract void joinVoyageRoom(List<Player> participants);
+    public void addPlayersToVoyageParticipants(List<Player> participants) {
+        for (Player participant : participants) {
+            this.voyagePlayers.put(participant.getUniqueId(), (T) new VoyagePlayer(participant));
+        }
+    }
 
     public void nextRoom() {
         this.stopVoyageRoom();
+        this.setRoomStatus(RoomStatus.NOT_STARTED);
         this.clearParticipants();
         this.voyage.startVoyageRoom();
         this.voyage = null;
-        this.setRoomStatus(RoomStatus.NOT_STARTED);
     }
 
     public void kickFromVoyageRoom(Player player) {
@@ -126,9 +130,7 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
 
     //TODO: pretty shit name for this, I might wanna rename this
     private boolean isValidParticipant(Player player) {
-        if (!this.isParticipant(player)) return false;
-        if (player.isOp()) return false;
-        return !player.hasPermission("cranked.admin");
+        return this.isParticipant(player);
     }
 
     private boolean isValidParticipant(Entity entity) {

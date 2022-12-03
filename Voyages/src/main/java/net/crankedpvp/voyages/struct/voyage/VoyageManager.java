@@ -1,7 +1,6 @@
 package net.crankedpvp.voyages.struct.voyage;
 
 import com.google.common.collect.ImmutableList;
-import lombok.Getter;
 import net.crankedpvp.voyages.VoyagePlugin;
 import net.crankedpvp.voyages.tasks.SpawnPortalTask;
 import org.bukkit.Location;

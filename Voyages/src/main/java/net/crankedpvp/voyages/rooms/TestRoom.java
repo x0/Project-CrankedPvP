@@ -31,12 +31,6 @@ public class TestRoom extends VoyageRoom<VoyagePlayer> {
     }
 
     @Override
-    public void joinVoyageRoom(List<Player> participants) {
-
-    }
-
-
-    @Override
     public void kickFromVoyageRoom(Player player) {
 
     }
