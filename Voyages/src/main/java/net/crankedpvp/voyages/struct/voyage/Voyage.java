@@ -59,7 +59,8 @@ public class Voyage {
 
         System.out.println("started countdown");
         voyageRoom.setVoyage(this);
-        voyageRoom.joinVoyageRoom(this.participants);
+        voyageRoom.addPlayersToVoyageParticipants(this.participants);
+        System.out.println("joining room ");
         voyageRoom.startCountdown();
     }
 
