@@ -5,10 +5,12 @@ import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.TitleUtils;
 import net.crankedpvp.voyages.VoyagePlugin;
+import net.crankedpvp.voyages.struct.annotations.ConfigValue;
 import net.crankedpvp.voyages.struct.player.VoyagePlayer;
 import net.crankedpvp.voyages.struct.voyage.Voyage;
 import net.crankedpvp.voyages.tasks.VoyageRoomCountdownTask;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -25,22 +27,28 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Getter
 public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
 
-    private final VoyagePlugin plugin;
+    //TODO: this spawnpoint doesn't work so gotta find a diffrent way to do this
+    @ConfigValue
+    private Location spawnPoint = new Location(Bukkit.getWorld("world"), 0, 0,0);
 
+    private final String description;
     @Setter
     private RoomStatus roomStatus;
     @Setter
     private Voyage voyage;
 
+    private final VoyagePlugin plugin;
     private final String name;
     private final Map<UUID, T> voyagePlayers;
     private final RoomOptions roomOptions;
 
-    public VoyageRoom(final String name, final RoomOptions roomOptions) {
+    public VoyageRoom(final String name, final RoomOptions roomOptions, final String description) {
+        this.description = description;
         this.plugin = VoyagePlugin.getInstance();
         this.name = name;
         this.roomOptions = roomOptions;
@@ -54,14 +62,15 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
 
     public abstract void stopVoyageRoom();
 
+    public abstract void addParticipant(Player player);
+
     public void addPlayersToVoyageParticipants(List<Player> participants) {
         for (Player participant : participants) {
-            this.voyagePlayers.put(participant.getUniqueId(), (T) new VoyagePlayer(participant));
+            addParticipant(participant);
         }
     }
 
     public void nextRoom() {
-        this.stopVoyageRoom();
         this.setRoomStatus(RoomStatus.NOT_STARTED);
         this.clearParticipants();
         this.voyage.startVoyageRoom();
@@ -108,6 +117,17 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
         this.voyagePlayers.remove(participant.getPlayer().getUniqueId());
     }
 
+    public Collection<T> getParticipants() {
+        return this.voyagePlayers.values();
+    }
+
+    public Collection<Player> getPlayerParticipants() {
+        return this.voyagePlayers.values()
+                .stream()
+                .map(VoyagePlayer::getPlayer)
+                .collect(Collectors.toList());
+    }
+
     public void clearParticipants() {
         this.voyagePlayers.clear();
     }
@@ -126,6 +146,12 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
 
     public void sendTitleToAllParticipants(String title, String subtitle) {
         this.getVoyagePlayers().forEach((uuid, player) -> TitleUtils.sendTitle(player.getPlayer(), CC.translate(title), CC.translate(subtitle), 1, 3, 1));
+    }
+
+    public void teleportPlayersToSpawnPoint() {
+        for (Player participant : this.getPlayerParticipants()) {
+            participant.teleport(this.spawnPoint);
+        }
     }
 
     //TODO: pretty shit name for this, I might wanna rename this
