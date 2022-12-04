@@ -70,10 +70,10 @@ public class PlayerDeathListener implements Listener {
 
         }
 
-        if(CrankedMasksAPI.hasMaskEquipped(attacker, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("davyjones"))) {
+        if(CrankedMasksAPI.hasMaskEquipped(attacker, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("monopoly"))) {
             for(ItemStack itemStack : finalHoliedItems) {
                 if(Math.random() > 0.33) continue; //33% chance to negate
-                tryAddNegatedItem(attacker, itemStack, "&d&l[&5&lDavy Jones Mask&d&l]");
+                tryAddNegatedItem(attacker, itemStack, "&3&l[&b&lMonopoly Mask&3&l]");
             }
         }
 

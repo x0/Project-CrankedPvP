@@ -26,7 +26,7 @@ public class ShieldPet extends Pet {
 
     @Override
     public String getDisplayName() {
-        return "&a&lShield Pet";
+        return "&3&lShield Pet";
     }
 
     @Override

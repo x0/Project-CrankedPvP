@@ -6,6 +6,7 @@ import net.crankedpvp.leaderboards.LeaderboardsPlugin;
 import net.crankedpvp.leaderboards.inventory.LeaderboardsInventory;
 import net.crankedpvp.leaderboards.struct.Leaderboard;
 import net.crankedpvp.leaderboards.struct.LeaderboardRegister;
+import net.crankedpvp.leaderboards.struct.PlayerStatsManager;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -13,6 +14,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 public class SynchroniseDataTask extends BukkitRunnable {
 
     private final FactionsKore factionsKore = FactionsKore.get();
+    private final PlayerStatsManager playerStatsManager = LeaderboardsPlugin.getInstance().getPlayerStatsManager();
 
     @Override
     public void run() {
@@ -27,6 +29,7 @@ public class SynchroniseDataTask extends BukkitRunnable {
     private void synchroniseKills() {
         Leaderboard leaderboard = LeaderboardRegister.getInstance().getLeaderboardFromID("kills");
         leaderboard.getLeaderboardRankings().clear();
+
         PlayerStatsFeature playerStatsFeature = (PlayerStatsFeature) factionsKore.getFeature("stats");
         for(OfflinePlayer offlinePlayer : Bukkit.getOfflinePlayers()) {
             if(playerStatsFeature.getPlayerData(offlinePlayer.getUniqueId()).getKilled() <= 0) continue;

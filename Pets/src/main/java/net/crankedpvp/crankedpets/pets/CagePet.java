@@ -1,20 +1,17 @@
 package net.crankedpvp.crankedpets.pets;
 
 import com.avaje.ebean.validation.NotNull;
-import com.massivecraft.factions.Faction;
-import com.massivecraft.factions.perms.Relation;
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.CrankedUtils;
-import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
-import net.crankedpvp.crankedutils.utils.FactionUtils;
-import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
-import org.bukkit.*;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.block.Block;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -42,7 +39,7 @@ public class CagePet extends Pet {
 
     @Override
     public String getDisplayName() {
-        return "&e&lCage Pet";
+        return "&4&lCage Pet";
     }
 
     @Override

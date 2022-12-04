@@ -25,7 +25,7 @@ public class KrakenPet extends Pet implements PassivePet {
 
     @Override
     public String getDisplayName() {
-        return "&e&lKraken Pet";
+        return "&3&lKraken Pet";
     }
 
     @Override

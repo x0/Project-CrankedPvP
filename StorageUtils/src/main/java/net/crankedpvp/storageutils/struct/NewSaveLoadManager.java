@@ -1,6 +1,7 @@
 package net.crankedpvp.storageutils.struct;
 
 import com.google.gson.Gson;
+import lombok.Getter;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
@@ -14,6 +15,7 @@ public abstract class NewSaveLoadManager<K, V extends NewKeyToSave<K>> {
     private final File dataDirectory;
     private final Gson gson;
     private final Class<V> clazz;
+    @Getter
     private final Map<K, V> cache;
 
     protected NewSaveLoadManager(JavaPlugin plugin, Gson gson, String dataDirectory, Class<V> clazz) {
@@ -99,7 +101,6 @@ public abstract class NewSaveLoadManager<K, V extends NewKeyToSave<K>> {
             e.printStackTrace();
         }
     }
-
 
     public V getFromCache(K key) {
         return this.cache.get(key);
