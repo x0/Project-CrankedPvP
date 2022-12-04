@@ -1,4 +1,4 @@
-package net.crankedpvp.help.inventory.player;
+package net.crankedpvp.help.inventory;
 
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
@@ -9,22 +9,21 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-public class StartHelpInventory {
+public class FactionsHelpInventory {
 
     @Getter
-    private final Gui startingHelpInventory;
+    private final Gui factionsHelpInventory;
     private final Player player;
 
-    public StartHelpInventory(Player player) {
+    public FactionsHelpInventory(Player player) {
         this.player = player;
-        this.startingHelpInventory = new Gui(6, "PvP Help Menu");
-        this.startingHelpInventory.setDefaultClickAction(event -> event.setCancelled(true));
-        this.startingHelpInventory.getFiller().fillBorder(new GuiItem(setupFillerItem()));
+        this.factionsHelpInventory = new Gui(6, "Factions Help Menu");
+        this.factionsHelpInventory.setDefaultClickAction(event -> event.setCancelled(true));
+        this.factionsHelpInventory.getFiller().fillBorder(new GuiItem(setupFillerItem()));
 
         this.setupInformationItem();
         this.setupGoBackButton();
         this.setupKitsButton();
-        this.setupGkitsButton();
     }
 
     private void setupKitsButton() {
@@ -38,33 +37,16 @@ public class StartHelpInventory {
                 "&7on the server",
                 "",
                 "&a&l(!) &f&nClick&r &fto view ALL kits");
-        this.startingHelpInventory.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
+        this.factionsHelpInventory.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
             this.player.closeInventory();
             this.player.performCommand("kit");
-        }));
-    }
-
-    private void setupGkitsButton() {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.GOLD_HELMET, "&6&lGod Kits &7(G-Kits)",
-                "&7G-Kits are small &fsets of items &7that you",
-                "&7can claim after unlocking them from the store",
-                "&7or from obtaining the g-kit gem in game.",
-                "",
-                "&7G-Kits are a more &cpowerful &7variant of kits",
-                "&7They often include 'Custom Enchanted' armor",
-                "&7sets/pieces.",
-                "",
-                "&a&l(!) &f&nClick&r &fto view ALL g-kits");
-        this.startingHelpInventory.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
-            this.player.closeInventory();
-            this.player.performCommand("gkit");
         }));
     }
 
     private void setupGoBackButton() {
         ItemBuilder itemBuilder = new ItemBuilder(Material.REDSTONE, "&cGo Back", "&7Click here to return to",
                 "&7the previous inventory");
-        this.startingHelpInventory.setItem(6, 1, new GuiItem(itemBuilder.colorize().build(), event -> {
+        this.factionsHelpInventory.setItem(6, 1, new GuiItem(itemBuilder.colorize().build(), event -> {
             this.player.closeInventory();
             HelpInventory helpInventory = new HelpInventory(this.player);
             helpInventory.getHelpMenuInventory().open(this.player);
@@ -78,9 +60,9 @@ public class StartHelpInventory {
     }
 
     private void setupInformationItem() {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.BOOK, "&a&lStarting Help Menu",
+        ItemBuilder itemBuilder = new ItemBuilder(Material.BOOK, "&6&lFactions Help Menu",
                 "&7This inventory will guide you through",
-                "&7the starting features on the server",
+                "&7the use of &f'Factions' &7on the server",
                 "",
                 "&7If you get stuck, or this menu does",
                 "&7not give a sufficient amount of",
@@ -88,6 +70,6 @@ public class StartHelpInventory {
                 "&7support ticket in the cranked discord",
                 "",
                 "&fDiscord: &7discord.gg/crankedpvp");
-        this.startingHelpInventory.setItem(1, 5, new GuiItem(itemBuilder.colorize().build()));
+        this.factionsHelpInventory.setItem(1, 5, new GuiItem(itemBuilder.colorize().build()));
     }
 }

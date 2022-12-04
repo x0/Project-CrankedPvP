@@ -1,4 +1,4 @@
-package net.crankedpvp.help.inventory.player;
+package net.crankedpvp.help.inventory;
 
 import dev.triumphteam.gui.components.GuiType;
 import dev.triumphteam.gui.guis.Gui;
@@ -22,6 +22,7 @@ public class HelpInventory {
         this.helpMenuInventory.setDefaultClickAction(event -> event.setCancelled(true));
         setupInformationItem();
         setupPvPHelpItem();
+        setupFactionsHelpItem();
 
     }
 
@@ -40,6 +41,25 @@ public class HelpInventory {
             this.player.closeInventory();
             PvPHelpInventory pvPHelpInventory = new PvPHelpInventory(this.player);
             pvPHelpInventory.getPvpHelpMenu().open(this.player);
+            this.player.playSound(this.player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
+        }));
+    }
+
+    private void setupFactionsHelpItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.DIAMOND_SWORD, "&a&lFactions Help",
+                "&7This menu will show you the factions",
+                "&7related features on this server",
+                "",
+                "&7Faction related features include, but",
+                "&7are not limited to: shields, spawners",
+                "&7bases, grace period, logs and upgrades",
+                "",
+                "&a&l(!) &f&nClick&r &fto view factions help"
+        );
+        this.helpMenuInventory.setItem(1, new GuiItem(itemBuilder.colorize().build(), event -> {
+            this.player.closeInventory();
+            FactionsHelpInventory factionsHelpInventory = new FactionsHelpInventory(this.player);
+            factionsHelpInventory.getFactionsHelpInventory().open(this.player);
             this.player.playSound(this.player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
         }));
     }

@@ -4,7 +4,6 @@ import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.listeners.SpiritSetListener;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
-import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
@@ -23,11 +22,8 @@ public class SpiritArmorSet extends ArmorSet implements Weapon {
         CrankedArmor.getInstance().getServer().getPluginManager().registerEvents(new SpiritSetListener(), CrankedArmor.getInstance());
     }
 
-    @ConfigValue
-    private double damagePercentIncreaseToPlayers = 5;
-
-    @ConfigValue
-    private double damagePercentDecreaseFromPlayers = 5;
+    private final double damagePercentIncreaseToPlayers = 7.5;
+    private final double damagePercentDecreaseFromPlayers = 15;
 
     @Override
     public String getName() {
@@ -76,8 +72,8 @@ public class SpiritArmorSet extends ArmorSet implements Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&e&lSPIRIT SET BONUS"));
-        message.add(CC.translate("&8 ● &e+5% Outgoing Damage."));
-        message.add(CC.translate("&8 ● &e-5% Incoming Damage."));
+        message.add(CC.translate("&8 ● &e+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&8 ● &e-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         message.add(CC.translate("&8 ● &e-50% Incoming Armor Durability."));
         message.add("");
         return message;
@@ -90,8 +86,8 @@ public class SpiritArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&olike a body without spirit."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&e&lSPIRIT SET BONUS"));
-        lore.add(CC.translate("&8 ● &e+5% Outgoing Damage."));
-        lore.add(CC.translate("&8 ● &e-5% Incoming Damage."));
+        lore.add(CC.translate("&8 ● &e+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&8 ● &e-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         lore.add(CC.translate("&8 ● &e-50% Incoming Armor Durability."));
         lore.add(CC.translate("&7(&oRequires all 4 spirit set items.&7)"));
         return lore;

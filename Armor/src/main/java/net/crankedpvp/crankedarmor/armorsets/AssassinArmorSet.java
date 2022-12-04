@@ -2,7 +2,6 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
-import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -21,11 +20,8 @@ import java.util.List;
 
 public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
 
-    @ConfigValue
-    private double damagePercentIncreaseToPlayersBehind = 15;
-
-    @ConfigValue
-    private double damagePercentIncreaseToPlayers = 20;
+    private final double damagePercentIncreaseToPlayersBehind = 30;
+    private final double damagePercentIncreaseToPlayers = 20;
 
     @Override
     public String getName() {
@@ -106,7 +102,7 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
         lore.add(CC.translate(""));
         lore.add(CC.translate("&3&lASSASSIN SET BONUS"));
         lore.add(CC.translate("&8 ● &3+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
-        lore.add(CC.translate("&8 ● &3+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage from behind"));
+        lore.add(CC.translate("&8 ● &3+" + (int) this.damagePercentIncreaseToPlayersBehind + "% Outgoing Damage from behind"));
         lore.add(CC.translate("&8 ● &3Permanent Speed IV."));
         lore.add(CC.translate("&7(&oRequires all 4 assassin set items.&7)"));
         return lore;

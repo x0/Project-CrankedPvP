@@ -2,7 +2,6 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
-import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
@@ -17,11 +16,9 @@ import java.util.List;
 
 public class SacredArmorSet extends ArmorSet implements Weapon {
 
-    @ConfigValue
-    private double damagePercentIncreaseToPlayers = 5;
+    private final double damagePercentIncreaseToPlayers = 5;
 
-    @ConfigValue
-    private double damagePercentDecreaseFromPlayers = 7.5;
+    private final double damagePercentDecreaseFromPlayers = 15;
 
     @Override
     public String getName() {
@@ -65,8 +62,8 @@ public class SacredArmorSet extends ArmorSet implements Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&b&lSACRED SET BONUS"));
-        message.add(CC.translate("&8 ● &b+5% Outgoing Damage."));
-        message.add(CC.translate("&8 ● &b-7.5% Incoming Damage."));
+        message.add(CC.translate("&8 ● &b+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&8 ● &b-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         message.add(CC.translate("&8 ● &b+5% Outgoing Axe Damage."));
         message.add("");
         return message;
@@ -79,8 +76,8 @@ public class SacredArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&ocan find yourself again and again."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&b&lSACRED SET BONUS"));
-        lore.add(CC.translate("&8 ● &b+5% Outgoing Damage."));
-        lore.add(CC.translate("&8 ● &b-7.5% Incoming Damage."));
+        lore.add(CC.translate("&8 ● &b+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&8 ● &b-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         lore.add(CC.translate("&8 ● &b+5% Outgoing Axe Damage."));
         lore.add(CC.translate("&7(&oRequires all 4 sacred set items.&7)"));
         return lore;

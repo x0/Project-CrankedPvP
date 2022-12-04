@@ -32,11 +32,9 @@ public class JuggernautArmorSet extends ArmorSet implements Weapon {
     @ConfigValue
     private int abilityCooldown = 60;
 
-    @ConfigValue
-    private double damagePercentIncreaseToPlayers = 5;
+    private final double damagePercentIncreaseToPlayers = 5;
 
-    @ConfigValue
-    private double damagePercentDecreaseFromPlayers = 30;
+    private final double damagePercentDecreaseFromPlayers = 35;
 
 
     @Override

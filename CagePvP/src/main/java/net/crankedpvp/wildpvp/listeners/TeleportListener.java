@@ -36,21 +36,21 @@ public class TeleportListener implements Listener {
    @EventHandler
    public void onPlayerTeleportMatch(PlayerTeleportEvent event) {
       if (!event.isCancelled()) {
-         if (event.getCause() != TeleportCause.UNKNOWN) {
-            Player player = event.getPlayer();
-            if (player.getGameMode() != GameMode.SPECTATOR) {
+         if (event.getCause() == TeleportCause.UNKNOWN || event.getCause() == TeleportCause.ENDER_PEARL) return;
+         Player player = event.getPlayer();
+         if (player.getGameMode() != GameMode.SPECTATOR) {
 
-               CageMatchManager cageMatchManager = this.instance.getWildPvPManager();
-               if (cageMatchManager.hasWildPvP(event.getTo().getChunk())) {
-                  if(event.getPlayer().hasPermission("cranked.admin")) return;
-                  if (!cageMatchManager.getWildPvP(event.getTo().getChunk()).isParticipant(player)) {
-                     event.setCancelled(true);
-                     player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.instance.getConfig().getString("Listeners.Teleport.Match.Match.Message")));
-                     player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1.0F, 1.0F);
-                  }
+            CageMatchManager cageMatchManager = this.instance.getWildPvPManager();
+            if (cageMatchManager.hasWildPvP(event.getTo().getChunk())) {
+               if(event.getPlayer().hasPermission("cranked.admin")) return;
+               if (!cageMatchManager.getWildPvP(event.getTo().getChunk()).isParticipant(player)) {
+                  event.setCancelled(true);
+                  player.sendMessage(ChatColor.translateAlternateColorCodes('&', this.instance.getConfig().getString("Listeners.Teleport.Match.Match.Message")));
+                  player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1.0F, 1.0F);
                }
             }
          }
+
       }
    }
 }

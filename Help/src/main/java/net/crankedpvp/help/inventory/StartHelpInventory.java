@@ -1,4 +1,4 @@
-package net.crankedpvp.help.inventory.player;
+package net.crankedpvp.help.inventory;
 
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
@@ -9,21 +9,22 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-public class FactionsHelpInventory {
+public class StartHelpInventory {
 
     @Getter
     private final Gui startingHelpInventory;
     private final Player player;
 
-    public FactionsHelpInventory(Player player) {
+    public StartHelpInventory(Player player) {
         this.player = player;
-        this.startingHelpInventory = new Gui(6, "Factions Help Menu");
+        this.startingHelpInventory = new Gui(6, "PvP Help Menu");
         this.startingHelpInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.startingHelpInventory.getFiller().fillBorder(new GuiItem(setupFillerItem()));
 
         this.setupInformationItem();
         this.setupGoBackButton();
         this.setupKitsButton();
+        this.setupGkitsButton();
     }
 
     private void setupKitsButton() {
@@ -40,6 +41,23 @@ public class FactionsHelpInventory {
         this.startingHelpInventory.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
             this.player.closeInventory();
             this.player.performCommand("kit");
+        }));
+    }
+
+    private void setupGkitsButton() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.GOLD_HELMET, "&6&lGod Kits &7(G-Kits)",
+                "&7G-Kits are small &fsets of items &7that you",
+                "&7can claim after unlocking them from the store",
+                "&7or from obtaining the g-kit gem in game.",
+                "",
+                "&7G-Kits are a more &cpowerful &7variant of kits",
+                "&7They often include 'Custom Enchanted' armor",
+                "&7sets/pieces.",
+                "",
+                "&a&l(!) &f&nClick&r &fto view ALL g-kits");
+        this.startingHelpInventory.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
+            this.player.closeInventory();
+            this.player.performCommand("gkit");
         }));
     }
 
@@ -60,9 +78,9 @@ public class FactionsHelpInventory {
     }
 
     private void setupInformationItem() {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.BOOK, "&6&lFactions Help Menu",
+        ItemBuilder itemBuilder = new ItemBuilder(Material.BOOK, "&a&lStarting Help Menu",
                 "&7This inventory will guide you through",
-                "&7the use of &f'Factions' &7on the server",
+                "&7the starting features on the server",
                 "",
                 "&7If you get stuck, or this menu does",
                 "&7not give a sufficient amount of",

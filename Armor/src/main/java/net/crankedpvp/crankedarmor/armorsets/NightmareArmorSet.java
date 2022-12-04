@@ -21,11 +21,9 @@ import java.util.List;
 
 public class NightmareArmorSet extends ArmorSet implements Weapon {
 
-    @ConfigValue
-    private double damagePercentIncreaseToPlayers = 15;
+    private final double damagePercentIncreaseToPlayers = 15;
 
-    @ConfigValue
-    private double damagePercentDecreaseFromPlayers = 10;
+    private final double damagePercentDecreaseFromPlayers = 15;
 
     @ConfigValue
     private double headlessAbilityChance = 2;
@@ -76,8 +74,8 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&8&lNIGHTMARE SET BONUS"));
-        message.add(CC.translate("&8 ● &8+20% Outgoing Damage."));
-        message.add(CC.translate("&8 ● &8-20% Incoming Damage."));
+        message.add(CC.translate("&8 ● &8+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&8 ● &8-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         message.add(CC.translate("&8 ● &8Headless Ability."));
         message.add(CC.translate("&8 ● &8Immune to ignited holograph damage"));
         message.add("");
@@ -92,8 +90,8 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&the leader has a big dream and a bad team."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&8&lNIGHTMARE SET BONUS"));
-        lore.add(CC.translate("&8 ● &8+15% Outgoing Damage."));
-        lore.add(CC.translate("&8 ● &8-10% Incoming Damage."));
+        lore.add(CC.translate("&8 ● &8+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&8 ● &8-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         lore.add(CC.translate("&8 ● &8Headless Ability."));
         lore.add(CC.translate("&8 ● &8Immune to ignited holograph damage"));
         lore.add(CC.translate("&7(&oRequires all 4 nightmare set items.&7)"));

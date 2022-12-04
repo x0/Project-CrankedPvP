@@ -29,11 +29,8 @@ import java.util.List;
 
 public class DracoArmorSet extends ArmorSet implements Weapon {
 
-    @ConfigValue
-    private double damagePercentIncreaseToPlayers = 25;
-
-    @ConfigValue
-    private double damagePercentDecreaseFromPlayers = 20;
+    private final double damagePercentIncreaseToPlayers = 25;
+    private final double damagePercentDecreaseFromPlayers = 20;
 
     @ConfigValue
     private double abilityDamageMinHP = 4;
@@ -94,8 +91,8 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&c&lDRACO SET BONUS"));
-        message.add(CC.translate("&8 ● &c+30% Outgoing Damage."));
-        message.add(CC.translate("&8 ● &c-20% Incoming Damage."));
+        message.add(CC.translate("&8 ● &c+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&8 ● &c-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         message.add(CC.translate("&8 ● &cDraco's Web Stickler"));
         message.add(CC.translate("&8 ● &cBlock phoenix ability"));
         message.add(CC.translate("&8 ● &cBypass enemy cactus enchant"));
@@ -111,8 +108,8 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&oyou want to be and that's so hard."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lDRACO SET BONUS"));
-        lore.add(CC.translate("&8 ● &c+25% Outgoing Damage."));
-        lore.add(CC.translate("&8 ● &c-20% Incoming Damage."));
+        lore.add(CC.translate("&8 ● &c+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&8 ● &c-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         lore.add(CC.translate("&8 ● &cDraco's Web Stickler"));
         lore.add(CC.translate("&8 ● &cBlock phoenix ability"));
         lore.add(CC.translate("&8 ● &cBypass enemy cactus enchant"));
