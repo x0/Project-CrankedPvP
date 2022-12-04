@@ -31,11 +31,8 @@ public class SpectreArmorSet extends ArmorSet implements Weapon {
         this.immuneList = new ArrayList<>();
     }
 
-    @ConfigValue
-    private double damagePercentIncreaseToPlayers = 7.5;
-
-    @ConfigValue
-    private double damagePercentDecreaseFromPlayers = 7.5;
+    private final double damagePercentIncreaseToPlayers = 12.5;
+    private final double damagePercentDecreaseFromPlayers = 12.5;
 
     @ConfigValue
     private double spectreAbilityChancePercent = 2.5;
@@ -95,8 +92,8 @@ public class SpectreArmorSet extends ArmorSet implements Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&d&lSPECTRE SET BONUS"));
-        message.add(CC.translate("&8 ● &d+7.5% Outgoing Damage."));
-        message.add(CC.translate("&8 ● &d-7.5% Incoming Damage."));
+        message.add(CC.translate("&8 ● &d+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&8 ● &d-" + this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         message.add(CC.translate("&8 ● &dSpectre Vanishing Ability."));
         message.add("");
         return message;
@@ -109,8 +106,8 @@ public class SpectreArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&omeans a license Not to kill."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&d&lSPECTRE SET BONUS"));
-        lore.add(CC.translate("&8 ● &d+7.5% Outgoing Damage."));
-        lore.add(CC.translate("&8 ● &d-7.5% Incoming Damage."));
+        lore.add(CC.translate("&8 ● &d+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&8 ● &d-" + this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         lore.add(CC.translate("&8 ● &dSpectre Vanishing Ability."));
         lore.add(CC.translate("&7(&oRequires all 4 spectre set items.&7)"));
         return lore;

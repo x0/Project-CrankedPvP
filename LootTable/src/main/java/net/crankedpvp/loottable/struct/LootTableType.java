@@ -23,10 +23,11 @@ public enum LootTableType {
     UNDERWORLD_TIER_6(Material.BEACON,  ChatColor.DARK_RED),
     SLOTBOT(Material.PAPER,  ChatColor.AQUA),
     ENVOY(Material.CHEST,  ChatColor.YELLOW),
+    EVENT(Material.WATCH, ChatColor.GOLD)
     ;
 
     public String getFancy() {
-        return StringUtils.getProperCase(this.name()).replace("_", " ");
+        return StringUtils.getProperCase(this.name().replace("_", " "));
     }
     private final Material material;
     private final ChatColor color;

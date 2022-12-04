@@ -3,7 +3,6 @@ package net.crankedpvp.crankedarmor.armorsets;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
-import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -24,11 +23,10 @@ import java.util.Objects;
 
 public class KothArmorSet extends ArmorSet implements Listener, Weapon {
 
-    @ConfigValue
-    private double damagePercentIncreaseToPlayers = 30;
+    private final double damagePercentIncreaseToPlayers = 30;
 
-    @ConfigValue
-    private double damagePercentDecreaseFromPlayers = 20;
+
+    private final double damagePercentDecreaseFromPlayers = 20;
 
 
     @Override
@@ -57,8 +55,8 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lSET BONUS"));
-        message.add(CC.translate("&8 ● &b+30% Outgoing Damage."));
-        message.add(CC.translate("&8 ● &b-20% Incoming Damage."));
+        message.add(CC.translate("&8 ● &b+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&8 ● &b-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         message.add(CC.translate("&8 ● &bPermanent Speed IV."));
         message.add(CC.translate("&8 ● &bAuto Bless."));
         message.add("");
@@ -71,8 +69,8 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon {
         lore.add(CC.translate("&7&oObtained from open the KOTH Lootbag."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lSET BONUS"));
-        lore.add(CC.translate("&8 ● &b+30% Outgoing Damage."));
-        lore.add(CC.translate("&8 ● &b-20% Incoming Damage."));
+        lore.add(CC.translate("&8 ● &b+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&8 ● &b-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         lore.add(CC.translate("&8 ● &bPermanent Speed IV."));
         lore.add(CC.translate("&8 ● &bAuto Bless."));
         lore.add(CC.translate("&7(&oRequires all 4 koth set items.&7)"));

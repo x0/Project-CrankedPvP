@@ -34,7 +34,7 @@ public class StringUtils {
     }
 
     public static String getCenteredMessage(String message) {
-        message = ChatColor.translateAlternateColorCodes((char)'&', (String)message);
+        message = ChatColor.translateAlternateColorCodes('&', message);
         int messagePxSize = 0;
         boolean previousCode = false;
         boolean isBold = false;
@@ -52,7 +52,7 @@ public class StringUtils {
                 isBold = false;
                 continue;
             }
-            StringUtils.DefaultFontInfo dFI = StringUtils.DefaultFontInfo.getDefaultFontInfo((char)c);
+            StringUtils.DefaultFontInfo dFI = StringUtils.DefaultFontInfo.getDefaultFontInfo(c);
             messagePxSize += isBold ? dFI.getBoldLength() : dFI.getLength();
             ++messagePxSize;
         }
@@ -63,7 +63,7 @@ public class StringUtils {
         for (int compensated = 0; compensated < toCompensate; compensated += spaceLength) {
             sb.append(" ");
         }
-        return sb.toString() + message;
+        return sb + message;
     }
 
     public static String flipString(String string) {
@@ -73,7 +73,7 @@ public class StringUtils {
         return input.toString();
     }
 
-    public static enum DefaultFontInfo {
+    public enum DefaultFontInfo {
         A('A', 5),
         a('a', 5),
         B('B', 5),
@@ -171,10 +171,10 @@ public class StringUtils {
         SPACE(' ', 3),
         DEFAULT('a', 4);
 
-        private char character;
-        private int length;
+        private final char character;
+        private final int length;
 
-        private DefaultFontInfo(char character, int length) {
+        DefaultFontInfo(char character, int length) {
             this.character = character;
             this.length = length;
         }
@@ -183,9 +183,8 @@ public class StringUtils {
             StringUtils.DefaultFontInfo[] var1 = values();
             int var2 = var1.length;
 
-            for(int var3 = 0; var3 < var2; ++var3) {
-                StringUtils.DefaultFontInfo dFI = var1[var3];
-                if (dFI.getCharacter() == c) {
+            for(DefaultFontInfo dFI : var1) {
+                if(dFI.getCharacter() == c) {
                     return dFI;
                 }
             }

@@ -32,11 +32,9 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
     @ConfigValue
     private int abilityCooldown = 120;
 
-    @ConfigValue
-    private double damagePercentIncreaseToPlayers = 20;
+    private final double damagePercentIncreaseToPlayers = 15;
 
-    @ConfigValue
-    private double damagePercentDecreaseFromPlayers = 15;
+    private final double damagePercentDecreaseFromPlayers = 15;
 
     @Override
     public String getName() {
@@ -80,8 +78,8 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&5&lLUCID SET BONUS"));
-        message.add(CC.translate("&8 ● &5+20% Outgoing Damage."));
-        message.add(CC.translate("&8 ● &5-10% Incoming Damage."));
+        message.add(CC.translate("&8 ● &5+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&8 ● &5-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         message.add(CC.translate("&8 ● &5Blinding Ability."));
         message.add("");
         return message;
@@ -94,8 +92,8 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&oyou being aware that you're doing it."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&5&lLUCID SET BONUS"));
-        lore.add(CC.translate("&8 ● &5+20% Outgoing Damage."));
-        lore.add(CC.translate("&8 ● &5-10% Incoming Damage."));
+        lore.add(CC.translate("&8 ● &5+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&8 ● &5-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         lore.add(CC.translate("&8 ● &5Blinding Ability."));
         lore.add(CC.translate("&7(&oRequires all 4 lucid set items.&7)"));
         return lore;
