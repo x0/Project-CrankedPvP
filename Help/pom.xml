@@ -32,7 +32,10 @@
             <artifactId>Pets</artifactId>
             <groupId>net.crankedpvp</groupId>
         </dependency>
-
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>AdminArmor</artifactId>
+        </dependency>
         <dependency>
             <artifactId>Enchants</artifactId>
             <groupId>net.crankedpvp</groupId>

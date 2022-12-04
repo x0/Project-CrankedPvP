@@ -1,8 +1,9 @@
-package net.crankedpvp.help.inventory.player;
+package net.crankedpvp.help.inventory;
 
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
+import net.crankedpvp.adminarmor.inventory.AdminArmorInventory;
 import net.crankedpvp.adminweapons.inventory.AdminWeaponsInventory;
 import net.crankedpvp.bosses.inventory.BossesInventory;
 import net.crankedpvp.crankedarmor.inventory.ArmorSetsInventory;
@@ -168,6 +169,25 @@ public class PvPHelpInventory {
             this.player.closeInventory();
             AdminWeaponsInventory adminWeaponsInventory = new AdminWeaponsInventory(this.player);
             adminWeaponsInventory.getUI().open(this.player);
+        }));
+    }
+
+    private void setupAdminArmorItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.DIAMOND_CHESTPLATE);
+        itemBuilder.setName("&c&lAdmin Armor");
+        itemBuilder.setLore(
+                "&7Admin armor are special armor",
+                "&7with intensified protection and",
+                "&7a range of impressive enchantments",
+                "",
+                "&7These pieces of admin armor can only",
+                "&7be used with the specified armor set type.",
+                "",
+                "&a&l(!) &f&nClick&r &fto view ALL admin armor");
+        this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
+            this.player.closeInventory();
+            AdminArmorInventory adminArmorInventory = new AdminArmorInventory(this.player);
+            adminArmorInventory.getUI().open(this.player);
         }));
     }
 

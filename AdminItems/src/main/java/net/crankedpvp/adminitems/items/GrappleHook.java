@@ -1,6 +1,5 @@
 package net.crankedpvp.adminitems.items;
 
-import net.crankedpvp.adminitems.AdminItemsPlugin;
 import net.crankedpvp.adminitems.CrankedAdminItemsAPI;
 import net.crankedpvp.adminitems.cooldowns.AbilityCooldown;
 import net.crankedpvp.adminitems.language.Language;
@@ -9,12 +8,9 @@ import net.crankedpvp.adminitems.struct.Interactable;
 import net.crankedpvp.adminitems.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
-import org.apache.commons.codec.language.bm.Lang;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.ProjectileLaunchEvent;

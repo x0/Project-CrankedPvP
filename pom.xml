@@ -60,6 +60,7 @@
         <module>Auctionhouse</module>
         <module>Staff</module>
         <module>AdminArmor</module>
+        <module>Leaderboards</module>
     </modules>
 
     <properties>
