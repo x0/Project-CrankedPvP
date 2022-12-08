@@ -32,7 +32,7 @@ public class AdminArmorInventory {
 
         for(AdminArmor adminArmor : this.adminArmor) {
             this.adminArmorInventory.addItem(new GuiItem(adminArmor.buildItem(), event -> {
-                if(player.hasPermission("cranked.admin")) player.getInventory().addItem(adminArmor.buildItem());
+                if(player.hasPermission("cranked.admin")) player.getInventory().addItem(event.getCurrentItem());
             }));
         }
     }

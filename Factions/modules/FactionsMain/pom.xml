@@ -3,13 +3,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.massivecraft</groupId>
-    <artifactId>Factions</artifactId>
+    <artifactId>FactionsMain</artifactId>
     <version>1.6.9.5-U0.5.18</version>
     <packaging>jar</packaging>
 
 
 
-    <name>Factions</name>
+    <name>FactionsMain</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

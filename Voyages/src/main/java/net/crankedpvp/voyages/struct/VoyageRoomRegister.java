@@ -1,6 +1,7 @@
 package net.crankedpvp.voyages.struct;
 
 import net.crankedpvp.voyages.VoyagePlugin;
+import net.crankedpvp.voyages.rooms.MazeRoom;
 import net.crankedpvp.voyages.rooms.RiddlerRoom;
 import net.crankedpvp.voyages.struct.room.VoyageRoom;
 import org.bukkit.event.HandlerList;
@@ -20,7 +21,7 @@ public class VoyageRoomRegister {
     }
 
     public void initialize() {
-        this.registerAll(new RiddlerRoom());
+        this.registerAll(new RiddlerRoom(), new MazeRoom());
     }
 
     private void registerAll(VoyageRoom<?>... voyageRooms) {

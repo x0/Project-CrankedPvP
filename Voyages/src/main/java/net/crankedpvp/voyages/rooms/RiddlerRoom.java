@@ -5,6 +5,8 @@ import net.crankedpvp.voyages.struct.annotations.ConfigValue;
 import net.crankedpvp.voyages.struct.player.RiddlerPlayer;
 import net.crankedpvp.voyages.struct.room.RoomOptions;
 import net.crankedpvp.voyages.struct.room.VoyageRoom;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
@@ -14,6 +16,9 @@ import java.util.HashMap;
 import java.util.List;
 
 public class RiddlerRoom extends VoyageRoom<RiddlerPlayer> {
+
+    @ConfigValue
+    private Location spawnPoint = new Location(Bukkit.getWorld("world"), 0, 0, 0);
 
     @ConfigValue
     public HashMap<String, List<String>> questionsAndAnswers = new HashMap<String, List<String>>() {{
@@ -26,24 +31,20 @@ public class RiddlerRoom extends VoyageRoom<RiddlerPlayer> {
 
     @Override
     public void startVoyageRoom() {
-        this.teleportPlayersToSpawnPoint();
+        super.teleportParticipantsTo(this.spawnPoint);
         this.askPlayersQuestions();
     }
 
     @Override
     public void stopVoyageRoom() {
-        this.nextRoom();
+        super.nextRoom();
     }
 
     @Override
     public void addParticipant(Player participant) {
-        this.addParticipant(new RiddlerPlayer(participant));
+        super.addParticipant(new RiddlerPlayer(participant));
     }
 
-    @Override
-    public void kickFromVoyageRoom(Player player) {
-
-    }
 
     public void askPlayersQuestions() {
         for (RiddlerPlayer participant : this.getParticipants()) {
@@ -58,7 +59,7 @@ public class RiddlerRoom extends VoyageRoom<RiddlerPlayer> {
 
     @EventHandler
     public void onChat(AsyncPlayerChatEvent event) {
-        if (!this.isParticipant(event.getPlayer())) return;
+        if (!super.isParticipant(event.getPlayer())) return;
 
         if (this.questionsAndAnswers.get(this.getParticipant(event.getPlayer()).getQuestion()).contains(event.getMessage())) {
             this.stopVoyageRoom();

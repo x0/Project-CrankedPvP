@@ -13,4 +13,5 @@ public class RiddlerPlayer extends VoyagePlayer {
     public RiddlerPlayer(Player player) {
         super(player);
     }
+
 }

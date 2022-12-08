@@ -39,7 +39,7 @@ public abstract class AdminArmor implements Listener {
         ItemStack itemStack = itemBuilder.colorize().build();
         if(this instanceof CustomEnchantments)
             if(((CustomEnchantments)this).getArmorSet() != null)
-                ((CustomEnchantments)this).getArmorSet().applyData(itemStack);
+                itemStack = ((CustomEnchantments)this).getArmorSet().applyData(itemStack);
         ItemBuilder newItemBuilder = new ItemBuilder(itemStack);
         newItemBuilder.addLore(getLore());
         ItemStack newItemStack = newItemBuilder.colorize().build();

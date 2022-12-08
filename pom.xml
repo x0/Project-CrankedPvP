@@ -12,7 +12,6 @@
     <modules>
         <module>Utils</module>
         <module>StorageUtils</module>
-        <module>Factions</module>
         <module>Scoreboard</module>
         <module>Spawners</module>
         <module>Collectors</module>

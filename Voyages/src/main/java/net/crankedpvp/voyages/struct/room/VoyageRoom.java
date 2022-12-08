@@ -5,7 +5,6 @@ import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.TitleUtils;
 import net.crankedpvp.voyages.VoyagePlugin;
-import net.crankedpvp.voyages.struct.annotations.ConfigValue;
 import net.crankedpvp.voyages.struct.player.VoyagePlayer;
 import net.crankedpvp.voyages.struct.voyage.Voyage;
 import net.crankedpvp.voyages.tasks.VoyageRoomCountdownTask;
@@ -31,10 +30,6 @@ import java.util.stream.Collectors;
 
 @Getter
 public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
-
-    //TODO: this spawnpoint doesn't work so gotta find a diffrent way to do this
-    @ConfigValue
-    private Location spawnPoint = new Location(Bukkit.getWorld("world"), 0, 0,0);
 
     private final String description;
     @Setter
@@ -64,6 +59,11 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
 
     public abstract void addParticipant(Player player);
 
+    public void teleportParticipantsTo(Location location) {
+        for(T participant : this.getParticipants()) {
+            participant.getPlayer().teleport(location);
+        }
+    }
     public void addPlayersToVoyageParticipants(List<Player> participants) {
         for (Player participant : participants) {
             addParticipant(participant);
@@ -146,12 +146,6 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
 
     public void sendTitleToAllParticipants(String title, String subtitle) {
         this.getVoyagePlayers().forEach((uuid, player) -> TitleUtils.sendTitle(player.getPlayer(), CC.translate(title), CC.translate(subtitle), 1, 3, 1));
-    }
-
-    public void teleportPlayersToSpawnPoint() {
-        for (Player participant : this.getPlayerParticipants()) {
-            participant.teleport(this.spawnPoint);
-        }
     }
 
     //TODO: pretty shit name for this, I might wanna rename this
