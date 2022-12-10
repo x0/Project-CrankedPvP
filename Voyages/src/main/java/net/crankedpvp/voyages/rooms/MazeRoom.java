@@ -38,11 +38,12 @@ public class MazeRoom extends VoyageRoom<VoyagePlayer> {
 
     @Override
     public void addParticipant(Player player) {
-        this.addParticipant(new VoyagePlayer(player));
+        super.addParticipant(new VoyagePlayer(player));
     }
 
     @EventHandler
     public void checkPressurePlate(PlayerInteractEvent event) {
+        if(!this.isParticipant(event.getPlayer())) return;
         if(event.getPlayer() == null) return;
         if(event.getAction() != Action.PHYSICAL) return;
         if(!event.getClickedBlock().getType().equals(Material.GOLD_PLATE)) return;
