@@ -22,16 +22,18 @@ import java.util.stream.Collectors;
 public class PlayerDeathListener implements Listener {
 
     private final HolyWhitescrollsPlugin plugin;
+    private List<String> disabledWorlds = new ArrayList<>();
     public PlayerDeathListener(HolyWhitescrollsPlugin plugin) {
         this.plugin = plugin;
+        disabledWorlds.add("world_nether");
     }
 
-    private List<ItemStack> negatedItems = new ArrayList<>();
+    private final List<ItemStack> negatedItems = new ArrayList<>();
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void playerDeathListener(PlayerDeathEvent event) {
         if(event.getEntity() == null) return;
-
+        if (disabledWorlds.contains(event.getEntity().getWorld().getName())) return;
         final Player victim = event.getEntity();
         final Player attacker = event.getEntity().getKiller();
 

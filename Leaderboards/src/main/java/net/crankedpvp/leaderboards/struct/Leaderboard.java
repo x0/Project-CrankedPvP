@@ -7,7 +7,7 @@ import org.bukkit.event.Listener;
 import java.util.Locale;
 
 @Getter
-public class Leaderboard implements Listener {
+public class Leaderboard {
 
     private final String name;
     private final String primaryColor;
