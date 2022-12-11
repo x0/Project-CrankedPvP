@@ -22,7 +22,7 @@ public class DropperRoom extends VoyageRoom<DropperPlayer> {
     private Location spawnPointLocation = this.spawnPoints.get(new Random().nextInt(spawnPoints.size()));
 
     public DropperRoom() {
-        super("Dropper", RoomOptions.builder().fallDamage(true).build(), "Reach the bottom of the dropper");
+        super("Dropper", 300, RoomOptions.builder().fallDamage(true).build(), "Reach the bottom of the dropper");
     }
 
     @Override

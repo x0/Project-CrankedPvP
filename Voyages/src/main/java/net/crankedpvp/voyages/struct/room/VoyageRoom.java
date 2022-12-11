@@ -5,8 +5,10 @@ import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.TitleUtils;
 import net.crankedpvp.voyages.VoyagePlugin;
+import net.crankedpvp.voyages.inventories.SelectLootUI;
 import net.crankedpvp.voyages.struct.player.VoyagePlayer;
 import net.crankedpvp.voyages.struct.voyage.Voyage;
+import net.crankedpvp.voyages.tasks.VoyageRoomTimeLeftTask;
 import net.crankedpvp.voyages.tasks.VoyageRoomCountdownTask;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -25,6 +27,7 @@ import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -43,12 +46,18 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
     private final Map<UUID, T> voyagePlayers;
     private final RoomOptions roomOptions;
 
-    public VoyageRoom(final String name, final RoomOptions roomOptions, final String description) {
+    private BukkitRunnable voyageRoomTimeLeftTask;
+
+    private final int durationOfRoomInSeconds;
+
+    public VoyageRoom(final String name, final int durationOfRoomInSeconds, final RoomOptions roomOptions, final String description) {
         this.description = description;
         this.plugin = VoyagePlugin.getInstance();
         this.name = name;
+        this.durationOfRoomInSeconds = durationOfRoomInSeconds;
         this.roomOptions = roomOptions;
         this.voyage = null;
+        this.voyageRoomTimeLeftTask = null;
 
         this.roomStatus = RoomStatus.NOT_STARTED;
         this.voyagePlayers = new HashMap<>();
@@ -72,9 +81,21 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
     }
 
     public void nextRoom() {
+        if (this.voyageRoomTimeLeftTask != null)
+            this.voyageRoomTimeLeftTask.cancel();
+
+        for (Player playerParticipant : this.getPlayerParticipants()) {
+            this.voyage.warpPlayerToWaitingRoom(playerParticipant);
+            SelectLootUI selectLootUI = new SelectLootUI(this.voyage);
+            selectLootUI.getSelectLootUI().open(playerParticipant);
+        }
+
         this.setRoomStatus(RoomStatus.NOT_STARTED);
         this.clearParticipants();
+
         this.voyage.startVoyageRoom();
+        this.voyage.incrementAmountOfRoomsCompleted();
+
         this.voyage = null;
     }
 
@@ -95,6 +116,8 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
     public void finishCountdown() {
         this.sendTitleToAllParticipants("&a&l" + getName() + " Room Starting", "&7This room is now starting");
         this.setRoomStatus(RoomStatus.IN_PROGRESS);
+        this.voyageRoomTimeLeftTask = new VoyageRoomTimeLeftTask(this);
+        this.voyageRoomTimeLeftTask.runTaskTimer(this.plugin, 0L, 20L);
         this.startVoyageRoom();
     }
 

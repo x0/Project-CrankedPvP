@@ -31,10 +31,7 @@ public class VoyageRoomCountdownTask extends BukkitRunnable {
         }
 
         if (WHEN_TO_DISPLAY_TITLE.contains(this.timeLeft)) {
-            this.voyageRoom.getVoyagePlayers().values()
-                    .stream()
-                    .map(VoyagePlayer::getPlayer)
-                    .forEach(player -> TitleUtils.sendTitle(player, CC.translate("&c&l" + this.voyageRoom.getName() + " Room"), CC.translate("&7Starting in &n" + this.timeLeft + "&r &7seconds"), 0, 1, 0));
+            this.voyageRoom.sendTitleToAllParticipants(CC.translate("&c&l" + this.voyageRoom.getName() + " Room"), CC.translate("&7Starting in &n" + this.timeLeft + "&r &7seconds"));
         }
 
         this.timeLeft--;

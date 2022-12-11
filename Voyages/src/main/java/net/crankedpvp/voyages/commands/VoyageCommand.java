@@ -32,6 +32,13 @@ public class VoyageCommand extends CommandBase {
 
     }
 
+    @SubCommand("giveup")
+    @Alias("leave")
+    @Permission("cranked.admin")
+    public void leaveRoomCommand(final CommandSender commandSender) {
+
+    }
+
     @SubCommand("stoproom")
     @Permission("cranked.admin")
     public void stopRoomCommand(final CommandSender commandSender, @Completion("#rooms") VoyageRoom<?> voyageRoom) {

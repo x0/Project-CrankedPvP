@@ -1,2 +1,9 @@
 settings:
   waiting-room-location: "world:0:100:0"
+  loot:
+    - "VOYAGE_TIER_1"
+    - "VOYAGE_TIER_2"
+    - "VOYAGE_TIER_3"
+    - "VOYAGE_TIER_4"
+    - "VOYAGE_TIER_5"
+    - "VOYAGE_TIER_6"

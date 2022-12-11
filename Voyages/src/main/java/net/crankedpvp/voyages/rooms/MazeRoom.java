@@ -22,7 +22,7 @@ public class MazeRoom extends VoyageRoom<VoyagePlayer> {
     private List<Location> spawnPoints = Collections.singletonList(new Location(Bukkit.getWorld("world_voyage"), 16, 5, -36));
 
     public MazeRoom() {
-        super("Maze", RoomOptions.builder().build(), "Get to the end of the maze");
+        super("Maze", 300, RoomOptions.builder().build(), "Get to the end of the maze");
     }
 
     @Override

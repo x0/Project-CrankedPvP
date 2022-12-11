@@ -13,6 +13,7 @@ import net.crankedpvp.voyages.struct.config.RoomConfig;
 import net.crankedpvp.voyages.struct.config.RoomConfigManager;
 import net.crankedpvp.voyages.struct.room.VoyageRoom;
 import net.crankedpvp.voyages.struct.voyage.Voyage;
+import net.crankedpvp.voyages.struct.voyage.VoyageLootManager;
 import net.crankedpvp.voyages.struct.voyage.VoyageManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -32,6 +33,7 @@ public class VoyagePlugin extends JavaPlugin {
     private VoyageManager voyageManager;
     private RoomConfigManager roomConfigManager;
     private ConfigManager configManager;
+    private VoyageLootManager voyageLootManager;
 
     @Override
     public void onEnable() {
@@ -53,6 +55,8 @@ public class VoyagePlugin extends JavaPlugin {
 
         this.configManager = new ConfigManager(this);
         this.configManager.setupFiles();
+
+        this.voyageLootManager = new VoyageLootManager(this);
 
         PluginUtils.registerListeners(this, new PortalListeners(this));
     }

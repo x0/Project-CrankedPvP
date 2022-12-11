@@ -6,8 +6,10 @@ import net.crankedpvp.voyages.VoyagePlugin;
 import net.crankedpvp.voyages.struct.config.ConfigManager;
 import net.crankedpvp.voyages.struct.portal.Portal;
 import net.crankedpvp.voyages.struct.room.VoyageRoom;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -23,12 +25,31 @@ public class Voyage {
     private final Portal portal;
     private final List<Player> participants;
     private final List<VoyageRoom<?>> availableRoms;
+    private int amountOfRoomsFinished;
 
     public Voyage(Location portalLocation) {
         this.portal = new Portal(portalLocation);
         this.participants = new ArrayList<>(MAX_AMOUNT_OF_PARTICIPANTS);
         this.availableRoms = new ArrayList<>();
+        this.amountOfRoomsFinished = 0;
         this.populateAvailableRoomsList();
+    }
+
+    public void endVoyage() {
+
+    }
+
+    public void leaveVoyage(Player player) {
+        this.participants.remove(player);
+        player.teleport(Bukkit.getWorld("world").getSpawnLocation());
+        player.teleport(Bukkit.getWorld("world").getSpawnLocation());
+        player.getInventory().clear();
+        player.getInventory().setArmorContents(new ItemStack[]{});
+        player.updateInventory();
+    }
+
+    public List<ItemStack> getLoot() {
+        return VoyagePlugin.getInstance().getVoyageLootManager().getLootAsItemsFromTier(this.amountOfRoomsFinished);
     }
 
     public void addParticipant(Player player) {
@@ -57,10 +78,8 @@ public class Voyage {
             return;
         }
 
-        System.out.println("started countdown");
         voyageRoom.setVoyage(this);
         voyageRoom.addPlayersToVoyageParticipants(this.participants);
-        System.out.println("joining room ");
         voyageRoom.startCountdown();
     }
 
@@ -91,6 +110,10 @@ public class Voyage {
         VoyageRoom<?> voyageRoom = rooms.get(rand.nextInt(rooms.size()));
         this.availableRoms.remove(voyageRoom);
         return voyageRoom;
+    }
+
+    public void incrementAmountOfRoomsCompleted() {
+        this.amountOfRoomsFinished++;
     }
 
     private void populateAvailableRoomsList() {
