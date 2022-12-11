@@ -15,13 +15,12 @@ import net.dv8tion.jda.api.OnlineStatus;
 import net.dv8tion.jda.api.entities.Activity;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitRunnable;
 
 import javax.security.auth.login.LoginException;
 import java.sql.SQLException;
 
 public class DiscordSyncPlugin extends JavaPlugin {
-    private static final String TOKEN = DiscordSettings.discordBotToken;
+    private static final String TOKEN = DiscordSettings.DISCORD_BOT_TOKEN;
     private JDA jda;
     private SyncManager syncManager;
     private CommandManager commandManager;

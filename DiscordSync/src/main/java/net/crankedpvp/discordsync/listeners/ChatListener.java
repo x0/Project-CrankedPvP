@@ -15,10 +15,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 public class ChatListener implements Listener {
     public static final String LEADER_BADGE = CC.translate("&9&l❖");
@@ -28,13 +25,17 @@ public class ChatListener implements Listener {
     private static final Set<UUID> youtuberList =  new HashSet<>();
     private static final Set<UUID> famousList =  new HashSet<>();
 
+    private static final Map<String, String> ranksAndPrefixes = new HashMap() {{
+        put("", "");
+    }};
+
 
     private final Guild crankedDiscord;
     private final DiscordSyncPlugin plugin;
 
     public ChatListener(DiscordSyncPlugin plugin) {
         this.plugin = plugin;
-        this.crankedDiscord = plugin.getJda().getGuildById(DiscordSettings.serverID);
+        this.crankedDiscord = plugin.getJda().getGuildById(DiscordSettings.SERVER_ID);
 
 
         (new BukkitRunnable() {
@@ -56,41 +57,32 @@ public class ChatListener implements Listener {
                 for (UUID uuid : uuidUserMap.keySet()) {
                     Long discordId = uuidUserMap.get(uuid);
                     User user = this.plugin.getJda().getUserById(discordId);
-                    this.plugin.getJda().getGuilds().stream().filter((g) -> g.getName().equals(DiscordSettings.discordName)).findFirst().ifPresent((g) -> {
+                    this.plugin.getJda().getGuilds().stream().filter((g) -> g.getName().equals(DiscordSettings.DISCORD_NAME)).findFirst().ifPresent((g) -> {
                         Member member = this.getMemberById(user, g);
                         if (user != null && member != null) {
-                            if (member.getRoles().stream().anyMatch((r) -> r.getId().equals(DiscordSettings.nitroBoosterRole))) {
+                            if (member.getRoles().stream().anyMatch((r) -> r.getId().equals(DiscordSettings.NITRO_BOOSTER_ROLE))) {
                                 toAddBoosters.add(uuid);
                             }
 
-                            if (member.getRoles().stream().anyMatch((r) -> r.getId().equals(DiscordSettings.factionLeaderRole))) {
+                            if (member.getRoles().stream().anyMatch((r) -> r.getId().equals(DiscordSettings.FACTION_LEADER_ROLE))) {
                                 toAddLeaders.add(uuid);
                             }
 
-                            if (member.getRoles().stream().anyMatch((r) -> r.getId().equals(DiscordSettings.mediaRole))) {
+                            if (member.getRoles().stream().anyMatch((r) -> r.getId().equals(DiscordSettings.MEDIA_ROLE))) {
                                 toAddYoutubers.add(uuid);
                             }
 
-                            if (member.getRoles().stream().anyMatch((r) -> r.getId().equals(DiscordSettings.famousRole))) {
+                            if (member.getRoles().stream().anyMatch((r) -> r.getId().equals(DiscordSettings.FAMOUS_ROLE))) {
                                 toAddFamous.add(uuid);
                             }
                         }
                     });
                 }
 
-                Bukkit.getScheduler().runTask(this.plugin, () -> {
-                    factionLeaderList.addAll(toAddLeaders);
-                });
-                Bukkit.getScheduler().runTask(this.plugin, () -> {
-                    nitroBoosterList.addAll(toAddBoosters);
-                });
-                Bukkit.getScheduler().runTask(this.plugin, () -> {
-                    youtuberList.addAll(toAddYoutubers);
-                });
-
-                Bukkit.getScheduler().runTask(this.plugin, () -> {
-                    famousList.addAll(toAddFamous);
-                });
+                Bukkit.getScheduler().runTask(this.plugin, () -> factionLeaderList.addAll(toAddLeaders));
+                Bukkit.getScheduler().runTask(this.plugin, () -> nitroBoosterList.addAll(toAddBoosters));
+                Bukkit.getScheduler().runTask(this.plugin, () -> youtuberList.addAll(toAddYoutubers));
+                Bukkit.getScheduler().runTask(this.plugin, () -> famousList.addAll(toAddFamous));
                 Bukkit.getScheduler().runTaskLater(this.plugin, () -> {
                     for (Player player : Bukkit.getOnlinePlayers()) {
                         checkPermissions(player);

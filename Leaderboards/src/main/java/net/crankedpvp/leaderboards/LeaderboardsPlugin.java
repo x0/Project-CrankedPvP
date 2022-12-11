@@ -5,9 +5,11 @@ import lombok.Setter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.leaderboards.commands.LeaderboardCommand;
 import net.crankedpvp.leaderboards.inventory.LeaderboardsInventory;
+import net.crankedpvp.leaderboards.listeners.PlayerDeathListener;
 import net.crankedpvp.leaderboards.struct.LeaderboardRegister;
 import net.crankedpvp.leaderboards.struct.PlayerStatsManager;
-import net.crankedpvp.leaderboards.tasks.SynchroniseDataTask;
+import net.crankedpvp.leaderboards.tasks.UpdateLeaderboardInventoryTask;
+import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class LeaderboardsPlugin extends JavaPlugin {
@@ -34,12 +36,19 @@ public class LeaderboardsPlugin extends JavaPlugin {
         this.commandManager.register(new LeaderboardCommand(this));
         this.leaderboardRegister = new LeaderboardRegister();
         this.leaderboardRegister.initialize();
-        this.leaderboardsInventory = new LeaderboardsInventory();
 
         this.playerStatsManager = new PlayerStatsManager(this);
         this.playerStatsManager.loadAll();
+        this.leaderboardsInventory = new LeaderboardsInventory();
 
-        new SynchroniseDataTask().runTaskTimer(this, 0L, 300 * 20L);
+        this.registerListeners();
+
+        new UpdateLeaderboardInventoryTask().runTaskTimer(this, 0L, 300 * 20L);
+    }
+
+    private void registerListeners() {
+        PluginManager pluginManager = this.getServer().getPluginManager();
+        pluginManager.registerEvents(new PlayerDeathListener(this), this);
     }
 
     @Override

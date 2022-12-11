@@ -10,8 +10,14 @@ import java.util.UUID;
 public class PlayerStats implements NewKeyToSave<UUID> {
 
     private UUID uuid;
-    private final int kills;
-    private final int deaths;
+    private int kills;
+    private int deaths;
+    private int petsUsed;
+    private int starItemsApplied;
+    private int envoysOpened;
+    private int bossKills;
+    private int mobKills;
+    private int expGained;
 
     public double getKDR() {
         if(this.deaths <= 1) return this.kills;
@@ -27,5 +33,38 @@ public class PlayerStats implements NewKeyToSave<UUID> {
     @Override
     public void setKey(UUID uuid) {
         this.uuid = uuid;
+    }
+
+
+    public void incrementKills() {
+        this.kills++;
+    }
+
+    public void incrementDeaths() {
+        this.deaths++;
+    }
+
+    public void incrementPetsUsed() {
+        this.petsUsed++;
+    }
+
+    public void incrementStarItemsApplied() {
+        this.starItemsApplied++;
+    }
+
+    public void incrementEnvoysOpened() {
+        this.envoysOpened++;
+    }
+
+    public void incrementBossKills() {
+        this.bossKills++;
+    }
+
+    public void incrementMobKills() {
+        this.mobKills++;
+    }
+
+    public void incrementEXPGained() {
+        this.expGained++;
     }
 }

@@ -13,8 +13,8 @@ import java.util.UUID;
 public class DatabaseManager {
     private static final String TABLE_NAME = "discord_data";
     private Connection connection;
-    private DiscordSyncPlugin plugin;
-    private Map<UUID, Long> cachedResults = new HashMap<>();
+    private final DiscordSyncPlugin plugin;
+    private final Map<UUID, Long> cachedResults = new HashMap<>();
 
     public Connection getConnection() {
         return this.connection;
@@ -47,7 +47,7 @@ public class DatabaseManager {
                 }
 
             }
-        }).runTaskTimerAsynchronously(this.plugin, (long)(interval * 20L), (long)(interval * 20L));
+        }).runTaskTimerAsynchronously(this.plugin, interval * 20L, interval * 20L);
     }
 
     public boolean isConnected() {
@@ -76,9 +76,7 @@ public class DatabaseManager {
             PreparedStatement remove = this.connection.prepareStatement("DELETE FROM discord_data WHERE UUID=?");
             remove.setString(1, uuid.toString());
             remove.executeUpdate();
-            if (this.cachedResults.containsKey(uuid)) {
-                this.cachedResults.remove(uuid);
-            }
+            this.cachedResults.remove(uuid);
         } catch (SQLException var3) {
             var3.printStackTrace();
         }
@@ -87,7 +85,7 @@ public class DatabaseManager {
 
     public Long get(UUID uuid) throws Exception {
         if (this.cachedResults.containsKey(uuid)) {
-            return (Long)this.cachedResults.get(uuid);
+            return this.cachedResults.get(uuid);
         } else {
             PreparedStatement statement = this.connection.prepareStatement("SELECT * FROM discord_data WHERE uuid=?");
             statement.setString(1, uuid.toString());
@@ -96,9 +94,7 @@ public class DatabaseManager {
                 return null;
             } else {
                 Long discordId = results.getLong("discordId");
-                if (discordId != null) {
-                    this.cachedResults.put(uuid, discordId);
-                }
+                this.cachedResults.put(uuid, discordId);
 
                 return discordId;
             }
@@ -130,7 +126,7 @@ public class DatabaseManager {
         }
     }
 
-    public Map<UUID, Long> fetchMap() {
+    public Map fetchMap() {
         try {
             PreparedStatement statement = this.connection.prepareStatement("SELECT * FROM discord_data");
             ResultSet results = statement.executeQuery();
@@ -167,7 +163,7 @@ public class DatabaseManager {
             } else {
                 Class.forName("com.mysql.jdbc.Driver");
                 //this.connection = DriverManager.getConnection("jdbc:mysql://u4_1KRTto7gWF:96+HGu!c8h5Tt0PZ^5Nc=l3+@127.0.0.1:3306/s4_DiscordSync");
-                this.connection = DriverManager.getConnection("jdbc:mysql://172.18.0.1:3306/s4_discordsync", DiscordSettings.database_username, DiscordSettings.database_password);
+                this.connection = DriverManager.getConnection("jdbc:mysql://172.18.0.1:3306/s4_discordsync", DiscordSettings.DATABASE_USERNAME, DiscordSettings.DATABASE_PASSWORD);
                 System.out.println("DB connected!");
             }
         }

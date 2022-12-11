@@ -34,21 +34,21 @@ public class DiscordListener implements EventListener {
                 } else if (!this.plugin.getSyncManager().isActiveCode(codeEntered)) {
                     event.getChannel().sendMessage("You have entered an invalid code!").queue();
                 } else {
-                    UUID playerId = (UUID)this.plugin.getSyncManager().getActiveSyncMap().get(codeEntered);
+                    UUID playerId = this.plugin.getSyncManager().getActiveSyncMap().get(codeEntered);
                     Player player = Bukkit.getPlayer(playerId);
                     if (player == null) {
                         event.getChannel().sendMessage("That player isn't online anymore!").queue();
                     } else {
                         event.getChannel().sendMessage("Congrats! You have successfully linked your account to " + player.getName() + " on CrankedPvP! It can take up to 5 minutes to apply ingame.").queue();
-                        Objects.requireNonNull(Objects.requireNonNull(this.plugin.getJda().getGuildById(DiscordSettings.serverID)).getMember(user)).modifyNickname(player.getName()).queue();
-                        this.plugin.getJda().getGuildById(DiscordSettings.serverID).addRoleToMember(user.getId(), Objects.requireNonNull(this.plugin.getJda().getGuildById(DiscordSettings.serverID).getRoleById(DiscordSettings.syncedRole))).queue();
+                        Objects.requireNonNull(Objects.requireNonNull(this.plugin.getJda().getGuildById(DiscordSettings.SERVER_ID)).getMember(user)).modifyNickname(player.getName()).queue();
+                        this.plugin.getJda().getGuildById(DiscordSettings.SERVER_ID).addRoleToMember(user.getId(), Objects.requireNonNull(this.plugin.getJda().getGuildById(DiscordSettings.SERVER_ID).getRoleById(DiscordSettings.SYNCED_ROLE))).queue();
 
                         this.plugin.getSyncManager().getActiveSyncMap().remove(codeEntered, playerId);
                         player.sendMessage(CC.translate("&a&l(!)&a You have successfully linked your account to &f&n" + user.getAsTag() + "&a."));
                         player.playSound(player.getLocation(),Sound.ORB_PICKUP, 10, 10);
-                        Bukkit.getScheduler().runTaskAsynchronously(this.plugin, (Runnable)(() -> {
+                        Bukkit.getScheduler().runTaskAsynchronously(this.plugin, () -> {
                             this.plugin.getDatabaseManager().insert(playerId, user.getIdLong());
-                        }));
+                        });
                         this.plugin.getChatListener().updateNitroBoosters();
                     }
                 }
