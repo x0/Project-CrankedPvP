@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.UUID;
 
 @Getter
-public class Leaderboard implements Listener {
+public class Leaderboard {
 
     private final String name;
     private final String primaryColor;
