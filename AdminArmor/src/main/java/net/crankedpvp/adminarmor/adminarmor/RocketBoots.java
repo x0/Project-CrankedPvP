@@ -46,7 +46,7 @@ public class RocketBoots extends AdminArmor implements CustomEnchantments, Vanil
             put(enchantRegister.getEnchantmentFromID("valor"), 5);
             put(enchantRegister.getEnchantmentFromID("metaphysical"), 4);
             put(enchantRegister.getEnchantmentFromID("etherealdodge"), 1);
-            put(enchantRegister.getEnchantmentFromID("soulhardened"), 1);
+            put(enchantRegister.getEnchantmentFromID("hardened"), 3);
         }};
     }
 

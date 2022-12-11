@@ -22,5 +22,8 @@ public class RoomOptions {
     @Builder.Default
     private final boolean inventoryInteract = false;
     @Builder.Default
+    private final boolean pvp = false;
+    @Builder.Default
     private final String[] excludedBlockedCommands = {""};
+
 }

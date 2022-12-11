@@ -64,6 +64,23 @@ public class HelpInventory {
         }));
     }
 
+    private void setupUnderworldHelpItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.EYE_OF_ENDER, "&c&lUnderworld Help",
+                "&7This menu will show you the underworld",
+                "&7related features on this server",
+                "",
+                "&7The underworld is a ",
+                "",
+                "&a&l(!) &f&nClick&r &fto view factions help"
+        );
+        this.helpMenuInventory.setItem(1, new GuiItem(itemBuilder.colorize().build(), event -> {
+            this.player.closeInventory();
+            FactionsHelpInventory factionsHelpInventory = new FactionsHelpInventory(this.player);
+            factionsHelpInventory.getFactionsHelpInventory().open(this.player);
+            this.player.playSound(this.player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
+        }));
+    }
+
     private void setupInformationItem() {
         ItemBuilder itemBuilder = new ItemBuilder(Material.BOOK, "&b&lHelp Menu",
                 "&7This inventory will guide you through",

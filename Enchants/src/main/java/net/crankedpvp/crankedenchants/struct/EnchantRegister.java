@@ -61,7 +61,7 @@ public class EnchantRegister {
 
         //register heroic enchantments
         registerAll(new AtomicDetonate(), new GodlyOverload(), new DivineEnlighted(), new EtherealDodge(), new PlanetaryDeathbringer(), new SoulHardened(),
-                new DeepBleed());
+                new DeepBleed(), new PolymorphicMetaphysical());
         this.register(new Platemail());
     }
 

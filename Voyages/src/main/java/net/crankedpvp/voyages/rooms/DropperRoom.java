@@ -19,10 +19,10 @@ public class DropperRoom extends VoyageRoom<DropperPlayer> {
     @ConfigValue
     private List<Location> spawnPoints = Collections.singletonList(new Location(Bukkit.getWorld("world_voyage"), 16, 5, -36));
 
-    private Location spawnPointLocation;
+    private Location spawnPointLocation = this.spawnPoints.get(new Random().nextInt(spawnPoints.size()));
 
     public DropperRoom() {
-        super("Dropper", RoomOptions.builder().build(), "Reach the bottom of the dropper");
+        super("Dropper", RoomOptions.builder().fallDamage(true).build(), "Reach the bottom of the dropper");
     }
 
     @Override
@@ -51,6 +51,8 @@ public class DropperRoom extends VoyageRoom<DropperPlayer> {
             event.getEntity().teleport(this.spawnPointLocation);
             return;
         }
+
+
         this.stopVoyageRoom();
     }
 

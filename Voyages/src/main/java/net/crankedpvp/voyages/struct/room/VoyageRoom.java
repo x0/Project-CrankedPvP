@@ -17,6 +17,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
@@ -208,6 +209,13 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
     public void onInventoryInteract(InventoryClickEvent event) {
         if (!this.isValidParticipant(event.getWhoClicked())) return;
         if (this.roomOptions.isInventoryInteract()) return;
+        event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onDamage(EntityDamageByEntityEvent event) {
+        if (!this.isValidParticipant(event.getEntity())) return;
+        if (this.roomOptions.isPvp()) return;
         event.setCancelled(true);
     }
 

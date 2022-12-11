@@ -12,7 +12,7 @@ import org.bukkit.event.EventHandler;
 public class Metaphysical extends Enchantment {
 
     @ConfigValue
-    private double procChance = 0.23;
+    public double procChance = 0.23;
     @ConfigValue
     private String message = "&8&l** METAPHYSICAL (&8{blocked-enchantment} blocked&l) **";
 

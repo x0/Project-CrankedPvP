@@ -48,7 +48,7 @@ public class StarItemManager {
     public void addToCache(Player player, StarItem starItem) {
         if(this.cachedPlayers.containsKey(player)) {
             if(this.cachedPlayers.get(player).size() <= 0) {
-                this.cachedPlayers.put(player, Arrays.asList(starItem));
+                this.cachedPlayers.put(player, new ArrayList<>(Arrays.asList(starItem)));
                 return;
             }
             List<StarItem> starItems = this.cachedPlayers.get(player);
@@ -56,7 +56,7 @@ public class StarItemManager {
             this.cachedPlayers.put(player, starItems);
             return;
         }
-        this.cachedPlayers.put(player, Arrays.asList(starItem));
+        this.cachedPlayers.put(player, new ArrayList<>(Arrays.asList(starItem)));
     }
 
     public void removeFromCache(Player player, StarItem starItem) {

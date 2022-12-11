@@ -24,12 +24,18 @@ public class FactionsHelpInventory {
         this.setupInformationItem();
         this.setupGoBackButton();
         this.setupKitsButton();
+        this.setupGKitsButton();
     }
 
     private void setupKitsButton() {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.DIAMOND_CHESTPLATE, "&b&lKits",
+        ItemBuilder itemBuilder = new ItemBuilder(Material.IRON_CHESTPLATE, "&b&lKits",
                 "&7Kits are small &fsets of items &7that you",
                 "&7can claim through a &erank &7or permission",
+                "",
+                "&7When you first join the server, you will be",
+                "&7able to access and claim the default kit. This",
+                "&7is not a powerful kit however it will give you",
+                "&7basic items which allow you to progress quickly",
                 "",
                 "&7The most common kits are &e'Rank Kits'.",
                 "&7These kits give you very simple starting",
@@ -40,6 +46,21 @@ public class FactionsHelpInventory {
         this.factionsHelpInventory.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
             this.player.closeInventory();
             this.player.performCommand("kit");
+        }));
+    }
+
+    private void setupGKitsButton() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.DIAMOND_CHESTPLATE, "&c&lGodly Kits",
+                "&7Godly Kits, or more commonly known as 'gkits',",
+                "&7are better sets of items which increase efficiency",
+                "",
+                "&7An example of a godly kit is an enchanted set of armor,",
+                "&7exceptionally fast tools and alchemist styled items",
+                "",
+                "&a&l(!) &f&nClick&r &fto view ALL gkits");
+        this.factionsHelpInventory.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
+            this.player.closeInventory();
+            this.player.performCommand("gkit");
         }));
     }
 

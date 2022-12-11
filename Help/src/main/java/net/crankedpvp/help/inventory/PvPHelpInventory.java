@@ -38,6 +38,7 @@ public class PvPHelpInventory {
         this.setupPetsItem();
         this.setupStarItemsItem();
         this.setupAdminWeaponsItem();
+        this.setupAdminArmorItem();
         this.setupGoBackButton();
     }
 

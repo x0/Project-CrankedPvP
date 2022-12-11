@@ -12,18 +12,18 @@ import org.bukkit.potion.PotionEffectType;
 public class AntiGravity extends ArmorEquipEventEnchant {
 
     public AntiGravity() {
-        super("Anti Gravity", EnchantTier.ELITE, false,3, GearType.BOOTS, "Added extreme jump boost when equipped.");
+        super("Anti Gravity", EnchantTier.ELITE, false, 1, GearType.BOOTS, "Added extreme jump boost when equipped.");
     }
 
     @Override
     public void runArmorEquipEvent(Player player, int level) {
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.JUMP, level+1, "AntiGravityEnchant");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.JUMP, level+2, "AntiGravityEnchant");
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Jump Boost")
-                        .replace("{effect-level}", RomanNumeral.convertToRoman(level))
+                        .replace("{effect-level}", RomanNumeral.convertToRoman(level+2))
                         .replace("{enchant}", this.getName())
-                        .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
+                        .replace("{enchant-level}", RomanNumeral.convertToRoman(level+2))
         );
     }
 
@@ -34,7 +34,7 @@ public class AntiGravity extends ArmorEquipEventEnchant {
                 str -> str
                         .replace("{effect}", "Jump Boost")
                         .replace("{enchant}", this.getName())
-                        .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
+                        .replace("{enchant-level}", RomanNumeral.convertToRoman(level+2))
         );
     }
 }

@@ -28,7 +28,8 @@ public class AdminWeaponRegister {
         this.registerAll(
                 new Trixary(), new Hellforge(), new Hofund(),
                 new Retribution(), new Shigenjo(), new Purifier(),
-                new Deathraze(), new NanoblackReaper(), new ElementalExcalibur()
+                new Deathraze(), new NanoblackReaper(), new ElementalExcalibur(),
+                new YinYangSword(), new YinYangAxe()
         );
     }
 

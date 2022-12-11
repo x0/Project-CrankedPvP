@@ -27,7 +27,8 @@ public class AdminArmorRegister {
     public void initialize() {
         this.registerAll(
                 new TasteTheRainbow(), new CloakOfInvisibility(),
-                new ReaperWings(), new CargoPants(), new RocketBoots()
+                new ReaperWings(), new CargoPants(), new RocketBoots(),
+                new AgniMani(), new Jester(), new MrCrux()
         );
     }
 

@@ -13,7 +13,7 @@ import org.bukkit.potion.PotionEffectType;
 public class Springs extends ArmorEquipEventEnchant {
 
     public Springs() {
-        super("Springs", EnchantTier.ELITE, false, 3, GearType.BOOTS, "Added extreme jump boost when equipped.");
+        super("Springs", EnchantTier.ELITE, false, 2, GearType.BOOTS, "Added extreme jump boost when equipped.");
     }
 
     @Override
