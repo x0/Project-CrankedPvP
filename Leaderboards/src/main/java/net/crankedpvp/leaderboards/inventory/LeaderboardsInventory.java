@@ -4,14 +4,14 @@ import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import net.crankedpvp.crankedutils.utils.SortUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.leaderboards.LeaderboardsPlugin;
 import net.crankedpvp.leaderboards.struct.Leaderboard;
 import net.crankedpvp.leaderboards.struct.LeaderboardRegister;
+import net.crankedpvp.leaderboards.struct.PlayerStats;
 import org.bukkit.Bukkit;
 
 import java.text.DecimalFormat;
-import java.util.Collection;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 public class LeaderboardsInventory {
 
@@ -38,7 +38,7 @@ public class LeaderboardsInventory {
     private void addLeaderboardItemToInventory(Leaderboard leaderboard) {
         ItemBuilder itemBuilder = new ItemBuilder(leaderboard.getMaterial(), leaderboard.getSecondaryColor() + leaderboard.getName() + " Leaderboard");
         itemBuilder.addLoreLine("&7━━━━━━━━━━━━━━━━━━━━");
-        Map<UUID, Double> map = SortUtils.sort(leaderboard.getLeaderboardRankings());
+        Map<UUID, Double> map = SortUtils.sort(getUpdatedLeaderboardRankings(leaderboard));
         int index = 1;
         for(Map.Entry<UUID, Double> playerDoubleEntry : map.entrySet()) {
             String value = playerDoubleEntry.getValue() % 1 == 0 ? format.format(playerDoubleEntry.getValue().intValue()) : decimalFormat.format(playerDoubleEntry.getValue());
@@ -49,6 +49,17 @@ public class LeaderboardsInventory {
         itemBuilder.addLoreLine("&7━━━━━━━━━━━━━━━━━━━━");
 
         this.leaderboardInventory.addItem(new GuiItem(itemBuilder.colorize().build()));
+    }
+
+    private Map<UUID, Double> getUpdatedLeaderboardRankings(Leaderboard leaderboard) {
+        Map<UUID, Double> map = new HashMap<>();
+        for(PlayerStats playerStats : LeaderboardsPlugin.getInstance().getPlayerStatsManager().getCacheValues()) {
+            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("kills")) map.put(playerStats.getUuid(), (double) playerStats.getKills());
+            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("deaths")) map.put(playerStats.getUuid(), (double) playerStats.getDeaths());
+            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("kdr")) map.put(playerStats.getUuid(), playerStats.getKDR());
+            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("petsused")) map.put(playerStats.getUuid(), (double) playerStats.getPetsUsed());
+        }
+        return map;
     }
 
 }

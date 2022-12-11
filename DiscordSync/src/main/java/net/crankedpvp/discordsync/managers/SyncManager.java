@@ -21,7 +21,7 @@ public class SyncManager {
 
     public SyncManager(DiscordSyncPlugin plugin) {
         this.plugin = plugin;
-        this.crankedDiscord = plugin.getJda().getGuildById(DiscordSettings.serverID);
+        this.crankedDiscord = plugin.getJda().getGuildById(DiscordSettings.SERVER_ID);
     }
 
     public int getRandomCode() {
