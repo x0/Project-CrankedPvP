@@ -1,6 +1,6 @@
 package net.crankedpvp.crankedenchants.listeners;
 
-import com.massivecraft.factions.util.CC;
+import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.events.BookApplyEvent;
@@ -11,13 +11,11 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.HeroicEnch
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.items.BookBuilder;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
-import net.crankedpvp.crankedutils.utils.InventoryUtils;
-import net.crankedpvp.crankedutils.utils.PVPUtils;
-import net.crankedpvp.crankedutils.utils.RomanNumeral;
-import net.crankedpvp.crankedutils.utils.StringUtils;
+import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
+import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -102,6 +100,13 @@ public class BookListeners implements Listener {
 
         if (!CrankedEnchantsAPI.isEnchantBook(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem())) return;
 
+        if (event.getCurrentItem().getType() == Material.DIAMOND_HOE) {
+            NBTItem nbtItem = new NBTItem(event.getCurrentItem());
+            if (!nbtItem.hasKey("weaponType") || !nbtItem.getString("weaponType").equals("diamondHook")) {
+                return;
+            }
+        }
+
         EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(event.getCurrentItem());
         BookBuilder bookBuilder = new BookBuilder(event.getCursor());
         Enchantment enchantment = bookBuilder.getBookEnchantment();
@@ -184,19 +189,18 @@ public class BookListeners implements Listener {
     private EnchantResult applyEnchantment(EnchantedItemBuilder enchantedItemBuilder, BookBuilder bookBuilder) {
         Enchantment enchantment = bookBuilder.getBookEnchantment();
 
-        if (enchantedItemBuilder.hasEnchantment(enchantment)) {
-            if (enchantedItemBuilder.getEnchantmentLevel(enchantment) < bookBuilder.getBookLevel()) {
-                return EnchantResult.CONTAINS_LOWER_LEVEL;
-            }
-            return EnchantResult.CONTAINS_HIGHER_LEVEL;
-        }
-
-
         if (enchantedItemBuilder.build().getAmount() > 1 || bookBuilder.build().getAmount() > 1)
             return EnchantResult.INVALID_COUNT;
 
         if (!enchantment.getType().getItems().contains(enchantedItemBuilder.build().getType())) {
             return EnchantResult.INVALID_TYPE;
+        }
+
+        if (enchantedItemBuilder.hasEnchantment(enchantment)) {
+            if (enchantedItemBuilder.getEnchantmentLevel(enchantment) < bookBuilder.getBookLevel()) {
+                return EnchantResult.CONTAINS_LOWER_LEVEL;
+            }
+            return EnchantResult.CONTAINS_HIGHER_LEVEL;
         }
 
         if (enchantedItemBuilder.getAmountOfEnchantments() + 1 > enchantedItemBuilder.getSlots()) {
