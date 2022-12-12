@@ -84,6 +84,8 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
         if (this.voyageRoomTimeLeftTask != null)
             this.voyageRoomTimeLeftTask.cancel();
 
+        this.voyage.incrementAmountOfRoomsCompleted();
+
         for (Player playerParticipant : this.getPlayerParticipants()) {
             this.voyage.warpPlayerToWaitingRoom(playerParticipant);
             SelectLootUI selectLootUI = new SelectLootUI(this.voyage);
@@ -94,7 +96,6 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
         this.clearParticipants();
 
         this.voyage.startVoyageRoom();
-        this.voyage.incrementAmountOfRoomsCompleted();
 
         this.voyage = null;
     }

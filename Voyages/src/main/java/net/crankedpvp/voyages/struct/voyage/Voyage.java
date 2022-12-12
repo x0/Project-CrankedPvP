@@ -97,6 +97,9 @@ public class Voyage {
         }
 
         List<VoyageRoom<?>> rooms = new ArrayList<>(this.availableRoms);
+
+        System.out.println(rooms);
+
         rooms = rooms.stream()
                 .filter(VoyageRoom::isAvailable)
                 .collect(Collectors.toList());
