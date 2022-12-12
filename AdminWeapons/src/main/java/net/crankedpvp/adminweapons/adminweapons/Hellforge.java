@@ -39,7 +39,6 @@ public class Hellforge extends AdminWeapon implements IVanillaEnchantments, ICus
                 "&4Abilities:",
                 " &f• +10% Outgoing damage while submerged in lava",
                 " &f• +15% Chance to negate enemy holy white scrolls",
-                " &f• Hellforge Erupt Ability",
                 "",
                 "&4The power of this axe deteriorates all",
                 "&4of those around it. It's power is immense.",

@@ -1,12 +1,11 @@
 package net.crankedpvp.leaderboards.struct;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
 
 import java.util.UUID;
 
-@Getter @AllArgsConstructor
+@Getter
 public class PlayerStats implements NewKeyToSave<UUID> {
 
     private UUID uuid;
@@ -19,22 +18,23 @@ public class PlayerStats implements NewKeyToSave<UUID> {
     private int mobKills;
     private int expGained;
 
+    public PlayerStats(UUID uuid) {
+        this.uuid = uuid;
+        this.kills = 0;
+        this.deaths = 0;
+        this.petsUsed = 0;
+        this.starItemsApplied = 0;
+        this.envoysOpened = 0;
+        this.bossKills = 0;
+        this.mobKills = 0;
+        this.expGained = 0;
+    }
+
     public double getKDR() {
         if(this.deaths <= 1) return this.kills;
         if(this.kills == 0) return 0.0D;
         return (double) this.kills / this.deaths;
     }
-
-    @Override
-    public UUID getKey() {
-        return uuid;
-    }
-
-    @Override
-    public void setKey(UUID uuid) {
-        this.uuid = uuid;
-    }
-
 
     public void incrementKills() {
         this.kills++;
@@ -66,5 +66,16 @@ public class PlayerStats implements NewKeyToSave<UUID> {
 
     public void incrementEXPGained() {
         this.expGained++;
+    }
+
+
+    @Override
+    public UUID getKey() {
+        return uuid;
+    }
+
+    @Override
+    public void setKey(UUID uuid) {
+        this.uuid = uuid;
     }
 }

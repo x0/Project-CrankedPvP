@@ -35,7 +35,7 @@ public class Shigenjo extends AdminWeapon implements ICustomEnchantments, IVanil
                 "",
                 "&bAbilities:",
                 " &f• +15% Outgoing damage while behind your enemy",
-                " &f• Ninja Ability",
+                " &f• +15% Chance to negate enemy holy white scrolls",
                 "",
                 "&bA hasty spy once wielded this weapon..",
                 "&bHe diligently conquered no mans land",

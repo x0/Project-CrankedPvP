@@ -74,6 +74,6 @@ public class MrCrux extends AdminArmor implements CustomEnchantments, VanillaEnc
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminArmorAPI.getArmorSetFromID("juggernaut");
+        return AdminArmorAPI.getArmorSetFromID("assassin");
     }
 }

@@ -8,11 +8,9 @@ import net.crankedpvp.crankedutils.utils.Clickable;
 import net.crankedpvp.crankedutils.utils.GuiUtil;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.duels.DuelsAPI;
 import net.crankedpvp.duels.DuelsPlugin;
-import net.crankedpvp.duels.struct.DuelManager;
-import net.crankedpvp.duels.struct.DuelMatch;
-import net.crankedpvp.duels.struct.DuelSetting;
-import net.crankedpvp.duels.struct.DuelTeam;
+import net.crankedpvp.duels.struct.*;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
@@ -60,7 +58,12 @@ public class DuelSettingsUI {
             forceClose = true;
             event.getWhoClicked().closeInventory();
             SoundUtils.tryPlaySuccessSound(event.getWhoClicked());
-            DuelMatch duelMatch = new DuelMatch(senderTeam, receiverTeam, this.currentSettings, false);
+            DuelArena duelArena = DuelsAPI.findOpenArena();
+            if(duelArena == null) {
+                senderTeam.getDuelTeamLeader().sendMessage(DuelManager.prefix + "&eYou cannot duel as there are no open arenas");
+                return;
+            }
+            DuelMatch duelMatch = new DuelMatch(senderTeam, receiverTeam, this.currentSettings, duelArena, false);
             DuelsPlugin.getInstance().getDuelManager().getDuelMatches().add(duelMatch);
             Clickable clickable = new Clickable(CC.translate("&e&l(!) &eThe player &7" + senderTeam.getDuelTeamLeader().getName() + " &ehas sent your team a duel request"),
                     "&7Click &fhere &7to accept the duel",

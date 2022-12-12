@@ -41,7 +41,6 @@ public class ElementalExcalibur extends AdminWeapon implements ICustomEnchantmen
                 " &f• -1.5% Incoming damage from enemy players",
                 " &f• +1 Divine Immolation range",
                 " &f• +3.5% Outgoing Rage Damage",
-                " &f• Elemental Strike Ability",
                 "",
                 "&cThe legendary sword of &4King Arthur",
                 "&cIt is attributed with magical powers",

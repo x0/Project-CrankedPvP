@@ -15,11 +15,10 @@ import net.crankedpvp.duels.struct.DuelMatch;
 import net.crankedpvp.duels.struct.DuelPlayer;
 import net.crankedpvp.duels.struct.DuelSetting;
 import net.crankedpvp.duels.utils.InventorySettings;
-import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
-import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.*;
@@ -66,15 +65,13 @@ public class DuelAcceptUI {
 
             for(Player teamOnePlayer : duelMatch.getTeamOne().getDuelPlayersAsPlayers()) {
                 resetInventory(teamOnePlayer);
-                //equipPlayer(teamOnePlayer);
-                teamOnePlayer.teleport(new Location(Bukkit.getWorld("world"), 1000, 67, 1000));
+                teamOnePlayer.teleport(duelMatch.getDuelArena().getSpawnPointOne(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
                 InventorySettings.applyInventorySettings(teamOnePlayer, this.currentSettings);
             }
 
             for(Player teamTwoPlayer : duelMatch.getTeamTwo().getDuelPlayersAsPlayers()) {
                 resetInventory(teamTwoPlayer);
-                //equipPlayer(teamTwoPlayer);
-                teamTwoPlayer.teleport(new Location(Bukkit.getWorld("world"), 1020, 67, 1000));
+                teamTwoPlayer.teleport(duelMatch.getDuelArena().getSpawnPointTwo(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
                 InventorySettings.applyInventorySettings(teamTwoPlayer, this.currentSettings);
             }
         }));

@@ -8,7 +8,6 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -24,17 +23,17 @@ public class BossesInventory {
 
     Collection<Boss> bosses = BossPlugin.getInstance().getBossRegister().getRegisteredBosses().values();
 
-    public BossesInventory(Player player) {
+    public BossesInventory() {
         this.bossesInventory = new Gui(6, "Cranked Bosses");
         this.bossesInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.bossesInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
-        this.bossesInventory.updateItem(6, 5, new GuiItem(createExitItem(), event -> player.closeInventory()));
+        this.bossesInventory.updateItem(6, 5, new GuiItem(createExitItem(), event -> event.getWhoClicked().closeInventory()));
         this.bossesInventory.updateItem(1, 5, new GuiItem(createInformationItem()));
 
 
         for(Boss boss : bosses.stream().filter(Boss::showsInGui).collect(Collectors.toList())) {
             this.bossesInventory.addItem(new GuiItem(boss.getSpawnEgg(), event -> {
-                if(player.hasPermission("cranked.admin")) player.getInventory().addItem(boss.getSpawnEgg());
+                if(event.getWhoClicked().hasPermission("cranked.admin")) event.getWhoClicked().getInventory().addItem(boss.getSpawnEgg());
             }));
         }
     }

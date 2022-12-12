@@ -8,9 +8,11 @@ import net.crankedpvp.duels.DuelsAPI;
 import net.crankedpvp.duels.DuelsPlugin;
 import net.crankedpvp.duels.inventory.DuelAcceptUI;
 import net.crankedpvp.duels.inventory.DuelSettingsUI;
+import net.crankedpvp.duels.struct.DuelArena;
 import net.crankedpvp.duels.struct.DuelManager;
 import net.crankedpvp.duels.struct.DuelMatch;
 import net.crankedpvp.duels.struct.DuelTeam;
+import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -32,8 +34,8 @@ public class DuelCommand extends CommandBase {
         Player sender = ((Player) commandSender);
 
         if(toDuel == null) {
-            sender.sendMessage(CC.translate("&4Cranked Duels"));
-            sender.sendMessage(CC.translate("&c/duel <player>"));
+            sender.sendMessage(CC.translate("&cPlayer Duels"));
+            sender.sendMessage(CC.translate("&f/duel <player>"));
             return;
         }
 
@@ -58,6 +60,23 @@ public class DuelCommand extends CommandBase {
 
         DuelSettingsUI duelSettingsUI = new DuelSettingsUI(senderDuelTeam, receiverDuelTeam, DuelsAPI.getDefaultSettings());
         duelSettingsUI.getSettingsUI().open(sender);
+    }
+
+
+    @SubCommand("setspawn")
+    @Permission("cranked.admin")
+    public void setSpawnCommand(final Player player, String duelArenaName, String team) {
+        if(this.plugin.getArenaRegister().containsKey(duelArenaName)) {
+            DuelArena duelArena = this.plugin.getArenaRegister().getFromCache(duelArenaName);
+            if(team.equals("true")) duelArena.setSpawnPointOne(player.getLocation());
+            if(team.equals("false")) duelArena.setSpawnPointTwo(player.getLocation());
+            return;
+        }
+        this.plugin.getArenaRegister().addToCache(new DuelArena(duelArenaName, player.getLocation(), player.getLocation()));
+
+        player.sendMessage("setup");
+        player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+
     }
 
 
@@ -87,6 +106,11 @@ public class DuelCommand extends CommandBase {
         }
 
         DuelMatch duelMatch = this.plugin.getDuelManager().getDuelMatchFromTeam(duelReceiver);
+        if(duelMatch.isActive()) {
+            sender.sendMessage(DuelManager.prefix + "&cThis duel has already begun");
+            sender.playSound(sender.getLocation(), Sound.ANVIL_BREAK, 2.0f, 2.0f);
+            return;
+        }
         //sender.sendMessage("YOUR TEAM (" + duelMatch.getTeamTwo().getAmountOfPlayers() + ") vs " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s Team (" + duelMatch.getTeamOne().getAmountOfPlayers() + ")");
         DuelAcceptUI duelAcceptUI = new DuelAcceptUI(duelMatch);
         duelAcceptUI.getAcceptUI().open(duelReceiver.getDuelTeamLeader());

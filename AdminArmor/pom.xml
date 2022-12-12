@@ -32,6 +32,22 @@
         </dependency>
         <dependency>
             <groupId>net.crankedpvp</groupId>
+            <artifactId>Masks</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Pets</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>AdminWeapons</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>StarItems</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
             <artifactId>HolyWhitescrolls</artifactId>
         </dependency>
     </dependencies>

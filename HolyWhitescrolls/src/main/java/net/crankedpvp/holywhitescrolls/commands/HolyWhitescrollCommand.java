@@ -1,12 +1,8 @@
 package net.crankedpvp.holywhitescrolls.commands;
 
-import de.tr7zw.nbtapi.NBTItem;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
-import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.holywhitescrolls.HolyWhitescrollsPlugin;
-import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -30,21 +26,16 @@ public class HolyWhitescrollCommand extends CommandBase {
     @Permission("cranked.admin")
     public void giveCommand(final CommandSender sender, @Completion("#players") final Player receiver, @Optional Integer amount) {
         if(amount == null) amount = 1;
+        ItemStack itemStack = this.plugin.getCustomItemBuilder().buildHolyWhitescroll(amount);
+        receiver.getInventory().addItem(itemStack);
+    }
 
-        ItemStack itemStack = new ItemBuilder(Material.PAPER, "&6&lHoly White Scroll",
-                "&7A legendary reward that can be",
-                "&7applied to armor & weapons to",
-                "&7give a 100% chance of not losing",
-                "&7the blessed item upon death",
-                "",
-                "&7However, there are items that",
-                "&7can block a holy white scroll from",
-                "&7saving your item upon death").colorize().build();
-        itemStack.setAmount(amount);
-
-        NBTItem nbtItem = new NBTItem(itemStack);
-        nbtItem.setString("crankedCustomItem", "holyWhiteScroll");
-
-        receiver.getInventory().addItem(nbtItem.getItem());
+    @SubCommand("water")
+    @Alias("holywater")
+    @WrongUsage("/holyws water <player> <amount> <max>")
+    public void holyWaterCommand(final CommandSender sender, @Completion("#players") final Player receiver, Integer amount, Integer max) {
+        if(amount == null) amount = 1;
+        ItemStack itemStack = this.plugin.getCustomItemBuilder().buildHolyWater(amount, max);
+        receiver.getInventory().addItem(itemStack);
     }
 }

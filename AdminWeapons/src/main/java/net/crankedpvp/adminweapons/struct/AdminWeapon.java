@@ -8,6 +8,7 @@ import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.holywhitescrolls.HolyWhitescrollAPI;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -16,6 +17,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
@@ -51,10 +53,12 @@ public abstract class AdminWeapon implements Listener {
     public ItemStack buildItem() {
         ItemBuilder itemBuilder = new ItemBuilder(getMaterial(), getDisplayName());
         itemBuilder.addLore(getLore());
+        if(this instanceof IHook) itemBuilder.addLore(Arrays.asList("&7A powerful hoe that has the ability", "&7to harness Axe & Sword enchants.", ""));
         itemBuilder.addEnchantment(Enchantment.DAMAGE_ALL, 5);
         itemBuilder.addEnchantment(Enchantment.DURABILITY, 3);
         NBTItem wrapper = new NBTItem(itemBuilder.colorize().build());
         wrapper.setString("cosmicType", "adminWeapon");
+        if(this instanceof IHook) wrapper.setString("weaponType", "diamondHook");
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
         cosmicData.setString("adminWeaponType", this.getID());
         ItemStack itemStack = wrapper.getItem();
@@ -64,8 +68,18 @@ public abstract class AdminWeapon implements Listener {
             EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
             enchantedItemBuilder.addEnchantments(((ICustomEnchantments) this).getCustomEnchantments());
             enchantedItemBuilder.sortEnchantLore();
-            enchantedItemBuilder.setProtected(true);
             itemStack = enchantedItemBuilder.build();
+        }
+        if(this instanceof ICustomItems) {
+            ICustomItems customItems = (ICustomItems) this;
+            EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
+            if(customItems.equipWhiteScroll()) enchantedItemBuilder.setProtected(true);
+            if(customItems.equipWeaponOrb() > 9) {
+                enchantedItemBuilder.setSlots(customItems.equipWeaponOrb());
+                enchantedItemBuilder.updateSlotsLore(customItems.equipWeaponOrb());
+            }
+            itemStack = enchantedItemBuilder.build();
+            if(customItems.equipHolyWhiteScroll()) itemStack = HolyWhitescrollAPI.addHolyWhitescrollToItem(itemStack);
         }
         return itemStack;
     }

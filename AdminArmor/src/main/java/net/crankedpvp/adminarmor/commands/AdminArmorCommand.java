@@ -21,7 +21,7 @@ public class AdminArmorCommand extends CommandBase {
 
     @Default
     public void defaultCommand(final Player player) {
-        AdminArmorInventory adminItemsInventory = new AdminArmorInventory(player);
+        AdminArmorInventory adminItemsInventory = new AdminArmorInventory();
         adminItemsInventory.getUI().open(player);
     }
 

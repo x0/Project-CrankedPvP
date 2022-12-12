@@ -33,7 +33,7 @@ public class AdminItemsGUI {
                 "&7currently unvaulted on the server");
         this.adminItemGUI.addItem(new GuiItem(itemBuilder.setGlowing().colorize().build(), event -> {
             this.player.closeInventory();
-            AdminArmorInventory adminArmorInventory = new AdminArmorInventory(this.player);
+            AdminArmorInventory adminArmorInventory = new AdminArmorInventory();
             adminArmorInventory.getUI().open(this.player);
         }));
     }
@@ -44,7 +44,7 @@ public class AdminItemsGUI {
                 "&7currently unvaulted on the server");
         this.adminItemGUI.addItem(new GuiItem(itemBuilder.setGlowing().colorize().build(), event -> {
             this.player.closeInventory();
-            AdminWeaponsInventory adminWeaponsInventory = new AdminWeaponsInventory(this.player);
+            AdminWeaponsInventory adminWeaponsInventory = new AdminWeaponsInventory();
             adminWeaponsInventory.getUI().open(this.player);
         }));
     }
@@ -55,7 +55,7 @@ public class AdminItemsGUI {
                 "&7currently unvaulted on the server");
         this.adminItemGUI.addItem(new GuiItem(itemBuilder.setGlowing().colorize().build(), event -> {
             this.player.closeInventory();
-            StarItemsInventory starItemsInventory = new StarItemsInventory(this.player);
+            StarItemsInventory starItemsInventory = new StarItemsInventory();
             starItemsInventory.getUI().open(this.player);
         }));
     }

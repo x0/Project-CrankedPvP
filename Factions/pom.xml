@@ -14,8 +14,8 @@
     </properties>
 
     <modules>
-        <module>modules/Legacy</module>
-        <module>modules/Main</module>
+        <module>modules/FactionsLegacy</module>
+        <module>modules/FactionsMain</module>
     </modules>
 
     <build>

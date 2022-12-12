@@ -39,7 +39,7 @@ public class YinYangAxe extends AdminWeapon implements ICustomEnchantments, IVan
                 "",
                 "&5Abilities:",
                 " &f• +6% Outgoing damage to enemy players",
-                " &f• -12% Incoming damage from players wielding swords",
+                " &f• -9% Incoming damage from players wielding swords",
                 " &f• Yin & Yang Mark Ability",
                 "",
                 "&dTwo halves that together &5complete &dwholeness",
@@ -64,7 +64,7 @@ public class YinYangAxe extends AdminWeapon implements ICustomEnchantments, IVan
 
             ItemStack itemStack = attackingPlayer.getItemInHand();
             if(itemStack == null || itemStack.getType() == Material.AIR) return;
-            if(itemStack.getType().name().endsWith("_SWORD")) super.getDamageHandler().reduceDamage(12, event, "Yin Yang Axe");
+            if(itemStack.getType().name().endsWith("_SWORD")) super.getDamageHandler().reduceDamage(9, event, "Yin Yang Axe");
         }
     }
 

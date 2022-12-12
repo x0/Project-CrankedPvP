@@ -8,7 +8,6 @@ import net.crankedpvp.staritems.StarItemsPlugin;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -24,16 +23,16 @@ public class StarItemsInventory {
 
     Collection<StarItem> starItems = StarItemsPlugin.getInstance().getStarItemManager().getStarItems();
 
-    public StarItemsInventory(Player player) {
+    public StarItemsInventory() {
         this.starItemsInventory = new Gui(6, "Cranked Star Items");
         this.starItemsInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.starItemsInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
-        this.starItemsInventory.updateItem(6, 5, new GuiItem(createExitItem(), event -> player.closeInventory()));
+        this.starItemsInventory.updateItem(6, 5, new GuiItem(createExitItem(), event -> event.getWhoClicked().closeInventory()));
         this.starItemsInventory.updateItem(1, 5, new GuiItem(createInformationItem()));
 
         for(StarItem starItem : starItems) {
             this.starItemsInventory.addItem(new GuiItem(starItem.buildItem(), event -> {
-                if(player.hasPermission("cranked.admin")) player.getInventory().addItem(starItem.buildItem());
+                if(event.getWhoClicked().hasPermission("cranked.admin")) event.getWhoClicked().getInventory().addItem(starItem.buildItem());
             }));
         }
     }

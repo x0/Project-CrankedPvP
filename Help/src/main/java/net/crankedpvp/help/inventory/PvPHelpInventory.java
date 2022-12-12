@@ -12,6 +12,7 @@ import net.crankedpvp.crankedmasks.inventory.MasksInventory;
 import net.crankedpvp.crankedpets.inventory.PetsInventory;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import net.crankedpvp.help.HelpPlugin;
 import net.crankedpvp.staritems.inventory.StarItemsInventory;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
@@ -22,10 +23,8 @@ public class PvPHelpInventory {
 
     @Getter
     private final Gui pvpHelpMenu;
-    private final Player player;
 
-    public PvPHelpInventory(Player player) {
-        this.player = player;
+    public PvPHelpInventory() {
         this.pvpHelpMenu = new Gui(6, "PvP Help Menu");
         this.pvpHelpMenu.setDefaultClickAction(event -> event.setCancelled(true));
         this.pvpHelpMenu.getFiller().fillBorder(new GuiItem(setupFillerItem()));
@@ -46,14 +45,16 @@ public class PvPHelpInventory {
         ItemBuilder itemBuilder = new ItemBuilder(Material.REDSTONE, "&cGo Back", "&7Click here to return to",
                 "&7the previous inventory");
         this.pvpHelpMenu.setItem(6, 1, new GuiItem(itemBuilder.colorize().build(), event -> {
-            this.player.closeInventory();
-            HelpInventory helpInventory = new HelpInventory(this.player);
-            helpInventory.getHelpMenuInventory().open(this.player);
+            event.getWhoClicked().closeInventory();
+            HelpInventory helpInventory = HelpPlugin.getInstance().getInventoryManager().getHelpInventory();
+            helpInventory.getHelpMenuInventory().open(event.getWhoClicked());
         }));
     }
 
     private void setupPetsItem() {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.BOOK, "&b&lPets",
+        ItemBuilder itemBuilder = new ItemBuilder(SkullUtils.getSkull("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2U4OTI4NjY5MjZiNGQzYjk4NmRhNzk3YTUxYWUxOGU3NjJlNmQ4YTZjNzg5N2Q4YmQ5MDc3MzY1Y2I4ZTBmYSJ9fX0="));
+        itemBuilder.setName("&b&lPets");
+        itemBuilder.setLore(
                 "&7Pets are &fphysical &7items which",
                 "&7players can use to gain a buff",
                 "",
@@ -66,9 +67,9 @@ public class PvPHelpInventory {
                 "",
                 "&a&l(!) &f&nClick&r &fto view ALL pets");
         this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
-            this.player.closeInventory();
-            PetsInventory petsInventory = new PetsInventory(this.player);
-            petsInventory.getUI().open(this.player);
+            event.getWhoClicked().closeInventory();
+            PetsInventory petsInventory = HelpPlugin.getInstance().getInventoryManager().getPetsInventory();
+            petsInventory.getUI().open(event.getWhoClicked());
         }));
     }
 
@@ -91,9 +92,9 @@ public class PvPHelpInventory {
                 "",
                 "&a&l(!) &f&nClick&r &fto view ALL enchantments");
         this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
-            this.player.closeInventory();
-            MainEnchantsUI enchantsUI = new MainEnchantsUI();
-            enchantsUI.getEnchantsGUI().open(this.player);
+            event.getWhoClicked().closeInventory();
+            MainEnchantsUI enchantsUI = HelpPlugin.getInstance().getInventoryManager().getEnchantsInventory();
+            enchantsUI.getEnchantsGUI().open(event.getWhoClicked());
         }));
     }
 
@@ -109,9 +110,9 @@ public class PvPHelpInventory {
                 "",
                 "&a&l(!) &f&nClick&r &fto view ALL sets");
         this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
-            this.player.closeInventory();
-            ArmorSetsInventory armorSetsInventory = new ArmorSetsInventory(this.player);
-            armorSetsInventory.getUI().open(this.player);
+            event.getWhoClicked().closeInventory();
+            ArmorSetsInventory armorSetsInventory = new ArmorSetsInventory(((Player) event.getWhoClicked()));
+            armorSetsInventory.getUI().open(event.getWhoClicked());
         }));
     }
 
@@ -129,9 +130,9 @@ public class PvPHelpInventory {
                 "",
                 "&a&l(!) &f&nClick&r &fto view ALL masks");
         this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
-            this.player.closeInventory();
-            MasksInventory masksInventory = new MasksInventory(this.player);
-            masksInventory.getUI().open(this.player);
+            event.getWhoClicked().closeInventory();
+            MasksInventory masksInventory = HelpPlugin.getInstance().getInventoryManager().getMasksInventory();
+            masksInventory.getUI().open(event.getWhoClicked());
         }));
     }
 
@@ -149,9 +150,9 @@ public class PvPHelpInventory {
                 "",
                 "&a&l(!) &f&nClick&r &fto view ALL star items");
         this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
-            this.player.closeInventory();
-            StarItemsInventory starItemsInventory = new StarItemsInventory(this.player);
-            starItemsInventory.getUI().open(this.player);
+            event.getWhoClicked().closeInventory();
+            StarItemsInventory starItemsInventory = HelpPlugin.getInstance().getInventoryManager().getStarItemsInventory();
+            starItemsInventory.getUI().open(event.getWhoClicked());
         }));
     }
 
@@ -167,9 +168,9 @@ public class PvPHelpInventory {
                 "",
                 "&a&l(!) &f&nClick&r &fto view ALL admin weapons");
         this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
-            this.player.closeInventory();
-            AdminWeaponsInventory adminWeaponsInventory = new AdminWeaponsInventory(this.player);
-            adminWeaponsInventory.getUI().open(this.player);
+            event.getWhoClicked().closeInventory();
+            AdminWeaponsInventory adminWeaponsInventory = HelpPlugin.getInstance().getInventoryManager().getAdminWeaponsInventory();
+            adminWeaponsInventory.getUI().open(event.getWhoClicked());
         }));
     }
 
@@ -185,10 +186,10 @@ public class PvPHelpInventory {
                 "&7be used with the specified armor set type.",
                 "",
                 "&a&l(!) &f&nClick&r &fto view ALL admin armor");
-        this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
-            this.player.closeInventory();
-            AdminArmorInventory adminArmorInventory = new AdminArmorInventory(this.player);
-            adminArmorInventory.getUI().open(this.player);
+        this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.setGlowing().colorize().build(), event -> {
+            event.getWhoClicked().closeInventory();
+            AdminArmorInventory adminArmorInventory = HelpPlugin.getInstance().getInventoryManager().getAdminArmorInventory();
+            adminArmorInventory.getUI().open(event.getWhoClicked());
         }));
     }
 
@@ -206,9 +207,9 @@ public class PvPHelpInventory {
                 "",
                 "&a&l(!) &f&nClick&r &fto view ALL bosses");
         this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
-            this.player.closeInventory();
-            BossesInventory bossesInventory = new BossesInventory(this.player);
-            bossesInventory.getUI().open(this.player);
+            event.getWhoClicked().closeInventory();
+            BossesInventory bossesInventory = HelpPlugin.getInstance().getInventoryManager().getBossesInventory();
+            bossesInventory.getUI().open(event.getWhoClicked());
         }));
     }
 

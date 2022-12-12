@@ -21,6 +21,7 @@
         <module>Lootboxes</module>
         <module>Keys</module>
         <module>Revive</module>
+        <module>Factions</module>
         <module>Collect</module>
         <module>Trade</module>
         <module>CombatLog</module>

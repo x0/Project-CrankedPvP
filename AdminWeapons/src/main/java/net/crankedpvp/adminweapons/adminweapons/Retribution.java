@@ -39,7 +39,6 @@ public class Retribution extends AdminWeapon implements ICustomEnchantments, IVa
                 "&cAbilities:",
                 " &f• +5% Outgoing damage to enemy players",
                 " &f• +10% Chance to negate enemy holy white scrolls",
-                " &f• Tribute Ability",
                 "",
                 "&cThe punishment you receive from this",
                 "&csword is significant. It's vengeance",

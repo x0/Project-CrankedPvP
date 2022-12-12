@@ -4,26 +4,41 @@ import dev.triumphteam.gui.components.GuiType;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.help.HelpPlugin;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.entity.Player;
 
 public class HelpInventory {
-
-    private Player player;
 
     @Getter
     private final Gui helpMenuInventory;
 
-    public HelpInventory(Player player) {
-        this.player = player;
+    public HelpInventory() {
         this.helpMenuInventory = new Gui(GuiType.HOPPER, "CrankedPvP Help Menu");
         this.helpMenuInventory.setDefaultClickAction(event -> event.setCancelled(true));
         setupInformationItem();
         setupPvPHelpItem();
         setupFactionsHelpItem();
+        setupUnderworldHelpItem();
+        setupStartingHelpItem();
 
+    }
+
+    private void setupStartingHelpItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.PAPER, "&a&lGetting Started",
+                "&7This menu will show you the basics",
+                "&7of the features on the server",
+                "",
+                "&a&l(!) &f&nClick&r &fto get started"
+        );
+        this.helpMenuInventory.setItem(1, new GuiItem(itemBuilder.colorize().build(), event -> {
+            event.getWhoClicked().closeInventory();
+            StartHelpInventory startHelpInventory = HelpPlugin.getInstance().getInventoryManager().getStartHelpInventory();
+            startHelpInventory.getStartingHelpInventory().open(event.getWhoClicked());
+            SoundUtils.playSoundIfPlayer(event.getWhoClicked(), Sound.CHEST_OPEN);
+        }));
     }
 
     private void setupPvPHelpItem() {
@@ -37,11 +52,11 @@ public class HelpInventory {
                 "",
                 "&a&l(!) &f&nClick&r &fto view pvp help"
         );
-        this.helpMenuInventory.setItem(2, new GuiItem(itemBuilder.colorize().build(), event -> {
-            this.player.closeInventory();
-            PvPHelpInventory pvPHelpInventory = new PvPHelpInventory(this.player);
-            pvPHelpInventory.getPvpHelpMenu().open(this.player);
-            this.player.playSound(this.player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
+        this.helpMenuInventory.setItem(3, new GuiItem(itemBuilder.colorize().build(), event -> {
+            event.getWhoClicked().closeInventory();
+            PvPHelpInventory pvPHelpInventory = HelpPlugin.getInstance().getInventoryManager().getPvPHelpInventory();
+            pvPHelpInventory.getPvpHelpMenu().open(event.getWhoClicked());
+            SoundUtils.playSoundIfPlayer(event.getWhoClicked(), Sound.CHEST_OPEN);
         }));
     }
 
@@ -56,11 +71,11 @@ public class HelpInventory {
                 "",
                 "&a&l(!) &f&nClick&r &fto view factions help"
         );
-        this.helpMenuInventory.setItem(1, new GuiItem(itemBuilder.colorize().build(), event -> {
-            this.player.closeInventory();
-            FactionsHelpInventory factionsHelpInventory = new FactionsHelpInventory(this.player);
-            factionsHelpInventory.getFactionsHelpInventory().open(this.player);
-            this.player.playSound(this.player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
+        this.helpMenuInventory.setItem(2, new GuiItem(itemBuilder.colorize().build(), event -> {
+            event.getWhoClicked().closeInventory();
+            FactionsHelpInventory factionsHelpInventory = HelpPlugin.getInstance().getInventoryManager().getFactionsHelpInventory();
+            factionsHelpInventory.getFactionsHelpInventory().open(event.getWhoClicked());
+            SoundUtils.playSoundIfPlayer(event.getWhoClicked(), Sound.CHEST_OPEN);
         }));
     }
 
@@ -69,15 +84,19 @@ public class HelpInventory {
                 "&7This menu will show you the underworld",
                 "&7related features on this server",
                 "",
-                "&7The underworld is a ",
+                "&7The underworld is a PvE zone where",
+                "&7players fight mobs & collect rewards",
+                "&7scaling up based on their underworld tier",
                 "",
-                "&a&l(!) &f&nClick&r &fto view factions help"
+                "&7The higher underworld tier you are, the",
+                "&7better the rewards you will receive from",
+                "&7both underworld mobs and underworld chests",
+                "",
+                "&a&l(!) &f&nClick&r &fto view underworld help"
         );
-        this.helpMenuInventory.setItem(1, new GuiItem(itemBuilder.colorize().build(), event -> {
-            this.player.closeInventory();
-            FactionsHelpInventory factionsHelpInventory = new FactionsHelpInventory(this.player);
-            factionsHelpInventory.getFactionsHelpInventory().open(this.player);
-            this.player.playSound(this.player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
+        this.helpMenuInventory.setItem(4, new GuiItem(itemBuilder.colorize().build(), event -> {
+            event.getWhoClicked().closeInventory();
+            SoundUtils.playSoundIfPlayer(event.getWhoClicked(), Sound.CHEST_OPEN);
         }));
     }
 

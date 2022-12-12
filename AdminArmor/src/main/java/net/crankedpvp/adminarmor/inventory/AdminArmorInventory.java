@@ -8,7 +8,6 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -23,16 +22,16 @@ public class AdminArmorInventory {
 
     Collection<AdminArmor> adminArmor = AdminArmorPlugin.getInstance().getAdminArmorRegister().getAdminArmor();
 
-    public AdminArmorInventory(Player player) {
+    public AdminArmorInventory() {
         this.adminArmorInventory = new Gui(6, "Cranked Admin Armor");
         this.adminArmorInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.adminArmorInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
-        this.adminArmorInventory.updateItem(6, 5, new GuiItem(createExitItem(), event -> player.closeInventory()));
+        this.adminArmorInventory.updateItem(6, 5, new GuiItem(createExitItem(), event -> event.getWhoClicked().closeInventory()));
         this.adminArmorInventory.updateItem(1, 5, new GuiItem(createInformationItem()));
 
         for(AdminArmor adminArmor : this.adminArmor) {
             this.adminArmorInventory.addItem(new GuiItem(adminArmor.buildItem(), event -> {
-                if(player.hasPermission("cranked.admin")) player.getInventory().addItem(event.getCurrentItem());
+                if(event.getWhoClicked().hasPermission("cranked.admin")) event.getWhoClicked().getInventory().addItem(event.getCurrentItem());
             }));
         }
     }

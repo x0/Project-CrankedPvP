@@ -61,7 +61,7 @@ public class NanoblackReaper extends AdminWeapon implements IVanillaEnchantments
         return new HashMap<Enchantment, Integer>() {{
             put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
             put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("divineimmolation"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("divineimmolation"), 2);
             put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
             put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("antigank"), 4);

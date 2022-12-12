@@ -125,4 +125,10 @@ public class DuelsAPI {
         return itemStacks.stream().filter(Objects::nonNull).filter(itemStack -> itemStack.getType() != Material.AIR).collect(Collectors.toList());
     }
 
+    public static DuelArena findOpenArena() {
+        for(DuelArena duelArena : DuelsPlugin.getInstance().getArenaRegister().getCacheValues()) {
+            if(!duelArena.isActive()) return duelArena;
+        }
+        return null;
+    }
 }

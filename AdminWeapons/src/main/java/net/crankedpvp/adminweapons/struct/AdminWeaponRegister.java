@@ -25,12 +25,9 @@ public class AdminWeaponRegister {
     }
 
     public void initialize() {
-        this.registerAll(
-                new Trixary(), new Hellforge(), new Hofund(),
-                new Retribution(), new Shigenjo(), new Purifier(),
-                new Deathraze(), new NanoblackReaper(), new ElementalExcalibur(),
-                new YinYangSword(), new YinYangAxe()
-        );
+        this.registerAll(new Hofund(), new Retribution(), new Shigenjo(), new Purifier(), new ElementalExcalibur(), new YinYangSword());
+        this.registerAll(new Trixary(), new Hellforge(), new Deathraze(), new NanoblackReaper(), new YinYangAxe());
+        this.registerAll(new DiamondHook(), new ShuangGou());
     }
 
     public void registerAll(AdminWeapon... adminWeapons) {

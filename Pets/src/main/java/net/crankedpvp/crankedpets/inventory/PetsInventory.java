@@ -8,7 +8,6 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -23,16 +22,16 @@ public class PetsInventory {
 
     Collection<Pet> pets = CrankedPets.getInstance().getPetRegister().getPets();
 
-    public PetsInventory(Player player) {
+    public PetsInventory() {
         this.petsInventory = new Gui(6, "Cranked Pets");
         this.petsInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.petsInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
-        this.petsInventory.updateItem(6, 5, new GuiItem(createExitItem(), event -> player.closeInventory()));
+        this.petsInventory.updateItem(6, 5, new GuiItem(createExitItem(), event -> event.getWhoClicked().closeInventory()));
         this.petsInventory.updateItem(1, 5, new GuiItem(createInformationItem()));
 
         for(Pet pet : pets) {
             this.petsInventory.addItem(new GuiItem(pet.getItem(), event -> {
-                if(player.hasPermission("cranked.admin")) player.getInventory().addItem(pet.getItem());
+                if(event.getWhoClicked().hasPermission("cranked.admin")) event.getWhoClicked().getInventory().addItem(pet.getItem());
             }));
         }
     }

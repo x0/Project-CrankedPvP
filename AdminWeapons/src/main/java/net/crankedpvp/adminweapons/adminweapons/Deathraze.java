@@ -1,10 +1,14 @@
 package net.crankedpvp.adminweapons.adminweapons;
 
+import net.crankedpvp.adminweapons.cooldowns.AbilityCooldown;
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
 import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
+import net.crankedpvp.adminweapons.struct.ICustomItems;
 import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -15,7 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Deathraze extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments {
+public class Deathraze extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems {
 
     @Override
     public String getName() {
@@ -52,11 +56,21 @@ public class Deathraze extends AdminWeapon implements IVanillaEnchantments, ICus
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
         if (victim instanceof Player) {
             Player vic = (Player) victim;
+            this.tryProcAbility(attacker, vic);
             if(vic.getItemInHand() == null) return;
             if(vic.getItemInHand().getType() == Material.AIR) return;
             if(!vic.getItemInHand().getType().name().endsWith("_SWORD")) return;
             super.getDamageHandler().increaseDamage(10, event, this.getName() + " Wielding Sword");
         }
+    }
+
+    private void tryProcAbility(Player attacker, Player victim) {
+        if(Math.random() > 0.01) return;
+        if(CooldownUtils.isCooldownActive(attacker, "deathrazelightning")) return;
+        CooldownUtils.registerCooldown(attacker, new AbilityCooldown("deathrazelightning", 60));
+        victim.getWorld().strikeLightning(victim.getLocation());
+        victim.damage(1D);
+        attacker.sendMessage(CC.translate("&b&lD&3&le&b&la&3&lt&b&lh &3&lR&b&la&3&lz&b&le &8➥ &eThunderous striking emits upon your foes"));
     }
 
     @Override
@@ -81,5 +95,20 @@ public class Deathraze extends AdminWeapon implements IVanillaEnchantments, ICus
             put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 6);
             put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
         }};
+    }
+
+    @Override
+    public boolean equipWhiteScroll() {
+        return true;
+    }
+
+    @Override
+    public boolean equipHolyWhiteScroll() {
+        return false;
+    }
+
+    @Override
+    public int equipWeaponOrb() {
+        return 10;
     }
 }

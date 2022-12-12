@@ -15,7 +15,7 @@ public class BossesCommand extends CommandBase {
     public void mainCommand(CommandSender sender) {
         if(!(sender instanceof Player)) return;
         Player player = (Player)sender;
-        BossesInventory bossesInventory = new BossesInventory(player);
+        BossesInventory bossesInventory = new BossesInventory();
         bossesInventory.getUI().open(player);
         player.playSound(player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
     }

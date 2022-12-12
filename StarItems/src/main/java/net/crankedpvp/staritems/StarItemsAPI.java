@@ -21,6 +21,7 @@ public class StarItemsAPI {
     public static List<StarItem> getPlayersEquippedStarItems(Player player) {
         List<StarItem> starItems = new ArrayList<>();
         for(ItemStack armorContent : player.getInventory().getArmorContents()) {
+            if(!itemHasStarItemEquipped(armorContent)) continue;
             starItems.add(getEquippedStarItem(armorContent));
         }
         return starItems;

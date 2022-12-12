@@ -105,8 +105,8 @@ public class InventorySettings {
     }
 
     private static void checkBows(Player player) {
-        if(!player.getInventory().contains(Material.GOLDEN_APPLE)) return;
-        player.getInventory().remove(Material.GOLDEN_APPLE);
+        if(!player.getInventory().contains(Material.BOW)) return;
+        player.getInventory().remove(Material.BOW);
         player.sendMessage(CC.translate(DuelManager.prefix + "&cBow(s) were removed from your inventory due to duel settings"));
     }
 }

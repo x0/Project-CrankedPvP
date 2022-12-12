@@ -15,7 +15,7 @@ public class PetsCommand extends CommandBase {
     public void mainCommand(CommandSender sender) {
         if(!(sender instanceof Player)) return;
         Player player = (Player)sender;
-        PetsInventory petsInventory = new PetsInventory(player);
+        PetsInventory petsInventory = new PetsInventory();
         petsInventory.getUI().open(player);
         player.playSound(player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
     }

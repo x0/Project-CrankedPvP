@@ -66,7 +66,7 @@ public class PlayerDeathListener implements Listener {
             //else if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("rustyblindfold"))) {
                 for(ItemStack itemStack : finalHoliedItems) {
                     if(Math.random() > 0.15) continue; //15% chance to negate
-                    tryAddNegatedItem(attacker, itemStack, "&e&l[&6&lRusty Blindfold&e&l]");
+                    tryAddNegatedItem(attacker, itemStack, "&e&l[&6&lGolden Eye Bandage&e&l]");
                 }
             }
 
@@ -86,6 +86,13 @@ public class PlayerDeathListener implements Listener {
             }
         }
 
+        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "shigenjo")) {
+            for(ItemStack itemStack : finalHoliedItems) {
+                if(Math.random() > 0.15) continue; //15% chance to negate
+                tryAddNegatedItem(attacker, itemStack, "&3&l[&b&lSHIJENGO&3&l]");
+            }
+        }
+
         if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "deathraze")) {
             for(ItemStack itemStack : finalHoliedItems) {
                 if(Math.random() > 0.075) continue; //7.5% chance to negate
@@ -95,8 +102,15 @@ public class PlayerDeathListener implements Listener {
 
         if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "nanoblackreaper")) {
             for(ItemStack itemStack : finalHoliedItems) {
-                if(Math.random() > 0.065) continue; //7.5% chance to negate
+                if(Math.random() > 0.065) continue; //6.5% chance to negate
                 tryAddNegatedItem(attacker, itemStack, "&5&l[&d&lNANOBLACK&5&l]");
+            }
+        }
+
+        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "shuanggou")) {
+            for(ItemStack itemStack : finalHoliedItems) {
+                if(Math.random() > 0.35) continue; //36% chance to negate
+                tryAddNegatedItem(attacker, itemStack, "&4&l[&c&lS&f&lh&c&lu&f&la&c&ln&f&lg &c&lG&f&lo&c&lu&4&l]");
             }
         }
 
