@@ -1,65 +1,157 @@
 package net.crankedpvp.duels.inventory;
 
 import de.tr7zw.nbtapi.NBTItem;
-import dev.triumphteam.gui.components.GuiType;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.MiscUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.duels.DuelsAPI;
+import net.crankedpvp.duels.DuelsPlugin;
+import net.crankedpvp.duels.struct.DuelManager;
 import net.crankedpvp.duels.struct.DuelMatch;
+import net.crankedpvp.duels.struct.DuelPlayer;
+import net.crankedpvp.duels.utils.InventorySettings;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class DuelConfirmUI {
-    private final boolean forceClose = false;
-    private final List<String> settingsLore;
-    private final List<Player> clickCooldown;
+    private boolean forceClose = false;
+    private List<String> settingsLore;
+    private List<Player> clickCooldown;
     private DuelMatch duelMatch;
     private int maxPlayers;
     private int acceptedPlayers = 0;
+
+    private int countdownTaskID;
 
     @Getter
     private final Gui duelConfirmUI;
 
     public DuelConfirmUI(DuelMatch duelMatch) {
-        this.maxPlayers = duelMatch.getAllPlayers().size();
+        this.registerValues(duelMatch);
+        this.duelConfirmUI = new Gui(6, "Duel Accept");
+        this.duelConfirmUI.setDefaultClickAction(event -> event.setCancelled(true));
+        this.duelConfirmUI.setCloseGuiAction(inventoryCloseEvent -> {
+            if(!this.forceClose) {
+                Player closingPlayer = (Player)inventoryCloseEvent.getPlayer();
+                List<Player> players = duelMatch.getAllPlayers();
+                players.remove(closingPlayer);
+
+                closingPlayer.sendMessage(CC.translate(DuelManager.prefix + "&cYou have aborted your duel"));
+                this.forceClose = true;
+                DuelsPlugin.getInstance().getDuelManager().getDuelMatches().remove(duelMatch);
+                players.forEach(player -> {
+                    player.closeInventory();
+                    player.sendMessage(CC.translate(DuelManager.prefix + "&cThis duel has been aborted"));
+                });
+                return;
+            }
+            if(duelMatch.isActive()) return;
+            List<Player> players = duelMatch.getAllPlayers();
+            duelMatch.setActive(true);
+            players.forEach(player -> {
+                player.closeInventory();
+                player.sendMessage(CC.translate(DuelManager.prefix + "&aThe duel has started"));
+            });
+            this.startDuel();
+        });
+
+        splitGui(0);
+        addPlayersConfirmButtonsToUI();
+    }
+
+    private void startDuel() {
+        for(Player teamOnePlayer : duelMatch.getTeamOne().getDuelPlayersAsPlayers()) {
+            resetInventory(teamOnePlayer);
+            teamOnePlayer.teleport(duelMatch.getDuelArena().getSpawnPointOne(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
+            InventorySettings.applyInventorySettings(teamOnePlayer, this.duelMatch.getSettings());
+        }
+
+        for(Player teamTwoPlayer : duelMatch.getTeamTwo().getDuelPlayersAsPlayers()) {
+            resetInventory(teamTwoPlayer);
+            teamTwoPlayer.teleport(duelMatch.getDuelArena().getSpawnPointTwo(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
+            InventorySettings.applyInventorySettings(teamTwoPlayer, this.duelMatch.getSettings());
+        }
+    }
+
+    private void registerValues(DuelMatch duelMatch) {
         this.duelMatch = duelMatch;
+        this.maxPlayers = duelMatch.getAllPlayers().size();
         this.clickCooldown = new ArrayList<>();
         List<String> settingsLore = new ArrayList<>();
         duelMatch.getSettings().forEach((key, value) -> settingsLore.add("&4&l* &c" + key.getSettingName() + ": " + getEnabled(value)));
         this.settingsLore = settingsLore;
-        this.duelConfirmUI = new Gui(GuiType.HOPPER, "Duel Accept");
-        this.duelConfirmUI.setDefaultClickAction(event -> event.setCancelled(true));
-        this.duelConfirmUI.setCloseGuiAction(inventoryCloseEvent -> {});
-
-        splitGui(0);
-        addPlayersConfirmButtonsToUI();
     }
 
     private void addPlayersConfirmButtonsToUI() {
         List<Player> teamOne = duelMatch.getTeamOne().getDuelPlayersAsPlayers();
         List<Player> teamTwo = duelMatch.getTeamTwo().getDuelPlayersAsPlayers();
         int[] teamOneSlots = new int[] {0, 1, 2, 3, 9, 10, 11, 12, 18, 19, 20, 21};
-        int[] teamTwoSlots = new int[] {5, 6, 7, 8, 14, 15, 16, 17, 23, 24, 25, 26};
+        int[] teamTwoSlots = new int[] {8, 7, 6, 5, 17, 16, 15, 14, 26, 25, 24, 23};
         for(int i = 0; i < teamOne.size(); i++) {
-            this.duelConfirmUI.updateItem(teamOneSlots[i], new GuiItem(setupPlayersAcceptButton(teamOne.get(i), false)));
+            this.duelConfirmUI.updateItem(teamOneSlots[i], new GuiItem(setupPlayersAcceptButton(teamOne.get(i), false), this::runAcceptCheck));
         }
         for(int i = 0; i < teamTwo.size(); i++) {
-            this.duelConfirmUI.updateItem(teamTwoSlots[i], new GuiItem(setupPlayersAcceptButton(teamTwo.get(i), false), event -> {
-            }));
+            this.duelConfirmUI.updateItem(teamTwoSlots[i], new GuiItem(setupPlayersAcceptButton(teamTwo.get(i), false), this::runAcceptCheck));
         }
     }
 
+    private void runAcceptCheck(InventoryClickEvent event) {
+        this.clickCooldown.add((Player) event.getWhoClicked());
+        Bukkit.getScheduler().runTaskLater(DuelsPlugin.getInstance(), () -> this.clickCooldown.remove((Player) event.getWhoClicked()), 10L);
+        NBTItem nbtItem = new NBTItem(event.getCurrentItem());
+        UUID playerUUID = UUID.fromString(nbtItem.getString("playerUUID"));
+        if(!event.getWhoClicked().getUniqueId().equals(playerUUID)) return;
+        this.duelConfirmUI.updateItem(event.getSlot(), new GuiItem(setupPlayersAcceptButton(Bukkit.getPlayer(playerUUID), !nbtItem.getBoolean("accepted"))));
+        this.updateGuiForAllPlayers();
+    }
+
+    private void updateGuiForAllPlayers() {
+        duelMatch.getAllPlayers().forEach(Player::updateInventory);
+    }
+
     private ItemStack setupPlayersAcceptButton(Player player, boolean accepted) {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.STAINED_GLASS_PANE, 1, (short) 14, "&a&lAccept? &7(" + player.getName() + ")", "&fClick to accept the duel");
-        NBTItem nbtItem = new NBTItem(itemBuilder.setGlowing().colorize().build());
+        ItemBuilder itemBuilder = new ItemBuilder(Material.STAINED_GLASS_PANE, "&a&lAccept? &7(" + player.getName() + ")", "&fClick to accept the duel");
+        if(accepted) {
+            this.acceptedPlayers++;
+            itemBuilder.setDurability((short) 5);
+            itemBuilder.setGlowing();
+            if(this.acceptedPlayers == this.maxPlayers) this.startCountdown();
+
+        } else {
+            itemBuilder.setDurability((short) 14);
+            if(this.acceptedPlayers != 0)
+                this.acceptedPlayers--;
+        }
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("playerUUID", player.getUniqueId().toString());
         nbtItem.setBoolean("accepted", accepted);
         return nbtItem.getItem();
+    }
+
+    private void startCountdown() {
+        AtomicInteger countdown = new AtomicInteger(5);
+        this.countdownTaskID = DuelsPlugin.getInstance().getServer().getScheduler().scheduleAsyncRepeatingTask(DuelsPlugin.getInstance(), () -> {
+            this.splitGui(countdown.get());
+            if(countdown.get() == 0) {
+                DuelsPlugin.getInstance().getServer().getScheduler().cancelTask(this.countdownTaskID);
+                this.forceClose = true;
+                this.duelMatch.getAllPlayers().forEach(HumanEntity::closeInventory);
+                return;
+            }
+
+            countdown.getAndDecrement();
+        }, 0L, 20);
     }
 
     private void splitGui(int num) {
@@ -69,11 +161,16 @@ public class DuelConfirmUI {
     }
 
     private ItemStack getSplitterItem(int num) {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.STAINED_GLASS_PANE, num);
+        ItemBuilder itemBuilder = new ItemBuilder(Material.STAINED_GLASS_PANE, (num == 0 ? 1 : num));
         itemBuilder.setLore(this.settingsLore);
         switch(num) {
             case 0:
-                itemBuilder.setName("&fWaiting for players to accept...");
+                if(this.maxPlayers == this.acceptedPlayers) {
+                    itemBuilder.setName("&a&lStarting Duel..");
+                } else {
+                    itemBuilder.setName("&fWaiting for players to accept...");
+                }
+                break;
             case 4:
             case 3:
                 itemBuilder.setDurability((short) 1);
@@ -93,6 +190,20 @@ public class DuelConfirmUI {
 
     private String getEnabled(boolean enabled) {
         return enabled ? "&a&lENABLED" : "&c&lDISABLED";
+    }
+
+    private void resetInventory(Player player) {
+        DuelPlayer duelPlayer = DuelsAPI.getDuelPlayerByPlayer(player);
+        assert duelPlayer != null;
+        ItemStack[] itemStacks = Arrays.stream(player.getInventory().getContents())
+                .filter(Objects::nonNull)
+                .map(ItemStack::clone)
+                .toArray(ItemStack[]::new);
+        duelPlayer.setInitialInventory(itemStacks);
+        duelPlayer.setHelmet(MiscUtils.defaultIfNull(player.getInventory().getHelmet(), new ItemStack(Material.AIR)).clone());
+        duelPlayer.setChestplate(MiscUtils.defaultIfNull(player.getInventory().getChestplate(), new ItemStack(Material.AIR)).clone());
+        duelPlayer.setLeggings(MiscUtils.defaultIfNull(player.getInventory().getLeggings(), new ItemStack(Material.AIR)).clone());
+        duelPlayer.setBoots(MiscUtils.defaultIfNull(player.getInventory().getBoots(), new ItemStack(Material.AIR)).clone());
     }
 
 }

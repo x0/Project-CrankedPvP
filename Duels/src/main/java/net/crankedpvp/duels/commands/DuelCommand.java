@@ -105,6 +105,7 @@ public class DuelCommand extends CommandBase {
             return;
         }
 
+
         DuelMatch duelMatch = this.plugin.getDuelManager().getDuelMatchFromTeam(duelReceiver);
         if(duelMatch.isActive()) {
             sender.sendMessage(DuelManager.prefix + "&cThis duel has already begun");

@@ -14,11 +14,9 @@ import net.crankedpvp.duels.struct.DuelManager;
 import net.crankedpvp.duels.struct.DuelMatch;
 import net.crankedpvp.duels.struct.DuelPlayer;
 import net.crankedpvp.duels.struct.DuelSetting;
-import net.crankedpvp.duels.utils.InventorySettings;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.*;
@@ -59,10 +57,13 @@ public class DuelAcceptUI {
             this.forceClose = true;
             event.getWhoClicked().closeInventory();
             SoundUtils.tryPlaySuccessSound(event.getWhoClicked());
-            duelMatch.setActive(true);
             event.getWhoClicked().sendMessage(CC.translate(DuelManager.prefix + "&aAccepted duel against " + duelMatch.getTeamOne().getDuelTeamLeader().getName() + "'s team"));
             duelMatch.getTeamOne().getDuelTeamLeader().sendMessage(CC.translate(DuelManager.prefix + "&aThe player &6" + duelMatch.getReceivingTeam().getDuelTeamLeader().getName() + " &ahas accepted your teams duel request"));
 
+            DuelConfirmUI duelConfirmUI = new DuelConfirmUI(duelMatch);
+            Gui gui = duelConfirmUI.getDuelConfirmUI();
+            duelMatch.getAllPlayers().forEach(gui::open);
+            /*
             for(Player teamOnePlayer : duelMatch.getTeamOne().getDuelPlayersAsPlayers()) {
                 resetInventory(teamOnePlayer);
                 teamOnePlayer.teleport(duelMatch.getDuelArena().getSpawnPointOne(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
@@ -74,6 +75,8 @@ public class DuelAcceptUI {
                 teamTwoPlayer.teleport(duelMatch.getDuelArena().getSpawnPointTwo(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
                 InventorySettings.applyInventorySettings(teamTwoPlayer, this.currentSettings);
             }
+
+             */
         }));
     }
 

@@ -126,7 +126,9 @@ public class DuelsAPI {
     }
 
     public static DuelArena findOpenArena() {
-        for(DuelArena duelArena : DuelsPlugin.getInstance().getArenaRegister().getCacheValues()) {
+        List<DuelArena> duelArenas = new ArrayList<>(DuelsPlugin.getInstance().getArenaRegister().getCacheValues());
+        Collections.shuffle(duelArenas);
+        for(DuelArena duelArena : duelArenas) {
             if(!duelArena.isActive()) return duelArena;
         }
         return null;
