@@ -70,7 +70,6 @@ public class PlayerDeathListener implements Listener {
                 giveOwnItemsBack(winningPlayer);
             });
 
-            assert winningTeam != null;
             if(duelMatch.getSettings().get(DuelSetting.RISK_INVENTORY)) {
                 giveItemsToWinner(winningTeam.getDuelTeamLeader(), losingTeam);
             } else {

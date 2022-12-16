@@ -67,6 +67,10 @@ public class WeaponEnchantCache extends Cache {
         this.playerEnchantments.clear();
     }
 
+    public boolean hasEnchants() {
+        return !this.playerEnchantments.isEmpty();
+    }
+
     public Set<Enchantment> getEnchants() {
         return this.playerEnchantments.keySet().stream()
                 .map(enchantID -> EnchantRegister.getInstance().getEnchantmentFromID(enchantID))

@@ -21,4 +21,12 @@ public class PlayerStatsManager extends NewSaveLoadManager<UUID, PlayerStats> {
     public UUID deserialize(String s) {
         return UUID.fromString(s);
     }
+
+    public PlayerStats getPlayerStats(UUID uuid) {
+        if (!containsKey(uuid)) {
+            PlayerStats playerStats = new PlayerStats(uuid);
+            addToCache(playerStats);
+        }
+        return getFromCache(uuid);
+    }
 }

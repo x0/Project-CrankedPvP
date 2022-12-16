@@ -300,7 +300,9 @@ public class CrankedEnchantsAPI {
 
     public static void cacheWeaponEnchants(Player player, EnchantedItemBuilder enchantedItemBuilder) {
         WeaponEnchantCache enchantmentCache = getWeaponEnchantCache(player);
+        enchantmentCache.clearEnchantments();
         enchantedItemBuilder.getEnchantments().forEach(enchantmentCache::addEnchantment);
         enchantmentCache.setSwordSlot(player.getInventory().getHeldItemSlot());
+        enchantmentCache.updateTime();
     }
 }

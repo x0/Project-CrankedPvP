@@ -8,6 +8,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Silenceabl
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Effect;
 import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
@@ -39,7 +40,7 @@ public class Armored extends ArmorIncomingPVPDamageEventEnchant implements Silen
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
         if (!(attacker instanceof Player)) return;
         if (((Player) attacker).getItemInHand() == null) return;
-        if (!GearType.SWORD.getItems().contains(((Player) attacker).getItemInHand().getType())) return;
+        if (!ItemUtils.isSword(((Player) attacker).getItemInHand())) return;
 
         double damageNegation = enchantInfo.getLevel() * damageNegationMultiplier;
         super.getDamageHandler().reduceDamage(damageNegation, event, this.getName());

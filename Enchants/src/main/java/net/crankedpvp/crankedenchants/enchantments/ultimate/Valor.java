@@ -8,6 +8,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Silenceabl
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Effect;
 import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
@@ -40,7 +41,7 @@ public class Valor extends ArmorIncomingPVPDamageEventEnchant implements Silence
         if (!(attacker instanceof Player)) return;
         Player attackerPlayer = ((Player) attacker);
         if (attackerPlayer.getItemInHand() == null) return;
-        if (!GearType.SWORD.getItems().contains(attackerPlayer.getItemInHand().getType())) return;
+        if (!ItemUtils.isSword(attackerPlayer.getItemInHand())) return;
         super.getDamageHandler().reduceDamage(damageNegation * enchantInfo.getLevel(), event, this.getName());
         this.particle.setLocation(victim.getLocation()).display(PVPUtils.getNearbyPlayersExceptPlayer(victim, 20));
         victim.playEffect(victim.getLocation(), Effect.STEP_SOUND, Material.GOLD_BLOCK);

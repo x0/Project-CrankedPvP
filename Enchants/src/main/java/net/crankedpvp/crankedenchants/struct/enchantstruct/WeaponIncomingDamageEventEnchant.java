@@ -4,6 +4,7 @@ import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.events.EnchantProcEvent;
 import net.crankedpvp.crankedenchants.events.EnchantProcOnEntityEvent;
+import net.crankedpvp.crankedenchants.struct.cache.WeaponEnchantCache;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
@@ -15,6 +16,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
+
+import static net.crankedpvp.crankedenchants.CrankedEnchantsAPI.getWeaponEnchantCache;
 
 public abstract class WeaponIncomingDamageEventEnchant extends Enchantment {
 
@@ -40,15 +43,26 @@ public abstract class WeaponIncomingDamageEventEnchant extends Enchantment {
 
         int level;
 
-        if (CrankedEnchantsAPI.hasWeaponEnchantment(victim, this) && CrankedEnchantsAPI.getWeaponSlot(victim) == victim.getInventory().getHeldItemSlot()) {
+        WeaponEnchantCache enchantmentCache = getWeaponEnchantCache(victim);
 
-            if (CrankedEnchantsAPI.getWeaponEnchantCache(victim).shouldRefreshCash()) {
+        if (enchantmentCache.hasEnchants()) {
+
+            if (enchantmentCache.getSwordSlot() != victim.getInventory().getHeldItemSlot()) {
                 CrankedEnchantsAPI.cacheWeaponEnchants(victim, new EnchantedItemBuilder(itemStack));
             }
 
-            level = CrankedEnchantsAPI.getWeaponEnchantmentLevel(victim, this);
+            if (enchantmentCache.shouldRefreshCash()) {
+                CrankedEnchantsAPI.cacheWeaponEnchants(victim, new EnchantedItemBuilder(itemStack));
+            }
+
+            if (!enchantmentCache.hasEnchantment(this)) {
+                return;
+            }
+
+            level = enchantmentCache.getEnchantLevel(this);
         } else {
             EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
+
             if (!enchantedItemBuilder.hasEnchantment(this)) return;
             level = enchantedItemBuilder.getEnchantmentLevel(this);
 

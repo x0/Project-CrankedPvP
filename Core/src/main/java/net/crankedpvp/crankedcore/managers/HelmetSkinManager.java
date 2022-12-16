@@ -190,7 +190,7 @@ public class HelmetSkinManager {
         ItemMeta itemMeta = itemStack.getItemMeta();
 
         List<String> lore = itemMeta.hasLore() ? itemMeta.getLore() : Lists.newArrayList();
-        lore.add(CC.Gray + "Durability: " + (int)durabilityLeft + " / " + (int)maxDurability + " (" + NumberUtils.formatMoney(percent) + "%)");
+        lore.add(CC.Gray + "Durability: " + (int)durabilityLeft + " / " + (int)maxDurability + " (" + Math.round(percent) + "%)");
         itemMeta.setLore(lore);
 
         itemStack.setType(starItem.getMaterial());
