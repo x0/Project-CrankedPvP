@@ -1,11 +1,11 @@
 package net.crankedpvp.toggles.commands;
 
-import com.massivecraft.factions.util.CC;
 import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.data.CrankedUser;
+import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.entity.Player;
 
 @Command("confirminventoryclear")
