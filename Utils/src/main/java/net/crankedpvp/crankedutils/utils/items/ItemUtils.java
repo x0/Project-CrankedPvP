@@ -77,7 +77,9 @@ public final class ItemUtils {
     public static boolean isWeapon(ItemStack itemStack) {
         return (!isAirOrNull(itemStack) && (itemStack
                 .getType().name().contains("_SWORD") || itemStack
-                .getType().name().contains("_AXE")));
+                .getType().name().contains("_AXE") || itemStack
+                .getType() == Material.DIAMOND_HOE
+        ));
     }
 
     public static boolean isSword(ItemStack itemStack) {

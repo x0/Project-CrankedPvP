@@ -5,6 +5,7 @@ import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -22,7 +23,7 @@ public class Tank extends ArmorIncomingPVPDamageEventEnchant {
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
         if (!(attacker instanceof Player)) return;
         if (((Player) attacker).getItemInHand() == null) return;
-        if (!GearType.AXE.getItems().contains(((Player) attacker).getItemInHand().getType())) return;
+        if (!ItemUtils.isAxe(((Player) attacker).getItemInHand())) return;
         super.getDamageHandler().reduceDamage(damageNegation * enchantInfo.getLevel(), event, this.getName());
     }
 }
