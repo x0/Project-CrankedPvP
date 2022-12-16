@@ -1,10 +1,10 @@
 package net.crankedpvp.crankedenchants.listeners;
 
-import com.massivecraft.factions.util.CC;
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.gkits.Gkit;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;

@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedenchants.commands;
 
-import com.massivecraft.factions.util.CC;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
@@ -9,6 +8,7 @@ import net.crankedpvp.crankedenchants.gkits.users.User;
 import net.crankedpvp.crankedenchants.gkits.users.UserManager;
 import net.crankedpvp.crankedenchants.inventories.GkitsUI;
 import net.crankedpvp.crankedenchants.language.Language;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
