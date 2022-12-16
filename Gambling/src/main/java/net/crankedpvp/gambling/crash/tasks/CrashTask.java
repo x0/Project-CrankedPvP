@@ -7,14 +7,16 @@ import net.crankedpvp.crankedutils.utils.TitleUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.gambling.crash.CrashAPI;
-import net.crankedpvp.gambling.crash.inventory.CrashInventory;
 import net.crankedpvp.gambling.crash.manager.CrashManager;
 import net.crankedpvp.gambling.crash.struct.CounterSpeed;
 import net.crankedpvp.gambling.crash.struct.CrashGame;
 import net.crankedpvp.gambling.crash.struct.CrashGraph;
 import net.crankedpvp.gambling.crash.struct.CrashPlayer;
 import net.crankedpvp.gambling.data.GambleUser;
-import org.bukkit.*;
+import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
+import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
@@ -26,6 +28,7 @@ public class CrashTask {
 
     private final GamblingPlugin plugin;
     private final CrashManager crashManager;
+    private CrashGame crashGame;
 
     public CrashTask(GamblingPlugin plugin) {
         this.plugin = plugin;
@@ -257,6 +260,7 @@ public class CrashTask {
         List<CrashGame> crashGames = new ArrayList<>();
         CrashGame crashGame = new CrashGame(UUID.randomUUID(), crashPlayers, crashManager.getFinalCrashX());
         crashGames.add(crashGame);
+        this.crashGame = crashGame;
 
         crashPlayers.stream()
                 .filter(crashPlayer -> crashPlayer.getMoney() != null)

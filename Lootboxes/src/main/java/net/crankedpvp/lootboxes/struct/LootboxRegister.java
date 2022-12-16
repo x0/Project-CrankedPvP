@@ -25,6 +25,23 @@ public class LootboxRegister {
         return this.lootboxes;
     }
 
+    public Map<String, Lootbox> getSortedLootboxes() {
+        return sort(this.lootboxes);
+    }
+
+
+    public Map<String, Lootbox> sort(Map<String, Lootbox> map) {
+        List<Map.Entry<String, Lootbox>> list = new ArrayList<>(map.entrySet());
+        list.sort(Map.Entry.comparingByKey());
+        Collections.reverse(list);
+        Map<String, Lootbox> result = new LinkedHashMap<>();
+        for (int i = list.size() - 1; i >= 0; i--) {
+            Map.Entry<String, Lootbox> entry = list.get(i);
+            result.put(entry.getKey(), entry.getValue());
+        }
+        return result;
+    }
+
     @Getter @Setter
     private Lootbox weeklyLootbox;
 

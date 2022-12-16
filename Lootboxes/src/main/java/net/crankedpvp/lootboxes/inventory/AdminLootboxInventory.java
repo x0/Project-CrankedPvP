@@ -27,7 +27,7 @@ public class AdminLootboxInventory {
 
     public AdminLootboxInventory(Player player, CrankedLootboxes plugin, boolean bundles) {
 
-        Map<String, Lootbox> lootboxObjectMap = plugin.getLootboxRegister().getLootboxes();
+        Map<String, Lootbox> lootboxObjectMap = plugin.getLootboxRegister().getSortedLootboxes();
 
         this.lootboxMenu = new PaginatedGui(6, 28, "Cranked Lootboxes");
         this.lootboxMenu.setDefaultClickAction(event -> event.setCancelled(true));

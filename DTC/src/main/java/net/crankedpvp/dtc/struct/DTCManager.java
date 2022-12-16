@@ -54,7 +54,7 @@ public class DTCManager {
 
             this.plugin.getDtcManager().setActive(true);
             this.plugin.getDtcManager().setCurrentLocation(location);
-            this.plugin.getDtcManager().setHealth(15);
+            this.plugin.getDtcManager().setHealth(30);
             location.getBlock().setType(Material.BEACON);
             ArmorStand armorStand = (ArmorStand)location.getWorld().spawnEntity(location.clone().add(0.5D, 0.1D, 0.5D), EntityType.ARMOR_STAND);
             armorStand.setCustomName(CC.translate("&6&l✧&e&l✧ &6&lCore &e&l✧&6&l✧"));
