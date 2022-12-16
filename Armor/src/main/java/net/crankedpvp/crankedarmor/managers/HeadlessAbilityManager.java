@@ -1,6 +1,6 @@
 package net.crankedpvp.crankedarmor.managers;
 
-import com.massivecraft.factions.util.CC;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.HeadlessAbilityCooldown;
 import net.crankedpvp.crankedutils.CrankedUtils;
