@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedenchants.enchantments.heroic;
 
-import com.massivecraft.factions.util.CC;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.cooldowns.DoubleDamageCooldown;
 import net.crankedpvp.crankedenchants.enchantments.legendary.Deathbringer;
@@ -10,6 +9,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.HeroicEnchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;

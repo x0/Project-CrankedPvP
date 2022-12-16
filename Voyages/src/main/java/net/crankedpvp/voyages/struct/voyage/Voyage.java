@@ -98,11 +98,14 @@ public class Voyage {
 
         List<VoyageRoom<?>> rooms = new ArrayList<>(this.availableRoms);
 
-        System.out.println(rooms);
+        System.out.println("all rooms: " + rooms);
+
 
         rooms = rooms.stream()
                 .filter(VoyageRoom::isAvailable)
                 .collect(Collectors.toList());
+
+        System.out.println("available rooms: " + rooms);
 
         if (rooms.isEmpty()) {
             System.out.println("no rooms");
@@ -112,6 +115,9 @@ public class Voyage {
         Random rand = new Random();
         VoyageRoom<?> voyageRoom = rooms.get(rand.nextInt(rooms.size()));
         this.availableRoms.remove(voyageRoom);
+
+        System.out.println("room: " + voyageRoom.getName());
+
         return voyageRoom;
     }
 

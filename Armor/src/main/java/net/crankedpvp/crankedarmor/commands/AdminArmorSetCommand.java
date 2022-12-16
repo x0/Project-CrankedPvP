@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedarmor.commands;
 
-import com.massivecraft.factions.util.CC;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedarmor.CrankedArmor;
@@ -16,6 +15,7 @@ import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.GodsetUtils;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import org.bukkit.command.CommandSender;

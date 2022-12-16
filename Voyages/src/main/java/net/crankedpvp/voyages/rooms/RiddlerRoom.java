@@ -26,7 +26,7 @@ public class RiddlerRoom extends VoyageRoom<RiddlerPlayer> {
     }};
 
     public RiddlerRoom() {
-        super("Riddler", 300, RoomOptions.builder().build(), "");
+        super("Riddler", 20, RoomOptions.builder().build(), "");
     }
 
     @Override

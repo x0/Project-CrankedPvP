@@ -4,6 +4,7 @@ import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.NbtTags;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
+import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedutils.utils.RomanNumeral;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
@@ -22,8 +23,8 @@ public class BookBuilder extends CustomItem {
 
     public BookBuilder(Enchantment enchantment, int level) {
         super(NbtTags.ENCHANT_BOOK_DATA_STRING);
-        this.success = generateChance();
-        this.destroy = generateChance();
+        this.success = generateChanceSuccess(enchantment);
+        this.destroy = generateChanceDestroy(enchantment);
 
         List<String> description = enchantment.getDescription().stream().map(str -> "&f" + str).collect(Collectors.toList());
 
@@ -71,8 +72,32 @@ public class BookBuilder extends CustomItem {
         this.destroy = this.getDestroyRate();
     }
 
-    private int generateChance() {
-        return ThreadLocalRandom.current().nextInt(70, 101);
+    private int generateChanceDestroy(Enchantment enchantment) {
+        //return ThreadLocalRandom.current().nextInt(70, 101);
+        switch (enchantment.getTier()) {
+            case SOUL:
+                return ThreadLocalRandom.current().nextInt(0, 40);
+            case HEROIC:
+                return ThreadLocalRandom.current().nextInt(0, 75);
+            case CURSED:
+                return ThreadLocalRandom.current().nextInt(0, 35);
+            default:
+                return 0;
+        }
+    }
+
+    private int generateChanceSuccess(Enchantment enchantment) {
+        switch (enchantment.getTier()) {
+            case SOUL:
+                return ThreadLocalRandom.current().nextInt(50, 101);
+            case HEROIC:
+                return ThreadLocalRandom.current().nextInt(35, 101);
+            case CURSED:
+                return ThreadLocalRandom.current().nextInt(65, 101);
+            default:
+                return 100;
+        }
+
     }
 
     private int generateDustValue() {
