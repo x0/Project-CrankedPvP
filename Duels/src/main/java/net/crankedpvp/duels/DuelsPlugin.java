@@ -3,10 +3,7 @@ package net.crankedpvp.duels;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.duels.commands.DuelCommand;
-import net.crankedpvp.duels.listeners.DamageListener;
-import net.crankedpvp.duels.listeners.DisableCommandListener;
-import net.crankedpvp.duels.listeners.PlayerDeathListener;
-import net.crankedpvp.duels.listeners.PlayerDisconnectListener;
+import net.crankedpvp.duels.listeners.*;
 import net.crankedpvp.duels.struct.ArenaRegister;
 import net.crankedpvp.duels.struct.DuelManager;
 import org.bukkit.plugin.PluginManager;
@@ -45,8 +42,8 @@ public class DuelsPlugin extends JavaPlugin {
         PluginManager pluginManager = this.getServer().getPluginManager();
         pluginManager.registerEvents(new PlayerDeathListener(this), this);
         pluginManager.registerEvents(new PlayerDisconnectListener(this), this);
-        pluginManager.registerEvents(new DisableCommandListener(this), this);
         pluginManager.registerEvents(new DamageListener(this), this);
+        pluginManager.registerEvents(new PlayerListener(), this);
     }
 
 }

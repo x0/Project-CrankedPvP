@@ -8,10 +8,7 @@ import net.crankedpvp.duels.DuelsAPI;
 import net.crankedpvp.duels.DuelsPlugin;
 import net.crankedpvp.duels.inventory.DuelAcceptUI;
 import net.crankedpvp.duels.inventory.DuelSettingsUI;
-import net.crankedpvp.duels.struct.DuelArena;
-import net.crankedpvp.duels.struct.DuelManager;
-import net.crankedpvp.duels.struct.DuelMatch;
-import net.crankedpvp.duels.struct.DuelTeam;
+import net.crankedpvp.duels.struct.*;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -107,7 +104,7 @@ public class DuelCommand extends CommandBase {
 
 
         DuelMatch duelMatch = this.plugin.getDuelManager().getDuelMatchFromTeam(duelReceiver);
-        if(duelMatch.isActive()) {
+        if(duelMatch.getDuelStatus() == DuelStatus.ACTIVE) {
             sender.sendMessage(DuelManager.prefix + "&cThis duel has already begun");
             sender.playSound(sender.getLocation(), Sound.ANVIL_BREAK, 2.0f, 2.0f);
             return;

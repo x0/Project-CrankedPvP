@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 
 public class DuelManager {
 
-    private DuelsPlugin plugin;
+    private final DuelsPlugin plugin;
     public DuelManager(DuelsPlugin plugin) {
         this.plugin = plugin;
         this.duelMatches = new ArrayList<>();
@@ -18,14 +18,14 @@ public class DuelManager {
     public static String prefix = "&e&lDuels &8➥ ";
 
     @Getter
-    private List<DuelMatch> duelMatches;
+    private final List<DuelMatch> duelMatches;
 
     public List<DuelMatch> getActiveDuelMatches() {
-        return duelMatches.stream().filter(DuelMatch::isActive).collect(Collectors.toList());
+        return duelMatches.stream().filter(duelMatch -> duelMatch.getDuelStatus().isActive()).collect(Collectors.toList());
     }
 
     public List<DuelMatch> getRequestedDuelMatches() {
-        return duelMatches.stream().filter(duelMatch -> !duelMatch.isActive()).collect(Collectors.toList());
+        return duelMatches.stream().filter(duelMatch -> !duelMatch.getDuelStatus().isActive()).collect(Collectors.toList());
     }
 
     public DuelMatch getDuelMatchFromTeam(DuelTeam duelTeam) {

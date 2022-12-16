@@ -12,9 +12,11 @@ import net.crankedpvp.duels.DuelsPlugin;
 import net.crankedpvp.duels.struct.DuelManager;
 import net.crankedpvp.duels.struct.DuelMatch;
 import net.crankedpvp.duels.struct.DuelPlayer;
+import net.crankedpvp.duels.struct.DuelStatus;
 import net.crankedpvp.duels.utils.InventorySettings;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -56,9 +58,9 @@ public class DuelConfirmUI {
                 });
                 return;
             }
-            if(duelMatch.isActive()) return;
+            if(duelMatch.getDuelStatus().isActive()) return;
             List<Player> players = duelMatch.getAllPlayers();
-            duelMatch.setActive(true);
+            duelMatch.setDuelStatus(DuelStatus.ACTIVE);
             players.forEach(player -> {
                 player.closeInventory();
                 player.sendMessage(CC.translate(DuelManager.prefix + "&aThe duel has started"));
@@ -85,6 +87,7 @@ public class DuelConfirmUI {
     }
 
     private void registerValues(DuelMatch duelMatch) {
+        duelMatch.setDuelStatus(DuelStatus.CONFIRMING);
         this.duelMatch = duelMatch;
         this.maxPlayers = duelMatch.getAllPlayers().size();
         this.clickCooldown = new ArrayList<>();
@@ -107,12 +110,13 @@ public class DuelConfirmUI {
     }
 
     private void runAcceptCheck(InventoryClickEvent event) {
+        if(this.clickCooldown.contains((Player) event.getWhoClicked())) return;
         this.clickCooldown.add((Player) event.getWhoClicked());
         Bukkit.getScheduler().runTaskLater(DuelsPlugin.getInstance(), () -> this.clickCooldown.remove((Player) event.getWhoClicked()), 10L);
         NBTItem nbtItem = new NBTItem(event.getCurrentItem());
         UUID playerUUID = UUID.fromString(nbtItem.getString("playerUUID"));
         if(!event.getWhoClicked().getUniqueId().equals(playerUUID)) return;
-        this.duelConfirmUI.updateItem(event.getSlot(), new GuiItem(setupPlayersAcceptButton(Bukkit.getPlayer(playerUUID), !nbtItem.getBoolean("accepted"))));
+        this.duelConfirmUI.updateItem(event.getSlot(), new GuiItem(setupPlayersAcceptButton(Bukkit.getPlayer(playerUUID), !nbtItem.getBoolean("accepted")), this::runAcceptCheck));
         this.updateGuiForAllPlayers();
     }
 
@@ -130,8 +134,11 @@ public class DuelConfirmUI {
 
         } else {
             itemBuilder.setDurability((short) 14);
-            if(this.acceptedPlayers != 0)
+            if(this.acceptedPlayers != 0) {
                 this.acceptedPlayers--;
+                this.stopCountdown();
+            }
+
         }
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("playerUUID", player.getUniqueId().toString());
@@ -139,19 +146,29 @@ public class DuelConfirmUI {
         return nbtItem.getItem();
     }
 
+    private void stopCountdown() {
+        DuelsPlugin.getInstance().getServer().getScheduler().cancelTask(this.countdownTaskID);
+        this.splitGui(0);
+    }
+
     private void startCountdown() {
         AtomicInteger countdown = new AtomicInteger(5);
         this.countdownTaskID = DuelsPlugin.getInstance().getServer().getScheduler().scheduleAsyncRepeatingTask(DuelsPlugin.getInstance(), () -> {
             this.splitGui(countdown.get());
             if(countdown.get() == 0) {
-                DuelsPlugin.getInstance().getServer().getScheduler().cancelTask(this.countdownTaskID);
+                this.stopCountdown();
                 this.forceClose = true;
                 this.duelMatch.getAllPlayers().forEach(HumanEntity::closeInventory);
                 return;
             }
 
             countdown.getAndDecrement();
+            this.getAllPlayers().forEach(player -> player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0f, 2.0f));
         }, 0L, 20);
+    }
+
+    private List<Player> getAllPlayers() {
+        return this.duelMatch.getAllPlayers();
     }
 
     private void splitGui(int num) {
