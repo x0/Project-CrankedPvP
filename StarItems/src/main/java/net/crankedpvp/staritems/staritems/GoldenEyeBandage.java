@@ -1,6 +1,6 @@
 package net.crankedpvp.staritems.staritems;
 
-import com.massivecraft.factions.util.CC;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.staritems.cooldowns.EyeBandageHealCooldown;
 import net.crankedpvp.staritems.struct.ArmorType;

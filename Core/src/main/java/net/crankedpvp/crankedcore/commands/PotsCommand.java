@@ -1,11 +1,11 @@
 package net.crankedpvp.crankedcore.commands;
 
-import com.massivecraft.factions.util.CC;
 import me.mattstudios.mf.annotations.Alias;
 import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedcore.language.Language;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import org.bukkit.Material;
 import org.bukkit.Sound;

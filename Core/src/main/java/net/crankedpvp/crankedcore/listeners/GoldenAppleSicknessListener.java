@@ -1,6 +1,6 @@
 package net.crankedpvp.crankedcore.listeners;
 
-import com.massivecraft.factions.util.CC;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedcore.language.Language;
 import net.crankedpvp.crankedcore.struct.cooldowns.GoldenAppleCooldown;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;

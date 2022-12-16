@@ -1,6 +1,6 @@
 package net.crankedpvp.crankedcore.guis;
 
-import com.massivecraft.factions.util.CC;
+import net.crankedpvp.crankedutils.utils.CC;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;

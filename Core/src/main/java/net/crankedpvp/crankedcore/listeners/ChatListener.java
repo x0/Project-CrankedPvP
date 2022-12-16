@@ -106,9 +106,9 @@ public class ChatListener extends CurrentCooldown implements Listener {
             Faction recipientFaction = fRecipient.getFaction();
 
             Clickable clickable = new Clickable("");
-            //String nitroLeader = getNitroLeader(player);
+            String nitroLeader = getNitroLeader(player);
 
-            //clickable.add(nitroLeader);
+            clickable.add(nitroLeader);
 
             if (!faction.isWilderness()) {
                 String shieldStatus;
@@ -183,17 +183,17 @@ public class ChatListener extends CurrentCooldown implements Listener {
 
 
 
-/*    public String getNitroLeader(Player player) {
+    public String getNitroLeader(Player player) {
         String prefix = "";
-        if (me.astropvp.discordsync.listeners.ChatListener.isNitroBooster(player)) {
-            prefix += me.astropvp.discordsync.listeners.ChatListener.BOOSTER_BADGE;
+        if (net.crankedpvp.discordsync.listeners.ChatListener.isNitroBooster(player)) {
+            prefix += net.crankedpvp.discordsync.listeners.ChatListener.BOOSTER_BADGE;
         }
-        if (me.astropvp.discordsync.listeners.ChatListener.isFactionLeader(player)) {
-            prefix += me.astropvp.discordsync.listeners.ChatListener.LEADER_BADGE;
+        if (net.crankedpvp.discordsync.listeners.ChatListener.isFactionLeader(player)) {
+            prefix += net.crankedpvp.discordsync.listeners.ChatListener.LEADER_BADGE;
         }
         if (!prefix.equals("")) {
             prefix = "&8<" + prefix + "&8> ";
         }
         return prefix;
-    }*/
+    }
 }

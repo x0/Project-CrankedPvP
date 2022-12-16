@@ -63,6 +63,10 @@
         </dependency>
         <dependency>
             <groupId>net.crankedpvp</groupId>
+            <artifactId>DiscordSync</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
             <artifactId>AdminArmor</artifactId>
         </dependency>
         <dependency>

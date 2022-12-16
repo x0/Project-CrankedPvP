@@ -1,8 +1,8 @@
 package net.crankedpvp.staritems.staritems;
 
-import com.massivecraft.factions.util.CC;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.cooldowns.PhoenixAbilityCooldown;
