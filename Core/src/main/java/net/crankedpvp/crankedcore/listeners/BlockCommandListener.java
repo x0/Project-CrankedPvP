@@ -1,9 +1,9 @@
 package net.crankedpvp.crankedcore.listeners;
 
-import com.massivecraft.factions.util.CC;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.language.Language;
 import net.crankedpvp.crankedcore.managers.CommandBlockerManager;
+import net.crankedpvp.crankedutils.utils.CC;
 import org.apache.commons.codec.language.bm.Lang;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;

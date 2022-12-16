@@ -64,7 +64,6 @@ public class WarzoneClaimListener implements Listener {
                 event.setCancelled(true);
                 return;
             }
-            System.out.println("Deb 3");
             event.getPlayer().sendMessage(CC.translate(Language.CLAIM_OBTAINED.getMessage().replace("%region%", rn)));
             event.getFaction().getOnlinePlayers().forEach(p -> {
                 if (p != event.getPlayer()) {

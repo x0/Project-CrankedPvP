@@ -1,6 +1,6 @@
 package net.crankedpvp.crankedcore.managers;
 
-import com.massivecraft.factions.util.CC;
+import net.crankedpvp.crankedutils.utils.CC;
 import lombok.Getter;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.utils.ConfigManager;
