@@ -56,7 +56,7 @@ public class DiamondHook extends AdminWeapon implements IVanillaEnchantments, IH
     @Override
     public Map<org.bukkit.enchantments.Enchantment, Integer> getVanillaEnchantments() {
         return new HashMap<org.bukkit.enchantments.Enchantment, Integer>() {{
-            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 5);
+            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 10);
             put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
         }};
     }

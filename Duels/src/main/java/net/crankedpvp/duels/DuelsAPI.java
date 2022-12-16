@@ -133,4 +133,12 @@ public class DuelsAPI {
         }
         return null;
     }
+
+    public static boolean isParticipant(Player player) {
+        if(player == null || !player.isOnline()) return false;
+        for(DuelMatch duelMatch : DuelsPlugin.getInstance().getDuelManager().getDuelMatches()) {
+            if(duelMatch.getAllPlayers().contains(player)) return true;
+        }
+        return false;
+    }
 }

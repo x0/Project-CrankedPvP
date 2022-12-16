@@ -19,7 +19,7 @@ public class DuelMatch {
     private DuelArena duelArena;
 
     @Setter
-    private boolean active;
+    private DuelStatus duelStatus;
 
     public DuelTeam getSendingTeam() {
         return this.teamOne;
@@ -46,4 +46,5 @@ public class DuelMatch {
     public void sendToAllPlayers(String message) {
         this.getAllPlayers().forEach(player -> player.sendMessage(CC.translate(message)));
     }
+
 }

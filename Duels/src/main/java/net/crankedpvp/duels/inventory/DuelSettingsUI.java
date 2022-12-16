@@ -63,7 +63,8 @@ public class DuelSettingsUI {
                 senderTeam.getDuelTeamLeader().sendMessage(DuelManager.prefix + "&eYou cannot duel as there are no open arenas");
                 return;
             }
-            DuelMatch duelMatch = new DuelMatch(senderTeam, receiverTeam, this.currentSettings, duelArena, false);
+            DuelMatch duelMatch = new DuelMatch(senderTeam, receiverTeam, this.currentSettings, duelArena, DuelStatus.INACTIVE);
+            duelMatch.setDuelStatus(DuelStatus.SELECTING);
             DuelsPlugin.getInstance().getDuelManager().getDuelMatches().add(duelMatch);
             Clickable clickable = new Clickable(CC.translate("&e&l(!) &eThe player &7" + senderTeam.getDuelTeamLeader().getName() + " &ehas sent your team a duel request"),
                     "&7Click &fhere &7to accept the duel",
@@ -73,7 +74,7 @@ public class DuelSettingsUI {
             senderTeam.getDuelTeamLeader().sendMessage(CC.translate(DuelManager.prefix + "&eThis duel request will expire in &730 seconds"));
 
             DuelsPlugin.getInstance().getServer().getScheduler().runTaskLater(DuelsPlugin.getInstance(), () -> {
-                if(!duelMatch.isActive()) {
+                if(duelMatch.getDuelStatus() == DuelStatus.INACTIVE) {
                     DuelsPlugin.getInstance().getDuelManager().getDuelMatches().remove(duelMatch);
                     duelMatch.getTeamOne().getDuelTeamLeader().sendMessage(CC.translate(DuelManager.prefix + "&cYour duel request to " + duelMatch.getTeamTwo().getDuelTeamLeader().getName() + " has expired"));
                     duelMatch.getTeamTwo().getDuelTeamLeader().sendMessage(CC.translate(DuelManager.prefix + "&cThe incoming duel request from "  + duelMatch.getTeamOne().getDuelTeamLeader().getName() + " has expired"));

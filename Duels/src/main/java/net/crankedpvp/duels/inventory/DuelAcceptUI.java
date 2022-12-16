@@ -24,8 +24,7 @@ import java.util.*;
 public class DuelAcceptUI {
 
     private boolean forceClose = false;
-
-    private EnumMap<DuelSetting, Boolean> currentSettings;
+    private final EnumMap<DuelSetting, Boolean> currentSettings;
 
     @Getter
     private final Gui acceptUI;
