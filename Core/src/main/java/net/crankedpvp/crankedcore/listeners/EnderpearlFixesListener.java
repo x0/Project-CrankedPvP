@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedcore.listeners;
 
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -11,7 +10,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.ProjectileHitEvent;
-import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.util.BlockIterator;
 import org.bukkit.util.Vector;
@@ -114,7 +112,7 @@ public class EnderpearlFixesListener implements Listener {
         }
     }
 
-    private final Set<Material> PASSABLE_MATERIALS = EnumSet.of(Material.ENCHANTMENT_TABLE, new Material[]{Material.STONE_SLAB2, Material.STEP, Material.WOOD_STEP, Material.FENCE_GATE, Material.ACACIA_FENCE_GATE, Material.BIRCH_FENCE_GATE, Material.DARK_OAK_FENCE_GATE, Material.JUNGLE_FENCE_GATE, Material.SPRUCE_FENCE_GATE, Material.DAYLIGHT_DETECTOR, Material.DAYLIGHT_DETECTOR_INVERTED, Material.STONE_PLATE, Material.GOLD_PLATE, Material.WOOD_PLATE, Material.IRON_PLATE, Material.ENDER_CHEST, Material.CHEST, Material.TRAPPED_CHEST});
+    private final Set<Material> PASSABLE_MATERIALS = EnumSet.of(Material.ENCHANTMENT_TABLE, Material.STONE_SLAB2, Material.STEP, Material.WOOD_STEP, Material.FENCE_GATE, Material.ACACIA_FENCE_GATE, Material.BIRCH_FENCE_GATE, Material.DARK_OAK_FENCE_GATE, Material.JUNGLE_FENCE_GATE, Material.SPRUCE_FENCE_GATE, Material.DAYLIGHT_DETECTOR, Material.DAYLIGHT_DETECTOR_INVERTED, Material.STONE_PLATE, Material.GOLD_PLATE, Material.WOOD_PLATE, Material.IRON_PLATE, Material.ENDER_CHEST, Material.CHEST, Material.TRAPPED_CHEST);
 
     @EventHandler
     public void on(ProjectileHitEvent event) {
@@ -125,12 +123,12 @@ public class EnderpearlFixesListener implements Listener {
             return;
         }
 
-        Player player = (Player) ((Object) event.getEntity().getShooter());
+        Player player = (Player) event.getEntity().getShooter();
         Block hitBlock = this.getBlockHitting(event.getEntity().getLocation(), event.getEntity().getVelocity());
         if (hitBlock == null) {
             return;
         }
-        if (PASSABLE_MATERIALS.contains((Object) hitBlock.getType())) {
+        if (PASSABLE_MATERIALS.contains(hitBlock.getType())) {
             Material upperMaterial;
             Material type;
 

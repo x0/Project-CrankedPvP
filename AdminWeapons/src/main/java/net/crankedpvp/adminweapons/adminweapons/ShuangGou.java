@@ -45,6 +45,7 @@ public class ShuangGou extends AdminWeapon implements IVanillaEnchantments, ICus
     @Override
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
         if (victim instanceof Player) {
+            super.getDamageHandler().increaseDamage(15, event, "Hook");
             Player victimPlayer = ((Player) victim);
             ItemStack itemStack = victimPlayer.getItemInHand();
             if(itemStack == null || itemStack.getType() == Material.AIR) return;
