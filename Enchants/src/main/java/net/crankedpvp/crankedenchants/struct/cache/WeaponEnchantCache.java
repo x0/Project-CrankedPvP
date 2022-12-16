@@ -36,6 +36,9 @@ public class WeaponEnchantCache extends Cache {
     }
 
     public boolean shouldRefreshCash() {
+        System.out.println("time: " + time);
+        System.out.println("current: " + System.currentTimeMillis());
+        System.out.println("time condition: " + (this.time + 10000 < System.currentTimeMillis()));
         return this.time + 10000 < System.currentTimeMillis();
     }
 
@@ -65,6 +68,10 @@ public class WeaponEnchantCache extends Cache {
 
     public void clearEnchantments() {
         this.playerEnchantments.clear();
+    }
+
+    public boolean hasEnchants() {
+        return !this.playerEnchantments.isEmpty();
     }
 
     public Set<Enchantment> getEnchants() {

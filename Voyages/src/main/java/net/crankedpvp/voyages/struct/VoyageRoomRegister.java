@@ -22,7 +22,7 @@ public class VoyageRoomRegister {
     }
 
     public void initialize() {
-        this.registerAll(new RiddlerRoom(), new MazeRoom(), new TriviaRoom());
+        this.registerAll(new RiddlerRoom(), new MazeRoom());
     }
 
     private void registerAll(VoyageRoom<?>... voyageRooms) {

@@ -79,7 +79,6 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
             addParticipant(participant);
         }
     }
-
     public void nextRoom() {
         if (this.voyageRoomTimeLeftTask != null)
             this.voyageRoomTimeLeftTask.cancel();

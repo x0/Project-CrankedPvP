@@ -4,6 +4,7 @@ import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.events.EnchantProcEvent;
 import net.crankedpvp.crankedenchants.events.EnchantProcOnEntityEvent;
+import net.crankedpvp.crankedenchants.struct.cache.WeaponEnchantCache;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
@@ -19,6 +20,8 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Map;
 import java.util.UUID;
+
+import static net.crankedpvp.crankedenchants.CrankedEnchantsAPI.getWeaponEnchantCache;
 
 public abstract class WeaponDamageEventEnchant extends Enchantment {
 
@@ -43,21 +46,31 @@ public abstract class WeaponDamageEventEnchant extends Enchantment {
 
         int level;
 
-        if (CrankedEnchantsAPI.hasWeaponEnchantment(attacker, this) && CrankedEnchantsAPI.getWeaponSlot(attacker) == attacker.getInventory().getHeldItemSlot()) {
+        WeaponEnchantCache enchantmentCache = getWeaponEnchantCache(attacker);
 
-            if (CrankedEnchantsAPI.getWeaponEnchantCache(attacker).shouldRefreshCash()) {
+        if (enchantmentCache.hasEnchants()) {
+
+            if (enchantmentCache.getSwordSlot() != attacker.getInventory().getHeldItemSlot()) {
                 CrankedEnchantsAPI.cacheWeaponEnchants(attacker, new EnchantedItemBuilder(itemStack));
             }
 
-            level = CrankedEnchantsAPI.getWeaponEnchantmentLevel(attacker, this);
+            if (enchantmentCache.shouldRefreshCash()) {
+                CrankedEnchantsAPI.cacheWeaponEnchants(attacker, new EnchantedItemBuilder(itemStack));
+            }
+
+            if (!enchantmentCache.hasEnchantment(this)) {
+                return;
+            }
+
+            level = enchantmentCache.getEnchantLevel(this);
         } else {
             EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
+
             if (!enchantedItemBuilder.hasEnchantment(this)) return;
             level = enchantedItemBuilder.getEnchantmentLevel(this);
 
             CrankedEnchantsAPI.cacheWeaponEnchants(attacker, enchantedItemBuilder);
         }
-
 
         EnchantProcEvent procEvent = new EnchantProcOnEntityEvent(attacker, victim, this, level);
         Bukkit.getPluginManager().callEvent(procEvent);
