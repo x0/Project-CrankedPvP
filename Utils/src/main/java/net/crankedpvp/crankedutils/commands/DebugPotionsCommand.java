@@ -1,30 +1,39 @@
 package net.crankedpvp.crankedutils.commands;
 
-import me.mattstudios.mf.annotations.Alias;
-import me.mattstudios.mf.annotations.Command;
-import me.mattstudios.mf.annotations.Default;
-import me.mattstudios.mf.annotations.Permission;
+import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.potion.CrankedPotionPlayer;
 import net.crankedpvp.crankedutils.potion.PotionCache;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.config.ConfigManager;
 import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.Map;
 
 @Command("debugpotions")
-@Alias("debugpots")
+@Alias("debugpots, debugpotion")
 public class DebugPotionsCommand extends CommandBase {
 
 
     @Default
     @Permission("cranked.admin")
-    public void mainCommand(Player sender)  {
-        CrankedPotionPlayer crankedPotionPlayer = CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(sender.getUniqueId());
+    @WrongUsage("&c/debugpots [player]")
+    public void mainCommand(Player sender, @Optional Player player)  {
+
+        CrankedPotionPlayer crankedPotionPlayer = null;
+
+        if (player != null) {
+            crankedPotionPlayer = CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(player.getUniqueId());
+        } else {
+            crankedPotionPlayer = CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(sender.getUniqueId());
+        }
+
+
         sender.sendMessage(CC.translate("&7"));
         sender.sendMessage(CC.translate("&b&lPotions Debug"));
         sender.sendMessage(CC.translate("&5Highest Level Speed: &f" + crankedPotionPlayer.getHighestLevel(PotionEffectType.SPEED)));
@@ -41,5 +50,12 @@ public class DebugPotionsCommand extends CommandBase {
         }
         sender.sendMessage(CC.translate("&7"));
 
+    }
+
+    @SubCommand("clear")
+    @Permission("cranked.admin")
+    @WrongUsage("&c/debugpots clear <player>")
+    public void mainCommand(CommandSender sender, Player player)  {
+        PotionEffectUtils.clearPlayerEffects(player);
     }
 }

@@ -15,33 +15,31 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import java.text.DecimalFormat;
 
 public class DamageHandler {
-
-    private final FileConfiguration config;
+    private final CrankedUtils plugin;
     private final DecimalFormat df;
 
     public DamageHandler(CrankedUtils plugin) {
-        AbstractConfig abstractConfig = plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY);
-        this.config = abstractConfig.getConfig();
+        this.plugin = plugin;
         this.df = new DecimalFormat("#.##");
     }
 
     public void cancelDamage(EntityDamageEvent event, String reason) {
         event.setDamage(0);
-        if (this.config.getBoolean("debug-enabled") && event.getEntity() instanceof LivingEntity) {
+        if (this.plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY).getConfig().getBoolean("debug-enabled") && event.getEntity() instanceof LivingEntity) {
             this.sendDebugMessage(event.getEntity(), "&c&lDMG Canceled &7(Reason: " + reason + "&7)");
         }
     }
 
     public void setDamage(EntityDamageEvent event, double amount, String reason) {
         event.setDamage(amount);
-        if (this.config.getBoolean("debug-enabled") && event.getEntity() instanceof LivingEntity) {
+        if (this.plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY).getConfig().getBoolean("debug-enabled") && event.getEntity() instanceof LivingEntity) {
             this.sendDebugMessage(event.getEntity(), "&c&lDMG &7(&b=" + this.formatDamageAmount(amount) + " DMG&7) &7(Reason: " + reason + "&7)");
         }
     }
 
     public void damage(LivingEntity victim, double amount, String reason) {
         victim.damage(amount);
-        if (this.config.getBoolean("debug-enabled")) {
+        if (this.plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY).getConfig().getBoolean("debug-enabled")) {
             this.sendDebugMessage(victim, "&c&l " + this.formatDamageAmount(amount) + " DMG &7(Reason: " + reason + "&7)");
         }
     }
@@ -62,7 +60,7 @@ public class DamageHandler {
 
         double getNewHealth = Math.max(to.getHealth() - amount, 0);
 
-        if (this.config.getBoolean("debug-enabled") && to instanceof Player) {
+        if (this.plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY).getConfig().getBoolean("debug-enabled") && to instanceof Player) {
             this.sendDebugMessage(to, "&c&l- " + this.formatDamageAmount(amount) + " Health &7(Damage Cause: " + damageCause + "&7)");
         }
 
@@ -77,7 +75,7 @@ public class DamageHandler {
 
         entity.setHealth(finalHealth);
 
-        if (this.config.getBoolean("debug-enabled")) {
+        if (this.plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY).getConfig().getBoolean("debug-enabled")) {
             this.sendDebugMessage(entity, "&a&l+ " + this.formatDamageAmount(amount) + " HP &7(Heal Reason: " + healReason + "&7)");
         }
 
@@ -93,7 +91,7 @@ public class DamageHandler {
         if (!WorldGuardUtils.canPvPInRegion(attacker) || !WorldGuardUtils.canPvPInRegion(victim)) return;
         double oldDamage = event.getDamage();
         double newDamage = oldDamage * increaseAmount;
-        if (this.config.getBoolean("debug-enabled")) {
+        if (this.plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY).getConfig().getBoolean("debug-enabled")) {
             LivingEntity entity = (LivingEntity) event.getEntity();
             double oldHealth = entity.getHealth();
             double healthDifference = this.getHealthDifference(entity.getHealth(), oldHealth);
@@ -109,7 +107,7 @@ public class DamageHandler {
         double oldDamage = event.getDamage();
         double newDamage = event.getDamage() * decreaseAmount;
 
-        if (this.config.getBoolean("debug-enabled")) {
+        if (this.plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY).getConfig().getBoolean("debug-enabled")) {
             this.sendDebugMessage(event.getEntity(), "&c&l\u2B07 Damage &7(&c-" + Math.round(amountInPercentage) + "%&7) &7(&a" + this.formatDamageAmount(oldDamage) + " &7-> &c" + this.formatDamageAmount(newDamage) + "&7) (Damage Cause: &f" + damageCause + "&7)");
         }
 
