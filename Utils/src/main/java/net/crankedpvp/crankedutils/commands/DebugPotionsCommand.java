@@ -29,10 +29,15 @@ public class DebugPotionsCommand extends CommandBase {
 
         if (player != null) {
             crankedPotionPlayer = CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(player.getUniqueId());
+
         } else {
             crankedPotionPlayer = CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(sender.getUniqueId());
         }
 
+        if (crankedPotionPlayer == null) {
+            sender.sendMessage(CC.translate("&cNo potion effects"));
+            return;
+        }
 
         sender.sendMessage(CC.translate("&7"));
         sender.sendMessage(CC.translate("&b&lPotions Debug"));
