@@ -49,7 +49,6 @@ public class DiscordListener implements EventListener {
                         Bukkit.getScheduler().runTaskAsynchronously(this.plugin, () -> {
                             this.plugin.getDatabaseManager().insert(playerId, user.getIdLong());
                         });
-                        this.plugin.getChatListener().updateNitroBoosters();
                     }
                 }
             }

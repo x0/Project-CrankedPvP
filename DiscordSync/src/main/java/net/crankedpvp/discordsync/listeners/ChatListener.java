@@ -37,17 +37,12 @@ public class ChatListener implements Listener {
         this.plugin = plugin;
         this.crankedDiscord = plugin.getJda().getGuildById(DiscordSettings.SERVER_ID);
 
+        Bukkit.getScheduler().scheduleAsyncRepeatingTask(plugin, ChatListener.this::updateNitroBoosters, 100L, 300*20);
 
-        (new BukkitRunnable() {
-            public void run() {
-                ChatListener.this.updateNitroBoosters();
-            }
-        }).runTaskTimer(plugin, 400L, 6000L);
     }
 
     public void updateNitroBoosters() {
         if (this.plugin.getDatabaseManager().isConnected()) {
-            Bukkit.getScheduler().runTaskAsynchronously(this.plugin, () -> {
                 Map<UUID, Long> uuidUserMap = this.plugin.getDatabaseManager().fetchMap();
                 Set<UUID> toAddBoosters =  new HashSet<>();
                 Set<UUID> toAddLeaders =  new HashSet<>();
@@ -83,13 +78,13 @@ public class ChatListener implements Listener {
                 Bukkit.getScheduler().runTask(this.plugin, () -> nitroBoosterList.addAll(toAddBoosters));
                 Bukkit.getScheduler().runTask(this.plugin, () -> youtuberList.addAll(toAddYoutubers));
                 Bukkit.getScheduler().runTask(this.plugin, () -> famousList.addAll(toAddFamous));
-                Bukkit.getScheduler().runTaskLater(this.plugin, () -> {
+                Bukkit.getScheduler().runTaskLaterAsynchronously(this.plugin, () -> {
                     for (Player player : Bukkit.getOnlinePlayers()) {
                         checkPermissions(player);
                     }
                 }, 20L);
 
-            });
+
         }
     }
 

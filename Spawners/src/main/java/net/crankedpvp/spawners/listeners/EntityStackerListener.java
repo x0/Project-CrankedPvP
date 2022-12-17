@@ -3,6 +3,7 @@ package net.crankedpvp.spawners.listeners;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
@@ -127,14 +128,15 @@ public class EntityStackerListener implements Listener {
             int keyGrindLevel = 1;
 
             if (inGoblinSet) {
-                if (Math.random() <= 0.075)
+                if (Math.random() <= 0.095)
                     amountMobsToKill++;
             }
 
 
             if (!ItemUtils.isAirOrNull(p.getItemInHand())) {
-                EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(p.getItemInHand());
-                 keyGrindLevel = enchantedItemBuilder.hasEnchantment("keygrind") ? (1 + (enchantedItemBuilder.getEnchantmentLevel("keygrind"))) : 1;
+                if (CrankedEnchantsAPI.hasWeaponEnchantment(p, "keygrind")) {
+                    keyGrindLevel = CrankedEnchantsAPI.getEnchantmentLevel(p, "keygrind");
+                }
             }
 
             double chanceKeys = Math.random();
@@ -213,18 +215,18 @@ public class EntityStackerListener implements Listener {
 
 
     private void attemptGiveKey(Player player, double chance) {
-        double LEGKEY_CHANCE = 0.0030;
+        double LEGKEY_CHANCE = 0.001;
         if (chance <= LEGKEY_CHANCE) {
             addKey(player, CrateKeyType.LEGENDARY_KEY);
             return;
         }
 
-        double RAREKEY_CHANCE = 0.03;
+        double RAREKEY_CHANCE = 0.015;
         if (chance <= RAREKEY_CHANCE) {
             addKey(player, CrateKeyType.RARE_KEY);
             return;
         }
-        double COMMON_CHANCE = 0.06;
+        double COMMON_CHANCE = 0.04;
         if (chance <= COMMON_CHANCE) {
             addKey(player, CrateKeyType.COMMON_KEY);
         }

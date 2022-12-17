@@ -51,8 +51,10 @@ public class Silence extends WeaponDamageEventEnchant {
                 silenceTime += CrankedEnchantsAPI.getWeaponEnchantmentLevel(attacker, "solitude");
             }
 
-            if(StarItemsAPI.getStarItemFromCache(attacker).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("modernblindfold"))) {
-                silenceTime += 2;
+            if (attacker.getInventory().getHelmet() != null && StarItemsAPI.itemHasStarItemEquipped(attacker.getInventory().getHelmet())) {
+                if (StarItemsAPI.getStarItemFromCache(attacker).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("modernblindfold"))) {
+                    silenceTime += 2;
+                }
             }
 
             Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> silenceCache.setSilenced(false), silenceTime * 20L);

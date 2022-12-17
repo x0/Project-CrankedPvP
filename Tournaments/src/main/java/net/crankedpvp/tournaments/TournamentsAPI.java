@@ -1,5 +1,6 @@
 package net.crankedpvp.tournaments;
 
+import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.tournaments.managers.TournamentManager;
 import net.crankedpvp.tournaments.struct.TournamentMatch;
 import net.crankedpvp.tournaments.struct.TournamentPlayer;
@@ -15,6 +16,7 @@ public class TournamentsAPI {
         player.getInventory().clear();
         player.getInventory().setArmorContents(new ItemStack[4]);
         player.getActivePotionEffects().clear();
+        CrankedEnchantsAPI.clearEnchantsFromCache(player);
     }
 
     public static TournamentTeam getTournamentTeamFromPlayer(Player player) {

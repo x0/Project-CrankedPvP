@@ -3,6 +3,8 @@ package net.crankedpvp.duels.listeners;
 import net.crankedpvp.collect.CollectPlugin;
 import net.crankedpvp.collect.struct.CollectCategory;
 import net.crankedpvp.collect.struct.CollectType;
+import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
+import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
@@ -165,7 +167,9 @@ public class PlayerDeathListener implements Listener {
         player.getInventory().setChestplate(null);
         player.getInventory().setLeggings(null);
         player.getInventory().setBoots(null);
+        CrankedEnchantsAPI.clearEnchantsFromCache(player);
         PotionEffectUtils.clearPlayerEffects(player);
+        CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(player.getUniqueId()).getPotionCacheMap().clear();
         player.getActivePotionEffects().clear();
         player.setWalkSpeed(0.2F);
     }

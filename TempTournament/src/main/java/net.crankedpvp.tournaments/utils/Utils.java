@@ -1,6 +1,7 @@
 package net.crankedpvp.tournaments.utils;
 
 
+import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -83,6 +84,7 @@ public class Utils {
         player.getInventory().setChestplate(null);
         player.getInventory().setLeggings(null);
         player.getInventory().setBoots(null);
+        CrankedEnchantsAPI.clearEnchantsFromCache(player);
         PotionEffectUtils.clearPlayerEffects(player);
 
         CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(player.getUniqueId()).getPotionCacheMap().clear();
