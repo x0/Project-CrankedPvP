@@ -20,7 +20,6 @@ import net.crankedpvp.spawners.events.StackedMobDeathEvent;
 import net.crankedpvp.spawners.language.Language;
 import net.crankedpvp.spawners.utils.MobStackerUtils;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.entity.Creature;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -31,7 +30,6 @@ import org.bukkit.event.entity.EntityDamageEvent;
 
 import java.text.DecimalFormat;
 import java.util.*;
-import java.util.concurrent.ThreadLocalRandom;
 
 public class EntityStackerListener implements Listener {
 
@@ -213,22 +211,21 @@ public class EntityStackerListener implements Listener {
         }
     }
 
-    private double legKeyChance = 0.0075;
-    private double rareKeyChance = 0.035;
-    private double commonKeyChance = 0.065;
-
 
     private void attemptGiveKey(Player player, double chance) {
-        if (chance <= legKeyChance) {
+        double LEGKEY_CHANCE = 0.0075;
+        if (chance <= LEGKEY_CHANCE) {
             addKey(player, CrateKeyType.LEGENDARY_KEY);
             return;
         }
 
-        if (chance <= rareKeyChance) {
+        double RAREKEY_CHANCE = 0.035;
+        if (chance <= RAREKEY_CHANCE) {
             addKey(player, CrateKeyType.RARE_KEY);
             return;
         }
-        if (chance <= commonKeyChance) {
+        double COMMON_CHANCE = 0.065;
+        if (chance <= COMMON_CHANCE) {
             addKey(player, CrateKeyType.COMMON_KEY);
         }
     }
