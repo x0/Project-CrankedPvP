@@ -15,12 +15,12 @@ public class UnderworldLevelSkip {
     public static ItemStack getItem(int amount) {
         ItemBuilder itemBuilder = new ItemBuilder(LEVEL_SKIP_MATERIAL)
                 .setAmount(amount)
-                .setName("&4Underworld Level Skip")
+                .setName("&4&lUnderworld Level Skip")
                 .setLore(
                         "&7&oAncient item used to",
                         "&7&oskip an underworld level underworld",
                         "",
-                        "&6&lUsage",
+                        "&f&lUsage",
                         "&7Right-Click to skip one",
                         "&7underworld level"
                 )

@@ -21,6 +21,7 @@ public class UnderworldUtils {
     }
 
     public static boolean isLevelSkip(ItemStack itemStack) {
+        if (ItemUtils.isAirOrNull(itemStack)) return false;
         if (itemStack.getType() != LEVEL_SKIP_MATERIAL) return false;
 
         NBTItem nbtItem = new NBTItem(itemStack);
