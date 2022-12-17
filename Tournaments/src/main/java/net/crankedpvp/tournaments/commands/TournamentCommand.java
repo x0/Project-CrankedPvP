@@ -83,14 +83,6 @@ public class TournamentCommand extends CommandBase {
             return;
         }
 
-        /*
-        if(plugin.getTournamentManager().getTournamentParticipants().contains(player)) {
-            player.sendMessage(CC.translate("&cYou are already in the tournament"));
-            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
-            return;
-        }
-
-         */
 
         if(!InventoryUtils.isEmptyInventory(player)) {
             player.sendMessage(CC.translate("&cYou must have an empty inventory to join the tournament"));
@@ -117,12 +109,18 @@ public class TournamentCommand extends CommandBase {
         }
 
         TournamentTeam tournamentTeam = new TournamentTeam(TeamsAPI.getTeamFromPlayer(player));
+        if(plugin.getTournamentManager().getTournamentParticipants().contains(tournamentTeam)) {
+            player.sendMessage(CC.translate("&cYou are already in the tournament"));
+            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+            return;
+        }
         this.finish(tournamentTeam);
 
 
     }
 
     private void finish(TournamentTeam tournamentTeam) {
+
         plugin.getTournamentManager().getTournamentParticipants().add(tournamentTeam);
         tournamentTeam.playSound(Sound.ORB_PICKUP);
         tournamentTeam.sendMessage("&aYou have successfully joined the tournament");
@@ -140,7 +138,7 @@ public class TournamentCommand extends CommandBase {
         TournamentTeam tournamentTeam = new TournamentTeam(TeamsAPI.getTeamFromPlayer(player));
 
         if(plugin.getTournamentManager().getTournamentParticipants().contains(tournamentTeam)) {
-            player.sendMessage(CC.translate("&cYour team is already in the tournament"));
+            player.sendMessage(CC.translate("&cYou are already in the tournament"));
             player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
             return false;
         }

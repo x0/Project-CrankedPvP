@@ -25,6 +25,24 @@ public class StartHelpInventory {
 
         this.setupKitsButton();
         this.setupGKitsButton();
+
+        this.setupGrindingButton();
+    }
+
+    private void setupGrindingButton() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.BLAZE_ROD, "&6&lBlaze Grinding",
+                "&7Blaze grinding is where you kill",
+                "&7blazes and receive keys, money, and",
+                "&7exp in return.",
+                "",
+                "&7To get started, do the following;",
+                "&7- Open your starter bundle",
+                "&7- Execute /wild (or fly to an open space)",
+                "&7- Place a chunk buster down",
+                "&7- Place your blaze spawners down",
+                "&7- Kill blazes repetitively",
+                "&7- More kills -> more loot");
+        this.startingHelpInventory.addItem(new GuiItem(itemBuilder.colorize().build()));
     }
 
     private void setupKitsButton() {

@@ -101,9 +101,9 @@ public class SlotBotInventory {
         this.gameStatus = GameStatus.FINISHING;
         if(this.player.getOpenInventory().getTopInventory().getTitle().equals("Slot Bot")) {
             for(int i = 0; i < rewards; i++) {
-                ItemStack randomReward = SlotBotAPI.getRandomItem();
+                ItemStack randomReward = LootTableAPI.getRandomLootItem(LootTableType.SLOTBOT);
                 this.slotBotInventory.updateItem(12 + i, new GuiItem(randomReward));
-                LootFilterAPI.giveLootTableItem(player, LootTable.SLOT_BOT, LootTableAPI.getRandomLootItem(LootTableType.SLOTBOT));
+                LootFilterAPI.giveLootTableItem(player, LootTable.SLOT_BOT, randomReward);
                 //PlayerUtils.giveOrDropProtectedItem(player, randomReward, 5);
                 //this.player.getInventory().addItem(randomReward);
             }

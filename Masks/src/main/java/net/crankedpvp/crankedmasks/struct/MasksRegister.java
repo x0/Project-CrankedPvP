@@ -22,7 +22,7 @@ public class MasksRegister {
 
     public void initialize() {
         this.registerAll(
-            new SantaMask(),
+            //new SantaMask(),
                 new GhostMask(),
                 new PartyMask(),
                 new ReindeerMask(),

@@ -1,6 +1,5 @@
 package net.crankedpvp.help.inventory;
 
-import dev.triumphteam.gui.components.GuiType;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
@@ -16,7 +15,7 @@ public class HelpInventory {
     private final Gui helpMenuInventory;
 
     public HelpInventory() {
-        this.helpMenuInventory = new Gui(GuiType.HOPPER, "CrankedPvP Help Menu");
+        this.helpMenuInventory = new Gui(1, "CrankedPvP Help Menu");
         this.helpMenuInventory.setDefaultClickAction(event -> event.setCancelled(true));
         setupInformationItem();
         setupPvPHelpItem();
