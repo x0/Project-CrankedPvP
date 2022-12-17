@@ -1,6 +1,11 @@
 package net.crankedpvp.crankedutils.utils;
 
+import net.crankedpvp.crankedutils.CrankedUtils;
+import net.crankedpvp.crankedutils.enums.ArmorType;
+import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
@@ -73,5 +78,23 @@ public final class InventoryUtils {
         if(playerInventory.getLeggings() != null) return true;
         return playerInventory.getBoots() != null;
     }
+
+    public static void clearInventory(Player player) {
+        player.getInventory().clear();
+        player.getInventory().setArmorContents(new ItemStack[4]);
+        PotionEffectUtils.clearPlayerEffects(player);
+        CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(player.getUniqueId()).getPotionCacheMap().clear();
+        player.getActivePotionEffects().clear();
+
+        ArmorEquipEvent armorEquipEvent1 = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.BOOTS, new ItemStack(Material.AIR), new ItemStack(Material.AIR));
+        Bukkit.getServer().getPluginManager().callEvent(armorEquipEvent1);
+        ArmorEquipEvent armorEquipEvent2 = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.LEGGINGS, new ItemStack(Material.AIR), new ItemStack(Material.AIR));
+        Bukkit.getServer().getPluginManager().callEvent(armorEquipEvent2);
+        ArmorEquipEvent armorEquipEvent3 = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.CHESTPLATE, new ItemStack(Material.AIR), new ItemStack(Material.AIR));
+        Bukkit.getServer().getPluginManager().callEvent(armorEquipEvent3);
+        ArmorEquipEvent armorEquipEvent4 = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.HELMET, new ItemStack(Material.AIR), new ItemStack(Material.AIR));
+        Bukkit.getServer().getPluginManager().callEvent(armorEquipEvent4);
+    }
+
 
 }
