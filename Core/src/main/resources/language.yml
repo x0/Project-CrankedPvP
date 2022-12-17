@@ -92,3 +92,6 @@ KIT_NO_ACCESS: "&c&lKit &8➥ &7You do not have access to this kit"
 
 ENABLED_BOSS_DEATH_MESSAGES: "&a&lCore &8➥ &7You &a&lENABLED&7 Boss Death Messages"
 DISABLED_BOSS_DEATH_MESSAGES: "&a&lCore &8➥ &7You &c&lDISABLED&7 Boss Death Messages"
+
+LOOKING_FOR_FACTION: "&a&lFactions &8➥ &f%player_displayname% &7is looking for a faction (&f/lff&7)!"
+LOOKING_FOR_FACTION_COOLDOWN: "&a&lFactions &8➥ &7You cannot use &f/lff&7 for another &f%time%&7!"

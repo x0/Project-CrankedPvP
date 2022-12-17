@@ -77,6 +77,8 @@ public enum Language {
     heal_cooldown,
     HEALED,
     HEAL_COOLDOWN,
+    LOOKING_FOR_FACTION,
+    LOOKING_FOR_FACTION_COOLDOWN,
     ADMIN_RELOADED
 
 
