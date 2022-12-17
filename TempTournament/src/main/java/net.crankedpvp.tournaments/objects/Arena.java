@@ -1,0 +1,24 @@
+package net.crankedpvp.tournaments.objects;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+import net.crankedpvp.tournaments.utils.Pair;
+import org.bukkit.Location;
+
+@Getter @AllArgsConstructor @Setter
+public class Arena {
+
+    private String id;
+    private Pair<Location, Location> locations;
+    private Pair<TournamentPlayer, TournamentPlayer> currentlyFighting;
+    private int currentTimeStamp;
+    private boolean inUse;
+
+    public void reset() {
+        this.currentlyFighting = new Pair<>(null, null);
+        this.inUse = false;
+        this.currentTimeStamp = 0;
+    }
+
+}

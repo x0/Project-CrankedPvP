@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>ProjectCranked</artifactId>
+        <groupId>net.crankedpvp</groupId>
+        <version>1.0</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>TempTournament</artifactId>
+
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <artifactId>Utils</artifactId>
+            <groupId>net.crankedpvp</groupId>
+        </dependency>
+        <dependency>
+            <artifactId>Teams</artifactId>
+            <groupId>net.crankedpvp</groupId>
+            <version>1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Enchants</artifactId>
+            <version>1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>StarItems</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>AdminWeapons</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Masks</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Lootboxes</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Armor</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>StorageUtilsShaded</artifactId>
+            <version>1.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/../StorageUtils/target/StorageUtils-1.0-shaded.jar</systemPath>
+        </dependency>
+    </dependencies>
+
+</project>

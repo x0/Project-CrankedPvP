@@ -72,35 +72,21 @@ public class SpiderPet extends Pet {
         for(Player target : PVPUtils.getNearbyEnemyPlayersExceptPlayer(player, radius)) {
             if(StarItemsAPI.playerHasStarItem(target, "frostbite")) continue;
             Location location = target.getLocation();
-            target.setVelocity(new Vector(0, 0.8, 0));
 
-            Block topBlock = location.clone().add(0, 2, 0).getBlock();
-            Block underBlock = location.clone().add(0, 1, 0).getBlock();
+            Block underBlock = location.clone().getBlock();
 
-            Material topBlockType = topBlock.getType();
             Material underBlockType = underBlock.getType();
 
             boolean setAtLeastOne = false;
 
-            if(topBlockType == Material.AIR) {
-                BlockUtil.setBlockFast(topBlock, Material.WEB.getId(), (byte) 0, false);
-                //topBlock.setType(Material.WEB);
-                setAtLeastOne = true;
-            }
-
             if(underBlockType == Material.AIR) {
-                //underBlock.setType(Material.WEB);
                 BlockUtil.setBlockFast(underBlock, Material.WEB.getId(), (byte) 0, false);
                 setAtLeastOne = true;
             }
 
             if(setAtLeastOne) {
                 Bukkit.getScheduler().runTaskLater(CrankedPets.getInstance(), () -> {
-                    if(topBlock.getType() == Material.WEB) {
-                        //topBlock.setType(Material.AIR);
-                        BlockUtil.setAir(topBlock, true);
 
-                    }
 
                     if (underBlock.getType() == Material.WEB) {
                         //underBlock.setType(Material.AIR);

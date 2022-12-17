@@ -1,0 +1,7 @@
+name: CrankedTournaments
+main: net.crankedpvp.tournaments.CrankedTournaments
+version: ${git.total.commit.count}.0
+description: "§fCommit ID: §a${git.commit.id.abbrev}"
+website: https://crankedpvp.net/
+depend: [ WorldGuard, CrankedUtils ]
+softdepend: [ Essentials, Factions, Vault, ProtocolLib ]

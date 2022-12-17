@@ -14,14 +14,14 @@ public class GodsetUtils {
 
         enchantments.put("boots", Arrays.asList(
                 "enlighted",
-                "gears",
                 "rocketescape",
                 "valor",
                 "angelic",
                 "tank",
                 "armored",
                 "poisoned",
-                "metaphysical"
+                "metaphysical",
+                "gears"
         ));
 
         enchantments.put("leggings", Arrays.asList(

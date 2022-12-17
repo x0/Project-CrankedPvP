@@ -132,7 +132,7 @@ public class EntityStackerListener implements Listener {
             }
 
 
-            if (ItemUtils.isAirOrNull(p.getItemInHand())) {
+            if (!ItemUtils.isAirOrNull(p.getItemInHand())) {
                 EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(p.getItemInHand());
                  keyGrindLevel = enchantedItemBuilder.hasEnchantment("keygrind") ? (1 + (enchantedItemBuilder.getEnchantmentLevel("keygrind"))) : 1;
             }
@@ -213,18 +213,18 @@ public class EntityStackerListener implements Listener {
 
 
     private void attemptGiveKey(Player player, double chance) {
-        double LEGKEY_CHANCE = 0.0075;
+        double LEGKEY_CHANCE = 0.0030;
         if (chance <= LEGKEY_CHANCE) {
             addKey(player, CrateKeyType.LEGENDARY_KEY);
             return;
         }
 
-        double RAREKEY_CHANCE = 0.035;
+        double RAREKEY_CHANCE = 0.03;
         if (chance <= RAREKEY_CHANCE) {
             addKey(player, CrateKeyType.RARE_KEY);
             return;
         }
-        double COMMON_CHANCE = 0.065;
+        double COMMON_CHANCE = 0.06;
         if (chance <= COMMON_CHANCE) {
             addKey(player, CrateKeyType.COMMON_KEY);
         }
