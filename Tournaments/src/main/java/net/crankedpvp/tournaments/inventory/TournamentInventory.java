@@ -13,6 +13,7 @@ import java.util.Map;
 
 
 public class TournamentInventory {
+    private boolean active;
     private final Gui crankedTournamenmtsInventory;
 
     public Gui getUI() {
@@ -21,6 +22,7 @@ public class TournamentInventory {
 
 
     public TournamentInventory(Player player) {
+        this.active = CrankedTournaments.getInstance().getTournamentManager().isActive();
         this.crankedTournamenmtsInventory = new Gui(3, "Cranked Tournaments");
         this.crankedTournamenmtsInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.crankedTournamenmtsInventory.setItem(2, 5, new GuiItem(buildTournamentInfoItem()));
@@ -86,7 +88,7 @@ public class TournamentInventory {
     }
 
     private ItemStack buildTournamentInfoItem() {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.EYE_OF_ENDER, "&c&lCranked Tournaments",
+        ItemBuilder itemBuilder = new ItemBuilder(Material.EYE_OF_ENDER, "&c&lCranked Tournaments &8(" + (this.active ? "&a&lACTIVE&" : "&c&lINACTIVE") + "&8)",
                 "&7Tournaments are a series of duels until",
                 "&7one team or player is the only one",
                 "&7remaining.",
@@ -96,18 +98,22 @@ public class TournamentInventory {
                 "&7you are the best.");
 
 
-        Map<String, Arena> arenaMap = CrankedTournaments.getInstance().getArenaRegister().getArenas();
-        arenaMap.values().forEach(arena -> {
-            String inUse = arena.isInUse() ? "&c&lACTIVE" : "&a&lOPEN";
-            itemBuilder.addLoreLine("");
-            itemBuilder.addLoreLine("&c&l" + arena.getId());
-            if(arena.isInUse())
-                itemBuilder.addLoreLine(" &f* &c" + arena.getCurrentlyFighting().getLeft().getLeader().getName() + "'s Team &fvs &c" + arena.getCurrentlyFighting().getRight().getLeader().getName() + "'s team");
-            itemBuilder.addLore(" &f* &f&lStatus: " + inUse);
-        });
+        if(this.active) {
+            Map<String, Arena> arenaMap = CrankedTournaments.getInstance().getArenaRegister().getArenas();
+            arenaMap.values().forEach(arena -> {
+                if(arena.isInUse()) {
+                    itemBuilder.addLoreLine("");
+                    itemBuilder.addLoreLine("&c&l" + arena.getId());
+                    itemBuilder.addLoreLine(" &f* &c" + arena.getCurrentlyFighting().getLeft().getLeader().getName() + "'s Team &fvs &c" + arena.getCurrentlyFighting().getRight().getLeader().getName() + "'s team");
+                }
+            });
 
-        itemBuilder.addLoreLine("");
-        itemBuilder.addLoreLine("&fPlayers Remaining: &c" +CrankedTournaments.getInstance().getTournamentManager().getTournamentParticipants().size());
+            itemBuilder.addLoreLine("");
+            itemBuilder.addLoreLine("&fPlayers Remaining: &c" + CrankedTournaments.getInstance().getTournamentManager().getTournamentParticipants().size());
+        } else {
+            itemBuilder.addLoreLine("");
+            itemBuilder.addLoreLine("&fStatus: &c&lINACTIVE");
+        }
         return itemBuilder.setGlowing().colorize().build();
 
     }
