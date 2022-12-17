@@ -5,6 +5,7 @@ import net.crankedpvp.tournaments.managers.TournamentManager;
 import net.crankedpvp.tournaments.objects.TournamentMatch;
 import net.crankedpvp.tournaments.objects.TournamentPlayer;
 import net.crankedpvp.tournaments.utils.Utils;
+import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
@@ -73,12 +74,18 @@ public class TournamentDeathListener implements Listener {
                 victim.increaseDeaths();
                 victim.increaseLosses();
 
-                Utils.emptyInventory(victim.getPlayer());
-                Utils.emptyInventory(attacker.getPlayer());
+
                 victim.getPlayer().setHealth(victim.getPlayer().getMaxHealth());
                 attacker.getPlayer().setHealth(attacker.getPlayer().getMaxHealth());
                 attacker.getPlayer().setFireTicks(0);
                 victim.getPlayer().setFireTicks(0);
+
+                TournamentPlayer finalVictim = victim;
+                TournamentPlayer finalAttacker = attacker;
+                Bukkit.getScheduler().runTaskLater(astroTournamentsPlugin, ()-> {
+                    Utils.emptyInventory(finalVictim.getPlayer());
+                    Utils.emptyInventory(finalAttacker.getPlayer());
+                }, 5L);
 
 
             }

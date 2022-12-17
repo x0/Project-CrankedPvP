@@ -83,11 +83,8 @@ public class Utils {
         player.getInventory().setChestplate(null);
         player.getInventory().setLeggings(null);
         player.getInventory().setBoots(null);
-        try {
-            PotionEffectUtils.clearPlayerEffects(player);
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        }
+        PotionEffectUtils.clearPlayerEffects(player);
+
         CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(player.getUniqueId()).getPotionCacheMap().clear();
 
     }
