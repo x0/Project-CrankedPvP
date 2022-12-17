@@ -3,8 +3,8 @@ package net.crankedpvp.tournaments.tasks;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.Clickable;
 import net.crankedpvp.tournaments.CrankedTournaments;
+import net.crankedpvp.tournaments.constants.TournamentStatus;
 import org.bukkit.Bukkit;
-import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -15,11 +15,10 @@ public class TournamentStartTask extends BukkitRunnable {
 
     public TournamentStartTask(CrankedTournaments plugin) {
         this.plugin = plugin;
-        if(!plugin.getTournamentManager().isActive()) {
+        if(plugin.getTournamentManager().isInactive()) {
             return;
         }
         this.seconds = 31;
-        this.runTaskTimer(plugin, 20L * 2, 20L);
     }
 
     @Override
@@ -27,17 +26,14 @@ public class TournamentStartTask extends BukkitRunnable {
         this.seconds--;
         if(this.seconds == 0) {
 
-            if(plugin.getTournamentManager().getTournamentParticipants().size() == 0) {
-                plugin.getTournamentManager().getTournamentParticipants().clear();
-                plugin.getTournamentManager().getTeamQueue().clear();
-                plugin.getTournamentManager().setActive(false);
-                plugin.getTournamentManager().setJoinable(false);
+            if(plugin.getTournamentManager().getTeamQueue().size() == 0) {
+                plugin.getTournamentManager().end();
                 Bukkit.broadcastMessage(CC.translate("&cThe ongoing tournament event has been forcefully ended"));
                 return;
             }
 
             plugin.getTournamentManager().setupQueue();
-            plugin.getTournamentManager().setJoinable(false);
+            plugin.getTournamentManager().setStatus(TournamentStatus.ACTIVE);
 
             Bukkit.broadcastMessage("");
             Bukkit.broadcastMessage(CC.translate("&c&lCranked Tournaments &f(" + plugin.getTournamentManager().getTournamentTeamSizeFixedString() + " Tournament)"));
@@ -47,8 +43,7 @@ public class TournamentStartTask extends BukkitRunnable {
             Bukkit.broadcastMessage(CC.translate("&cTournament entry has now &c&nCLOSED"));
             Bukkit.broadcastMessage("");
 
-
-            this.plugin.getTournamentManager().putNextPlayersInArenas();
+            this.plugin.getTournamentManager().putNextPlayersInArena();
 
             return;
         }

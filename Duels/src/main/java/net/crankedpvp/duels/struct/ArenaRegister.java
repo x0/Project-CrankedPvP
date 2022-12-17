@@ -19,17 +19,4 @@ public class ArenaRegister extends NewSaveLoadManager<String, DuelArena> {
         return string;
     }
 
-    /*
-    private DuelsPlugin plugin;
-
-    @Getter
-    private List<DuelArena> duelArenas;
-    public ArenaRegister(DuelsPlugin plugin) {
-        this.plugin = plugin;
-        this.duelArenas = new ArrayList<>();
-    }
-
-     */
-
-
 }

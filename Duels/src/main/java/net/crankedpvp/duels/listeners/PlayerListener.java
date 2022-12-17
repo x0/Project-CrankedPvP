@@ -14,6 +14,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.event.player.*;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.Arrays;
 import java.util.Locale;
@@ -25,6 +26,8 @@ public class PlayerListener implements Listener {
         if(event.getPlayer() == null) return;
         if(!event.getPlayer().getWorld().getName().contains("tournament")) return;
         event.getPlayer().teleport(Bukkit.getWorld("world").getSpawnLocation(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
+        event.getPlayer().getInventory().setArmorContents(new ItemStack[4]);
+        event.getPlayer().getInventory().clear();
     }
 
 
