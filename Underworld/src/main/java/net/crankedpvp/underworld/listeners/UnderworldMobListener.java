@@ -61,6 +61,8 @@ public class UnderworldMobListener implements Listener {
         List<Player> topPlayerDamage = this.bossManager.getBossInfo(event.getEntity()).getTop3HighestDamage();
 
         for (Player player : topPlayerDamage) {
+            if (player == null) continue;
+            if (!player.isOnline()) return;
             UnderworldPlayer underworldPlayer = this.underworldPlayerManager.getOrCreate(player);
             UnderworldLevel underworldLevel = this.underworldLevelManager.getFromCache(underworldPlayer.getNextLevel());
 
