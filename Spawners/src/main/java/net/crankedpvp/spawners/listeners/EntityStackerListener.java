@@ -134,9 +134,8 @@ public class EntityStackerListener implements Listener {
 
 
             if (!ItemUtils.isAirOrNull(p.getItemInHand())) {
-                if (CrankedEnchantsAPI.hasWeaponEnchantment(p, "keygrind")) {
-                    keyGrindLevel = CrankedEnchantsAPI.getEnchantmentLevel(p, "keygrind");
-                }
+                EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(p.getItemInHand());
+                 keyGrindLevel = enchantedItemBuilder.hasEnchantment("keygrind") ? (2 + (enchantedItemBuilder.getEnchantmentLevel("keygrind"))) : 1;
             }
 
             double chanceKeys = Math.random();

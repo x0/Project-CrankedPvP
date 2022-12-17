@@ -1,5 +1,6 @@
 package net.crankedpvp.tournaments.listeners;
 
+import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.tournaments.CrankedTournaments;
 import net.crankedpvp.tournaments.managers.TournamentManager;
 import net.crankedpvp.tournaments.objects.TournamentMatch;
@@ -83,8 +84,8 @@ public class TournamentDeathListener implements Listener {
                 TournamentPlayer finalVictim = victim;
                 TournamentPlayer finalAttacker = attacker;
                 Bukkit.getScheduler().runTaskLater(astroTournamentsPlugin, ()-> {
-                    Utils.emptyInventory(finalVictim.getPlayer());
-                    Utils.emptyInventory(finalAttacker.getPlayer());
+                    InventoryUtils.clearInventory(finalVictim.getPlayer());
+                    InventoryUtils.clearInventory(finalAttacker.getPlayer());
                 }, 5L);
 
 

@@ -201,7 +201,7 @@ public class TournamentManager extends SaveLoadManager<TournamentPlayer> {
 
     public void end() {
         for (TournamentPlayer tournamentPlayer : getTournamentParticipants()) {
-            Utils.emptyInventory(tournamentPlayer.getPlayer());
+            InventoryUtils.clearInventory(tournamentPlayer.getPlayer());
             tournamentPlayer.setInTournament(false);
             tournamentPlayer.getPlayer().teleport(Bukkit.getWorld("world").getSpawnLocation(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
             tournamentPlayer.getPlayer().sendMessage(CC.translate("&c&l(!)&c The tournament has been force ended and you have been teleported to spawn!"));

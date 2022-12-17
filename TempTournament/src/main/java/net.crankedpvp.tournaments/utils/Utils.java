@@ -78,18 +78,6 @@ public class Utils {
         player.playSound(player.getLocation(), sound, 2.0F, 2.0F);
     }
 
-    public static void emptyInventory(Player player) {
-        player.getInventory().clear();
-        player.getInventory().setHelmet(null);
-        player.getInventory().setChestplate(null);
-        player.getInventory().setLeggings(null);
-        player.getInventory().setBoots(null);
-        CrankedEnchantsAPI.clearEnchantsFromCache(player);
-        PotionEffectUtils.clearPlayerEffects(player);
-
-        CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(player.getUniqueId()).getPotionCacheMap().clear();
-
-    }
 
     public static double round(double value, int precision) {
         int scale = (int) Math.pow(10, precision);

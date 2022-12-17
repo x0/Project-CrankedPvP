@@ -6,6 +6,7 @@ import net.crankedpvp.collect.struct.CollectType;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.duels.DuelsAPI;
@@ -145,7 +146,7 @@ public class PlayerDeathListener implements Listener {
 
     private void finalise(Player player) {
         player.teleport(Bukkit.getWorld("world").getSpawnLocation());
-        this.clearInventory(player);
+        InventoryUtils.clearInventory(player);
         SoundUtils.tryPlayErrorSound(player);
     }
 
@@ -161,16 +162,5 @@ public class PlayerDeathListener implements Listener {
         CollectPlugin.getInstance().getCollectManager().getOrCreate(player.getUniqueId().toString()).add(new CollectCategory(CollectType.DUEL, items.toArray(new ItemStack[items.size() - 1]), CC.RedB + "Your duel items", System.currentTimeMillis()));
     }
 
-    private void clearInventory(Player player) {
-        player.getInventory().clear();
-        player.getInventory().setHelmet(null);
-        player.getInventory().setChestplate(null);
-        player.getInventory().setLeggings(null);
-        player.getInventory().setBoots(null);
-        CrankedEnchantsAPI.clearEnchantsFromCache(player);
-        PotionEffectUtils.clearPlayerEffects(player);
-        CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(player.getUniqueId()).getPotionCacheMap().clear();
-        player.getActivePotionEffects().clear();
-        player.setWalkSpeed(0.2F);
-    }
+
 }

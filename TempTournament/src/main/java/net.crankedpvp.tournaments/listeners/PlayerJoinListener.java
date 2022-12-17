@@ -1,6 +1,7 @@
 package net.crankedpvp.tournaments.listeners;
 
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.tournaments.CrankedTournaments;
 import net.crankedpvp.tournaments.objects.TournamentPlayer;
 import net.crankedpvp.tournaments.utils.Utils;
@@ -15,7 +16,7 @@ public class PlayerJoinListener implements Listener {
     public void onJoin(PlayerJoinEvent event) {
         TournamentPlayer player = CrankedTournaments.instance.getTournamentManager().getTournamentPlayer(event.getPlayer().getUniqueId());
         if (player.isInTournament()) {
-            Utils.emptyInventory(player.getPlayer());
+            InventoryUtils.clearInventory(player.getPlayer());
             player.getPlayer().teleport(Bukkit.getWorld("world").getSpawnLocation(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
             player.getPlayer().sendMessage(CC.translate("&c&l(!)&c An error occured when leaving the tournament, your inventory has been cleared and you have been teleported to /spawn."));
             player.setInTournament(false);

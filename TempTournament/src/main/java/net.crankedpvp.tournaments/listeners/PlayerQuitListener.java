@@ -1,5 +1,6 @@
 package net.crankedpvp.tournaments.listeners;
 
+import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.tournaments.CrankedTournaments;
 import net.crankedpvp.tournaments.managers.TournamentManager;
 import net.crankedpvp.tournaments.objects.TournamentMatch;
@@ -64,8 +65,8 @@ public class PlayerQuitListener implements Listener {
                     astroTournamentsPlugin.getTournamentManager().putNextPlayersInArenas();
                 }, 20L);
 
-                Utils.emptyInventory(player1.getPlayer());
-                Utils.emptyInventory(player2.getPlayer());
+                InventoryUtils.clearInventory(player1.getPlayer());
+                InventoryUtils.clearInventory(player2.getPlayer());
 
                 return;
             }
@@ -121,8 +122,8 @@ public class PlayerQuitListener implements Listener {
                     astroTournamentsPlugin.getTournamentManager().putNextPlayersInArenas();
                 }, 20L);
 
-                Utils.emptyInventory(player1.getPlayer());
-                Utils.emptyInventory(player2.getPlayer());
+                InventoryUtils.clearInventory(player1.getPlayer());
+                InventoryUtils.clearInventory(player2.getPlayer());
 
                 return;
             }
