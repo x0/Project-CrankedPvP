@@ -11,6 +11,7 @@ import net.crankedpvp.crankedpets.pets.ExperiencePet;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.crankedutils.utils.XPUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
 import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.shards.ShardsAPI;
@@ -119,21 +120,32 @@ public class EntityStackerListener implements Listener {
             Player p = (Player) event.getDamager();
 
             ArmorSet goblinSet = CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("goblin");
-
-
-            int amount = 1;
+            boolean inGoblinSet = false;
             if (CrankedArmorAPI.getCurrentArmorSet(p) != null && CrankedArmorAPI.getCurrentArmorSet(p) == goblinSet) {
-                if (Math.random() <= 0.075)
-                    amount++;
+                inGoblinSet = true;
             }
-            mobStackerUtils.setStackSize(entity, mobStackerUtils.getStackSize(entity) - amount);
+
+            int amountMobsToKill = 1;
+            int keyGrindLevel = 1;
+
+            if (inGoblinSet) {
+                if (Math.random() <= 0.075)
+                    amountMobsToKill++;
+            }
 
 
-            for (int i = 0; i < amount; i++) {
+            if (ItemUtils.isAirOrNull(p.getItemInHand())) {
+                EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(p.getItemInHand());
+                 keyGrindLevel = enchantedItemBuilder.hasEnchantment("keygrind") ? (1 + (enchantedItemBuilder.getEnchantmentLevel("keygrind"))) : 1;
+            }
 
-                addMoney(p, event.getMoney(entity.getType()));
-                attemptGiveKey(p);
-                attemptGiveShard(p);
+            double chanceKeys = Math.random();
+            double chanceShard = Math.random();
+
+            chanceKeys*= keyGrindLevel;
+            chanceShard*=keyGrindLevel;
+
+            for (int i = 0; i < amountMobsToKill; i++) {
 
                 if (CrankedMasksAPI.hasMaskEquipped(p, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("tinker"))) {
                     exp *= 1.5;
@@ -146,12 +158,14 @@ public class EntityStackerListener implements Listener {
                 if (((ExperiencePet) CrankedPets.getInstance().getPetRegister().getPetFromID("experience")).getPlayersUsingExpPet().contains(p.getUniqueId())) {
                     exp *= ((ExperiencePet) CrankedPets.getInstance().getPetRegister().getPetFromID("experience")).getExpMultiplier();
                 }
+                addMoney(p, event.getMoney(entity.getType()));
+                attemptGiveKey(p, chanceKeys);
+                attemptGiveShard(p, chanceShard);
                 addExp(p, exp);
             }
             plugin.addPlayerToAfkGrinding(p);
+            mobStackerUtils.setStackSize(entity, mobStackerUtils.getStackSize(entity) - amountMobsToKill);
         }
-
-
     }
 
 
@@ -190,55 +204,32 @@ public class EntityStackerListener implements Listener {
         event.setCancelled(true);
     }
 
-    private final double shardPercentChance = 0.2;
 
-    private void attemptGiveShard(Player p) {
-        if (Math.random() * 100 > this.shardPercentChance) return;
-
-        int amount = new Random().nextInt(3);
-        ShardsAPI.addShards(p, amount);
-        p.sendMessage(CC.translate("&b&lShards &8➥ &7You have received &b" + amount + " &7shard(s) while grinding"));
+    private void attemptGiveShard(Player p, double chance) {
+        if (chance <= 0.01) {
+            int amount = new Random().nextInt((3 - 1) + 1) + 1;
+            ShardsAPI.addShards(p, amount);
+            p.sendMessage(CC.translate("&b&lShards &8➥ &7You have received &b" + amount + " &7shard(s) while grinding"));
+        }
     }
 
+    private double legKeyChance = 0.0075;
+    private double rareKeyChance = 0.035;
+    private double commonKeyChance = 0.065;
 
-    private void attemptGiveKey(Player player) {
-        if (player.getItemInHand() == null || player.getItemInHand().getType() == Material.AIR) return;
-        EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(player.getItemInHand());
-        double level = enchantedItemBuilder.hasEnchantment("keygrind") ? (1 + (enchantedItemBuilder.getEnchantmentLevel("keygrind"))) : 1;
-        if (Objects.equals(CrankedArmorAPI.getCurrentArmorSet(player), CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("goblin")))
-            level = level + 5;
 
-        ArmorSet armorSet = CrankedArmorAPI.getArmorSetFromWeaponInHand(player);
-        if (armorSet != null && Objects.equals(armorSet, CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("goblin")))
-            level = level + 5;
+    private void attemptGiveKey(Player player, double chance) {
+        if (chance <= legKeyChance) {
+            addKey(player, CrateKeyType.LEGENDARY_KEY);
+            return;
+        }
 
-        double chance = (Math.random() * 100);
-        if (chance > 99.6) {
+        if (chance <= rareKeyChance) {
             addKey(player, CrateKeyType.RARE_KEY);
             return;
-            /*
-            CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.RARE_KEY, 1);
-            player.playSound(player.getLocation(), Sound.ITEM_PICKUP, 1.0F, 1.0F);
-             */
         }
-        if (chance > 98.5) {
+        if (chance <= commonKeyChance) {
             addKey(player, CrateKeyType.COMMON_KEY);
-            return;
-            /*
-            CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.COMMON_KEY, 1);
-            player.playSound(player.getLocation(), Sound.ITEM_PICKUP, 1.0F, 1.0F);
-
-             */
-        }
-
-        if (level <= 1) return;
-        if (level < ThreadLocalRandom.current().nextInt(10000)) {
-            addKey(player, CrateKeyType.LEGENDARY_KEY);
-            /*
-            CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.LEGENDARY_KEY, 1);
-            player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 1.0F, 1.0F);
-            player.sendMessage(CC.translate("&6&lGrinding &8➥ &7You have received a &6Legendary &7key while grinding"));
-             */
         }
     }
 
@@ -247,13 +238,15 @@ public class EntityStackerListener implements Listener {
         if (this.playerKeyMap.containsKey(uuid)) {
             if (this.playerKeyMap.get(uuid).containsKey(keyType)) {
                 int amount = this.playerKeyMap.get(uuid).get(keyType);
-                this.playerKeyMap.get(uuid).put(keyType, amount);
+                this.playerKeyMap.get(uuid).put(keyType, amount + 1);
+            } else {
+                this.playerKeyMap.get(uuid).put(keyType, 1);
             }
-            this.playerKeyMap.get(uuid).put(keyType, 1);
+        } else {
+            Map<CrateKeyType, Integer> keyMap = new HashMap<>();
+            keyMap.put(keyType, 1);
+            this.playerKeyMap.put(uuid, keyMap);
         }
-        Map<CrateKeyType, Integer> keyMap = new HashMap<>();
-        keyMap.put(keyType, 1);
-        this.playerKeyMap.put(uuid, keyMap);
     }
 
     public void addExp(Player player, int exp) {

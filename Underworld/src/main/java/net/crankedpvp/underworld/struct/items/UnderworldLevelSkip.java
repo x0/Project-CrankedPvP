@@ -18,7 +18,7 @@ public class UnderworldLevelSkip {
                 .setName("&4&lUnderworld Level Skip")
                 .setLore(
                         "&7&oAncient item used to",
-                        "&7&oskip an underworld level underworld",
+                        "&7&oskip an underworld level.",
                         "",
                         "&4Usage",
                         "&7Right-Click this item to skip",
