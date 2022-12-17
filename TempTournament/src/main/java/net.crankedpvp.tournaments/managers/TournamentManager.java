@@ -159,8 +159,6 @@ public class TournamentManager extends SaveLoadManager<TournamentPlayer> {
             }
             enchantedItemBuilder.sortEnchantLore();
             enchantedItemBuilder.setProtected(true);
-            if(enchantedItemBuilder.hasEnchantment("gears")) enchantedItemBuilder.removeEnchantment("gears");
-
             ItemStack finalItem = enchantedItemBuilder.build();
             if(itemStack.getType() == Material.DIAMOND_HELMET) {
                 net.crankedpvp.crankedutils.utils.items.ItemBuilder itemBuilder1 = new ItemBuilder(finalItem);

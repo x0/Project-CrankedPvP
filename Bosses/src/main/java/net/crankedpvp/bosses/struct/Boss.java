@@ -198,7 +198,9 @@ public abstract class Boss implements Listener {
             case GIVE_TO_TOP_PLAYER:
                 if (this.showDeathMessage())
                     Language.BOSS_DAMAGE_TITLE.sendPlayers(this.getPlayersWhoReceiveBossDeathMessage(), s -> s.replace("{boss}", event.getBoss().getName()));
-                this.giveRewardsToOnePlayer(event, bossInfo, 1, bossInfo.getHighestDamage());
+
+                if (bossInfo.getHighestDamage() != null)
+                    this.giveRewardsToOnePlayer(event, bossInfo, 1, bossInfo.getHighestDamage());
                 break;
             case GIVE_TO_TOP_3_PLAYERS:
                 int i = 1;

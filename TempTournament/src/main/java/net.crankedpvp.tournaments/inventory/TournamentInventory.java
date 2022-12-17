@@ -5,10 +5,14 @@ import dev.triumphteam.gui.guis.GuiItem;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.tournaments.CrankedTournaments;
 import net.crankedpvp.tournaments.objects.Arena;
+import net.crankedpvp.tournaments.objects.TournamentPlayer;
+import net.crankedpvp.tournaments.utils.Utils;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 
@@ -26,6 +30,8 @@ public class TournamentInventory {
         this.crankedTournamenmtsInventory = new Gui(3, "Cranked Tournaments");
         this.crankedTournamenmtsInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.crankedTournamenmtsInventory.setItem(2, 5, new GuiItem(buildTournamentInfoItem()));
+        this.crankedTournamenmtsInventory.setItem(1, 1, new GuiItem(createProfile(CrankedTournaments.getInstance().getTournamentManager().getTournamentPlayer(player.getUniqueId()))));
+
 
         if(player.hasPermission("cranked.admin")) {
             CrankedTournaments crankedTournaments = CrankedTournaments.getInstance();
@@ -88,7 +94,7 @@ public class TournamentInventory {
     }
 
     private ItemStack buildTournamentInfoItem() {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.EYE_OF_ENDER, "&c&lCranked Tournaments &8(" + (this.active ? "&a&lACTIVE&" : "&c&lINACTIVE") + "&8)",
+        ItemBuilder itemBuilder = new ItemBuilder(Material.EYE_OF_ENDER, "&c&lCranked Tournaments &8(" + (this.active ? "&a&lACTIVE" : "&c&lINACTIVE") + "&8)",
                 "&7Tournaments are a series of duels until",
                 "&7one team or player is the only one",
                 "&7remaining.",
@@ -115,6 +121,24 @@ public class TournamentInventory {
             itemBuilder.addLoreLine("&fStatus: &c&lINACTIVE");
         }
         return itemBuilder.setGlowing().colorize().build();
+
+    }
+
+    private ItemStack createProfile(TournamentPlayer player) {
+        List<String> lore = new ArrayList<>();
+        lore.add("");
+        lore.add("&e&lTournament W/L Ratio: &f" + player.getWLRatio());
+        lore.add("&e&l* &7Tournament Wins:&f " + player.getTournamenWins());
+        lore.add("&e&l* &7Tournament Losses:&f " + player.getTournamenLosses());
+        lore.add("");
+        lore.add("&e&lMatch W/L Ratio: &f" + player.getKDR());
+        lore.add("&e&l* &7Match Wins:&f " + player.getKills());
+        lore.add("&e&l* &7Match Losses:&f " + player.getDeaths());
+        lore.add("");
+        lore.add("&e&lK/D Ratio: &f" + player.getKDR());
+        lore.add("&e&l* &7Kills:&f " + player.getKills());
+        lore.add("&e&l* &7Deaths:&f " + player.getDeaths());
+        return Utils.createPlayerSkull(player.getPlayer().getName(), "&6&l" + player.getPlayer().getName() + "'s Tournament Stats", lore);
 
     }
 

@@ -66,7 +66,7 @@ public class TournamentLogicListener implements Listener {
 
     @EventHandler
     public void onInventoryOpen(InventoryOpenEvent e) {
-        if (e.getInventory().getType() != InventoryType.PLAYER && tournamentManager.getTournamentPlayer(e.getPlayer().getUniqueId()).isInTournament() && !CC.strip(e.getInventory().getTitle()).equals("Cranked Tournaments")) {
+        if (e.getInventory().getType() != InventoryType.PLAYER && tournamentManager.getTournamentPlayer(e.getPlayer().getUniqueId()).isInTournament() && !(e.getInventory().getTitle()).equals("Cranked Tournaments")) {
             e.getPlayer().sendMessage(CC.translate("&c&l(!)&c You cannot open inventories while in a tournament."));
             e.setCancelled(true);
             e.getPlayer().closeInventory();
