@@ -1,15 +1,15 @@
 package net.crankedpvp.underworld.commands;
 
-import me.mattstudios.mf.annotations.Command;
-import me.mattstudios.mf.annotations.Default;
-import me.mattstudios.mf.annotations.Permission;
-import me.mattstudios.mf.annotations.SubCommand;
+import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.inventories.players.UnderworldLevelsUI;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
+import net.crankedpvp.underworld.struct.items.UnderworldLevelSkip;
+import net.crankedpvp.underworld.struct.items.WaveSpawnerItem;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
@@ -49,6 +49,19 @@ public class AdminUnderworldLevelsCommand extends CommandBase {
         }
 
         this.underworldLevelManager.getFromCache(level).getReward().addItemOnClaim(player.getItemInHand().clone());
+    }
+
+    @SubCommand("levelskip")
+    @Permission("cranked.admin")
+    public void onLevelSkipItemCommand(final CommandSender sender, final Integer amount, @Optional Player player) {
+        if (player != null) {
+            PlayerUtils.giveOrDropProtectedItem(player, UnderworldLevelSkip.getItem(amount), 10);
+            return;
+        }
+
+        if (sender instanceof Player) {
+            PlayerUtils.giveOrDropProtectedItem(((Player) sender), UnderworldLevelSkip.getItem(amount), 10);
+        }
     }
 
     @SubCommand("addcommand")

@@ -5,7 +5,7 @@ import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.inventories.wavespawner.WaveSpawnerSettingsUI;
-import net.crankedpvp.underworld.items.WaveSpawnerItem;
+import net.crankedpvp.underworld.struct.items.WaveSpawnerItem;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerManager;
 import org.bukkit.Location;

@@ -30,7 +30,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerStrings.WAVE_SPAWNER_DEFAULT_BOSS;
+import static net.crankedpvp.underworld.struct.wavespawner.UnderworldStrings.WAVE_SPAWNER_DEFAULT_BOSS;
 
 public class WaveSpawnerListeners implements Listener {
 

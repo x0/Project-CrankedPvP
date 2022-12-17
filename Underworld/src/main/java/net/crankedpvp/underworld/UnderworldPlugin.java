@@ -15,10 +15,7 @@ import net.crankedpvp.underworld.commands.AdminUnderworldEssenceCommand;
 import net.crankedpvp.underworld.commands.AdminUnderworldLevelsCommand;
 import net.crankedpvp.underworld.commands.AdminWaveSpawnerCommand;
 import net.crankedpvp.underworld.commands.UnderworldCommand;
-import net.crankedpvp.underworld.listeners.UnderworldEnchantsListener;
-import net.crankedpvp.underworld.listeners.UnderworldMobListener;
-import net.crankedpvp.underworld.listeners.UnderworldPlayerListeners;
-import net.crankedpvp.underworld.listeners.WaveSpawnerListeners;
+import net.crankedpvp.underworld.listeners.*;
 import net.crankedpvp.underworld.struct.config.ConfigManager;
 import net.crankedpvp.underworld.struct.gear.UnderworldGearManager;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
@@ -91,7 +88,10 @@ public class UnderworldPlugin extends JavaPlugin {
         this.commandManager = new CommandManager(this);
         this.commandManager.register(new AdminWaveSpawnerCommand(this), new AdminUnderworldLevelsCommand(this), new UnderworldCommand(this), new AdminUnderworldEssenceCommand(this));
 
-        PluginUtils.registerListeners(this, new WaveSpawnerListeners(this), new UnderworldPlayerListeners(this), new UnderworldMobListener(this), new UnderworldEnchantsListener());
+        PluginUtils.registerListeners(this,
+                new WaveSpawnerListeners(this), new UnderworldPlayerListeners(this), new UnderworldMobListener(this),
+                new UnderworldEnchantsListener(), new UnderworldItemListener(this)
+        );
 
         Bukkit.getScheduler().runTaskTimer(this, new WaveSpawnerHologramUpdateTask(this), 20L, 20L);
         Bukkit.getScheduler().runTaskTimerAsynchronously(this, new UnderworldPlayersSaveTask(this), 6000L, 6000L);

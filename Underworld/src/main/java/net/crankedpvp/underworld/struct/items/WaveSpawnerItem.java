@@ -1,4 +1,4 @@
-package net.crankedpvp.underworld.items;
+package net.crankedpvp.underworld.struct.items;
 
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -6,10 +6,9 @@ import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerD
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
-import javax.annotation.Nullable;
-
-import static net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerStrings.*;
+import static net.crankedpvp.underworld.struct.wavespawner.UnderworldStrings.*;
 
 public class WaveSpawnerItem {
 
