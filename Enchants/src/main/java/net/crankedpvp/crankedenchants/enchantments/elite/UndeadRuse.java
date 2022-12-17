@@ -31,22 +31,22 @@ public class UndeadRuse extends ArmorIncomingPVPDamageEventEnchant {
     @Override
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
         if (!(attacker instanceof Player)) return;
-        if (super.isOnCooldown(victim)) return;
+/*        if (super.isOnCooldown(victim)) return;
 
         if (Math.random() < procChance * enchantInfo.getLevel()) {
             Player target = (Player) attacker;
             Entity entity = EntityTypes.spawnEntity(new UndeadRuseZombie(victim.getWorld(), victim, target), victim.getLocation());
             Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), entity::remove, 400L);
             super.registerCooldown(victim, cooldown);
-        }
+        }*/
     }
 
     @EventHandler
     public void onEntityTargetPlayer(EntityTargetLivingEntityEvent event) {
-        if (event.getEntityType() != EntityType.ZOMBIE) return;
+/*        if (event.getEntityType() != EntityType.ZOMBIE) return;
         if (!(event.getTarget() instanceof Player)) return;
         if (!event.getEntity().hasMetadata("zombie-target")) return;
         String uuid = String.valueOf(event.getEntity().getMetadata("zombie-target").get(0).asString());
-        if (!uuid.equals(event.getTarget().getUniqueId().toString())) event.setCancelled(true);
+        if (!uuid.equals(event.getTarget().getUniqueId().toString())) event.setCancelled(true);*/
     }
 }

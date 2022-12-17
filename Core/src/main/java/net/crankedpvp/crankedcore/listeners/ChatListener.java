@@ -9,6 +9,7 @@ import com.massivecraft.factions.Faction;
 import com.massivecraft.factions.struct.ChatMode;
 import net.crankedpvp.chattitles.ChatTitlesAPI;
 import net.crankedpvp.crankedcore.CrankedCore;
+import net.crankedpvp.crankedcore.cooldowns.ChatCooldown;
 import net.crankedpvp.crankedcore.data.CrankedUserManager;
 import net.crankedpvp.crankedcore.managers.StaffChatManager;
 import net.crankedpvp.crankedutils.utils.*;
@@ -31,7 +32,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class ChatListener extends CurrentCooldown implements Listener {
+public class ChatListener  implements Listener {
 
     private final Pattern ipPattern = Pattern.compile("((?<![0-9])(?:(?:25[0-5]|2[0-4][0-9]|[0-1]?[0-9]{1,2})[ ]?[.,-:; ][ ]?(?:25[0-5]|2[0-4][0-9]|[0-1]?[0-9]{1,2})[ ]?[., ][ ]?(?:25[0-5]|2[0-4][0-9]|[0-1]?[0-9]{1,2})[ ]?[., ][ ]?(?:25[0-5]|2[0-4][0-9]|[0-1]?[0-9]{1,2}))(?![0-9]))", Pattern.CASE_INSENSITIVE);
     private final Pattern webpattern = Pattern.compile("[-a-zA-Z0-9@:%_\\+.~#?&//=]{2,256}\\.[a-z]{2,4}\\b(\\/[-a-zA-Z0-9@:%_\\+.~#?&//=]*)?");
@@ -40,7 +41,6 @@ public class ChatListener extends CurrentCooldown implements Listener {
     private final CrankedUserManager crankedUserManager;
 
     public ChatListener(CrankedCore plugin) {
-        super("chatCooldown", 2);
         this.shieldFeature = FactionsKore.get().getFeature(ShieldFeature.class);
         this.staffChatManager = plugin.getStaffChatManager();
         this.crankedUserManager = plugin.getCrankedUserManager();
@@ -177,7 +177,7 @@ public class ChatListener extends CurrentCooldown implements Listener {
             clickable.sendToPlayer(recipient);
         }
         if (!player.isOp()) {
-            CooldownUtils.registerCooldown(player, this);
+            CooldownUtils.registerCooldown(player, new ChatCooldown("chatCooldown", 2));
         }
     }
 

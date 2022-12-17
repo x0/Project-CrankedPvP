@@ -39,7 +39,7 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
     @Override
     public String getName() {
         return "LUCID";
-    }
+    }s
 
     @Override
     protected ItemStack getHelmet() {

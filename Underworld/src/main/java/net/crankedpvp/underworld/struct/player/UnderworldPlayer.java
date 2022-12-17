@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
+import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.storageutils.gson.annotations.JsonAdapter;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
@@ -177,6 +178,12 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
         this.getPlayer().getInventory().setItem(8, null);
         this.getPlayer().getInventory().setItem(0, null);
         this.getPlayer().getInventory().setArmorContents(new ItemStack[]{null, null, null, null});
+
+            CrankedEnchantsAPI.clearEnchantsFromCache(this.getPlayer());
+            PotionEffectUtils.clearPlayerEffects(this.getPlayer());
+            CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(this.getPlayer().getUniqueId()).getPotionCacheMap().clear();
+
+
     }
 
     public void giveGear() {

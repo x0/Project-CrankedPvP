@@ -99,6 +99,7 @@ public class CrankedPotionPlayer {
         Player player = Bukkit.getPlayer(uuid);
         potionCacheMap.remove(id);
         if (potionCache == null) return;
+        if (player == null) return;
         if (player.hasPotionEffect(potionCache.getType())) {
             player.removePotionEffect(potionCache.getType());
         }
