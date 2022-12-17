@@ -5,6 +5,7 @@ import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.EssentialsUtils;
 import net.crankedpvp.crankedutils.utils.MiscUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.duels.DuelsAPI;
@@ -62,6 +63,7 @@ public class DuelConfirmUI {
             List<Player> players = duelMatch.getAllPlayers();
             duelMatch.setDuelStatus(DuelStatus.ACTIVE);
             players.forEach(player -> {
+                EssentialsUtils.clearTeleportRequests(player);
                 player.closeInventory();
                 player.sendMessage(CC.translate(DuelManager.prefix + "&aThe duel has started"));
             });

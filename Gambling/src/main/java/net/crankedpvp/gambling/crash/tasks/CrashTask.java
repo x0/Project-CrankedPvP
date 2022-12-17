@@ -28,7 +28,7 @@ public class CrashTask {
 
     private final GamblingPlugin plugin;
     private final CrashManager crashManager;
-    private CrashGame crashGame;
+    private UUID crashGameUUID;
 
     public CrashTask(GamblingPlugin plugin) {
         this.plugin = plugin;
@@ -41,6 +41,7 @@ public class CrashTask {
     private int crashTaskID;
 
     public void initializeGame() {
+        this.crashGameUUID = UUID.randomUUID();
         this.crashManager.setActive(true);
         this.crashManager.randomizeFinalCrashX();
         crashManager.setCurrentCrashX(1.0D);
@@ -166,12 +167,12 @@ public class CrashTask {
     private void setGameFinished() {
 
         check(new int[] {5, 10, 25, 50, 100, 250, 500, 1000});
-        ifFinalCrashOver(10);
 
         plugin.getServer().getScheduler().cancelTask(this.crashTaskID);
         plugin.getServer().getScheduler().runTaskLater(plugin, this::initializeGame, 20 * 6L); // 6 seconds
         addLast100XToGui();
         setupCrashGame();
+        ifFinalCrashOver(10);
 
         crashManager.getRecentCrashes().add(crashManager.getFinalCrashX());
         if(crashManager.getRecentCrashes().size() >= 12) crashManager.getRecentCrashes().remove(0);
@@ -190,7 +191,7 @@ public class CrashTask {
         playersCashedOut += crashManager.getCashedAt().size();
 
         Bukkit.broadcastMessage("");
-        Bukkit.broadcastMessage(CC.translate("&c&lCranked Crash &7&o(Game Seed: &f" + crashGame.getCrashGameID().toString().split("-")[0] + "&7)"));
+        Bukkit.broadcastMessage(CC.translate("&c&lCranked Crash &7&o(Game Seed: &f" + this.crashGameUUID.toString().split("-")[0] + "&7)"));
         String lastCrash = crashManager.getFinalCrashX() > 100 ? " &8● &7Last Crash: &4" : " &8● &cLast Crash: &a";
         Bukkit.broadcastMessage(CC.translate( lastCrash + decimalFormat.format(crashManager.getFinalCrashX()) + "x"));
         Bukkit.broadcastMessage(CC.translate(" &8● &7Entered: &c" + playersEntered));
@@ -260,7 +261,7 @@ public class CrashTask {
         List<CrashGame> crashGames = new ArrayList<>();
         CrashGame crashGame = new CrashGame(UUID.randomUUID(), crashPlayers, crashManager.getFinalCrashX());
         crashGames.add(crashGame);
-        this.crashGame = crashGame;
+        this.crashGameUUID = crashGame.getCrashGameID();
 
         crashPlayers.stream()
                 .filter(crashPlayer -> crashPlayer.getMoney() != null)

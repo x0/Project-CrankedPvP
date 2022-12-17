@@ -10,17 +10,20 @@ import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
+import net.crankedpvp.crankedenchants.struct.items.SoulGemBuilder;
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedmasks.struct.MasksRegister;
 import net.crankedpvp.crankedutils.enums.ArmorType;
 import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
 import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.lootboxes.CrankedLootboxes;
 import net.crankedpvp.staritems.StarItemsPlugin;
 import net.crankedpvp.staritems.struct.StarItem;
 import net.crankedpvp.teams.TeamsAPI;
 import net.crankedpvp.teams.struct.Team;
 import net.crankedpvp.tournaments.CrankedTournaments;
+import net.crankedpvp.tournaments.api.TournamentAPI;
 import net.crankedpvp.tournaments.objects.TournamentMatch;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -96,15 +99,13 @@ public class TournamentManager {
                     Bukkit.broadcastMessage(CC.translate(" &f* Team Members: &c" + stringJoiner));
                 }
                 Bukkit.broadcastMessage("");
-                winners.forEach(winningPlayer -> winningPlayer.getInventory().addItem(new ItemBuilder(Material.CHEST, "WINNER LOOT", "gg on winning", "the tourney")
-                        .addUnsafeEnchantment(Enchantment.DURABILITY, 10).colorize().build()));
-
+                winners.forEach(winningPlayer -> winningPlayer.getInventory().addItem(CrankedLootboxes.getInstance().getLootboxRegister().getLootbox(TournamentAPI.TOURNAMENT_LOOTBOX).createLootbox(1)));
                 plugin.getTournamentManager().getTournamentMatchList().clear();
                 plugin.getTournamentManager().getTeamQueue().clear();
                 plugin.getTournamentManager().getTournamentParticipants().clear();
                 plugin.getTournamentManager().setJoinable(false);
                 plugin.getTournamentManager().setActive(false);
-                winner.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
+                winner.teleport(Bukkit.getWorld("world").getSpawnLocation());
                 return;
             }
 
@@ -192,6 +193,7 @@ public class TournamentManager {
         player.getInventory().setLeggings(finalItems.get(2));
         player.getInventory().setBoots(finalItems.get(3));
         player.getInventory().setItem(1, new ItemStack(Material.ENDER_PEARL, 16));
+        player.getInventory().setItem(2, new SoulGemBuilder(25000).build());
         Potion splash = new Potion(PotionType.INSTANT_HEAL, 2);
         splash.setSplash(true);
         while(InventoryUtils.hasAvailableSlot(player)) {

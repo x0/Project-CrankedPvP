@@ -28,7 +28,6 @@ public class TournamentLogicListener implements Listener {
             e.getPlayer().sendMessage(CC.translate("&c&l(!)&c You cannot use this command in a tournament."));
             e.getPlayer().sendMessage(CC.translate("&7You can leave the tournament with /tournament leave."));
             e.setCancelled(true);
-            e.setMessage("/null");
         }
 
     }
@@ -60,6 +59,8 @@ public class TournamentLogicListener implements Listener {
     @EventHandler
     public void onFly(PlayerToggleFlightEvent e) {
         if (tournamentManager.getTournamentParticipants().contains(e.getPlayer())) {
+            e.getPlayer().setFlying(false);
+            e.getPlayer().setAllowFlight(false);
             e.setCancelled(true);
         }
     }

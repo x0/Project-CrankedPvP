@@ -42,7 +42,7 @@ public class DamageIndicatorsUtil {
 
     public static void showToPlayers(final Entity target, List<Player> toShow, String text) {
         for (final Player p : toShow) {
-            if (!WorldGuardUtils.canPvPInRegion(target.getLocation()) || !WorldGuardUtils.canPvPInRegion(p.getLocation())) continue;
+            //if (!WorldGuardUtils.canPvPInRegion(target.getLocation()) || !WorldGuardUtils.canPvPInRegion(p.getLocation())) continue;
             double xOffset = Math.random() * (Math.random() > 0.5 ? 0.5 : -0.5);
             double yOffset = 1.0 + Math.random() * (Math.random() > 0.5 ? 0.5 : -0.5);
             double zOffset = Math.random() * (Math.random() > 0.5 ? 0.2 : -0.2);
@@ -53,7 +53,7 @@ public class DamageIndicatorsUtil {
             armorStand.setInvisible(true);
             PacketPlayOutSpawnEntityLiving spawnPacket = new PacketPlayOutSpawnEntityLiving(armorStand);
             ((CraftPlayer)p).getHandle().playerConnection.sendPacket(spawnPacket);
-            final int secondsToStay = new Random().nextInt(3) + 1;
+            final int secondsToStay = 3;
             new BukkitRunnable(){
                 int counter = 0;
 
@@ -74,7 +74,7 @@ public class DamageIndicatorsUtil {
                     }
                     ++this.counter;
                 }
-            }.runTaskTimer(CrankedUtils.getInstance(), 0L, 15L);
+            }.runTaskTimer(CrankedUtils.getInstance(), 0L, 30L);
         }
     }
 }

@@ -7,6 +7,7 @@ import net.crankedpvp.bosses.struct.BossManager;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageIndicatorsUtil;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
+import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.shards.ShardsAPI;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
@@ -63,16 +64,17 @@ public class UnderworldMobListener implements Listener {
             UnderworldPlayer underworldPlayer = this.underworldPlayerManager.getOrCreate(player);
             UnderworldLevel underworldLevel = this.underworldLevelManager.getFromCache(underworldPlayer.getNextLevel());
 
-
-            if (player.isOnline() && underworldPlayer.isInUnderworld())
+            int shardAmount = ThreadLocalRandom.current().nextInt(15, 20) + 6 * (underworldBoss.getWaveSpawnerTier().ordinal() + 1);
+            ShardsAPI.addShards(player, shardAmount);
+            if (player.isOnline() && underworldPlayer.isInUnderworld()) {
                 DamageIndicatorsUtil.showToPlayer(event.getEntity(), player, CC.translate("&a&l+" + NumberUtils.formatMoney(exp) + " EXP"));
+                DamageIndicatorsUtil.showToPlayer(event.getEntity(), player, CC.translate("&b&l+" + shardAmount + "&3&l♦"));
+            }
 
             underworldPlayer.addMobKill();
             this.updatePlayerExpAndLevel(underworldPlayer, underworldLevel, exp);
 
-            int shardAmount = ThreadLocalRandom.current().nextInt(15, 20) + 6 * (underworldBoss.getWaveSpawnerTier().ordinal() + 1);
-            ShardsAPI.addShards(player, shardAmount);
-            player.sendMessage(CC.translate("&b&l+" + shardAmount + "&3&l♦"));
+            SoundUtils.playSuccessSound(player);
         }
 
         if (!topPlayerDamage.contains(event.getKiller()))

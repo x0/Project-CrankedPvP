@@ -6,6 +6,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.teams.TeamsAPI;
 import net.crankedpvp.tournaments.CrankedTournaments;
+import net.crankedpvp.tournaments.api.TournamentAPI;
 import net.crankedpvp.tournaments.inventory.TournamentInventory;
 import net.crankedpvp.tournaments.tasks.TournamentStartTask;
 import org.bukkit.Bukkit;
@@ -162,7 +163,7 @@ public class TournamentCommand extends CommandBase {
             TeamsAPI.getTeamFromPlayer(player).getMembers().forEach(teamPlayer -> {
                 plugin.getTournamentManager().getTournamentParticipants().remove(teamPlayer);
                 teamPlayer.playSound(teamPlayer.getLocation(), Sound.CHICKEN_EGG_POP, 2.0F, 2.0F);
-                teamPlayer.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
+                teamPlayer.teleport(Bukkit.getWorld("world").getSpawnLocation());
                 teamPlayer.sendMessage(CC.translate("&aYou have successfully left the tournament"));
             });
             player = TeamsAPI.getTeamLeader(player);
@@ -171,7 +172,7 @@ public class TournamentCommand extends CommandBase {
         plugin.getTournamentManager().getTournamentParticipants().remove(player);
         plugin.getTournamentManager().getTeamQueue().removeFromQueue(TeamsAPI.getTeamFromPlayer(player));
         player.playSound(player.getLocation(), Sound.CHICKEN_EGG_POP, 2.0F, 2.0F);
-        player.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
+        player.teleport(Bukkit.getWorld("world").getSpawnLocation());
         player.sendMessage(CC.translate("&aYou have successfully left the tournament"));
     }
 
@@ -227,7 +228,7 @@ public class TournamentCommand extends CommandBase {
         }
         plugin.getTournamentManager().getTournamentParticipants().forEach(tournamentPlayer -> {
             emptyInventory(tournamentPlayer);
-            tournamentPlayer.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
+            tournamentPlayer.teleport(Bukkit.getWorld("world").getSpawnLocation());
         });
         this.tournamentStartTask.cancel();
         plugin.getTournamentManager().getTournamentParticipants().clear();
