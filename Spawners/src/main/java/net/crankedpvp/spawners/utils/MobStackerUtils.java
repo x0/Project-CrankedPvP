@@ -42,7 +42,7 @@ public class MobStackerUtils {
         }, 40L, delayS * 20L);
     }
 
-    public static void onDisable() {
+    public static void onEnable() {
         for (World world : Bukkit.getWorlds()) {
             for (Entity entity : world.getEntities()) {
                 if (!(entity instanceof Player) && !(entity instanceof ArmorStand)) {

@@ -1,9 +1,11 @@
 package net.crankedpvp.tournaments.listeners;
 
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.teams.TeamsAPI;
 import net.crankedpvp.teams.struct.Team;
 import net.crankedpvp.tournaments.CrankedTournaments;
+import net.crankedpvp.tournaments.api.TournamentAPI;
 import net.crankedpvp.tournaments.objects.TournamentMatch;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -27,8 +29,8 @@ public class PlayerQuitListener implements Listener {
         Player player2;
 
         if(plugin.getTournamentManager().getTournamentMatchList().size() < 1) return;
-        for(TournamentMatch tournamentMatch : plugin.getTournamentManager().getTournamentMatchList()) {
-            if(plugin.getTournamentManager().getTournamentTeamSize() == 1) {
+        for (int i = 0; i < plugin.getTournamentManager().getTournamentMatchList().size(); i++) {
+            TournamentMatch tournamentMatch = plugin.getTournamentManager().getTournamentMatchList().get(i);            if(plugin.getTournamentManager().getTournamentTeamSize() == 1) {
                 if(tournamentMatch.getTeamOne().getLeader().equals(player1) || tournamentMatch.getTeamTwo().getLeader().equals(player1)) {
 
                     player1.teleport(Bukkit.getWorld("world").getSpawnLocation());
@@ -107,7 +109,7 @@ public class PlayerQuitListener implements Listener {
 
                 TeamsAPI.getAllPlayersInTeam(loseTeam).forEach(teamPlayer -> {
                     plugin.getTournamentManager().getTournamentParticipants().remove(teamPlayer);
-                    teamPlayer.teleport(plugin.getLocationFromString(plugin.getConfig().getString("Spawn")));
+                    teamPlayer.teleport(Bukkit.getWorld("world").getSpawnLocation());
                     teamPlayer.sendMessage(CC.translate("&cYou have been eliminated from the tournament"));
                     emptyInventory(teamPlayer);
                 });
@@ -136,7 +138,8 @@ public class PlayerQuitListener implements Listener {
         player.getInventory().setChestplate(null);
         player.getInventory().setLeggings(null);
         player.getInventory().setBoots(null);
-        player.removePotionEffect(PotionEffectType.SPEED);
+        PotionEffectUtils.clearPlayerEffects(player);
+        PotionEffectUtils.bless(player);
     }
 
 }

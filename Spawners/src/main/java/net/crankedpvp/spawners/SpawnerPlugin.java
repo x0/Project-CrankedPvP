@@ -71,12 +71,13 @@ public class SpawnerPlugin extends JavaPlugin {
         this.registerListeners();
         this.afkGrinders = new HashMap<>();
         this.waitingForAfkGrindingVerification = new ArrayList<>();
+        MobStackerUtils.onEnable();
+
     }
 
     @Override
     public void onDisable() {
         spawnerManager.saveAll();
-        MobStackerUtils.onDisable();
         instance = null;
     }
 

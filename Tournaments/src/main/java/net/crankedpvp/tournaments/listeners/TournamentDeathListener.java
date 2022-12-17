@@ -31,7 +31,10 @@ public class TournamentDeathListener implements Listener {
 
 
         if(plugin.getTournamentManager().getTournamentTeamSize() == 1) {
-            for(TournamentMatch tournamentMatch : plugin.getTournamentManager().getTournamentMatchList()) {
+            for (int i = 0; i < plugin.getTournamentManager().getTournamentMatchList().size(); i++) {
+
+
+                TournamentMatch tournamentMatch = plugin.getTournamentManager().getTournamentMatchList().get(i);
                 if(TeamsAPI.getTeamLeader(tournamentMatch.getTeamOne()) == victim || TeamsAPI.getTeamLeader(tournamentMatch.getTeamTwo()) == victim) {
 
 

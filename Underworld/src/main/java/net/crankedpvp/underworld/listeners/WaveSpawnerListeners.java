@@ -1,6 +1,7 @@
 package net.crankedpvp.underworld.listeners;
 
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.DamageIndicatorsUtil;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
