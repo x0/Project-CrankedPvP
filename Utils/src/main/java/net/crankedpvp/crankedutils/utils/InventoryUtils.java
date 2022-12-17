@@ -80,20 +80,33 @@ public final class InventoryUtils {
     }
 
     public static void clearInventory(Player player) {
+
+        if (!ItemUtils.isAirOrNull(player.getInventory().getBoots())) {
+            ArmorEquipEvent bootsArmorUnEquipEvent = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.BOOTS, player.getInventory().getBoots(), new ItemStack(Material.AIR));
+            Bukkit.getServer().getPluginManager().callEvent(bootsArmorUnEquipEvent);
+        }
+
+        if (!ItemUtils.isAirOrNull(player.getInventory().getLeggings())) {
+            ArmorEquipEvent leggingsArmorUnEquipEvent = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.LEGGINGS, player.getInventory().getLeggings(), new ItemStack(Material.AIR));
+            Bukkit.getServer().getPluginManager().callEvent(leggingsArmorUnEquipEvent);
+        }
+
+        if (!ItemUtils.isAirOrNull(player.getInventory().getChestplate())) {
+            ArmorEquipEvent chestplateArmorUnEquipEvent = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.CHESTPLATE, player.getInventory().getChestplate(), new ItemStack(Material.AIR));
+            Bukkit.getServer().getPluginManager().callEvent(chestplateArmorUnEquipEvent);
+        }
+
+        if (!ItemUtils.isAirOrNull(player.getInventory().getHelmet())) {
+            ArmorEquipEvent helmetArmorUnEquipEvent = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.HELMET, player.getInventory().getHelmet(), new ItemStack(Material.AIR));
+            Bukkit.getServer().getPluginManager().callEvent(helmetArmorUnEquipEvent);
+        }
+
         player.getInventory().clear();
         player.getInventory().setArmorContents(new ItemStack[4]);
+
         PotionEffectUtils.clearPlayerEffects(player);
         CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(player.getUniqueId()).getPotionCacheMap().clear();
         player.getActivePotionEffects().clear();
-
-        ArmorEquipEvent armorEquipEvent1 = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.BOOTS, new ItemStack(Material.AIR), new ItemStack(Material.AIR));
-        Bukkit.getServer().getPluginManager().callEvent(armorEquipEvent1);
-        ArmorEquipEvent armorEquipEvent2 = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.LEGGINGS, new ItemStack(Material.AIR), new ItemStack(Material.AIR));
-        Bukkit.getServer().getPluginManager().callEvent(armorEquipEvent2);
-        ArmorEquipEvent armorEquipEvent3 = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.CHESTPLATE, new ItemStack(Material.AIR), new ItemStack(Material.AIR));
-        Bukkit.getServer().getPluginManager().callEvent(armorEquipEvent3);
-        ArmorEquipEvent armorEquipEvent4 = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.HELMET, new ItemStack(Material.AIR), new ItemStack(Material.AIR));
-        Bukkit.getServer().getPluginManager().callEvent(armorEquipEvent4);
     }
 
 
