@@ -16,7 +16,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.Map;
 
 @Command("debugpotions")
-@Alias("debugpots, debugpotion")
+@Alias({"debugpots", "debugpotion"})
 public class DebugPotionsCommand extends CommandBase {
 
 
@@ -39,10 +39,12 @@ public class DebugPotionsCommand extends CommandBase {
             return;
         }
 
-        sender.sendMessage(CC.translate("&7"));
-        sender.sendMessage(CC.translate("&b&lPotions Debug"));
-        sender.sendMessage(CC.translate("&5Highest Level Speed: &f" + crankedPotionPlayer.getHighestLevel(PotionEffectType.SPEED)));
-        sender.sendMessage(CC.translate("&5Highest Level Speed Cache: &f" + crankedPotionPlayer.getPotionCacheOfHighestLevel(PotionEffectType.SPEED).getId()));
+        if (crankedPotionPlayer.hasPotionEffect(PotionEffectType.SPEED)) {
+            sender.sendMessage(CC.translate("&7"));
+            sender.sendMessage(CC.translate("&b&lPotions Debug"));
+            sender.sendMessage(CC.translate("&5Highest Level Speed: &f" + crankedPotionPlayer.getHighestLevel(PotionEffectType.SPEED)));
+            sender.sendMessage(CC.translate("&5Highest Level Speed Cache: &f" + crankedPotionPlayer.getPotionCacheOfHighestLevel(PotionEffectType.SPEED).getId()));
+        }
 
         for (Map.Entry<String, PotionCache> entry : crankedPotionPlayer.getPotionCacheMap().entrySet()) {
             String id = entry.getKey();
