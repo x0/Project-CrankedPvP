@@ -190,11 +190,11 @@ public class CrashTask {
         playersCashedOut += crashManager.getCashedAt().size();
 
         Bukkit.broadcastMessage("");
-        Bukkit.broadcastMessage(CC.translate("&cCranked Crash"));
-        String lastCrash = crashManager.getFinalCrashX() > 100 ? " &fLast Crash: &4" : " &fLast Crash: &c";
+        Bukkit.broadcastMessage(CC.translate("&4&lCranked Crash &7(Seed: " + crashGame.getCrashGameID() + ")"));
+        String lastCrash = crashManager.getFinalCrashX() > 100 ? " &8● &7Last Crash: &4" : " &8● &cLast Crash: &a";
         Bukkit.broadcastMessage(CC.translate( lastCrash + decimalFormat.format(crashManager.getFinalCrashX()) + "x"));
-        Bukkit.broadcastMessage(CC.translate(" &fPlayers Entered: " + playersEntered));
-        Bukkit.broadcastMessage(CC.translate(" &fPlayers Cashed Out: " + playersCashedOut));
+        Bukkit.broadcastMessage(CC.translate(" &8● &7Entered: &c" + playersEntered));
+        Bukkit.broadcastMessage(CC.translate(" &8● &7Cashed Out: &c" + playersCashedOut));
         Bukkit.broadcastMessage("");
     }
 
