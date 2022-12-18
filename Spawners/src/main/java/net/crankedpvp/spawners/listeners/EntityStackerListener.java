@@ -49,10 +49,13 @@ public class EntityStackerListener implements Listener {
         this.mobStackerUtils = plugin.getMobStackerUtils();
         this.blazeCooldown = new HashMap<>();
         this.playerKeyMap = new HashMap<>();
-        Bukkit.getScheduler().scheduleAsyncRepeatingTask(plugin, this.blazeCooldown::clear, 10, 5 * 20 * 60);
         this.playerMoneyMap = new HashMap<>();
         this.playerExpMap = new HashMap<>();
-        Bukkit.getScheduler().scheduleAsyncRepeatingTask(plugin, () -> {
+
+        Bukkit.getScheduler().runTaskTimer(plugin, this.blazeCooldown::clear, 10, 5 * 20 * 60);
+
+
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> {
             for (Map.Entry<UUID, Double> entry : playerMoneyMap.entrySet()) {
                 UUID uuid = entry.getKey();
                 double amount = entry.getValue();
@@ -63,6 +66,7 @@ public class EntityStackerListener implements Listener {
                     Bukkit.getPlayer(uuid).sendMessage(CC.translate(Language.GRINDING_MONEY_GIVE.getMessage().replace("%amount%", decimalFormat.format(amount))));
                 }
             }
+
             playerMoneyMap.clear();
 
             for (Map.Entry<UUID, Map<CrateKeyType, Integer>> entry : playerKeyMap.entrySet()) {
@@ -77,6 +81,7 @@ public class EntityStackerListener implements Listener {
                     }
                 }
             }
+
             playerKeyMap.clear();
 
             for (Map.Entry<UUID, Integer> entry : playerExpMap.entrySet()) {
@@ -89,6 +94,7 @@ public class EntityStackerListener implements Listener {
                     Bukkit.getPlayer(uuid).sendMessage("");
                 }
             }
+
             playerExpMap.clear();
 
 
