@@ -92,6 +92,7 @@ public class XPUtils {
     }
 
     public static void addExperience(final Player player, final int amount) {
+        if (amount <= 0) return;
         setTotalExperience(player, getTotalExperience(player) + amount);
     }
 }

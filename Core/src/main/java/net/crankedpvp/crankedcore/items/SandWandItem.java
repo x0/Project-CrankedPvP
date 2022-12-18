@@ -70,7 +70,7 @@ public class SandWandItem implements Listener {
                                 FLocation flocation = new FLocation(startLocation);
                                 Faction faction = Board.getInstance().getFactionAt(flocation);
                                 if (faction == fplayer.getFaction()) {
-                                    plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> p.getInventory().setItem(p.getInventory().getHeldItemSlot(), createSandWand(uses - 1)));
+                                    plugin.getServer().getScheduler().runTask(plugin, () -> p.getInventory().setItem(p.getInventory().getHeldItemSlot(), createSandWand(uses - 1)));
                                     int count = 0;
                                     for (int y = 255; y >= 1; y--) {
                                         startLocation.setY(y);

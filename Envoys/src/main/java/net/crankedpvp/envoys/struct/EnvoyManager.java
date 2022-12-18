@@ -108,16 +108,17 @@ public class EnvoyManager {
         this.plugin.getServer().getOnlinePlayers()
                 .stream()
                 .filter(Objects::nonNull) //TODO filter people with envoy messages enabled
-                .forEach(player -> player.sendMessage(CC.translate(EnvoyManager.prefix + "&cThe envoy event has ended")));
+                .forEach(player -> player.sendMessage(CC.translate(EnvoyManager.prefix + "&cThe previous envoy event has ended")));
         this.handleCrateRemoving();
         this.fireworkTask.cancel();
         this.fireworkTask = null;
-        this.plugin.getServer().getScheduler().runTaskLater(this.plugin, this::startEnvoyEvent, 20L * 60 * ThreadLocalRandom.current().nextInt(25, 35));
+        //this.plugin.getServer().getScheduler().runTaskLater(this.plugin, this::startEnvoyEvent, 20L * 60 * ThreadLocalRandom.current().nextInt(25, 35));
     }
 
     public void startEnvoyEvent() {
         if(this.isActive()) {
-            System.out.println("[Envoy] Cannot start new envoy event because there is already one running");
+            System.out.println("[Envoy] Stopping previous envoy to start a new one");
+            endEnvoyEvent();
         }
         this.setActive(true);
         this.handleCrateSpawning();

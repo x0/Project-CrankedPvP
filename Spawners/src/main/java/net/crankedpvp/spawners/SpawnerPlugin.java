@@ -10,6 +10,7 @@ import net.crankedpvp.spawners.language.LanguageHandler;
 import net.crankedpvp.spawners.listeners.*;
 import net.crankedpvp.spawners.struct.ftop.FactionsTopManager;
 import net.crankedpvp.spawners.struct.ftop.RecalculationTask;
+import net.crankedpvp.spawners.struct.grinding.GrindingManager;
 import net.crankedpvp.spawners.struct.spawners.SpawnerManager;
 import net.crankedpvp.spawners.utils.ConfigManager;
 import net.crankedpvp.spawners.utils.MobStackerUtils;
@@ -41,6 +42,7 @@ public class SpawnerPlugin extends JavaPlugin {
     private MobStackerUtils mobStackerUtils;
     private CommandManager commandManager;
     private SpawnerManager spawnerManager;
+    private GrindingManager grindingManager;
 
     @Override
     public void onEnable() {
@@ -68,10 +70,12 @@ public class SpawnerPlugin extends JavaPlugin {
 
         new RecalculationTask(this).runTaskTimerAsynchronously(this, 100L, 18000L);
 
+        this.grindingManager = new GrindingManager();
         this.registerListeners();
         this.afkGrinders = new HashMap<>();
         this.waitingForAfkGrindingVerification = new ArrayList<>();
-        MobStackerUtils.onEnable();
+
+        Bukkit.getScheduler().runTaskLater(this, MobStackerUtils::onEnable, 20L);
 
     }
 

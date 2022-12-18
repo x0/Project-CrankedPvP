@@ -5,6 +5,7 @@ import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -70,7 +71,12 @@ public class ExperiencePet extends Pet {
         CrankedPetsAPI.enterCooldown(player);
         final UUID uuid = player.getUniqueId();
         playersUsingExpPet.add(uuid);
-        Bukkit.getScheduler().runTaskLaterAsynchronously(CrankedPets.getInstance(), ()-> playersUsingExpPet.remove(uuid), 20L * duration);
+        Bukkit.getScheduler().runTaskLaterAsynchronously(CrankedPets.getInstance(), () -> {
+                    if (player.isOnline()) {
+                        player.sendMessage(CC.translate("&d&lPets &8➥ &7Your experience pet ability has &c&lEXPIRED&7!"));
+                    }
+                    playersUsingExpPet.remove(uuid);
+                }, 20L * duration);
     }
 
 }

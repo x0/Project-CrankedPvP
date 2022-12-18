@@ -42,7 +42,9 @@ public class EnvoyPlugin extends JavaPlugin {
         this.commandManager.register(new AdminEnvoyCommand(this));
         this.envoyManager = new EnvoyManager(this);
         this.registerLocationsFromConfig();
-        this.getServer().getScheduler().runTaskLater(this, () -> this.envoyManager.startEnvoyEvent(), 20L * 60 * ThreadLocalRandom.current().nextInt(25, 35));
+        this.getServer().getScheduler().scheduleSyncRepeatingTask(this, () -> {
+            this.envoyManager.startEnvoyEvent();
+        }, 400L, 20L * 60 * ThreadLocalRandom.current().nextInt(25, 35));
     }
 
     private void registerListeners(PluginManager pluginManager) {
@@ -54,8 +56,8 @@ public class EnvoyPlugin extends JavaPlugin {
 
     private void registerLocationsFromConfig() {
         FileConfiguration yamlConfiguration = this.getConfig();
-        if(yamlConfiguration.contains("locations")) {
-            for(String string : yamlConfiguration.getStringList("locations")) {
+        if (yamlConfiguration.contains("locations")) {
+            for (String string : yamlConfiguration.getStringList("locations")) {
                 this.envoyManager.getLocations().add(LocationSerializerDeserializer.deserialize(string));
             }
         }

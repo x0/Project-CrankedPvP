@@ -130,6 +130,7 @@ public class TournamentManager extends SaveLoadManager<TournamentPlayer> {
     private void setupPlayer(TournamentPlayer tournamentPlayer, Location location) {
         Player player = tournamentPlayer.getPlayer();
         player.closeInventory();
+        InventoryUtils.clearInventory(tournamentPlayer.getPlayer());
         player.teleport(location, PlayerTeleportEvent.TeleportCause.UNKNOWN);
         player.setHealth(20);
         player.setFlying(false);

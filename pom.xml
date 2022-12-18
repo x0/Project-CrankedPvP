@@ -63,6 +63,7 @@
         <module>Leaderboards</module>
         <module>HubCore</module>
         <module>TempTournament</module>
+        <module>Christmas</module>
     </modules>
 
     <properties>

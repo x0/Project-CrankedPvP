@@ -44,24 +44,20 @@ public class DestroyCoreListener implements Listener {
 
         if(this.manager.getHealth() <= 0) {
             this.manager.endEvent();
-            int max = ThreadLocalRandom.current().nextInt(9, 15);
-            this.handleRewards(location, max);
-            /*
-            Bukkit.getOnlinePlayers().stream().filter(player -> playerHasDTCNotificationsOn).collect(Collectors.toList()).forEach(
-                    loopPlayer -> {
-                        loopPlayer.sendMessage(CC.translate(" &e&l✧&6&l✧&e&l✧ &6&lDestroy The Core &e&l✧&6&l✧&e&l✧ "));
-                        loopPlayer.sendMessage(CC.translate(" &e&lCore Location: &6" + LocationUtils.locationToFancySav(location)));
-                        loopPlayer.sendMessage(CC.translate(" &e&lCore Breaker: &6" + player.getDisplayName()));
-                        loopPlayer.sendMessage(CC.translate(" &e&lCore Rewards: &6" + max + " Items"));
-                    }
-            );
-             */
+            int max = ThreadLocalRandom.current().nextInt(3, 10);
+            //this.handleRewards(location, max);
             Bukkit.broadcastMessage("");
             Bukkit.broadcastMessage(CC.translate(" &e&l✧&6&l✧&e&l✧ &6&lDestroy The Core &e&l✧&6&l✧&e&l✧ "));
             Bukkit.broadcastMessage(CC.translate(" &e&lCore Location: &6" + LocationUtils.locationToFancySav(location)));
             Bukkit.broadcastMessage(CC.translate(" &e&lCore Breaker: &6" + player.getDisplayName()));
             Bukkit.broadcastMessage(CC.translate(" &e&lCore Rewards: &6" + max + " Items"));
             Bukkit.broadcastMessage("");
+            int current = 0;
+            while (current != max) {
+                location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.SEASON_KEY));
+                current++;
+            }
+
         }
 
         player.sendMessage(CC.translate("&6&lCore &8➥ &eYou are destroying the core &8- &cHealth&8: " + getHealth(this.manager.getHealth())));

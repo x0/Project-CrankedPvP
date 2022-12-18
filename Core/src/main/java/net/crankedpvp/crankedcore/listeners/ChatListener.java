@@ -71,7 +71,7 @@ public class ChatListener  implements Listener {
         }
 
         if (!player.isOp()) {
-            CooldownUtils.registerCooldown(player, new ChatCooldown("chatCooldown", 2));
+            CooldownUtils.registerCooldown(player, new ChatCooldown("chatCooldown", 1));
         }
 
 

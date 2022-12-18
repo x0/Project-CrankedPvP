@@ -138,4 +138,45 @@ public class MobStackerUtils {
         }
     }
 
+    /*public void stackMobs(SpawnerSpawnEvent event) {
+
+        Chunk chunk = event.getLocation().getChunk();
+        Entity[] entities = chunk.getEntities();
+
+
+        int entityStack = 0;
+        Entity entity = event.getEntity();
+        Location location = event.getSpawner().getLocation();
+        SpawnerData data = SpawnerPlugin.getInstance().getSpawnerManager().getSpawnerData(location);
+
+        int size = 0;
+
+        if (entity.getType() == EntityType.BLAZE) {
+            size = entityStack + (data != null ? (data.getSpawnerAmount()*10)+100 : 100);
+        } else {
+            size = entityStack + (data != null ? data.getSpawnerAmount() : 100);
+        }
+
+
+
+        int stackSize = 0;
+        Entity highestStackedEntity = null;
+
+
+        for (Entity nearbyEntity : entities) {
+            if (nearbyEntity.getType() != entity.getType()) continue;
+            if (!isStackedMob(nearbyEntity)) continue;
+            if (getStackSize(nearbyEntity) <= stackSize) continue;
+            highestStackedEntity = nearbyEntity;
+            stackSize = getStackSize(nearbyEntity);
+        }
+        if (highestStackedEntity == null) {
+            setStackSize(entity, size);
+        } else {
+            setStackSize(highestStackedEntity, stackSize + size);
+            removeStackedMob(entity);
+            event.setCancelled(true);
+        }
+    }*/
+
 }
