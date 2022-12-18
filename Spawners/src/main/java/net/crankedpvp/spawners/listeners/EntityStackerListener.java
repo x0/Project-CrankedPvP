@@ -3,7 +3,6 @@ package net.crankedpvp.spawners.listeners;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
-import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
@@ -93,7 +92,7 @@ public class EntityStackerListener implements Listener {
             playerExpMap.clear();
 
 
-        }, 60L, 5 * 20L);
+        }, 3 * 20L, 5 * 20L);
     }
 
 
@@ -108,8 +107,7 @@ public class EntityStackerListener implements Listener {
             if (event.getEntity().getLastDamageCause() != null) {
                 if (event.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FALL) return;
                 if (event.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FIRE) return;
-                if (event.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FIRE_TICK)
-                    return;
+                if (event.getEntity().getLastDamageCause().getCause() == EntityDamageEvent.DamageCause.FIRE_TICK) return;
             }
 
             if (plugin.getWaitingForAfkGrindingVerification().contains(event.getDamager().getUniqueId())) {
@@ -118,14 +116,11 @@ public class EntityStackerListener implements Listener {
                 return;
             }
 
-            int exp = (int) event.getExp(entity.getType());
+            int exp;
             Player p = (Player) event.getDamager();
 
             ArmorSet goblinSet = CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("goblin");
-            boolean inGoblinSet = false;
-            if (CrankedArmorAPI.getCurrentArmorSet(p) != null && CrankedArmorAPI.getCurrentArmorSet(p) == goblinSet) {
-                inGoblinSet = true;
-            }
+            boolean inGoblinSet = CrankedArmorAPI.getCurrentArmorSet(p) != null && CrankedArmorAPI.getCurrentArmorSet(p) == goblinSet;
 
             int amountMobsToKill = 1;
             int keyGrindLevel = 1;
@@ -144,6 +139,8 @@ public class EntityStackerListener implements Listener {
 
 
             for (int i = 0; i < amountMobsToKill; i++) {
+
+                exp = (int) event.getExp(entity.getType());
 
                 if (CrankedMasksAPI.hasMaskEquipped(p, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("tinker"))) {
                     exp *= 1.5;

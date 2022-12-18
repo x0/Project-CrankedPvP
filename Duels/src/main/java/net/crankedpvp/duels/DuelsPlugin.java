@@ -6,6 +6,7 @@ import net.crankedpvp.duels.commands.DuelCommand;
 import net.crankedpvp.duels.listeners.*;
 import net.crankedpvp.duels.struct.ArenaRegister;
 import net.crankedpvp.duels.struct.DuelManager;
+import net.crankedpvp.duels.struct.DuelPlayerHandler;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -20,6 +21,9 @@ public class DuelsPlugin extends JavaPlugin {
     @Getter
     private ArenaRegister arenaRegister;
 
+    @Getter
+    private DuelPlayerHandler duelPlayerHandler;
+
     @Override
     public void onEnable() {
         instance = this;
@@ -27,6 +31,7 @@ public class DuelsPlugin extends JavaPlugin {
         this.arenaRegister = new ArenaRegister(this);
         this.arenaRegister.loadAll();
 
+        this.duelPlayerHandler = new DuelPlayerHandler(this);
         CommandManager commandManager = new CommandManager(this);
         commandManager.register(new DuelCommand(this));
 

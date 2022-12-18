@@ -20,7 +20,7 @@ public class PlayerDisconnectListener implements Listener {
         if(event.getPlayer() == null) return;
         Player player = event.getPlayer();
         if(!DuelsAPI.isPlayerInDuel(player)) return;
-        DuelsAPI.eliminate(player);
+        this.plugin.getDuelPlayerHandler().handle(player);
     }
 
     @EventHandler
@@ -28,16 +28,6 @@ public class PlayerDisconnectListener implements Listener {
         if(event.getPlayer() == null) return;
         Player player = event.getPlayer();
         if(!DuelsAPI.isPlayerInDuel(player)) return;
-        DuelsAPI.eliminate(player);
+        this.plugin.getDuelPlayerHandler().handle(player);
     }
-
-            /*
-        DuelsAPI.getDuelTeamByPlayer(player).getDuelPlayerFromPlayer(player).setDead(true);
-        player.getInventory().clear();
-        player.getInventory().setHelmet(null);
-        player.getInventory().setChestplate(null);
-        player.getInventory().setLeggings(null);
-        player.getInventory().setBoots(null);
-
-         */
 }

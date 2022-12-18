@@ -1,6 +1,7 @@
 package net.crankedpvp.duels;
 
 import com.google.common.collect.Maps;
+import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.crankedutils.utils.MiscUtils;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.duels.struct.*;
@@ -96,9 +97,8 @@ public class DuelsAPI {
         }
     }
 
-    public static void eliminate(Player player) {
-        player.getInventory().clear();
-        player.getInventory().setArmorContents(new ItemStack[4]);
+    public static void setPlayerDeadAndCheckForWin(Player player) {
+        InventoryUtils.clearInventory(player);
         player.teleport(Bukkit.getWorld("world").getSpawnLocation());
         SoundUtils.tryPlayErrorSound(player);
         setPlayerDeadInDuel(player);

@@ -62,7 +62,7 @@ public class GalacticVisor extends StarItem {
     public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
         if(attacker instanceof Player) {
             if(victim.getHealth() < 5) {
-                if(Math.random() > 0.04) return;
+                if(Math.random() > 0.2) return;
                 Player attackingPlayer = (Player) attacker;
                 if(CooldownUtils.isCooldownActive(victim, "PhoenixAbility")) return;
                 CooldownUtils.registerCooldown(victim, new PhoenixAbilityCooldown("PhoenixAbility", 120));

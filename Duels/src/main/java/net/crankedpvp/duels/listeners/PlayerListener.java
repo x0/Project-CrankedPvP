@@ -77,6 +77,7 @@ public class PlayerListener implements Listener {
         if(event.getInventory() == event.getPlayer().getInventory()) return;
         if(!(event.getPlayer() instanceof Player)) return;
         if(!DuelsAPI.isParticipant((Player) event.getPlayer())) return;
+        if(!DuelsAPI.getDuelMatchByPlayer((Player) event.getPlayer()).getDuelStatus().isActive()) return;
         event.setCancelled(true);
         event.getPlayer().sendMessage(CC.translate("&cYou cannot open external inventories while in a duel match"));
     }

@@ -1,21 +1,13 @@
 package net.crankedpvp.crankedenchants.enchantments.elite;
 
-import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
-import net.crankedpvp.crankedenchants.struct.custommobs.EntityTypes;
-import net.crankedpvp.crankedenchants.struct.custommobs.UndeadRuseZombie;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 
 public class UndeadRuse extends ArmorIncomingPVPDamageEventEnchant {
 
@@ -41,12 +33,16 @@ public class UndeadRuse extends ArmorIncomingPVPDamageEventEnchant {
         }*/
     }
 
+    /*
     @EventHandler
     public void onEntityTargetPlayer(EntityTargetLivingEntityEvent event) {
-/*        if (event.getEntityType() != EntityType.ZOMBIE) return;
+        if (event.getEntityType() != EntityType.ZOMBIE) return;
         if (!(event.getTarget() instanceof Player)) return;
         if (!event.getEntity().hasMetadata("zombie-target")) return;
         String uuid = String.valueOf(event.getEntity().getMetadata("zombie-target").get(0).asString());
-        if (!uuid.equals(event.getTarget().getUniqueId().toString())) event.setCancelled(true);*/
+        if (!uuid.equals(event.getTarget().getUniqueId().toString())) event.setCancelled(true);
     }
+
+     */
+
 }

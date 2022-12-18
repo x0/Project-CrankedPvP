@@ -11,7 +11,7 @@ import static net.crankedpvp.crankedutils.utils.NmsUtils.getPrivateField;
 public enum EntityTypes {
 
     GUARDIANS_GOLEM("Golem", 99, GuardiansIronGolem.class),
-    UNDEAD_RUSE_ZOMBIE("Zombie", 54, UndeadRuseZombie.class),
+    //UNDEAD_RUSE_ZOMBIE("Zombie", 54, UndeadRuseZombie.class),
     ;
 
     EntityTypes(String name, int id, Class<? extends Entity> custom)
