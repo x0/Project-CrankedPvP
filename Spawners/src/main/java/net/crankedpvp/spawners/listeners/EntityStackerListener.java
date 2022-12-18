@@ -59,6 +59,8 @@ public class EntityStackerListener implements Listener {
                 double amount = entry.getValue();
                 if (Bukkit.getPlayer(uuid) != null) {
                     EconomyUtils.depositBalance(Bukkit.getPlayer(uuid), amount);
+                    Bukkit.getPlayer(uuid).sendMessage("");
+                    Bukkit.getPlayer(uuid).sendMessage(CC.translate("&6&lGrinding Stats &7(This will happen every 5s)"));
                     Bukkit.getPlayer(uuid).sendMessage(CC.translate(Language.GRINDING_MONEY_GIVE.getMessage().replace("%amount%", decimalFormat.format(amount))));
                 }
             }
@@ -72,7 +74,7 @@ public class EntityStackerListener implements Listener {
                     Player player = Bukkit.getPlayer(uuid);
                     if (player != null) {
                         CrankedCrateKeysAPI.givePlayerKeys(player, crateKeyType, amount);
-                        player.sendMessage(CC.translate("&6&lGrinding &8➥ &7You have received &f" + amount + "x " + crateKeyType.getName() + " &7key(s) while grinding."));
+                        player.sendMessage(CC.translate(" &8➥ &7You have received &f" + amount + "x " + crateKeyType.getName() + " &7key(s) while grinding for 5s."));
                     }
                 }
             }
@@ -84,13 +86,14 @@ public class EntityStackerListener implements Listener {
                 Player player = Bukkit.getPlayer(uuid);
                 if (Bukkit.getPlayer(uuid) != null) {
                     XPUtils.addExperience(player, amount);
-                    player.sendMessage(CC.translate("&6&lGrinding &8➥ &7You have received &d" + amount + " &7EXP while grinding."));
+                    player.sendMessage(CC.translate(" &8➥ &7You have received &d" + amount + " &7EXP while grinding for 5s."));
+                    Bukkit.getPlayer(uuid).sendMessage("");
                 }
             }
             playerExpMap.clear();
 
 
-        }, 60L, 15 * 20L);
+        }, 60L, 5 * 20L);
     }
 
 
@@ -135,14 +138,10 @@ public class EntityStackerListener implements Listener {
 
             if (!ItemUtils.isAirOrNull(p.getItemInHand())) {
                 EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(p.getItemInHand());
-                 keyGrindLevel = enchantedItemBuilder.hasEnchantment("keygrind") ? (2 + (enchantedItemBuilder.getEnchantmentLevel("keygrind"))) : 1;
+                 keyGrindLevel = enchantedItemBuilder.hasEnchantment("keygrind") ? (1 + (enchantedItemBuilder.getEnchantmentLevel("keygrind"))) : 1;
             }
 
-            double chanceKeys = Math.random();
-            double chanceShard = Math.random();
 
-            chanceKeys*= keyGrindLevel;
-            chanceShard*=keyGrindLevel;
 
             for (int i = 0; i < amountMobsToKill; i++) {
 
@@ -158,8 +157,8 @@ public class EntityStackerListener implements Listener {
                     exp *= ((ExperiencePet) CrankedPets.getInstance().getPetRegister().getPetFromID("experience")).getExpMultiplier();
                 }
                 addMoney(p, event.getMoney(entity.getType()));
-                attemptGiveKey(p, chanceKeys);
-                attemptGiveShard(p, chanceShard);
+                attemptGiveKey(p, keyGrindLevel);
+                attemptGiveShard(p, keyGrindLevel);
                 addExp(p, exp);
             }
             plugin.addPlayerToAfkGrinding(p);
@@ -204,8 +203,10 @@ public class EntityStackerListener implements Listener {
     }
 
 
-    private void attemptGiveShard(Player p, double chance) {
-        if (chance <= 0.01) {
+    private void attemptGiveShard(Player p, int keyGrindLevel) {
+
+
+        if (Math.random() < 0.02*Math.max(1, keyGrindLevel/2)) {
             int amount = new Random().nextInt((3 - 1) + 1) + 1;
             ShardsAPI.addShards(p, amount);
             p.sendMessage(CC.translate("&b&lShards &8➥ &7You have received &b" + amount + " &7shard(s) while grinding"));
@@ -213,20 +214,21 @@ public class EntityStackerListener implements Listener {
     }
 
 
-    private void attemptGiveKey(Player player, double chance) {
-        double LEGKEY_CHANCE = 0.001;
-        if (chance <= LEGKEY_CHANCE) {
+    private void attemptGiveKey(Player player, int keyGrindLevel) {
+
+        double LEGKEY_CHANCE = 0.0055;
+        if (Math.random() < LEGKEY_CHANCE * Math.max(1, keyGrindLevel/2)) {
             addKey(player, CrateKeyType.LEGENDARY_KEY);
             return;
         }
 
-        double RAREKEY_CHANCE = 0.015;
-        if (chance <= RAREKEY_CHANCE) {
+        double RAREKEY_CHANCE = 0.01;
+        if (Math.random() < RAREKEY_CHANCE * Math.max(1, keyGrindLevel/2)) {
             addKey(player, CrateKeyType.RARE_KEY);
             return;
         }
-        double COMMON_CHANCE = 0.04;
-        if (chance <= COMMON_CHANCE) {
+        double COMMON_CHANCE = 0.03;
+        if (Math.random() < COMMON_CHANCE * Math.max(1, keyGrindLevel/2)) {
             addKey(player, CrateKeyType.COMMON_KEY);
         }
     }

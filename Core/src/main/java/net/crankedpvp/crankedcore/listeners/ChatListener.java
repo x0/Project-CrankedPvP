@@ -70,6 +70,10 @@ public class ChatListener  implements Listener {
             return;
         }
 
+        if (!player.isOp()) {
+            CooldownUtils.registerCooldown(player, new ChatCooldown("chatCooldown", 2));
+        }
+
 
         Faction faction = fPlayer.getFaction();
 
@@ -176,9 +180,7 @@ public class ChatListener  implements Listener {
             clickable.add(chatcolor +  message);
             clickable.sendToPlayer(recipient);
         }
-        if (!player.isOp()) {
-            CooldownUtils.registerCooldown(player, new ChatCooldown("chatCooldown", 2));
-        }
+
     }
 
 

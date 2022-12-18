@@ -37,7 +37,8 @@ public class UndeadRuseZombie  extends EntityZombie {
         this.targetSelector.a(2, new PathfinderGoalNearestAttackableTarget<>(this, EntityHuman.class, true));
 
         this.fireProof = true;
-        this.expToDrop = 0;*/
+        this.expToDrop = 0;
+
         this.setCustomName(CC.translate("&b" + zombieOwner.getName() + "'s Zombie"));
         this.setCustomNameVisible(true);
 
@@ -46,6 +47,8 @@ public class UndeadRuseZombie  extends EntityZombie {
         zombie.setHealth(800);
         zombie.setMetadata("zombie-target", new FixedMetadataValue(CrankedEnchants.getInstance(), String.valueOf(target.getUniqueId())));
         zombie.setMetadata("zombie-owner", new FixedMetadataValue(CrankedEnchants.getInstance(), String.valueOf(zombieOwner.getUniqueId())));
+        */
+
     }
 
     @Override
