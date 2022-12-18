@@ -2,9 +2,12 @@ package net.crankedpvp.staff;
 
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
+import net.crankedpvp.staff.commands.FreezeCommand;
 import net.crankedpvp.staff.commands.StaffModeCommand;
 import net.crankedpvp.staff.listeners.*;
+import net.crankedpvp.staff.struct.FreezeManager;
 import net.crankedpvp.staff.struct.StaffManager;
+import net.crankedpvp.staff.tasks.FreezeTeleportTask;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -18,15 +21,25 @@ public class StaffPlugin extends JavaPlugin {
     @Getter
     private StaffManager staffManager;
 
+    @Getter
+    private FreezeManager freezeManager;
+
+    private FreezeTeleportTask teleportTask;
+
 
     @Override
     public void onEnable() {
         instance = this;
         this.staffManager = new StaffManager(this);
+        this.freezeManager = new FreezeManager(this);
 
         CommandManager commandManager = new CommandManager(this);
         commandManager.register(new StaffModeCommand(this));
+        commandManager.register(new FreezeCommand(this));
         this.registerListeners();
+
+        this.teleportTask = new FreezeTeleportTask(this);
+        this.teleportTask.runTaskTimer(this, 80L, 30L);
     }
 
     @Override
