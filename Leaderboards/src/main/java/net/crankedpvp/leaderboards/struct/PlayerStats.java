@@ -68,6 +68,14 @@ public class PlayerStats implements NewKeyToSave<UUID> {
         this.expGained++;
     }
 
+    public void addMobsKilled(int mobsKilled) {
+        this.mobKills = this.mobKills + mobsKilled;
+    }
+
+    public void addEXPGained(int expGained) {
+        this.expGained = this.expGained + expGained;
+    }
+
 
     @Override
     public UUID getKey() {

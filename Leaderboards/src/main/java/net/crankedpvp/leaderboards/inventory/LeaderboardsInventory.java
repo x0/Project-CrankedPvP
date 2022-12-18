@@ -57,7 +57,12 @@ public class LeaderboardsInventory {
             if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("kills")) map.put(playerStats.getUuid(), (double) playerStats.getKills());
             if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("deaths")) map.put(playerStats.getUuid(), (double) playerStats.getDeaths());
             if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("kdr")) map.put(playerStats.getUuid(), playerStats.getKDR());
-            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("petsused")) map.put(playerStats.getUuid(), (double) playerStats.getPetsUsed());
+            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("petsuses")) map.put(playerStats.getUuid(), (double) playerStats.getPetsUsed());
+            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("staritemsapplied")) map.put(playerStats.getUuid(), (double) playerStats.getStarItemsApplied());
+            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("bosskills")) map.put(playerStats.getUuid(), (double) playerStats.getBossKills());
+            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("mobkills")) map.put(playerStats.getUuid(), (double) playerStats.getMobKills());
+            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("expgained")) map.put(playerStats.getUuid(), (double) playerStats.getExpGained());
+            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("envoysopened")) map.put(playerStats.getUuid(), (double) playerStats.getEnvoysOpened());
         }
         return map;
     }

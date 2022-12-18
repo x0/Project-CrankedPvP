@@ -107,6 +107,7 @@ public final class InventoryUtils {
         PotionEffectUtils.clearPlayerEffects(player);
         CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(player.getUniqueId()).getPotionCacheMap().clear();
         player.getActivePotionEffects().clear();
+
     }
 
 

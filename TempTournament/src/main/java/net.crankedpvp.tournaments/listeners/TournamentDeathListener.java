@@ -1,16 +1,24 @@
 package net.crankedpvp.tournaments.listeners;
 
-import net.crankedpvp.crankedutils.utils.InventoryUtils;
+import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
+import net.crankedpvp.crankedutils.CrankedUtils;
+import net.crankedpvp.crankedutils.enums.ArmorType;
+import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.tournaments.CrankedTournaments;
 import net.crankedpvp.tournaments.managers.TournamentManager;
 import net.crankedpvp.tournaments.objects.TournamentMatch;
 import net.crankedpvp.tournaments.objects.TournamentPlayer;
 import net.crankedpvp.tournaments.utils.Utils;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.inventory.ItemStack;
 
 public class TournamentDeathListener implements Listener {
 
@@ -84,13 +92,45 @@ public class TournamentDeathListener implements Listener {
                 TournamentPlayer finalVictim = victim;
                 TournamentPlayer finalAttacker = attacker;
                 Bukkit.getScheduler().runTaskLater(astroTournamentsPlugin, ()-> {
-                    InventoryUtils.clearInventory(finalVictim.getPlayer());
-                    InventoryUtils.clearInventory(finalAttacker.getPlayer());
+                    clearInventory(finalVictim.getPlayer());
+                    clearInventory(finalAttacker.getPlayer());
                 }, 5L);
 
 
             }
         }
+    }
+
+    private void clearInventory(Player player) {
+
+        if (!ItemUtils.isAirOrNull(player.getInventory().getBoots())) {
+            ArmorEquipEvent bootsArmorUnEquipEvent = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.BOOTS, player.getInventory().getBoots(), new ItemStack(Material.AIR));
+            Bukkit.getServer().getPluginManager().callEvent(bootsArmorUnEquipEvent);
+        }
+
+        if (!ItemUtils.isAirOrNull(player.getInventory().getLeggings())) {
+            ArmorEquipEvent leggingsArmorUnEquipEvent = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.LEGGINGS, player.getInventory().getLeggings(), new ItemStack(Material.AIR));
+            Bukkit.getServer().getPluginManager().callEvent(leggingsArmorUnEquipEvent);
+        }
+
+        if (!ItemUtils.isAirOrNull(player.getInventory().getChestplate())) {
+            ArmorEquipEvent chestplateArmorUnEquipEvent = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.CHESTPLATE, player.getInventory().getChestplate(), new ItemStack(Material.AIR));
+            Bukkit.getServer().getPluginManager().callEvent(chestplateArmorUnEquipEvent);
+        }
+
+        if (!ItemUtils.isAirOrNull(player.getInventory().getHelmet())) {
+            ArmorEquipEvent helmetArmorUnEquipEvent = new ArmorEquipEvent(player, ArmorEquipEvent.EquipMethod.SHIFT_CLICK, ArmorType.HELMET, player.getInventory().getHelmet(), new ItemStack(Material.AIR));
+            Bukkit.getServer().getPluginManager().callEvent(helmetArmorUnEquipEvent);
+        }
+
+        player.getInventory().clear();
+        player.getInventory().setArmorContents(new ItemStack[4]);
+
+        PotionEffectUtils.clearPlayerEffects(player);
+        CrankedUtils.getInstance().getPotionManager().getCrankedPotionPlayer(player.getUniqueId()).getPotionCacheMap().clear();
+        player.getActivePotionEffects().clear();
+        CrankedEnchantsAPI.clearEnchantsFromCache(player);
+
     }
 
 

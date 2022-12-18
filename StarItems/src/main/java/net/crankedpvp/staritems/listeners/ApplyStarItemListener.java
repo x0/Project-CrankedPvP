@@ -2,6 +2,7 @@ package net.crankedpvp.staritems.listeners;
 
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
+import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.StarItemsPlugin;
 import net.crankedpvp.staritems.struct.StarItem;
@@ -48,5 +49,6 @@ public class ApplyStarItemListener implements Listener {
         event.setCursor(ItemUtils.decreaseItemStackAmountByOne(cursor));
         event.setCurrentItem(starItem.apply(event.getCurrentItem()));
         player.updateInventory();
+        LeaderboardsAPI.getPlayerStats(player.getUniqueId()).incrementStarItemsApplied();
     }
 }

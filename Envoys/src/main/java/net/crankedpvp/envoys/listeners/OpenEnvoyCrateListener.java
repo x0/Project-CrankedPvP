@@ -2,6 +2,7 @@ package net.crankedpvp.envoys.listeners;
 
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.envoys.EnvoyPlugin;
+import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Location;
@@ -34,6 +35,7 @@ public class OpenEnvoyCrateListener implements Listener {
         }
         Player player = event.getPlayer();
         player.playSound(player.getLocation(), Sound.FIZZ, 2.0F, 2.0F);
+        LeaderboardsAPI.getPlayerStats(player.getUniqueId()).incrementEnvoysOpened();
         PlayerUtils.dropProtectedItem(player, clickedBlockLocation, LootTableAPI.getRandomLootItem(LootTableType.ENVOY), 15);
         PlayerUtils.dropProtectedItem(player, clickedBlockLocation, LootTableAPI.getRandomLootItem(LootTableType.ENVOY), 15);
         PlayerUtils.dropProtectedItem(player, clickedBlockLocation, LootTableAPI.getRandomLootItem(LootTableType.ENVOY), 15);

@@ -39,6 +39,17 @@
             <artifactId>Armor</artifactId>
         </dependency>
         <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Leaderboards</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>StorageUtilsShaded</artifactId>
+            <version>1.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/../StorageUtils/target/StorageUtils-1.0-shaded.jar</systemPath>
+        </dependency>
+        <dependency>
             <groupId>com.golfing.wineSpigot</groupId>
             <artifactId>winespigot</artifactId>
             <version>1.0</version>

@@ -56,6 +56,10 @@
             <groupId>net.crankedpvp</groupId>
         </dependency>
         <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Leaderboards</artifactId>
+        </dependency>
+        <dependency>
             <artifactId>Armor</artifactId>
             <groupId>net.crankedpvp</groupId>
         </dependency>

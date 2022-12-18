@@ -10,6 +10,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
+import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -54,6 +55,7 @@ public class PetListeners implements Listener {
             msg = msg.replace("%pet%", pet.getDisplayName());
             player.sendMessage(CC.translate(msg));
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+            LeaderboardsAPI.getPlayerStats(player.getUniqueId()).incrementPetsUsed();
         }
         event.setCancelled(true);
     }

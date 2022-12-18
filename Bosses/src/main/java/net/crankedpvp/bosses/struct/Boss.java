@@ -12,6 +12,7 @@ import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.cratekeys.items.CrateKeyItem;
+import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.*;
@@ -194,6 +195,8 @@ public abstract class Boss implements Listener {
     }
 
     public void handleBossDeath(BossDeathEvent event, BossInfo bossInfo) {
+        if(event.getBoss() instanceof Incrementable)
+            LeaderboardsAPI.getPlayerStats(event.getKiller().getUniqueId()).incrementBossKills();
         switch (this.getBossRewardSystem()) {
             case GIVE_TO_TOP_PLAYER:
                 if (this.showDeathMessage())

@@ -9,16 +9,11 @@ import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.pets.ExperiencePet;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.EconomyUtils;
-import net.crankedpvp.crankedutils.utils.PlayerUtils;
-import net.crankedpvp.crankedutils.utils.XPUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
 import net.crankedpvp.cratekeys.enums.CrateKeyType;
-import net.crankedpvp.shards.ShardsAPI;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.events.StackedMobDeathEvent;
-import net.crankedpvp.spawners.language.Language;
 import net.crankedpvp.spawners.struct.grinding.GrindingCache;
 import net.crankedpvp.spawners.struct.grinding.GrindingManager;
 import net.crankedpvp.spawners.utils.MobStackerUtils;
@@ -31,7 +26,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 
-import java.text.DecimalFormat;
 import java.util.*;
 
 public class EntityStackerListener implements Listener {
@@ -99,6 +93,7 @@ public class EntityStackerListener implements Listener {
                 exp *= ((ExperiencePet) CrankedPets.getInstance().getPetRegister().getPetFromID("experience")).getExpMultiplier();
             }
 
+            grindingCache.addMobKilled(amountMobsToKill);
             for (int i = 0; i < amountMobsToKill; i++) {
                 grindingCache.addMoney(event.getMoney(entity.getType()));
                 grindingCache.addExp(exp);
