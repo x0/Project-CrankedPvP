@@ -80,6 +80,9 @@ public class SoulDrainTask extends BukkitRunnable {
                 ranOutOfSouls.add(player);
             }
         }
-        ranOutOfSouls.forEach(this.soulManager::disableSoulMode);
+
+        for (Player ranOutOfSoul : ranOutOfSouls) {
+            this.soulManager.disableSoulMode(ranOutOfSoul);
+        }
     }
 }
