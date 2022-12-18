@@ -42,7 +42,9 @@ public abstract class WeaponDamageEventEnchant extends Enchantment {
 
         LivingEntity victim = (LivingEntity) event.getEntity();
 
-        if (!PVPUtils.canPVP(attacker, victim)) return;
+        if (victim instanceof Player) {
+            if (!PVPUtils.canPVP(attacker, victim)) return;
+        }
 
         int level;
 

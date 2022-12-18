@@ -30,7 +30,9 @@ public abstract class ArmorOutgoingPVPDamageEventEnchant extends Enchantment {
         LivingEntity victim = (LivingEntity) event.getEntity();
         Player attacker = (Player) event.getDamager();
 
-        if (!PVPUtils.canPVP(attacker, victim)) return;
+        if (victim instanceof Player) {
+            if (!PVPUtils.canPVP(attacker, victim)) return;
+        }
 
         if (!CrankedEnchantsAPI.hasEnchantment(attacker, this)) return;
 
