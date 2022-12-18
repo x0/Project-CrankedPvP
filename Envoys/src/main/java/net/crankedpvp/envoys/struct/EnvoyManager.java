@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.BlockUtil;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.envoys.EnvoyPlugin;
 import net.crankedpvp.envoys.language.Language;
 import net.crankedpvp.envoys.tasks.FireworkTask;
@@ -21,8 +22,10 @@ public class EnvoyManager {
 
     public static String prefix = "&d&lEnvoys &8➥ ";
 
-    private EnvoyPlugin plugin;
+    private final EnvoyPlugin plugin;
 
+    @Getter
+    private long lastEnvoyTime;
 
     @Getter @Setter
     private int remainingCrates = 0;
@@ -41,8 +44,8 @@ public class EnvoyManager {
     public EnvoyManager(EnvoyPlugin plugin) {
         this.plugin = plugin;
         this.active = false;
+        this.updateLastEnvoyTime();
     }
-
 
     public void handleCrateSpawning() {
         List<Location> locations = new ArrayList<>(getLocations());
@@ -120,6 +123,9 @@ public class EnvoyManager {
             System.out.println("[Envoy] Stopping previous envoy to start a new one");
             endEnvoyEvent();
         }
+
+        this.updateLastEnvoyTime();
+
         this.setActive(true);
         this.handleCrateSpawning();
         this.plugin.getServer().getOnlinePlayers()
@@ -133,5 +139,17 @@ public class EnvoyManager {
             line = line.replace("{chests}", String.valueOf(chests));
             player.sendMessage(CC.translate(line));
         }
+    }
+
+    public long secondsUntilNextEnvoy() {
+        return (this.getLastEnvoyTime() + (1000 * 60 * 30) - System.currentTimeMillis()) / 1000;
+    }
+
+    public String formatedTimeUntilNextEnvoy() {
+        return TimeUtils.formatSeconds(this.secondsUntilNextEnvoy());
+    }
+
+    public void updateLastEnvoyTime() {
+        this.lastEnvoyTime = System.currentTimeMillis();
     }
 }

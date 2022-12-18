@@ -44,7 +44,7 @@ public class EnvoyPlugin extends JavaPlugin {
         this.registerLocationsFromConfig();
         this.getServer().getScheduler().scheduleSyncRepeatingTask(this, () -> {
             this.envoyManager.startEnvoyEvent();
-        }, 400L, 20L * 60 * ThreadLocalRandom.current().nextInt(25, 35));
+        }, 20L * 60L * 30L, 20L * 60L * 30L);
     }
 
     private void registerListeners(PluginManager pluginManager) {
