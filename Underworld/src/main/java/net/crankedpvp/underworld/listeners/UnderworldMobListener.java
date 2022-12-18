@@ -62,7 +62,7 @@ public class UnderworldMobListener implements Listener {
 
         for (Player player : topPlayerDamage) {
             if (player == null) continue;
-            if (!player.isOnline()) return;
+            if (!player.isOnline()) continue;
             UnderworldPlayer underworldPlayer = this.underworldPlayerManager.getOrCreate(player);
             UnderworldLevel underworldLevel = this.underworldLevelManager.getFromCache(underworldPlayer.getNextLevel());
 
