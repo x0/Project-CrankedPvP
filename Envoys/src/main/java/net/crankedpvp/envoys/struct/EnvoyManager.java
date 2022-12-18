@@ -1,5 +1,6 @@
 package net.crankedpvp.envoys.struct;
 
+import com.gmail.filoghost.holographicdisplays.api.placeholder.PlaceholderReplacer;
 import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.BlockUtil;
@@ -18,7 +19,7 @@ import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
-public class EnvoyManager {
+public class EnvoyManager implements PlaceholderReplacer {
 
     public static String prefix = "&d&lEnvoys &8➥ ";
 
@@ -151,5 +152,10 @@ public class EnvoyManager {
 
     public void updateLastEnvoyTime() {
         this.lastEnvoyTime = System.currentTimeMillis();
+    }
+
+    @Override
+    public String update() {
+        return formatedTimeUntilNextEnvoy();
     }
 }

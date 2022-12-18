@@ -1,5 +1,6 @@
 package net.crankedpvp.envoys;
 
+import com.gmail.filoghost.holographicdisplays.api.HologramsAPI;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
@@ -45,6 +46,8 @@ public class EnvoyPlugin extends JavaPlugin {
         this.getServer().getScheduler().scheduleSyncRepeatingTask(this, () -> {
             this.envoyManager.startEnvoyEvent();
         }, 20L * 60L * 30L, 20L * 60L * 30L);
+        HologramsAPI.registerPlaceholder(EnvoyPlugin.getInstance(), "{envoy_time}", 1, this.getEnvoyManager());
+
     }
 
     private void registerListeners(PluginManager pluginManager) {

@@ -33,6 +33,6 @@ public class EnvoyCommand extends CommandBase {
 
     @SubCommand("time")
     public void timeCommand(final CommandSender commandSender) {
-        commandSender.sendMessage(CC.translate(prefix + "&7" + plugin.getEnvoyManager().formatedTimeUntilNextEnvoy()) + " until next envoy.");
+        commandSender.sendMessage(CC.translate(prefix + "&7The next envoy is in &f" + plugin.getEnvoyManager().formatedTimeUntilNextEnvoy() + "&7."));
     }
 }
