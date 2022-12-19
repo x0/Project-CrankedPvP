@@ -8,8 +8,14 @@ import net.crankedpvp.bosses.events.BossOutgoingPlayerDamageEvent;
 import net.crankedpvp.bosses.events.BossSpawnEvent;
 import net.crankedpvp.bosses.language.Language;
 import net.crankedpvp.bosses.struct.*;
+import net.crankedpvp.crankedenchants.struct.cache.EnchantCooldownCache;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.HeroicEnchantment;
+import net.crankedpvp.crankedutils.utils.Arrow;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.FactionUtils;
 import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
+import net.crankedpvp.crankedutils.utils.cache.CacheManager;
+import net.crankedpvp.crankedutils.utils.cache.CachedPlayer;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -23,6 +29,8 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+
+import static net.crankedpvp.bosses.struct.BossPlaceCooldown.BOSS_PLACE_COOLDOWN_NAME;
 
 public class BossListeners implements Listener {
 
@@ -83,6 +91,14 @@ public class BossListeners implements Listener {
                 Language.TOO_MANY_BOSSES.send(event.getPlayer());
                 return;
             }
+
+            if (BossAPI.isOnBossPlaceCooldown(event.getPlayer())) {
+                event.getPlayer().sendMessage(CC.translate("&4&lBoss " + Arrow.arrow() + " &7You cannot place another boss egg for now"));
+                return;
+            }
+
+            BossAPI.registerBossPlaceCooldown(event.getPlayer());
+
             event.getPlayer().setItemInHand(ItemUtils.decreaseItemStackAmountByOne(event.getItem()));
             boss.spawnBoss(event.getClickedBlock().getLocation().add(0.5, 1, 0.5));
         });
