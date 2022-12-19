@@ -124,10 +124,15 @@ public class PlayerDeathListener implements Listener {
         finalHoliedItems.removeAll(this.negatedItems);
         event.getDrops().addAll(this.negatedItems);
 
-        Bukkit.getScheduler().runTaskLater(plugin, () -> finalHoliedItems.forEach(itemStack -> {
-            victim.getInventory().addItem(itemStack);
-            victim.sendMessage(CC.translate("&a&l+ &6&l*HOLY* PROTECTION &8➥ " + itemStack.getItemMeta().getDisplayName()));
-        }), 1L);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            finalHoliedItems.forEach(itemStack -> {
+                victim.getInventory().addItem(itemStack);
+                victim.sendMessage(CC.translate("&a&l+ &6&l*HOLY* PROTECTION &8➥ " + itemStack.getItemMeta().getDisplayName()));
+            });
+            this.negatedItems.forEach(itemStack -> {
+                victim.sendMessage(CC.translate("&c&l- *HOLY* NEGATED &8➥ " + itemStack.getItemMeta().getDisplayName()));
+            });
+        }, 1L);
     }
 
     private void tryAddNegatedItem(Player player, ItemStack itemStack, String reason) {

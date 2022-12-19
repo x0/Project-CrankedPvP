@@ -1,7 +1,6 @@
 package net.crankedpvp.underworld.listeners;
 
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.DamageIndicatorsUtil;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
@@ -29,6 +28,7 @@ import xyz.xenondevs.particle.ParticleEffect;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
 import static net.crankedpvp.underworld.struct.wavespawner.UnderworldStrings.WAVE_SPAWNER_DEFAULT_BOSS;
@@ -117,9 +117,13 @@ public class WaveSpawnerListeners implements Listener {
                 return;
             }
             if(waveSpawner.getLootTableType() != null) {
-                ItemStack randomLootItem = LootTableAPI.getRandomLootItem(waveSpawner.getLootTableType());
-                if(randomLootItem == null) return;
-                PlayerUtils.giveOrDropProtectedItem(event.getPlayer(), randomLootItem, 10);
+                Location waveSpawnerLocation = waveSpawner.getLocation();
+                waveSpawnerLocation.add(0.5, 0.6, 0.5);
+                for(int i = 0; i < ThreadLocalRandom.current().nextInt(3); i++) {
+                    ItemStack randomLootItem = LootTableAPI.getRandomLootItem(waveSpawner.getLootTableType());
+                    if(randomLootItem == null) continue;
+                    PlayerUtils.dropProtectedItem(event.getPlayer(), waveSpawnerLocation, randomLootItem, 10);
+                }
             }
             int amountOfEssenceGiven = underworldPlayer.giveRandomAmountOfEssence();
             player.sendMessage(CC.translate("&4&lUnderworld &8➥ &7Collected &c" + amountOfEssenceGiven + " essence&7 from the chest, the next wave will start shortly"));

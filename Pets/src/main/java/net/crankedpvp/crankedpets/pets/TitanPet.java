@@ -5,13 +5,13 @@ import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.Repairable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -67,11 +67,12 @@ public class TitanPet extends Pet implements Listener {
     public void procAbility(Player player) {
         this.titanAbility.add(player);
         for(ItemStack itemStack : player.getInventory().getArmorContents())
-            if(itemStack instanceof Repairable) itemStack.setDurability((short) 0);
+            if(ItemUtils.isEnchantable(itemStack)) itemStack.setDurability((short) 0);
         for(ItemStack itemStack : player.getInventory().getContents())
-            if(itemStack instanceof Repairable) itemStack.setDurability((short) 0);
+            if(ItemUtils.isEnchantable(itemStack)) itemStack.setDurability((short) 0);
         PotionEffectUtils.bless(player);
         CrankedPetsAPI.enterCooldown(player);
+        player.updateInventory();
 
         Bukkit.getScheduler().runTaskLater(CrankedPets.getInstance(), () -> this.titanAbility.remove(player), this.cooldown * 20L);
     }
