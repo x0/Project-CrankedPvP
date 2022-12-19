@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedenchants.struct.enchantstruct;
 
 import net.crankedpvp.crankedenchants.struct.cache.EnchantCooldownCache;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.HeroicEnchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.CrankedUtils;
@@ -47,11 +48,22 @@ public abstract class Enchantment implements Listener {
     public void registerCooldown(Player player, long cooldown) {
         CachedPlayer cacheManager = CacheManager.getInstance().getCachedPlayer(player);
 
-        cacheManager.registerCache(new EnchantCooldownCache(this, cooldown));
+        if (this instanceof HeroicEnchantment) {
+            cacheManager.registerCache(new EnchantCooldownCache(((HeroicEnchantment) this).getBaseEnchantment(), cooldown));
+        } else {
+            cacheManager.registerCache(new EnchantCooldownCache(this, cooldown));
+        }
     }
 
     public boolean isOnCooldown(Player player) {
         CachedPlayer cacheManager = CacheManager.getInstance().getCachedPlayer(player);
+
+        if (this instanceof HeroicEnchantment) {
+            HeroicEnchantment heroicEnchantment = ((HeroicEnchantment) this);
+            if (!cacheManager.hasCache("enchant_cooldown_" + heroicEnchantment.getBaseEnchantment())) return false;
+            return ((EnchantCooldownCache) cacheManager.getCache("enchant_cooldown_" + heroicEnchantment.getBaseEnchantment())).isActive();
+        }
+
         if (!cacheManager.hasCache("enchant_cooldown_" + this.getID())) return false;
         return ((EnchantCooldownCache) cacheManager.getCache("enchant_cooldown_" + this.getID())).isActive();
     }

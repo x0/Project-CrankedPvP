@@ -9,4 +9,8 @@ public class EnchantCooldownCache extends CurrentCooldown {
         super("enchant_cooldown_" + enchantment.getID(), duration);
     }
 
+    public EnchantCooldownCache(String enchantmentID, long duration) {
+        super("enchant_cooldown_" + enchantmentID, duration);
+    }
+
 }

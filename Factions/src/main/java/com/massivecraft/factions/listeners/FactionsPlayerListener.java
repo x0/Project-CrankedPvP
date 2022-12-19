@@ -216,12 +216,12 @@ public class FactionsPlayerListener extends AbstractListener {
             return;
         }
 
-        Player player = event.getPlayer();
-        FPlayer me = FPlayers.getInstance().getByPlayer(player);
 
         // clear visualization
         if (event.getFrom().getBlockX() != event.getTo().getBlockX() || event.getFrom().getBlockY() != event.getTo().getBlockY() || event.getFrom().getBlockZ() != event.getTo().getBlockZ()) {
-            VisualizeUtil.clear(event.getPlayer());
+                VisualizeUtil.clear(event.getPlayer());
+                Player player = event.getPlayer();
+                FPlayer me = FPlayers.getInstance().getByPlayer(player);
             if (me.isWarmingUp()) {
                 me.clearWarmup();
                 me.msg(TL.WARMUPS_CANCELLED);
@@ -234,6 +234,8 @@ public class FactionsPlayerListener extends AbstractListener {
         }
 
         // Did we change coord?
+        Player player = event.getPlayer();
+        FPlayer me = FPlayers.getInstance().getByPlayer(player);
         FLocation from = me.getLastStoodAt();
         FLocation to = new FLocation(event.getTo());
 
