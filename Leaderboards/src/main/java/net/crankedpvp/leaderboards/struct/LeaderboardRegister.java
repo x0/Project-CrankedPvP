@@ -31,7 +31,7 @@ public class LeaderboardRegister {
                 new Leaderboard("EXP Gained", "&6", "&e", Material.EXP_BOTTLE),
                 new Leaderboard("Pet Uses", "&3", "&b", Material.EGG),
                 new Leaderboard("Star Items Applied", "&5", "&d", Material.NETHER_STAR),
-                new Leaderboard("Average XP Per Mob", "&e", "6", Material.BLAZE_ROD)
+                new Leaderboard("Average XP Per Mob", "&e", "&6", Material.BLAZE_ROD)
         );
     }
 

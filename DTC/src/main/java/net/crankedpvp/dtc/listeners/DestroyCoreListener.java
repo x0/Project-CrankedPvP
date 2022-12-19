@@ -44,17 +44,23 @@ public class DestroyCoreListener implements Listener {
 
         if(this.manager.getHealth() <= 0) {
             this.manager.endEvent();
-            int max = ThreadLocalRandom.current().nextInt(3, 10);
+            int max = ThreadLocalRandom.current().nextInt(3, 14);
             //this.handleRewards(location, max);
             Bukkit.broadcastMessage("");
             Bukkit.broadcastMessage(CC.translate(" &e&l✧&6&l✧&e&l✧ &6&lDestroy The Core &e&l✧&6&l✧&e&l✧ "));
-            Bukkit.broadcastMessage(CC.translate(" &e&lCore Location: &6" + LocationUtils.locationToFancySav(location)));
-            Bukkit.broadcastMessage(CC.translate(" &e&lCore Breaker: &6" + player.getDisplayName()));
-            Bukkit.broadcastMessage(CC.translate(" &e&lCore Rewards: &6" + max + " Items"));
+            Bukkit.broadcastMessage(CC.translate(" &eCore Location: &6" + LocationUtils.locationToFancySav(location)));
+            Bukkit.broadcastMessage(CC.translate(" &eCore Breaker: &6" + player.getDisplayName()));
+            Bukkit.broadcastMessage(CC.translate(" &eCore Rewards: &6" + max + " Items"));
             Bukkit.broadcastMessage("");
             int current = 0;
             while (current != max) {
-                location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.SEASON_KEY));
+                if(current >= max-2) {
+                    location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.SEASON_KEY));
+                } else if(current >= max-6) {
+                    location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.MYTHIC_KEY));
+                } else {
+                    location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.LEGENDARY_KEY));
+                }
                 current++;
             }
 

@@ -99,7 +99,7 @@ public class Slimicle extends Boss implements Incrementable {
 
     @Override
     public double getMaxHealth() {
-        return 300.0D;
+        return 1500.0D;
     }
 
     @Override

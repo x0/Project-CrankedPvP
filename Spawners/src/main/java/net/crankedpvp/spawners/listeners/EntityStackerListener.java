@@ -144,17 +144,17 @@ public class EntityStackerListener implements Listener {
 
     public void handleKeyGiving(Player player, int keyGrindLevel) {
         double LEGKEY_CHANCE = 0.0055;
-        if (Math.random() < LEGKEY_CHANCE * Math.max(1, keyGrindLevel / 2.5)) {
+        if (Math.random() < LEGKEY_CHANCE * Math.max(1, keyGrindLevel / 2)) {
             CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.LEGENDARY_KEY, 1);
             return;
         }
         double RAREKEY_CHANCE = 0.01;
-        if (Math.random() < RAREKEY_CHANCE * Math.max(1, keyGrindLevel / 2.5)) {
+        if (Math.random() < RAREKEY_CHANCE * Math.max(1, keyGrindLevel / 2)) {
             CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.RARE_KEY, 1);
             return;
         }
         double COMMON_CHANCE = 0.03;
-        if (Math.random() < COMMON_CHANCE * Math.max(1, keyGrindLevel / 2.5)) {
+        if (Math.random() < COMMON_CHANCE * Math.max(1, keyGrindLevel / 2)) {
             CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.COMMON_KEY, 1);
         }
     }

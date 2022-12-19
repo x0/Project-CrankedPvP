@@ -4,7 +4,6 @@ import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossPlaceCooldown;
 import net.crankedpvp.bosses.struct.BossRegister;
-import net.crankedpvp.crankedenchants.struct.cache.EnchantCooldownCache;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import net.crankedpvp.crankedutils.utils.cache.CachedPlayer;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;

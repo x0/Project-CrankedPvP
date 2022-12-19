@@ -31,7 +31,9 @@ public class MasksRegister {
                 new ZeusMask(),
                 new MonopolyMask(),
                 new BossMask(),
-                new LeviathanMask()
+                new LeviathanMask(),
+                //new UnderworldMask(),
+                new PurgeMask()
         );
     }
 

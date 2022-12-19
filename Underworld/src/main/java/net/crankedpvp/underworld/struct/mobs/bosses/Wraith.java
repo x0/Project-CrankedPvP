@@ -97,7 +97,7 @@ public class Wraith extends UnderworldBoss {
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.RARE_KEY;
+        return LootTableType.LEGENDARY_KEY;
     }
 
     @Override

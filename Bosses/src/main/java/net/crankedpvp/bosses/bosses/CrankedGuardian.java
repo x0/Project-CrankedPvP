@@ -95,12 +95,12 @@ public class CrankedGuardian extends Boss implements TrapAttributes, Incrementab
 
     @Override
     public int getRewardAmount() {
-        return 1;
+        return 2;
     }
 
     @Override
     public double getMaxHealth() {
-        return 1500.0D;
+        return 350.0D;
     }
 
     @Override

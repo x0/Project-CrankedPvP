@@ -97,7 +97,7 @@ public class BroodMother extends Boss implements Incrementable{
 
     @Override
     public double getMaxHealth() {
-        return 750.0D;
+        return 500.0D;
     }
 
     @Override

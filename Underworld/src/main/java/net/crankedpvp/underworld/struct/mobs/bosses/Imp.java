@@ -10,7 +10,6 @@ import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.potion.PotionEffect;
@@ -98,7 +97,7 @@ public class Imp extends UnderworldBoss {
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.RARE_KEY;
+        return LootTableType.LEGENDARY_KEY;
     }
 
     @Override

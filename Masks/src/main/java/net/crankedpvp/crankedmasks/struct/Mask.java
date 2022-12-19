@@ -2,6 +2,10 @@ package net.crankedpvp.crankedmasks.struct;
 
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
+import lombok.Getter;
+import net.crankedpvp.crankedmasks.CrankedMasks;
+import net.crankedpvp.crankedutils.CrankedUtils;
+import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import org.bukkit.ChatColor;
@@ -16,6 +20,16 @@ import java.util.Locale;
 import java.util.stream.Collectors;
 
 public abstract class Mask implements Listener {
+
+    @Getter
+    private final DamageHandler damageHandler;
+    @Getter
+    private final CrankedMasks crankedMasks;
+
+    public Mask() {
+        this.damageHandler = CrankedUtils.instance.getDamageHandler();
+        this.crankedMasks = CrankedMasks.getInstance();
+    }
 
     public abstract String getName();
 

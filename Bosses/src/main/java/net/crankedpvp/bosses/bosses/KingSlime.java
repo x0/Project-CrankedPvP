@@ -98,7 +98,7 @@ public class KingSlime extends Boss implements Incrementable {
 
     @Override
     public double getMaxHealth() {
-        return 1000.0D;
+        return 4000.0D;
     }
 
     @Override

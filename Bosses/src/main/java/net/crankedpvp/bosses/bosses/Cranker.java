@@ -107,7 +107,7 @@ public class Cranker extends Boss implements TrapAttributes, Incrementable {
 
     @Override
     public int getRewardAmount() {
-        return 2;
+        return 5;
     }
 
     @Override
