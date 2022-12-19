@@ -4,7 +4,6 @@ import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.NbtTags;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
-import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedutils.utils.RomanNumeral;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
@@ -12,7 +11,6 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 import java.util.Random;
-import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
@@ -41,7 +39,7 @@ public class BookBuilder extends CustomItem {
                 "&7Drag n' Drop onto an item to enchant it.").colorize().build();
 
         NBTItem nbtItem = new NBTItem(itemStack);
-        nbtItem.setString("randomUUID", String.valueOf(UUID.randomUUID()));
+        //nbtItem.setString("randomUUID", String.valueOf(UUID.randomUUID()));
         nbtItem.setString("enchantment", enchantment.getID());
         nbtItem.setInteger("level", level);
         nbtItem.setInteger("dust-value", generateDustValue());

@@ -126,21 +126,21 @@ public class BookListeners implements Listener {
         switch (this.applyEnchantment(enchantedItemBuilder, bookBuilder)) {
             case FAIL:
                 event.setCancelled(true);
-                event.setCursor(null);
+                event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
                 player.playSound(player.getLocation(), Sound.ANVIL_LAND, 3.0F, 0.1F);
                 break;
             case SUCCESS:
                 event.setCancelled(true);
                 enchantedItemBuilder.addEnchantment(enchantment, level);
                 event.setCurrentItem(enchantedItemBuilder.build());
-                event.setCursor(null);
+                event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
                 player.playSound(player.getLocation(), Sound.LEVEL_UP, 1.0f, 0.75f);
                 this.spellParticle.setLocation(player.getLocation()).display(PVPUtils.getNearbyPlayers(player, 20));
                 this.critMagicParticle.setLocation(player.getLocation()).display(PVPUtils.getNearbyPlayers(player, 20));
                 break;
             case DESTROY:
                 event.setCancelled(true);
-                event.setCursor(null);
+                event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
                 event.setCurrentItem(null);
                 player.playSound(player.getLocation(), Sound.LAVA_POP, 5.0F, 0.1F);
                 this.lavaParticle.setLocation(player.getLocation()).display(PVPUtils.getNearbyPlayers(player, 20));
@@ -155,7 +155,7 @@ public class BookListeners implements Listener {
                 enchantedItemBuilder.removeEnchantment(enchantment);
                 enchantedItemBuilder.addEnchantment(enchantment, level);
                 event.setCurrentItem(enchantedItemBuilder.build());
-                event.setCursor(null);
+                event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
                 player.playSound(player.getLocation(), Sound.LEVEL_UP, 1.0f, 0.75f);
                 this.spellParticle.setLocation(player.getLocation()).display(PVPUtils.getNearbyPlayers(player, 20));
                 this.critMagicParticle.setLocation(player.getLocation()).display(PVPUtils.getNearbyPlayers(player, 20));
@@ -173,7 +173,7 @@ public class BookListeners implements Listener {
                 break;
             case PROTECTED:
                 event.setCancelled(true);
-                event.setCursor(null);
+                event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
                 enchantedItemBuilder.setProtected(false);
                 event.setCurrentItem(enchantedItemBuilder.build());
                 Language.ITEM_PROTECTED_BY_WHITE_SCROLL.send(player);
