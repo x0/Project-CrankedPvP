@@ -5,12 +5,10 @@ import net.crankedpvp.bosses.interfaces.TrapAttributes;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossAbility;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.TitleUtils;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.potion.PotionEffectType;
 
 public class Trap extends BossAbility{
 
@@ -35,7 +33,7 @@ public class Trap extends BossAbility{
                     loopPlayer.damage(tickDamage);
 
                     //loopPlayer.addPotionEffect(new PotionEffect(PotionEffectType.JUMP, Integer.MAX_VALUE, 200));
-                    PotionEffectUtils.addPotionEffect(loopPlayer, PotionEffectType.JUMP, Integer.MAX_VALUE, "TrapBossEffect", 5);
+                    //PotionEffectUtils.addPotionEffect(loopPlayer, PotionEffectType.JUMP, Integer.MAX_VALUE, "TrapBossEffect", 5);
 
                     loopPlayer.playSound(loopPlayer.getLocation(), Sound.PISTON_RETRACT, 2.0F, 3.0F);
 

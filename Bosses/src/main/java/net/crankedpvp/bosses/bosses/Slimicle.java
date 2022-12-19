@@ -99,7 +99,7 @@ public class Slimicle extends Boss implements Incrementable {
 
     @Override
     public double getMaxHealth() {
-        return 1500.0D;
+        return 400.0D;
     }
 
     @Override
@@ -121,7 +121,7 @@ public class Slimicle extends Boss implements Incrementable {
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(30)
-                .incomingDamageDecrease(5)
+                .incomingDamageDecrease(50)
                 .abilities(Collections.singletonList(BossAbilities.DAMAGE_TICK))
                 .build();
     }
@@ -130,7 +130,7 @@ public class Slimicle extends Boss implements Incrementable {
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(60)
-                .incomingDamageDecrease(10)
+                .incomingDamageDecrease(70)
                 .abilities(Collections.singletonList(BossAbilities.DAMAGE_TICK))
                 .build();
     }
@@ -139,7 +139,7 @@ public class Slimicle extends Boss implements Incrementable {
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(90)
-                .incomingDamageDecrease(15)
+                .incomingDamageDecrease(95)
                 .abilities(Collections.singletonList(BossAbilities.DAMAGE_TICK))
                 .build();
     }

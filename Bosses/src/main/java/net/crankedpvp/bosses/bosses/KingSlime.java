@@ -98,7 +98,7 @@ public class KingSlime extends Boss implements Incrementable {
 
     @Override
     public double getMaxHealth() {
-        return 4000.0D;
+        return 2000.0D;
     }
 
     @Override
@@ -120,7 +120,7 @@ public class KingSlime extends Boss implements Incrementable {
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(250)
-                .incomingDamageDecrease(5)
+                .incomingDamageDecrease(50)
                 .abilities(Collections.singletonList(BossAbilities.KNOCKBACK))
                 .build();
     }
@@ -129,7 +129,7 @@ public class KingSlime extends Boss implements Incrementable {
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(500)
-                .incomingDamageDecrease(10)
+                .incomingDamageDecrease(75)
                 .abilities(Arrays.asList(BossAbilities.DAMAGE_TICK))
                 .build();
     }
@@ -138,7 +138,7 @@ public class KingSlime extends Boss implements Incrementable {
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(1000)
-                .incomingDamageDecrease(15)
+                .incomingDamageDecrease(95)
                 .abilities(Arrays.asList(BossAbilities.HEAL, BossAbilities.DAMAGE_TICK))
                 .build();
     }
