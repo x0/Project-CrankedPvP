@@ -195,8 +195,10 @@ public abstract class Boss implements Listener {
     }
 
     public void handleBossDeath(BossDeathEvent event, BossInfo bossInfo) {
-        if(event.getBoss() instanceof Incrementable)
-            LeaderboardsAPI.getPlayerStats(event.getKiller().getUniqueId()).incrementBossKills();
+        if(event.getBoss() instanceof Incrementable) {
+            if(event.getKiller() != null)
+                LeaderboardsAPI.getPlayerStats(event.getKiller().getUniqueId()).incrementBossKills();
+        }
         switch (this.getBossRewardSystem()) {
             case GIVE_TO_TOP_PLAYER:
                 if (this.showDeathMessage())
