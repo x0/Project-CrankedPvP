@@ -15,8 +15,8 @@ public class PlayerStats implements NewKeyToSave<UUID> {
     private int starItemsApplied;
     private int envoysOpened;
     private int bossKills;
-    private int mobKills;
-    private int expGained;
+    private long mobKills;
+    private long expGained;
 
     public PlayerStats(UUID uuid) {
         this.uuid = uuid;
@@ -34,6 +34,11 @@ public class PlayerStats implements NewKeyToSave<UUID> {
         if(this.deaths <= 1) return this.kills;
         if(this.kills == 0) return 0.0D;
         return (double) this.kills / this.deaths;
+    }
+
+    public double getAverageXPPerMobKilled() {
+        if(this.mobKills == 0 || this.expGained == 1) return 0.0D;
+        return (double) this.expGained / this.mobKills;
     }
 
     public void incrementKills() {

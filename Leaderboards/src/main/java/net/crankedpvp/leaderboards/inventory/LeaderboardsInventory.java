@@ -63,6 +63,7 @@ public class LeaderboardsInventory {
             if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("mobkills")) map.put(playerStats.getUuid(), (double) playerStats.getMobKills());
             if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("expgained")) map.put(playerStats.getUuid(), (double) playerStats.getExpGained());
             if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("envoysopened")) map.put(playerStats.getUuid(), (double) playerStats.getEnvoysOpened());
+            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("averagexppermob")) map.put(playerStats.getUuid(), playerStats.getAverageXPPerMobKilled());
         }
         return map;
     }
