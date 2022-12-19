@@ -54,16 +54,44 @@ public class LeaderboardsInventory {
     private Map<UUID, Double> getUpdatedLeaderboardRankings(Leaderboard leaderboard) {
         Map<UUID, Double> map = new HashMap<>();
         for(PlayerStats playerStats : LeaderboardsPlugin.getInstance().getPlayerStatsManager().getCacheValues()) {
-            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("kills")) map.put(playerStats.getUuid(), (double) playerStats.getKills());
-            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("deaths")) map.put(playerStats.getUuid(), (double) playerStats.getDeaths());
-            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("kdr")) map.put(playerStats.getUuid(), playerStats.getKDR());
-            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("petuses")) map.put(playerStats.getUuid(), (double) playerStats.getPetsUsed());
-            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("staritemsapplied")) map.put(playerStats.getUuid(), (double) playerStats.getStarItemsApplied());
-            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("bosskills")) map.put(playerStats.getUuid(), (double) playerStats.getBossKills());
-            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("mobkills")) map.put(playerStats.getUuid(), (double) playerStats.getMobKills());
-            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("expgained")) map.put(playerStats.getUuid(), (double) playerStats.getExpGained());
-            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("envoysopened")) map.put(playerStats.getUuid(), (double) playerStats.getEnvoysOpened());
-            if(leaderboard.getID().toLowerCase(Locale.ROOT).equals("averagexppermob")) map.put(playerStats.getUuid(), playerStats.getAverageXPPerMobKilled());
+            switch(leaderboard.getID().toLowerCase(Locale.ROOT)) {
+                case "kills":
+                    map.put(playerStats.getUuid(), (double) playerStats.getKills());
+                    break;
+                case "deaths":
+                    map.put(playerStats.getUuid(), (double) playerStats.getDeaths());
+                    break;
+                case "kdr":
+                    map.put(playerStats.getUuid(), playerStats.getKDR());
+                    break;
+                case "petuses":
+                    map.put(playerStats.getUuid(), (double) playerStats.getPetsUsed());
+                    break;
+                case "staritemsapplied":
+                    map.put(playerStats.getUuid(), (double) playerStats.getStarItemsApplied());
+                    break;
+                case "bosskills":
+                    map.put(playerStats.getUuid(), (double) playerStats.getBossKills());
+                    break;
+                case "mobkills":
+                    map.put(playerStats.getUuid(), (double) playerStats.getMobKills());
+                    break;
+                case "expgained":
+                    map.put(playerStats.getUuid(), (double) playerStats.getExpGained());
+                    break;
+                case "envoysopened":
+                    map.put(playerStats.getUuid(), (double) playerStats.getEnvoysOpened());
+                    break;
+                case "averagexppermob":
+                    map.put(playerStats.getUuid(), playerStats.getAverageXPPerMobKilled());
+                    break;
+                case "coresbroken":
+                    map.put(playerStats.getUuid(), (double) playerStats.getCoresBroken());
+                    break;
+                case "shardsspent":
+                    map.put(playerStats.getUuid(), playerStats.getShardsSpent());
+                    break;
+            }
         }
         return map;
     }

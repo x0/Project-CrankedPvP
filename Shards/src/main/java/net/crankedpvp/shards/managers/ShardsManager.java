@@ -3,7 +3,10 @@ package net.crankedpvp.shards.managers;
 import com.google.common.collect.ImmutableList;
 import lombok.Getter;
 import lombok.Setter;
-import net.crankedpvp.crankedutils.utils.*;
+import net.crankedpvp.crankedutils.utils.NumberUtils;
+import net.crankedpvp.crankedutils.utils.PlayerUtils;
+import net.crankedpvp.crankedutils.utils.StringUtils;
+import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import net.crankedpvp.shards.ShardsPlugin;
 import net.crankedpvp.shards.data.ShardsUser;
 import net.crankedpvp.shards.events.PlayerShardBalanceUpdateEvent;
@@ -13,7 +16,6 @@ import net.crankedpvp.shards.struct.ShardTransaction;
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.utils.SaveLoadManager;
 import org.bukkit.Bukkit;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
@@ -57,6 +59,7 @@ public class ShardsManager extends SaveLoadManager<ShardsUser> {
             ShardTransaction shardTransaction = new ShardTransaction(shardsUser.getUuid(),price, System.currentTimeMillis(), item);
             shardsUser.addTransation(shardTransaction);
             shardsUser.removeShards(price);
+            LeaderboardsAPI.getPlayerStats(uuid).addShardsSpent(price);
             PlayerShardBalanceUpdateEvent event = new PlayerShardBalanceUpdateEvent(shardsUser.getBalance(), (long) (shardsUser.getBalance() - price), ShardBalanceUpdateType.DECREASE);
             Bukkit.getServer().getPluginManager().callEvent(event);
             String message = Language.SUCCESSFUL_ITEM_PURCHASE.getMessage().replace("%price%", NumberUtils.formatMoney(price));

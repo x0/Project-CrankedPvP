@@ -4,6 +4,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.LocationUtils;
 import net.crankedpvp.dtc.DTCPlugin;
 import net.crankedpvp.dtc.struct.DTCManager;
+import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Bukkit;
@@ -43,6 +44,7 @@ public class DestroyCoreListener implements Listener {
         player.playSound(player.getLocation(), Sound.GLASS, 2.0F, 2.0F);
 
         if(this.manager.getHealth() <= 0) {
+            LeaderboardsAPI.getPlayerStats(player.getUniqueId()).incrementCoresBroken();
             this.manager.endEvent();
             int max = ThreadLocalRandom.current().nextInt(3, 14);
             //this.handleRewards(location, max);

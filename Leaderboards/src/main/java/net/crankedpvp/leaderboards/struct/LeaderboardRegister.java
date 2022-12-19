@@ -25,13 +25,14 @@ public class LeaderboardRegister {
                 new Leaderboard("KDR", "&3", "&b", Material.IRON_SWORD),
                 new Leaderboard("Deaths", "&4", "&c", Material.REDSTONE),
                 new Leaderboard("Envoys Opened", "&6", "&e", Material.CHEST),
-                //new Leaderboard("Playtime", "&3", "&b", Material.WATCH),
                 new Leaderboard("Boss Kills", "&4", "&c", Material.DRAGON_EGG),
                 new Leaderboard("Mob Kills", "&1", "&3", Material.BLAZE_POWDER),
                 new Leaderboard("EXP Gained", "&6", "&e", Material.EXP_BOTTLE),
                 new Leaderboard("Pet Uses", "&3", "&b", Material.EGG),
                 new Leaderboard("Star Items Applied", "&5", "&d", Material.NETHER_STAR),
-                new Leaderboard("Average XP Per Mob", "&e", "&6", Material.BLAZE_ROD)
+                new Leaderboard("Average XP Per Mob", "&e", "&6", Material.BLAZE_ROD),
+                new Leaderboard("Cores Broken", "&e", "&6", Material.BEACON),
+                new Leaderboard("Shards Spent", "&b", "&3", Material.PRISMARINE_SHARD)
         );
     }
 
