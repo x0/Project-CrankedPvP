@@ -9,6 +9,7 @@ import net.crankedpvp.crankedutils.utils.cache.Cache;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -17,7 +18,7 @@ public class WeaponEnchantCache extends Cache {
     @Getter @Setter
     private int swordSlot;
     private long time;
-    private final HashMap<String, Integer> playerEnchantments;
+    private final Map<String, Integer> playerEnchantments;
 
     public WeaponEnchantCache() {
         super(NbtTags.WEAPON_ENCHANTMENT_CACHE_ID);
@@ -63,6 +64,10 @@ public class WeaponEnchantCache extends Cache {
         this.playerEnchantments.put(enchantment.getID(), level);
     }
 
+    public void addEnchantment(String enchantmentID, int level) {
+        this.playerEnchantments.put(enchantmentID, level);
+    }
+
     public void clearEnchantments() {
         this.playerEnchantments.clear();
     }
@@ -75,6 +80,10 @@ public class WeaponEnchantCache extends Cache {
         return this.playerEnchantments.keySet().stream()
                 .map(enchantID -> EnchantRegister.getInstance().getEnchantmentFromID(enchantID))
                 .collect(Collectors.toSet());
+    }
+
+    public Map<String, Integer> getEnchantsAndLevels() {
+        return this.playerEnchantments;
     }
 
     public Set<String> getEnchantIDs() {

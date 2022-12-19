@@ -9,6 +9,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchan
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
+import net.crankedpvp.crankedutils.utils.NbtWrapper;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.crankedenchants.struct.NbtTags;
@@ -18,9 +19,12 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Locale;
 import java.util.Set;
+
+import static net.crankedpvp.crankedenchants.struct.NbtTags.ENCHANTS_TAG;
 
 public class CrankedEnchantsAPI {
 
@@ -29,6 +33,23 @@ public class CrankedEnchantsAPI {
         if (itemStack.getType() != Material.BOOK) return false;
         NBTItem nbtItem = new NBTItem(itemStack);
         return nbtItem.getString(NbtTags.DATA_STRING).equals(NbtTags.BOOK_DATA_STRING);
+    }
+
+    public static boolean itemHasEnchantment(ItemStack itemStack, @NotNull String enchantment) {
+        if (ItemUtils.isAirOrNull(itemStack)) return false;
+        return NbtWrapper.hasKeyInCompound(itemStack, ENCHANTS_TAG, enchantment);
+    }
+
+    public static boolean itemHasEnchantment(ItemStack itemStack, @NotNull Enchantment enchantment) {
+        return itemHasEnchantment(itemStack, enchantment.getID());
+    }
+
+    public static int getEnchantmentLevelFromItem(@NotNull ItemStack itemStack, @NotNull String enchantment) {
+        return NbtWrapper.getIntegerFromCompound(itemStack, ENCHANTS_TAG, enchantment);
+    }
+
+    public static int getEnchantmentLevelFromItem(@NotNull ItemStack itemStack, @NotNull Enchantment enchantment) {
+        return getEnchantmentLevelFromItem(itemStack, enchantment.getID());
     }
 
     public static EnchantTier getRandomEnchantBookTier(ItemStack itemStack) {
@@ -302,6 +323,18 @@ public class CrankedEnchantsAPI {
         WeaponEnchantCache enchantmentCache = getWeaponEnchantCache(player);
         enchantmentCache.clearEnchantments();
         enchantedItemBuilder.getEnchantments().forEach(enchantmentCache::addEnchantment);
+        enchantmentCache.setSwordSlot(player.getInventory().getHeldItemSlot());
+        enchantmentCache.updateTime();
+    }
+
+    public static void cacheWeaponEnchants(Player player, ItemStack itemStack) {
+        WeaponEnchantCache enchantmentCache = getWeaponEnchantCache(player);
+        enchantmentCache.clearEnchantments();
+
+        for (String enchantID : NbtWrapper.getKeysFromCompound(itemStack, ENCHANTS_TAG)) {
+            enchantmentCache.addEnchantment(enchantID, NbtWrapper.getIntegerFromCompound(itemStack, ENCHANTS_TAG, enchantID));
+        }
+
         enchantmentCache.setSwordSlot(player.getInventory().getHeldItemSlot());
         enchantmentCache.updateTime();
     }

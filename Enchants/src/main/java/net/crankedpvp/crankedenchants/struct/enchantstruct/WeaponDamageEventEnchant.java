@@ -72,6 +72,17 @@ public abstract class WeaponDamageEventEnchant extends Enchantment {
             level = enchantedItemBuilder.getEnchantmentLevel(this);
 
             CrankedEnchantsAPI.cacheWeaponEnchants(attacker, enchantedItemBuilder);
+
+            /*
+
+            this is going to be the more optimised version, ill uncomment it once im sure it works
+
+            if (!CrankedEnchantsAPI.itemHasEnchantment(itemStack, this)) return;
+            level = CrankedEnchantsAPI.getEnchantmentLevelFromItem(itemStack, this);
+
+            CrankedEnchantsAPI.cacheWeaponEnchants(attacker, itemStack);
+
+             */
         }
 
         EnchantProcEvent procEvent = new EnchantProcOnEntityEvent(attacker, victim, this, level);

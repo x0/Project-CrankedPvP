@@ -13,7 +13,6 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.items.*;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
-import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import me.mattstudios.mf.annotations.*;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
@@ -444,18 +443,7 @@ public class AdminEnchantsCommand extends CommandBase {
     public void testCommand(Player sender) {
         ItemStack itemStack = sender.getItemInHand();
 
-        if (!ItemUtils.isWeapon(itemStack)) return;
-
-
-        EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
-
-        if (!enchantedItemBuilder.hasSoulTrackerAlreadyApplied()) return;
-
-        System.out.println(itemStack.getItemMeta().getLore());
-        enchantedItemBuilder.incrementHarvestedSouls();
-        enchantedItemBuilder.updateSoulsHarvested();
-
-        sender.setItemInHand(enchantedItemBuilder.build());
-        sender.updateInventory();
+        System.out.println(CrankedEnchantsAPI.itemHasEnchantment(itemStack, "gears"));
+        System.out.println("level: " + CrankedEnchantsAPI.getEnchantmentLevelFromItem(itemStack, "gears"));
     }
 }
