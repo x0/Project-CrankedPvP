@@ -1,7 +1,9 @@
 package net.crankedpvp.bosses.bosses;
 
 import net.crankedpvp.bosses.struct.*;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.loottable.struct.LootTableType;
+import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
@@ -31,7 +33,12 @@ public class KingSlime extends Boss implements Incrementable {
 
     @Override
     public BossGear getBossGear() {
-        return null;
+        return BossGear.builder()
+                .boots(new ItemBuilder(Material.DIAMOND_BOOTS))
+                .leggings(new ItemBuilder(Material.DIAMOND_LEGGINGS))
+                .chestplate(new ItemBuilder(Material.DIAMOND_CHESTPLATE))
+                .helmet(new ItemBuilder(Material.DIAMOND_HELMET))
+                .build();
     }
 
     @Override
@@ -120,7 +127,7 @@ public class KingSlime extends Boss implements Incrementable {
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(250)
-                .incomingDamageDecrease(50)
+                .incomingDamageDecrease(15)
                 .abilities(Collections.singletonList(BossAbilities.KNOCKBACK))
                 .build();
     }
@@ -129,7 +136,7 @@ public class KingSlime extends Boss implements Incrementable {
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(500)
-                .incomingDamageDecrease(75)
+                .incomingDamageDecrease(30)
                 .abilities(Arrays.asList(BossAbilities.DAMAGE_TICK))
                 .build();
     }
@@ -138,7 +145,7 @@ public class KingSlime extends Boss implements Incrementable {
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(1000)
-                .incomingDamageDecrease(95)
+                .incomingDamageDecrease(50)
                 .abilities(Arrays.asList(BossAbilities.HEAL, BossAbilities.DAMAGE_TICK))
                 .build();
     }

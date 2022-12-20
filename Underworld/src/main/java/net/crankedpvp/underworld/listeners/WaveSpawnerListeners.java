@@ -101,7 +101,7 @@ public class WaveSpawnerListeners implements Listener {
     public void onWaveSpawnerInteract(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         if (!WAVE_SPAWNER_BLOCKS.contains(event.getClickedBlock().getType())) return;
-        Location location = event.getClickedBlock().getLocation();
+        Location location = event.getClickedBlock().getLocation().clone();
         if (!this.waveSpawnerManager.containsKey(location)) return;
 
         event.setCancelled(true);
@@ -117,9 +117,9 @@ public class WaveSpawnerListeners implements Listener {
                 return;
             }
             if(waveSpawner.getLootTableType() != null) {
-                Location waveSpawnerLocation = waveSpawner.getLocation();
+                Location waveSpawnerLocation = waveSpawner.getLocation().clone();
                 waveSpawnerLocation.add(0.5, 0.6, 0.5);
-                for(int i = 0; i < ThreadLocalRandom.current().nextInt(3); i++) {
+                for(int i = 0; i < ThreadLocalRandom.current().nextInt(1, 4); i++) {
                     ItemStack randomLootItem = LootTableAPI.getRandomLootItem(waveSpawner.getLootTableType());
                     if(randomLootItem == null) continue;
                     PlayerUtils.dropProtectedItem(event.getPlayer(), waveSpawnerLocation, randomLootItem, 10);
@@ -138,9 +138,7 @@ public class WaveSpawnerListeners implements Listener {
 
         if (player.hasPermission("*")) {
             if (!this.waveSpawnerManager.containsKey(location)) return;
-
             WaveSpawnerSettingsUI waveSpawnerSettingsUI = new WaveSpawnerSettingsUI(player, location, waveSpawner);
-
             waveSpawnerSettingsUI.getWaveSpawnerInventory().open(player);
         }
     }

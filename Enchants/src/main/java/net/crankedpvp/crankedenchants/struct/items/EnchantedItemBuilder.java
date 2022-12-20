@@ -157,7 +157,15 @@ public class EnchantedItemBuilder {
         int number = random.nextInt(this.getEnchantments().size());
         Enchantment[] enchantments = this.getEnchantments().keySet().toArray(new Enchantment[0]);
         return enchantments[number];
+    }
 
+    public Enchantment selectRandomEnchantment(EnchantTier excludedTier) {
+        Random random = new Random();
+        Set<Enchantment> enchantmentsToBeFiltered = this.getEnchantments().keySet();
+        enchantmentsToBeFiltered = enchantmentsToBeFiltered.stream().filter(enchantment -> enchantment.getTier() != excludedTier).collect(Collectors.toSet());
+        int number = random.nextInt(enchantmentsToBeFiltered.size());
+        Enchantment[] enchantments = enchantmentsToBeFiltered.toArray(new Enchantment[0]);
+        return enchantments[number];
     }
 
     public EnchantedItemBuilder removeEnchantment(Enchantment enchantment) {

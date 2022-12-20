@@ -91,6 +91,9 @@ public class LeaderboardsInventory {
                 case "shardsspent":
                     map.put(playerStats.getUuid(), playerStats.getShardsSpent());
                     break;
+                case "underworldmobskilled":
+                    map.put(playerStats.getUuid(), (double) playerStats.getUnderworldMobsKilled());
+                    break;
             }
         }
         return map;

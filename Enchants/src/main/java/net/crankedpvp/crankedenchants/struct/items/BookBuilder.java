@@ -42,7 +42,7 @@ public class BookBuilder extends CustomItem {
         //nbtItem.setString("randomUUID", String.valueOf(UUID.randomUUID()));
         nbtItem.setString("enchantment", enchantment.getID());
         nbtItem.setInteger("level", level);
-        nbtItem.setInteger("dust-value", generateDustValue());
+        //nbtItem.setInteger("dust-value", generateDustValue());
         nbtItem.setInteger(NbtTags.SUCCESS_RATE_STRING, success);
         nbtItem.setInteger(NbtTags.DESTROY_RATE_STRING, destroy);
         this.nbtItem = nbtItem;

@@ -19,6 +19,7 @@ public class PlayerStats implements NewKeyToSave<UUID> {
     private long expGained;
     private int coresBroken;
     private double shardsSpent;
+    private int underworldMobsKilled;
 
     public PlayerStats(UUID uuid) {
         this.uuid = uuid;
@@ -32,6 +33,7 @@ public class PlayerStats implements NewKeyToSave<UUID> {
         this.expGained = 0;
         this.coresBroken = 0;
         this.shardsSpent = 0;
+        this.underworldMobsKilled = 0;
     }
 
     public double getKDR() {
@@ -70,6 +72,10 @@ public class PlayerStats implements NewKeyToSave<UUID> {
     }
 
     public void incrementCoresBroken() {
+        this.coresBroken++;
+    }
+
+    public void incrementUnderworldMobsKilled() {
         this.coresBroken++;
     }
 

@@ -8,6 +8,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageIndicatorsUtil;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
+import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import net.crankedpvp.shards.ShardsAPI;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
@@ -44,6 +45,9 @@ public class UnderworldMobListener implements Listener {
     @EventHandler(priority = EventPriority.LOW)
     public void onBossKill(BossDeathEvent event) {
         if (!(event.getBoss() instanceof UnderworldBoss)) return;
+        if(event.getKiller() != null) {
+            LeaderboardsAPI.getPlayerStats(event.getKiller().getUniqueId()).incrementUnderworldMobsKilled();
+        }
 
         UnderworldBoss underworldBoss = ((UnderworldBoss) event.getBoss());
 

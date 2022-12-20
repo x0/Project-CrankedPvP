@@ -6,15 +6,16 @@ import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.cache.SoulModeCache;
 import net.crankedpvp.crankedenchants.struct.cache.SoulTrackerCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
+import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
+import net.crankedpvp.crankedenchants.struct.items.*;
 import net.crankedpvp.crankedenchants.struct.souls.SoulManager;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
-import net.crankedpvp.crankedutils.utils.items.ItemUtils;
-import net.crankedpvp.crankedenchants.struct.items.*;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -129,8 +130,14 @@ public class ItemListener implements Listener {
             return;
         }
 
+        if(enchantedItemBuilder.getEnchantments().keySet().stream().noneMatch(enchantment -> enchantment.getTier() != EnchantTier.HEROIC)) {
+            Language.ONLY_HAS_HEROIC_ENCHANTMENTS.send(player);
+            return;
+        }
+
         BlackScrollBuilder blackScrollBuilder = new BlackScrollBuilder(event.getCursor());
-        Enchantment enchantToRemove = enchantedItemBuilder.selectRandomEnchantment();
+        Enchantment enchantToRemove = enchantedItemBuilder.selectRandomEnchantment(EnchantTier.HEROIC);
+
         BookBuilder bookBuilder = new BookBuilder(enchantToRemove, Math.min(enchantedItemBuilder.getEnchantmentLevel(enchantToRemove), enchantToRemove.getMax()));
 
         enchantedItemBuilder.removeEnchantment(enchantToRemove);
