@@ -153,11 +153,11 @@ public class Wraith extends UnderworldBoss {
 
     @Override
     public double getMinExp() {
-        return 195.0;
+        return 245.0;
     }
 
     @Override
     public double getMaxExp() {
-        return 275.0;
+        return 315.0;
     }
 }

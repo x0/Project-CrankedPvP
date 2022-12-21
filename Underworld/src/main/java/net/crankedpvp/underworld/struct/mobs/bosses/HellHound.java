@@ -150,11 +150,11 @@ public class HellHound extends UnderworldBoss {
 
     @Override
     public double getMinExp() {
-        return 100.0;
+        return 130.0;
     }
 
     @Override
     public double getMaxExp() {
-        return 185.0;
+        return 225.0;
     }
 }

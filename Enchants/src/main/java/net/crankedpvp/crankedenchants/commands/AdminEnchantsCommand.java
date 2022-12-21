@@ -133,6 +133,23 @@ public class AdminEnchantsCommand extends CommandBase {
         }
     }
 
+    @SubCommand("heroicblackscroll")
+    @Alias({"hbscroll", "hblackscroll", "heroicbs", "heroicbscroll"})
+    @WrongUsage("&cUsage: /ne heroicbs <percent> [player]")
+    @Permission("cranked.admin")
+    public void heroicBlackScrollCommand(CommandSender sender, @Completion("#range:1-100") Integer percent, @Completion("#players") @Optional Player player) {
+        ItemStack itemStack = new HeroicBlackScrollBuilder(percent).build();
+
+        if (player != null) {
+            player.getInventory().addItem(itemStack);
+            return;
+        }
+
+        if (sender instanceof Player) {
+            InventoryUtils.giveItemToPlayer(((Player) sender), itemStack);
+        }
+    }
+
     @SubCommand("soulgem")
     @Alias("sgem")
     @WrongUsage("&cUsage: /ne soulgem <souls> [player]")

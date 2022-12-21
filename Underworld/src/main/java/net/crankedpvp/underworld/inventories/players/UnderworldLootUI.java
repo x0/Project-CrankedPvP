@@ -3,10 +3,11 @@ package net.crankedpvp.underworld.inventories.players;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
-import net.crankedpvp.crankedutils.utils.GuiUtil;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.loottable.struct.LootTableType;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.Arrays;
 
@@ -19,12 +20,19 @@ public class UnderworldLootUI {
 
     public UnderworldLootUI(Player player) {
         this.player = player;
-        this.underworldLootUI = GuiUtil.setupGui("Underworld Loot", false);
+        this.underworldLootUI = new Gui(1, "Underworld Loot");
         this.underworldLootUI.setDefaultClickAction(event -> event.setCancelled(true));
 
         for(int i = 1; i < 7; i++) {
             this.addUnderworldLoot(i);
         }
+
+        this.underworldLootUI.setItem(1, 9, new GuiItem(this.createExitItem(), event -> {
+            this.player.closeInventory();
+            UnderworldUI underworldUI = new UnderworldUI(this.player);
+            underworldUI.getTheInstanceOfTheGuiWhichMadeMeWantToKillMyself().open(this.player);
+        }));
+
     }
 
     private void addUnderworldLoot(int i) {
@@ -37,5 +45,10 @@ public class UnderworldLootUI {
         ));
         this.underworldLootUI.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
         }));
+    }
+
+
+    private ItemStack createExitItem() {
+        return (new ItemBuilder(Material.REDSTONE, "&cExit Menu")).colorize().build();
     }
 }
