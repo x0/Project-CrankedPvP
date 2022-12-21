@@ -25,6 +25,8 @@ public enum Language {
     NOT_IN_SHOP,
     REMOVED_ITEM_SHOP,
     ADDED_ITEM_SHOP,
+    PRICE_LINE,
+    DISCOUNTED_PRICE_LINE,
 
     ;
 

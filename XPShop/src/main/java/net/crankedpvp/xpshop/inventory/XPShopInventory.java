@@ -4,12 +4,15 @@ import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.LuckpermUtils;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.XPUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.xpshop.XPShopPlugin;
+import net.crankedpvp.xpshop.language.Language;
 import net.crankedpvp.xpshop.struct.XPShopManager;
+import net.crankedpvp.xpshop.utils.ConfigManager;
 import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
@@ -25,6 +28,7 @@ public class XPShopInventory {
     private final PaginatedGui shardsGUI;
 
     private final XPShopManager shardsManager = XPShopPlugin.getInstance().getXpShopManager();
+    private final ConfigManager configManager = XPShopPlugin.getInstance().getConfigManager();
 
 
     public XPShopInventory(Player player) {
@@ -39,13 +43,30 @@ public class XPShopInventory {
         for (Map.Entry<ItemStack, Integer> entry : shardsManager.getShopItems().entrySet()) {
             float price = entry.getValue();
             ItemStack item = entry.getKey();
-            this.shardsGUI.addItem(new GuiItem(new ItemBuilder(item.clone()).addLore("").addLore("&a&l* &fPrice: &a" + NumberUtils.formatMoney(price) + " EXP").colorize().build(), event -> {
+            this.shardsGUI.addItem(new GuiItem(createXpShopItem(item.clone(), price), event -> {
                 XPShopPlugin.getInstance().getXpShopManager().purchaseItem(player, item, price);
                 this.shardsGUI.updateItem(6, 5, new GuiItem(createUserInfoItem()));
-
             }));
         }
+    }
 
+    public ItemStack createXpShopItem(ItemStack itemStack, double price) {
+        double discountedPrice;
+
+        if (LuckpermUtils.getRanks(this.player).contains("satan")) {
+            int discountPercent = this.configManager.getAbstractConfig(ConfigManager.ConfigFile.SETTINGS).getConfig().getInt("satan-discount");
+            discountedPrice = price - (price * discountPercent / 100);
+        } else {
+            discountedPrice = 0;
+        }
+
+        String loreLine = discountedPrice == 0 ? Language.PRICE_LINE.getMessage(str -> str.replace("{price}", NumberUtils.formatMoney(price))) : Language.DISCOUNTED_PRICE_LINE.getMessage(str -> str.replace("{price}", NumberUtils.formatMoney(price)).replace("{discounted-price}", NumberUtils.formatMoney(discountedPrice)));
+
+        return new ItemBuilder(itemStack.clone())
+                .addLore("")
+                .addLore(loreLine)
+                .colorize()
+                .build();
     }
 
     public ItemStack createUserInfoItem() {

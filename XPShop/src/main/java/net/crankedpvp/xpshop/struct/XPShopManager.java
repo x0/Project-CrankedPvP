@@ -3,10 +3,7 @@ package net.crankedpvp.xpshop.struct;
 
 import lombok.Getter;
 import lombok.Setter;
-import net.crankedpvp.crankedutils.utils.NumberUtils;
-import net.crankedpvp.crankedutils.utils.PlayerUtils;
-import net.crankedpvp.crankedutils.utils.StringUtils;
-import net.crankedpvp.crankedutils.utils.XPUtils;
+import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.xpshop.language.Language;
 import net.crankedpvp.xpshop.utils.ConfigManager;
 import net.crankedpvp.crankedutils.utils.serializer.item.ItemStackSerializer;
@@ -24,11 +21,14 @@ import java.util.Map;
 public class XPShopManager {
 
     private Map<ItemStack, Integer> shopItems;
+    private final ConfigManager configManager;
+
     public XPShopManager(XPShopPlugin plugin) {
         this.shopItems = new HashMap<>();
+        this.configManager = plugin.getConfigManager();
         load(plugin);
-
     }
+
     public int getPurchaseAbleItemsAmount(long balance) {
         int amount = 0;
         for (Integer price : shopItems.values()) {
@@ -38,11 +38,13 @@ public class XPShopManager {
         }
         return amount;
     }
+
     public void reload(XPShopPlugin plugin) {
         this.shopItems.clear();
         plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.SHOP).reloadConfig();
         load(plugin);
     }
+
     public void load(XPShopPlugin plugin) {
         ConfigManager configmanager = plugin.getConfigManager();
         FileConfiguration config = configmanager.getConfig(ConfigManager.ConfigFile.SHOP);
@@ -53,6 +55,7 @@ public class XPShopManager {
             this.shopItems.put(item, price);
         }
     }
+
     public void save(XPShopPlugin plugin) {
         ConfigManager configmanager = plugin.getConfigManager();
         FileConfiguration config = configmanager.getConfig(ConfigManager.ConfigFile.SHOP);
@@ -83,6 +86,12 @@ public class XPShopManager {
     }
 
     public void purchaseItem(Player player, ItemStack item, float price) {
+
+        if (LuckpermUtils.getRanks(player).contains("satan")) {
+            int discountPercent = this.configManager.getAbstractConfig(ConfigManager.ConfigFile.SETTINGS).getConfig().getInt("satan-discount");
+            price = price - (price * discountPercent / 100);
+        }
+
         if (canAfford(player, price)) {
             removeExp(player, price);
 
@@ -105,5 +114,4 @@ public class XPShopManager {
     public void removeExp(Player player, float price) {
         XPUtils.removeExperience(player, (int) price);
     }
-
 }
