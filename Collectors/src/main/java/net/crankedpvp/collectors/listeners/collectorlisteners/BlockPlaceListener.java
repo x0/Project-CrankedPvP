@@ -17,6 +17,7 @@ public class BlockPlaceListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onCollectorPlace(BlockPlaceEvent event) {
         if (!CollectorUtils.isCollector(event.getItemInHand())) return;
+        if (event.isCancelled()) return;
 
         Location location = event.getBlockPlaced().getLocation();
 
@@ -31,7 +32,7 @@ public class BlockPlaceListener implements Listener {
 
         FLocation fLocation = new FLocation(location);
 
-        if (Board.getInstance().getFactionAt(fLocation).isWilderness()) {
+        if (Board.getInstance().getFactionAt(fLocation).isWilderness() || Board.getInstance().getFactionAt(fLocation).isWarZone()) {
             Language.CAN_NOT_PLACE_IN_WILD.send(event.getPlayer());
             event.setCancelled(true);
             return;

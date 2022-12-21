@@ -38,7 +38,7 @@ public class ShardsPlugin extends JavaPlugin {
         this.configManager = new ConfigManager(this);
         configManager.setupFiles();
         this.shardsShopManager = new ShardsShopManager(this);
-        Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, ()-> {
+        Bukkit.getScheduler().runTaskTimer(this, ()-> {
             System.out.println("[Shards] Started auto saving");
             shardsManager.saveAll();
             System.out.println("[Shards] Finished auto saving");
