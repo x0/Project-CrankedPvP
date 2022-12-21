@@ -42,6 +42,7 @@ public class ConfigManager {
     public enum ConfigFile {
 
         SHOP("shop.yml"),
+        SETTINGS("settings.yml"),
         ;
 
         private final String fileName;

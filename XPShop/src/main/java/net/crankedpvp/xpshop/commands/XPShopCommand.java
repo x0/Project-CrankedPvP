@@ -33,6 +33,7 @@ public class XPShopCommand extends CommandBase {
 
         XPShopPlugin.getInstance().getLanguageHandler().load();
         XPShopPlugin.getInstance().getXpShopManager().reload(XPShopPlugin.getInstance());
+        XPShopPlugin.getInstance().getConfigManager().reloadFiles();
 
         long diff = System.currentTimeMillis() - then;
         Language.ADMIN_RELOADED.send(sender, str -> str.replace("%took%", String.valueOf(diff)));

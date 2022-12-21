@@ -4,12 +4,15 @@ import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.LuckpermUtils;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.shards.ShardsPlugin;
 import net.crankedpvp.shards.data.ShardsUser;
+import net.crankedpvp.shards.language.Language;
 import net.crankedpvp.shards.managers.ShardsManager;
+import net.crankedpvp.shards.utils.ConfigManager;
 import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
@@ -22,12 +25,16 @@ import java.util.UUID;
 
 @Getter
 public class ShardsShopGUI {
-    private PaginatedGui shardsGUI;
+    private final PaginatedGui shardsGUI;
 
-    private ShardsManager shardsManager = ShardsPlugin.getInstance().getShardsManager();
+    private final ShardsManager shardsManager = ShardsPlugin.getInstance().getShardsManager();
+    private final Player player;
+    private final ConfigManager configManager;
 
 
     public ShardsShopGUI(Player player) {
+        this.player = player;
+        this.configManager = ShardsPlugin.getInstance().getConfigManager();
         ShardsUser shardsUser = shardsManager.getShardsUser(player.getUniqueId());
         this.shardsGUI = new PaginatedGui(6, 54, "Shards Shop Menu");
         this.shardsGUI.setDefaultClickAction(event -> event.setCancelled(true));
@@ -42,13 +49,32 @@ public class ShardsShopGUI {
         for (Map.Entry<ItemStack, Double> entry : ShardsPlugin.getInstance().getShardsShopManager().getShopItems().entrySet()) {
             double price = entry.getValue();
             ItemStack item = entry.getKey();
-            this.shardsGUI.addItem(new GuiItem(new ItemBuilder(item.clone()).addLore("").addLore("&b&l* &fPrice: &3♦&b" + price).colorize().build(), event -> {
+            this.shardsGUI.addItem(new GuiItem(createXpShopItem(item.clone(), price), event -> {
                 ShardsPlugin.getInstance().getShardsManager().purchaseItem(player.getUniqueId(), item, price);
                 this.shardsGUI.updateItem(6, 5, new GuiItem(createUserInfoItem(shardsUser)));
 
             }));
         }
 
+    }
+
+    public ItemStack createXpShopItem(ItemStack itemStack, double price) {
+        double discountedPrice;
+
+        if (LuckpermUtils.getRanks(this.player).contains("satan")) {
+            int discountPercent = this.configManager.getAbstractConfig(ConfigManager.ConfigFile.SETTINGS).getConfig().getInt("satan-discount");
+            discountedPrice = price - (price * discountPercent / 100);
+        } else {
+            discountedPrice = 0;
+        }
+
+        String loreLine = discountedPrice == 0 ? Language.PRICE_LINE.getMessage(str -> str.replace("{price}", NumberUtils.formatMoney(price))) : Language.DISCOUNTED_PRICE_LINE.getMessage(str -> str.replace("{price}", NumberUtils.formatMoney(price)).replace("{discounted-price}", NumberUtils.formatMoney(discountedPrice)));
+
+        return new ItemBuilder(itemStack.clone())
+                .addLore("")
+                .addLore(loreLine)
+                .colorize()
+                .build();
     }
 
     public ItemStack createUserInfoItem(ShardsUser shardsUser) {

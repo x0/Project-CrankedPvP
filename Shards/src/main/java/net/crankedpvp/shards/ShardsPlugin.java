@@ -29,15 +29,22 @@ public class ShardsPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         instance = this;
-        this.shardsManager = new ShardsManager(this);
-        shardsManager.onEnable();
-        this.commandManager = new CommandManager(this);
-        commandManager.register(new ShardsCommand(this), new ShardsAdminCommand());
+
+
         this.languageHandler = new LanguageHandler(this);
         languageHandler.load();
+
         this.configManager = new ConfigManager(this);
         configManager.setupFiles();
+
+        this.shardsManager = new ShardsManager(this);
+        shardsManager.onEnable();
+
         this.shardsShopManager = new ShardsShopManager(this);
+
+        this.commandManager = new CommandManager(this);
+        this.commandManager.register(new ShardsCommand(this), new ShardsAdminCommand());
+
         Bukkit.getScheduler().runTaskTimer(this, ()-> {
             System.out.println("[Shards] Started auto saving");
             shardsManager.saveAll();

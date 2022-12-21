@@ -3,6 +3,7 @@ package net.crankedpvp.shards.managers;
 import com.google.common.collect.ImmutableList;
 import lombok.Getter;
 import lombok.Setter;
+import net.crankedpvp.crankedutils.utils.LuckpermUtils;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.StringUtils;
@@ -13,6 +14,7 @@ import net.crankedpvp.shards.events.PlayerShardBalanceUpdateEvent;
 import net.crankedpvp.shards.language.Language;
 import net.crankedpvp.shards.struct.ShardBalanceUpdateType;
 import net.crankedpvp.shards.struct.ShardTransaction;
+import net.crankedpvp.shards.utils.ConfigManager;
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.utils.SaveLoadManager;
 import org.bukkit.Bukkit;
@@ -26,13 +28,16 @@ import java.util.concurrent.LinkedBlockingQueue;
 @Getter
 @Setter
 public class ShardsManager extends SaveLoadManager<ShardsUser> {
+
     private long totalShards;
     public Queue<ShardTransaction> recentTransactions;
     private long value;
     private ShardsShopManager shardsShopManager;
+    private final ConfigManager configManager;
 
     public ShardsManager(ShardsPlugin plugin) {
         super(plugin, StorageUtils.getInstance().getGson(), "data/", ShardsUser.class);
+        this.configManager = plugin.getConfigManager();
         this.totalShards = 0;
         this.recentTransactions = new LinkedBlockingQueue<>(10);
         this.shardsShopManager = ShardsPlugin.getInstance().getShardsShopManager();
@@ -55,6 +60,12 @@ public class ShardsManager extends SaveLoadManager<ShardsUser> {
 
     public void purchaseItem(UUID uuid, ItemStack item, double price) {
         ShardsUser shardsUser = getShardsUser(uuid);
+
+        if (LuckpermUtils.getRanks(Bukkit.getPlayer(uuid)).contains("satan")) {
+            int discountPercent = this.configManager.getAbstractConfig(ConfigManager.ConfigFile.SETTINGS).getConfig().getInt("satan-discount");
+            price = price - (price * discountPercent / 100);
+        }
+
         if (shardsUser.canAfford(price)) {
             ShardTransaction shardTransaction = new ShardTransaction(shardsUser.getUuid(),price, System.currentTimeMillis(), item);
             shardsUser.addTransation(shardTransaction);

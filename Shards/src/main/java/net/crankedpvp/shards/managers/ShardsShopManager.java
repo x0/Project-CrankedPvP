@@ -31,11 +31,13 @@ public class ShardsShopManager {
         }
         return amount;
     }
+
     public void reload(ShardsPlugin plugin) {
         this.shopItems.clear();
         ShardsPlugin.getInstance().getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.SHOP).reloadConfig();
         load(plugin);
     }
+
     public void load(ShardsPlugin plugin) {
         ConfigManager configmanager = plugin.getConfigManager();
         FileConfiguration config = configmanager.getConfig(ConfigManager.ConfigFile.SHOP);
@@ -46,6 +48,7 @@ public class ShardsShopManager {
             this.shopItems.put(item, price);
         }
     }
+
     public void save(ShardsPlugin plugin) {
         ConfigManager configmanager = plugin.getConfigManager();
         FileConfiguration config = configmanager.getConfig(ConfigManager.ConfigFile.SHOP);
@@ -74,6 +77,4 @@ public class ShardsShopManager {
         configurationSection.set(ItemStackSerializer.serialize(item), price);
         ShardsPlugin.getInstance().getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.SHOP).saveConfig();
     }
-
-
 }

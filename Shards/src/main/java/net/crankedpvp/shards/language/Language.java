@@ -28,7 +28,9 @@ public enum Language {
     SHARDS_ADDED,
     REWARD_ON_COOLDOWN,
     DAILY_SHARDS,
-    SHARDS_GIVING
+    SHARDS_GIVING,
+    PRICE_LINE,
+    DISCOUNTED_PRICE_LINE,
 
     ;
 
