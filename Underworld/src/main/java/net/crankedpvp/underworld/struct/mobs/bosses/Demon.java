@@ -104,7 +104,7 @@ public class Demon extends UnderworldBoss {
 
     @Override
     public double getMaxHealth() {
-        return 425;
+        return 325;
     }
 
     @Override
@@ -126,7 +126,7 @@ public class Demon extends UnderworldBoss {
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
                 .incomingDamageDecrease(10)
-                .outgoingDamageIncrease(90)
+                .outgoingDamageIncrease(60)
                 .build();
     }
 
@@ -134,7 +134,7 @@ public class Demon extends UnderworldBoss {
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
                 .incomingDamageDecrease(15)
-                .outgoingDamageIncrease(90)
+                .outgoingDamageIncrease(60)
                 .build();
     }
 
@@ -142,7 +142,7 @@ public class Demon extends UnderworldBoss {
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
                 .incomingDamageDecrease(20)
-                .outgoingDamageIncrease(90)
+                .outgoingDamageIncrease(60)
                 .build();
     }
 
@@ -158,11 +158,11 @@ public class Demon extends UnderworldBoss {
 
     @Override
     public double getMinExp() {
-        return 355.0;
+        return 750.0;
     }
 
     @Override
     public double getMaxExp() {
-        return 395.0;
+        return 1000.0;
     }
 }

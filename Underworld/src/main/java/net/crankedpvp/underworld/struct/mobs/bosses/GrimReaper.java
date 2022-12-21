@@ -153,11 +153,11 @@ public class GrimReaper extends UnderworldBoss {
 
     @Override
     public double getMinExp() {
-        return 750.0;
+        return 1500.0;
     }
 
     @Override
     public double getMaxExp() {
-        return 900.0;
+        return 2500.0;
     }
 }

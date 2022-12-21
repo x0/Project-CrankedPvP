@@ -155,11 +155,11 @@ public class Imp extends UnderworldBoss {
 
     @Override
     public double getMinExp() {
-        return 75.0;
+        return 100.0;
     }
 
     @Override
     public double getMaxExp() {
-        return 115.0;
+        return 250.0;
     }
 }

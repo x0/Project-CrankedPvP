@@ -118,7 +118,7 @@ public class HellHound extends UnderworldBoss {
     protected BossPhaseInfo getPhaseOne() {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(50)
-                .incomingDamageDecrease(60)
+                .incomingDamageDecrease(50)
                 .build();
     }
 
@@ -126,7 +126,7 @@ public class HellHound extends UnderworldBoss {
     protected BossPhaseInfo getPhaseTwo() {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(50)
-                .incomingDamageDecrease(60)
+                .incomingDamageDecrease(50)
                 .build();
     }
 
@@ -134,7 +134,7 @@ public class HellHound extends UnderworldBoss {
     protected BossPhaseInfo getPhaseThree() {
         return BossPhaseInfo.builder()
                 .outgoingDamageIncrease(50)
-                .incomingDamageDecrease(60)
+                .incomingDamageDecrease(50)
                 .build();
     }
 
@@ -150,11 +150,11 @@ public class HellHound extends UnderworldBoss {
 
     @Override
     public double getMinExp() {
-        return 130.0;
+        return 250.0;
     }
 
     @Override
     public double getMaxExp() {
-        return 225.0;
+        return 500.0;
     }
 }

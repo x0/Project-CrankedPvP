@@ -157,11 +157,11 @@ public class Devil  extends UnderworldBoss {
 
     @Override
     public double getMinExp() {
-        return 450.0;
+        return 1000.0;
     }
 
     @Override
     public double getMaxExp() {
-        return 525.0;
+        return 1500.0;
     }
 }
