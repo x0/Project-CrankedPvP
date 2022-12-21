@@ -76,7 +76,7 @@ public class PlayerStats implements NewKeyToSave<UUID> {
     }
 
     public void incrementUnderworldMobsKilled() {
-        this.coresBroken++;
+        this.underworldMobsKilled++;
     }
 
     public void addMobsKilled(int mobsKilled) {
