@@ -108,6 +108,42 @@ public class ItemListener implements Listener {
     }
 
     @EventHandler
+    public void onHeroicBlackScrollApply(InventoryClickEvent event) {
+        if (event.getCurrentItem() == null || event.getCursor() == null) return;
+        Player player = (Player) event.getWhoClicked();
+        if (player.getGameMode() != GameMode.SURVIVAL) return;
+
+        if (!CrankedEnchantsAPI.isHeroicBlackScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
+            return;
+
+        event.setCancelled(true);
+
+        if (!InventoryUtils.hasAvailableSlot(player)) {
+            Language.FULL_INVENTORY.send(player);
+            return;
+        }
+
+        EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(event.getCurrentItem());
+
+        if (!enchantedItemBuilder.hasEnchantments()) {
+            Language.DOESNT_HAVE_ANY_ENCHANTMENTS.send(player);
+            return;
+        }
+
+        HeroicBlackScrollBuilder blackScrollBuilder = new HeroicBlackScrollBuilder(event.getCursor());
+        Enchantment enchantToRemove = enchantedItemBuilder.selectRandomEnchantment();
+
+        BookBuilder bookBuilder = new BookBuilder(enchantToRemove, Math.min(enchantedItemBuilder.getEnchantmentLevel(enchantToRemove), enchantToRemove.getMax()));
+
+        enchantedItemBuilder.removeEnchantment(enchantToRemove);
+
+        player.getInventory().addItem(bookBuilder.setSuccessRate(blackScrollBuilder.getPercent()).setDestroyRate(100 - blackScrollBuilder.getPercent()).build());
+
+        event.setCurrentItem(enchantedItemBuilder.build());
+        event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
+    }
+
+    @EventHandler
     public void onBlackScrollApply(InventoryClickEvent event) {
         if (event.getCurrentItem() == null || event.getCursor() == null) return;
         Player player = (Player) event.getWhoClicked();
@@ -145,11 +181,7 @@ public class ItemListener implements Listener {
         player.getInventory().addItem(bookBuilder.setSuccessRate(blackScrollBuilder.getPercent()).setDestroyRate(100 - blackScrollBuilder.getPercent()).build());
 
         event.setCurrentItem(enchantedItemBuilder.build());
-        if (event.getCursor().getAmount() > 1) {
-            event.getCursor().setAmount(event.getCursor().getAmount() - 1);
-        } else {
-            event.setCursor(null);
-        }
+        event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
     }
 
     @EventHandler
@@ -183,11 +215,7 @@ public class ItemListener implements Listener {
             return;
         }
 
-        if (event.getCursor().getAmount() > 1) {
-            event.getCursor().setAmount(event.getCursor().getAmount() - 1);
-        } else {
-            event.setCursor(null);
-        }
+        event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
 
         if (success < this.generateChance()) {
             return;
@@ -216,11 +244,7 @@ public class ItemListener implements Listener {
             return;
         }
 
-        if(event.getCursor().getAmount() > 1) {
-            event.getCursor().setAmount(event.getCursor().getAmount() - 1);
-        } else {
-            event.setCursor(null);
-        }
+        event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
 
         enchantedItemBuilder.setProtected(true);
         event.setCurrentItem(enchantedItemBuilder.build());
@@ -252,11 +276,7 @@ public class ItemListener implements Listener {
             return;
         }
 
-        if (event.getCursor().getAmount() > 1) {
-            event.getCursor().setAmount(event.getCursor().getAmount() - 1);
-        } else {
-            event.setCursor(null);
-        }
+        event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
 
         event.setCurrentItem(enchantedItemBuilder.sortEnchantLore().addEnchantAmountToName().build());
     }
@@ -277,11 +297,7 @@ public class ItemListener implements Listener {
 
         if (bookBuilder.getBookEnchantment().getTier() != randomizationScrollBuilder.getTier()) return;
 
-        if (event.getCursor().getAmount() > 1) {
-            event.getCursor().setAmount(event.getCursor().getAmount() - 1);
-        } else {
-            event.setCursor(null);
-        }
+        event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
 
         event.setCurrentItem(bookBuilder.setSuccessRate(this.generateChance()).setDestroyRate(this.generateChance()).build());
     }
@@ -305,11 +321,7 @@ public class ItemListener implements Listener {
             return;
         }
 
-        if (event.getCursor().getAmount() > 1) {
-            event.getCursor().setAmount(event.getCursor().getAmount() - 1);
-        } else {
-            event.setCursor(null);
-        }
+        event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
 
         event.setCurrentItem(enchantedItemBuilder.applySoulTracker(soulTrackerBuilder).build());
         Language.SOUL_TRACKER_APPLIED.send(player, str -> str

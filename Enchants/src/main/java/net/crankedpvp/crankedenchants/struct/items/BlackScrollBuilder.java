@@ -1,12 +1,11 @@
 package net.crankedpvp.crankedenchants.struct.items;
 
+import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedenchants.struct.NbtTags;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import de.tr7zw.nbtapi.NBTItem;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class BlackScrollBuilder extends CustomItem {
@@ -26,7 +25,7 @@ public class BlackScrollBuilder extends CustomItem {
                 .build();
 
         NBTItem nbtItem = new NBTItem(itemStack);
-        nbtItem.setString("randomUUID", String.valueOf(UUID.randomUUID()));
+        //nbtItem.setString("randomUUID", String.valueOf(UUID.randomUUID()));
         nbtItem.setInteger("scroll-percent", percent);
         super.nbtItem = nbtItem;
         super.applyID();

@@ -8,9 +8,6 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.UUID;
-import java.util.concurrent.ThreadLocalRandom;
-
 @Getter
 public class InfernalDustBuilder extends CustomItem {
 
@@ -29,7 +26,7 @@ public class InfernalDustBuilder extends CustomItem {
                 .build();
 
         NBTItem nbtItem = new NBTItem(itemStack);
-        nbtItem.setString("randomUUID", String.valueOf(UUID.randomUUID()));
+        //nbtItem.setString("randomUUID", String.valueOf(UUID.randomUUID()));
         nbtItem.setString("dust-tier", enchantTier.name());
         super.nbtItem = nbtItem;
         super.applyID();

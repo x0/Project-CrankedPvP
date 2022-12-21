@@ -1,15 +1,14 @@
 package net.crankedpvp.crankedenchants.struct.items;
 
-import net.crankedpvp.crankedenchants.struct.enums.GearType;
+import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedenchants.struct.NbtTags;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import de.tr7zw.nbtapi.NBTItem;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Locale;
-import java.util.UUID;
 
 public class OrbBuilder extends CustomItem {
 
@@ -35,7 +34,7 @@ public class OrbBuilder extends CustomItem {
                 .build();
 
         NBTItem nbtItem = new NBTItem(itemStack);
-        nbtItem.setString("randomUUID", String.valueOf(UUID.randomUUID()));
+        //nbtItem.setString("randomUUID", String.valueOf(UUID.randomUUID()));
         nbtItem.setInteger(NbtTags.SUCCESS_RATE_STRING, successRate);
         nbtItem.setInteger(NbtTags.SLOTS_AMOUNT_STRING, slots);
         nbtItem.setString(NbtTags.ORB_TYPE_STRING, orbType.name());

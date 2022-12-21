@@ -1,14 +1,13 @@
 package net.crankedpvp.crankedenchants.struct.items;
 
-import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.NbtTags;
-import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
+import net.crankedpvp.crankedenchants.struct.NbtTags;
+import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 @Getter
@@ -38,7 +37,7 @@ public class DustBuilder extends CustomItem {
                 .build();
 
         NBTItem nbtItem = new NBTItem(itemStack);
-        nbtItem.setString("randomUUID", String.valueOf(UUID.randomUUID()));
+        //nbtItem.setString("randomUUID", String.valueOf(UUID.randomUUID()));
         nbtItem.setInteger("dust-percent", percent);
         nbtItem.setString("dust-tier", enchantTier.name());
         super.nbtItem = nbtItem;

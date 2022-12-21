@@ -12,7 +12,6 @@ import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 
 public class UnderworldUI {
 
@@ -26,11 +25,25 @@ public class UnderworldUI {
         this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself = GuiUtil.setupGui("Cranked Underworld", false);
         this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setDefaultClickAction(event -> event.setCancelled(true));
 
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(3, 3, getInformationItem());
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(3, 7, getLevelsItem());
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(4, 4, getGearItem());
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(4, 6, getWarpItem());
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(6, 5, createUserInfoItem(UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate(player)));
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(3, 3, this.getInformationItem());
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(3, 7, this.getLevelsItem());
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(4, 4, this.getGearItem());
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(4, 6, this.getWarpItem());
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(6, 5, this.createUserInfoItem(UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate(player)));
+        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(3, 5, this.getLootItem());
+    }
+
+    private GuiItem getLootItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.CHEST, "&c&lUnderworld Loot");
+        itemBuilder.setLore("&7Click to view all of the loot",
+                "&7for each underworld tier");
+
+        return new GuiItem(itemBuilder.colorize().build(), event -> {
+            this.i_really_enjoyed_coding_this_shit_gui.closeInventory();
+            UnderworldUI underworldUI = new UnderworldUI(this.i_really_enjoyed_coding_this_shit_gui);
+            underworldUI.getTheInstanceOfTheGuiWhichMadeMeWantToKillMyself().open(this.i_really_enjoyed_coding_this_shit_gui);
+            this.i_really_enjoyed_coding_this_shit_gui.playSound(this.i_really_enjoyed_coding_this_shit_gui.getLocation(), Sound.BAT_TAKEOFF, 2.0F, 2.0F);
+        });
     }
 
     private GuiItem getGearItem() {

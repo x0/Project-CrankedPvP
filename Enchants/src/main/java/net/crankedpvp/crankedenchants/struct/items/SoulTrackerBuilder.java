@@ -1,13 +1,11 @@
 package net.crankedpvp.crankedenchants.struct.items;
 
-import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
-import net.crankedpvp.crankedenchants.struct.NbtTags;
-import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import de.tr7zw.nbtapi.NBTItem;
+import net.crankedpvp.crankedenchants.struct.NbtTags;
+import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
-
-import java.util.UUID;
 
 public class SoulTrackerBuilder  extends CustomItem {
 
@@ -27,7 +25,7 @@ public class SoulTrackerBuilder  extends CustomItem {
                 .build();
 
         NBTItem nbtItem = new NBTItem(itemStack);
-        nbtItem.setString("randomUUID", String.valueOf(UUID.randomUUID()));
+        //nbtItem.setString("randomUUID", String.valueOf(UUID.randomUUID()));
         nbtItem.setString("tracker-tier", enchantTier.name());
         super.nbtItem = nbtItem;
         super.applyID();
