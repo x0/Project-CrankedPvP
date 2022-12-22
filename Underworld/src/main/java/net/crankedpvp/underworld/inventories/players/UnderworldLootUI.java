@@ -41,9 +41,12 @@ public class UnderworldLootUI {
         itemBuilder.setName(lootTableType.getColor() + "Underworld Tier " + i);
         itemBuilder.setLore(Arrays.asList(
                 "&7Click to view all of the loot for",
-                "&7the tier " + i + "underworld loot"
+                "&7the tier " + i + " underworld loot"
         ));
         this.underworldLootUI.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
+            this.player.closeInventory();
+            UnderworldLootViewUI underworldLootViewUI = new UnderworldLootViewUI(this.player, i);
+            underworldLootViewUI.getUnderworldLootUI().open(this.player);
         }));
     }
 
