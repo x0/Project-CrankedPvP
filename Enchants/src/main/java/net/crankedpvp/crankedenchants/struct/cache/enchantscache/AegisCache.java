@@ -24,7 +24,7 @@ public class AegisCache extends Cache {
     }
 
     public boolean isStillActive() {
-        return lastHitTime + 15000L > System.currentTimeMillis();
+        return lastHitTime + 10000L > System.currentTimeMillis();
     }
 
     public void addPlayerToList(Player player) {

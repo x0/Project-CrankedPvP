@@ -38,7 +38,8 @@ public class Aegis extends ArmorIncomingPVPDamageEventEnchant {
         }
 
         if (aegisCache.getAmountOfPlayers() >= 8 - enchantInfo.getLevel()) {
-            super.getDamageHandler().reduceDamage(aegisCache.getAmountOfPlayers() * damageReduction, event, this.getName());
+            //super.getDamageHandler().reduceDamage(aegisCache.getAmountOfPlayers() * damageReduction, event, this.getName());
+            super.getDamageHandler().reduceDamage(damageReduction, event, this.getName());
         }
     }
 }

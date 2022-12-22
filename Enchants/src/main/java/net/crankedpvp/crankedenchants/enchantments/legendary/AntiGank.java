@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedenchants.enchantments.legendary;
 
+import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.AntiGankCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
@@ -14,6 +15,9 @@ public class AntiGank extends WeaponDamageEventEnchant {
     public AntiGank() {
         super("Anti Gank", EnchantTier.LEGENDARY, 4, GearType.AXE, "If more than (6-level) enemies hit you in a short period,", "your outgoing damage will be multiplied by up to 1.5x", "depending on the amount of enemies nearby.");
     }
+
+    @ConfigValue
+    private final double damageAddition = 5;
 
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
@@ -31,7 +35,7 @@ public class AntiGank extends WeaponDamageEventEnchant {
         }
 
         if (antiGankCache.getAmountOfPlayers() >= 6 - level) {
-            super.getDamageHandler().increaseDamage(10, event, this.getName());
+            super.getDamageHandler().increaseDamage(damageAddition, event, this.getName());
         }
     }
 }
