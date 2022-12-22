@@ -6,6 +6,8 @@ import com.massivecraft.factions.FPlayers;
 
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EntityUtils;
+import net.crankedpvp.customexplosions.listeners.CreeperListener;
+import net.crankedpvp.customexplosions.struct.CreeperTypes;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.data.spawners.SpawnerData;
 import net.crankedpvp.spawners.events.SpawnerBreakEvent;
@@ -37,6 +39,18 @@ public class SpawnerBreakListener implements Listener {
         }
         if (!(event.getEntity() instanceof Creeper) && !(event.getEntity() instanceof TNTPrimed)) {
             return;
+        }
+
+        Creeper c = (Creeper) event.getEntity();
+        if (CreeperListener.creepers.containsKey(c.getUniqueId())) {
+            CreeperTypes egg_type = CreeperListener.creepers.get(c.getUniqueId());
+            if (egg_type == CreeperTypes.LUCKY) {
+                chance = 0.5;
+            }
+            if (egg_type == CreeperTypes.RAID) {
+                chance = 1;
+            }
+
         }
 
         List<Block> blocks = event.blockList();

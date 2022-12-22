@@ -36,7 +36,7 @@ public class RemoveCollectorCommand implements CommandExecutor {
         }
         boolean hasAccess = fPlayer.getFaction().hasAccess(fPlayer, PermissibleAction.COLLECTOR_ACCESS);
 
-        if (!hasAccess) {
+        if (!hasAccess && !fPlayer.isAdminBypassing()) {
             player.sendMessage(CC.translate("&c&l(!)&c You need a higher role in your faction to remove this collector."));
             return true;
         }
