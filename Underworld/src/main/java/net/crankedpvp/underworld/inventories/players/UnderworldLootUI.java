@@ -30,7 +30,7 @@ public class UnderworldLootUI {
         this.underworldLootUI.setItem(1, 9, new GuiItem(this.createExitItem(), event -> {
             this.player.closeInventory();
             UnderworldUI underworldUI = new UnderworldUI(this.player);
-            underworldUI.getTheInstanceOfTheGuiWhichMadeMeWantToKillMyself().open(this.player);
+            underworldUI.getUnderworldInventory().open(this.player);
         }));
 
     }

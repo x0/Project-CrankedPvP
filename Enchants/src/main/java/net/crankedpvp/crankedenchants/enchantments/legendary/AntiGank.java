@@ -4,7 +4,6 @@ import net.crankedpvp.crankedenchants.struct.cache.enchantscache.AntiGankCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
-import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -32,7 +31,7 @@ public class AntiGank extends WeaponDamageEventEnchant {
         }
 
         if (antiGankCache.getAmountOfPlayers() >= 6 - level) {
-            super.getDamageHandler().increaseDamage(50, event, this.getName());
+            super.getDamageHandler().increaseDamage(10, event, this.getName());
         }
     }
 }

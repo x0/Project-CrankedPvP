@@ -15,22 +15,22 @@ import org.bukkit.entity.Player;
 
 public class UnderworldUI {
 
-    private final Player i_really_enjoyed_coding_this_shit_gui;
+    private final Player player;
 
     @Getter
-    private final Gui theInstanceOfTheGuiWhichMadeMeWantToKillMyself;
+    private final Gui underworldInventory;
 
     public UnderworldUI(Player player) {
-        this.i_really_enjoyed_coding_this_shit_gui = player;
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself = GuiUtil.setupGui("Cranked Underworld", false);
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setDefaultClickAction(event -> event.setCancelled(true));
+        this.player = player;
+        this.underworldInventory = GuiUtil.setupGui("Cranked Underworld", false);
+        this.underworldInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(3, 3, this.getInformationItem());
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(3, 7, this.getLevelsItem());
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(4, 4, this.getGearItem());
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(4, 6, this.getWarpItem());
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(6, 5, this.createUserInfoItem(UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate(player)));
-        this.theInstanceOfTheGuiWhichMadeMeWantToKillMyself.setItem(3, 5, this.getLootItem());
+        this.underworldInventory.setItem(3, 3, this.getInformationItem());
+        this.underworldInventory.setItem(3, 7, this.getLevelsItem());
+        this.underworldInventory.setItem(4, 4, this.getGearItem());
+        this.underworldInventory.setItem(4, 6, this.getWarpItem());
+        this.underworldInventory.setItem(6, 5, this.createUserInfoItem(UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate(player)));
+        this.underworldInventory.setItem(3, 5, this.getLootItem());
     }
 
     private GuiItem getLootItem() {
@@ -39,10 +39,10 @@ public class UnderworldUI {
                 "&7for each underworld tier");
 
         return new GuiItem(itemBuilder.colorize().build(), event -> {
-            this.i_really_enjoyed_coding_this_shit_gui.closeInventory();
-            UnderworldUI underworldUI = new UnderworldUI(this.i_really_enjoyed_coding_this_shit_gui);
-            underworldUI.getTheInstanceOfTheGuiWhichMadeMeWantToKillMyself().open(this.i_really_enjoyed_coding_this_shit_gui);
-            this.i_really_enjoyed_coding_this_shit_gui.playSound(this.i_really_enjoyed_coding_this_shit_gui.getLocation(), Sound.BAT_TAKEOFF, 2.0F, 2.0F);
+            this.player.closeInventory();
+            UnderworldLootUI underworldUI = new UnderworldLootUI(this.player);
+            underworldUI.getUnderworldLootUI().open(this.player);
+            this.player.playSound(this.player.getLocation(), Sound.BAT_TAKEOFF, 2.0F, 2.0F);
         });
     }
 
@@ -61,10 +61,10 @@ public class UnderworldUI {
 
         );
         return new GuiItem(itemBuilder.colorize().build(), event -> {
-            this.i_really_enjoyed_coding_this_shit_gui.closeInventory();
-            UnderworldGearUI underworldGearUI = new UnderworldGearUI(this.i_really_enjoyed_coding_this_shit_gui);
-            underworldGearUI.getUnderworldGearInventory().open(this.i_really_enjoyed_coding_this_shit_gui);
-            this.i_really_enjoyed_coding_this_shit_gui.playSound(this.i_really_enjoyed_coding_this_shit_gui.getLocation(), Sound.BAT_TAKEOFF, 2.0F, 2.0F);
+            this.player.closeInventory();
+            UnderworldGearUI underworldGearUI = new UnderworldGearUI(this.player);
+            underworldGearUI.getUnderworldGearInventory().open(this.player);
+            this.player.playSound(this.player.getLocation(), Sound.BAT_TAKEOFF, 2.0F, 2.0F);
         });
     }
 
@@ -96,10 +96,10 @@ public class UnderworldUI {
                 "&7Click &nhere&r &7to view underworld levels"
         );
         return new GuiItem(someRetardedItemBuilderName.colorize().build(), event -> {
-            this.i_really_enjoyed_coding_this_shit_gui.closeInventory();
-            UnderworldLevelsUI underworldLevelsUI = new UnderworldLevelsUI(this.i_really_enjoyed_coding_this_shit_gui);
-            underworldLevelsUI.getLevelsUI().open(this.i_really_enjoyed_coding_this_shit_gui);
-            this.i_really_enjoyed_coding_this_shit_gui.playSound(this.i_really_enjoyed_coding_this_shit_gui.getLocation(), Sound.BAT_TAKEOFF, 2.0F, 2.0F);
+            this.player.closeInventory();
+            UnderworldLevelsUI underworldLevelsUI = new UnderworldLevelsUI(this.player);
+            underworldLevelsUI.getLevelsUI().open(this.player);
+            this.player.playSound(this.player.getLocation(), Sound.BAT_TAKEOFF, 2.0F, 2.0F);
         });
     }
 

@@ -21,7 +21,7 @@ public class UnderworldCommand extends CommandBase {
     @Default
     public void defaultCommand(final Player player) {
         UnderworldUI underworldUI = new UnderworldUI(player);
-        underworldUI.getTheInstanceOfTheGuiWhichMadeMeWantToKillMyself().open(player);
+        underworldUI.getUnderworldInventory().open(player);
         player.playSound(player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
     }
 

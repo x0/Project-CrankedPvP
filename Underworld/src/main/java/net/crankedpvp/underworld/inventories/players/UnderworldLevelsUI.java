@@ -52,7 +52,7 @@ public class UnderworldLevelsUI {
         this.levelsUI.setItem(6, 5, new GuiItem(createUserInfoItem(underworldPlayer), event -> {
             player.closeInventory();
             UnderworldUI underworldUI = new UnderworldUI(player);
-            underworldUI.getTheInstanceOfTheGuiWhichMadeMeWantToKillMyself().open(player);
+            underworldUI.getUnderworldInventory().open(player);
             player.playSound(player.getLocation(), Sound.BAT_TAKEOFF, 2.0F, 2.0F);
         }));
         this.levelsUI.setItem(6, 3, new GuiItem(this.createPreviousItem(), event -> this.levelsUI.previous()));
