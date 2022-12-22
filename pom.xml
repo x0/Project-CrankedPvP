@@ -64,6 +64,7 @@
         <module>HubCore</module>
         <module>TempTournament</module>
         <module>Christmas</module>
+        <module>Captcha</module>
     </modules>
 
     <properties>
@@ -197,6 +198,11 @@
             <dependency>
                 <groupId>net.crankedpvp</groupId>
                 <artifactId>CustomExplosions</artifactId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
+                <groupId>net.crankedpvp</groupId>
+                <artifactId>Captcha</artifactId>
                 <version>1.0</version>
             </dependency>
             <dependency>

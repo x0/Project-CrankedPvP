@@ -3,9 +3,9 @@ package net.crankedpvp.spawners;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
+import net.crankedpvp.captcha.CaptchaAPI;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.spawners.commands.*;
-import net.crankedpvp.spawners.guis.AntiAFKGrindingGUI;
 import net.crankedpvp.spawners.language.LanguageHandler;
 import net.crankedpvp.spawners.listeners.*;
 import net.crankedpvp.spawners.struct.ftop.FactionsTopManager;
@@ -15,14 +15,11 @@ import net.crankedpvp.spawners.struct.spawners.SpawnerManager;
 import net.crankedpvp.spawners.utils.ConfigManager;
 import net.crankedpvp.spawners.utils.MobStackerUtils;
 import org.bukkit.Bukkit;
-import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.io.File;
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Getter
 public class SpawnerPlugin extends JavaPlugin {
@@ -116,8 +113,11 @@ public class SpawnerPlugin extends JavaPlugin {
 
         int amount = afkGrinders.get(uuid);
         if (amount >= 5000) {
-            AntiAFKGrindingGUI antiAFKGrindingGUI = new AntiAFKGrindingGUI(p);
-            antiAFKGrindingGUI.getAntiAfkGrindingGui().open(p);
+            p.closeInventory();
+            CaptchaAPI.forceCaptchaForPlayer(p);
+            this.afkGrinders.put(uuid, 1);
+            //AntiAFKGrindingGUI antiAFKGrindingGUI = new AntiAFKGrindingGUI(p);
+            //antiAFKGrindingGUI.getAntiAfkGrindingGui().open(p);
         }
 
 
