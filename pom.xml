@@ -196,6 +196,11 @@
             </dependency>
             <dependency>
                 <groupId>net.crankedpvp</groupId>
+                <artifactId>CustomExplosions</artifactId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
+                <groupId>net.crankedpvp</groupId>
                 <artifactId>Enchants</artifactId>
                 <version>1.0</version>
             </dependency>
