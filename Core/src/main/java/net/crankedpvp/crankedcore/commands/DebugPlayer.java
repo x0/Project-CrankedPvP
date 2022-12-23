@@ -21,6 +21,7 @@ import java.util.stream.Collectors;
 
 @Command("debugplayer")
 public class DebugPlayer extends CommandBase {
+
     @Default()
     @Permission("cranked.admin")
     public void defaultCommand(Player sender, @Optional @Completion("#players") Player player) {

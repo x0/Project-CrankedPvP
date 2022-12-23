@@ -70,6 +70,10 @@
             <artifactId>AdminArmor</artifactId>
         </dependency>
         <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Armor</artifactId>
+        </dependency>
+        <dependency>
             <groupId>com.sk89q</groupId>
             <artifactId>worldguard</artifactId>
             <scope>provided</scope>
