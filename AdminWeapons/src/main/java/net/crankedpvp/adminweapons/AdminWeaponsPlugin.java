@@ -3,6 +3,7 @@ package net.crankedpvp.adminweapons;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.adminweapons.commands.AdminWeaponsCommand;
+import net.crankedpvp.adminweapons.listeners.HookListener;
 import net.crankedpvp.adminweapons.listeners.PlayerListener;
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
 import net.crankedpvp.adminweapons.struct.AdminWeaponRegister;
@@ -40,6 +41,7 @@ public class AdminWeaponsPlugin extends JavaPlugin {
 
     private void registerListeners(PluginManager pluginManager) {
         pluginManager.registerEvents(new PlayerListener(this), this);
+        pluginManager.registerEvents(new HookListener(), this);
     }
 
     private void registerCommandCompletion() {

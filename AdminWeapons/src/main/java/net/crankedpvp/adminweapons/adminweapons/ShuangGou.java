@@ -45,7 +45,7 @@ public class ShuangGou extends AdminWeapon implements IVanillaEnchantments, ICus
     @Override
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
         if (victim instanceof Player) {
-            super.getDamageHandler().increaseDamage(15, event, "Hook");
+            super.getDamageHandler().increaseDamage(AdminWeaponRegister.getGetHookDamageMultiplier(), event, "Additional Hook Damage");
             Player victimPlayer = ((Player) victim);
             ItemStack itemStack = victimPlayer.getItemInHand();
             if(itemStack == null || itemStack.getType() == Material.AIR) return;
@@ -73,7 +73,7 @@ public class ShuangGou extends AdminWeapon implements IVanillaEnchantments, ICus
     @Override
     public Map<org.bukkit.enchantments.Enchantment, Integer> getVanillaEnchantments() {
         return new HashMap<org.bukkit.enchantments.Enchantment, Integer>() {{
-            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 10);
+            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 5);
             put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
         }};
     }
