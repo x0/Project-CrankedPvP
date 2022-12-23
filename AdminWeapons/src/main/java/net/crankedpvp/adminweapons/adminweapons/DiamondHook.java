@@ -1,10 +1,8 @@
 package net.crankedpvp.adminweapons.adminweapons;
 
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
-import net.crankedpvp.adminweapons.struct.AdminWeaponRegister;
 import net.crankedpvp.adminweapons.struct.IHook;
 import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
-import net.crankedpvp.adminweapons.struct.annotations.ConfigValue;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -47,7 +45,6 @@ public class DiamondHook extends AdminWeapon implements IVanillaEnchantments, IH
     @Override
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
         if (victim instanceof Player) {
-            super.getDamageHandler().increaseDamage(AdminWeaponRegister.getGetHookDamageMultiplier(), event, "Additional Hook Damage");
             Player victimPlayer = ((Player) victim);
             ItemStack itemStack = victimPlayer.getItemInHand();
             if(itemStack == null || itemStack.getType() == Material.AIR) return;

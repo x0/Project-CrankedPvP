@@ -14,9 +14,6 @@ import java.util.Map;
 
 public class AdminWeaponRegister {
 
-    @Getter
-    private static final double getHookDamageMultiplier = 15;
-
     private final AdminWeaponsPlugin plugin;
     private final Map<String, AdminWeapon> adminWeapons;
     @Getter
