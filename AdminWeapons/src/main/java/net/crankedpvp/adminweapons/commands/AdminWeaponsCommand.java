@@ -38,4 +38,12 @@ public class AdminWeaponsCommand extends CommandBase {
         player.sendMessage(CC.translate("&aYou have received an " + adminWeapon.getDisplayName() + "&r &aadmin weapon"));
 
     }
+
+    @SubCommand("reload")
+    @Permission("cranked.admin")
+    public void reloadCommand(final CommandSender commandSender) {
+        this.plugin.getConfigManager().reloadFiles();
+        this.plugin.getAdminWeaponsConfigManager().reloadFiles();
+        commandSender.sendMessage(CC.translate("&aReloaded"));
+    }
 }

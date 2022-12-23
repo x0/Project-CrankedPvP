@@ -4,6 +4,7 @@ import net.crankedpvp.adminweapons.struct.AdminWeapon;
 import net.crankedpvp.adminweapons.struct.AdminWeaponRegister;
 import net.crankedpvp.adminweapons.struct.IHook;
 import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
+import net.crankedpvp.adminweapons.struct.annotations.ConfigValue;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;

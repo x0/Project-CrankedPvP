@@ -7,6 +7,8 @@ import net.crankedpvp.adminweapons.listeners.HookListener;
 import net.crankedpvp.adminweapons.listeners.PlayerListener;
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
 import net.crankedpvp.adminweapons.struct.AdminWeaponRegister;
+import net.crankedpvp.adminweapons.struct.config.AdminWeaponsConfigManager;
+import net.crankedpvp.adminweapons.struct.config.ConfigManager;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -21,12 +23,22 @@ public class AdminWeaponsPlugin extends JavaPlugin {
     private AdminWeaponRegister adminWeaponRegister;
     @Getter
     private CommandManager commandManager;
+    @Getter
+    private AdminWeaponsConfigManager adminWeaponsConfigManager;
+    @Getter
+    private ConfigManager configManager;
 
     @Override
     public void onEnable() {
         instance = this;
         this.adminWeaponRegister = new AdminWeaponRegister(this);
         this.adminWeaponRegister.initialize();
+
+        this.configManager = new ConfigManager(this);
+        this.configManager.setupFiles();
+
+        this.adminWeaponsConfigManager = new AdminWeaponsConfigManager(this);
+        this.adminWeaponsConfigManager.setupFiles();
 
         this.commandManager = new CommandManager(this);
         this.registerCommandCompletion();
@@ -41,7 +53,7 @@ public class AdminWeaponsPlugin extends JavaPlugin {
 
     private void registerListeners(PluginManager pluginManager) {
         pluginManager.registerEvents(new PlayerListener(this), this);
-        pluginManager.registerEvents(new HookListener(), this);
+        pluginManager.registerEvents(new HookListener(this), this);
     }
 
     private void registerCommandCompletion() {

@@ -1,6 +1,9 @@
 package net.crankedpvp.adminweapons.listeners;
 
 import de.tr7zw.nbtapi.NBTItem;
+import me.mattstudios.mf.base.CommandManager;
+import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
+import net.crankedpvp.adminweapons.struct.config.ConfigManager;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -10,6 +13,12 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 
 public class HookListener implements Listener {
+
+    private final ConfigManager configManager;
+
+    public HookListener(AdminWeaponsPlugin plugin) {
+        this.configManager = plugin.getConfigManager();
+    }
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void hookDamageListener(EntityDamageByEntityEvent event) {
@@ -23,7 +32,7 @@ public class HookListener implements Listener {
         if(!nbtItem.hasNBTData()) return;
         if(!nbtItem.hasKey("weaponType")) return;
         if(nbtItem.getString("weaponType").equals("diamondHook")) {
-            CrankedUtils.instance.getDamageHandler().increaseDamage(200, event, "BASE HOOK DAMAGE");
+            CrankedUtils.instance.getDamageHandler().increaseDamage(this.configManager.getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("hook.damage-buff"), event, "Base Hook Damage");
         }
     }
 }

@@ -27,7 +27,7 @@ public class CrankedArmor extends JavaPlugin {
     private ArmorSetRegister armorSetRegister;
     private LanguageHandler languageHandler;
     private ArmorConfigManager armorConfigManager;
-    private  HeadlessAbilityManager headlessAbilityManager;
+    private HeadlessAbilityManager headlessAbilityManager;
 
     @Override
     public void onEnable() {
