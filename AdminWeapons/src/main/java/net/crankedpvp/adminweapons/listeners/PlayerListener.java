@@ -4,7 +4,6 @@ import net.crankedpvp.adminweapons.AdminWeaponsAPI;
 import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
 import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -20,7 +19,7 @@ public class PlayerListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.LOW)
-    public void playerAttackEvent(EntityDamageByEntityEvent event) {
+    public void playerReceiveDamage(EntityDamageByEntityEvent event) {
         Entity damager = event.getDamager();
         Entity victim = event.getEntity();
 
@@ -31,7 +30,12 @@ public class PlayerListener implements Listener {
             if (!WorldGuardUtils.canPvPInRegion(victim.getLocation()) || !WorldGuardUtils.canPvPInRegion(damager.getLocation())) return;
             adminWeapon.onIncomingDamage(player, damager, event);
         }
+    }
 
+    @EventHandler(priority = EventPriority.LOW)
+    public void playerSendDamage(EntityDamageByEntityEvent event) {
+        Entity damager = event.getDamager();
+        Entity victim = event.getEntity();
         if (damager instanceof Player) {
             Player player = (Player) damager;
             AdminWeapon adminWeapon = AdminWeaponsAPI.getPlayersHeldAdminWeapon(player);

@@ -72,7 +72,7 @@ public class PlayerListener implements Listener {
 
 
     @EventHandler(priority = EventPriority.LOW)
-    public void playerAttackEvent(EntityDamageByEntityEvent event) {
+    public void playerReceiveDamage(EntityDamageByEntityEvent event) {
         Entity damager = event.getDamager();
         Entity victim = event.getEntity();
         if (victim instanceof Player) {
@@ -84,6 +84,12 @@ public class PlayerListener implements Listener {
             for(StarItem starItem : starItems)
                 starItem.onIncomingDamage(player, damager, event);
         }
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void playerSendDamage(EntityDamageByEntityEvent event) {
+        Entity damager = event.getDamager();
+        Entity victim = event.getEntity();
         if (damager instanceof Player) {
             Player player = (Player) damager;
             if(!StarItemsAPI.playerHasStarItemInCache(player)) return;

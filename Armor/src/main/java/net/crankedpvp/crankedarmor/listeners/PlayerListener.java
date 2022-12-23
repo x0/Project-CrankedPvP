@@ -53,7 +53,7 @@ public class PlayerListener  implements Listener {
 
 
     @EventHandler(priority = EventPriority.LOW)
-    public void onAttack(EntityDamageByEntityEvent event) {
+    public void onReceiveDamage(EntityDamageByEntityEvent event) {
         Entity attacker = event.getDamager();
         Entity attacked = event.getEntity();
         if (attacked instanceof Player) {
@@ -64,13 +64,18 @@ public class PlayerListener  implements Listener {
             cache.getCurrentArmorSet().onAttacked((Player) attacked, attacker, event);
 
         }
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onSendDamage(EntityDamageByEntityEvent event) {
+        Entity attacker = event.getDamager();
+        Entity attacked = event.getEntity();
         if (attacker instanceof Player) {
             if (!WorldGuardUtils.canPvPInRegion(attacked.getLocation()) || !WorldGuardUtils.canPvPInRegion(attacker.getLocation())) return;
             ArmorSetCache cache = (ArmorSetCache) CacheManager.getInstance().getCachedPlayer((Player) attacker).getCache("armor_set");
             if(cache == null) return;
             if (cache.getCurrentArmorSet() == null) return;
             cache.getCurrentArmorSet().onAttack((Player) attacker, attacked, event);
-
         }
     }
 

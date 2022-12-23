@@ -6,6 +6,8 @@ import lombok.Getter;
 import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.CrankedUtils;
+import net.crankedpvp.crankedutils.modifiers.AttributeModifier;
+import net.crankedpvp.crankedutils.modifiers.ModifierType;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.holywhitescrolls.HolyWhitescrollAPI;
@@ -15,6 +17,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Arrays;
@@ -56,6 +59,8 @@ public abstract class AdminWeapon implements Listener {
         if(this instanceof IHook) itemBuilder.addLore(Arrays.asList("&7A powerful hoe that has the ability", "&7to harness Axe & Sword enchants.", ""));
         itemBuilder.addEnchantment(Enchantment.DAMAGE_ALL, 5);
         itemBuilder.addEnchantment(Enchantment.DURABILITY, 3);
+        itemBuilder.setUnbreakable(true);
+        itemBuilder.addItemFlag(ItemFlag.HIDE_ATTRIBUTES).addItemFlag(ItemFlag.HIDE_UNBREAKABLE);
         NBTItem wrapper = new NBTItem(itemBuilder.colorize().build());
         wrapper.setString("cosmicType", "adminWeapon");
         if(this instanceof IHook) wrapper.setString("weaponType", "diamondHook");
@@ -81,7 +86,7 @@ public abstract class AdminWeapon implements Listener {
             itemStack = enchantedItemBuilder.build();
             if(customItems.equipHolyWhiteScroll()) itemStack = HolyWhitescrollAPI.addHolyWhitescrollToItem(itemStack);
         }
-        return itemStack;
+        return (this instanceof IHook) ? AttributeModifier.applyModification(itemStack, ModifierType.ATTACK_DAMAGE, 7) : itemStack;
     }
 
 

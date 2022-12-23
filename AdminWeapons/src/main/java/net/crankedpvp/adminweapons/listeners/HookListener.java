@@ -1,7 +1,6 @@
 package net.crankedpvp.adminweapons.listeners;
 
 import de.tr7zw.nbtapi.NBTItem;
-import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
 import net.crankedpvp.adminweapons.struct.config.ConfigManager;
 import net.crankedpvp.crankedutils.CrankedUtils;
