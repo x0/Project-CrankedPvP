@@ -120,6 +120,7 @@ public abstract class ArmorSet implements Listener {
         itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
         itemBuilder.addLoreLine("&f&l * 1x " + this.getChestplate().getItemMeta().getDisplayName());
         itemBuilder.addLoreLine("&f&l * 1x " + this.getHelmet().getItemMeta().getDisplayName());
+        if(this instanceof Weapon) itemBuilder.addLoreLine("&f&l * 1x " + ((Weapon)this).getWeaponName());
 
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("crankedCustomItem", "armorSetLootbox");

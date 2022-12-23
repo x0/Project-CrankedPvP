@@ -3,6 +3,7 @@ package net.crankedpvp.crankedarmor.listeners;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
+import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
@@ -67,7 +68,13 @@ public class LootboxListener implements Listener {
     }
 
     private void runLootboxCode(NBTItem nbtItem, ArmorSet armorSet, Player player) {
-        ItemStack randomPiece = armorSet.applyData(armorSet.getArmorSet().get(ThreadLocalRandom.current().nextInt(4)));
+        ItemStack randomPiece;
+        if(ThreadLocalRandom.current().nextInt(100) < 10) {
+            Weapon weapon = (Weapon)armorSet;
+            randomPiece = armorSet.buildWeaponItem(weapon.getWeaponMaterials()[0]);
+        } else {
+            randomPiece = armorSet.applyData(armorSet.getArmorSet().get(ThreadLocalRandom.current().nextInt(4)));
+        }
         randomPiece = nbtItem.getBoolean("enchanted") ? nbtItem.getBoolean("random") ? applyRandomEnchants(randomPiece) : applyEnchants(randomPiece) : randomPiece;
         if(nbtItem.getBoolean("enchanted"))
             randomPiece = getItemWithEditedName(nbtItem, armorSet, randomPiece);

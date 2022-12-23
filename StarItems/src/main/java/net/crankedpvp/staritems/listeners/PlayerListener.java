@@ -37,18 +37,14 @@ public class PlayerListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onJoin(PlayerJoinEvent event) {
-        Bukkit.getScheduler().runTaskLater(this.plugin, () -> {
-            StarItemsAPI.refreshStarItemForPlayer(event.getPlayer());
-        }, 30L);
+        Bukkit.getScheduler().runTaskLater(this.plugin, () -> StarItemsAPI.refreshStarItemForPlayer(event.getPlayer()), 30L);
 
     }
 
     @EventHandler
     public void onDeath(PlayerDeathEvent event) {
         if (event.getEntity() != null) {
-            Bukkit.getScheduler().runTaskLater(this.plugin, () -> {
-                StarItemsAPI.refreshStarItemForPlayer(event.getEntity());
-            }, 30L);
+            StarItemsPlugin.getInstance().getStarItemManager().removeFromCacheCompletely(event.getEntity());
         }
     }
 
