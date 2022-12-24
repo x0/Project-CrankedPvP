@@ -4,7 +4,6 @@ package net.crankedpvp.crankedenchants.enchantments.legendary;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
-import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedmasks.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import org.bukkit.entity.LivingEntity;
@@ -14,7 +13,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 public class BossSlayer extends WeaponDamageEventEnchant {
 
     @ConfigValue
-    private double percent = 5;
+    private double percent = 15;
 
     public BossSlayer() {
         super("Boss Slayer", EnchantTier.LEGENDARY, 5, GearType.WEAPON, "Deal significantly more damage to bosses");

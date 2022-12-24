@@ -240,8 +240,10 @@ public class LootboxCommand extends CommandBase {
 
         final Map<String, Integer> ipMap = new HashMap<>();
         for (final Player p : Bukkit.getOnlinePlayers()) {
-            if (p.getUniqueId().toString().equals(((Player) commandSender).getUniqueId().toString())) {
-                continue;
+            if(commandSender instanceof Player) {
+                if(p.getUniqueId().toString().equals(((Player) commandSender).getUniqueId().toString())) {
+                    continue;
+                }
             }
             final String ip = p.getAddress().getAddress().toString();
             if (ipMap.containsKey(ip) && ipMap.get(ip) > 0) {

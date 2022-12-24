@@ -1,9 +1,9 @@
 package net.crankedpvp.crankedarmor.managers;
 
-import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.HeadlessAbilityCooldown;
 import net.crankedpvp.crankedutils.CrankedUtils;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
@@ -54,12 +54,12 @@ public class HeadlessAbilityManager implements Listener {
 
     @EventHandler
     public void onDamageWhileHeadlessed(EntityDamageByEntityEvent event) {
-        if(event.getEntity() != null && !(event.getEntity() instanceof Player)) return;
-        if(event.getDamager()!= null && !(event.getDamager() instanceof Player)) return;
+        if(event.getEntity() == null || !(event.getEntity() instanceof Player)) return;
+        if(event.getDamager() == null || !(event.getDamager() instanceof Player)) return;
 
         Player victim = ((Player) event.getEntity());
         if(this.headless.containsKey(victim.getUniqueId())) {
-            CrankedUtils.instance.getDamageHandler().reduceDamage(20, event, "HeadlessAbilityNerf");
+            CrankedUtils.instance.getDamageHandler().reduceDamage(10, event, "HeadlessAbilityNerf");
         }
     }
 
