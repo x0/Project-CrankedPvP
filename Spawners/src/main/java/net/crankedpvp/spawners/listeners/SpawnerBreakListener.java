@@ -3,9 +3,6 @@ package net.crankedpvp.spawners.listeners;
 
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
-
-import net.coreprotect.CoreProtect;
-import net.coreprotect.CoreProtectAPI;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EntityUtils;
 import net.crankedpvp.customexplosions.listeners.CreeperListener;
@@ -13,7 +10,6 @@ import net.crankedpvp.customexplosions.struct.CreeperTypes;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.data.spawners.SpawnerData;
 import net.crankedpvp.spawners.events.SpawnerBreakEvent;
-import net.crankedpvp.spawners.events.SpawnerPlaceEvent;
 import net.crankedpvp.spawners.items.ItemSpawner;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -33,13 +29,15 @@ import java.util.List;
 
 public class SpawnerBreakListener implements Listener {
 
-
+    /*
     private final CoreProtectAPI coreProtectAPI;
 
     public SpawnerBreakListener() {
         this.coreProtectAPI = CoreProtect.getInstance().getAPI();
 
     }
+
+     */
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onExplode(EntityExplodeEvent event) {
@@ -105,7 +103,7 @@ public class SpawnerBreakListener implements Listener {
             Block block = event.getBlock();
             SpawnerData data = SpawnerPlugin.getInstance().getSpawnerManager().getSpawnerData(block.getLocation());
             if (data != null) {
-                this.coreProtectAPI.logRemoval(event.getPlayer().getName(), block.getLocation(), block.getType(), block.getData());
+                //this.coreProtectAPI.logRemoval(event.getPlayer().getName(), block.getLocation(), block.getType(), block.getData());
 
                 EntityType type = data.getEntityType();
                 int amount = data.getSpawnerAmount();

@@ -105,10 +105,6 @@
             <id>ess-repo</id>
             <url>https://ci.ender.zone/plugin/repository/everything/</url>
         </repository>
-        <repository>
-            <id>coreprotect-repo</id>
-            <url>http://maven.playpro.com/</url>
-        </repository>
     </repositories>
 
     <dependencies>
@@ -154,11 +150,6 @@
                 <groupId>net.ess3</groupId>
                 <artifactId>EssentialsX</artifactId>
                 <version>${essentials-version}</version>
-            </dependency>
-            <dependency>
-                <groupId>net.coreprotect</groupId>
-                <artifactId>coreprotect</artifactId>
-                <version>${core-protect-version}</version>
             </dependency>
             <dependency>
                 <groupId>net.luckperms</groupId>

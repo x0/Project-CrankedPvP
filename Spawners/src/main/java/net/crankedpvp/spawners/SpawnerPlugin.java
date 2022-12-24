@@ -3,9 +3,9 @@ package net.crankedpvp.spawners;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
-import net.crankedpvp.captcha.CaptchaAPI;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.spawners.commands.*;
+import net.crankedpvp.spawners.guis.AntiAFKGrindingGUI;
 import net.crankedpvp.spawners.language.LanguageHandler;
 import net.crankedpvp.spawners.listeners.*;
 import net.crankedpvp.spawners.struct.ftop.FactionsTopManager;
@@ -114,10 +114,10 @@ public class SpawnerPlugin extends JavaPlugin {
         int amount = afkGrinders.get(uuid);
         if (amount >= 5000) {
             p.closeInventory();
-            CaptchaAPI.forceCaptchaForPlayer(p);
+            //CaptchaAPI.forceCaptchaForPlayer(p);
             this.afkGrinders.put(uuid, 1);
-            //AntiAFKGrindingGUI antiAFKGrindingGUI = new AntiAFKGrindingGUI(p);
-            //antiAFKGrindingGUI.getAntiAfkGrindingGui().open(p);
+            AntiAFKGrindingGUI antiAFKGrindingGUI = new AntiAFKGrindingGUI(p);
+            antiAFKGrindingGUI.getAntiAfkGrindingGui().open(p);
         }
 
 

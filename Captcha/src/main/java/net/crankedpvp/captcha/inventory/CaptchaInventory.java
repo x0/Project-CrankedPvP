@@ -26,7 +26,7 @@ public class CaptchaInventory {
     private int errors = 0;
 
     public CaptchaInventory(Player player) {
-        CaptchaAPI.incrementInventoriesOpened(player);
+        player.closeInventory();
         if(CaptchaAPI.getAmountOfInventoriesOpened(player) >= 5) {
             CaptchaAPI.resetAmountOfInventoriesOpened(player);
             player.kickPlayer(CC.translate("&4&lLucifier &8- &cAuto Grinding"));
@@ -38,7 +38,10 @@ public class CaptchaInventory {
         this.captchaInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.captchaInventory.setCloseGuiAction(inventoryCloseEvent -> {
             if(clickSuccess) return;
-            Bukkit.getScheduler().runTaskLater(CaptchaPlugin.getInstance(), () -> this.captchaInventory.open(player), 1L);
+            Bukkit.getScheduler().runTaskLater(CaptchaPlugin.getInstance(), () -> {
+                player.closeInventory();
+                this.captchaInventory.open(player);
+            }, 1L);
         });
 
         setupRandomMaterials();
@@ -47,6 +50,7 @@ public class CaptchaInventory {
     }
 
     private void setupFinalMaterial() {
+        if(!this.player.getOpenInventory().getTopInventory().getName().contains("Click the")) return;
         this.captchaInventory.setItem(new Random().nextInt(this.captchaInventory.getInventory().getContents().length), new GuiItem(materialToClick, event -> {
             if(!event.getCurrentItem().getType().equals(materialToClick)) {
                 wrongMaterial();
@@ -57,6 +61,7 @@ public class CaptchaInventory {
     }
 
     private void setupRandomMaterials() {
+        if(!this.player.getOpenInventory().getTopInventory().getName().contains("Click the")) return;
         for(int i = 0; i < this.captchaInventory.getInventory().getContents().length; i++) {
             Material material = generateRandomMaterial();
             this.captchaInventory.addItem(new GuiItem(new ItemStack(material), event -> {
@@ -83,6 +88,7 @@ public class CaptchaInventory {
             this.player.closeInventory();
             CaptchaInventory captchaInventory = new CaptchaInventory(this.player);
             captchaInventory.getCaptchaInventory().open(this.player);
+            CaptchaAPI.incrementInventoriesOpened(player);
         }
         this.player.playSound(this.player.getLocation(), Sound.ANVIL_LAND, 1.0f, 1.0f);
     }

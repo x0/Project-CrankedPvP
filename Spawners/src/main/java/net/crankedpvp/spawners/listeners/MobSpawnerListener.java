@@ -2,8 +2,6 @@ package net.crankedpvp.spawners.listeners;
 
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
-import net.coreprotect.CoreProtect;
-import net.coreprotect.CoreProtectAPI;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EntityUtils;
 import net.crankedpvp.spawners.SpawnerPlugin;
@@ -33,11 +31,11 @@ public class MobSpawnerListener implements Listener {
 
     private final ConfigManager configManager;
     private final SpawnerPlugin plugin;
-    private final CoreProtectAPI coreProtectAPI;
+    //private final CoreProtectAPI coreProtectAPI;
 
     public MobSpawnerListener(SpawnerPlugin plugin) {
         this.configManager = plugin.getConfigManager();
-        this.coreProtectAPI = CoreProtect.getInstance().getAPI();
+        //this.coreProtectAPI = CoreProtect.getInstance().getAPI();
         this.plugin = plugin;
     }
 
@@ -125,7 +123,7 @@ public class MobSpawnerListener implements Listener {
         }, 1);
         event.setCancelled(true);
 
-        this.coreProtectAPI.logPlacement(event.getPlayer().getName(), event.getBlockPlaced().getLocation(), event.getBlockPlaced().getType(), event.getBlockPlaced().getData());
+        //this.coreProtectAPI.logPlacement(event.getPlayer().getName(), event.getBlockPlaced().getLocation(), event.getBlockPlaced().getType(), event.getBlockPlaced().getData());
 
         FPlayer fPlayer = FPlayers.getInstance().getByPlayer(event.getPlayer());
 /*        if (!fPlayer.getFaction().isWilderness()) {
