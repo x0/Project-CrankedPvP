@@ -25,18 +25,38 @@ import net.crankedpvp.crankedcore.managers.GiveAwayManager;
 import net.crankedpvp.crankedcore.managers.HelmetSkinManager;
 import net.crankedpvp.crankedcore.managers.StaffChatManager;
 import net.crankedpvp.crankedcore.struct.crystals.EnchantEnum;
+import net.crankedpvp.crankedcore.struct.gifts.Gift;
 import net.crankedpvp.crankedcore.struct.kits.KitManager;
 import net.crankedpvp.crankedcore.struct.reboot.Reboot;
+import net.crankedpvp.crankedcore.struct.typeadapters.GiftAdapterDeserializer;
+import net.crankedpvp.crankedcore.struct.typeadapters.GiftAdapterSerializer;
+import net.crankedpvp.crankedcore.struct.typeadapters.GiftsListAdapterDeserializer;
+import net.crankedpvp.crankedcore.struct.typeadapters.GiftsListAdapterSerializer;
 import net.crankedpvp.crankedcore.tasks.AutoBroadcastTask;
 import net.crankedpvp.crankedcore.utils.ConfigManager;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
+import net.crankedpvp.storageutils.StorageUtils;
+import net.crankedpvp.storageutils.gson.Gson;
+import net.crankedpvp.storageutils.gson.reflect.TypeToken;
+import net.crankedpvp.storageutils.utils.ItemStackDeserializer;
+import net.crankedpvp.storageutils.utils.ItemStackSerializer;
+import net.crankedpvp.storageutils.utils.LocationDeserializer;
+import net.crankedpvp.storageutils.utils.LocationSerializer;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.lang.reflect.Type;
+import java.util.List;
+
 @Getter
 public class CrankedCore extends JavaPlugin {
+
+    private final Type itemstackListType = new TypeToken<List<ItemStack>>(){}.getType();
+    private final Type giftListType = new TypeToken<List<Gift>>(){}.getType();
 
     private LanguageHandler languageHandler;
     private Economy economy;
@@ -51,6 +71,8 @@ public class CrankedCore extends JavaPlugin {
     private HelmetSkinManager helmetSkinManager;
     private GiveAwayManager giveAwayManager;
 
+    private Gson gson;
+
     @Setter
     private Reboot reboot;
 
@@ -59,6 +81,16 @@ public class CrankedCore extends JavaPlugin {
 
     public void onEnable() {
         instance = this;
+
+        this.gson = StorageUtils.getInstance()
+                .getGson()
+                .newBuilder()
+                //.registerTypeAdapter(Gift.class, new GiftAdapterDeserializer()).setLenient()
+                .registerTypeAdapter(Gift.class, new GiftAdapterSerializer()).setLenient()
+                .registerTypeAdapter(this.giftListType, new GiftsListAdapterSerializer()).setLenient()
+                //.registerTypeAdapter(this.giftListType, new GiftsListAdapterDeserializer()).setLenient()
+                .create();
+
         this.commandManager = new CommandManager(this);
         this.languageHandler = new LanguageHandler(this);
         this.languageHandler.load();
@@ -171,6 +203,8 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new AdminItemsCommand(this));
         this.commandManager.register(new LFFCommand());
         this.commandManager.register(new DebugPlayer());
+        this.commandManager.register(new GiftCommand(this));
+        this.commandManager.register(new GiftsCommand());
 
 
     }

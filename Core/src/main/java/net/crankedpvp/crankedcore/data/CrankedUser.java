@@ -2,14 +2,15 @@ package net.crankedpvp.crankedcore.data;
 
 import lombok.Getter;
 import lombok.Setter;
+import net.crankedpvp.crankedcore.struct.gifts.Gift;
 import net.crankedpvp.crankedcore.struct.kits.Kit;
 import net.crankedpvp.storageutils.utils.KeyToSave;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
-import java.util.HashMap;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 @Getter
@@ -24,13 +25,23 @@ public class CrankedUser implements KeyToSave {
     private boolean ciConfirmEnabled;
     private boolean bossDeathMessagesEnabled;
     private HashMap<String, Long> kitCooldownMap;
+    private List<Gift> gifts;
     private UUID uuid;
 
 
     public CrankedUser(UUID uuid) {
         this.chatColor = ChatColor.WHITE;
         this.kitCooldownMap = new HashMap<>();
+        this.gifts = new ArrayList<>();
         this.uuid = uuid;
+    }
+
+    public boolean alreadyHasGiftFromPlayer(Player sender) {
+        return this.getGifts().stream().anyMatch(gift -> gift.getSender().equals(sender.getUniqueId()));
+    }
+
+    public void addGift(Player sender, ItemStack itemStack, String[] message) {
+        this.getGifts().add(new Gift(sender, itemStack, Arrays.stream(message).reduce("", (firstString, secondString) -> firstString + " " + secondString)));
     }
 
     public long getLastKitUsage(Kit kit) {
@@ -72,6 +83,13 @@ public class CrankedUser implements KeyToSave {
 
     public Player getPlayer() {
         return Bukkit.getPlayer(uuid);
+    }
+
+    public List<Gift> getGifts() {
+        if (gifts == null)
+            this.gifts = new ArrayList<>();
+
+        return this.gifts;
     }
 
 }

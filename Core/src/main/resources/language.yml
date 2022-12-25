@@ -30,6 +30,10 @@ REBOOT_CAN_NOT_DO_THIS: "&8(&c!&8) &7You cannot do this while the server is rebo
 
 FULL_INVENTORY: "&cClear some inventory space and try again"
 
+CANNOT_HAVE_EMPTY_HAND: "&cYou need an item in your had to do this."
+ALREADY_HAS_GIFT: "&cYou already have a gift from this player!"
+GIFT_URSELF: "&cYou cannot gift your self a present."
+
 GODSET_SUCCESS: "&eYou have successfully enchanted this item"
 
 EXP_BOTTLE_WITHDRAW: "&c&l- &c%amount% XP"

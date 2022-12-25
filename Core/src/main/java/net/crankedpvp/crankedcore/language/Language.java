@@ -5,6 +5,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import org.apache.commons.lang3.StringUtils;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.omg.CORBA.NO_PERMISSION;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -34,6 +35,10 @@ public enum Language {
     REBOOT_NOT_SCHEDULED,
     REBOOT_IN,
     REBOOT_CAN_NOT_DO_THIS,
+
+    CANNOT_HAVE_EMPTY_HAND,
+    ALREADY_HAS_GIFT,
+    GIFT_URSELF,
 
     BLESS,
     MOTD,
