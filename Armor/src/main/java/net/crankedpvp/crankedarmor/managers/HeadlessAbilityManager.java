@@ -47,19 +47,19 @@ public class HeadlessAbilityManager implements Listener {
         attacked.getInventory().setHelmet(pumpkin);
         Bukkit.getScheduler().runTaskLater(CrankedArmor.getInstance(), () -> {
             attacked.getInventory().setHelmet(headless.get(attacked.getUniqueId()));
-            attacked.sendMessage(CC.translate("&6&l** HEADLESS ABILITY &7Expired &6&l**"));
+            attacked.sendMessage(CC.translate("&6&l** HEADLESS ABILITY &7(Expired) &6&l**"));
             headless.remove(attacked.getUniqueId());
         }, 5 * 20L);
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onDamageWhileHeadlessed(EntityDamageByEntityEvent event) {
         if(event.getEntity() == null || !(event.getEntity() instanceof Player)) return;
         if(event.getDamager() == null || !(event.getDamager() instanceof Player)) return;
 
         Player victim = ((Player) event.getEntity());
         if(this.headless.containsKey(victim.getUniqueId())) {
-            CrankedUtils.instance.getDamageHandler().reduceDamage(10, event, "HeadlessAbilityNerf");
+            CrankedUtils.instance.getDamageHandler().reduceDamage(20, event, "HeadlessAbilityNerf");
         }
     }
 

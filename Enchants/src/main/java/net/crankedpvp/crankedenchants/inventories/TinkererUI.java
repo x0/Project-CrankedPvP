@@ -33,8 +33,8 @@ public class TinkererUI {
         /*FactionsKore kore = FactionsKore.get();
         XPWithdrawFeature xpWithdrawFeature = kore.getFeature(XPWithdrawFeature.class);*/
 
-        this.tinkererUI = Gui.gui().
-                title(Component.text(" You | Tinkerer"))
+        this.tinkererUI = Gui.gui()
+                .title(Component.text(" You | Tinkerer"))
                 .rows(6)
                 .create();
 

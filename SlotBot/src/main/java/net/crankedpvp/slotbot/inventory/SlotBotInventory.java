@@ -217,6 +217,11 @@ public class SlotBotInventory {
 
     private void handleInventoryClosure() {
         this.slotBotInventory.setCloseGuiAction(inventoryCloseEvent -> {
+            System.out.println("CALLED");
+            if(inventoryCloseEvent.getPlayer().hasMetadata("SlotBotReturnTickets")) {
+                System.out.println("[SlotBot] RETURNING INVENTORY CLOSURE - DUPE PREVENTION");
+                return;
+            }
             if(this.isSpinning) {
                 SlotBotPlugin.getInstance().getServer().getScheduler().cancelTask(this.taskID);
                 for(int i = 0; i < this.insertedTickets; i++) {

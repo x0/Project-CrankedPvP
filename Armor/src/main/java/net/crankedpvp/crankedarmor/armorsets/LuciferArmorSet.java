@@ -120,9 +120,9 @@ public class LuciferArmorSet extends ArmorSet implements Weapon {
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&7&oMost of the time, you have to make"));
-        lore.add(CC.translate("&7&oa choice. At a certain point of the man"));
-        lore.add(CC.translate("&7&oyou want to be and that's so hard."));
+        lore.add(CC.translate("&7&oCareful. Too much tequila can bring the"));
+        lore.add(CC.translate("&7&odevil out of anyone. But, I will make"));
+        lore.add(CC.translate("&7&oyou a believer, of course.."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&5&lLUCIFER WEAPON BONUS"));
         lore.add(CC.translate("&8 ● &5+15% Outgoing Damage"));
@@ -139,7 +139,7 @@ public class LuciferArmorSet extends ArmorSet implements Weapon {
     public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
 
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(15, event, "DracoWeapon");
+            super.getDamageHandler().increaseDamage(15, event, "LuciferWeapon");
         }
 
     }

@@ -197,11 +197,11 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     }
 
     public void giveGem() {
-        this.getPlayer().getInventory().addItem(this.getHealingGem().build());
+        this.getPlayer().getInventory().setItem(8, this.getHealingGem().build());
     }
 
     public void giveSword() {
-        this.getPlayer().getInventory().addItem(this.getGear().getItem(this.getWaveSpawnerTier(), GearType.SWORD, Material.GOLD_SWORD).build());
+        this.getPlayer().getInventory().setItem(0, this.getGear().getItem(this.getWaveSpawnerTier(), GearType.SWORD, Material.GOLD_SWORD).build());
     }
 
     public void giveArmor() {

@@ -26,7 +26,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
     private final double damagePercentDecreaseFromPlayers = 15;
 
     @ConfigValue
-    private double headlessAbilityChance = 2;
+    private double headlessAbilityChance = 0.5;
 
     private HeadlessAbilityManager headlessAbilityManager = CrankedArmor.getInstance().getHeadlessAbilityManager();
 
