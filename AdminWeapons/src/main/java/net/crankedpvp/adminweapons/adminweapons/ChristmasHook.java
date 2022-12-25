@@ -69,6 +69,10 @@ public class ChristmasHook extends AdminWeapon implements IVanillaEnchantments, 
         return new HashMap<net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment, Integer>() {{
             put(EnchantRegister.getInstance().getEnchantmentFromID("execute"), 8);
             put(EnchantRegister.getInstance().getEnchantmentFromID("paralyze"), 5);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("doublestrike"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("divineimmolation"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
         }};
     }
 

@@ -32,6 +32,7 @@ public class SlotBotInventory {
     private boolean isSpinning = false;
     private int insertedTickets = 0;
     private int taskID = 0;
+    private boolean given = false;
 
     @Getter
     private final Gui slotBotInventory;
@@ -217,8 +218,7 @@ public class SlotBotInventory {
 
     private void handleInventoryClosure() {
         this.slotBotInventory.setCloseGuiAction(inventoryCloseEvent -> {
-            System.out.println("CALLED");
-            if(inventoryCloseEvent.getPlayer().hasMetadata("SlotBotReturnTickets")) {
+            if(inventoryCloseEvent.getPlayer().hasMetadata("SlotBotReturnTickets") || this.given) {
                 System.out.println("[SlotBot] RETURNING INVENTORY CLOSURE - DUPE PREVENTION");
                 return;
             }
@@ -228,12 +228,14 @@ public class SlotBotInventory {
                     ItemStack randomReward = SlotBotAPI.getRandomItem();
                     this.player.getInventory().addItem(randomReward);
                 }
+                this.given = true;
                 return;
             }
 
             if(insertedTickets == 0) return;
             this.player.getInventory().addItem(SlotBotAPI.getSlotBotTicket(insertedTickets));
             this.player.sendMessage(CC.translate("&aYour slot bots were returned to your inventory"));
+            this.given = true;
         });
     }
 

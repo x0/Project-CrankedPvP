@@ -28,9 +28,9 @@ public class ReviveGUI {
         LocalDateTime localDateTime = LocalDateTime.now(ZoneId.of("America/New_York"));
         String date = localDateTime.format(DATE_FORMATED);
         if (reviveUser.getPlayer() != null) {
-            this.reviveGUI = new PaginatedGui(6, 54, Bukkit.getPlayer(reviveUser.getUuid()).getName() + "'s Revive Menu");
+            this.reviveGUI = new PaginatedGui(6, 45, Bukkit.getPlayer(reviveUser.getUuid()).getName() + "'s Revive Menu");
         } else {
-            this.reviveGUI = new PaginatedGui(6, 54, reviveUser.getUuid().toString() + " Revive Menu");
+            this.reviveGUI = new PaginatedGui(6, 45, reviveUser.getUuid().toString() + " Revive Menu");
         }
         this.reviveGUI.setDefaultClickAction(event -> event.setCancelled(true));
 
