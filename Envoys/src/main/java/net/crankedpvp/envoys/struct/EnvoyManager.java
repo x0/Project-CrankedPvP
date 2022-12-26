@@ -142,6 +142,10 @@ public class EnvoyManager implements PlaceholderReplacer {
         }
     }
 
+    public boolean canSpawnEnvoy() {
+        return (this.getLastEnvoyTime() + (300 * 1000)) < System.currentTimeMillis();
+    }
+
     public long secondsUntilNextEnvoy() {
         return (this.getLastEnvoyTime() + (1000 * 60 * 30) - System.currentTimeMillis()) / 1000;
     }

@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Command("debugplayer")
-public class DebugPlayer extends CommandBase {
+public class DebugPlayerCommand extends CommandBase {
 
     @Default()
     @Permission("cranked.admin")
@@ -45,14 +45,14 @@ public class DebugPlayer extends CommandBase {
         if(StarItemsAPI.playerHasStarItemInCache(toCheck)) {
             sender.sendMessage(CC.translate("&cStar Items"));
             for(StarItem starItem : StarItemsAPI.getStarItemFromCache(toCheck)) {
-                sender.sendMessage(" &c* &f" + starItem.getName());
+                sender.sendMessage(CC.translate(" &c* &f" + starItem.getName()));
             }
         }
 
         ItemStack helmet = toCheck.getInventory().getHelmet();
         if(helmet != null && helmet.getType() != Material.AIR) {
             if(CrankedMasksAPI.itemHasMaskEquipped(helmet)) {
-                sender.sendMessage("&bMask: &f" + Objects.requireNonNull(CrankedMasksAPI.getMasksOnItem(helmet)).stream().map(Mask::getName).collect(Collectors.joining(", ")));
+                sender.sendMessage(CC.translate("&bMask: &f" + Objects.requireNonNull(CrankedMasksAPI.getMasksOnItem(helmet)).stream().map(Mask::getName).collect(Collectors.joining(", "))));
             }
         }
 

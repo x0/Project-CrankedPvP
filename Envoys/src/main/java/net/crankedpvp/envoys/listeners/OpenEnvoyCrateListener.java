@@ -30,15 +30,15 @@ public class OpenEnvoyCrateListener implements Listener {
         event.setCancelled(true);
         this.plugin.getEnvoyManager().removeCrateAt(clickedBlockLocation);
         this.plugin.getEnvoyManager().setRemainingCrates(this.plugin.getEnvoyManager().getRemainingCrates() - 1);
-        if(this.plugin.getEnvoyManager().getRemainingCrates() <= 0) {
-            this.plugin.getEnvoyManager().endEnvoyEvent();
-        }
         Player player = event.getPlayer();
         player.playSound(player.getLocation(), Sound.FIZZ, 2.0F, 2.0F);
         LeaderboardsAPI.getPlayerStats(player.getUniqueId()).incrementEnvoysOpened();
         PlayerUtils.dropProtectedItem(player, clickedBlockLocation, LootTableAPI.getRandomLootItem(LootTableType.ENVOY), 15);
         PlayerUtils.dropProtectedItem(player, clickedBlockLocation, LootTableAPI.getRandomLootItem(LootTableType.ENVOY), 15);
         PlayerUtils.dropProtectedItem(player, clickedBlockLocation, LootTableAPI.getRandomLootItem(LootTableType.ENVOY), 15);
+        if(this.plugin.getEnvoyManager().getRemainingCrates() <= 0) {
+            this.plugin.getEnvoyManager().endEnvoyEvent();
+        }
 
     }
 }

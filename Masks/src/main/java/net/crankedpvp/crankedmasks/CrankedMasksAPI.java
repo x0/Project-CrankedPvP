@@ -39,6 +39,13 @@ public class CrankedMasksAPI {
         return getMasksOnItem(helmet).contains(mask);
     }
 
+    public static boolean hasMaskEquipped(Player player, String maskID) {
+        if (player.getInventory().getHelmet() == null) return false;
+        ItemStack helmet = player.getInventory().getHelmet();
+        if (!itemHasMaskEquipped(helmet)) return false;
+        return getMasksOnItem(helmet).contains(CrankedMasks.getInstance().getMasksRegister().getMaskFromID(maskID));
+    }
+
     public static boolean itemHasMaskEquipped(ItemStack item) {
         if(!ItemUtils.isHelmet(item)) return false;
 

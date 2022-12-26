@@ -27,7 +27,7 @@ public class ProtectLootListener implements Listener {
     }
 
     private final HashMap<Item, Pair<UUID, Long>> protectedLoot = new HashMap<>();
-    private final int pickupDelay = 60 * 20;
+    private final int pickupDelay = 60;
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onPlayerDeath(PlayerDeathEvent event) {
@@ -53,13 +53,13 @@ public class ProtectLootListener implements Listener {
             // Check if items are removed
             for (Item item : items) {
                 if (item.isDead()) continue;
-                killer.sendMessage(CC.translate(""));
+                //killer.sendMessage(CC.translate(""));
                 break;
             }
 
             items.forEach(protectedLoot::remove);
             killer.sendMessage(CC.translate("&6&lLoot Protection &8➥ &cThe player &4" + event.getEntity().getName() + "'s &cloot is no longer protected"));
-        }, pickupDelay);
+        }, pickupDelay * 20L);
     }
 
     @EventHandler

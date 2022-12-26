@@ -46,6 +46,7 @@ public class HeadlessAbilityManager implements Listener {
         ItemStack pumpkin = new ItemBuilder(Material.JACK_O_LANTERN).setName("&6&lHeadless Ability").addLoreLine("&7&o" + attacker.getName() + "'s Nightmare Armorset Ability.").colorize().build();
         attacked.getInventory().setHelmet(pumpkin);
         Bukkit.getScheduler().runTaskLater(CrankedArmor.getInstance(), () -> {
+            if(!headless.containsKey(attacked.getUniqueId())) return;
             attacked.getInventory().setHelmet(headless.get(attacked.getUniqueId()));
             attacked.sendMessage(CC.translate("&6&l** HEADLESS ABILITY &7(Expired) &6&l**"));
             headless.remove(attacked.getUniqueId());
@@ -63,7 +64,7 @@ public class HeadlessAbilityManager implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onDeath(PlayerDeathEvent event) {
 
         if (headless.containsKey(event.getEntity().getUniqueId())) {
@@ -74,7 +75,7 @@ public class HeadlessAbilityManager implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onKick(PlayerKickEvent event) {
         if (headless.containsKey(event.getPlayer().getUniqueId())) {
             event.getPlayer().getInventory().setHelmet(headless.get(event.getPlayer().getUniqueId()));
@@ -83,7 +84,7 @@ public class HeadlessAbilityManager implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onQuit(PlayerQuitEvent event) {
         if (headless.containsKey(event.getPlayer().getUniqueId())) {
             event.getPlayer().getInventory().setHelmet(headless.get(event.getPlayer().getUniqueId()));

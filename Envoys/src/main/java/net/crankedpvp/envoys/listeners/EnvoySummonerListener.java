@@ -24,14 +24,15 @@ public class EnvoySummonerListener implements Listener {
         ItemStack itemStack = event.getPlayer().getItemInHand();
         if(!CustomItemUtils.isCrankedCustomItem(itemStack)) return;
         if(!CustomItemUtils.getCrankedCustomItem(itemStack).equals("envoySummoner")) return;
-        if(this.plugin.getEnvoyManager().isActive()) {
-            event.setCancelled(true);
-            event.getPlayer().sendMessage(CC.translate("&c&l(!) &cThere is already an active envoy event"));
-            event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+        if(!this.plugin.getEnvoyManager().isActive() || this.plugin.getEnvoyManager().canSpawnEnvoy()) {
+            event.getPlayer().setItemInHand(ItemUtils.decreaseItemStackAmountByOne(itemStack));
+            this.plugin.getEnvoyManager().startEnvoyEvent();
             return;
         }
 
-        event.getPlayer().setItemInHand(ItemUtils.decreaseItemStackAmountByOne(itemStack));
-        this.plugin.getEnvoyManager().startEnvoyEvent();
+        event.setCancelled(true);
+        event.getPlayer().sendMessage(CC.translate("&c&l(!) &cThere is already an active envoy event"));
+        event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
+
     }
 }

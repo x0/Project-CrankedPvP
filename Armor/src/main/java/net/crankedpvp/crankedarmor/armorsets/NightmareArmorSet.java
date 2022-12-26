@@ -5,6 +5,8 @@ import net.crankedpvp.crankedarmor.managers.HeadlessAbilityManager;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedmasks.CrankedMasks;
+import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -103,6 +105,8 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "NightmareSet");
             if (Math.random() < headlessAbilityChance * 0.01) {
                 if (!PVPUtils.canPVP(attacker, (LivingEntity) attacked)) return;
+                Player victim = (Player) attacked;
+                if(CrankedMasksAPI.hasMaskEquipped(victim, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("dream"))) return;
                 headlessAbilityManager.activateAbility(attacker, (Player) attacked);
             }
         }
