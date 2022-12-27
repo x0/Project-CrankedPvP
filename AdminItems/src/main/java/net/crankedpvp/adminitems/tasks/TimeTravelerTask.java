@@ -48,12 +48,21 @@ public class TimeTravelerTask extends BukkitRunnable {
             this.cancel();
             return;
         }
+
         if (!player.isOnline()) {
             hologram.delete();
             abilityManager.getTimeTravellers().remove(player.getUniqueId());
             this.cancel();
             return;
         }
+
+        if (spawnLocation.getWorld() != player.getWorld()) {
+            hologram.delete();
+            abilityManager.getTimeTravellers().remove(player.getUniqueId());
+            this.cancel();
+            return;
+        }
+
         if (duration == 0) {
             Language.TIME_TRAVEL_ENDED.send(player);
             player.teleport(spawnLocation, PlayerTeleportEvent.TeleportCause.UNKNOWN);
