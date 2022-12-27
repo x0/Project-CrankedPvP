@@ -1,11 +1,8 @@
 package net.crankedpvp.crankedutils.utils;
 
 import net.crankedpvp.crankedutils.CrankedUtils;
-import net.crankedpvp.crankedutils.utils.config.AbstractConfig;
 import net.crankedpvp.crankedutils.utils.config.ConfigManager;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
-import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -107,6 +104,9 @@ public class DamageHandler {
         double oldDamage = event.getDamage();
         double newDamage = event.getDamage() * decreaseAmount;
 
+        if(damageCause.equals("HeadlessAbilityNerf")) {
+            System.out.println("&c&l\u2B07 Damage &7(&c-" + Math.round(amountInPercentage) + "%&7) &7(&a" + this.formatDamageAmount(oldDamage) + " &7-> &c" + this.formatDamageAmount(newDamage) + "&7) (Damage Cause: &f" + damageCause + "&7)");
+        }
         if (this.plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY).getConfig().getBoolean("debug-enabled")) {
             this.sendDebugMessage(event.getEntity(), "&c&l\u2B07 Damage &7(&c-" + Math.round(amountInPercentage) + "%&7) &7(&a" + this.formatDamageAmount(oldDamage) + " &7-> &c" + this.formatDamageAmount(newDamage) + "&7) (Damage Cause: &f" + damageCause + "&7)");
         }

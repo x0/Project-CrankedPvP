@@ -33,7 +33,7 @@ public class HeadlessAbilityManager implements Listener {
 
     public void activateAbility(Player attacker, Player attacked) {
         if (CooldownUtils.isCooldownActive(attacked, "headlessAbility")) return;
-        CooldownUtils.registerCooldown(attacked, new HeadlessAbilityCooldown("headlessAbility", 120));
+        CooldownUtils.registerCooldown(attacked, new HeadlessAbilityCooldown("headlessAbility", 300));
         attacker.sendMessage(CC.translate("&6&l** HEADLESS ABILITY &7[" + attacked.getName() + "] &6&l**"));
         attacked.sendMessage(CC.translate("&6&l** HEADLESS ABILITY &7[&c" + attacker.getName() + "&7] &6&l**"));
 
@@ -55,8 +55,8 @@ public class HeadlessAbilityManager implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onDamageWhileHeadlessed(EntityDamageByEntityEvent event) {
-        if(event.getEntity() == null || !(event.getEntity() instanceof Player)) return;
-        if(event.getDamager() == null || !(event.getDamager() instanceof Player)) return;
+        if(event.getEntity() == null) return;
+        if(!(event.getEntity() instanceof Player)) return;
 
         Player victim = ((Player) event.getEntity());
         if(this.headless.containsKey(victim.getUniqueId())) {
