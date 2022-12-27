@@ -26,7 +26,7 @@ public enum EnchantTier {
     HEROIC(CC.LightPurple, (short) 2, 5, 25),
     SOUL(CC.Red, (short) 14, 4, 30),
     CURSED(CC.DarkRed, (short) 14, 3, 35),
-    UNDERWORLD(CC.DarkAqua, (short) 14, 2, 0),
+    UNDERWORLD(CC.DarkAqua, (short) 9, 2, 0),
     ;
 
     private final String color;

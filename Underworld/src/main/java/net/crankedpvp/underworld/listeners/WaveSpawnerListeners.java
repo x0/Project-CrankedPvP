@@ -116,7 +116,7 @@ public class WaveSpawnerListeners implements Listener {
                 player.getWorld().playSound(player.getLocation(), Sound.VILLAGER_NO, 1, 1);
                 return;
             }
-            if(waveSpawner.getLootTableType() != null) {
+            if (waveSpawner.getLootTableType() != null) {
                 Location waveSpawnerLocation = waveSpawner.getLocation().clone();
                 waveSpawnerLocation.add(0.5, 0.6, 0.5);
                 for(int i = 0; i < ThreadLocalRandom.current().nextInt(1, 4); i++) {

@@ -203,7 +203,7 @@ public class BookListeners implements Listener {
             return EnchantResult.CONTAINS_HIGHER_LEVEL;
         }
 
-        if (enchantedItemBuilder.getAmountOfEnchantments() + 1 > enchantedItemBuilder.getSlots()) {
+        if (enchantedItemBuilder.getAmountOfEnchantments() + 1 > enchantedItemBuilder.getSlots() && bookBuilder.getBookEnchantment().getTier() != EnchantTier.HEROIC) {
             return EnchantResult.NOT_ENOUGH_SLOTS;
         }
 
