@@ -27,7 +27,7 @@ public class ChristmasHook extends AdminWeapon implements IVanillaEnchantments, 
 
     @Override
     public String getDisplayName() {
-        return "&c&lC&f&lh&c&lr&f&li&c&ls&f&lt&c&lm&f&la&c&ls &f&lH&c&lo&f&lo&c&lk";
+        return "&8&l~=&c&l=-&f&l- &c&lC&f&lh&c&lr&f&li&c&ls&f&lt&c&lm&f&la&c&ls &f&lH&c&lo&f&lo&c&lk &f&l-&c&l-=&8&l=~";
     }
 
     @Override

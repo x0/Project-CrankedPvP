@@ -7,7 +7,6 @@ import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.inventory.ItemStack;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -36,8 +35,9 @@ public class ShuangGou extends AdminWeapon implements IVanillaEnchantments, ICus
         return Arrays.asList(
                 "",
                 "&cAbilities:",
-                " &f• +7.5% Outgoing damage to enemies wielding swords or axes",
+                " &f• +50% Chance to increase silence duration by 1 second",
                 " &f• +35% Chance to negate enemy holy white scrolls",
+                " &f• +3.5% Outgoing Damage to enemy players",
                 ""
         );
     }
@@ -45,11 +45,7 @@ public class ShuangGou extends AdminWeapon implements IVanillaEnchantments, ICus
     @Override
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
         if (victim instanceof Player) {
-            Player victimPlayer = ((Player) victim);
-            ItemStack itemStack = victimPlayer.getItemInHand();
-            if(itemStack == null || itemStack.getType() == Material.AIR) return;
-            if(itemStack.getType().name().endsWith("_SWORD") || itemStack.getType().name().endsWith("_AXE"))
-                super.getDamageHandler().increaseDamage(7.5, event, "Shuang Gou");
+            super.getDamageHandler().increaseDamage(3.5, event, "Shuang Gou");
         }
     }
 
@@ -60,20 +56,23 @@ public class ShuangGou extends AdminWeapon implements IVanillaEnchantments, ICus
             put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
             put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("bleed"), 6);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("deepbleed"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("doublestrike"), 3);
             put(EnchantRegister.getInstance().getEnchantmentFromID("execute"), 7);
             put(EnchantRegister.getInstance().getEnchantmentFromID("divineimmolation"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("dominate"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("enrage"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("thunderingblow"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("solitude"), 3);
         }};
     }
 
     @Override
     public Map<org.bukkit.enchantments.Enchantment, Integer> getVanillaEnchantments() {
         return new HashMap<org.bukkit.enchantments.Enchantment, Integer>() {{
-            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 5);
+            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 6);
             put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
+            put(org.bukkit.enchantments.Enchantment.FIRE_ASPECT, 2);
         }};
     }
 
@@ -89,6 +88,6 @@ public class ShuangGou extends AdminWeapon implements IVanillaEnchantments, ICus
 
     @Override
     public int equipWeaponOrb() {
-        return 10;
+        return 12;
     }
 }

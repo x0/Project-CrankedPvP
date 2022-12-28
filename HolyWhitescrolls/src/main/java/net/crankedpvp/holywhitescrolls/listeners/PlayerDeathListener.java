@@ -116,7 +116,7 @@ public class PlayerDeathListener implements Listener {
 
         if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "shuanggou")) {
             for(ItemStack itemStack : finalHoliedItems) {
-                if(Math.random() > 0.35) continue; //36% chance to negate
+                if(Math.random() > 0.35) continue; //35% chance to negate
                 tryAddNegatedItem(attacker, itemStack, "&4&l[&c&lS&f&lh&c&lu&f&la&c&ln&f&lg &c&lG&f&lo&c&lu&4&l]");
             }
         }

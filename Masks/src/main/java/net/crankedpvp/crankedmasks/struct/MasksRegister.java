@@ -34,6 +34,7 @@ public class MasksRegister {
                 new LeviathanMask(),
                 new DreamMask(),
                 new WitchMask(),
+                new AntiSilenceMask(),
                 //new UnderworldMask(),
                 new PurgeMask()
         );

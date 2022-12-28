@@ -32,7 +32,7 @@ public class LootTableAPI {
     public static ItemStack getRandomLootItemExcept(LootTableType fromLootTableType, List<LootRarity> except) {
         Random rand = new Random();
         List<ItemStack> items = getLootWithoutLootRarity(fromLootTableType, except);
-        int choice = rand.nextBoolean() ? rand.nextInt(items.size()) : rand.nextInt((int) items.size() / 2);
+        int choice = rand.nextBoolean() ? rand.nextInt(items.size()) : rand.nextInt(items.size() / 2);
         return items.get(choice);
     }
 
