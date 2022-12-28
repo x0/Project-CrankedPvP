@@ -1,9 +1,10 @@
 package net.crankedpvp.slotbot;
 
+import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.CustomItemUtils;
-import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
+import net.crankedpvp.slotbot.struct.SlotBotType;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
@@ -15,30 +16,15 @@ public class SlotBotAPI {
         return CustomItemUtils.getCrankedCustomItem(itemStack).equals("slotBotTicket");
     }
 
-    public static ItemStack getSlotBotTicket() {
-        return getSlotBotTicket(1);
-    }
-
-
-    public static ItemStack getSlotBotTicket(final int amount) {
-        ItemStack itemStack = new ItemBuilder(Material.PAPER, "&c&lSlot &f&lBot &c&lTicket",
-                "&7Right-Click the Slot Bot located",
-                "&7at &f/spawn &7or use &f/bot &7to",
-                "&7open the slot bot machinery.",
-                "",
-                "&7Left-Click to insert a slot bot",
-                "&7ticket into the machine").colorize().build();
-        itemStack.setAmount(amount);
-        return CustomItemUtils.setCrankedCustomItem(itemStack, "slotBotTicket");
-
+    public static SlotBotType getSlotBotType(ItemStack itemStack) {
+        if(itemStack == null || itemStack.getType() == Material.AIR) return null;
+        if(!isSlotBot(itemStack)) return null;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        return SlotBotType.valueOf(nbtItem.getString("slotBotType"));
     }
 
     public static List<ItemStack> getRewards() {
         return LootTableAPI.getLootSortedByRarity(LootTableType.SLOTBOT);
     }
 
-    public static ItemStack getRandomItem() {
-        return LootTableAPI.getRandomLootItem(LootTableType.SLOTBOT);
-        //return RandomUtils.getRandomItem(items);
-    }
 }

@@ -12,6 +12,7 @@ import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.slotbot.SlotBotAPI;
 import net.crankedpvp.slotbot.SlotBotPlugin;
 import net.crankedpvp.slotbot.struct.GameStatus;
+import net.crankedpvp.slotbot.struct.SlotBotType;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -28,11 +29,13 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class SlotBotInventory {
 
     private GameStatus gameStatus = GameStatus.WAITING;
-    private Player player = null;
+    private final Player player;
     private boolean isSpinning = false;
     private int insertedTickets = 0;
     private int taskID = 0;
     private boolean given = false;
+
+    private SlotBotType slotBotType = null;
 
     @Getter
     private final Gui slotBotInventory;
@@ -52,7 +55,7 @@ public class SlotBotInventory {
 
 
     private void putSlotBotInMenu() {
-        ItemStack itemStack = SlotBotAPI.getSlotBotTicket();
+        ItemStack itemStack = this.slotBotType.build();
         int index = (3 + this.insertedTickets);
         this.slotBotInventory.updateItem(1, index, new GuiItem(getAvailableRollGlass()));
         this.slotBotInventory.updateItem(3, index, new GuiItem(getAvailableRollGlass()));
@@ -105,15 +108,13 @@ public class SlotBotInventory {
                 ItemStack randomReward = LootTableAPI.getRandomLootItem(LootTableType.SLOTBOT);
                 this.slotBotInventory.updateItem(12 + i, new GuiItem(randomReward));
                 LootFilterAPI.giveLootTableItem(player, LootTable.SLOT_BOT, randomReward);
-                //PlayerUtils.giveOrDropProtectedItem(player, randomReward, 5);
-                //this.player.getInventory().addItem(randomReward);
             }
             resetSlotBotInventory();
             return;
         }
 
         for(int i = 0; i < rewards; i++) {
-            ItemStack randomReward = SlotBotAPI.getRandomItem();
+            ItemStack randomReward = this.slotBotType.getRandomItem();
             this.player.getInventory().addItem(randomReward);
         }
     }
@@ -122,7 +123,7 @@ public class SlotBotInventory {
         for(int i = 0; i < this.insertedTickets; i++) {
             this.slotBotInventory.updateItem(21 + i, Objects.requireNonNull(this.slotBotInventory.getGuiItem(21 + i - 9)));
             this.slotBotInventory.updateItem(21 + i - 9, Objects.requireNonNull(this.slotBotInventory.getGuiItem(21 + i - 9 - 9)));
-            this.slotBotInventory.updateItem(21 + i - 9 - 9, new GuiItem(SlotBotAPI.getRandomItem()));
+            this.slotBotInventory.updateItem(21 + i - 9 - 9, new GuiItem(this.slotBotType.getRandomItem()));
         }
     }
 
@@ -179,9 +180,11 @@ public class SlotBotInventory {
             if(this.gameStatus == GameStatus.FINISHING) return;
             ItemStack clickedItem = event.getCurrentItem();
             if(!SlotBotAPI.isSlotBot(clickedItem)) return;
+            if(this.slotBotType != null && !this.slotBotType.equals(clickedItem)) return;
             if(this.insertedTickets == 3) return;
             this.insertedTickets++;
             final int amount = clickedItem.getAmount();
+            this.slotBotType = SlotBotAPI.getSlotBotType(clickedItem);
             if (amount <= 1) {
                 event.setCurrentItem(null);
             } else {
@@ -225,7 +228,7 @@ public class SlotBotInventory {
             if(this.isSpinning) {
                 SlotBotPlugin.getInstance().getServer().getScheduler().cancelTask(this.taskID);
                 for(int i = 0; i < this.insertedTickets; i++) {
-                    ItemStack randomReward = SlotBotAPI.getRandomItem();
+                    ItemStack randomReward = this.slotBotType.getRandomItem();
                     this.player.getInventory().addItem(randomReward);
                 }
                 this.given = true;
@@ -233,8 +236,8 @@ public class SlotBotInventory {
             }
 
             if(insertedTickets == 0) return;
-            this.player.getInventory().addItem(SlotBotAPI.getSlotBotTicket(insertedTickets));
-            this.player.sendMessage(CC.translate("&aYour slot bots were returned to your inventory"));
+            this.player.getInventory().addItem(this.slotBotType.build(this.insertedTickets));
+            this.player.sendMessage(CC.translate("&aYour &n" + this.insertedTickets + "&r &aslot bots were returned to your inventory"));
             this.given = true;
         });
     }

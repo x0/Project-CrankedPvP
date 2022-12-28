@@ -29,6 +29,24 @@ public class LootTableAPI {
         return commonItems.get(rand.nextInt(commonItems.size() - 1));
     }
 
+    public static ItemStack getRandomLootItemExcept(LootTableType fromLootTableType, List<LootRarity> except) {
+        Random rand = new Random();
+        List<ItemStack> items = getLootWithoutLootRarity(fromLootTableType, except);
+        int choice = rand.nextBoolean() ? rand.nextInt(items.size()) : rand.nextInt((int) items.size() / 2);
+        return items.get(choice);
+    }
+
+    public static List<ItemStack> getLootWithoutLootRarity(LootTableType lootTableType, List<LootRarity> except) {
+        Map<LootRarity, List<ItemStack>> map = lootTableManager.getLootTable(lootTableType).getLootRarityMap();
+        List<ItemStack> items = new ArrayList<>();
+        for(LootRarity lootRarity : LootRarity.values()) {
+            if(except.contains(lootRarity)) continue;
+            if(map.containsKey(lootRarity) && !map.get(lootRarity).isEmpty())
+                items.addAll(map.get(lootRarity));
+        }
+        return items;
+    }
+
     public static List<ItemStack> getLootSortedByMaterial(LootTableType type) {
         List<ItemStack> items = new ArrayList<>();
         for (List<ItemStack> itemStackList : lootTableManager.getLootTable(type).getLootRarityMap().values()) {
