@@ -8,6 +8,7 @@ import net.crankedpvp.leaderboards.LeaderboardsPlugin;
 import net.crankedpvp.leaderboards.struct.Leaderboard;
 import net.crankedpvp.leaderboards.struct.LeaderboardRegister;
 import net.crankedpvp.leaderboards.struct.PlayerStats;
+import net.crankedpvp.tournaments.CrankedTournaments;
 import org.bukkit.Bukkit;
 
 import java.text.DecimalFormat;
@@ -24,26 +25,26 @@ public class LeaderboardsInventory {
         return this.leaderboardInventory;
     }
 
-    Collection<Leaderboard> leaderboards = LeaderboardRegister.getInstance().getLeaderboards();
+    Collection<Leaderboard> Leaderboard = LeaderboardRegister.getInstance().getLeaderboards();
 
     public LeaderboardsInventory() {
         this.leaderboardInventory = new Gui(2, "Leaderboards");
         this.leaderboardInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
-        for(Leaderboard leaderboard : this.leaderboards) {
-            this.addLeaderboardItemToInventory(leaderboard);
+        for(Leaderboard Leaderboard : this.Leaderboard) {
+            this.addLeaderboardItemToInventory(Leaderboard);
         }
     }
 
-    private void addLeaderboardItemToInventory(Leaderboard leaderboard) {
-        ItemBuilder itemBuilder = new ItemBuilder(leaderboard.getMaterial(), leaderboard.getSecondaryColor() + leaderboard.getName() + " Leaderboard");
+    private void addLeaderboardItemToInventory(Leaderboard Leaderboard) {
+        ItemBuilder itemBuilder = new ItemBuilder(Leaderboard.getMaterial(), Leaderboard.getSecondaryColor() + Leaderboard.getName() + " Leaderboard");
         itemBuilder.addLoreLine("&8&m━━━━━━━━━━━━━━━━━━━━");
-        Map<UUID, Double> map = SortUtils.sort(getUpdatedLeaderboardRankings(leaderboard));
+        Map<UUID, Double> map = SortUtils.sort(getUpdatedLeaderboardRankings(Leaderboard));
         int index = 1;
         for(Map.Entry<UUID, Double> playerDoubleEntry : map.entrySet()) {
             String value = playerDoubleEntry.getValue() % 1 == 0 ? format.format(playerDoubleEntry.getValue().intValue()) : decimalFormat.format(playerDoubleEntry.getValue());
-            itemBuilder.addLoreLine("&7" + index + ". " + leaderboard.getPrimaryColor() + Bukkit.getOfflinePlayer(playerDoubleEntry.getKey()).getName() +
-                    " &7[" + leaderboard.getSecondaryColor() + value + "&7]");
+            itemBuilder.addLoreLine("&7" + index + ". " + Leaderboard.getPrimaryColor() + Bukkit.getOfflinePlayer(playerDoubleEntry.getKey()).getName() +
+                    " &7[" + Leaderboard.getSecondaryColor() + value + "&7]");
             if(index++==10) break;
         }
         itemBuilder.addLoreLine("&8&m━━━━━━━━━━━━━━━━━━━━");
@@ -51,10 +52,10 @@ public class LeaderboardsInventory {
         this.leaderboardInventory.addItem(new GuiItem(itemBuilder.colorize().build()));
     }
 
-    private Map<UUID, Double> getUpdatedLeaderboardRankings(Leaderboard leaderboard) {
+    private Map<UUID, Double> getUpdatedLeaderboardRankings(Leaderboard Leaderboard) {
         Map<UUID, Double> map = new HashMap<>();
         for(PlayerStats playerStats : LeaderboardsPlugin.getInstance().getPlayerStatsManager().getCacheValues()) {
-            switch(leaderboard.getID().toLowerCase(Locale.ROOT)) {
+            switch(Leaderboard.getID().toLowerCase(Locale.ROOT)) {
                 case "kills":
                     map.put(playerStats.getUuid(), (double) playerStats.getKills());
                     break;
@@ -93,6 +94,12 @@ public class LeaderboardsInventory {
                     break;
                 case "underworldmobskilled":
                     map.put(playerStats.getUuid(), (double) playerStats.getUnderworldMobsKilled());
+                    break;
+                case "tournamentkills":
+                    map.put(playerStats.getUuid(), (double) CrankedTournaments.getInstance().getTournamentManager().getFromCache(playerStats.getUuid().toString()).getKills());
+                    break;
+                case "tournamentwins":
+                    map.put(playerStats.getUuid(), (double) CrankedTournaments.getInstance().getTournamentManager().getFromCache(playerStats.getUuid().toString()).getTournamenWins());
                     break;
             }
         }

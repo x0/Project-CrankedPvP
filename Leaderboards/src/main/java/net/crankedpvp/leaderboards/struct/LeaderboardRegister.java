@@ -33,6 +33,8 @@ public class LeaderboardRegister {
                 new Leaderboard("Average XP Per Mob", "&e", "&6", Material.BLAZE_ROD),
                 new Leaderboard("Cores Broken", "&e", "&6", Material.BEACON),
                 new Leaderboard("Shards Spent", "&b", "&3", Material.PRISMARINE_SHARD),
+                new Leaderboard("Tournament Kills", "&e", "&6", Material.STONE_SWORD),
+                new Leaderboard("Tournament Wins", "&b", "&3", Material.DIAMOND),
                 new Leaderboard("Underworld Mobs Killed", "&c", "&4", Material.EYE_OF_ENDER)
         );
     }
@@ -43,11 +45,11 @@ public class LeaderboardRegister {
         }
     }
 
-    public void register(Leaderboard leaderboard) {
+    public void register(Leaderboard Leaderboard) {
         try {
-            this.leaderboards.put(leaderboard.getID(), leaderboard);
+            this.leaderboards.put(Leaderboard.getID(), Leaderboard);
         } catch (Exception e) {
-            Bukkit.getLogger().warning("Failed to register leaderboard " + leaderboard.getID());
+            Bukkit.getLogger().warning("Failed to register Leaderboard " + Leaderboard.getID());
             System.out.println(e.getMessage());
         }
     }
@@ -56,8 +58,8 @@ public class LeaderboardRegister {
         this.leaderboards.clear();
     }
 
-    public void unregister(Leaderboard leaderboard) {
-        this.leaderboards.remove(leaderboard.getID());
+    public void unregister(Leaderboard Leaderboard) {
+        this.leaderboards.remove(Leaderboard.getID());
     }
 
     public void reload() {

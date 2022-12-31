@@ -27,7 +27,8 @@ public class AntiSilenceMask extends Mask {
     public List<String> getPerks() {
         return Arrays.asList(
                 "&fAbilities:",
-                "&8 ● &f-1s Incoming Silence Duration"
+                "&8 ● &f-1s Incoming Silence Duration",
+                "&8 ● &f+10% Chance to block silence"
         );
     }
 

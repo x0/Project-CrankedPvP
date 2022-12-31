@@ -28,6 +28,14 @@ public class TournamentsAPI {
         return null;
     }
 
+
+    public static boolean isPlayerInTournament(Player player) {
+        for(TournamentTeam tournamentTeam : tournamentManager.getTournamentParticipants()) {
+            if(tournamentTeam.getAllPlayers().contains(player)) return true;
+        }
+        return false;
+    }
+
     public static TournamentMatch findTournamentMatchFromPlayer(TournamentPlayer tournamentPlayer) {
         for(TournamentMatch tournamentMatch : tournamentManager.getTournamentMatchList()) {
             if(tournamentMatch.getTeamOne().containsPlayer(tournamentPlayer)) return tournamentMatch;

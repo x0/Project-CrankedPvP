@@ -12,6 +12,7 @@ import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.StarItemsPlugin;
 import org.bukkit.Bukkit;
@@ -47,6 +48,11 @@ public class Silence extends WeaponDamageEventEnchant {
         if (Math.random() < this.procChance * level) {
             SilenceCache silenceCache = CacheUtils.getSilenceCache(victimPlayer);
             if (silenceCache.isSilenced()) return;
+
+            if(CrankedMasksAPI.hasMaskEquipped(victimPlayer, "antisilence") && Math.random() <= 0.1) {
+                victimPlayer.sendMessage(CC.translate("&f&l* ANTI SILENCE &7[BLOCKED SILENCE]&f&l *"));
+                return;
+            }
             silenceCache.setSilenced(true);
             int silenceTime = level;
 
