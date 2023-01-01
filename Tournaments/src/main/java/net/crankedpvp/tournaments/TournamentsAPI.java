@@ -10,7 +10,7 @@ import org.bukkit.inventory.ItemStack;
 
 public class TournamentsAPI {
 
-    private static TournamentManager tournamentManager = CrankedTournaments.getInstance().getTournamentManager();
+    private static TournamentManager tournamentManager = TournamentsPlugin.getInstance().getTournamentManager();
 
     public static void clearInventory(Player player) {
         player.getInventory().clear();
@@ -31,7 +31,7 @@ public class TournamentsAPI {
 
     public static boolean isPlayerInTournament(Player player) {
         for(TournamentTeam tournamentTeam : tournamentManager.getTournamentParticipants()) {
-            if(tournamentTeam.getAllPlayers().contains(player)) return true;
+            if(tournamentTeam.getAllPlayersAsPlayers().contains(player)) return true;
         }
         return false;
     }

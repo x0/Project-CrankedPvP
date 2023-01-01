@@ -15,10 +15,12 @@ public class TournamentMatch {
 
         for(TournamentPlayer tournamentPlayer : this.teamOne.getAllPlayers()) {
             tournamentPlayer.getPlayer().teleport(this.arena.getSpawnPointOne(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
+            tournamentPlayer.sendMessage("good luck");
         }
 
         for(TournamentPlayer tournamentPlayer : this.teamTwo.getAllPlayers()) {
             tournamentPlayer.getPlayer().teleport(this.arena.getSpawnPointTwo(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
+            tournamentPlayer.sendMessage("good luck");
         }
     }
 

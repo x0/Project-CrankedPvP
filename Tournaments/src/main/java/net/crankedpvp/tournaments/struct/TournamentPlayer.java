@@ -4,7 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
-import net.crankedpvp.tournaments.CrankedTournaments;
+import net.crankedpvp.tournaments.TournamentsPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -49,7 +49,7 @@ public class TournamentPlayer implements NewKeyToSave<UUID> {
 
     public void kill() {
         this.setAlive(false);
-        this.getPlayer().teleport(CrankedTournaments.getInstance().getTournamentManager().getWaitingRoomLocation());
+        this.getPlayer().teleport(TournamentsPlugin.getInstance().getTournamentManager().getWaitingRoomLocation());
         this.sendMessage("&cYou have been eliminated from the tournament");
     }
 }

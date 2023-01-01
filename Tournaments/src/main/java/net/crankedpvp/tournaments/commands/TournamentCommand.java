@@ -6,7 +6,8 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.teams.TeamsAPI;
-import net.crankedpvp.tournaments.CrankedTournaments;
+import net.crankedpvp.tournaments.TournamentsAPI;
+import net.crankedpvp.tournaments.TournamentsPlugin;
 import net.crankedpvp.tournaments.constants.TournamentStatus;
 import net.crankedpvp.tournaments.struct.TournamentArena;
 import net.crankedpvp.tournaments.struct.TournamentPlayer;
@@ -23,8 +24,8 @@ public class TournamentCommand extends CommandBase {
 
     private TournamentStartTask tournamentStartTask;
 
-    private CrankedTournaments plugin;
-    public TournamentCommand(CrankedTournaments plugin) {
+    private TournamentsPlugin plugin;
+    public TournamentCommand(TournamentsPlugin plugin) {
         this.plugin = plugin;
     }
 
@@ -69,14 +70,12 @@ public class TournamentCommand extends CommandBase {
 
     @SubCommand("join")
     public void joinTournamentCommand(Player player) {
-        /*
-        if(!plugin.getTournamentManager().isActive()) {
-            player.sendMessage(CC.translate("&cThere is no tournament currently active"));
+
+        if(TournamentsAPI.isPlayerInTournament(player)) {
+            player.sendMessage(CC.translate("&cYou are already in this tournament!"));
             player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
             return;
         }
-
-         */
         if(!plugin.getTournamentManager().isJoinable()) {
             player.sendMessage(CC.translate("&cNo tournament is running or the tournament is no longer joinable"));
             player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);
@@ -105,7 +104,6 @@ public class TournamentCommand extends CommandBase {
 
         if(!TeamsAPI.hasTeam(player)) {
             TeamsAPI.createTeam(player);
-            return;
         }
 
         TournamentTeam tournamentTeam = new TournamentTeam(TeamsAPI.getTeamFromPlayer(player));

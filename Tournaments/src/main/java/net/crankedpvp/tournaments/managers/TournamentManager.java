@@ -3,7 +3,7 @@ package net.crankedpvp.tournaments.managers;
 import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.Queue;
-import net.crankedpvp.tournaments.CrankedTournaments;
+import net.crankedpvp.tournaments.TournamentsPlugin;
 import net.crankedpvp.tournaments.TournamentsAPI;
 import net.crankedpvp.tournaments.constants.TournamentStatus;
 import net.crankedpvp.tournaments.struct.TournamentArena;
@@ -19,8 +19,8 @@ import java.util.List;
 
 public class TournamentManager {
 
-    private CrankedTournaments plugin;
-    public TournamentManager(CrankedTournaments plugin) {
+    private TournamentsPlugin plugin;
+    public TournamentManager(TournamentsPlugin plugin) {
         this.plugin = plugin;
         this.tournamentParticipants = new ArrayList<>();
         this.teamQueue = new Queue<>();
@@ -59,8 +59,12 @@ public class TournamentManager {
             return;
         }
 
+        System.out.println("here");
+
         if(this.teamQueue.size() < 2) return;
+        System.out.println("here2");
         for(TournamentArena tournamentArena : this.plugin.getArenaManager().getCacheValues()) {
+            System.out.println("arena name: " + tournamentArena.getArenaName());
             if(tournamentArena.isActive()) continue;
             this.setupTournamentMatch(tournamentArena);
         }
@@ -74,7 +78,9 @@ public class TournamentManager {
     }
 
     private void selectWinner(TournamentTeam winningTeam) {
-
+        Bukkit.broadcastMessage(winningTeam.getLeader().getPlayer().getName() + " wins");
+        winningTeam.teleport(Bukkit.getWorld("world").getSpawnLocation());
+        winningTeam.clearInventory();
     }
 
     public String getTournamentTeamSizeFixedString() {
@@ -86,6 +92,9 @@ public class TournamentManager {
         this.teamQueue.clear();
         this.setStatus(TournamentStatus.INACTIVE);
         this.tournamentMatchList.clear();
+        for(TournamentArena tournamentArena : this.plugin.getArenaManager().getCacheValues()) {
+            tournamentArena.setActive(false);
+        }
     }
 
     private void teleportAllPlayersToSpawn() {
@@ -99,11 +108,13 @@ public class TournamentManager {
     }
 
     public void setupQueue() {
-        this.teamQueue = new Queue<>();
+        for(TournamentTeam tournamentTeam : this.getTournamentParticipants()) {
+            this.teamQueue.enqueue(tournamentTeam);
+        }
     }
 
 
     public Location getWaitingRoomLocation() {
-        return new Location(Bukkit.getWorld("world_tournament"), 50, 50, 50);
+        return new Location(Bukkit.getWorld("world"), 50, 50, 50);
     }
 }

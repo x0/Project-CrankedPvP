@@ -3,7 +3,7 @@ package net.crankedpvp.tournaments.struct;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.teams.struct.Team;
-import net.crankedpvp.tournaments.CrankedTournaments;
+import net.crankedpvp.tournaments.TournamentsPlugin;
 import net.crankedpvp.tournaments.TournamentsAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -13,6 +13,7 @@ import org.bukkit.event.player.PlayerTeleportEvent;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Getter
 public class TournamentTeam {
@@ -43,6 +44,10 @@ public class TournamentTeam {
         tempPlayers.add(this.leader);
         tempPlayers.addAll(this.members);
         return tempPlayers;
+    }
+
+    public List<Player> getAllPlayersAsPlayers() {
+        return this.getAllPlayers().stream().map(TournamentPlayer::getPlayer).collect(Collectors.toList());
     }
 
     public void sendMessage(String message) {
@@ -80,13 +85,13 @@ public class TournamentTeam {
     }
 
     public void win() {
-        CrankedTournaments.getInstance().getTournamentManager().getTeamQueue().enqueue(this);
-        this.teleport(CrankedTournaments.getInstance().getTournamentManager().getWaitingRoomLocation());
+        TournamentsPlugin.getInstance().getTournamentManager().getTeamQueue().enqueue(this);
+        this.teleport(TournamentsPlugin.getInstance().getTournamentManager().getWaitingRoomLocation());
         this.clearInventory();
     }
 
     public void lose() {
-        CrankedTournaments.getInstance().getTournamentManager().getTournamentParticipants().remove(this);
+        TournamentsPlugin.getInstance().getTournamentManager().getTournamentParticipants().remove(this);
         this.teleport(Bukkit.getWorld("world").getSpawnLocation());
         this.clearInventory();
     }

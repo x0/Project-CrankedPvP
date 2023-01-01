@@ -14,7 +14,7 @@ public class TournamentArena implements NewKeyToSave<String> {
     private String arenaName;
     private Location spawnPointOne;
     private Location spawnPointTwo;
-    private boolean active;
+    private transient boolean active;
 
     @Override
     public String getKey() {

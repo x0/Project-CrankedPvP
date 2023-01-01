@@ -2,7 +2,7 @@ package net.crankedpvp.tournaments.tasks;
 
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.Clickable;
-import net.crankedpvp.tournaments.CrankedTournaments;
+import net.crankedpvp.tournaments.TournamentsPlugin;
 import net.crankedpvp.tournaments.constants.TournamentStatus;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -10,10 +10,10 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 public class TournamentStartTask extends BukkitRunnable {
 
-    private final CrankedTournaments plugin;
+    private final TournamentsPlugin plugin;
     private int seconds;
 
-    public TournamentStartTask(CrankedTournaments plugin) {
+    public TournamentStartTask(TournamentsPlugin plugin) {
         this.plugin = plugin;
         if(plugin.getTournamentManager().isInactive()) {
             return;
@@ -26,19 +26,18 @@ public class TournamentStartTask extends BukkitRunnable {
         this.seconds--;
         if(this.seconds == 0) {
 
-            if(plugin.getTournamentManager().getTeamQueue().size() == 0) {
+            if(plugin.getTournamentManager().getTournamentParticipants().size() == 0) {
                 plugin.getTournamentManager().end();
                 Bukkit.broadcastMessage(CC.translate("&cThe ongoing tournament event has been forcefully ended"));
                 return;
             }
-
             plugin.getTournamentManager().setupQueue();
             plugin.getTournamentManager().setStatus(TournamentStatus.ACTIVE);
 
             Bukkit.broadcastMessage("");
             Bukkit.broadcastMessage(CC.translate("&c&lCranked Tournaments &f(" + plugin.getTournamentManager().getTournamentTeamSizeFixedString() + " Tournament)"));
             Bukkit.broadcastMessage(CC.translate("&7&oThe tournament event is now starting..."));
-            Bukkit.broadcastMessage(CC.translate("&7&oMay the best Astronaut win :D"));
+            Bukkit.broadcastMessage(CC.translate("&7&oMay the best player win :D"));
             Bukkit.broadcastMessage("");
             Bukkit.broadcastMessage(CC.translate("&cTournament entry has now &c&nCLOSED"));
             Bukkit.broadcastMessage("");

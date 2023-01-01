@@ -1,6 +1,6 @@
 package net.crankedpvp.tournaments.listeners;
 
-import net.crankedpvp.tournaments.CrankedTournaments;
+import net.crankedpvp.tournaments.TournamentsPlugin;
 import net.crankedpvp.tournaments.TournamentsAPI;
 import net.crankedpvp.tournaments.managers.TournamentManager;
 import net.crankedpvp.tournaments.struct.TournamentPlayer;
@@ -12,9 +12,9 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 
 public class DeathListener implements Listener {
 
-    private CrankedTournaments plugin;
+    private TournamentsPlugin plugin;
     private TournamentManager tournamentManager;
-    public DeathListener(CrankedTournaments plugin) {
+    public DeathListener(TournamentsPlugin plugin) {
         this.plugin = plugin;
         this.tournamentManager = plugin.getTournamentManager();
     }
@@ -27,15 +27,28 @@ public class DeathListener implements Listener {
         Player victim = event.getEntity();
         Player attacker = event.getEntity().getKiller();
 
+        System.out.println("here");
+
+        if(!TournamentsAPI.isPlayerInTournament(victim)) return;
+        System.out.println("here 1");
+        if(!TournamentsAPI.isPlayerInTournament(attacker)) return;
+        System.out.println("here 2");
+
         TournamentTeam victimTeam = TournamentsAPI.getTournamentTeamFromPlayer(victim);
         TournamentTeam attackerTeam = TournamentsAPI.getTournamentTeamFromPlayer(attacker);
+
+        System.out.println("here 3");
 
         TournamentPlayer victimTournamentPlayer = victimTeam.getTournamentPlayer(victim);
         TournamentPlayer attackerTournamentPlayer = attackerTeam.getTournamentPlayer(attacker);
 
+        System.out.println("here 4");
+
         victimTournamentPlayer.kill();
 
+        System.out.println("here 5");
         if(!victimTeam.hasPlayerAlive()) {
+            System.out.println("here 6");
             victimTeam.lose();
             attackerTeam.win();
             this.tournamentManager.putNextPlayersInArena();
