@@ -8,7 +8,6 @@ import net.crankedpvp.leaderboards.LeaderboardsPlugin;
 import net.crankedpvp.leaderboards.struct.Leaderboard;
 import net.crankedpvp.leaderboards.struct.LeaderboardRegister;
 import net.crankedpvp.leaderboards.struct.PlayerStats;
-import net.crankedpvp.tournaments.CrankedTournaments;
 import org.bukkit.Bukkit;
 
 import java.text.DecimalFormat;
@@ -95,12 +94,14 @@ public class LeaderboardsInventory {
                 case "underworldmobskilled":
                     map.put(playerStats.getUuid(), (double) playerStats.getUnderworldMobsKilled());
                     break;
+                /*
                 case "tournamentkills":
                     map.put(playerStats.getUuid(), (double) CrankedTournaments.getInstance().getTournamentManager().getFromCache(playerStats.getUuid().toString()).getKills());
                     break;
                 case "tournamentwins":
                     map.put(playerStats.getUuid(), (double) CrankedTournaments.getInstance().getTournamentManager().getFromCache(playerStats.getUuid().toString()).getTournamenWins());
                     break;
+                */
             }
         }
         return map;

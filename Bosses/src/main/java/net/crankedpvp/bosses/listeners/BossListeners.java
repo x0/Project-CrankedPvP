@@ -73,7 +73,7 @@ public class BossListeners implements Listener {
         BossAPI.getBossFromEgg(event.getItem()).ifPresent(boss -> {
             event.setCancelled(true);
             Location clickedLocation = event.getClickedBlock().getLocation();
-            if (!WorldGuardUtils.canPvPInRegion(clickedLocation) || !WorldGuardUtils.getRegionName(clickedLocation).equals("spawn_warzone")) {
+            if (!WorldGuardUtils.canPvPInRegion(clickedLocation) || !WorldGuardUtils.getRegionName(clickedLocation).equals("spawn_warzone") || !clickedLocation.getWorld().getName().equals("world")) {
                 Language.SPAWN_BOSS_IN_WARZONE.send(event.getPlayer());
                 return;
             }

@@ -1,7 +1,5 @@
 package net.crankedpvp.crankedutils.utils;
 
-import com.massivecraft.factions.FPlayer;
-import net.crankedpvp.crankedutils.CrankedUtils;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;

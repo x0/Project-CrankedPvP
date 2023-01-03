@@ -5,8 +5,10 @@ import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.annotations.Permission;
 import me.mattstudios.mf.base.CommandBase;
+import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.staff.StaffPlugin;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 @Command("freeze")
@@ -28,6 +30,6 @@ public class FreezeCommand extends CommandBase {
         }
 
         this.plugin.getFreezeManager().getFrozenPlayers().put(toFreeze, toFreeze.getLocation().clone());
-        player.sendMessage(CC.translate("&aYou have frozen " + toFreeze.getName()));
+        Bukkit.getOnlinePlayers().stream().filter(loopPlayer -> loopPlayer.hasPermission("staff.freeze")).forEach(loopPlayer -> loopPlayer.sendMessage(CC.translate("&b&lFreeze &8" + Arrow.arrow() + "&7The player &f" + toFreeze.getName() + " &7has been frozen by &f" + player.getName())));
     }
 }
