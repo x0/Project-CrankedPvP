@@ -2,11 +2,9 @@ package net.crankedpvp.staff.listeners;
 
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import net.crankedpvp.staff.StaffPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -43,8 +41,8 @@ public class RandomTeleportListener implements Listener {
         List<Player> possibleSelectedPlayers = Bukkit.getOnlinePlayers()
                 .stream()
                 .filter(Objects::nonNull)
-                .filter(OfflinePlayer::isOnline)
-                .filter(loopPlayer -> WorldGuardUtils.canPvPInRegion(player))
+                .filter(Player::isOnline)
+                //.filter(loopPlayer -> WorldGuardUtils.canPvPInRegion(player))
                 .collect(Collectors.toList());
         Player selectedPlayer = possibleSelectedPlayers.get(ThreadLocalRandom.current().nextInt(possibleSelectedPlayers.size()));
         player.teleport(selectedPlayer, PlayerTeleportEvent.TeleportCause.UNKNOWN);
