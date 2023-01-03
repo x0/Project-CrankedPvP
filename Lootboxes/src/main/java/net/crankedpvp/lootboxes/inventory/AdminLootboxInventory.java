@@ -8,6 +8,7 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.lootboxes.CrankedLootboxes;
 import net.crankedpvp.lootboxes.language.Language;
 import net.crankedpvp.lootboxes.struct.Lootbox;
+import net.crankedpvp.lootboxes.struct.RewardType;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -15,6 +16,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Predicate;
 
 public class AdminLootboxInventory {
 
@@ -48,7 +50,7 @@ public class AdminLootboxInventory {
 
         lootboxObjectMap.entrySet().stream()
                 .filter(Objects::nonNull)
-                .filter(lootbox -> lootbox.getValue().isBundle() == bundles)
+                .filter(this.filterLootboxType(bundles))
                 .forEach(lootbox -> {
                     ItemStack itemStack = lootbox.getValue().createLootbox(1);
                     this.lootboxMenu.addItem(new GuiItem(itemStack, event -> {
@@ -59,6 +61,11 @@ public class AdminLootboxInventory {
                         }
                     }));
                 });
+    }
+
+    private Predicate<? super Map.Entry<String, Lootbox>> filterLootboxType(boolean bundles) {
+        if(bundles) return lootbox -> lootbox.getValue().getRewardType() == RewardType.BUNDLE;
+        return lootbox -> lootbox.getValue().getRewardType() != RewardType.BUNDLE;
     }
 
 

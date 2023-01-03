@@ -8,6 +8,7 @@ import net.crankedpvp.lootboxes.inventory.LuckyBlockAnimationInventory;
 import net.crankedpvp.lootboxes.language.Language;
 import net.crankedpvp.lootboxes.struct.Lootbox;
 import net.crankedpvp.lootboxes.struct.LootboxManager;
+import net.crankedpvp.lootboxes.struct.RewardType;
 import org.bukkit.Sound;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -53,21 +54,23 @@ public class OpenLootboxListener implements Listener {
             //event.getPlayer().sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_OPENED.getMessage().replace("%lootbox%", StringUtils.toNiceString(lootbox.getId())));
             event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.SUCCESSFUL_HIT, 0.5F, 0.5F);
 
-            if(lootbox.isLuckyblock()) {
+            if(lootbox.getRewardType() == RewardType.LUCKY_BLOCK) {
                 LuckyBlockAnimationInventory luckyBlockAnimationInventory = new LuckyBlockAnimationInventory(event.getPlayer(), lootbox);
                 luckyBlockAnimationInventory.getUI().open(event.getPlayer());
                 return;
             }
-            if(lootbox.isBundle()) {
+            if(lootbox.getRewardType() == RewardType.BUNDLE) {
                 lootbox.getRewards().forEach(reward -> event.getPlayer().getInventory().addItem(reward.getItemStack()));
                 return;
             }
-            final Map<ItemStack, Double> rewards = new HashMap<>();
-            lootbox.getRewards().stream()
-                    .filter(Objects::nonNull)
-                    .forEach(reward -> rewards.put(reward.getItemStack(), reward.getChance()));
-            for(int i = 0; i < lootbox.getAmountOfRewards(); i++)
-                event.getPlayer().getInventory().addItem(RandomUtils.getRandomItem(rewards));
+            if(lootbox.getRewardType() == RewardType.LOOTBOX) {
+                final Map<ItemStack, Double> rewards = new HashMap<>();
+                lootbox.getRewards().stream()
+                        .filter(Objects::nonNull)
+                        .forEach(reward -> rewards.put(reward.getItemStack(), reward.getChance()));
+                for(int i = 0; i < lootbox.getAmountOfRewards(); i++)
+                    event.getPlayer().getInventory().addItem(RandomUtils.getRandomItem(rewards));
+            }
         }
     }
 }

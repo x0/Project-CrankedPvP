@@ -8,6 +8,7 @@ import net.crankedpvp.crankedcore.language.Language;
 import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.EssentialsUtils;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.SortUtils;
 import org.bukkit.command.CommandSender;
@@ -31,16 +32,17 @@ public class NearCommand extends CommandBase {
     @Default
     public void defaultCommand(final CommandSender commandSender) {
         if (!(commandSender instanceof Player)) return;
-        Player player = (Player) commandSender;
+        Player sender = (Player) commandSender;
 
         Map<Player, Double> nearbyPlayers = new HashMap<>();
-        player.getNearbyEntities(200, 200, 200)
+        sender.getNearbyEntities(200, 200, 200)
                 .stream()
                 .filter(entity -> entity instanceof Player)
                 .filter(entity -> !CrankedMasksAPI.hasMaskEquipped((Player) entity, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("ghost")))
                 .filter(entity -> !entity.hasMetadata("NPC"))
                 .map(entity -> (Player) entity)
-                .forEach(nearbyPlayer -> nearbyPlayers.put(nearbyPlayer, player.getLocation().distance(nearbyPlayer.getLocation())));
+                .filter(player -> !EssentialsUtils.getEssentials().getUser(player).isVanished())
+                .forEach(nearbyPlayer -> nearbyPlayers.put(nearbyPlayer, sender.getLocation().distance(nearbyPlayer.getLocation())));
 
         Map<Player, Double> effectiveFinalNearbyPlayers = SortUtils.sort(nearbyPlayers);
         if (effectiveFinalNearbyPlayers.size() > 30) {

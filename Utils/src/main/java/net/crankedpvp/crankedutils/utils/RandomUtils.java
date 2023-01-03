@@ -1,8 +1,6 @@
 package net.crankedpvp.crankedutils.utils;
 
-import com.google.common.util.concurrent.AtomicDouble;
 import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 import java.util.Random;
@@ -12,11 +10,13 @@ import java.util.concurrent.ThreadLocalRandom;
 public class RandomUtils {
     public static ItemStack getRandomItem(Map<ItemStack, Double> itemsMap) {
 
-        AtomicDouble maxValue = new AtomicDouble(0);
-        itemsMap.values().forEach(maxValue::addAndGet);
+        double maxValue = 0;
+        for(Double value : itemsMap.values()) {
+            maxValue = maxValue+value;
+        }
 
         double currentValue = 0;
-        double randomDouble = ThreadLocalRandom.current().nextDouble(maxValue.doubleValue());
+        double randomDouble = ThreadLocalRandom.current().nextDouble(maxValue);
 
         for(Map.Entry<ItemStack, Double> entry : SortUtils.sort(itemsMap).entrySet()) {
             if(randomDouble > currentValue && randomDouble < currentValue + entry.getValue()) {

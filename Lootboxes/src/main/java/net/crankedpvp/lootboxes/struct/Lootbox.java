@@ -26,8 +26,7 @@ public class Lootbox {
     private final boolean glowing;
     private final boolean viewRewards;
     private final int amountOfRewards;
-    private final boolean bundle;
-    private final boolean luckyblock;
+    private final RewardType rewardType;
     private final String skullValue;
     private final List<Reward> rewards;
 
