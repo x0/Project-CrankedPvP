@@ -3,6 +3,7 @@ package net.crankedpvp.loottable.guis;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.loottable.LootTablePlugin;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -17,9 +18,9 @@ public class LootTableMainGUI {
         this.mainGUI = new PaginatedGui(3, 27, "Loottable Menu");
         mainGUI.setDefaultClickAction(event -> event.setCancelled(true));
         for (LootTableType tableType : LootTableType.values()) {
-            mainGUI.addItem(new GuiItem(new ItemBuilder(tableType.getMaterial(), tableType.getColor() + "&l" + tableType.getFancy(), "&7Click to open this loottable.").colorize().build(), event -> {
-                LootTableRarityGUI lootTableRarityGUI = new LootTableRarityGUI(player, LootTablePlugin.getInstance().getLootTableManager().getLootTable(tableType));
-                lootTableRarityGUI.getRarityGUI().open(player);
+            mainGUI.addItem(new GuiItem(new ItemBuilder(tableType.getMaterial(), CC.translate(tableType.getColor() + "&l" + tableType.getFancy()), CC.translate("&7Click to open this loottable.")).build(), event -> {
+                LootTableEditGUI lootTableEditGUI = new LootTableEditGUI(tableType);
+                lootTableEditGUI.getLootEditGUI().open(event.getWhoClicked());
             }));
         }
     }

@@ -4,6 +4,7 @@ import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.LootTablePlugin;
 import net.crankedpvp.loottable.guis.LootTableMainGUI;
@@ -35,5 +36,16 @@ public class LootTableCommand extends CommandBase {
         PlayerUtils.giveOrDropProtectedItem(receiver, LootTableAPI.getRandomLootItem(lootTableType), 60);
         sender.sendMessage(CC.translate("&aGiven " + receiver.getName() + " a random " + lootTableType.getFancy() + " item."));
         receiver.sendMessage(CC.translate("&aReceived a random " + lootTableType.getFancy() + " item."));
+    }
+
+    @Permission("cranked.admin")
+    @SubCommand("additem")
+    public void addItem(Player player, @Completion("#loottables") LootTableType lootTableType, Double chance) {
+        if (ItemUtils.isAirOrNull(player.getItemInHand())) {
+            player.sendMessage(CC.translate("&c&l(!)&c Please hold an item!"));
+            return;
+        }
+        player.sendMessage(CC.translate("&a&l(!)&a Added " + ItemUtils.getDisplayName(player.getItemInHand()) + " &ato the " + lootTableType.getFancy() + " &aLoottable!"));
+        LootTablePlugin.getInstance().getLootTableManager().getLootTable(lootTableType).addItem(chance, player.getItemInHand().clone());
     }
 }

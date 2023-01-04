@@ -7,7 +7,7 @@ import net.crankedpvp.storageutils.utils.SaveLoadManager;
 
 public class LootTableManager extends SaveLoadManager<LootTable> {
     public LootTableManager(LootTablePlugin plugin) {
-        super(plugin, StorageUtils.getInstance().getGson(), "/data", LootTable.class);
+        super(plugin, LootTablePlugin.getInstance().getGson(), "/data", LootTable.class);
     }
 
     public LootTable getLootTable(LootTableType lootTableType) {

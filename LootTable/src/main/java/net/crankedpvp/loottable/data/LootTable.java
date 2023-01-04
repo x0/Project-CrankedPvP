@@ -2,7 +2,6 @@ package net.crankedpvp.loottable.data;
 
 
 import lombok.Getter;
-import net.crankedpvp.loottable.struct.LootRarity;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.storageutils.utils.KeyToSave;
 import org.bukkit.inventory.ItemStack;
@@ -14,33 +13,30 @@ import java.util.Map;
 
 @Getter
 public class LootTable implements KeyToSave {
-    private final Map<LootRarity, List<ItemStack>> lootRarityMap;
-    private LootTableType lootTableType;
+    private Map<ItemStack, Double> lootMap;
+    private String lootTableType;
 
     public LootTable(LootTableType lootTableType) {
-        this.lootTableType = lootTableType;
-        this.lootRarityMap = new HashMap<>();
-        for (LootRarity rarity : LootRarity.values()) {
-            lootRarityMap.put(rarity, new ArrayList<>());
-        }
+        this.lootTableType = lootTableType.name();
+        this.lootMap = new HashMap<>();
     }
 
-    public void addItem(LootRarity lootRarity, ItemStack item) {
-        lootRarityMap.get(lootRarity).add(item);
+    public void addItem(double chance, ItemStack item) {
+        lootMap.put(item, chance);
     }
 
-    public void removeItem(LootRarity lootRarity, ItemStack item) {
-        lootRarityMap.get(lootRarity).remove(item);
+    public void removeItem(ItemStack item) {
+        lootMap.remove(item);
     }
 
 
     @Override
     public String getKey() {
-        return lootTableType.name();
+        return lootTableType;
     }
 
     @Override
     public void setKey(String key) {
-        this.lootTableType = LootTableType.valueOf(key);
+        this.lootTableType = key;
     }
 }

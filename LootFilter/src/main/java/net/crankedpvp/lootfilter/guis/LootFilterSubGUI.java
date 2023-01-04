@@ -1,13 +1,14 @@
 package net.crankedpvp.lootfilter.guis;
 
-import com.massivecraft.factions.util.CC;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.lootfilter.LootFilterPlugin;
 import net.crankedpvp.lootfilter.data.LootFilterData;
-import net.crankedpvp.lootfilter.struct.LootTable;
+import net.crankedpvp.loottable.LootTableAPI;
+import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
@@ -20,12 +21,12 @@ import java.util.UUID;
 public class LootFilterSubGUI {
     private final PaginatedGui lootFilterSubGUI;
 
-    public LootFilterSubGUI(UUID uuid, LootTable lootTable) {
-        this.lootFilterSubGUI = new PaginatedGui(6, 54, CC.strip(lootTable.getFancyName())+ " Filter");
+    public LootFilterSubGUI(UUID uuid, LootTableType lootTable) {
+        this.lootFilterSubGUI = new PaginatedGui(6, 54, lootTable.getFancy() + " Filter");
         this.lootFilterSubGUI.setDefaultClickAction(event -> event.setCancelled(true));
 
         LootFilterData data = LootFilterPlugin.getInstance().getLootFilterManager().getLootFilterData(uuid);
-        for (ItemStack item : lootTable.getLoot()) {
+        for (ItemStack item : LootTableAPI.getAllLootFromLootTable(lootTable)) {
             if (data.isFiltered(lootTable, item)) {
                 lootFilterSubGUI.addItem(new GuiItem(createFilteredItem(item), event -> {
                     data.filterItem(lootTable, item);
@@ -60,7 +61,6 @@ public class LootFilterSubGUI {
     }
 
     private ItemStack createBackItem() {
-        return new ItemBuilder(Material.ARROW, "&cGo back", "&7Click to go back to the main menu").colorize().build();
+        return new ItemBuilder(Material.ARROW, CC.translate("&cGo back"), CC.translate("&7Click to go back to the main menu")).build();
     }
-
 }
