@@ -17,8 +17,8 @@ public class ShowcasePlugin extends JavaPlugin {
     public void onEnable() {
         instance = this;
         this.showcaseManager = new ShowcaseManager(this);
-        this.commandManager = new CommandManager(this, false);
         showcaseManager.loadAll();
+        this.commandManager = new CommandManager(this, false);
         commandManager.register(new ShowcaseCommand());
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, ()-> {
             showcaseManager.saveAll();

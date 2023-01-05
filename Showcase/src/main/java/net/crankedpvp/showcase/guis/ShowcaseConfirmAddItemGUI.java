@@ -18,8 +18,8 @@ public class ShowcaseConfirmAddItemGUI {
         this.gui = new Gui(1, "Showcase Confirm");
         gui.setDefaultClickAction(event -> event.setCancelled(true));
         this.gui.setItem(0, new GuiItem(new ItemBuilder(Material.STAINED_GLASS_PANE, 1, DyeColor.LIME.getWoolData()).setName("&a&lConfirm").addLore("&7Click to confirm adding this item to your showcase").colorize().build(), event -> {
-            ShowcasePlugin.getInstance().getShowcaseManager().getShowcasePlayer(player.getUniqueId()).addShowcaseItem(item);
-            //item.setType(Material.AIR);
+            ShowcasePlugin.getInstance().getShowcaseManager().getShowcasePlayer(player.getUniqueId()).addShowcaseItem(item.clone());
+            player.getInventory().remove(item);
             ShowcaseGUI showcaseGUI = new ShowcaseGUI(player);
             showcaseGUI.getPaginatedGui().open(player);
         }));

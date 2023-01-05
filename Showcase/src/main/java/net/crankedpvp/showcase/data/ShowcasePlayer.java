@@ -9,7 +9,7 @@ import java.util.*;
 @Getter
 public class ShowcasePlayer implements KeyToSave {
     private UUID uuid;
-    private List<ShowcaseItem> showcaseItems;
+    private final List<ShowcaseItem> showcaseItems;
     public ShowcasePlayer(UUID uuid) {
         this.uuid = uuid;
         this.showcaseItems = new ArrayList<>();
