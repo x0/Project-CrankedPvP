@@ -23,7 +23,7 @@ public class UnderworldLootViewUI {
         this.player = player;
         this.underworldLootUI = GuiUtil.setupGui("Underworld Loot Tier: " + RomanNumeral.convertToRoman(tier), false);
         this.underworldLootUI.setDefaultClickAction(event -> event.setCancelled(true));
-        for(ItemStack itemStack : LootTableAPI.getLootSortedByRarity(LootTableType.valueOf("UNDERWORLD_TIER_" + tier))) {
+        for(ItemStack itemStack : LootTableAPI.getAllLootFromLootTable(LootTableType.valueOf("UNDERWORLD_TIER_" + tier))) {
             this.underworldLootUI.addItem(new GuiItem(itemStack, event -> {
                 if(event.getWhoClicked().hasPermission("cranked.admin")) {
                     event.getWhoClicked().getInventory().addItem(event.getCurrentItem());

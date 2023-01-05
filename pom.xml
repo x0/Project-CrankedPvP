@@ -65,6 +65,7 @@
         <module>TempTournament</module>
         <module>Christmas</module>
         <module>Captcha</module>
+        <module>Showcase</module>
     </modules>
 
     <properties>

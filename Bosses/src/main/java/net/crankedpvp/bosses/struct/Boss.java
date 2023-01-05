@@ -114,7 +114,7 @@ public abstract class Boss implements Listener {
     }
 
     protected List<ItemStack> getLootForRarity(LootTableType lootTableType) {
-        return LootTableAPI.getLootSortedByRarity(lootTableType);
+        return LootTableAPI.getAllLootFromLootTable(lootTableType);
     }
 
     public String getID() {

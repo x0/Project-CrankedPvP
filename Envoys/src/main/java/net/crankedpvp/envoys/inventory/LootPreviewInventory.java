@@ -46,7 +46,7 @@ public class LootPreviewInventory {
         }));
 
 
-        LootTableAPI.getLootSortedByRarity(LootTableType.ENVOY).stream()
+        LootTableAPI.getAllLootFromLootTable(LootTableType.ENVOY).stream()
                 .filter(Objects::nonNull)
                 .filter(ItemStack::hasItemMeta)
                 .forEach(itemStack -> this.envoyLootPreviewInventory.addItem(new GuiItem(itemStack, event -> {

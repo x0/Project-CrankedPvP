@@ -9,8 +9,8 @@ import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.cratekeys.items.CrateKeyItem;
 import net.crankedpvp.cratekeys.managers.CrateDataManager;
 import net.crankedpvp.lootfilter.LootFilterAPI;
-import net.crankedpvp.lootfilter.struct.LootTable;
 import net.crankedpvp.loottable.LootTableAPI;
+import net.crankedpvp.loottable.data.LootTable;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -42,7 +42,7 @@ public class CrankedCrateKeysAPI {
     }
 
     public static void giveCrateKeyLoot(Player player, LootTableType type) {
-        LootFilterAPI.giveLootTableItem(player, LootTable.valueOf(type.name()), LootTableAPI.getRandomLootItem(type));
+        LootFilterAPI.giveLootTableItem(player, type, LootTableAPI.getRandomLootItem(type));
         /*
         ItemStack item = LootTableAPI.getRandomLootItem(type);
                 //getRandomItem(CrankedCrateKeysPlugin.getInstance().getCrateLootManager().getCachedCrateLoot().get(type));

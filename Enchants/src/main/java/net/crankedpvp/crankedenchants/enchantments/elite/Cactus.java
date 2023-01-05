@@ -2,6 +2,7 @@ package net.crankedpvp.crankedenchants.enchantments.elite;
 
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.RageStacksCache;
@@ -48,6 +49,7 @@ public class Cactus extends ArmorIncomingPVPDamageEventEnchant implements Silenc
         if(StarItemsAPI.playerHasStarItemInCache(attackerPlayer)) {
             if(StarItemsAPI.getStarItemFromCache(attackerPlayer).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("piclorammadness"))) return;
         }
+        if (CrankedEnchantsAPI.hasEnchantment(attackerPlayer, "anticactus")) return;
         ArmorSet currentArmorSet = CrankedArmorAPI.getCurrentArmorSet(attackerPlayer);
         if(currentArmorSet != null)
             if(currentArmorSet.getID().equalsIgnoreCase("draco")) return;
