@@ -14,12 +14,9 @@ import org.bukkit.entity.Player;
 public class ReviveCommand extends CommandBase {
 
     @Default
+    @WrongUsage("/revive <name>")
     @Permission({"revive.command", "cranked.admin"})
-    public void onReviveCommand(CommandSender sender, @Optional @Completion("#players") OfflinePlayer player) {
-        if(player == null) {
-            sender.sendMessage("&c&l(!) &cUsage: /revive <player>");
-            return;
-        }
+    public void onReviveCommand(CommandSender sender, @Completion("#players") OfflinePlayer player) {
         Player pSender = (Player)sender;
         ReviveUser reviveUser = CrankedRevivePlugin.getInstance().getReviveManager().getReviveUser(player.getUniqueId());
             ReviveGUI reviveGUI = new ReviveGUI(reviveUser);

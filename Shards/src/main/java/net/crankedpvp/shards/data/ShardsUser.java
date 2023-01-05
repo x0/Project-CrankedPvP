@@ -17,17 +17,17 @@ import java.util.UUID;
 @Setter
 public class ShardsUser implements KeyToSave {
     private UUID uuid;
-    private long balance;
-    private long spent;
+    private Long balance;
+    private Long spent;
     private List<ShardTransaction> transactions;
-    private long lastDailyRewardClaimed;
+    private Long lastDailyRewardClaimed;
 
     public ShardsUser(UUID uuid) {
         this.uuid = uuid;
-        this.balance = 0;
-        this.spent = 0;
+        this.balance = 0L;
+        this.spent = 0L;
         this.transactions = new ArrayList<>();
-        this.lastDailyRewardClaimed = 0;
+        this.lastDailyRewardClaimed = 0L;
     }
 
     @Override
@@ -50,17 +50,17 @@ public class ShardsUser implements KeyToSave {
 
     public void addShards(double amount) {
         ShardsPlugin.getInstance().getShardsManager().setTotalShards((long) (ShardsPlugin.getInstance().getShardsManager().getTotalShards()+amount));
-        balance+=amount;
+        balance+=(long)amount;
     }
 
     public void removeShards(double amount) {
-        ShardsPlugin.getInstance().getShardsManager().setTotalShards((long) (ShardsPlugin.getInstance().getShardsManager().getTotalShards()-amount));
-        spent+=amount;
-        balance-=amount;
+        ShardsPlugin.getInstance().getShardsManager().setTotalShards((long) (ShardsPlugin.getInstance().getShardsManager().getTotalShards() -amount));
+        spent+=(long)amount;
+        balance-=(long)amount;
     }
 
     public void resetShards() {
-        balance = 0;
+        balance = 0L;
     }
 
     public void addTransation(ShardTransaction shardTransaction) {

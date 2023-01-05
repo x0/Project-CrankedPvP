@@ -9,11 +9,11 @@ public class ShardsAPI {
     private static final ShardsManager shardsManager = plugin.getShardsManager();
 
     public static void addShards(Player player, double amount) {
-        shardsManager.getShardsUser(player.getUniqueId()).addShards(amount);
+        shardsManager.getShardsUser(player.getUniqueId()).addShards((long) amount);
     }
 
     public static void removeShards(Player player, double amount) {
-        shardsManager.getShardsUser(player.getUniqueId()).removeShards(amount);
+        shardsManager.getShardsUser(player.getUniqueId()).removeShards((long) amount);
     }
 
     public static void resetShards(Player player) {
