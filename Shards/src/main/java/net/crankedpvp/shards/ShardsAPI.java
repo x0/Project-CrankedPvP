@@ -20,7 +20,7 @@ public class ShardsAPI {
         shardsManager.getShardsUser(player.getUniqueId()).resetShards();
     }
 
-    public static long getBalance(Player player) {
+    public static double getBalance(Player player) {
         return shardsManager.getShardsUser(player.getUniqueId()).getBalance();
     }
 

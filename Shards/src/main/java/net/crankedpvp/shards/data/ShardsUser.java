@@ -17,10 +17,10 @@ import java.util.UUID;
 @Setter
 public class ShardsUser implements KeyToSave {
     private UUID uuid;
-    private Long balance;
-    private Long spent;
+    private long balance;
+    private long spent;
     private List<ShardTransaction> transactions;
-    private Long lastDailyRewardClaimed;
+    private long lastDailyRewardClaimed;
 
     public ShardsUser(UUID uuid) {
         this.uuid = uuid;
@@ -50,13 +50,13 @@ public class ShardsUser implements KeyToSave {
 
     public void addShards(double amount) {
         ShardsPlugin.getInstance().getShardsManager().setTotalShards((long) (ShardsPlugin.getInstance().getShardsManager().getTotalShards()+amount));
-        balance+=(long)amount;
+        balance+=amount;
     }
 
     public void removeShards(double amount) {
         ShardsPlugin.getInstance().getShardsManager().setTotalShards((long) (ShardsPlugin.getInstance().getShardsManager().getTotalShards() -amount));
-        spent+=(long)amount;
-        balance-=(long)amount;
+        spent+=amount;
+        balance-=amount;
     }
 
     public void resetShards() {

@@ -20,7 +20,7 @@ public class ItemSpawner {
     public static ItemStack getItem(EntityType creatureType, int amount) {
         ItemStack item = new ItemStack(Material.MOB_SPAWNER);
         ItemMeta meta = item.getItemMeta();
-        meta.setDisplayName(CC.translate("&c&l" + EntityUtils.getEntityName(creatureType) + "Spawner &7(" + amount + "x)"));
+        meta.setDisplayName(CC.translate("&c&l" + EntityUtils.getEntityName(creatureType) + " &f&lSpawner &7(" + amount + "x)"));
         meta.setLore(Arrays.asList(
                 CC.translate("&8Stacked Spawner"),
                 CC.translate(""),

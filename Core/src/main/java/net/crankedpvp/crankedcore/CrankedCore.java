@@ -198,6 +198,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new DebugPlayerCommand());
         this.commandManager.register(new GiftCommand(this));
         this.commandManager.register(new GiftsCommand());
+        this.commandManager.register(new SpawnerShopCommand());
 
 
     }
