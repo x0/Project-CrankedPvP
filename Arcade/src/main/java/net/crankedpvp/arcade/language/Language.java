@@ -25,6 +25,7 @@ public enum Language {
     ADMIN_RELOADED,
     GRACE_PERIOD_OTHER,
     GRACE_PERIOD,
+    TELEPORT_NO_SET,
     ;
 
     private String value;

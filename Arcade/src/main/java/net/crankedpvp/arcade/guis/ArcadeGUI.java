@@ -21,7 +21,7 @@ public class ArcadeGUI {
     private Gui arcadeGui;
     public ArcadeGUI() {
         this.arcadeGui = new Gui(1, "Cranked Arcade");
-
+        this.arcadeGui.setDefaultClickAction(event -> event.setCancelled(true));
 
         this.arcadeGui.setItem(4, new GuiItem(getArcadeItem(), event -> {
             ((Player)event.getWhoClicked()).chat("/warp arcade");

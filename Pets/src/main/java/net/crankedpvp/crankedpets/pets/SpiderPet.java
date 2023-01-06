@@ -72,7 +72,7 @@ public class SpiderPet extends Pet {
     public void procAbility(Player player) {
         CooldownUtils.registerCooldown(player, new PetCooldown(getID(), getCooldownInSeconds()));
         for(Player target : PVPUtils.getNearbyEnemyPlayersExceptPlayer(player, radius)) {
-            if(StarItemsAPI.playerHasStarItem(target, "frostbite")) continue;
+            if(StarItemsAPI.playerHasStarItem(target, "ignitedholograph")) continue;
             Location location = target.getLocation();
 
             Block underBlock = location.clone().getBlock();

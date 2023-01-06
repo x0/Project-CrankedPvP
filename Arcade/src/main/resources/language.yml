@@ -9,3 +9,4 @@ MATCH_STARTED_BROADCAST: "&d&lArcade &8➥ &d{player1} &7started an arcade match
 MATCH_KILLED_BROADCAST: "&d&lArcade &8➥ &d{killer} &7has killed &b{killed} &7in an arcade match! (&f&o/warp arcade&7)"
 GRACE_PERIOD: "&d&lArcade &8➥ &7You cannot pvp while on arcade grace period, wait &f{time}&7!"
 GRACE_PERIOD_OTHER: "&d&lArcade &8➥ &d{victim} &7is still on arcade grace period for &f{time}&7!"
+TELEPORT_NO_SET: "&d&lArcade &8➥ &7You need to wear an armor set to enter the arcade warp!"

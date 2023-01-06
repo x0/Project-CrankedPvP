@@ -5,6 +5,7 @@ import net.crankedpvp.arcade.ArcadePlugin;
 import net.crankedpvp.arcade.cooldowns.GracePeriod;
 import net.crankedpvp.arcade.language.Language;
 import net.crankedpvp.arcade.struct.ArcadeManager;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import org.bukkit.Bukkit;
@@ -96,6 +97,16 @@ public class ArcadeLogicListener implements Listener {
         if (event.getTo().getWorld().getName().equals(ArcadeAPI.WORLD_NAME) && event.getCause() != PlayerTeleportEvent.TeleportCause.ENDER_PEARL && !event.getPlayer().hasPermission("cranked.admin")) {
             event.getPlayer().setFlying(false);
             event.getPlayer().setAllowFlight(false);
+        }
+    }
+
+    @EventHandler
+    public void teleportToNoSet(PlayerTeleportEvent event) {
+        if (event.getTo().getWorld().getName().equals(ArcadeAPI.WORLD_NAME) && event.getCause() != PlayerTeleportEvent.TeleportCause.ENDER_PEARL && !event.getPlayer().hasPermission("cranked.admin")) {
+            if (CrankedArmorAPI.getCurrentArmorSet(event.getPlayer()) == null) {
+                event.setCancelled(true);
+                Language.TELEPORT_NO_SET.send(event.getPlayer());
+            }
         }
     }
 
