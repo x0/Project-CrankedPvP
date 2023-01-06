@@ -1,28 +1,32 @@
 package net.crankedpvp.showcase.data;
 
 import lombok.Getter;
-import net.crankedpvp.storageutils.utils.KeyToSave;
+import lombok.Setter;
+import net.crankedpvp.storageutils.struct.NewKeyToSave;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.*;
 
 @Getter
-public class ShowcasePlayer implements KeyToSave {
+@Setter
+public class ShowcasePlayer implements NewKeyToSave<UUID> {
+
     private UUID uuid;
     private final List<ShowcaseItem> showcaseItems;
+
     public ShowcasePlayer(UUID uuid) {
         this.uuid = uuid;
         this.showcaseItems = new ArrayList<>();
     }
 
     @Override
-    public String getKey() {
-        return uuid.toString();
+    public UUID getKey() {
+        return this.uuid;
     }
 
     @Override
-    public void setKey(String s) {
-        this.uuid = UUID.fromString(s);
+    public void setKey(UUID uuid) {
+        this.uuid = uuid;
     }
 
     public void addShowcaseItem(ItemStack item) {

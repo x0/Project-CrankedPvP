@@ -3,7 +3,6 @@ package net.crankedpvp.showcase.guis;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
-import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.showcase.ShowcasePlugin;
 import net.crankedpvp.showcase.data.ShowcaseItem;
@@ -45,7 +44,7 @@ public class ShowcaseGUI {
     }
 
     public GuiItem getShowcaseGuiItem(ShowcaseItem showcaseItem) {
-        return new GuiItem(new ItemBuilder(showcaseItem.getItem().clone()).addLore("").addLore("&c&l" + format.format(new Date(showcaseItem.getTime()))).colorize().build(), event -> {
+        return new GuiItem(new ItemBuilder(showcaseItem.getShowcaseItemStack().clone()).addLore("").addLore("&c&l" + format.format(new Date(showcaseItem.getShowcaseTime()))).colorize().build(), event -> {
             if (event.isRightClick() && event.getWhoClicked().getUniqueId().equals(player.getUniqueId())) {
                 ShowcaseConfirmDeleteItemGUI showcaseConfirmDeleteItemGUI = new ShowcaseConfirmDeleteItemGUI((Player) event.getWhoClicked(), showcaseItem);
                 showcaseConfirmDeleteItemGUI.getGui().open(event.getWhoClicked());
