@@ -1,0 +1,40 @@
+package net.crankedpvp.arcade;
+
+import lombok.Getter;
+import me.mattstudios.mf.base.CommandManager;
+import net.crankedpvp.arcade.commands.ArcadeAdminCommand;
+import net.crankedpvp.arcade.language.LanguageHandler;
+import net.crankedpvp.arcade.listeners.ArcadeLogicListener;
+import net.crankedpvp.arcade.struct.ArcadeManager;
+import net.crankedpvp.arcade.tasks.ArcadeRegionChecker;
+import net.crankedpvp.crankedutils.utils.PluginUtils;
+import org.bukkit.Bukkit;
+import org.bukkit.plugin.java.JavaPlugin;
+
+@Getter
+public class ArcadePlugin extends JavaPlugin {
+    private ArcadeManager arcadeManager;
+    private LanguageHandler languageHandler;
+    private ArcadeRegionChecker arcadeRegionChecker;
+    private CommandManager commandManager;
+
+    @Getter
+    private static ArcadePlugin instance;
+    public void onEnable() {
+        instance = this;
+        this.languageHandler = new LanguageHandler(this);
+        languageHandler.load();
+        this.commandManager = new CommandManager(this);
+        this.commandManager.register(new ArcadeAdminCommand(this));
+        this.arcadeManager = new ArcadeManager();
+        this.arcadeRegionChecker = new ArcadeRegionChecker();
+        Bukkit.getScheduler().scheduleSyncRepeatingTask(this, arcadeRegionChecker, 20L, 10L);
+        PluginUtils.registerListeners(this, new ArcadeLogicListener(this));
+    }
+
+    public void onDisable() {
+        arcadeManager.clearAllMatches();
+        languageHandler.save();
+        instance = null;
+    }
+}

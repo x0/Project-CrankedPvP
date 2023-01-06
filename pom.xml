@@ -67,6 +67,7 @@
         <module>Captcha</module>
         <module>Showcase</module>
         <module>WildernessPvP</module>
+        <module>Arcade</module>
     </modules>
 
     <properties>

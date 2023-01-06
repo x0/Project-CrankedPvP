@@ -15,7 +15,7 @@ public class AntiCactus extends ArmorIncomingPVPDamageEventEnchant {
 
 
     public AntiCactus() {
-        super("Anti Cactus", EnchantTier.CURSED, false, 1, GearType.CHESTPLATE, "Immune to enemy cactus enchant effect");
+        super("Anti Cactus", EnchantTier.CURSED, false, 1, GearType.LEGGINGS, "Immune to enemy cactus enchant effect");
     }
 
     @Override
