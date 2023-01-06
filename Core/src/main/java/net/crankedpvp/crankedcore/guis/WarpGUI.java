@@ -37,6 +37,7 @@ public class WarpGUI {
         ItemStack nether = new ItemBuilder(Material.NETHERRACK, CC.translate("&4&lNether Warp"), CC.translate("&7Click to teleport to this warp")).build();
         ItemStack flat = new ItemBuilder(Material.RED_SANDSTONE, CC.translate("&6&lFlat World"), CC.translate("&7Click to teleport to this warp")).build();
         ItemStack koth = new ItemBuilder(Material.STICK, CC.translate("&d&lKoth Warp"), CC.translate("&7Click to teleport to this warp")).build();
+        ItemStack arcade = new ItemBuilder(Material.DIAMOND_SWORD, CC.translate("&d&lArcade Warp"), CC.translate("&7Click to teleport to this warp")).build();
 
 
 
@@ -47,6 +48,7 @@ public class WarpGUI {
         warpUI.setItem(1, 3, new GuiItem((flat), event -> player.performCommand("warp flat")));
         warpUI.setItem(1, 4, new GuiItem((koth), event -> player.performCommand("warp koth")));
         warpUI.setItem(1, 5, new GuiItem((nether), event -> player.performCommand("warp nether")));
+        warpUI.setItem(1, 6, new GuiItem((arcade), event -> player.performCommand("warp arcade")));
 
 
 

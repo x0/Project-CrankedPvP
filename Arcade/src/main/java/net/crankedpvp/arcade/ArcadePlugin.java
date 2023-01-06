@@ -3,6 +3,7 @@ package net.crankedpvp.arcade;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.arcade.commands.ArcadeAdminCommand;
+import net.crankedpvp.arcade.commands.ArcadeCommand;
 import net.crankedpvp.arcade.language.LanguageHandler;
 import net.crankedpvp.arcade.listeners.ArcadeLogicListener;
 import net.crankedpvp.arcade.struct.ArcadeManager;
@@ -26,6 +27,8 @@ public class ArcadePlugin extends JavaPlugin {
         languageHandler.load();
         this.commandManager = new CommandManager(this);
         this.commandManager.register(new ArcadeAdminCommand(this));
+        this.commandManager.register(new ArcadeCommand());
+
         this.arcadeManager = new ArcadeManager();
         this.arcadeRegionChecker = new ArcadeRegionChecker();
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, arcadeRegionChecker, 20L, 10L);

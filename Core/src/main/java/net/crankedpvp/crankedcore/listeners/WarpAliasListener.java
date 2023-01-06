@@ -16,6 +16,7 @@ public class WarpAliasListener implements Listener {
     public WarpAliasListener() {
         this.ignored = new ArrayList<>();
         ignored.add("koth");
+        ignored.add("arcade");
     }
 
     @EventHandler(priority = EventPriority.LOWEST)

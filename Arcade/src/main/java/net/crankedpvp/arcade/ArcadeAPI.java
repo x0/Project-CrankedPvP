@@ -17,6 +17,8 @@ public class ArcadeAPI {
     }
 
     public static boolean inArcadeWorld(UUID uuid) {
+        Player player = Bukkit.getPlayer(uuid);
+        if (player == null) return false;
         return Bukkit.getPlayer(uuid).getWorld().getName().equals(WORLD_NAME);
     }
 
