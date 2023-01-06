@@ -124,42 +124,42 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
 
         CooldownUtils.registerCooldown(performer, new DracoAbilityCooldown("dracoAbility", abilityCooldown));
         Location location = target.getLocation();
-        target.setVelocity(new Vector(0, 0.8, 0));
+        //target.setVelocity(new Vector(0, 0.8, 0));
 
-        Block topBlock = location.clone().add(0, 2, 0).getBlock();
-        //Block underBlock = location.clone().add(0, 1, 0).getBlock();
+        //Block topBlock = location.clone().add(0, 2, 0).getBlock();
+        Block underBlock = location.clone().getBlock();
 
-        Material topBlockType = topBlock.getType();
-        //Material underBlockType = underBlock.getType();
+        //Material topBlockType = topBlock.getType();
+        Material underBlockType = underBlock.getType();
 
         boolean setAtLeastOne = false;
 
-        if (topBlockType == Material.AIR) {
+/*        if (topBlockType == Material.AIR) {
             topBlock.setType(Material.WEB);
             setAtLeastOne = true;
-        }
-        /*
+        }*/
+
         if (underBlockType == Material.AIR) {
             underBlock.setType(Material.WEB);
             setAtLeastOne = true;
         }
 
-         */
+
 
         target.damage(ThreadLocalRandom.current().nextDouble(abilityDamageMinHP, abilityDamageMaxHP), performer);
         PotionEffectUtils.addPotionEffect(target, PotionEffectType.BLINDNESS,5, "DracoAbility", (int) abilityDuration);
 
         if (setAtLeastOne) {
             Bukkit.getScheduler().runTaskLater(CrankedArmor.getInstance(), () -> {
-                if (topBlock.getType() == Material.WEB) {
+/*                if (topBlock.getType() == Material.WEB) {
                     topBlock.setType(Material.AIR);
-                }
-                /*
+                }*/
+
                 if (underBlock.getType() == Material.WEB) {
                     underBlock.setType(Material.AIR);
                 }
 
-                 */
+
             }, abilityDuration * 20);
 
         }

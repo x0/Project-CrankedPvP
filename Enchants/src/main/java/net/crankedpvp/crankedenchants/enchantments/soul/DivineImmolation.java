@@ -79,8 +79,6 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
             nearbyPlayer.playSound(nearbyEntity.getLocation(), Sound.ZOMBIE_PIG_ANGRY, 0.8f, 0.5f);
             CacheUtils.getDivineCache(nearbyPlayer).updateLastProcTime();
 
-            if (StarItemsAPI.playerHasStarItemInCache(nearbyPlayer) && StarItemsAPI.playerHasStarItem(nearbyPlayer, "frostbite"))
-                return;
             super.getDamageHandler().damage(nearbyPlayer, this.damageExpression.setVariable("level", level).evaluate(), "&c&lDivine Tick");
             super.sendMessage(nearbyPlayer, this.message);
         }
