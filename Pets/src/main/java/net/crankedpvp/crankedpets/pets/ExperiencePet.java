@@ -3,9 +3,11 @@ package net.crankedpvp.crankedpets.pets;
 import lombok.Getter;
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
+import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -68,7 +70,7 @@ public class ExperiencePet extends Pet {
 
     @Override
     public void procAbility(Player player) {
-        CrankedPetsAPI.enterCooldown(player);
+        CooldownUtils.registerCooldown(player, new PetCooldown(getID(), getCooldownInSeconds()));
         final UUID uuid = player.getUniqueId();
         playersUsingExpPet.add(uuid);
         Bukkit.getScheduler().runTaskLaterAsynchronously(CrankedPets.getInstance(), () -> {

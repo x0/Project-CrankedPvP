@@ -40,7 +40,7 @@ public class CrankedPetsAPI {
         return false;
     }
 
-    public static boolean isPetOnCooldown(ItemStack item) {
+/*    public static boolean isPetOnCooldown(ItemStack item) {
         Pet pet = getPetFromItem(item);
         NBTItem nbtItem = new NBTItem(item);
 
@@ -66,5 +66,5 @@ public class CrankedPetsAPI {
         long lastUsed = compound.getLong("lastUsed");
 
         return lastUsed+(pet.getCooldownInSeconds()* 1000L) - System.currentTimeMillis();
-    }
+    }*/
 }

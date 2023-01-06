@@ -62,7 +62,7 @@ public abstract class Pet implements Listener {
             wrapper.setString("cosmicType", "pet");
             NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
             cosmicData.setString("petType", this.getID());
-            cosmicData.setLong("lastUsed", -1L);
+            //cosmicData.setLong("lastUsed", -1L);
 
             return wrapper.getItem();
         }
@@ -80,7 +80,7 @@ public abstract class Pet implements Listener {
         wrapper.setString("cosmicType", "pet");
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
         cosmicData.setString("petType", this.getID());
-        cosmicData.setLong("lastUsed", -1L);
+        //cosmicData.setLong("lastUsed", -1L);
         return wrapper.getItem();
     }
 }

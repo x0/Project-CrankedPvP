@@ -3,9 +3,11 @@ package net.crankedpvp.crankedpets.pets;
 import com.avaje.ebean.validation.NotNull;
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
+import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.CrankedUtils;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -71,7 +73,7 @@ public class CagePet extends Pet {
 
     @Override
     public void procAbility(Player player) {
-        CrankedPetsAPI.enterCooldown(player);
+        CooldownUtils.registerCooldown(player, new PetCooldown(getID(), getCooldownInSeconds()));
         player.playSound(player.getLocation(), Sound.DIG_SNOW, 1.1F, 3.0F);
         player.playSound(player.getLocation(), Sound.WITHER_SHOOT, 1.1F, 3.0F);
 

@@ -2,9 +2,11 @@ package net.crankedpvp.crankedpets.pets;
 
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
+import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.BlockUtil;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
 import org.bukkit.Bukkit;
@@ -68,7 +70,7 @@ public class SpiderPet extends Pet {
 
     @Override
     public void procAbility(Player player) {
-        CrankedPetsAPI.enterCooldown(player);
+        CooldownUtils.registerCooldown(player, new PetCooldown(getID(), getCooldownInSeconds()));
         for(Player target : PVPUtils.getNearbyEnemyPlayersExceptPlayer(player, radius)) {
             if(StarItemsAPI.playerHasStarItem(target, "frostbite")) continue;
             Location location = target.getLocation();

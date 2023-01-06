@@ -1,8 +1,10 @@
 package net.crankedpvp.crankedpets.pets;
 
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
+import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.Potion;
@@ -62,7 +64,7 @@ public class WizardPet extends Pet {
     public void procAbility(Player player) {
         for(int i = 0; i < this.amountOfPotions; i++)
             player.getInventory().addItem(getPotion());
-        CrankedPetsAPI.enterCooldown(player);
+        CooldownUtils.registerCooldown(player, new PetCooldown(getID(), getCooldownInSeconds()));
 
     }
 

@@ -2,14 +2,12 @@ package net.crankedpvp.crankedpets.listeners;
 
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
+import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
 import net.crankedpvp.crankedpets.language.Language;
 import net.crankedpvp.crankedpets.managers.PassivePetManager;
 import net.crankedpvp.crankedpets.struct.PassivePet;
 import net.crankedpvp.crankedpets.struct.Pet;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
-import net.crankedpvp.crankedutils.utils.TimeUtils;
-import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
+import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -41,9 +39,9 @@ public class PetListeners implements Listener {
         if (pet instanceof PassivePet) {
             Language.PASSIVE_PET.send(player);
         } else {
-            if (CrankedPetsAPI.isPetOnCooldown(event.getItem())) {
+            if (CooldownUtils.isCooldownActive(player, pet.getID())) {
                 String msg = Language.PET_ON_COOLDOWN.getMessage();
-                msg = msg.replace("%timeLeft%", TimeUtils.formatSeconds(CrankedPetsAPI.getTimeLeftMs(event.getItem()) / 1000));
+                msg = msg.replace("%timeLeft%", CooldownUtils.getFormattedCooldown(player, pet.getID()));
                 msg = msg.replace("%pet%", pet.getDisplayName());
                 player.sendMessage(CC.translate(msg));
                 player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0F, 2.0F);

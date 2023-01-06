@@ -2,8 +2,10 @@ package net.crankedpvp.crankedpets.pets;
 
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
+import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
@@ -71,7 +73,7 @@ public class TitanPet extends Pet implements Listener {
         for(ItemStack itemStack : player.getInventory().getContents())
             if(ItemUtils.isEnchantable(itemStack)) itemStack.setDurability((short) 0);
         PotionEffectUtils.bless(player);
-        CrankedPetsAPI.enterCooldown(player);
+        CooldownUtils.registerCooldown(player, new PetCooldown(getID(), getCooldownInSeconds()));
         player.updateInventory();
 
         Bukkit.getScheduler().runTaskLater(CrankedPets.getInstance(), () -> this.titanAbility.remove(player), this.cooldown * 20L);
