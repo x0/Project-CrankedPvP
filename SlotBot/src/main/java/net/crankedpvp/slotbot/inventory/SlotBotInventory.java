@@ -6,7 +6,6 @@ import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.lootfilter.LootFilterAPI;
-import net.crankedpvp.lootfilter.struct.LootTable;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.slotbot.SlotBotAPI;
@@ -107,7 +106,7 @@ public class SlotBotInventory {
             for(int i = 0; i < rewards; i++) {
                 ItemStack randomReward = LootTableAPI.getRandomLootItem(LootTableType.SLOTBOT);
                 this.slotBotInventory.updateItem(12 + i, new GuiItem(randomReward));
-                LootFilterAPI.giveLootTableItem(player, LootTable.SLOT_BOT, randomReward);
+                LootFilterAPI.giveLootTableItem(player, LootTableType.SLOTBOT, randomReward);
             }
             resetSlotBotInventory();
             return;

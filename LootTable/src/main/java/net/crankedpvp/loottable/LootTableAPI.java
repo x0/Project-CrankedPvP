@@ -3,12 +3,11 @@ package net.crankedpvp.loottable;
 import net.crankedpvp.crankedutils.utils.RandomUtils;
 import net.crankedpvp.loottable.data.LootTable;
 import net.crankedpvp.loottable.data.LootTableManager;
-
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.*;
-import java.util.concurrent.ThreadLocalRandom;
+import java.util.ArrayList;
+import java.util.List;
 
 public class LootTableAPI {
 

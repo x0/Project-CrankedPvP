@@ -120,7 +120,7 @@ public class DamageHandler {
     }
 
     private Double getCorrectIncreasePercentage(double value) {
-        return value < 100.0D ? 0.01D * value + 1.0D : 0.01D * value;
+        return 0.01D * value + 1.0D;
     }
 
     private Double getCorrectDecreasePercentage(double value) {

@@ -102,4 +102,11 @@ public abstract class StarItem implements Listener {
         return clickedItemNBT.getItem();
     }
 
+    public ItemStack unapply(ItemStack itemStack) {
+        ItemBuilder clickedItem = new ItemBuilder(itemStack);
+        clickedItem.removeLoreLine("&f&lSTAR ITEM: " + this.getDisplayName());
+        NBTItem clickedItemNBT = new NBTItem(clickedItem.colorize().build());
+        clickedItemNBT.removeKey("starItem");
+        return clickedItemNBT.getItem();
+    }
 }

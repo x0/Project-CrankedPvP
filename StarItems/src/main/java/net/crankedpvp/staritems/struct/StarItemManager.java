@@ -25,7 +25,7 @@ public class StarItemManager {
         this.registerAll(
                 new BlurredSoaker(),
                 new GalacticVisor(),
-                new PicloramMadness(),
+                new Absence(),
                 new GloopGetaway(),
                 new Discharge(),
                 new GoldenEyeBandage(),
