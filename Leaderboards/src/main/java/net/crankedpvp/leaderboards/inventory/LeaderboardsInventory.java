@@ -37,7 +37,7 @@ public class LeaderboardsInventory {
 
     private void addLeaderboardItemToInventory(Leaderboard Leaderboard) {
         ItemBuilder itemBuilder = new ItemBuilder(Leaderboard.getMaterial(), Leaderboard.getSecondaryColor() + Leaderboard.getName() + " Leaderboard");
-        itemBuilder.addLoreLine("&8&m━━━━━━━━━━━━━━━━━━━━");
+        itemBuilder.addLoreLine("&8&m------------------");
         Map<UUID, Double> map = SortUtils.sort(getUpdatedLeaderboardRankings(Leaderboard));
         int index = 1;
         for(Map.Entry<UUID, Double> playerDoubleEntry : map.entrySet()) {
@@ -46,7 +46,7 @@ public class LeaderboardsInventory {
                     " &7[" + Leaderboard.getSecondaryColor() + value + "&7]");
             if(index++==10) break;
         }
-        itemBuilder.addLoreLine("&8&m━━━━━━━━━━━━━━━━━━━━");
+        itemBuilder.addLoreLine("&8&m------------------");
 
         this.leaderboardInventory.addItem(new GuiItem(itemBuilder.colorize().build()));
     }

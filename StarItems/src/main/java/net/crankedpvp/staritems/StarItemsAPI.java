@@ -2,6 +2,7 @@ package net.crankedpvp.staritems;
 
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -13,6 +14,18 @@ import java.util.Map;
 import java.util.Objects;
 
 public class StarItemsAPI {
+
+    public static final ItemStack starItemExtractor = buildStarItemExtractor();
+
+    private static ItemStack buildStarItemExtractor() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.FEATHER, "&6&lStar Item Extractor",
+                "&7Drag n Drop onto an item that",
+                "&7has a star item equipped to",
+                "&7remove the star item from it");
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        nbtItem.setString("crankedCustomItem", "starItemExtractor");
+        return nbtItem.getItem();
+    }
 
     public static boolean playerHasStarItemEquipped(Player player) {
         return Objects.requireNonNull(getPlayersEquippedStarItems(player)).size() > 0;
@@ -93,5 +106,13 @@ public class StarItemsAPI {
         if(starItem == null) return false;
         if(!playerHasStarItem(player, starItem)) return false;
         return getStarItemFromCache(player).contains(starItem);
+    }
+
+    public static boolean isStarItemExtractor(ItemStack itemStack) {
+        if(itemStack == null) return false;
+        if(itemStack.getType() == Material.AIR) return false;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        if(!nbtItem.hasNBTData()) return false;
+        return nbtItem.getString("crankedCustomItem").equals("starItemExtractor");
     }
 }

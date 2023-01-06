@@ -4,7 +4,6 @@ import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.loottable.LootTableAPI;
-import net.crankedpvp.loottable.struct.LootRarity;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.slotbot.SlotBotAPI;
 import org.bukkit.Material;
@@ -16,21 +15,19 @@ import java.util.List;
 
 @Getter
 public enum SlotBotType {
-    SLOT_BOT("&c&lSlot", Material.PAPER, Collections.emptyList(), Collections.emptyList()),
-    HEROIC_SLOT_BOT("&5&ki&r&d&lHeroic&5&ki&r &c&lSlot", Material.PAPER, Arrays.asList("", "&7This slot bot will &fnot &7give", "&7common or uncommon rewards."), Arrays.asList(LootRarity.COMMON, LootRarity.UNCOMMON)),
-    MASTERY_SLOT_BOT("&c&ki&r&4&lMastery&c&ki&r &c&lSlot", Material.PAPER, Arrays.asList("", "&7This slot bot will &fnot &7give", "&7common, uncommon or rare rewards."), Arrays.asList(LootRarity.COMMON, LootRarity.UNCOMMON, LootRarity.RARE)),
+    SLOT_BOT("&c&lSlot", Material.PAPER, Collections.emptyList()),
+    HEROIC_SLOT_BOT("&5&ki&r&d&lHeroic&5&ki&r &c&lSlot", Material.PAPER, Arrays.asList("", "&7This slot bot will &fnot &7give", "&7common or uncommon rewards.")),
+    MASTERY_SLOT_BOT("&c&ki&r&4&lMastery&c&ki&r &c&lSlot", Material.PAPER, Arrays.asList("", "&7This slot bot will &fnot &7give", "&7common, uncommon or rare rewards.")),
     ;
 
     private final String fancyName;
     private final Material material;
     private final List<String> additionalLore;
-    private final List<LootRarity> excludedLootRaritys;
 
-    SlotBotType(String fancyName, Material material, List<String> additionalLore, List<LootRarity> excludedLootRaritys) {
+    SlotBotType(String fancyName, Material material, List<String> additionalLore) {
         this.fancyName = fancyName;
         this.material = material;
         this.additionalLore = additionalLore;
-        this.excludedLootRaritys = excludedLootRaritys;
     }
 
     public boolean equals(ItemStack itemStack) {
@@ -59,6 +56,6 @@ public enum SlotBotType {
     }
 
     public ItemStack getRandomItem() {
-        return LootTableAPI.getRandomLootItemExcept(LootTableType.SLOTBOT, this.excludedLootRaritys);
+        return LootTableAPI.getRandomLootItem(LootTableType.SLOTBOT);
     }
 }

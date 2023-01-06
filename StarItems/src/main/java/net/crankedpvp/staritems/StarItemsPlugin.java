@@ -5,6 +5,7 @@ import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.staritems.commands.StarItemsAdminCommand;
 import net.crankedpvp.staritems.commands.StarItemsCommand;
+import net.crankedpvp.staritems.listeners.ApplyStarItemExtractorListener;
 import net.crankedpvp.staritems.listeners.ApplyStarItemListener;
 import net.crankedpvp.staritems.listeners.PlayerListener;
 import net.crankedpvp.staritems.listeners.PotionAddListener;
@@ -50,6 +51,7 @@ public class StarItemsPlugin extends JavaPlugin {
         pluginManager.registerEvents(new PlayerListener(this), this);
         pluginManager.registerEvents(new ApplyStarItemListener(this), this);
         pluginManager.registerEvents(new PotionAddListener(), this);
+        pluginManager.registerEvents(new ApplyStarItemExtractorListener(this), this);
     }
 
 

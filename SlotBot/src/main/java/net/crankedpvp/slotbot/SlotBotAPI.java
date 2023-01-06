@@ -6,7 +6,6 @@ import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.slotbot.struct.SlotBotType;
-import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
@@ -27,7 +26,7 @@ public class SlotBotAPI {
     }
 
     public static List<ItemStack> getRewards() {
-        return LootTableAPI.getLootSortedByRarity(LootTableType.SLOTBOT);
+        return LootTableAPI.getAllLootFromLootTable(LootTableType.SLOTBOT);
     }
 
 }

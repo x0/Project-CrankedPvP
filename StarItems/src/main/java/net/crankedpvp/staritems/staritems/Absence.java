@@ -10,15 +10,15 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import java.util.Arrays;
 import java.util.List;
 
-public class PicloramMadness extends StarItem {
+public class Absence extends StarItem {
     @Override
     public String getName() {
-        return "Picloram Madness";
+        return "Absence";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.CACTUS;
+        return Material.SNOW_BLOCK;
     }
 
     @Override
@@ -28,14 +28,14 @@ public class PicloramMadness extends StarItem {
 
     @Override
     public String getDisplayName() {
-        return "&2&lPicloram Madness";
+        return "&b&lAbsence";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&fThe final stop to cactus...",
-                "&fImmunity is granted, tick tick.",
+                "&fThe absence of sound or noise...",
+                "&fDo not allow yourself to be silenced",
                 ""
         );
     }
@@ -52,7 +52,7 @@ public class PicloramMadness extends StarItem {
 
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
         if (victim instanceof Player) {
-                super.getDamageHandler().increaseDamage(5, event, "PicloramMadness");
+                super.getDamageHandler().increaseDamage(5, event, "Absence");
         }
     }
 }
