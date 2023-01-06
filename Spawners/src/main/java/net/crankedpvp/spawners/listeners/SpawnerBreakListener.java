@@ -39,6 +39,7 @@ public class SpawnerBreakListener implements Listener {
 
      */
 
+    //TODO: fix this (Class cast exception)
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onExplode(EntityExplodeEvent event) {
         double chance = event.getEntity() instanceof TNTPrimed ? 0.20 : event.getEntity() instanceof Creeper ? 0.30 : 0;

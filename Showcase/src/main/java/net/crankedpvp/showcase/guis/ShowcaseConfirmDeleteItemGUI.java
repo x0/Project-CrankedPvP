@@ -9,7 +9,6 @@ import net.crankedpvp.showcase.data.ShowcaseItem;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 
 @Getter
 public class ShowcaseConfirmDeleteItemGUI {
@@ -22,7 +21,7 @@ public class ShowcaseConfirmDeleteItemGUI {
             ShowcaseGUI showcaseGUI = new ShowcaseGUI(player);
             showcaseGUI.getPaginatedGui().open(player);
         }));
-        this.gui.setItem(4, new GuiItem(showcaseItem.getItem()));
+        this.gui.setItem(4, new GuiItem(showcaseItem.getShowcaseItemStack()));
         this.gui.setItem(8, new GuiItem(new ItemBuilder(Material.STAINED_GLASS_PANE, 1, DyeColor.RED.getWoolData()).setName("&c&lCancel").addLore("&7Click to cancel deleting this item from your showcase").colorize().build(), event -> {
             ShowcaseGUI showcaseGUI = new ShowcaseGUI(player);
             showcaseGUI.getPaginatedGui().open(player);
