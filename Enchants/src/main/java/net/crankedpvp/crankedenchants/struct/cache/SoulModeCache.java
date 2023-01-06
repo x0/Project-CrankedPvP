@@ -31,6 +31,6 @@ public class SoulModeCache {
     public void updateSoulGem() {
         if (!CrankedEnchantsAPI.isSoulGem(player.getInventory().getItem(this.getSlot()))) return;
         player.getInventory().setItem(this.getSlot(), this.getSoulGemBuilder().build());
-        player.updateInventory();
+        //player.updateInventory();
     }
 }

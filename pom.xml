@@ -66,6 +66,7 @@
         <module>Christmas</module>
         <module>Captcha</module>
         <module>Showcase</module>
+        <module>WildernessPvP</module>
     </modules>
 
     <properties>

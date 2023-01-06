@@ -33,7 +33,7 @@ public class DoubleStrike extends WeaponDamageEventEnchant {
                 CooldownUtils.registerCooldown(attacker, new DoubleDamageCooldown("doubleDamageCooldown", cooldown));
                 Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {
                     if(victim.isDead()) return;
-                    victim.damage(event.getFinalDamage(), attacker);
+                    super.getDamageHandler().damage(victim, event.getFinalDamage(), "Double Strike");
                     attacker.sendMessage(CC.translate("&6&l** DOUBLE STRIKE **"));
                 }, 2L);
             }

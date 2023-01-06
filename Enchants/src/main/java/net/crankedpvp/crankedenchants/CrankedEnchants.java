@@ -82,7 +82,7 @@ public class CrankedEnchants extends JavaPlugin {
 
         this.registerListeners();
 
-        new SoulDrainTask(this).runTaskTimer(this, 0L, 5L);
+        new SoulDrainTask(this).runTaskTimer(this, 0L, 10L);
     }
 
     @Override

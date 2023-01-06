@@ -25,6 +25,10 @@ public final class PVPUtils {
         return WorldGuardUtils.canPvPInRegion(player.getLocation());
     }
 
+    public static boolean isCritical(Player p) {
+        return (p.getVelocity().getY() + 0.0784000015258789) <= 0;
+    }
+
     public static boolean canPvPInRegion(Location location) {
         return WorldGuardUtils.canPvPInRegion(location);
     }

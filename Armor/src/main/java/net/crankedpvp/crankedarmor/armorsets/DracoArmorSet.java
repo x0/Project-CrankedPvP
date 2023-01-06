@@ -94,8 +94,8 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
         message.add(CC.translate("&8 ● &c+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
         message.add(CC.translate("&8 ● &c-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         message.add(CC.translate("&8 ● &cDraco's Web Stickler"));
+        message.add(CC.translate("&8 ● &c+25% Critical Damage Modifier"));
         message.add(CC.translate("&8 ● &cBlock phoenix ability"));
-        message.add(CC.translate("&8 ● &cBypass enemy cactus enchant"));
         message.add("");
         return message;
     }
@@ -111,8 +111,8 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&8 ● &c+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
         lore.add(CC.translate("&8 ● &c-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         lore.add(CC.translate("&8 ● &cDraco's Web Stickler"));
+        lore.add(CC.translate("&8 ● &c+25% Critical Damage Modifier"));
         lore.add(CC.translate("&8 ● &cBlock phoenix ability"));
-        lore.add(CC.translate("&8 ● &cBypass enemy cactus enchant"));
         lore.add(CC.translate("&7(&oRequires all 4 draco set items.&7)"));
         return lore;
     }
@@ -168,7 +168,11 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "DracoSet");
+            if (PVPUtils.isCritical(attacker)) {
+                super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers * 1.25, event, "DracoSetCritical");
+            } else {
+                super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "DracoSet");
+            }
             if (ThreadLocalRandom.current().nextDouble(100) < abilityChance) {
                 if (!PVPUtils.canPVP(attacker, (LivingEntity) attacked)) return;
                 procDracoAbility(attacker, (Player) attacked);
@@ -191,29 +195,6 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
     public String getDisplayName() {
         return "&c&lDraco";
     }
-
-    /*
-    @Override
-    public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
-        String name = enchanted ? "&d&lEnchanted Lootbox (&c&lDraco&d&l)" : "&f&lArmor Lootbox (&c&lDraco&f&l)";
-        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
-                "&7to receive a random armor piece",
-                "&7from the &cdraco &7set collection",
-                "");
-        itemBuilder.addLoreLine("&f&l * 1x " + this.getBoots().getItemMeta().getDisplayName());
-        itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
-        itemBuilder.addLoreLine("&f&l * 1x " + this.getChestplate().getItemMeta().getDisplayName());
-        itemBuilder.addLoreLine("&f&l * 1x " + this.getHelmet().getItemMeta().getDisplayName());
-
-        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
-        nbtItem.setString("crankedCustomItem", "armorSetLootbox");
-        nbtItem.setString("armorSetLootboxType", getID());
-        nbtItem.setBoolean("enchanted", enchanted);
-        nbtItem.setBoolean("random", random);
-        player.getInventory().addItem(nbtItem.getItem());
-    }
-
-     */
 
     @Override
     public String getWeaponName() {
@@ -247,4 +228,6 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
         }
 
     }
+
+
 }

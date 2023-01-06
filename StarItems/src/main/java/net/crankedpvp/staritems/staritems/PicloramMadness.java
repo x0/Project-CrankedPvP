@@ -42,7 +42,7 @@ public class PicloramMadness extends StarItem {
 
     @Override
     public List<String> getAbilities() {
-        return Arrays.asList("Immunity to cactus enchant", "+5% Outgoing Damage");
+        return Arrays.asList("-25% Silence Duration", "+5% Outgoing Damage");
     }
 
     @Override

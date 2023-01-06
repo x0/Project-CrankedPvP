@@ -66,6 +66,12 @@ public class Silence extends WeaponDamageEventEnchant {
                 }
             }
 
+            if(StarItemsAPI.playerHasStarItemInCache(victimPlayer)) {
+                if(StarItemsAPI.getStarItemFromCache(victimPlayer).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("piclorammadness"))) {
+                    silenceTime*=0.75;
+                }
+            }
+
             if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "shuanggou")) {
                 silenceTime++;
             }
