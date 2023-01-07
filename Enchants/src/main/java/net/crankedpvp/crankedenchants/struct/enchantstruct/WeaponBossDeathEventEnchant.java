@@ -24,7 +24,7 @@ public abstract class WeaponBossDeathEventEnchant extends Enchantment {
         super(name, tier, false, max, type, description);
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onDeath(BossDeathEvent event) {
         LivingEntity victim = event.getEntity();
         if (victim.getKiller() == null) return;

@@ -4,13 +4,11 @@ import net.crankedpvp.bosses.BossPlugin;
 import net.crankedpvp.bosses.events.BossDeathEvent;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossManager;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.DamageIndicatorsUtil;
-import net.crankedpvp.crankedutils.utils.NumberUtils;
-import net.crankedpvp.crankedutils.utils.SoundUtils;
+import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import net.crankedpvp.shards.ShardsAPI;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.struct.config.ConfigManager;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
@@ -79,6 +77,11 @@ public class UnderworldMobListener implements Listener {
 
             underworldPlayer.addMobKill();
             underworldPlayer.updatePlayerExpAndLevel(underworldLevel, exp);
+
+            if (underworldPlayer.getLevel() == UnderworldPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("underworld.max-level")) {
+                ActionBarUtils actionBarUtils = new ActionBarUtils(CC.translate("&cYou have reach the maximum currently available level"));
+                actionBarUtils.sendToPlayer(player);
+            }
 
             SoundUtils.playSuccessSound(player);
         }

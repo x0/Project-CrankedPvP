@@ -1,9 +1,9 @@
 package net.crankedpvp.underworld.struct.enchants;
 
-import net.crankedpvp.bosses.BossPlugin;
+import net.crankedpvp.bosses.events.BossDeathEvent;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
-import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDeathEventEnchant;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponBossDeathEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
@@ -12,9 +12,8 @@ import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDeathEvent;
 
-public class Collector extends WeaponDeathEventEnchant {
+public class Collector extends WeaponBossDeathEventEnchant {
 
     @ConfigValue
     private double procChance = 0.01;
@@ -24,13 +23,14 @@ public class Collector extends WeaponDeathEventEnchant {
     }
 
     @Override
-    public void runEntityDeathEvent(EntityDeathEvent event, Player killer, LivingEntity victim, int level) {
-        if (!BossPlugin.getInstance().getBossManager().isBoss(victim)) return;
-        Boss boss = BossPlugin.getInstance().getBossManager().getBoss(victim);
+    public void runEntityDeathEvent(BossDeathEvent event, Player killer, Boss boss, LivingEntity victim, int level) {
         if (!(boss instanceof UnderworldBoss)) return;
         if(Math.random() < this.procChance * level) {
             UnderworldBoss underworldBoss = ((UnderworldBoss) boss);
-            WaveSpawner waveSpawner = underworldBoss.getWaveSpawner(victim);
+
+            if (underworldBoss.getWaveSpawner(event.getEntity()) == null) return;
+
+            WaveSpawner waveSpawner = underworldBoss.getWaveSpawner(event.getEntity());
             PlayerUtils.giveOrDropProtectedItem(killer, LootTableAPI.getRandomLootItem(waveSpawner.getLootTableType()), 10);
         }
     }

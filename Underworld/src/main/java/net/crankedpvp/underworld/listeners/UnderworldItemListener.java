@@ -1,9 +1,11 @@
 package net.crankedpvp.underworld.listeners;
 
+import net.crankedpvp.crankedutils.utils.ActionBarUtils;
 import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.struct.config.ConfigManager;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
@@ -33,6 +35,11 @@ public class UnderworldItemListener implements Listener {
 
         if (level >= 100) {
             event.getPlayer().sendMessage(CC.translate("&4&lUnderworld &8" + Arrow.arrow() + " &7You have already reached the max level"));
+            return;
+        }
+
+        if (underworldPlayer.getLevel() == UnderworldPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("underworld.max-level")) {
+            event.getPlayer().sendMessage(CC.translate("&4&lUnderworld &8" + Arrow.arrow() + " &7&cYou have reach the maximum currently available level"));
             return;
         }
 
