@@ -8,6 +8,8 @@ import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.arcade.ArcadePlugin;
 import net.crankedpvp.arcade.language.Language;
 import net.crankedpvp.arcade.language.LanguageHandler;
+import net.crankedpvp.crankedutils.utils.CC;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 @Command("aarcade")
@@ -30,5 +32,17 @@ public class ArcadeAdminCommand extends CommandBase {
 
         long diff = System.currentTimeMillis() - then;
         Language.ADMIN_RELOADED.send(sender, str -> str.replace("%took%", String.valueOf(diff)));
+    }
+
+    @SubCommand("fuckup")
+    @WrongUsage("&cUsage: /ca fuckup")
+    @Permission("cranked.admin")
+    public void fuckupCommand(Player sender) {
+        for (Player player : Bukkit.getServer().getOnlinePlayers()) {
+            for (Player player1 : Bukkit.getOnlinePlayers()) {
+                if (!player.canSee(player1)) player.showPlayer(player1);
+            }
+        }
+        sender.sendMessage(CC.translate("&cYeahhhh... We fucked up xD"));
     }
 }

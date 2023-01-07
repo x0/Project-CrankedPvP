@@ -105,7 +105,7 @@ public class TournamentManager extends SaveLoadManager<TournamentPlayer> {
                 astroTournamentsPlugin.getTournamentManager().setJoinable(false);
                 astroTournamentsPlugin.getTournamentManager().setActive(false);
                 winner.teleport(Bukkit.getWorld("world").getSpawnLocation(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
-                winner.getInventory().addItem(CrankedLootboxes.getInstance().getLootboxRegister().getLootbox("tournament_lootbox").createLootbox(1));
+                winner.getInventory().addItem(CrankedLootboxes.getInstance().getLootboxRegister().getLootbox("TournamentLootbox").createLootbox(1));
                 winnerTournamentPlayer.increaseWins();
                 winnerTournamentPlayer.setInTournament(false);
                 return;

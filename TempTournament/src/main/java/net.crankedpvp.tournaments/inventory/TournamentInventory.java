@@ -29,7 +29,7 @@ public class TournamentInventory {
         this.active = CrankedTournaments.getInstance().getTournamentManager().isActive();
         this.crankedTournamenmtsInventory = new Gui(3, "Cranked Tournaments");
         this.crankedTournamenmtsInventory.setDefaultClickAction(event -> event.setCancelled(true));
-        this.crankedTournamenmtsInventory.setItem(2, 5, new GuiItem(buildTournamentInfoItem()));
+        this.crankedTournamenmtsInventory.setItem(2, 5, new GuiItem(buildTournamentInfoItem(), event -> ((Player)event.getWhoClicked()).chat("/tm join")));
         this.crankedTournamenmtsInventory.setItem(1, 1, new GuiItem(createProfile(CrankedTournaments.getInstance().getTournamentManager().getTournamentPlayer(player.getUniqueId()))));
 
 
@@ -127,18 +127,18 @@ public class TournamentInventory {
     private ItemStack createProfile(TournamentPlayer player) {
         List<String> lore = new ArrayList<>();
         lore.add("");
-        lore.add("&e&lTournament W/L Ratio: &f" + player.getWLRatio());
-        lore.add("&e&l* &7Tournament Wins:&f " + player.getTournamenWins());
-        lore.add("&e&l* &7Tournament Losses:&f " + player.getTournamenLosses());
+        lore.add("&c&lTournament W/L Ratio: &f" + player.getWLRatio());
+        lore.add("&c&l* &7Tournament Wins:&f " + player.getTournamenWins());
+        lore.add("&c&l* &7Tournament Losses:&f " + player.getTournamenLosses());
         lore.add("");
-        lore.add("&e&lMatch W/L Ratio: &f" + player.getKDR());
-        lore.add("&e&l* &7Match Wins:&f " + player.getKills());
-        lore.add("&e&l* &7Match Losses:&f " + player.getDeaths());
+        lore.add("&c&lMatch W/L Ratio: &f" + player.getKDR());
+        lore.add("&c&l* &7Match Wins:&f " + player.getKills());
+        lore.add("&c&l* &7Match Losses:&f " + player.getDeaths());
         lore.add("");
-        lore.add("&e&lK/D Ratio: &f" + player.getKDR());
-        lore.add("&e&l* &7Kills:&f " + player.getKills());
-        lore.add("&e&l* &7Deaths:&f " + player.getDeaths());
-        return Utils.createPlayerSkull(player.getPlayer().getName(), "&6&l" + player.getPlayer().getName() + "'s Tournament Stats", lore);
+        lore.add("&c&lK/D Ratio: &f" + player.getKDR());
+        lore.add("&c&l* &7Kills:&f " + player.getKills());
+        lore.add("&c&l* &7Deaths:&f " + player.getDeaths());
+        return Utils.createPlayerSkull(player.getPlayer().getName(), "&4&l" + player.getPlayer().getName() + "'s Tournament Stats", lore);
 
     }
 

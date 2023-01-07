@@ -6,7 +6,9 @@ import net.crankedpvp.arcade.commands.ArcadeAdminCommand;
 import net.crankedpvp.arcade.commands.ArcadeCommand;
 import net.crankedpvp.arcade.language.LanguageHandler;
 import net.crankedpvp.arcade.listeners.ArcadeLogicListener;
+import net.crankedpvp.arcade.listeners.SignListener;
 import net.crankedpvp.arcade.struct.ArcadeManager;
+import net.crankedpvp.arcade.tasks.ArcadeHiderTask;
 import net.crankedpvp.arcade.tasks.ArcadeRegionChecker;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import org.bukkit.Bukkit;
@@ -17,6 +19,7 @@ public class ArcadePlugin extends JavaPlugin {
     private ArcadeManager arcadeManager;
     private LanguageHandler languageHandler;
     private ArcadeRegionChecker arcadeRegionChecker;
+    private ArcadeHiderTask arcadeHiderTask;
     private CommandManager commandManager;
 
     @Getter
@@ -31,12 +34,16 @@ public class ArcadePlugin extends JavaPlugin {
 
         this.arcadeManager = new ArcadeManager();
         this.arcadeRegionChecker = new ArcadeRegionChecker();
+        this.arcadeHiderTask = new ArcadeHiderTask();
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, arcadeRegionChecker, 20L, 10L);
+        Bukkit.getScheduler().scheduleSyncRepeatingTask(this, arcadeHiderTask, 20L, 20L);
         PluginUtils.registerListeners(this, new ArcadeLogicListener(this));
+        PluginUtils.registerListeners(this, new SignListener());
+
     }
 
     public void onDisable() {
-        arcadeManager.clearAllMatches();
+        arcadeManager.onDisable();
         languageHandler.save();
         instance = null;
     }

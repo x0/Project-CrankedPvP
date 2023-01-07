@@ -36,8 +36,17 @@ public class CrankedUser implements KeyToSave {
         this.uuid = uuid;
     }
 
-    public boolean alreadyHasGiftFromPlayer(Player sender) {
-        return this.getGifts().stream().anyMatch(gift -> gift.getSender().equals(sender.getUniqueId()));
+    public boolean alreadyHasOver5GiftsFromPlayer(Player sender) {
+        if (gifts == null) {
+            gifts = new ArrayList<>();
+        }
+        int giftsAmount = 0;
+        for (Gift gift : gifts) {
+            if (gift.getSender() == sender.getUniqueId()) {
+                giftsAmount++;
+            }
+        }
+        return giftsAmount >= 5;
     }
 
     public void addGift(Player sender, ItemStack itemStack, String[] message) {

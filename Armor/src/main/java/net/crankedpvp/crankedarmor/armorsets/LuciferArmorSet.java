@@ -29,7 +29,7 @@ public class LuciferArmorSet extends ArmorSet implements Weapon {
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &9&lLucifer Horns &8✧"))
+                .setName(CC.translate("&8✧ &4&lL&c&lu&4&lc&c&li&4&lf&c&le&4&lr &c&lH&4&lo&c&lr&4&ln&c&ls &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -37,7 +37,7 @@ public class LuciferArmorSet extends ArmorSet implements Weapon {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &9&lLucifer's Wings &8✧"))
+                .setName(CC.translate("&8✧ &4&lL&c&lu&4&lc&c&li&4&lf&c&le&4&lr &c&lW&4&li&c&ln&4&lg&c&ls &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -45,7 +45,7 @@ public class LuciferArmorSet extends ArmorSet implements Weapon {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &9&lLucifer Chaps &8✧"))
+                .setName(CC.translate("&8✧ &4&lL&c&lu&4&lc&c&li&4&lf&c&le&4&lr &c&lC&4&lh&c&la&4&lp&c&ls &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -53,7 +53,7 @@ public class LuciferArmorSet extends ArmorSet implements Weapon {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &9&lLucifer Treads &8✧"))
+                .setName(CC.translate("&8✧ &4&lL&c&lu&4&lc&c&li&4&lf&c&le&4&lr &4&lT&c&lr&4&le&c&la&4&ld&c&ls &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -64,13 +64,13 @@ public class LuciferArmorSet extends ArmorSet implements Weapon {
     public List<String> getEquipMessage() {
         List<String> message = new ArrayList<>();
         message.add("");
-        message.add(CC.translate("&9&lLUCIFER SET BONUS"));
-        message.add(CC.translate("&8 ● &9+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        message.add(CC.translate("&8 ● &9-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        message.add(CC.translate("&8 ● &9Permanent Speed IV Effect"));
-        message.add(CC.translate("&8 ● &9Immune to natures wrath"));
-        message.add(CC.translate("&8 ● &9Immune to headless ability"));
-        message.add(CC.translate("&8 ● &9Bearing Torch Ability"));
+        message.add(CC.translate("&4&lLUCIFER SET BONUS"));
+        message.add(CC.translate("&8 ● &4+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&8 ● &4-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        message.add(CC.translate("&8 ● &4Permanent Speed IV Effect"));
+        message.add(CC.translate("&8 ● &4Immune to natures wrath"));
+        message.add(CC.translate("&8 ● &4Immune to headless ability"));
+        message.add(CC.translate("&8 ● &4Bearing Torch Ability"));
         message.add("");
         return message;
     }
@@ -82,13 +82,13 @@ public class LuciferArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&odevil out of anyone. But, I will make"));
         lore.add(CC.translate("&7&oyou a believer, of course.."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&9&lLUCIFER SET BONUS"));
-        lore.add(CC.translate("&8 ● &9+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        lore.add(CC.translate("&8 ● &9-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        lore.add(CC.translate("&8 ● &9Permanent Speed IV Effect"));
-        lore.add(CC.translate("&8 ● &9Immune to natures wrath"));
-        lore.add(CC.translate("&8 ● &9Immune to headless ability"));
-        lore.add(CC.translate("&8 ● &9Bearing Torch Ability"));
+        lore.add(CC.translate("&4&lLUCIFER SET BONUS"));
+        lore.add(CC.translate("&8 ● &4+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&8 ● &4-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        lore.add(CC.translate("&8 ● &4Permanent Speed IV Effect"));
+        lore.add(CC.translate("&8 ● &4Immune to natures wrath"));
+        lore.add(CC.translate("&8 ● &4Immune to headless ability"));
+        lore.add(CC.translate("&8 ● &4Bearing Torch Ability"));
         return lore;
     }
 
@@ -122,13 +122,13 @@ public class LuciferArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public String getDisplayName() {
-        return "&9&lLucifer";
+        return "&4&lL&c&lu&4&lc&c&li&4&lf&c&le&4&lr";
     }
 
 
     @Override
     public String getWeaponName() {
-        return "&8✧ &9&lLucifer Scythe &8✧";
+        return "&8✧ &4&lL&c&lu&4&lc&c&li&4&lf&c&le&4&lr Scythe &8✧";
     }
 
     @Override
@@ -139,8 +139,8 @@ public class LuciferArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&odevil out of anyone. But, I will make"));
         lore.add(CC.translate("&7&oyou a believer, of course.."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&9&lLUCIFER WEAPON BONUS"));
-        lore.add(CC.translate("&8 ● &9+15% Outgoing Damage"));
+        lore.add(CC.translate("&4&lLUCIFER WEAPON BONUS"));
+        lore.add(CC.translate("&8 ● &4+15% Outgoing Damage"));
         lore.add(CC.translate("&7(&oRequires all 4 lucifer set items.&7)"));
         return lore;
     }

@@ -16,7 +16,6 @@ import org.bukkit.entity.Player;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -290,7 +289,7 @@ public class LootboxCommand extends CommandBase {
             File file = new File(this.plugin.getDataFolder() + "/Lootboxes/" + lootboxName + ".yml");
             if (file.exists()) {
                 YamlConfiguration yamlConfiguration = YamlConfiguration.loadConfiguration(file);
-                yamlConfiguration.set("rewards", Collections.emptyList());
+                yamlConfiguration.set("rewards", null);
                 try {
                     yamlConfiguration.save(file);
                 } catch (IOException e) {

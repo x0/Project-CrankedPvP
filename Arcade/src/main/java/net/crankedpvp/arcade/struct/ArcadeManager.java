@@ -28,11 +28,16 @@ public class ArcadeManager {
         Player player2 = Bukkit.getPlayer(arcadeMatch.getPlayers().getRight());
         if (player1.isOnline()) {
             Language.MATCH_ENDED.send(player1);
-
         }
         if (player2.isOnline()) {
             Language.MATCH_ENDED.send(player2);
+        }
 
+        for (Player player : Bukkit.getServer().getOnlinePlayers()) {
+            if (!player.canSee(player1)) player.showPlayer(player1);
+            if (!player.canSee(player2)) player.showPlayer(player2);
+            if (!player1.canSee(player)) player1.showPlayer(player);
+            if (!player2.canSee(player)) player2.showPlayer(player);
         }
 
     }
@@ -74,7 +79,12 @@ public class ArcadeManager {
         return null;
     }
 
-    public void clearAllMatches() {
+    public void onDisable() {
+        for(ArcadeMatch arcadeMatch : matches) {
+            endMatch(arcadeMatch.getPlayers().getLeft());
+        }
         matches.clear();
     }
+
+
 }
