@@ -91,11 +91,11 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&c&lDRACO SET BONUS"));
-        message.add(CC.translate("&8 ● &c+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        message.add(CC.translate("&8 ● &c-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        message.add(CC.translate("&8 ● &cDraco's Web Stickler"));
-        message.add(CC.translate("&8 ● &c+25% Critical Damage Modifier"));
-        message.add(CC.translate("&8 ● &cBlock phoenix ability"));
+        message.add(CC.translate("&f • &c+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&f • &c-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        message.add(CC.translate("&f • &cDraco's Web Stickler"));
+        message.add(CC.translate("&f • &c+25% Critical Damage Modifier"));
+        message.add(CC.translate("&f • &cBlock phoenix ability"));
         message.add("");
         return message;
     }
@@ -108,11 +108,11 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&oyou want to be and that's so hard."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lDRACO SET BONUS"));
-        lore.add(CC.translate("&8 ● &c+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        lore.add(CC.translate("&8 ● &c-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        lore.add(CC.translate("&8 ● &cDraco's Web Stickler"));
-        lore.add(CC.translate("&8 ● &c+25% Critical Damage Modifier"));
-        lore.add(CC.translate("&8 ● &cBlock phoenix ability"));
+        lore.add(CC.translate("&f • &c+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&f • &c-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        lore.add(CC.translate("&f • &cDraco's Web Stickler"));
+        lore.add(CC.translate("&f • &c+25% Critical Damage Modifier"));
+        lore.add(CC.translate("&f • &cBlock phoenix ability"));
         lore.add(CC.translate("&7(&oRequires all 4 draco set items.&7)"));
         return lore;
     }
@@ -210,7 +210,7 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&oyou want to be and that's so hard."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lDRACO WEAPON BONUS"));
-        lore.add(CC.translate("&8 ● &c+15% Outgoing Damage"));
+        lore.add(CC.translate("&f • &c+15% Outgoing Damage"));
         lore.add(CC.translate("&7(&oRequires all 4 draco set items.&7)"));
         return lore;
     }

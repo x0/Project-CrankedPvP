@@ -34,6 +34,14 @@ public class LeaderboardCommand extends CommandBase {
         commandSender.sendMessage(CC.translate("&aLeaderboards synced in " + (System.currentTimeMillis() - millis) + "ms"));
     }
 
+    @SubCommand("sync")
+    @Permission("cranked.admin")
+    public void locationCommand(CommandSender commandSender) {
+        long millis = System.currentTimeMillis();
+        LeaderboardsPlugin.getInstance().setLeaderboardsInventory(new LeaderboardsInventory());
+        commandSender.sendMessage(CC.translate("&aLeaderboards synced in " + (System.currentTimeMillis() - millis) + "ms"));
+    }
+
     @SubCommand("print")
     @Permission("cranked.admin")
     public void print(CommandSender commandSender, String leaderboardName) {

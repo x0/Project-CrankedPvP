@@ -110,9 +110,9 @@ public class JuggernautArmorSet extends ArmorSet implements Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&6&lJUGGERNAUT SET BONUS"));
-        message.add(CC.translate("&8 ● &6+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
-        message.add(CC.translate("&8 ● &6-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage"));
-        message.add(CC.translate("&8 ● &6Malfunction Ability"));
+        message.add(CC.translate("&f • &6+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
+        message.add(CC.translate("&f • &6-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage"));
+        message.add(CC.translate("&f • &6Malfunction Ability"));
         message.add(CC.translate("   &7&o(+20% Incoming Damage, +30% Outgoing Damage)"));
         message.add("");
         return message;
@@ -126,9 +126,9 @@ public class JuggernautArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&ofight. Are you strong enough to take it on?"));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&6&lJUGGERNAUT SET BONUS"));
-        lore.add(CC.translate("&8 ● &6+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
-        lore.add(CC.translate("&8 ● &6-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage"));
-        lore.add(CC.translate("&8 ● &6Malfunction Ability"));
+        lore.add(CC.translate("&f • &6+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
+        lore.add(CC.translate("&f • &6-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage"));
+        lore.add(CC.translate("&f • &6Malfunction Ability"));
         lore.add(CC.translate("&7(&oRequires all 4 juggernaut set items.&7)"));
         return lore;
     }
@@ -181,7 +181,7 @@ public class JuggernautArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&ofight. Are you strong enough to take it on?"));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&6&lJUGGERNAUT WEAPON BONUS"));
-        lore.add(CC.translate("&8 ● &6+10% Outgoing Damage"));
+        lore.add(CC.translate("&f • &6+10% Outgoing Damage"));
         lore.add(CC.translate("&7(&oRequires all 4 juggernaut set items.&7)"));
         return lore;
     }

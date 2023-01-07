@@ -1,5 +1,6 @@
 package net.crankedpvp.leaderboards;
 
+import net.crankedpvp.crankedutils.utils.RandomUtils;
 import net.crankedpvp.crankedutils.utils.SortUtils;
 import net.crankedpvp.leaderboards.struct.Leaderboard;
 import net.crankedpvp.leaderboards.struct.PlayerStats;
@@ -8,6 +9,7 @@ import org.bukkit.Bukkit;
 
 import java.text.DecimalFormat;
 import java.util.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class LeaderboardsAPI {
 
@@ -22,6 +24,7 @@ public class LeaderboardsAPI {
         List<String> list = new ArrayList<>();
         Map<UUID, Double> map = SortUtils.sort(getUpdatedLeaderboardRankings(leaderboard));
         int index = 1;
+        list.add("&8&m------------------");
         for(Map.Entry<UUID, Double> playerDoubleEntry : map.entrySet()) {
             String value = playerDoubleEntry.getValue() % 1 == 0 ? format.format(playerDoubleEntry.getValue().intValue()) : decimalFormat.format(playerDoubleEntry.getValue());
             list.add("&7" + index + ". " + leaderboard.getPrimaryColor() + Bukkit.getOfflinePlayer(playerDoubleEntry.getKey()).getName() +
@@ -34,6 +37,10 @@ public class LeaderboardsAPI {
 
     public static List<String> topPlayersInLeaderBoard(String leaderboard) {
         return topPlayersInLeaderBoard(LeaderboardsPlugin.getInstance().getLeaderboardRegister().getLeaderboardFromID(leaderboard));
+    }
+
+    public static Leaderboard selectRandomLeaderboard() {
+        return RandomUtils.getRandomCollectionElement(LeaderboardsPlugin.getInstance().getLeaderboardRegister().getLeaderboards());
     }
 
     private static Map<UUID, Double> getUpdatedLeaderboardRankings(Leaderboard Leaderboard) {

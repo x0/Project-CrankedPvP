@@ -71,10 +71,10 @@ public class AgaresArmorSet extends ArmorSet implements Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&a&lAGARES SET BONUS"));
-        message.add(CC.translate("&8 ● &a+30% Outgoing Bow Damage."));
-        message.add(CC.translate("&8 ● &a-25% Outgoing Bow Damage."));
-        message.add(CC.translate("&8 ● &aPermanent Speed IV."));
-        message.add(CC.translate("&8 ● &aPermanent Jump Boost IV."));
+        message.add(CC.translate("&f • &a+30% Outgoing Bow Damage."));
+        message.add(CC.translate("&f • &a-25% Outgoing Bow Damage."));
+        message.add(CC.translate("&f • &aPermanent Speed IV."));
+        message.add(CC.translate("&f • &aPermanent Jump Boost IV."));
         message.add("");
         return message;
     }
@@ -87,10 +87,10 @@ public class AgaresArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&oshould offer their lives to their god."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&a&lAGARES SET BONUS"));
-        lore.add(CC.translate("&8 ● &a+35% Outgoing Bow Damage."));
-        lore.add(CC.translate("&8 ● &a-25% Incoming Bow Damage."));
-        lore.add(CC.translate("&8 ● &aPermanent Speed IV."));
-        lore.add(CC.translate("&8 ● &aPermanent Jump Boost IV."));
+        lore.add(CC.translate("&f • &a+35% Outgoing Bow Damage."));
+        lore.add(CC.translate("&f • &a-25% Incoming Bow Damage."));
+        lore.add(CC.translate("&f • &aPermanent Speed IV."));
+        lore.add(CC.translate("&f • &aPermanent Jump Boost IV."));
         lore.add(CC.translate("&7(&oRequires all 4 agares set items.&7)"));
         return lore;
     }
@@ -143,7 +143,7 @@ public class AgaresArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&oshould offer their lives to their god."));
         lore.add("");
         lore.add(CC.translate("&a&lAGARES WEAPON BONUS"));
-        lore.add(CC.translate("&8 ● &a+20% Outgoing Bow Damage"));
+        lore.add(CC.translate("&f • &a+20% Outgoing Bow Damage"));
         lore.add(CC.translate("&7(&oRequires all 4 agares set items.&7)"));
         return lore;
     }
