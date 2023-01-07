@@ -7,12 +7,14 @@ import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.inventories.wavespawner.WaveSpawnerSettingsUI;
+import net.crankedpvp.underworld.struct.events.UnderworldWaveSpawnerGetLootEvent;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
 import net.crankedpvp.underworld.struct.wavespawner.BossToSpawn;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerManager;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -125,6 +127,9 @@ public class WaveSpawnerListeners implements Listener {
                     if(randomLootItem == null) continue;
                     PlayerUtils.dropProtectedItem(event.getPlayer(), waveSpawnerLocation, randomLootItem, 10);
                 }
+
+                UnderworldWaveSpawnerGetLootEvent underworldWaveSpawnerGetLootEvent = new UnderworldWaveSpawnerGetLootEvent(underworldPlayer, waveSpawner);
+                Bukkit.getServer().getPluginManager().callEvent(underworldWaveSpawnerGetLootEvent);
             }
             int amountOfEssenceGiven = underworldPlayer.giveRandomAmountOfEssence();
             LeaderboardsAPI.getPlayerStats(player.getUniqueId()).addUnderworldEssenceGained(amountOfEssenceGiven);

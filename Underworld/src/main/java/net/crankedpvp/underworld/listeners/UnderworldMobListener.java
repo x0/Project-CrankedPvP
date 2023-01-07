@@ -61,7 +61,7 @@ public class UnderworldMobListener implements Listener {
 
         if (event.getKiller() == null) return;
 
-        double exp = ThreadLocalRandom.current().nextDouble(underworldBoss.getMinExp(), underworldBoss.getMaxExp());
+        double exp = underworldBoss.getRandomUnderworldEXPAmount();
         List<Player> topPlayerDamage = this.bossManager.getBossInfo(event.getEntity()).getTop3HighestDamage();
 
         for (Player player : topPlayerDamage) {
@@ -78,7 +78,7 @@ public class UnderworldMobListener implements Listener {
             }
 
             underworldPlayer.addMobKill();
-            this.updatePlayerExpAndLevel(underworldPlayer, underworldLevel, exp);
+            underworldPlayer.updatePlayerExpAndLevel(underworldLevel, exp);
 
             SoundUtils.playSuccessSound(player);
         }
@@ -128,31 +128,5 @@ public class UnderworldMobListener implements Listener {
         event.setCancelled(true);
         player.sendMessage(CC.translate("&4&lUnderworld &8➥ &7You are not a high enough tier to fight this mob."));
         player.getWorld().playSound(player.getLocation(), Sound.VILLAGER_NO, 1, 1);
-    }
-
-
-    public void updatePlayerExpAndLevel(UnderworldPlayer underworldPlayer, UnderworldLevel underworldLevel, double exp) {
-        if (underworldPlayer.getLevel() == 100) return;
-        double finalExp = underworldPlayer.getExp() + exp;
-        double requiredExp = underworldLevel.getRequiredExp();
-
-        if (finalExp >= requiredExp) {
-            underworldPlayer.setExp(0);
-            underworldPlayer.incrementLevel();
-
-            UnderworldPlayerLevelUpEvent underworldPlayerLevelUpEvent = new UnderworldPlayerLevelUpEvent(underworldPlayer);
-            Bukkit.getPluginManager().callEvent(underworldPlayerLevelUpEvent);
-
-            if (this.underworldLevelManager.getFromCache(underworldPlayer.getLevel()).hasReward()) {
-                underworldPlayer.addRewardToClaim(underworldPlayer.getLevel());
-            }
-
-            if (finalExp - requiredExp > 0) {
-                this.updatePlayerExpAndLevel(underworldPlayer, this.underworldLevelManager.getFromCache(underworldPlayer.getNextLevel()), finalExp - requiredExp);
-            }
-            return;
-        }
-
-        underworldPlayer.setExp(finalExp);
     }
 }

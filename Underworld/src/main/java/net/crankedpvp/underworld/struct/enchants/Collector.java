@@ -20,7 +20,7 @@ public class Collector extends WeaponDeathEventEnchant {
     private double procChance = 0.01;
 
     public Collector() {
-        super("Collector", EnchantTier.UNDERWORLD, 10, GearType.WEAPON, "Get WaveSpawner loot from killing underworld mobs");
+        super("Collector", EnchantTier.UNDERWORLD, 10, GearType.SWORD, "Get underworld chest loot from killing underworld mobs");
     }
 
     @Override
