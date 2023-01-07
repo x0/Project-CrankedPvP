@@ -10,6 +10,7 @@ import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.storageutils.gson.annotations.JsonAdapter;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.struct.config.ConfigManager;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
 import net.crankedpvp.underworld.struct.items.HealingGemBuilder;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
@@ -237,6 +238,7 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
 
     public void updatePlayerExpAndLevel(UnderworldLevel underworldLevel, double exp) {
         if (this.getLevel() == 100) return;
+        if (this.getLevel() == UnderworldPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("underworld.max-level")) return;
         double finalExp = this.getExp() + exp;
         double requiredExp = underworldLevel.getRequiredExp();
 

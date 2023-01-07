@@ -2,6 +2,7 @@ package net.crankedpvp.crankedutils.utils;
 
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Collection;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
@@ -28,6 +29,10 @@ public class RandomUtils {
     }
 
     public static <E> E getRandomSetElement(Set<E> set) {
+        return set.stream().skip(new Random().nextInt(set.size())).findFirst().orElse(null);
+    }
+
+    public static <E> E getRandomCollectionElement(Collection<E> set) {
         return set.stream().skip(new Random().nextInt(set.size())).findFirst().orElse(null);
     }
 }

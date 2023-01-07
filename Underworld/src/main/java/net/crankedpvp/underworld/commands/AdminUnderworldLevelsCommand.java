@@ -1,5 +1,6 @@
 package net.crankedpvp.underworld.commands;
 
+import lombok.SneakyThrows;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -7,6 +8,7 @@ import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.inventories.players.UnderworldLevelsUI;
+import net.crankedpvp.underworld.struct.config.ConfigManager;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
 import net.crankedpvp.underworld.struct.items.UnderworldLevelSkip;
 import net.crankedpvp.underworld.struct.items.WaveSpawnerItem;
@@ -23,10 +25,12 @@ public class AdminUnderworldLevelsCommand extends CommandBase {
 
     private final UnderworldLevelManager underworldLevelManager;
     private final UnderworldPlayerManager underworldPlayerManager;
+    private final ConfigManager configManager;
 
     public AdminUnderworldLevelsCommand(UnderworldPlugin plugin) {
         this.underworldLevelManager = plugin.getUnderworldLevelManager();
         this.underworldPlayerManager = plugin.getUnderworldPlayerManager();
+        this.configManager = plugin.getConfigManager();
     }
 
     @Default
@@ -100,5 +104,14 @@ public class AdminUnderworldLevelsCommand extends CommandBase {
         Bukkit.getPluginManager().callEvent(underworldPlayerLevelUpEvent);
     }
 
+    @SneakyThrows
+    @SubCommand("setmaxlevel")
+    @Permission("cranked.admin")
+    @WrongUsage("&c/uwlevel setmaxlevel <level>")
+    public void onSetMaxLevelCommand(final Player player, final Integer level) {
+        this.configManager.getConfig(ConfigManager.ConfigFile.SETTINGS).set("underworld.max-level", level);
+        this.configManager.getConfig(ConfigManager.ConfigFile.SETTINGS).save(ConfigManager.ConfigFile.SETTINGS.getFileName());
+        player.sendMessage(CC.translate("&c&l(!) &cSet new max level to " + level));
+    }
 }
 

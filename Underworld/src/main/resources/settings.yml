@@ -1,4 +1,5 @@
 underworld:
+  max-level: 16
   blacklisted-commands:
     - f claim
   whitelisted-commands:
