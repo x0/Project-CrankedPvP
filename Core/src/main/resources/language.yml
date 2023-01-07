@@ -33,6 +33,8 @@ FULL_INVENTORY: "&cClear some inventory space and try again"
 CANNOT_HAVE_EMPTY_HAND: "&cYou need an item in your had to do this."
 ALREADY_HAS_GIFT: "&cYou already have a gift from this player!"
 GIFT_URSELF: "&cYou cannot gift your self a present."
+RECEIVED_GIFT: "&aYou have received a gift from &f{sender}&a, type &f/gifts&a to reveal your gift!"
+SENT_GIFT: "&aYou have sent a gift to &f{receiver}&a!"
 
 GODSET_SUCCESS: "&eYou have successfully enchanted this item"
 

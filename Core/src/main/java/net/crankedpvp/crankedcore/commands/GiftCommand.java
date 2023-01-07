@@ -9,6 +9,7 @@ import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.data.CrankedUser;
 import net.crankedpvp.crankedcore.data.CrankedUserManager;
 import net.crankedpvp.crankedcore.language.Language;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.entity.Player;
 
@@ -35,13 +36,19 @@ public class GiftCommand extends CommandBase {
         }
 
         CrankedUser crankedUser = this.crankedUserManager.getCrankedUser(receiver.getUniqueId());
+        if (crankedUser == null) {
+            sender.sendMessage(CC.Red + "Please enter a valid online player!");
+            return;
+        }
 
-        if (crankedUser.alreadyHasGiftFromPlayer(sender)) {
+        if (crankedUser.alreadyHasOver5GiftsFromPlayer(sender)) {
             Language.ALREADY_HAS_GIFT.send(sender);
             return;
         }
 
         crankedUser.addGift(sender, sender.getItemInHand(), message);
+        crankedUser.getPlayer().sendMessage(CC.translate(Language.RECEIVED_GIFT.getMessage().replace("{sender}", sender.getName())));
+        sender.sendMessage(CC.translate(Language.SENT_GIFT.getMessage().replace("{receiver}", crankedUser.getPlayer().getName())));
         sender.setItemInHand(null);
     }
 }

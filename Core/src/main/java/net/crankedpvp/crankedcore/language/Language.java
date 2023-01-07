@@ -39,6 +39,8 @@ public enum Language {
     CANNOT_HAVE_EMPTY_HAND,
     ALREADY_HAS_GIFT,
     GIFT_URSELF,
+    RECEIVED_GIFT,
+    SENT_GIFT,
 
     BLESS,
     MOTD,
