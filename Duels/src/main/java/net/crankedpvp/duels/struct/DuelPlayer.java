@@ -2,6 +2,8 @@ package net.crankedpvp.duels.struct;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.UUID;
@@ -40,5 +42,9 @@ public class DuelPlayer {
 
     public double getAverageDamage() {
         return damageSent / hitsSent;
+    }
+
+    public Player getPlayer() {
+        return Bukkit.getPlayer(this.playerUUID);
     }
 }
