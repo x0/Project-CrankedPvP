@@ -79,7 +79,7 @@ public class UnderworldMobListener implements Listener {
             underworldPlayer.updatePlayerExpAndLevel(underworldLevel, exp);
 
             if (underworldPlayer.getLevel() == UnderworldPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("underworld.max-level")) {
-                ActionBarUtils actionBarUtils = new ActionBarUtils(CC.translate("&cYou have reach the maximum currently available level"));
+                ActionBarUtils actionBarUtils = new ActionBarUtils(CC.translate("&cYou have reached the maximum currently available level"));
                 actionBarUtils.sendToPlayer(player);
             }
 

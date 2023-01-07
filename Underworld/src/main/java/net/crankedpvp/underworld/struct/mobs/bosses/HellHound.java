@@ -18,6 +18,7 @@ import java.util.Collections;
 import java.util.List;
 
 public class HellHound extends UnderworldBoss {
+
     @Override
     public String getName() {
         return "Hell Hound";

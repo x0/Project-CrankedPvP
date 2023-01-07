@@ -16,6 +16,8 @@ import org.bukkit.event.EventHandler;
 import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 
+import java.util.concurrent.ThreadLocalRandom;
+
 public class Scavenger extends Enchantment implements Reloadable {
 
     private ParticleBuilder particle;
@@ -40,7 +42,8 @@ public class Scavenger extends Enchantment implements Reloadable {
         int level = CrankedEnchantsAPI.getEnchantmentLevel(player, "scavenger");
 
         Location location = event.getWaveSpawner().getLocation().clone().add(0.5, 1, 0.5);
-        for (int i = 0; i < level; i++) {
+
+        for (int i = 0; i < ThreadLocalRandom.current().nextInt(1, level + 1); i++) {
             location.getWorld().dropItem(location, LootTableAPI.getRandomLootItem(lootTableType));
             this.particle.setLocation(location).display(player);
         }
