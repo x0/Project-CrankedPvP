@@ -19,6 +19,7 @@ import net.crankedpvp.underworld.commands.UnderworldCommand;
 import net.crankedpvp.underworld.listeners.*;
 import net.crankedpvp.underworld.struct.config.ConfigManager;
 import net.crankedpvp.underworld.struct.enchants.Collector;
+import net.crankedpvp.underworld.struct.enchants.Hunter;
 import net.crankedpvp.underworld.struct.enchants.LevelUp;
 import net.crankedpvp.underworld.struct.enchants.Scavenger;
 import net.crankedpvp.underworld.struct.gear.UnderworldGearManager;
@@ -100,7 +101,7 @@ public class UnderworldPlugin extends JavaPlugin {
         Bukkit.getScheduler().runTaskTimer(this, new WaveSpawnerHologramUpdateTask(this), 20L, 20L);
         Bukkit.getScheduler().runTaskTimerAsynchronously(this, new UnderworldPlayersSaveTask(this), 6000L, 6000L);
 
-        EnchantRegister.getInstance().registerAll(new Collector(), new Scavenger(), new LevelUp());
+        EnchantRegister.getInstance().registerAll(new Collector(), new Scavenger(), new LevelUp(), new Hunter());
     }
 
     @Override

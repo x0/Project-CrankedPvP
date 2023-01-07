@@ -1,9 +1,6 @@
 package net.crankedpvp.underworld.commands;
 
-import me.mattstudios.mf.annotations.Command;
-import me.mattstudios.mf.annotations.Default;
-import me.mattstudios.mf.annotations.Permission;
-import me.mattstudios.mf.annotations.SubCommand;
+import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
@@ -13,6 +10,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 @Command("cue")
+@Alias({"essence", "cessence", "aessence"})
 public class AdminUnderworldEssenceCommand extends CommandBase {
 
     private final UnderworldLevelManager underworldLevelManager;
@@ -31,6 +29,7 @@ public class AdminUnderworldEssenceCommand extends CommandBase {
 
     @SubCommand("add")
     @Permission("cranked.admin")
+    @WrongUsage("&c/essence add <amount> <player>")
     public void onAddEssence(final CommandSender sender, final Integer amount, final Player player) {
         UnderworldPlayer underworldPlayer = underworldPlayerManager.getOrCreate(player);
         underworldPlayer.addEssence(amount);
@@ -38,6 +37,7 @@ public class AdminUnderworldEssenceCommand extends CommandBase {
 
     @SubCommand("remove")
     @Permission("cranked.admin")
+    @WrongUsage("&c/essence remove <amount> <player>")
     public void onRemoveEssence(final CommandSender sender, final Integer amount, final Player player) {
         UnderworldPlayer underworldPlayer = underworldPlayerManager.getOrCreate(player);
         underworldPlayer.removeEssence(amount);
@@ -45,6 +45,7 @@ public class AdminUnderworldEssenceCommand extends CommandBase {
 
     @SubCommand("reset")
     @Permission("cranked.admin")
+    @WrongUsage("&c/essence remove <player>")
     public void onResetEssence(final CommandSender sender, final Player player) {
         UnderworldPlayer underworldPlayer = underworldPlayerManager.getOrCreate(player);
         underworldPlayer.setEssence(0);

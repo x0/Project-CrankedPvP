@@ -18,6 +18,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 @Command("cul")
+@Alias({"uwl", "uwlevels", "uwlevel"})
 public class AdminUnderworldLevelsCommand extends CommandBase {
 
     private final UnderworldLevelManager underworldLevelManager;
@@ -36,12 +37,14 @@ public class AdminUnderworldLevelsCommand extends CommandBase {
 
     @SubCommand("resetban")
     @Permission("cranked.admin")
+    @WrongUsage("&c/uwlevel resetban <player>")
     public void resetBanCommand(final CommandSender sender, final Player player) {
         this.underworldPlayerManager.getOrCreate(player).resetBanTime();
     }
 
     @SubCommand("additem")
     @Permission("cranked.admin")
+    @WrongUsage("&c/uwlevel additem <level>")
     public void onLevelItemCreateCommand(final Player player, final Integer level) {
         if (ItemUtils.isAirOrNull(player.getItemInHand())) {
             player.sendMessage(CC.Red + "You need an item in your hand to execute this command");
@@ -53,6 +56,7 @@ public class AdminUnderworldLevelsCommand extends CommandBase {
 
     @SubCommand("levelskip")
     @Permission("cranked.admin")
+    @WrongUsage("&c/uwlevel additem <amount> [player]")
     public void onLevelSkipItemCommand(final CommandSender sender, final Integer amount, @Optional Player player) {
         if (player != null) {
             PlayerUtils.giveOrDropProtectedItem(player, UnderworldLevelSkip.getItem(amount), 10);
@@ -66,6 +70,7 @@ public class AdminUnderworldLevelsCommand extends CommandBase {
 
     @SubCommand("addcommand")
     @Permission("cranked.admin")
+    @WrongUsage("&c/uwlevel addcommand <level> <command with \"-\"> <name>")
     public void onLevelCommandCreateCommand(Player player, Integer level, String command, String[] name) {
         command = command.replace("-", " ");
         this.underworldLevelManager.getFromCache(level).getReward().addCommandOnClaim(command, String.join(" ", name));
@@ -80,6 +85,7 @@ public class AdminUnderworldLevelsCommand extends CommandBase {
 
     @SubCommand("setlevel")
     @Permission("cranked.admin")
+    @WrongUsage("&c/uwlevel setlevel <player> <level>")
     public void onSetLevelCommand(Player sender, Player player, Integer level) {
         UnderworldPlayer underworldPlayer = this.underworldPlayerManager.getFromCache(player.getUniqueId());
 

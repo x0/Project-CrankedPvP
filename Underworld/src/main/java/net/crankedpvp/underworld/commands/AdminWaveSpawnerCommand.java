@@ -16,7 +16,7 @@ import org.bukkit.entity.Player;
 import java.util.Set;
 
 @Command("cus")
-@Alias("cws")
+@Alias({"cws", "uwspawners", "uws"})
 public class AdminWaveSpawnerCommand extends CommandBase {
 
     private final WaveSpawnerManager waveSpawnerManager;
