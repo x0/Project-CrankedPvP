@@ -17,6 +17,8 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.*;
 
+import java.util.List;
+
 public class ArcadeLogicListener implements Listener {
     private ArcadeManager arcadeManager;
     private ArcadePlugin plugin;
@@ -117,5 +119,21 @@ public class ArcadeLogicListener implements Listener {
         event.setCancelled(true);
     }
 
+
+    @EventHandler (priority = EventPriority.LOWEST)
+    public void onCommand(PlayerCommandPreprocessEvent event) {
+        if (!event.getPlayer().getWorld().getName().equals(ArcadeAPI.WORLD_NAME)) return;
+        Player player = event.getPlayer();
+        if (player.hasPermission("cranked.admin")) {
+            return;
+        }
+        String command = event.getMessage().replace("/", "");
+        List<String> whitelistedCommands = Language.WHITELISTED_COMMANDS.getValuesAsList();
+
+        if (whitelistedCommands.stream().anyMatch(command::startsWith)) return;
+
+        event.setCancelled(true);
+        Language.BLACKLISTED_COMMAND.send(player);
+    }
 
 }

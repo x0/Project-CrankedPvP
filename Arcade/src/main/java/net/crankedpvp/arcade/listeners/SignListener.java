@@ -19,9 +19,12 @@ public class SignListener implements Listener {
 
     @EventHandler
     public void onSign(SignChangeEvent e) {
-        if (!e.getPlayer().isOp()) return;
         int currentLine = 0;
         for (String line : e.getLines()) {
+            if (line.equalsIgnoreCase("[Elevator]") && !e.getPlayer().isOp()) {
+                e.setCancelled(true);
+                return;
+            }
             if (line.equalsIgnoreCase("[Elevator]")) {
                 if (currentLine < 3) {
                     if (e.getLine(currentLine + 1).equalsIgnoreCase("Up")) {
