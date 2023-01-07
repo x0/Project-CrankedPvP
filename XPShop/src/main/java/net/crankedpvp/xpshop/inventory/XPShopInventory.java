@@ -3,17 +3,14 @@ package net.crankedpvp.xpshop.inventory;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
-import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.LuckpermUtils;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.XPUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.xpshop.XPShopPlugin;
 import net.crankedpvp.xpshop.language.Language;
 import net.crankedpvp.xpshop.struct.XPShopManager;
 import net.crankedpvp.xpshop.utils.ConfigManager;
-import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -25,27 +22,28 @@ import java.util.Map;
 public class XPShopInventory {
 
     private final Player player;
-    private final PaginatedGui shardsGUI;
+    private final PaginatedGui xpShopGui;
 
-    private final XPShopManager shardsManager = XPShopPlugin.getInstance().getXpShopManager();
+    private final XPShopManager xpShopManager = XPShopPlugin.getInstance().getXpShopManager();
     private final ConfigManager configManager = XPShopPlugin.getInstance().getConfigManager();
 
 
     public XPShopInventory(Player player) {
         this.player = player;
-        this.shardsGUI = new PaginatedGui(6, 54, "XP Shop Menu");
-        this.shardsGUI.setDefaultClickAction(event -> event.setCancelled(true));
-        this.shardsGUI.getFiller().fillBorder(new GuiItem(createFillerItem()));
-        this.shardsGUI.setItem(6, 5, new GuiItem(createUserInfoItem()));
+        this.xpShopGui = new PaginatedGui(6, 54, "XP Shop Menu");
+        this.xpShopGui.setDefaultClickAction(event -> event.setCancelled(true));
+        this.xpShopGui.getFiller().fillBorder(new GuiItem(createFillerItem()));
+        this.xpShopGui.setItem(6, 5, new GuiItem(createUserInfoItem()));
 
-        this.shardsGUI.updateItem(6, 5, new GuiItem(createUserInfoItem()));
+        this.xpShopGui.updateItem(6, 5, new GuiItem(createUserInfoItem()));
 
-        for (Map.Entry<ItemStack, Integer> entry : shardsManager.getShopItems().entrySet()) {
+
+        for (Map.Entry<ItemStack, Integer> entry : xpShopManager.getShopItems().entrySet()) {
             float price = entry.getValue();
             ItemStack item = entry.getKey();
-            this.shardsGUI.addItem(new GuiItem(createXpShopItem(item.clone(), price), event -> {
+            this.xpShopGui.addItem(new GuiItem(createXpShopItem(item.clone(), price), event -> {
                 XPShopPlugin.getInstance().getXpShopManager().purchaseItem(player, item, price);
-                this.shardsGUI.updateItem(6, 5, new GuiItem(createUserInfoItem()));
+                this.xpShopGui.updateItem(6, 5, new GuiItem(createUserInfoItem()));
             }));
         }
     }
