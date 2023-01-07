@@ -53,12 +53,10 @@ public abstract class WeaponDeathEventEnchant extends Enchantment {
 
             level = enchantmentCache.getEnchantLevel(this);
         } else {
-            EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
+            if (!CrankedEnchantsAPI.itemHasEnchantment(itemStack, this)) return;
+            level = CrankedEnchantsAPI.getEnchantmentLevelFromItem(itemStack, this);
 
-            if (!enchantedItemBuilder.hasEnchantment(this)) return;
-            level = enchantedItemBuilder.getEnchantmentLevel(this);
-
-            CrankedEnchantsAPI.cacheWeaponEnchants(killer, enchantedItemBuilder);
+            CrankedEnchantsAPI.cacheWeaponEnchants(killer, itemStack);
         }
         EnchantProcEvent procEvent = new EnchantProcOnEntityDeathEvent(killer, victim, this, level);
         Bukkit.getPluginManager().callEvent(procEvent);

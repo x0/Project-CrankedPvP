@@ -57,7 +57,7 @@ public class BossListeners implements Listener {
         this.bossManager.addBossToCache(event.getEntity(), event.getBoss());
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onBossDeath(BossDeathEvent event) {
         BossInfo bossInfo = this.bossManager.getBossInfo(event.getEntity());
         bossInfo.getBoss().handleBossDeath(event, bossInfo);
