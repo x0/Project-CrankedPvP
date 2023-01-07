@@ -51,7 +51,7 @@ public class LeaderboardsPlugin extends JavaPlugin {
         this.registerListeners();
         this.hologram= HologramsAPI.createHologram(this, this.getLeaderboardRegister().getHologramLocation());
         for (int i = 0; i < 11; i++) {
-            hologram.appendTextLine("{EMPTY}");
+            hologram.appendTextLine("");
         }
         new HologramUpdateTask().runTaskTimer(this, 0L, 10*20);
         new UpdateLeaderboardInventoryTask().runTaskTimer(this, 0L, 300 * 20L);

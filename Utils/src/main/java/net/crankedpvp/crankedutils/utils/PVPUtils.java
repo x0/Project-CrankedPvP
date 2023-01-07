@@ -15,12 +15,12 @@ public final class PVPUtils {
     }
 
     public static boolean canPVP(Player firstPlayer, LivingEntity secondEntity) {
-        if (!WorldGuardUtils.canPvPInRegion(firstPlayer.getLocation())) return false;
-        if (!WorldGuardUtils.canPvPInRegion(secondEntity.getLocation())) return false;
         if (!(secondEntity instanceof Player)) return true;
         Player secondPlayer = (Player) secondEntity;
-        return FactionUtils.cantPvPFaction(firstPlayer, secondPlayer) ||
-                (firstPlayer.getWorld().getName().equals("tournament_world") && secondPlayer.getWorld().getName().equals("tournament_world"));
+        if (!WorldGuardUtils.canPvPInRegion(firstPlayer.getLocation())) return false;
+        if (!WorldGuardUtils.canPvPInRegion(secondEntity.getLocation())) return false;
+        if (firstPlayer.getWorld().getName().equals("tournament_world") && secondPlayer.getWorld().getName().equals("tournament_world") ) return true;
+        return FactionUtils.canPvP(firstPlayer, secondPlayer);
     }
 
     public static boolean canPvPInRegion(Player player) {
