@@ -62,9 +62,9 @@ public class SacredArmorSet extends ArmorSet implements Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&b&lSACRED SET BONUS"));
-        message.add(CC.translate("&8 ● &b+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        message.add(CC.translate("&8 ● &b-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        message.add(CC.translate("&8 ● &b+5% Outgoing Axe Damage."));
+        message.add(CC.translate("&f • &b+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&f • &b-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        message.add(CC.translate("&f • &b+5% Outgoing Axe Damage."));
         message.add("");
         return message;
     }
@@ -76,9 +76,9 @@ public class SacredArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&ocan find yourself again and again."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&b&lSACRED SET BONUS"));
-        lore.add(CC.translate("&8 ● &b+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        lore.add(CC.translate("&8 ● &b-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        lore.add(CC.translate("&8 ● &b+5% Outgoing Axe Damage."));
+        lore.add(CC.translate("&f • &b+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&f • &b-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        lore.add(CC.translate("&f • &b+5% Outgoing Axe Damage."));
         lore.add(CC.translate("&7(&oRequires all 4 sacred set items.&7)"));
         return lore;
     }
@@ -145,7 +145,7 @@ public class SacredArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&ocan find yourself again and again."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&b&lSACRED WEAPON BONUS"));
-        lore.add(CC.translate("&8 ● &b+10% Outgoing Damage"));
+        lore.add(CC.translate("&f • &b+10% Outgoing Damage"));
         lore.add(CC.translate("&7(&oRequires all 4 sacred set items.&7)"));
         return lore;
     }

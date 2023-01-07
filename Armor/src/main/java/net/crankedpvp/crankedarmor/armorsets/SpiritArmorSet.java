@@ -72,9 +72,9 @@ public class SpiritArmorSet extends ArmorSet implements Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&e&lSPIRIT SET BONUS"));
-        message.add(CC.translate("&8 ● &e+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        message.add(CC.translate("&8 ● &e-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        message.add(CC.translate("&8 ● &e-50% Incoming Armor Durability."));
+        message.add(CC.translate("&f • &e+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&f • &e-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        message.add(CC.translate("&f • &e-50% Incoming Armor Durability."));
         message.add("");
         return message;
     }
@@ -86,9 +86,9 @@ public class SpiritArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&olike a body without spirit."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&e&lSPIRIT SET BONUS"));
-        lore.add(CC.translate("&8 ● &e+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        lore.add(CC.translate("&8 ● &e-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        lore.add(CC.translate("&8 ● &e-50% Incoming Armor Durability."));
+        lore.add(CC.translate("&f • &e+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&f • &e-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        lore.add(CC.translate("&f • &e-50% Incoming Armor Durability."));
         lore.add(CC.translate("&7(&oRequires all 4 spirit set items.&7)"));
         return lore;
     }
@@ -150,7 +150,7 @@ public class SpiritArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&olike a body without spirit."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&e&lSPIRIT WEAPON BONUS"));
-        lore.add(CC.translate("&8 ● &e+10% Outgoing Damage"));
+        lore.add(CC.translate("&f • &e+10% Outgoing Damage"));
         lore.add(CC.translate("&7(&oRequires all 4 spirit set items.&7)"));
         return lore;
     }

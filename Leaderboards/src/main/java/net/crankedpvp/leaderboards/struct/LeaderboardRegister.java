@@ -1,8 +1,11 @@
 package net.crankedpvp.leaderboards.struct;
 
+import com.gmail.filoghost.holographicdisplays.api.placeholder.PlaceholderReplacer;
 import lombok.Getter;
+import lombok.Setter;
 import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.Material;
 
 import java.util.*;
@@ -12,11 +15,15 @@ public class LeaderboardRegister {
     @Getter
     private static LeaderboardRegister instance;
     private final Map<String, Leaderboard> leaderboards;
+    @Setter
+    @Getter
+    private Location hologramLocation;
 
 
     public LeaderboardRegister() {
         instance = this;
         this.leaderboards = new HashMap<>();
+        this.hologramLocation = new Location(Bukkit.getWorld("world"), -18.5, 188, -6.5);
     }
 
     public void initialize() {
@@ -94,4 +101,5 @@ public class LeaderboardRegister {
     public Collection<Leaderboard> getLeaderboards() {
         return Collections.unmodifiableCollection(this.leaderboards.values());
     }
+
 }

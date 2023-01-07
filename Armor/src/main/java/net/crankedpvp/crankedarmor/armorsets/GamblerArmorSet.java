@@ -110,9 +110,9 @@ public class GamblerArmorSet extends ArmorSet implements Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&d&lGAMBLERS SET BONUS"));
-        message.add(CC.translate("&8 ● &d+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
-        message.add(CC.translate("&8 ● &d+" + (int) this.damagePercentIncreaseFromPlayers + "% Incoming Damage"));
-        message.add(CC.translate("&8 ● &dGamblers Ability"));
+        message.add(CC.translate("&f • &d+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
+        message.add(CC.translate("&f • &d+" + (int) this.damagePercentIncreaseFromPlayers + "% Incoming Damage"));
+        message.add(CC.translate("&f • &dGamblers Ability"));
         message.add(CC.translate("   &7&o(+10% Outgoing Damage, +10% Incoming Damage)"));
         //message.add(CC.translate("   &7&o+10% Incoming Damage"));
         message.add("");
@@ -127,9 +127,9 @@ public class GamblerArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&odamage at the expense of receiving the same?"));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&d&lGAMBLERS SET BONUS"));
-        lore.add(CC.translate("&8 ● &d+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
-        lore.add(CC.translate("&8 ● &d+" + (int) this.damagePercentIncreaseFromPlayers + "% Incoming Damage"));
-        lore.add(CC.translate("&8 ● &dGamblers Ability"));
+        lore.add(CC.translate("&f • &d+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
+        lore.add(CC.translate("&f • &d+" + (int) this.damagePercentIncreaseFromPlayers + "% Incoming Damage"));
+        lore.add(CC.translate("&f • &dGamblers Ability"));
         //lore.add(CC.translate("    &7&o+10% Outgoing Damage"));
         //lore.add(CC.translate("    &7&o+10% Incoming Damage"));
         lore.add(CC.translate("&7(&oRequires all 4 gambler set items.&7)"));
@@ -184,7 +184,7 @@ public class GamblerArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&odamage at the expense of receiving the same?"));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&d&lGAMBLER WEAPON BONUS"));
-        lore.add(CC.translate("&8 ● &d+20% Outgoing Damage"));
+        lore.add(CC.translate("&f • &d+20% Outgoing Damage"));
         lore.add(CC.translate("&7(&oRequires all 4 gambler set items.&7)"));
         return lore;
     }

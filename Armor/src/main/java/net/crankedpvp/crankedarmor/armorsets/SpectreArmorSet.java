@@ -92,9 +92,9 @@ public class SpectreArmorSet extends ArmorSet implements Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&d&lSPECTRE SET BONUS"));
-        message.add(CC.translate("&8 ● &d+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        message.add(CC.translate("&8 ● &d-" + this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        message.add(CC.translate("&8 ● &dSpectre Vanishing Ability."));
+        message.add(CC.translate("&f • &d+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&f • &d-" + this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        message.add(CC.translate("&f • &dSpectre Vanishing Ability."));
         message.add("");
         return message;
     }
@@ -106,9 +106,9 @@ public class SpectreArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&omeans a license Not to kill."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&d&lSPECTRE SET BONUS"));
-        lore.add(CC.translate("&8 ● &d+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        lore.add(CC.translate("&8 ● &d-" + this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        lore.add(CC.translate("&8 ● &dSpectre Vanishing Ability."));
+        lore.add(CC.translate("&f • &d+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&f • &d-" + this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        lore.add(CC.translate("&f • &dSpectre Vanishing Ability."));
         lore.add(CC.translate("&7(&oRequires all 4 spectre set items.&7)"));
         return lore;
     }
@@ -185,7 +185,7 @@ public class SpectreArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&omeans a license Not to kill."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&d&lSPECTRE WEAPON BONUS"));
-        lore.add(CC.translate("&8 ● &d+10% Outgoing Damage"));
+        lore.add(CC.translate("&f • &d+10% Outgoing Damage"));
         lore.add(CC.translate("&7(&oRequires all 4 spectre set items.&7)"));
         return lore;
     }

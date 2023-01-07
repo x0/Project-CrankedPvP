@@ -57,11 +57,11 @@ public class GoblinArmorSet extends ArmorSet implements Weapon {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&6&lGOBLIN SET BONUS"));
-        message.add(CC.translate("&8 ● &62x EXP from Mobs."));
-        message.add(CC.translate("&8 ● &6Permanent Haste III."));
-        message.add(CC.translate("&8 ● &6Permanent Speed IV."));
-        message.add(CC.translate("&8 ● &6Chance to kill multiple mobs at once."));
-        message.add(CC.translate("&8 ● &6Increased % to obtain keys while grinding."));
+        message.add(CC.translate("&f • &62x EXP from Mobs."));
+        message.add(CC.translate("&f • &6Permanent Haste III."));
+        message.add(CC.translate("&f • &6Permanent Speed IV."));
+        message.add(CC.translate("&f • &6Chance to kill multiple mobs at once."));
+        message.add(CC.translate("&f • &6Increased % to obtain keys while grinding."));
         message.add("");
         return message;
     }
@@ -74,11 +74,11 @@ public class GoblinArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&oYou’ll both pay a heavy price for it anyway."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&6&lGOBLIN SET BONUS"));
-        lore.add(CC.translate("&8 ● &62x EXP from Mobs."));
-        lore.add(CC.translate("&8 ● &6Permanent Haste III."));
-        lore.add(CC.translate("&8 ● &6Permanent Speed IV."));
-        lore.add(CC.translate("&8 ● &6Chance to kill multiple mobs at once."));
-        lore.add(CC.translate("&8 ● &6Increased % to obtain keys while grinding."));
+        lore.add(CC.translate("&f • &62x EXP from Mobs."));
+        lore.add(CC.translate("&f • &6Permanent Haste III."));
+        lore.add(CC.translate("&f • &6Permanent Speed IV."));
+        lore.add(CC.translate("&f • &6Chance to kill multiple mobs at once."));
+        lore.add(CC.translate("&f • &6Increased % to obtain keys while grinding."));
         lore.add(CC.translate("&7(&oRequires all 4 goblin set items.&7)"));
         return lore;
     }
@@ -143,9 +143,9 @@ public class GoblinArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7&oYou’ll both pay a heavy price for it anyway."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&6&lGOBLIN WEAPON BONUS"));
-        lore.add(CC.translate("&8 ● &6+10% Key Grind Chance"));
-        lore.add(CC.translate("&8 ● &6+35% EXP Gain"));
-        lore.add(CC.translate("&8 ● &6+15% Chance to kill multiple mobs at once"));
+        lore.add(CC.translate("&f • &6+10% Key Grind Chance"));
+        lore.add(CC.translate("&f • &6+35% EXP Gain"));
+        lore.add(CC.translate("&f • &6+15% Chance to kill multiple mobs at once"));
         lore.add(CC.translate("&7(&oRequires all 4 goblin set items.&7)"));
         return lore;
     }
