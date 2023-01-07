@@ -39,7 +39,7 @@ public class UnderworldItemListener implements Listener {
         }
 
         if (underworldPlayer.getLevel() == UnderworldPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("underworld.max-level")) {
-            event.getPlayer().sendMessage(CC.translate("&4&lUnderworld &8" + Arrow.arrow() + " &7&cYou have reach the maximum currently available level"));
+            event.getPlayer().sendMessage(CC.translate("&4&lUnderworld &8" + Arrow.arrow() + " &7&cYou have reached the maximum currently available level"));
             return;
         }
 

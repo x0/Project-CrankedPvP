@@ -152,7 +152,7 @@ public class WaveSpawner implements NewKeyToSave<Location> {
     }
 
     public String getHologramTitleString() {
-        String title = isBossSpawner() ? "Boss" : "Wave";
+        String title = isBossSpawner() ? "&nBoss&c&l" : "Wave";
         return CC.translate("&4&l▷ &c&l" + title + " &fSpawner &8(&fTier " + this.waveSpawnerTier.getColor() + this.waveSpawnerTier.getRomanNumber() + "&8) &4&l◁");
     }
 
@@ -182,10 +182,10 @@ public class WaveSpawner implements NewKeyToSave<Location> {
         for (BossToSpawn bossesToSpawn : this.getBossesToSpawn()) {
             int random;
 
-            if (bossesToSpawn.getMin() < bossesToSpawn.getMax()) {
-             random = ThreadLocalRandom.current().nextInt(bossesToSpawn.getMin(), bossesToSpawn.getMax());
+            if (bossesToSpawn.getMin() <= bossesToSpawn.getMax()) {
+                random = ThreadLocalRandom.current().nextInt(bossesToSpawn.getMin(), bossesToSpawn.getMax() + 1);
             } else {
-             random = ThreadLocalRandom.current().nextInt(bossesToSpawn.getMax());
+                random = ThreadLocalRandom.current().nextInt(1, bossesToSpawn.getMax() + 1);
             }
 
             for (int i = 0; i < random; i++) {
