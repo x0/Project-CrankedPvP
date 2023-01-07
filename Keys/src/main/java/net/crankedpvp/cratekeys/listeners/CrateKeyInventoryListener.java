@@ -5,6 +5,7 @@ import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
 import net.crankedpvp.cratekeys.data.CrateData;
 import net.crankedpvp.cratekeys.items.CrateKeyItem;
+import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
@@ -51,8 +52,10 @@ public class CrateKeyInventoryListener implements Listener {
                     CrankedCrateKeysAPI.giveCrateKeyLoot(player, LootTableType.valueOf(data.getCrateType().name()));
                     amountOfKeys--;
                 }
+                LeaderboardsAPI.getPlayerStats(player.getUniqueId()).addCrateKeysOpened(amountOfKeys);
                 player.setItemInHand(null);
             } else {
+                LeaderboardsAPI.getPlayerStats(player.getUniqueId()).addCrateKeysOpened(1);
                 CrankedCrateKeysAPI.giveCrateKeyLoot(player, LootTableType.valueOf(data.getCrateType().name()));
                 if (player.getItemInHand().getAmount() > 1) {
                     player.getItemInHand().setAmount(player.getItemInHand().getAmount() - 1);

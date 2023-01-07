@@ -2,9 +2,9 @@ package net.crankedpvp.underworld.listeners;
 
 import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
-import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
 import net.crankedpvp.underworld.utils.UnderworldUtils;
@@ -31,7 +31,7 @@ public class UnderworldItemListener implements Listener {
         UnderworldPlayer underworldPlayer = this.underworldPlayerManager.getFromCache(event.getPlayer().getUniqueId());
         int level = underworldPlayer.getLevel() + 1;
 
-        if (level == 101) {
+        if (level >= 100) {
             event.getPlayer().sendMessage(CC.translate("&4&lUnderworld &8" + Arrow.arrow() + " &7You have already reached the max level"));
             return;
         }
@@ -47,7 +47,7 @@ public class UnderworldItemListener implements Listener {
         Bukkit.getPluginManager().callEvent(underworldPlayerLevelUpEvent);
 
         event.getPlayer().sendMessage(CC.translate("&4&lUnderworld &8" + Arrow.arrow() + " &7Congratulations! You are now level " + level + "."));
-
+        LeaderboardsAPI.getPlayerStats(underworldPlayer.getKey()).incrementUnderworldSkipsUsed();
         if (event.getItem().getAmount() > 1) {
             event.getItem().setAmount(event.getItem().getAmount() - 1);
         } else {
