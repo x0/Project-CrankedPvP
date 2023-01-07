@@ -35,7 +35,8 @@ public class LeaderboardRegister {
                 new Leaderboard("Shards Spent", "&b", "&3", Material.PRISMARINE_SHARD),
                 new Leaderboard("Tournament Kills", "&e", "&6", Material.STONE_SWORD),
                 new Leaderboard("Tournament Wins", "&b", "&3", Material.DIAMOND),
-                new Leaderboard("Underworld Mobs Killed", "&c", "&4", Material.EYE_OF_ENDER)
+                new Leaderboard("Underworld Mobs Killed", "&c", "&4", Material.EYE_OF_ENDER),
+                new Leaderboard("Underworld Essence Gained", "&3", "&b", Material.FEATHER)
         );
     }
 

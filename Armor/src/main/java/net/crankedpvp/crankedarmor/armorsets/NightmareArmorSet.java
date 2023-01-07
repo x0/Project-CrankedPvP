@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.managers.HeadlessAbilityManager;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
@@ -20,6 +21,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class NightmareArmorSet extends ArmorSet implements Weapon {
 
@@ -107,6 +109,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
                 if (!PVPUtils.canPVP(attacker, (LivingEntity) attacked)) return;
                 Player victim = (Player) attacked;
                 if(CrankedMasksAPI.hasMaskEquipped(victim, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("dream"))) return;
+                if(Objects.equals(CrankedArmorAPI.getCurrentArmorSet(victim), CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("lucifer"))) return;
                 headlessAbilityManager.activateAbility(attacker, (Player) attacked);
             }
         }
@@ -155,7 +158,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public String getWeaponName() {
-        return "&8&lNightmare Blade";
+        return "&8✧ &8&lNightmare Blade &8✧";
     }
 
     @Override

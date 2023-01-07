@@ -174,7 +174,7 @@ public class SpectreArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public String getWeaponName() {
-        return "&d&lSpectre Scythe";
+        return "&8✧ &d&lSpectre Scythe &8✧";
     }
 
     @Override

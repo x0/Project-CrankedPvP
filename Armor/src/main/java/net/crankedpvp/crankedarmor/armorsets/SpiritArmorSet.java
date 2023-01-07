@@ -139,7 +139,7 @@ public class SpiritArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public String getWeaponName() {
-        return "&e&lSpirit Sword";
+        return "&8✧ &e&lSpirit Sword &8✧";
     }
 
     @Override

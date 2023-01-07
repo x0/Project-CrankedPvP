@@ -1,10 +1,10 @@
 package net.crankedpvp.crankedcore.listeners;
 
-import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedcore.CrankedCore;
+import net.crankedpvp.crankedcore.cooldowns.LootProtectCooldown;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.Pair;
-import net.crankedpvp.staritems.cooldowns.ShackleAbilityCooldown;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -74,8 +74,9 @@ public class ProtectLootListener implements Listener {
 
         event.setCancelled(true);
         if (CooldownUtils.isCooldownActive(event.getPlayer(), "lootprotect-pickup-notify")) return;
-        long timeLeft = pickupDelay - (int) Math.floor((System.currentTimeMillis() - valuePair.getRight()) / 50d);
-        CooldownUtils.registerCooldown(event.getPlayer(), new ShackleAbilityCooldown("lootprotect-pickup-notify", 3));
+        long timeLeft = (System.currentTimeMillis() - valuePair.getRight()) / 1000;
+        //long timeLeft = pickupDelay - (int) Math.floor((System.currentTimeMillis() - valuePair.getRight()) / 50d);
+        CooldownUtils.registerCooldown(event.getPlayer(), new LootProtectCooldown("lootprotect-pickup-notify", 3));
         event.getPlayer().sendMessage(CC.translate("&6&lLoot Protection &8➥ &cYou cannot pick this item up for " + timeLeft + "s"));
     }
 

@@ -11,9 +11,12 @@ import net.crankedpvp.lootboxes.language.Language;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
 import java.io.File;
+import java.io.IOException;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -275,6 +278,28 @@ public class LootboxCommand extends CommandBase {
     public void removeItemCommand(CommandSender commandSender, @Completion("#lootboxes") String lootbox) {
         Player player = (Player)commandSender;
         this.plugin.getLootboxManager().removeItemFromLootbox(player, player.getItemInHand(), lootbox);
+    }
+
+    @SubCommand("clearrewardsinalllootboxes")
+    @Permission("*")
+    public void clear(CommandSender commandSender) {
+        if(commandSender instanceof Player) return;
+        this.plugin.getLootboxRegister().getLootboxes().forEach((lootboxName, lootbox) -> {
+            lootbox.getRewards().clear();
+
+            File file = new File(this.plugin.getDataFolder() + "/Lootboxes/" + lootboxName + ".yml");
+            if (file.exists()) {
+                YamlConfiguration yamlConfiguration = YamlConfiguration.loadConfiguration(file);
+                yamlConfiguration.set("rewards", Collections.emptyList());
+                try {
+                    yamlConfiguration.save(file);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+        commandSender.sendMessage(CC.translate("&aSuccessfully cleared all lootbox rewards"));
+
     }
 
     private void sendAdminHelpMessage(Player player) {

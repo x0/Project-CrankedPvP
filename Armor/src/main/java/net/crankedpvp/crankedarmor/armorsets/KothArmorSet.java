@@ -108,7 +108,7 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon {
 
     @Override
     public String getDisplayName() {
-        return "&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH";
+        return "&f&l&k;&r &c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&l&k;&r";
     }
 
     /*
@@ -146,7 +146,7 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon {
 
     @Override
     public String getWeaponName() {
-        return "&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lScalpel";
+        return "&8✧ &f&l&k;&r &c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&l&k;&r &f&l&nScalpel&r &8✧";
     }
 
     @Override
@@ -155,8 +155,8 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon {
         lore.add(CC.translate(""));
         lore.add(CC.translate("&7&oObtained from open the KOTH Lootbag."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH WEAPON BONUS"));
-        lore.add(CC.translate("&8 ● &d+20% Outgoing Damage"));
+        lore.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lWEAPON BONUS"));
+        lore.add(CC.translate("&8 ● &b+20% Outgoing Damage"));
         lore.add(CC.translate("&7(&oRequires all 4 koth set items.&7)"));
         return lore;
     }

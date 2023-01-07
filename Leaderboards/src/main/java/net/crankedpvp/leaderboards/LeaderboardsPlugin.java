@@ -39,7 +39,7 @@ public class LeaderboardsPlugin extends JavaPlugin {
 
         this.playerStatsManager = new PlayerStatsManager(this);
         this.playerStatsManager.loadAll();
-        this.leaderboardsInventory = new LeaderboardsInventory();
+        this.getServer().getScheduler().runTaskLater(this, () -> this.leaderboardsInventory = new LeaderboardsInventory(), 20L);
 
         this.registerListeners();
 

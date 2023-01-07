@@ -27,6 +27,7 @@ public class ArmorSetRegister {
         this.register(new AssassinArmorSet());
         //this.register(new GamblerArmorSet());
         this.register(new JuggernautArmorSet());
+        this.register(new LuciferArmorSet());
     }
 
     public void registerAll(ArmorSet... armorSets) {

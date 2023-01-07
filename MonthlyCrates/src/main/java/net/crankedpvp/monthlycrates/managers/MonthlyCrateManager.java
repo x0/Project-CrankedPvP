@@ -36,6 +36,7 @@ public class MonthlyCrateManager {
         assert files != null;
         Arrays.stream(files)
                 .filter(file -> !file.getName().startsWith("-"))
+                .filter(file -> file.getName().endsWith(".yml"))
                 .forEach(file -> {
                     try {
                         initialize(file.getName().replace(".yml", ""));

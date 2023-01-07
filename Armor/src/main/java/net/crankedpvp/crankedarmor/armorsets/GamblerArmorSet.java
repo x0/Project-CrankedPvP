@@ -172,7 +172,7 @@ public class GamblerArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public String getWeaponName() {
-        return "&d&lGambler Machete";
+        return "&8✧ &d&lGambler Machete &8✧";
     }
 
     @Override

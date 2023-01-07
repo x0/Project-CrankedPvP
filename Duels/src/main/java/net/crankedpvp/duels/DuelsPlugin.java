@@ -2,11 +2,13 @@ package net.crankedpvp.duels;
 
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.duels.commands.DuelCommand;
 import net.crankedpvp.duels.listeners.*;
-import net.crankedpvp.duels.struct.ArenaRegister;
-import net.crankedpvp.duels.struct.DuelManager;
-import net.crankedpvp.duels.struct.DuelPlayerHandler;
+import net.crankedpvp.duels.struct.*;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -41,6 +43,13 @@ public class DuelsPlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         this.arenaRegister.saveAll();
+        for(DuelMatch duelMatch : this.duelManager.getDuelMatches()) {
+            if(duelMatch.getDuelStatus() != DuelStatus.ACTIVE) continue;
+            for(Player duelPlayer : duelMatch.getAllPlayers()) {
+                duelPlayer.teleport(Bukkit.getWorld("world").getSpawnLocation(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
+                duelPlayer.sendMessage(CC.translate("&cYour duel match has been forcefully "));
+            }
+        }
     }
 
     private void registerListeners() {
