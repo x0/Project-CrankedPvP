@@ -79,7 +79,12 @@ public class ArcadeManager {
         return null;
     }
 
-    public void clearAllMatches() {
+    public void onDisable() {
+        for(ArcadeMatch arcadeMatch : matches) {
+            endMatch(arcadeMatch.getPlayers().getLeft());
+        }
         matches.clear();
     }
+
+
 }

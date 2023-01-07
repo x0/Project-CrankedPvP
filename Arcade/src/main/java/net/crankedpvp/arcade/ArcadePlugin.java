@@ -6,6 +6,7 @@ import net.crankedpvp.arcade.commands.ArcadeAdminCommand;
 import net.crankedpvp.arcade.commands.ArcadeCommand;
 import net.crankedpvp.arcade.language.LanguageHandler;
 import net.crankedpvp.arcade.listeners.ArcadeLogicListener;
+import net.crankedpvp.arcade.listeners.SignListener;
 import net.crankedpvp.arcade.struct.ArcadeManager;
 import net.crankedpvp.arcade.tasks.ArcadeHiderTask;
 import net.crankedpvp.arcade.tasks.ArcadeRegionChecker;
@@ -37,10 +38,12 @@ public class ArcadePlugin extends JavaPlugin {
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, arcadeRegionChecker, 20L, 10L);
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, arcadeHiderTask, 20L, 20L);
         PluginUtils.registerListeners(this, new ArcadeLogicListener(this));
+        PluginUtils.registerListeners(this, new SignListener());
+
     }
 
     public void onDisable() {
-        arcadeManager.clearAllMatches();
+        arcadeManager.onDisable();
         languageHandler.save();
         instance = null;
     }
