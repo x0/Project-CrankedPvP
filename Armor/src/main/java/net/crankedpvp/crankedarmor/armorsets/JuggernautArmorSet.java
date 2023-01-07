@@ -169,7 +169,7 @@ public class JuggernautArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public String getWeaponName() {
-        return "&6&lJuggernaut Bayonet";
+        return "&8✧ &6&lJuggernaut Bayonet &8✧";
     }
 
     @Override

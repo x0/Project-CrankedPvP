@@ -163,7 +163,7 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public String getWeaponName() {
-        return "&5&lLucid Dagger";
+        return "&8✧ &5&lLucid Dagger &8✧";
     }
 
     @Override

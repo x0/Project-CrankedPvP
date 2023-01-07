@@ -131,7 +131,7 @@ public class GoblinArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public String getWeaponName() {
-        return "&6&lGoblin Pick Pocket";
+        return "&8✧ &6&lGoblin Pick Pocket &8✧";
     }
 
     @Override

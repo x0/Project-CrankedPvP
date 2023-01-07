@@ -265,7 +265,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public String getWeaponName() {
-        return "&4&lReaper's Sickle";
+        return "&8✧ &4&lReaper's Sickle &8✧";
     }
 
     @Override

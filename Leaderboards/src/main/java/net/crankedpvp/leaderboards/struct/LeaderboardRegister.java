@@ -34,8 +34,11 @@ public class LeaderboardRegister {
                 new Leaderboard("Cores Broken", "&e", "&6", Material.BEACON),
                 new Leaderboard("Shards Spent", "&b", "&3", Material.PRISMARINE_SHARD),
                 new Leaderboard("Tournament Kills", "&e", "&6", Material.STONE_SWORD),
-                new Leaderboard("Tournament Wins", "&b", "&3", Material.DIAMOND),
-                new Leaderboard("Underworld Mobs Killed", "&c", "&4", Material.EYE_OF_ENDER)
+                new Leaderboard("Tournament Wins", "&4", "&c", Material.DIAMOND),
+                new Leaderboard("Underworld Mobs Killed", "&c", "&4", Material.EYE_OF_ENDER),
+                new Leaderboard("Underworld Skips Used", "&b", "&3", Material.PRISMARINE_CRYSTALS),
+                new Leaderboard("Crate Keys Opened", "&a", "&2", Material.TRIPWIRE_HOOK),
+                new Leaderboard("Underworld Essence Gained", "&3", "&b", Material.FEATHER)
         );
     }
 

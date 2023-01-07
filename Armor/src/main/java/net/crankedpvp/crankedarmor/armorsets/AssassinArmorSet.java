@@ -143,7 +143,7 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
 
     @Override
     public String getWeaponName() {
-        return "&3&lAssassin Scythe";
+        return "&8✧ &3&lAssassin Scythe &8✧";
     }
 
     @Override

@@ -96,7 +96,7 @@ public abstract class ArmorSet implements Listener {
     public ItemStack buildWeaponItem(Material material) {
         if(!(this instanceof Weapon))return null;
         Weapon weapon = (Weapon) this;
-        ItemBuilder itemBuilder = new ItemBuilder(material, "&8✧ " + weapon.getWeaponName() + " &8✧", weapon.getWeaponLore());
+        ItemBuilder itemBuilder = new ItemBuilder(material, weapon.getWeaponName(), weapon.getWeaponLore());
         org.bukkit.enchantments.Enchantment enchantment = Arrays.stream(weapon.getWeaponMaterials()).collect(Collectors.toList()).contains(Material.BOW) ? org.bukkit.enchantments.Enchantment.ARROW_DAMAGE : org.bukkit.enchantments.Enchantment.DAMAGE_ALL;
         itemBuilder.addEnchantment(enchantment, 5);
         itemBuilder.addEnchantment(org.bukkit.enchantments.Enchantment.DURABILITY, 3);

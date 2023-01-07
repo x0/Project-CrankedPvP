@@ -25,8 +25,19 @@
             <groupId>net.crankedpvp</groupId>
         </dependency>
         <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Leaderboards</artifactId>
+        </dependency>
+        <dependency>
             <artifactId>LootTable</artifactId>
             <groupId>net.crankedpvp</groupId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>StorageUtilsShaded</artifactId>
+            <version>1.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/../StorageUtils/target/StorageUtils-1.0-shaded.jar</systemPath>
         </dependency>
     </dependencies>
 </project>

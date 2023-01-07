@@ -20,6 +20,9 @@ public class PlayerStats implements NewKeyToSave<UUID> {
     private int coresBroken;
     private double shardsSpent;
     private int underworldMobsKilled;
+    private int underworldEssenceGained;
+    private int underworldSkipsUsed;
+    private int crateKeysOpened;
 
     public PlayerStats(UUID uuid) {
         this.uuid = uuid;
@@ -34,6 +37,9 @@ public class PlayerStats implements NewKeyToSave<UUID> {
         this.coresBroken = 0;
         this.shardsSpent = 0;
         this.underworldMobsKilled = 0;
+        this.underworldEssenceGained = 0;
+        this.underworldSkipsUsed = 0;
+        this.crateKeysOpened = 0;
     }
 
     public double getKDR() {
@@ -75,6 +81,10 @@ public class PlayerStats implements NewKeyToSave<UUID> {
         this.coresBroken++;
     }
 
+    public void incrementUnderworldSkipsUsed() {
+        this.underworldSkipsUsed++;
+    }
+
     public void incrementUnderworldMobsKilled() {
         this.underworldMobsKilled++;
     }
@@ -91,6 +101,14 @@ public class PlayerStats implements NewKeyToSave<UUID> {
         this.expGained = this.expGained + expGained;
     }
 
+    public void addUnderworldEssenceGained(int essenceGained) {
+        this.underworldEssenceGained = this.underworldEssenceGained + essenceGained;
+    }
+
+    public void addCrateKeysOpened(int crateKeysOpened) {
+        this.crateKeysOpened = this.crateKeysOpened + crateKeysOpened;
+    }
+
 
     @Override
     public UUID getKey() {
@@ -101,4 +119,5 @@ public class PlayerStats implements NewKeyToSave<UUID> {
     public void setKey(UUID uuid) {
         this.uuid = uuid;
     }
+
 }

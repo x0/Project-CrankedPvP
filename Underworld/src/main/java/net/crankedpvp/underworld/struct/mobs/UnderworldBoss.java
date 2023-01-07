@@ -14,6 +14,7 @@ import org.bukkit.metadata.FixedMetadataValue;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 
 public abstract class UnderworldBoss extends Boss {
 
@@ -42,5 +43,9 @@ public abstract class UnderworldBoss extends Boss {
         LivingEntity bossEntity = super.spawnBoss(spawnLocation);
         this.waveSpawnerLocations.put(bossEntity.getUniqueId(), waveSpawnerLocation);
         return bossEntity;
+    }
+
+    public double getRandomUnderworldEXPAmount() {
+        return ThreadLocalRandom.current().nextDouble(this.getMinExp(), this.getMaxExp());
     }
 }

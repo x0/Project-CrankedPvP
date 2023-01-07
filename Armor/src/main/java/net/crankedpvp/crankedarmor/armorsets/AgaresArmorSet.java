@@ -131,7 +131,7 @@ public class AgaresArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public String getWeaponName() {
-        return "&a&lAgares Longbow";
+        return "&8✧ &a&lAgares Longbow &8✧";
     }
 
     @Override

@@ -134,7 +134,7 @@ public class SacredArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public String getWeaponName() {
-        return "&b&lSacred Tomohawk";
+        return "&8✧ &b&lSacred Tomohawk &8✧";
     }
 
     @Override

@@ -10,8 +10,10 @@ import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.storageutils.gson.annotations.JsonAdapter;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
 import net.crankedpvp.underworld.struct.items.HealingGemBuilder;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
+import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
 import net.crankedpvp.underworld.struct.typeadapters.UnderworldPlayerGearSerializer;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import net.crankedpvp.underworld.tasks.UnderworldWarpTask;
@@ -230,6 +232,33 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
 
     public void addMobKill() {
         this.setMobsKilled(this.getMobsKilled() + 1);
+    }
+
+
+    public void updatePlayerExpAndLevel(UnderworldLevel underworldLevel, double exp) {
+        if (this.getLevel() == 100) return;
+        double finalExp = this.getExp() + exp;
+        double requiredExp = underworldLevel.getRequiredExp();
+
+        if (finalExp >= requiredExp) {
+            this.setExp(0);
+            this.incrementLevel();
+
+            UnderworldPlayerLevelUpEvent underworldPlayerLevelUpEvent = new UnderworldPlayerLevelUpEvent(this);
+            Bukkit.getPluginManager().callEvent(underworldPlayerLevelUpEvent);
+            UnderworldLevelManager underworldLevelManager = UnderworldPlugin.getInstance().getUnderworldLevelManager();
+
+            if (underworldLevelManager.getFromCache(this.getLevel()).hasReward()) {
+                this.addRewardToClaim(this.getLevel());
+            }
+
+            if (finalExp - requiredExp > 0) {
+                this.updatePlayerExpAndLevel(underworldLevelManager.getFromCache(this.getNextLevel()), finalExp - requiredExp);
+            }
+            return;
+        }
+
+        this.setExp(finalExp);
     }
 
     @Override

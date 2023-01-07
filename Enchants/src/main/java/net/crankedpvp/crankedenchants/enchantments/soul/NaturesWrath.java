@@ -3,6 +3,8 @@ package net.crankedpvp.crankedenchants.enchantments.soul;
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
 import com.massivecraft.factions.perms.Relation;
+import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
@@ -36,6 +38,7 @@ import xyz.xenondevs.particle.ParticleEffect;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 public class NaturesWrath extends ArmorIncomingPVPDamageEventEnchant implements SoulEnchant {
 
@@ -46,7 +49,8 @@ public class NaturesWrath extends ArmorIncomingPVPDamageEventEnchant implements 
     @ConfigValue
     private List<String> procMessage = Arrays.asList("&r ", "&c&l** NATURE'S WRATH **", "&c&l- 75 Soul Gems", "&7&n{souls-left}&7 souls left.", "&r ");
     @ConfigValue
-    private String zeusBlockedMessage = "&b&l* ZEUS MASK [&7Blocked Nature Wrath&b&l] *";
+    private String zeusBlockedMessage = "&b&l* ZEUS MASK [&7Blocked Natures Wrath&b&l] *";
+    private String luciferSetBlockedMessage = "&5&l* LUCIFER SET [&7Blocked Natures Wrath&5&l] *";
     private final SoulManager soulManager;
 
     private final ParticleBuilder spellParticle;
@@ -110,6 +114,11 @@ public class NaturesWrath extends ArmorIncomingPVPDamageEventEnchant implements 
                 if (fPlayer.getRelationTo(fPlayerNearby).isAtLeast(Relation.TRUCE)) continue;
                 if (CrankedMasksAPI.hasMaskEquipped( fPlayerNearby.getPlayer(), CrankedMasks.getInstance().getMasksRegister().getMaskFromID("zeus"))) {
                     fPlayerNearby.getPlayer().sendMessage(zeusBlockedMessage);
+                    continue;
+                }
+
+                if (Objects.equals(CrankedArmorAPI.getCurrentArmorSet(fPlayerNearby.getPlayer()), CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("lucifer"))) {
+                    fPlayerNearby.getPlayer().sendMessage(luciferSetBlockedMessage);
                     continue;
                 }
 

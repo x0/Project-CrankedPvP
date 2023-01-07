@@ -198,7 +198,7 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public String getWeaponName() {
-        return "&c&lDraco Cutlass";
+        return "&8✧ &c&lDraco Cutlass &8✧";
     }
 
     @Override
