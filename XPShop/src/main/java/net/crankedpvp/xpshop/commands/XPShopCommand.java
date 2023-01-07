@@ -5,8 +5,6 @@ import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.annotations.Permission;
 import me.mattstudios.mf.annotations.SubCommand;
 import me.mattstudios.mf.base.CommandBase;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.xpshop.XPShopPlugin;
 import net.crankedpvp.xpshop.inventory.XPShopInventory;
 import net.crankedpvp.xpshop.language.Language;
@@ -22,7 +20,7 @@ public class XPShopCommand extends CommandBase {
     @Default
     public void onDefault(CommandSender sender) {
         XPShopInventory xpShopInventory = new XPShopInventory((Player) sender);
-        xpShopInventory.getShardsGUI().open((HumanEntity) sender);
+        xpShopInventory.getXpShopGui().open((HumanEntity) sender);
     }
 
     @SubCommand("reload")
