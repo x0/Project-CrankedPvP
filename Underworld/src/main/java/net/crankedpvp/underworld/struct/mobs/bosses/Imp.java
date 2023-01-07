@@ -81,7 +81,7 @@ public class Imp extends UnderworldBoss {
     public List<PotionEffect> getEffects() {
         return Arrays.asList(
                 new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1, true, false),
-                new PotionEffect(PotionEffectType.INCREASE_DAMAGE, Integer.MAX_VALUE, 3, true, false)
+                new PotionEffect(PotionEffectType.INCREASE_DAMAGE, Integer.MAX_VALUE, 2, true, false)
         );
     }
 

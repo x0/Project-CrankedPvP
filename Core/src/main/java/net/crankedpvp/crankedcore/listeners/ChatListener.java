@@ -105,7 +105,7 @@ public class ChatListener  implements Listener {
         String message = event.getMessage();
 
         for (Player recipient : recipients) {
-
+            message = event.getMessage();
 
             FPlayer fRecipient = FPlayers.getInstance().getByPlayer(recipient);
             Faction recipientFaction = fRecipient.getFaction();
