@@ -10,14 +10,10 @@ public class CrystalItem {
 
     public static ItemStack createCrystal(EnchantEnum enchantEnum, int level) {
         ItemStack itemStack = new ItemBuilder(Material.PRISMARINE_CRYSTALS,
-                "&a" + enchantEnum.getName() + " Crystal &8(&7Level &n" + RomanNumeral.convertToRoman(level) + "&8)",
+                "&a&l" + enchantEnum.getName() + " Crystal &8(&7Level " + RomanNumeral.convertToRoman(level) + "&8)",
+                "&7Drag and drop onto an item to apply",
                 "",
-                "&7&oDrag and drop onto an item to apply",
-                "",
-                "&7Max Level: &a" + RomanNumeral.convertToRoman(enchantEnum.getMaxLevel()),
-                "",
-                "&a&lENCHANTMENT CRYSTAL")
-                .colorize()
+                "&aMax Level: &7" + RomanNumeral.convertToRoman(enchantEnum.getMaxLevel())).colorize()
                 .build();
         NBTItem nbtItem = new NBTItem(itemStack);
         nbtItem.setString("extinctCustomItem", "enchantShard");

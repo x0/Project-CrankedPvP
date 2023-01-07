@@ -7,7 +7,10 @@ import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class LootTableAPI {
 
@@ -20,7 +23,8 @@ public class LootTableAPI {
 
     public static List<ItemStack> getAllLootFromLootTable(LootTableType type) {
         LootTable lootTable = lootTableManager.getLootTable(type);
-        return new ArrayList<>(lootTable.getLootMap().keySet());
+        Set<ItemStack> loot  = lootTable.getLootMap().keySet();
+        return loot.stream().sorted(Comparator.comparing(ItemStack::getType)).collect(Collectors.toList());
 
     }
 
