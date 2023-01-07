@@ -2,15 +2,23 @@ package net.crankedpvp.duels;
 
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
+import net.crankedpvp.collect.CollectPlugin;
+import net.crankedpvp.collect.struct.CollectCategory;
+import net.crankedpvp.collect.struct.CollectType;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.duels.commands.DuelCommand;
 import net.crankedpvp.duels.listeners.*;
 import net.crankedpvp.duels.struct.*;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.List;
+import java.util.Objects;
 
 public class DuelsPlugin extends JavaPlugin {
 
@@ -46,8 +54,12 @@ public class DuelsPlugin extends JavaPlugin {
         for(DuelMatch duelMatch : this.duelManager.getDuelMatches()) {
             if(duelMatch.getDuelStatus() != DuelStatus.ACTIVE) continue;
             for(Player duelPlayer : duelMatch.getAllPlayers()) {
+                InventoryUtils.clearInventory(duelPlayer);
                 duelPlayer.teleport(Bukkit.getWorld("world").getSpawnLocation(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
                 duelPlayer.sendMessage(CC.translate("&cYour duel match has been forcefully "));
+                List<ItemStack> items = DuelsAPI.getItemsFromPlayer(Objects.requireNonNull(DuelsAPI.getDuelPlayerByPlayer(duelPlayer)));
+                if(items.size() == 0) return;
+                CollectPlugin.getInstance().getCollectManager().getOrCreate(duelPlayer.getUniqueId().toString()).add(new CollectCategory(CollectType.DUEL, items.toArray(new ItemStack[items.size() - 1]), CC.RedB + "Your duel items", System.currentTimeMillis()));
             }
         }
     }
