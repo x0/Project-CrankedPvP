@@ -16,6 +16,7 @@ import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.cache.cooldown.CurrentCooldown;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.luckperms.api.LuckPermsProvider;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -101,9 +102,9 @@ public class ChatListener  implements Listener {
             return;
         }
 
+        String message = event.getMessage();
 
         for (Player recipient : recipients) {
-            String message = event.getMessage();
 
 
             FPlayer fRecipient = FPlayers.getInstance().getByPlayer(recipient);
@@ -180,7 +181,7 @@ public class ChatListener  implements Listener {
             clickable.add(chatcolor +  message);
             clickable.sendToPlayer(recipient);
         }
-
+        Bukkit.getServer().getConsoleSender().sendMessage(CC.translate("&8[&a" + fPlayer.getChatTag() + "&8]&r " + Objects.requireNonNull(LuckPermsProvider.get().getUserManager().getUser(player.getUniqueId())).getCachedData().getMetaData().getPrefix() + " " +  player.getName() + " " + message));
     }
 
 
