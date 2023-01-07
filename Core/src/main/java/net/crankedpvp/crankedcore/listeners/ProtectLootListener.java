@@ -46,7 +46,7 @@ public class ProtectLootListener implements Listener {
         }
 
         event.getDrops().clear();
-        killer.sendMessage(CC.translate("&6&lLoot Protection &8➥ &eThe player &6" + event.getEntity().getName() + "'s &eloot is protected for 60 seconds"));
+        killer.sendMessage(CC.translate("&6&lLoot Protection &8➥ &eThe player &f" + event.getEntity().getName() + "'s &7loot is protected for 60 seconds!"));
         //Language.LOOTPROTECT_STARTED.send(killer, str -> str.replace("%victim%", victim.getName()).replace("%seconds%", String.valueOf(pickupDelay / 20)));
 
         this.plugin.getServer().getScheduler().runTaskLater(this.plugin, () -> {
@@ -58,7 +58,7 @@ public class ProtectLootListener implements Listener {
             }
 
             items.forEach(protectedLoot::remove);
-            killer.sendMessage(CC.translate("&6&lLoot Protection &8➥ &cThe player &4" + event.getEntity().getName() + "'s &cloot is no longer protected"));
+            killer.sendMessage(CC.translate("&6&lLoot Protection &8➥ &7The player &f" + event.getEntity().getName() + "'s &7loot is no longer protected!"));
         }, pickupDelay * 20L);
     }
 
@@ -79,7 +79,7 @@ public class ProtectLootListener implements Listener {
         timeLeft = timeLeft / 1000;
         //long timeLeft = pickupDelay - (int) Math.floor((System.currentTimeMillis() - valuePair.getRight()) / 50d);
         CooldownUtils.registerCooldown(event.getPlayer(), new LootProtectCooldown("lootprotect-pickup-notify", 3));
-        event.getPlayer().sendMessage(CC.translate("&6&lLoot Protection &8➥ &cYou cannot pick this item up for " + timeLeft + "s"));
+        event.getPlayer().sendMessage(CC.translate("&6&lLoot Protection &8➥ &7You cannot pick this item up for &f" + timeLeft + "s&7!"));
     }
 
 }

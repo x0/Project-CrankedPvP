@@ -10,3 +10,7 @@ MATCH_KILLED_BROADCAST: "&d&lArcade &8➥ &d{killer} &7has killed &b{killed} &7i
 GRACE_PERIOD: "&d&lArcade &8➥ &7You cannot pvp while on arcade grace period, wait &f{time}&7!"
 GRACE_PERIOD_OTHER: "&d&lArcade &8➥ &d{victim} &7is still on arcade grace period for &f{time}&7!"
 TELEPORT_NO_SET: "&d&lArcade &8➥ &7You need to wear an armor set to enter the arcade warp!"
+BLACKLISTED_COMMAND: "&d&lArcade &8➥ &7You are not allowed to type this command at warp arcade!"
+WHITELISTED_COMMANDS:
+  - "bless"
+  - "apply"

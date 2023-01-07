@@ -26,6 +26,9 @@ public enum Language {
     GRACE_PERIOD_OTHER,
     GRACE_PERIOD,
     TELEPORT_NO_SET,
+    WHITELISTED_COMMANDS,
+    BLACKLISTED_COMMAND,
+
     ;
 
     private String value;

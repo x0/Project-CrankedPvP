@@ -85,7 +85,6 @@ public class SpiderPet extends Pet {
                 BlockUtil.setBlockFast(underBlock, Material.WEB.getId(), (byte) 0, false);
                 setAtLeastOne = true;
             }
-
             if(setAtLeastOne) {
                 Bukkit.getScheduler().runTaskLater(CrankedPets.getInstance(), () -> {
 
