@@ -19,6 +19,7 @@ public class PlayerDeathListener implements Listener {
         if(event.getEntity() == null) return;
         final Player player = event.getEntity();
         if(!DuelsAPI.isPlayerInDuel(player)) return;
+        if(!DuelsAPI.getDuelMatchByPlayer(player).getDuelStatus().isActive()) return;
         event.getDrops().clear();
         this.plugin.getDuelPlayerHandler().handle(player);
 
