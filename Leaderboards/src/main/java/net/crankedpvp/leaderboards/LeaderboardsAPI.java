@@ -5,6 +5,7 @@ import net.crankedpvp.crankedutils.utils.SortUtils;
 import net.crankedpvp.leaderboards.struct.Leaderboard;
 import net.crankedpvp.leaderboards.struct.PlayerStats;
 import net.crankedpvp.tournaments.CrankedTournaments;
+import net.crankedpvp.tournaments.objects.TournamentPlayer;
 import org.bukkit.Bukkit;
 
 import java.text.DecimalFormat;
@@ -46,7 +47,9 @@ public class LeaderboardsAPI {
 
     private static Map<UUID, Double> getUpdatedLeaderboardRankings(Leaderboard Leaderboard) {
         Map<UUID, Double> map = new HashMap<>();
+
         for(PlayerStats playerStats : LeaderboardsPlugin.getInstance().getPlayerStatsManager().getCacheValues()) {
+            TournamentPlayer tournamentPlayer = CrankedTournaments.getInstance().getTournamentManager().getFromCache(playerStats.getUuid().toString());
             switch(Leaderboard.getID().toLowerCase(Locale.ROOT)) {
                 case "kills":
                     map.put(playerStats.getUuid(), (double) playerStats.getKills());
@@ -94,10 +97,12 @@ public class LeaderboardsAPI {
                     map.put(playerStats.getUuid(), (double) playerStats.getUnderworldSkipsUsed());
                     break;
                 case "tournamentkills":
-                    map.put(playerStats.getUuid(), (double) CrankedTournaments.getInstance().getTournamentManager().getFromCache(playerStats.getUuid().toString()).getKills());
+                    double kills = tournamentPlayer == null ? 0 : tournamentPlayer.getKills();
+                    map.put(playerStats.getUuid(), kills);
                     break;
                 case "tournamentwins":
-                    map.put(playerStats.getUuid(), (double) CrankedTournaments.getInstance().getTournamentManager().getFromCache(playerStats.getUuid().toString()).getTournamenWins());
+                    double wins = tournamentPlayer == null ? 0 : tournamentPlayer.getTournamenWins();
+                    map.put(playerStats.getUuid(), wins);
                     break;
                 case "cratekeysopened":
                     map.put(playerStats.getUuid(), (double) playerStats.getCrateKeysOpened());
