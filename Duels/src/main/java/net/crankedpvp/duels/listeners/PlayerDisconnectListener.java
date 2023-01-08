@@ -20,6 +20,7 @@ public class PlayerDisconnectListener implements Listener {
         if(event.getPlayer() == null) return;
         Player player = event.getPlayer();
         if(!DuelsAPI.isPlayerInDuel(player)) return;
+        if(!DuelsAPI.getDuelMatchByPlayer(player).getDuelStatus().isActive()) return;
         this.plugin.getDuelPlayerHandler().handle(player);
     }
 
@@ -28,6 +29,7 @@ public class PlayerDisconnectListener implements Listener {
         if(event.getPlayer() == null) return;
         Player player = event.getPlayer();
         if(!DuelsAPI.isPlayerInDuel(player)) return;
+        if(!DuelsAPI.getDuelMatchByPlayer(player).getDuelStatus().isActive()) return;
         this.plugin.getDuelPlayerHandler().handle(player);
     }
 }
