@@ -70,6 +70,18 @@ public class Lootbox {
         return nbtItem.getItem();
     }
 
+    public ItemStack buildHalf(String side) {
+        String string = side.equals("left") ? "&b&lLeft Half (" + this.getDisplayname() + "&b&l)" : "&d&lRight Half (" + this.getDisplayname() + "&d&l)";
+        String opposite = side.equals("left") ? "right" : "left";
+        ItemBuilder itemBuilder = new ItemBuilder(Material.PRISMARINE_CRYSTALS, string, "&7Combine with the " + opposite + " half to",
+                "&7create a full " + this.getDisplayname());
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().setGlowing().build());
+        nbtItem.setString("halfLootbox", this.getId());
+        nbtItem.setString("side", side);
+        return nbtItem.getItem();
+
+    }
+
     public ItemStack pickRandomReward() {
         final Map<ItemStack, Double> rewards = new HashMap<>();
         this.getRewards().stream()

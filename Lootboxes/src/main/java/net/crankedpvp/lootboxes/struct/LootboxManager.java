@@ -25,7 +25,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class LootboxManager {
 
-    private CrankedLootboxes plugin;
+    private final CrankedLootboxes plugin;
     public LootboxManager(CrankedLootboxes plugin) {
         this.plugin = plugin;
     }
@@ -35,7 +35,13 @@ public class LootboxManager {
         NBTItem nbtItem = new NBTItem(itemStack);
         if(!nbtItem.getOrCreateCompound("cosmicData").hasKey("customItem")) return false;
         return nbtItem.getCompound("cosmicData").hasKey("lootboxID");
+    }
 
+    public static boolean isLootboxHalf(ItemStack itemStack) {
+        if (itemStack == null || itemStack.getType() == Material.AIR) return false;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        if(!nbtItem.hasKey("halfLootbox")) return false;
+        return nbtItem.hasKey("side");
     }
 
     public void createDefaultConfig(String name) {
@@ -65,9 +71,8 @@ public class LootboxManager {
         yamlConfiguration.set("Item.Material", "" + Config.LOOTBOX_MATERIAL.getValue());
         yamlConfiguration.set("Item.Glowing", true);
         yamlConfiguration.set("Misc.Reward.Amount", amountOfRewards);
+        yamlConfiguration.set("Misc.Reward.Type", "LOOTBOX");
         yamlConfiguration.set("Misc.View.Rewards", true);
-        yamlConfiguration.set("Misc.Bundle", false);
-        yamlConfiguration.set("Misc.LuckyBlock", false);
         try {
             yamlConfiguration.save(file);
         } catch (IOException e) {

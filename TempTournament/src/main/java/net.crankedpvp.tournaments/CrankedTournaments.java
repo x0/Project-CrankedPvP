@@ -28,7 +28,6 @@ public class CrankedTournaments extends JavaPlugin {
     public void onEnable() {
 
         instance = this;
-        saveDefaultConfig();
 
         this.tournamentManager = new TournamentManager(this);
         this.tournamentManager.setPlayerQueue(new Queue<>());

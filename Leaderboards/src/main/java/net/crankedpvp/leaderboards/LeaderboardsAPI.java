@@ -9,9 +9,10 @@ import org.bukkit.Bukkit;
 
 import java.text.DecimalFormat;
 import java.util.*;
-import java.util.concurrent.ThreadLocalRandom;
 
 public class LeaderboardsAPI {
+
+    public static Map<Leaderboard, List<String>> leaderboardListMap = new HashMap<>();
 
     private static final DecimalFormat format = new DecimalFormat("#,###");
     private static final DecimalFormat decimalFormat = new DecimalFormat("#,###.#");
@@ -20,7 +21,7 @@ public class LeaderboardsAPI {
         return LeaderboardsPlugin.getInstance().getPlayerStatsManager().getPlayerStats(uuid);
     }
 
-    public static List<String> topPlayersInLeaderBoard(Leaderboard leaderboard) {
+    public static void updateLeaderboard(Leaderboard leaderboard) {
         List<String> list = new ArrayList<>();
         Map<UUID, Double> map = SortUtils.sort(getUpdatedLeaderboardRankings(leaderboard));
         int index = 1;
@@ -32,11 +33,11 @@ public class LeaderboardsAPI {
             if(index++==10) break;
         }
         list.add("&8&m------------------");
-        return list;
+        leaderboardListMap.put(leaderboard, list);
     }
 
-    public static List<String> topPlayersInLeaderBoard(String leaderboard) {
-        return topPlayersInLeaderBoard(LeaderboardsPlugin.getInstance().getLeaderboardRegister().getLeaderboardFromID(leaderboard));
+    public static void updateLeaderboard(String leaderboard) {
+        updateLeaderboard(LeaderboardsPlugin.getInstance().getLeaderboardRegister().getLeaderboardFromID(leaderboard));
     }
 
     public static Leaderboard selectRandomLeaderboard() {

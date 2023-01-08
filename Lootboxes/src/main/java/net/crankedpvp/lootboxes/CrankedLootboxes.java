@@ -4,6 +4,7 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.lootboxes.commands.LootboxCommand;
 import net.crankedpvp.lootboxes.language.FileHandler;
+import net.crankedpvp.lootboxes.listeners.CombineListener;
 import net.crankedpvp.lootboxes.listeners.OpenLootboxListener;
 import net.crankedpvp.lootboxes.listeners.PreviewLootboxListener;
 import net.crankedpvp.lootboxes.struct.LootboxManager;
@@ -57,6 +58,7 @@ public class CrankedLootboxes extends JavaPlugin {
         PluginManager pluginManager = this.getServer().getPluginManager();
         pluginManager.registerEvents(new OpenLootboxListener(this), this);
         pluginManager.registerEvents(new PreviewLootboxListener(this), this);
+        pluginManager.registerEvents(new CombineListener(this), this);
     }
 
     public void registerCommandCompletion() {

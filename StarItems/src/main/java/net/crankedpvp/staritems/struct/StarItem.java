@@ -4,6 +4,7 @@ import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.CrankedUtils;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.staritems.StarItemsPlugin;
@@ -104,7 +105,7 @@ public abstract class StarItem implements Listener {
 
     public ItemStack unapply(ItemStack itemStack) {
         ItemBuilder clickedItem = new ItemBuilder(itemStack);
-        clickedItem.removeLoreLine("&f&lSTAR ITEM: " + this.getDisplayName());
+        clickedItem.removeLoreLine(CC.translate("&f&lSTAR ITEM: " + this.getDisplayName()));
         NBTItem clickedItemNBT = new NBTItem(clickedItem.colorize().build());
         clickedItemNBT.removeKey("starItem");
         return clickedItemNBT.getItem();
