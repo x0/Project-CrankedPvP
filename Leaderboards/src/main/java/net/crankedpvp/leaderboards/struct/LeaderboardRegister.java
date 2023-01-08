@@ -1,6 +1,5 @@
 package net.crankedpvp.leaderboards.struct;
 
-import com.gmail.filoghost.holographicdisplays.api.placeholder.PlaceholderReplacer;
 import lombok.Getter;
 import lombok.Setter;
 import org.apache.commons.lang.Validate;
@@ -45,6 +44,8 @@ public class LeaderboardRegister {
                 new Leaderboard("Underworld Mobs Killed", "&c", "&4", Material.EYE_OF_ENDER),
                 new Leaderboard("Underworld Skips Used", "&b", "&3", Material.PRISMARINE_CRYSTALS),
                 new Leaderboard("Crate Keys Opened", "&a", "&2", Material.TRIPWIRE_HOOK),
+                //new Leaderboard("Walking Distance Travelled", "&e", "&6", Material.LEATHER_BOOTS),
+                //new Leaderboard("Flying Distance Travelled", "&f", "&b", Material.IRON_BOOTS),
                 new Leaderboard("Underworld Essence Gained", "&3", "&b", Material.FEATHER)
         );
     }

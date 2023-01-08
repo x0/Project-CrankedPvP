@@ -24,7 +24,7 @@ public class LeaderboardsInventory {
     Collection<Leaderboard> allLeaderboards = LeaderboardRegister.getInstance().getLeaderboards();
 
     public LeaderboardsInventory() {
-        this.leaderboardInventory = new Gui(2, "Leaderboards");
+        this.leaderboardInventory = new Gui(3, "Leaderboards");
         this.leaderboardInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
         for(Leaderboard Leaderboard : this.allLeaderboards) {

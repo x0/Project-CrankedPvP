@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedarmor.listeners;
 
+import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
@@ -46,6 +47,7 @@ public class HeroicUpgradeListener implements Listener {
             return;
         }
 
+        event.setCancelled(true);
         event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
         event.setCurrentItem(this.heroify(event.getCurrentItem(), armorSet));
     }
@@ -62,7 +64,9 @@ public class HeroicUpgradeListener implements Listener {
         Pair<ModifierType, Double> armorPair = new Pair<>(ModifierType.ARMOR, getArmorStrengthFromItem(material));
         Pair<ModifierType, Double> armorToughnessPair = new Pair<>(ModifierType.ARMOR_TOUGHNESS, 2D);
         itemStack = AttributeModifier.applyModifications(itemStack, Arrays.asList(armorPair, armorToughnessPair));
-        return itemStack;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        nbtItem.setBoolean("heroic", true);
+        return nbtItem.getItem();
     }
 
     private double getArmorStrengthFromItem(Material material) {

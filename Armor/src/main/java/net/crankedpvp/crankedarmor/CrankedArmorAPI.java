@@ -25,6 +25,12 @@ public class CrankedArmorAPI {
         return Objects.equals(nbtItem.getString("crankedCustomItem"), "heroicUpgrade");
     }
 
+    public static boolean isHeroicPiece(ItemStack itemStack) {
+        if(!isArmorSet(itemStack)) return false;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        return nbtItem.getBoolean("heroic");
+    }
+
     public static boolean isArmorSet(ItemStack itemStack) {
         if(!ItemUtils.isArmor(itemStack)) return false;
         NBTItem nbtItem = new NBTItem(itemStack);
