@@ -8,6 +8,7 @@ import net.crankedpvp.lootboxes.CrankedLootboxes;
 import net.crankedpvp.lootboxes.inventory.AdminLootboxInventory;
 import net.crankedpvp.lootboxes.inventory.CurrentLootboxInventory;
 import net.crankedpvp.lootboxes.language.Language;
+import net.crankedpvp.lootboxes.struct.Lootbox;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
@@ -16,7 +17,9 @@ import org.bukkit.entity.Player;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 @Command("lootbox")
@@ -299,6 +302,21 @@ public class LootboxCommand extends CommandBase {
         });
         commandSender.sendMessage(CC.translate("&aSuccessfully cleared all lootbox rewards"));
 
+    }
+
+    @SubCommand("half")
+    @Permission("cranked.admin")
+    public void giveHalf(final Player player, String lootbox, String half) {
+        half = Arrays.asList("left", "right").contains(half.toLowerCase(Locale.ROOT)) ? half : "left";
+        if(!this.plugin.getLootboxRegister().isLootbox(lootbox)) {
+            player.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_INVALID.getMessage().replace("%lootbox%", lootbox));
+            SoundUtils.tryPlayErrorSound(player);
+            return;
+        }
+
+        Lootbox lootboxObject = this.plugin.getLootboxRegister().getLootbox(lootbox);
+        player.getInventory().addItem(lootboxObject.buildHalf(half));
+        player.sendMessage(CC.translate("&aGiven " + half + " half for " + lootbox));
     }
 
     private void sendAdminHelpMessage(Player player) {
