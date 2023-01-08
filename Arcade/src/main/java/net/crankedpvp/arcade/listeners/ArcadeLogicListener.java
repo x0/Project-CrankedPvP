@@ -82,7 +82,7 @@ public class ArcadeLogicListener implements Listener {
             arcadeManager.endMatch(event.getEntity().getUniqueId());
             killer.sendMessage(CC.translate(Language.MATCH_KILLED.getMessage().replace("{victim}", event.getEntity().getName())));
             Bukkit.broadcastMessage(Language.MATCH_KILLED_BROADCAST.getMessage().replace("{killer}", killer.getName()).replace("{killed}", event.getEntity().getName()));
-            CooldownUtils.registerCooldown(killer, new GracePeriod("arcadeGracePeriod", 60));
+            CooldownUtils.registerCooldown(killer, new GracePeriod("arcadeGracePeriod", 30));
 
         }
     }

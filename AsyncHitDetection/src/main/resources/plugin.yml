@@ -3,10 +3,7 @@ author: "frash23"
 version: ${git.total.commit.count}.0
 description: "§fCommit ID: §a${git.commit.id.abbrev}"
 website: https://crankedpvp.net/
-main: net.crankedpvp.hitdetection.HitDetectionPlugin
-depend: [ ProtocolLib ]
-softdepend: [ WorldGuard ]
-commands:
-  hitdetection:
-    aliases: [ chd ]
-    permission: cranked.admin
+main: net.crankedpvp.hitdetection.Transactions
+softdepend:
+  - ProtocolLib
+  - packetevents
