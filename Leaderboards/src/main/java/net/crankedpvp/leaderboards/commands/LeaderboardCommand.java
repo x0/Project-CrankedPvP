@@ -28,16 +28,11 @@ public class LeaderboardCommand extends CommandBase {
 
     @SubCommand("sync")
     @Permission("cranked.admin")
-    public void syncCommand(CommandSender commandSender) {
-        long millis = System.currentTimeMillis();
-        LeaderboardsPlugin.getInstance().setLeaderboardsInventory(new LeaderboardsInventory());
-        commandSender.sendMessage(CC.translate("&aLeaderboards synced in " + (System.currentTimeMillis() - millis) + "ms"));
-    }
-
-    @SubCommand("sync")
-    @Permission("cranked.admin")
     public void locationCommand(CommandSender commandSender) {
         long millis = System.currentTimeMillis();
+        for(Leaderboard leaderboard : LeaderboardsPlugin.getInstance().getLeaderboardRegister().getLeaderboards()) {
+            LeaderboardsAPI.updateLeaderboard(leaderboard);
+        }
         LeaderboardsPlugin.getInstance().setLeaderboardsInventory(new LeaderboardsInventory());
         commandSender.sendMessage(CC.translate("&aLeaderboards synced in " + (System.currentTimeMillis() - millis) + "ms"));
     }
@@ -46,7 +41,7 @@ public class LeaderboardCommand extends CommandBase {
     @Permission("cranked.admin")
     public void print(CommandSender commandSender, String leaderboardName) {
         Leaderboard leaderboard = this.plugin.getLeaderboardRegister().getLeaderboardFromID(leaderboardName);
-        for(String string : LeaderboardsAPI.topPlayersInLeaderBoard(leaderboard)) {
+        for(String string : LeaderboardsAPI.leaderboardListMap.get(leaderboard)) {
             Bukkit.broadcastMessage(CC.translate(string));
         }
     }

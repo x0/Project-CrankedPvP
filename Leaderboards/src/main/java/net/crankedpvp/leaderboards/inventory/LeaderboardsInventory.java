@@ -34,7 +34,7 @@ public class LeaderboardsInventory {
 
     private void addLeaderboardItemToInventory(Leaderboard leaderboard) {
         ItemBuilder itemBuilder = new ItemBuilder(leaderboard.getMaterial(), leaderboard.getSecondaryColor() + leaderboard.getName() + " Leaderboard");
-        for(String string : LeaderboardsAPI.topPlayersInLeaderBoard(leaderboard)) {
+        for(String string : LeaderboardsAPI.leaderboardListMap.get(leaderboard)) {
             itemBuilder.addLoreLine(string);
         }
         this.leaderboardInventory.addItem(new GuiItem(itemBuilder.colorize().build()));

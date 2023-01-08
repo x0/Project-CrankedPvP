@@ -5,14 +5,13 @@ import com.gmail.filoghost.holographicdisplays.api.HologramsAPI;
 import lombok.Getter;
 import lombok.Setter;
 import me.mattstudios.mf.base.CommandManager;
-import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.leaderboards.commands.LeaderboardCommand;
 import net.crankedpvp.leaderboards.inventory.LeaderboardsInventory;
 import net.crankedpvp.leaderboards.listeners.PlayerDeathListener;
 import net.crankedpvp.leaderboards.struct.LeaderboardRegister;
 import net.crankedpvp.leaderboards.struct.PlayerStatsManager;
 import net.crankedpvp.leaderboards.tasks.HologramUpdateTask;
-import net.crankedpvp.leaderboards.tasks.UpdateLeaderboardInventoryTask;
+import net.crankedpvp.leaderboards.tasks.LeaderboardUpdateTask;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -46,15 +45,17 @@ public class LeaderboardsPlugin extends JavaPlugin {
 
         this.playerStatsManager = new PlayerStatsManager(this);
         this.playerStatsManager.loadAll();
-        this.getServer().getScheduler().runTaskLater(this, () -> this.leaderboardsInventory = new LeaderboardsInventory(), 20L);
 
-        this.registerListeners();
-        this.hologram= HologramsAPI.createHologram(this, this.getLeaderboardRegister().getHologramLocation());
+        new LeaderboardUpdateTask().runTaskTimer(this, 0L, 300 * 20L);
+
+        this.hologram = HologramsAPI.createHologram(this, this.getLeaderboardRegister().getHologramLocation());
         for (int i = 0; i < 11; i++) {
             hologram.appendTextLine("");
         }
-        new HologramUpdateTask().runTaskTimer(this, 0L, 10*20);
-        new UpdateLeaderboardInventoryTask().runTaskTimer(this, 0L, 300 * 20L);
+
+
+        this.registerListeners();
+        new HologramUpdateTask().runTaskTimer(this, 60L, 10 * 20L);
     }
 
     private void registerListeners() {
