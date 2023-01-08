@@ -1,7 +1,9 @@
 package net.crankedpvp.crankedarmor.struct;
 
+import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
+import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
@@ -91,6 +93,31 @@ public abstract class ArmorSet implements Listener {
 
     public String getColorAsString() {
         return this.getDisplayName().split("&l")[0];
+    }
+
+    public String getNameWithColor() {
+        return this.getColorAsString() + StringUtils.getProperCase(this.getName());
+    }
+
+    public ItemStack buildHeroicUpgrade(int chance) {
+        if(!(this instanceof Heroic)) {
+            CrankedArmor.getInstance().getServer().getLogger().info(this.getName() + " is not heroicable");
+            return null;
+        }
+
+        ItemBuilder itemBuilder = new ItemBuilder(Material.INK_SACK, 1, (short) 11);
+        itemBuilder.setName("&e&lHeroic (" + this.getDisplayName() + "&e&l) Upgrade");
+        itemBuilder.setLore("&7Drag n Drop this item onto any " + this.getNameWithColor(),
+                "&7armor piece for a &e" + chance + "% &7chance",
+                "&7to empower it with heroic buffs",
+                "",
+                "&eAbilities",
+                "&f • &eSame armor strength as diamond armor",
+                "&f • &e-5% Incoming Damage");
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        nbtItem.setString("crankedCustomItem", "heroicUpgrade");
+        nbtItem.setString("heroicType", this.getID());
+        return nbtItem.getItem();
     }
 
     public ItemStack buildWeaponItem(Material material) {

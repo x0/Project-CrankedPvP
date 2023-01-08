@@ -8,6 +8,7 @@ import net.crankedpvp.crankedarmor.inventory.ArmorSetsInventory;
 import net.crankedpvp.crankedarmor.language.Language;
 import net.crankedpvp.crankedarmor.language.LanguageHandler;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.cache.ArmorSetCache;
 import net.crankedpvp.crankedarmor.struct.config.ArmorConfigManager;
@@ -17,7 +18,9 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.GodsetUtils;
+import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
+import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -232,6 +235,31 @@ public class AdminArmorSetCommand extends CommandBase {
         if (sender instanceof Player) {
             armorSet.givePlayerArmorSetBundle((Player) sender, true, random);
         }
+    }
+
+    @SubCommand("heroic")
+    @Alias("hero")
+    @WrongUsage("&cUsage: /ca heroic <armorset> <chance> [player]")
+    @Permission("cranked.admin")
+    public void heroicCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#range:1-100") final Integer chance, @Optional @Completion("#players") Player player) {
+
+        if(player == null) player = (Player) sender;
+
+        if (armorSet == null) {
+            Language.INVALID_ARMOR_SET.send(sender);
+            return;
+        }
+
+        if(!(armorSet instanceof Heroic)) {
+            SoundUtils.tryPlayErrorSound(player);
+            player.sendMessage(CC.translate("&cThis set can not be heroicified"));
+            return;
+        }
+
+        player.getInventory().addItem(armorSet.buildHeroicUpgrade(chance));
+        player.playSound(player.getLocation(), Sound.LAVA_POP, 2.0f, 2.0f);
+        player.sendMessage(CC.translate("&aReceived heroic upgrade for " + armorSet.getNameWithColor() + " &aset"));
+
     }
 
     @SubCommand("reload")

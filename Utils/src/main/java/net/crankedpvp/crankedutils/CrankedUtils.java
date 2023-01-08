@@ -1,17 +1,19 @@
 package net.crankedpvp.crankedutils;
 
+import lombok.Getter;
 import lombok.SneakyThrows;
+import me.mattstudios.mf.base.CommandManager;
+import me.mattstudios.mf.base.components.TypeResult;
+import net.crankedpvp.crankedutils.commands.DebugModifierCommand;
 import net.crankedpvp.crankedutils.commands.DebugPotionsCommand;
 import net.crankedpvp.crankedutils.commands.ReloadConfigCommand;
 import net.crankedpvp.crankedutils.listeners.ArmorListener;
+import net.crankedpvp.crankedutils.modifiers.ModifierType;
 import net.crankedpvp.crankedutils.potion.PotionManager;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.FactionUtils;
-import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import net.crankedpvp.crankedutils.utils.config.ConfigManager;
-import lombok.Getter;
-import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.crankedutils.utils.cosmicgui.GUIListener;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.PluginManager;
@@ -49,13 +51,22 @@ public class CrankedUtils extends JavaPlugin {
         //pm.registerEvents(new PotionEffectListener(), this);
 
         this.commandManager = new CommandManager(this);
+        this.registerCommandParameters();
         this.commandManager.register(new ReloadConfigCommand(this));
         this.commandManager.register(new DebugPotionsCommand());
+        this.commandManager.register(new DebugModifierCommand());
 
         this.potionManager = new PotionManager();
 
         FactionUtils.init();
 
+    }
+
+    private void registerCommandParameters() {
+        this.commandManager.getParameterHandler().register(ModifierType.class, argument -> {
+            ModifierType modifierType = ModifierType.valueOf(String.valueOf(argument).toUpperCase());
+            return new TypeResult(modifierType, argument);
+        });
     }
 
     @Override

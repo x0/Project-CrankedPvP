@@ -9,6 +9,7 @@ import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.modifiers.AttributeModifier;
 import net.crankedpvp.crankedutils.modifiers.ModifierType;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
+import net.crankedpvp.crankedutils.utils.Pair;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.holywhitescrolls.HolyWhitescrollAPI;
 import org.bukkit.Material;
@@ -20,6 +21,7 @@ import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
@@ -83,7 +85,8 @@ public abstract class AdminWeapon implements Listener {
             if(customItems.equipHolyWhiteScroll()) itemStack = HolyWhitescrollAPI.addHolyWhitescrollToItem(itemStack);
         }
         if(this instanceof IHook) {
-            itemStack = AttributeModifier.applyModification(itemStack, ModifierType.ATTACK_DAMAGE, 7);
+            Pair<ModifierType, Double> modifierTypePair = new Pair<>(ModifierType.ATTACK_DAMAGE, 7D);
+            itemStack = AttributeModifier.applyModifications(itemStack, Collections.singletonList(modifierTypePair));
         }
         if(this instanceof IVanillaEnchantments) itemStack.addUnsafeEnchantments(((IVanillaEnchantments) this).getVanillaEnchantments());
 

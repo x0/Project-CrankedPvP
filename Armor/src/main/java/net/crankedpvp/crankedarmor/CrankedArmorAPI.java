@@ -18,6 +18,35 @@ import java.util.Objects;
 
 public class CrankedArmorAPI {
 
+    public static boolean isHeroicUpgrade(ItemStack itemStack) {
+        if(ItemUtils.isAirOrNull(itemStack)) return false;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        if(!nbtItem.hasKey("crankedCustomItem")) return false;
+        return Objects.equals(nbtItem.getString("crankedCustomItem"), "heroicUpgrade");
+    }
+
+    public static boolean isArmorSet(ItemStack itemStack) {
+        if(!ItemUtils.isArmor(itemStack)) return false;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        NBTCompound cosmicData = nbtItem.getCompound("cosmicData");
+        if(cosmicData == null) return false;
+        return cosmicData.hasKey("armorSetType");
+    }
+
+    public static ArmorSet getArmorSetFromItem(ItemStack itemStack) {
+        if(!isArmorSet(itemStack)) return null;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        NBTCompound cosmicData = nbtItem.getCompound("cosmicData");
+        if(cosmicData == null) return null;
+        return CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID(cosmicData.getString("armorSetType"));
+    }
+
+    public static ArmorSet getArmorSetFromHeroicUpgrade(ItemStack itemStack) {
+        if(!isHeroicUpgrade(itemStack)) return null;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        return CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID(nbtItem.getString("heroicType"));
+    }
+
     public static ArmorSet getSetTypeOnItem(ItemStack item) {
         if (item == null || item.getType() == Material.AIR)
             return null;

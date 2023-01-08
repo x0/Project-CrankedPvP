@@ -1,12 +1,17 @@
 package net.crankedpvp.crankedutils.modifiers;
 
+import de.tr7zw.nbtapi.NBTCompound;
+import de.tr7zw.nbtapi.NBTItem;
+import net.crankedpvp.crankedutils.utils.Pair;
 import net.minecraft.server.v1_8_R3.*;
 import org.bukkit.craftbukkit.v1_8_R3.inventory.CraftItemStack;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.List;
+
 public class AttributeModifier {
 
-    public static ItemStack applyModification(ItemStack itemStack, ModifierType modifierType, double amount) {
+    public static ItemStack applyModifications(ItemStack itemStack, List<Pair<ModifierType, Double>> modifierTypePairs) {
         net.minecraft.server.v1_8_R3.ItemStack nmsStack = CraftItemStack.asNMSCopy(itemStack);
         NBTTagCompound compound = nmsStack.getTag();
         if (compound == null) {
@@ -14,18 +19,32 @@ public class AttributeModifier {
             nmsStack.setTag(compound);
             compound = nmsStack.getTag();
         }
+
         NBTTagList modifiers = new NBTTagList();
-        NBTTagCompound healthboost = new NBTTagCompound();
-        healthboost.set("AttributeName", new NBTTagString(modifierType.getModifier()));
-        healthboost.set("Name", new NBTTagString(modifierType.getModifier()));
-        healthboost.set("Amount", new NBTTagDouble(amount));
-        healthboost.set("Operation", new NBTTagInt(0));
-        healthboost.set("UUIDLeast", new NBTTagInt(894654));
-        healthboost.set("UUIDMost", new NBTTagInt(2872));
-        modifiers.add(healthboost);
+
+        for(Pair<ModifierType, Double> modifierTypePair : modifierTypePairs) {
+            ModifierType modifierType = modifierTypePair.getLeft();
+            Double amount = modifierTypePair.getRight();
+
+            NBTTagCompound nbtTagCompound = new NBTTagCompound();
+            nbtTagCompound.set("AttributeName", new NBTTagString(modifierType.getModifier()));
+            nbtTagCompound.set("Name", new NBTTagString(modifierType.getModifier()));
+            nbtTagCompound.set("Amount", new NBTTagDouble(amount));
+            nbtTagCompound.set("Operation", new NBTTagInt(0));
+            nbtTagCompound.set("UUIDLeast", new NBTTagInt(894654));
+            nbtTagCompound.set("UUIDMost", new NBTTagInt(2872));
+
+            modifiers.add(nbtTagCompound);
+        }
         compound.set("AttributeModifiers", modifiers);
         nmsStack.setTag(compound);
         return CraftItemStack.asBukkitCopy(nmsStack);
+    }
+
+    public static double getModificationAmount(ItemStack itemStack, ModifierType modifierType) {
+        NBTItem nbtItem = new NBTItem(itemStack);
+        NBTCompound nbtCompound = nbtItem.getCompound("AttributeModifiers");
+        return nbtCompound.getDouble("Amount");
     }
 
 }
