@@ -32,7 +32,7 @@ import java.util.concurrent.ThreadLocalRandom;
 @Setter
 public class UnderworldPlayer implements NewKeyToSave<UUID> {
 
-    public static final long BAN_LENGTH_IN_MS = 900000;
+    public static final long BAN_LENGTH_IN_MS = 1;
 
     @Getter(AccessLevel.PRIVATE)
     @Setter(AccessLevel.PRIVATE)

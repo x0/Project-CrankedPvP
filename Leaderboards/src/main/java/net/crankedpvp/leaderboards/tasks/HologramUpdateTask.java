@@ -19,7 +19,7 @@ public class HologramUpdateTask extends BukkitRunnable {
         Leaderboard leaderboard = LeaderboardsAPI.selectRandomLeaderboard();
         ((TextLine)hologram.getLine(0)).setText(CC.translate(leaderboard.getPrimaryColor() + "&l" + leaderboard.getName() + " Leaderboard"));
         List<String> stringList = LeaderboardsAPI.topPlayersInLeaderBoard(leaderboard);
-        for (int i = 1; i < stringList.size(); i++) {
+        for (int i = 1; i < stringList.size()+1; i++) {
             ((TextLine)hologram.getLine(i)).setText(CC.translate(stringList.get(i-1)));
         }
 

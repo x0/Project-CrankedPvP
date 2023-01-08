@@ -50,7 +50,7 @@ public class LeaderboardsPlugin extends JavaPlugin {
 
         this.registerListeners();
         this.hologram= HologramsAPI.createHologram(this, this.getLeaderboardRegister().getHologramLocation());
-        for (int i = 0; i < 11; i++) {
+        for (int i = 0; i < 12; i++) {
             hologram.appendTextLine("");
         }
         new HologramUpdateTask().runTaskTimer(this, 0L, 10*20);
