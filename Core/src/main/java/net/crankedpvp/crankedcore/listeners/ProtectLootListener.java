@@ -72,11 +72,14 @@ public class ProtectLootListener implements Listener {
             return;
         }
 
+        long timeLeft = (System.currentTimeMillis() - valuePair.getRight());
+        timeLeft = timeLeft / 1000;
+        if(timeLeft <= 0) {
+            protectedLoot.remove(event.getItem());
+            return;
+        }
         event.setCancelled(true);
         if (CooldownUtils.isCooldownActive(event.getPlayer(), "lootprotect-pickup-notify")) return;
-        long timeLeft = (System.currentTimeMillis() - valuePair.getRight());
-        if(timeLeft < 0) protectedLoot.remove(event.getItem());
-        timeLeft = timeLeft / 1000;
         //long timeLeft = pickupDelay - (int) Math.floor((System.currentTimeMillis() - valuePair.getRight()) / 50d);
         CooldownUtils.registerCooldown(event.getPlayer(), new LootProtectCooldown("lootprotect-pickup-notify", 3));
         event.getPlayer().sendMessage(CC.translate("&6&lLoot Protection &8➥ &7You cannot pick this item up for &f" + timeLeft + "s&7!"));

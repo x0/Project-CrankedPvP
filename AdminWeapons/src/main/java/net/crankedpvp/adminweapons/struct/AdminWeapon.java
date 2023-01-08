@@ -12,7 +12,6 @@ import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.holywhitescrolls.HolyWhitescrollAPI;
 import org.bukkit.Material;
-import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
@@ -57,8 +56,6 @@ public abstract class AdminWeapon implements Listener {
         ItemBuilder itemBuilder = new ItemBuilder(getMaterial(), getDisplayName());
         itemBuilder.addLore(getLore());
         if(this instanceof IHook) itemBuilder.addLore(Arrays.asList("&7A powerful hoe that has the ability", "&7to harness Axe & Sword enchants.", ""));
-        itemBuilder.addEnchantment(Enchantment.DAMAGE_ALL, 5);
-        itemBuilder.addEnchantment(Enchantment.DURABILITY, 3);
         itemBuilder.setUnbreakable(true);
         itemBuilder.addItemFlag(ItemFlag.HIDE_ATTRIBUTES).addItemFlag(ItemFlag.HIDE_UNBREAKABLE);
         NBTItem wrapper = new NBTItem(itemBuilder.colorize().build());
@@ -68,7 +65,6 @@ public abstract class AdminWeapon implements Listener {
         cosmicData.setString("adminWeaponType", this.getID());
         ItemStack itemStack = wrapper.getItem();
 
-        if(this instanceof IVanillaEnchantments) itemStack.addUnsafeEnchantments(((IVanillaEnchantments) this).getVanillaEnchantments());
         if(this instanceof ICustomEnchantments) {
             EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
             enchantedItemBuilder.addEnchantments(((ICustomEnchantments) this).getCustomEnchantments());
@@ -86,7 +82,12 @@ public abstract class AdminWeapon implements Listener {
             itemStack = enchantedItemBuilder.build();
             if(customItems.equipHolyWhiteScroll()) itemStack = HolyWhitescrollAPI.addHolyWhitescrollToItem(itemStack);
         }
-        return (this instanceof IHook) ? AttributeModifier.applyModification(itemStack, ModifierType.ATTACK_DAMAGE, 7) : itemStack;
+        if(this instanceof IHook) {
+            itemStack = AttributeModifier.applyModification(itemStack, ModifierType.ATTACK_DAMAGE, 7);
+        }
+        if(this instanceof IVanillaEnchantments) itemStack.addUnsafeEnchantments(((IVanillaEnchantments) this).getVanillaEnchantments());
+
+        return itemStack;
     }
 
 

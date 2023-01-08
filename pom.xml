@@ -68,6 +68,7 @@
         <module>Showcase</module>
         <module>WildernessPvP</module>
         <module>Arcade</module>
+        <module>AsyncHitDetection</module>
     </modules>
 
     <properties>
