@@ -172,7 +172,7 @@ public class UnderworldPlayerListeners implements Listener {
             return;
         }
 
-        this.underworldPlayerManager.getOrCreate(event.getEntity()).updateBanTime();
+        //this.underworldPlayerManager.getOrCreate(event.getEntity()).updateBanTime();
         event.getEntity().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You are now &cbanned&7 from the Underworld for &c" + TimeUtils.formatSeconds(UnderworldPlayer.BAN_LENGTH_IN_MS/1000) + "&7."));
     }
 
