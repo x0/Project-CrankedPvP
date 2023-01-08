@@ -167,13 +167,13 @@ public class UnderworldPlayerListeners implements Listener {
 
         event.getDrops().clear();
 
-        if (event.getEntity().hasPermission("cranked.admin")) {
+        /*if (event.getEntity().hasPermission("cranked.admin")) {
             event.getEntity().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You were &c&lNOT&r&7 banned from the underworld because you have the \"cranked.admin\" permission."));
             return;
-        }
+        }*/
 
         //this.underworldPlayerManager.getOrCreate(event.getEntity()).updateBanTime();
-        event.getEntity().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You are now &cbanned&7 from the Underworld for &c" + TimeUtils.formatSeconds(UnderworldPlayer.BAN_LENGTH_IN_MS/1000) + "&7."));
+        //event.getEntity().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You are now &cbanned&7 from the Underworld for &c" + TimeUtils.formatSeconds(UnderworldPlayer.BAN_LENGTH_IN_MS/1000) + "&7."));
     }
 
     @EventHandler
