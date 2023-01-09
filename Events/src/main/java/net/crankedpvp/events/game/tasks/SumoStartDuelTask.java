@@ -1,6 +1,6 @@
 package net.crankedpvp.events.game.tasks;
 
-import com.cosmicpvp.cosmicutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.events.game.MiniGameState;
 import net.crankedpvp.events.game.games.SumoMiniGame;
 import net.crankedpvp.events.game.players.SumoPlayer;

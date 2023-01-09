@@ -6,7 +6,6 @@ import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
 import com.google.common.collect.ImmutableBiMap;
 import lombok.Getter;
-import me.ifamasssxd.cosmicmysterychest.CosmicMysteryChest;
 import net.crankedpvp.events.EventsPlugin;
 import net.crankedpvp.events.game.MiniGame;
 import net.crankedpvp.events.game.MiniGameOptions;
@@ -49,7 +48,7 @@ public class ParkourMiniGame extends MiniGame<ParkourPlayer> {
     private final ItemStack leaveItem;
 
     public ParkourMiniGame(EventsPlugin plugin) {
-        super(plugin, MiniGameType.PARKOUR, new HashMap<>(), MiniGameOptions.builder().excludedBlockedCommands(new String[]{"parkour"}).build(), CosmicMysteryChest.get().getChestManager().getMysteryChestMap().get("ParkourLootbox"), Material.FEATHER);
+        super(plugin, MiniGameType.PARKOUR, new HashMap<>(), MiniGameOptions.builder().excludedBlockedCommands(new String[]{"parkour"}).build(), Material.FEATHER);
         this.plugin = plugin;
 
         this.startTime = 0;

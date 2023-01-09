@@ -1,7 +1,6 @@
 package net.crankedpvp.events.game.games;
 
-import com.cosmicpvp.cosmicutils.utils.CC;
-import me.ifamasssxd.cosmicmysterychest.CosmicMysteryChest;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.events.EventsPlugin;
 import net.crankedpvp.events.game.MiniGame;
 import net.crankedpvp.events.game.MiniGameOptions;
@@ -41,7 +40,6 @@ public class SpleefMiniGame extends MiniGame<SpleefPlayer> {
                         .blockBreak(true)
                         .itemPickUp(true)
                         .build(),
-                CosmicMysteryChest.get().getChestManager().getMysteryChestMap().get("SpleefLootbox"),
                 Material.SNOW_BALL
         );
         this.plugin = plugin;

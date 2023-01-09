@@ -1,16 +1,12 @@
 package net.crankedpvp.events.game;
 
-import com.cosmicpvp.cosmicutils.utils.CC;
-import com.mashape.unirest.http.exceptions.UnirestException;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.SneakyThrows;
-import me.ifamasssxd.cosmicmysterychest.CosmicMysteryChest;
-import me.ifamasssxd.cosmicmysterychest.struct.MysteryChest;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.events.EventsPlugin;
 import net.crankedpvp.events.utils.Utils;
 import net.crankedpvp.events.utils.configuration.AbstractConfig;
-import net.astropvp.giftcardshop.GiftcardAPI;
 import org.bukkit.*;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Entity;
@@ -46,14 +42,13 @@ public abstract class MiniGame<T extends MiniGamePlayer> implements Listener {
     private final int countdownTime;
     private final List<String> rewardCommands;
     private final Set<T> spectators;
-    private final MysteryChest mysteryChest;
     private final Material guiMaterial;
 
     @Setter
     private MiniGameState miniGameState;
 
     @SneakyThrows
-    protected MiniGame(EventsPlugin plugin, MiniGameType miniGameType, Map<UUID, T> participantsMap, MiniGameOptions miniGamesOptions, MysteryChest mysteryChest, Material guiMaterial) {
+    protected MiniGame(EventsPlugin plugin, MiniGameType miniGameType, Map<UUID, T> participantsMap, MiniGameOptions miniGamesOptions, Material guiMaterial) {
         this.miniGameType = miniGameType;
         this.miniGameState = MiniGameState.NOT_STARTED;
         this.miniGamesOptions = miniGamesOptions;
@@ -70,13 +65,12 @@ public abstract class MiniGame<T extends MiniGamePlayer> implements Listener {
 
         this.spawnLocation = this.getLocationFromConfig(configuration.getConfigurationSection("spawn-location"));
         this.rewardCommands = this.configuration.getStringList("rewards");
-        this.mysteryChest = mysteryChest;
         this.guiMaterial = guiMaterial;
 
     }
 
     protected MiniGame(EventsPlugin plugin, MiniGameType miniGameType) {
-        this(plugin, miniGameType, new HashMap<>(), MiniGameOptions.builder().build(), CosmicMysteryChest.get().getChestManager().getMysteryChestMap().get("BloodyNote"), Material.STONE);
+        this(plugin, miniGameType, new HashMap<>(), MiniGameOptions.builder().build(), Material.STONE);
     }
 
     public void addParticipant(T participant) {
@@ -203,15 +197,6 @@ public abstract class MiniGame<T extends MiniGamePlayer> implements Listener {
 
     public void giveWinnerRewards(Player player) {
         this.getRewardCommands().forEach(command -> Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("{player}", player.getName())));
-        try {
-            if (Math.random() < 0.1) {
-                GiftcardAPI.createGiftCard(player, 10);
-            } else {
-               player.sendMessage(CC.translate("&c&l(!)&c Unfortunately you didn't get a 5$ Buycraft Giftcard, better luck next time!"));
-            }
-        } catch (IOException | UnirestException | ParseException e) {
-            e.printStackTrace();
-        }
     }
 
     public void giveWinnerRewards(T miniGamePlayer) {

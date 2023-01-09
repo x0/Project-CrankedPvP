@@ -1,14 +1,12 @@
 package net.crankedpvp.events.game.games;
 
 import lombok.Getter;
-import me.ifamasssxd.cosmicmysterychest.CosmicMysteryChest;
 import net.crankedpvp.events.EventsPlugin;
 import net.crankedpvp.events.game.MiniGame;
 import net.crankedpvp.events.game.MiniGameOptions;
 import net.crankedpvp.events.game.MiniGameState;
 import net.crankedpvp.events.game.MiniGameType;
 import net.crankedpvp.events.game.players.SumoPlayer;
-import net.astropvp.astroevents.game.tasks.*;
 import net.crankedpvp.events.utils.Pair;
 import net.crankedpvp.events.utils.Utils;
 import net.crankedpvp.events.game.tasks.*;
@@ -41,7 +39,7 @@ public class SumoMiniGame extends MiniGame<SumoPlayer> {
     private final Map<UUID, SumoPlayer> tempMap;
 
     public SumoMiniGame(EventsPlugin plugin) {
-        super(plugin, MiniGameType.SUMO, new LinkedMap<>(), MiniGameOptions.builder().excludedBlockedCommands(new String[]{"sumo"}).build(), CosmicMysteryChest.get().getChestManager().getMysteryChestMap().get("SumoLootbox"), Material.STICK);
+        super(plugin, MiniGameType.SUMO, new LinkedMap<>(), MiniGameOptions.builder().excludedBlockedCommands(new String[]{"sumo"}).build(), Material.STICK);
         this.plugin = plugin;
         this.duelPlayers = new Pair<>(null, null);
         this.tempMap = new HashMap<>();
