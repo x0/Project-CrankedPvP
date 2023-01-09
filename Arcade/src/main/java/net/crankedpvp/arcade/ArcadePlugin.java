@@ -36,7 +36,7 @@ public class ArcadePlugin extends JavaPlugin {
         this.arcadeRegionChecker = new ArcadeRegionChecker();
         this.arcadeHiderTask = new ArcadeHiderTask();
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, arcadeRegionChecker, 20L, 10L);
-        Bukkit.getScheduler().scheduleSyncRepeatingTask(this, arcadeHiderTask, 20L, 15L);
+        Bukkit.getScheduler().scheduleSyncRepeatingTask(this, arcadeHiderTask, 20L, 5L);
         PluginUtils.registerListeners(this, new ArcadeLogicListener(this));
         PluginUtils.registerListeners(this, new SignListener());
 

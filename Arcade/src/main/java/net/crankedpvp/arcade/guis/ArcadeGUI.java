@@ -36,7 +36,7 @@ public class ArcadeGUI {
         ItemBuilder itemBuilder = new ItemBuilder(
                 Material.STAINED_CLAY, 1, DyeColor.GREEN.getWoolData())
                 .setName("&d&lArcade Warp")
-                .addLoreLine("&7This are is a warp meant")
+                .addLoreLine("&7This area is a warp meant")
                 .addLoreLine("&7only for the warriors who hold")
                 .addLoreLine("&7the greatest sets of armor on")
                 .addLoreLine("&7the realm. You must have an armor")

@@ -97,7 +97,12 @@ public class ArcadeLogicListener implements Listener {
 
     @EventHandler
     public void teleportTo(PlayerTeleportEvent event) {
-        if (event.getTo().getWorld().getName().equals(ArcadeAPI.WORLD_NAME) && !event.getPlayer().hasPermission("cranked.admin")) {
+        if (event.getTo().getWorld().getName().equals(ArcadeAPI.WORLD_NAME)) {
+            if(event.getPlayer().hasPermission("cranked.admin") || StaffPlugin.getInstance().getStaffManager().isPlayerInStaffMode(event.getPlayer())) {
+                event.getPlayer().setFlying(true);
+                event.getPlayer().setAllowFlight(true);
+                return;
+            }
             event.getPlayer().setFlying(false);
             event.getPlayer().setAllowFlight(false);
         }
@@ -113,21 +118,13 @@ public class ArcadeLogicListener implements Listener {
         }
     }
 
-    @EventHandler
-    public void onFly(PlayerToggleFlightEvent event) {
-        if (!event.getPlayer().getWorld().getName().equals(ArcadeAPI.WORLD_NAME)) return;
-        if (event.getPlayer().hasPermission("cranked.admin")) return;
-        event.setCancelled(true);
-    }
-
-
     @EventHandler (priority = EventPriority.LOWEST)
     public void onCommand(PlayerCommandPreprocessEvent event) {
         if (!event.getPlayer().getWorld().getName().equals(ArcadeAPI.WORLD_NAME)) return;
         Player player = event.getPlayer();
-        if (player.hasPermission("cranked.admin")) {
-            return;
-        }
+        if (player.hasPermission("cranked.admin")) return;
+        if(StaffPlugin.getInstance().getStaffManager().isPlayerInStaffMode(event.getPlayer())) return;
+
         String command = event.getMessage().replace("/", "");
         List<String> whitelistedCommands = Language.WHITELISTED_COMMANDS.getValuesAsList();
 
