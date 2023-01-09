@@ -8,6 +8,7 @@ import net.crankedpvp.arcade.struct.ArcadeManager;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.staff.StaffPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -96,7 +97,7 @@ public class ArcadeLogicListener implements Listener {
 
     @EventHandler
     public void teleportTo(PlayerTeleportEvent event) {
-        if (event.getTo().getWorld().getName().equals(ArcadeAPI.WORLD_NAME) && event.getCause() != PlayerTeleportEvent.TeleportCause.ENDER_PEARL && !event.getPlayer().hasPermission("cranked.admin")) {
+        if (event.getTo().getWorld().getName().equals(ArcadeAPI.WORLD_NAME) && !event.getPlayer().hasPermission("cranked.admin")) {
             event.getPlayer().setFlying(false);
             event.getPlayer().setAllowFlight(false);
         }
@@ -105,7 +106,7 @@ public class ArcadeLogicListener implements Listener {
     @EventHandler
     public void teleportToNoSet(PlayerTeleportEvent event) {
         if (event.getTo().getWorld().getName().equals(ArcadeAPI.WORLD_NAME) && event.getCause() != PlayerTeleportEvent.TeleportCause.ENDER_PEARL && !event.getPlayer().hasPermission("cranked.admin")) {
-            if (CrankedArmorAPI.getCurrentArmorSet(event.getPlayer()) == null) {
+            if (CrankedArmorAPI.getCurrentArmorSet(event.getPlayer()) == null && !StaffPlugin.getInstance().getStaffManager().isPlayerInStaffMode(event.getPlayer())) {
                 event.setCancelled(true);
                 Language.TELEPORT_NO_SET.send(event.getPlayer());
             }
