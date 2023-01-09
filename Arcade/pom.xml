@@ -25,6 +25,10 @@
             <artifactId>Armor</artifactId>
             <groupId>net.crankedpvp</groupId>
         </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Staff</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

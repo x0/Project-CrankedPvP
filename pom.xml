@@ -222,6 +222,11 @@
             </dependency>
             <dependency>
                 <groupId>net.crankedpvp</groupId>
+                <artifactId>Staff</artifactId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
+                <groupId>net.crankedpvp</groupId>
                 <artifactId>Lootboxes</artifactId>
                 <version>1.0</version>
             </dependency>
