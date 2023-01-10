@@ -1,11 +1,11 @@
 package net.crankedpvp.crankedpets.pets;
 
 import net.crankedpvp.crankedpets.CrankedPets;
-import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
@@ -48,7 +48,8 @@ public class TitanPet extends Pet implements Listener {
     public List<String> getPerks() {
         return Arrays.asList(
                 "&7Clear all debuffs",
-                "&71.25x Outgoing damage (5s)",
+                "&71.1x Outgoing damage (5s)",
+                "&71.15x Outgoing critical damage (5s)",
                 "&7Automatic /fix all"
         );
     }
@@ -76,7 +77,7 @@ public class TitanPet extends Pet implements Listener {
         CooldownUtils.registerCooldown(player, new PetCooldown(getID(), getCooldownInSeconds()));
         player.updateInventory();
 
-        Bukkit.getScheduler().runTaskLater(CrankedPets.getInstance(), () -> this.titanAbility.remove(player), this.cooldown * 20L);
+        Bukkit.getScheduler().runTaskLater(CrankedPets.getInstance(), () -> this.titanAbility.remove(player), this.duration * 20L);
     }
 
     @EventHandler
@@ -86,6 +87,9 @@ public class TitanPet extends Pet implements Listener {
         if(!(event.getDamager() instanceof Player)) return;
         Player player = (Player)event.getDamager();
         if(!this.titanAbility.contains(player)) return;
-        super.getDamageHandler().increaseDamage(25, event, "TitanPet");
+        super.getDamageHandler().increaseDamage(10, event, "TitanPet");
+        if(PVPUtils.isCritical(player)) {
+            super.getDamageHandler().increaseDamage(15, event, "TitanPetCritical");
+        }
     }
 }

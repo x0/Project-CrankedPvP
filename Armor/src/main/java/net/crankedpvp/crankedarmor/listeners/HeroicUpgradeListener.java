@@ -5,7 +5,6 @@ import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
-import net.crankedpvp.crankedutils.modifiers.AttributeModifier;
 import net.crankedpvp.crankedutils.modifiers.ModifierType;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.Pair;
@@ -20,7 +19,6 @@ import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 
-import java.util.Arrays;
 import java.util.Objects;
 
 public class HeroicUpgradeListener implements Listener {
@@ -63,7 +61,7 @@ public class HeroicUpgradeListener implements Listener {
         itemStack.setItemMeta(leatherArmorMeta);
         Pair<ModifierType, Double> armorPair = new Pair<>(ModifierType.ARMOR, getArmorStrengthFromItem(material));
         Pair<ModifierType, Double> armorToughnessPair = new Pair<>(ModifierType.ARMOR_TOUGHNESS, 2D);
-        itemStack = AttributeModifier.applyModifications(itemStack, Arrays.asList(armorPair, armorToughnessPair));
+        //itemStack = AttributeModifier.applyModifications(itemStack, Arrays.asList(armorPair, armorToughnessPair));
         NBTItem nbtItem = new NBTItem(itemStack);
         nbtItem.setBoolean("heroic", true);
         return nbtItem.getItem();

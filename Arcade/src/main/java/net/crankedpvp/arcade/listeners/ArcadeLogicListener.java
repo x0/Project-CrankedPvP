@@ -118,6 +118,13 @@ public class ArcadeLogicListener implements Listener {
         }
     }
 
+    @EventHandler
+    public void onFly(PlayerToggleFlightEvent event) {
+        if (!event.getPlayer().getWorld().getName().equals(ArcadeAPI.WORLD_NAME)) return;
+        if (event.getPlayer().hasPermission("cranked.admin")) return;
+        event.setCancelled(true);
+    }
+
     @EventHandler (priority = EventPriority.LOWEST)
     public void onCommand(PlayerCommandPreprocessEvent event) {
         if (!event.getPlayer().getWorld().getName().equals(ArcadeAPI.WORLD_NAME)) return;

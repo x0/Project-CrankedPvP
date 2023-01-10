@@ -41,6 +41,8 @@ public class LeaderboardCommand extends CommandBase {
     @Permission("cranked.admin")
     public void print(CommandSender commandSender, String leaderboardName) {
         Leaderboard leaderboard = this.plugin.getLeaderboardRegister().getLeaderboardFromID(leaderboardName);
+        Bukkit.broadcastMessage("");
+        Bukkit.broadcastMessage(leaderboard.getSecondaryColor() + leaderboard.getName() + " Leaderboard");
         for(String string : LeaderboardsAPI.leaderboardListMap.get(leaderboard)) {
             Bukkit.broadcastMessage(CC.translate(string));
         }

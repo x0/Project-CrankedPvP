@@ -34,24 +34,28 @@ public class PlayerListener implements Listener {
     @EventHandler
     public void onPickUpWhileInGame(PlayerPickupItemEvent event) {
         if (!DuelsAPI.isPlayerInDuel(event.getPlayer())) return;
+        if(!DuelsAPI.getDuelMatchByPlayer(event.getPlayer()).getDuelStatus().isActive()) return;
         event.setCancelled(true);
     }
 
     @EventHandler
     public void onBlockPlaceWhileInGame(BlockPlaceEvent event) {
         if (!DuelsAPI.isParticipant(event.getPlayer())) return;
+        if(!DuelsAPI.getDuelMatchByPlayer(event.getPlayer()).getDuelStatus().isActive()) return;
         event.setCancelled(true);
     }
 
     @EventHandler
     public void onBlockBreakWhileInGame(BlockBreakEvent event) {
         if (!DuelsAPI.isParticipant(event.getPlayer())) return;
+        if(!DuelsAPI.getDuelMatchByPlayer(event.getPlayer()).getDuelStatus().isActive()) return;
         event.setCancelled(true);
     }
 
     @EventHandler
     public void onDropWhileInGame(PlayerDropItemEvent event) {
         if (!DuelsAPI.isParticipant(event.getPlayer())) return;
+        if(!DuelsAPI.getDuelMatchByPlayer(event.getPlayer()).getDuelStatus().isActive()) return;
         event.setCancelled(true);
     }
 
