@@ -1,9 +1,14 @@
 package net.crankedpvp.leaderboards.struct;
 
 import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
+import org.bukkit.Bukkit;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Getter
 public class PlayerStats implements NewKeyToSave<UUID> {
@@ -40,6 +45,29 @@ public class PlayerStats implements NewKeyToSave<UUID> {
         this.underworldEssenceGained = 0;
         this.underworldSkipsUsed = 0;
         this.crateKeysOpened = 0;
+    }
+
+    public List<String> getAllStats() {
+        List<String> allStats = new ArrayList<>();
+        allStats.add("&6Player Stats: " + Bukkit.getOfflinePlayer(this.uuid).getName());
+        allStats.add("&2Kills: &7[&a" + this.kills + "&7]");
+        allStats.add("&4Deaths: &7[&c" + this.deaths + "&7]");
+        allStats.add("&3KDR: &7[&b" + this.getKDR() + "&7]");
+        allStats.add("&3Pets Used: &7[&b" + this.petsUsed + "&7]");
+        allStats.add("&5Star Items Applied: &7[&d" + this.starItemsApplied + "&7]");
+        allStats.add("&6Envoys Opened: &7[&e" + this.envoysOpened + "&7]");
+        allStats.add("&4Boss Kills: &7[&c" + this.bossKills + "&7]");
+        allStats.add("&1Mob Kills: &3[&a" + this.mobKills + "&7]");
+        allStats.add("&6EXP Gained: &7[&e" + this.expGained + "&7]");
+        allStats.add("&eAverage EXP Per Mob: &7[&6" + this.getAverageXPPerMobKilled() + "&7]");
+        allStats.add("&eCores Broken: &7[&6" + this.coresBroken + "&7]");
+        allStats.add("&bShards Spent: &7[&3" + this.shardsSpent + "&7]");
+        allStats.add("&cUnderworld Mobs Killed: &7[&4" + this.underworldMobsKilled + "&7]");
+        allStats.add("&3Underworld Essence Gained: &7[&b" + this.underworldEssenceGained + "&7]");
+        allStats.add("&bUnderworld Skips Used: &7[&3" + this.underworldSkipsUsed + "&7]");
+        allStats.add("&aCrate Keys Opened: &7[&2" + this.crateKeysOpened + "&7]");
+        allStats.add("");
+        return allStats.stream().map(CC::translate).collect(Collectors.toList());
     }
 
     public double getKDR() {

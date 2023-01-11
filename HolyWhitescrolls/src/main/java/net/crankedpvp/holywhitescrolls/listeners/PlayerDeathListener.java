@@ -27,6 +27,7 @@ public class PlayerDeathListener implements Listener {
     public PlayerDeathListener(HolyWhitescrollsPlugin plugin) {
         this.plugin = plugin;
         disabledWorlds.add("world_nether");
+        disabledWorlds.add("world_duels");
         disabledWorlds.add(ArcadeAPI.WORLD_NAME);
     }
 

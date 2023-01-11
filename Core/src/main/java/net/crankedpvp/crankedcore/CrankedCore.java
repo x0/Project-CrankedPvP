@@ -154,7 +154,8 @@ public class CrankedCore extends JavaPlugin {
                 new MagicalWaterBucketItem(),
                 new ProtectLootListener(this),
                 new WarpCommandListener(),
-                new AntiBrewingStandListener()
+                new AntiBrewingStandListener(),
+                new LastHitListener()
         );
 
     }

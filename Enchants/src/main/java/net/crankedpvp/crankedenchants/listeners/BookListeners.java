@@ -99,6 +99,7 @@ public class BookListeners implements Listener {
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
         if (!CrankedEnchantsAPI.isEnchantBook(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem())) return;
+        if (player.getWorld().getName().contains("underworld")) return;
 
         if (event.getCurrentItem().getType() == Material.DIAMOND_HOE) {
             NBTItem nbtItem = new NBTItem(event.getCurrentItem());

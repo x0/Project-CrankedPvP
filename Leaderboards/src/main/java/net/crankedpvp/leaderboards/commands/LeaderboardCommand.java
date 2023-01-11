@@ -7,6 +7,7 @@ import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import net.crankedpvp.leaderboards.LeaderboardsPlugin;
 import net.crankedpvp.leaderboards.inventory.LeaderboardsInventory;
 import net.crankedpvp.leaderboards.struct.Leaderboard;
+import net.crankedpvp.leaderboards.struct.PlayerStats;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -21,9 +22,17 @@ public class LeaderboardCommand extends CommandBase {
     }
 
     @Default
-    public void defaultCommand(Player player) {
-        LeaderboardsInventory leaderboardsInventory = this.plugin.getLeaderboardsInventory();
-        leaderboardsInventory.getUI().open(player);
+    public void defaultCommand(Player sender, @Optional Player toFind) {
+        if(toFind == null) {
+            LeaderboardsInventory leaderboardsInventory = this.plugin.getLeaderboardsInventory();
+            leaderboardsInventory.getUI().open(sender);
+            return;
+        }
+
+        PlayerStats playerStats = this.plugin.getPlayerStatsManager().getPlayerStats(toFind.getUniqueId());
+        for(String statString : playerStats.getAllStats()) {
+            sender.sendMessage(statString);
+        }
     }
 
     @SubCommand("sync")

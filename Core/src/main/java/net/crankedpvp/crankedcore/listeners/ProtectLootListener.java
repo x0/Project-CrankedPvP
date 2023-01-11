@@ -2,6 +2,7 @@ package net.crankedpvp.crankedcore.listeners;
 
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.cooldowns.LootProtectCooldown;
+import net.crankedpvp.crankedcore.data.LastHitCache;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.Pair;
@@ -35,7 +36,10 @@ public class ProtectLootListener implements Listener {
 
         Player victim = event.getEntity();
         Player killer = victim.getKiller();
-        if (killer == null) return;
+        if (killer == null) {
+            if(!LastHitCache.lastHitMap.containsKey(victim)) return;
+            killer = LastHitCache.lastHitMap.get(victim);
+        }
 
         UUID uuid = killer.getUniqueId();
         List<Item> items = new ArrayList<>();
@@ -49,6 +53,7 @@ public class ProtectLootListener implements Listener {
         killer.sendMessage(CC.translate("&6&lLoot Protection &8➥ &eThe player &f" + event.getEntity().getName() + "'s &7loot is protected for 60 seconds!"));
         //Language.LOOTPROTECT_STARTED.send(killer, str -> str.replace("%victim%", victim.getName()).replace("%seconds%", String.valueOf(pickupDelay / 20)));
 
+        Player finalKiller = killer;
         this.plugin.getServer().getScheduler().runTaskLater(this.plugin, () -> {
             // Check if items are removed
             for (Item item : items) {
@@ -58,7 +63,7 @@ public class ProtectLootListener implements Listener {
             }
 
             items.forEach(protectedLoot::remove);
-            killer.sendMessage(CC.translate("&6&lLoot Protection &8➥ &7The player &f" + event.getEntity().getName() + "'s &7loot is no longer protected!"));
+            finalKiller.sendMessage(CC.translate("&6&lLoot Protection &8➥ &7The player &f" + event.getEntity().getName() + "'s &7loot is no longer protected!"));
         }, pickupDelay * 20L);
     }
 
