@@ -44,7 +44,7 @@ public class BlackoutBlindfold extends StarItem {
     public List<String> getAbilities() {
         return Arrays.asList(
                 "Immune to blindness",
-                "+2 seconds increased silence duration",
+                "+50% Outgoing Silence Duration",
                 "10% Chance to block solar ability"
         );
     }

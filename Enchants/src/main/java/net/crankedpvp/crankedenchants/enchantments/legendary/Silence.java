@@ -61,8 +61,8 @@ public class Silence extends WeaponDamageEventEnchant {
             }
 
             if (attacker.getInventory().getHelmet() != null && StarItemsAPI.itemHasStarItemEquipped(attacker.getInventory().getHelmet())) {
-                if (StarItemsAPI.getStarItemFromCache(attacker).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("modernblindfold"))) {
-                    silenceTime += 2;
+                if (StarItemsAPI.getStarItemFromCache(attacker).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("blackoutblindfold"))) {
+                    silenceTime*=1.5;
                 }
             }
 
@@ -73,7 +73,7 @@ public class Silence extends WeaponDamageEventEnchant {
             }
 
             if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "shuanggou")) {
-                silenceTime++;
+                silenceTime*=0.75;
             }
 
             if(CrankedMasksAPI.hasMaskEquipped(victimPlayer, "antisilence")) {
