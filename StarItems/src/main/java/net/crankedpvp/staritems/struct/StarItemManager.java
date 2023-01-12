@@ -11,10 +11,10 @@ import java.util.*;
 
 public class StarItemManager {
 
-    private StarItemsPlugin plugin;
-    private Map<String, StarItem> starItems;
+    private final StarItemsPlugin plugin;
+    private final Map<String, StarItem> starItems;
     @Getter
-    private Map<Player, List<StarItem>> cachedPlayers;
+    private final Map<Player, List<StarItem>> cachedPlayers;
     public StarItemManager(StarItemsPlugin plugin) {
         this.plugin = plugin;
         this.starItems = Maps.newConcurrentMap();
@@ -32,8 +32,10 @@ public class StarItemManager {
                 //new DeterioratedGolem(),
                 new BlackoutBlindfold(),
                 new HermesBoots(),
+                new AngelBoots(),
                 new IgnitedHolograph(),
-                new Frostbite()
+                new Frostbite(),
+                new Olympus()
         );
     }
 

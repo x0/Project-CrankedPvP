@@ -130,34 +130,10 @@ public class GamblerArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&f • &d+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
         lore.add(CC.translate("&f • &d+" + (int) this.damagePercentIncreaseFromPlayers + "% Incoming Damage"));
         lore.add(CC.translate("&f • &dGamblers Ability"));
-        //lore.add(CC.translate("    &7&o+10% Outgoing Damage"));
-        //lore.add(CC.translate("    &7&o+10% Incoming Damage"));
         lore.add(CC.translate("&7(&oRequires all 4 gambler set items.&7)"));
         return lore;
     }
 
-    /*
-    @Override
-    public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
-        String name = enchanted ? "&d&lEnchanted Lootbox (&d&lGambler&d&l)" : "&f&lArmor Lootbox (&d&lGambler&f&l)";
-        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
-                "&7to receive a random armor piece",
-                "&7from the &dgambler &7set collection",
-                "");
-        itemBuilder.addLoreLine("&f&l * 1x " + this.getBoots().getItemMeta().getDisplayName());
-        itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
-        itemBuilder.addLoreLine("&f&l * 1x " + this.getChestplate().getItemMeta().getDisplayName());
-        itemBuilder.addLoreLine("&f&l * 1x " + this.getHelmet().getItemMeta().getDisplayName());
-
-        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
-        nbtItem.setString("crankedCustomItem", "armorSetLootbox");
-        nbtItem.setString("armorSetLootboxType", getID());
-        nbtItem.setBoolean("enchanted", enchanted);
-        nbtItem.setBoolean("random", random);
-        player.getInventory().addItem(nbtItem.getItem());
-    }
-
-     */
 
     @Override
     public Material getDisplayMaterial() {

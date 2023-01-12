@@ -18,8 +18,8 @@ import java.util.List;
 
 public class LuciferArmorSet extends ArmorSet implements Weapon {
 
-    private final double damagePercentIncreaseToPlayers = 20;
-    private final double damagePercentDecreaseFromPlayers = 20;
+    private final double damagePercentIncreaseToPlayers = 30;
+    private final double damagePercentDecreaseFromPlayers = 30;
 
     @Override
     public String getName() {

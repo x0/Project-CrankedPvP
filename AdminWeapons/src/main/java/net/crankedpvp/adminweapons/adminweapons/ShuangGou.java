@@ -52,18 +52,7 @@ public class ShuangGou extends AdminWeapon implements IVanillaEnchantments, ICus
     @Override
     public Map<Enchantment, Integer> getCustomEnchantments() {
         return new HashMap<Enchantment, Integer>() {{
-            put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("deepbleed"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("doublestrike"), 3);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("execute"), 7);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("divineimmolation"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("dominate"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("enrage"), 3);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("thunderingblow"), 3);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("solitude"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 7);
         }};
     }
 
@@ -88,6 +77,6 @@ public class ShuangGou extends AdminWeapon implements IVanillaEnchantments, ICus
 
     @Override
     public int equipWeaponOrb() {
-        return 12;
+        return 10;
     }
 }

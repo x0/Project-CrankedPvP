@@ -8,6 +8,7 @@ import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
+import net.crankedpvp.staritems.StarItemsAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -87,6 +88,7 @@ public class TitanPet extends Pet implements Listener {
         if(!(event.getDamager() instanceof Player)) return;
         Player player = (Player)event.getDamager();
         if(!this.titanAbility.contains(player)) return;
+        if(event.getEntity() instanceof Player && StarItemsAPI.playerHasStarItem((Player) event.getEntity(), "olympus")) return;
         super.getDamageHandler().increaseDamage(10, event, "TitanPet");
         if(PVPUtils.isCritical(player)) {
             super.getDamageHandler().increaseDamage(15, event, "TitanPetCritical");

@@ -25,10 +25,7 @@ public class HeroicDamageFix implements Listener {
         double bootsReduction = (!ItemUtils.isAirOrNull(playerInventory.getBoots()) && CrankedArmorAPI.isHeroicPiece(playerInventory.getBoots())) ? (1.14000034332) : 0;
 
         double armorTotal = helmetReduction+chestplateReduction+leggingsReduction+bootsReduction;
-        System.out.println("Armor Total: " + armorTotal);
-        System.out.println("Base Damage: " + event.getDamage(EntityDamageEvent.DamageModifier.ARMOR));
         double total = (event.getDamage(EntityDamageEvent.DamageModifier.ARMOR) - armorTotal);
-        System.out.println("Final Damage: " + total);
         event.setDamage(EntityDamageEvent.DamageModifier.ARMOR, total);
 
         /*

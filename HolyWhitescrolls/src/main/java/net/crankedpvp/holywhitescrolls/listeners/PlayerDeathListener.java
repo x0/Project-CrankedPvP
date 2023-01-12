@@ -52,24 +52,27 @@ public class PlayerDeathListener implements Listener {
 
         if(StarItemsAPI.playerHasStarItemInCache(attacker)) {
             if(StarItemsAPI.playerHasStarItem(attacker, "galacticvisor")) {
-            //if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("galacticvisor"))) {
                 for(ItemStack itemStack : finalHoliedItems) {
                     if(Math.random() > 0.75) continue; //75% chance to negate
                     tryAddNegatedItem(attacker, itemStack, "&d&l[&5&lGalactic Visor&d&l]");
                 }
             }
             else if(StarItemsAPI.playerHasStarItem(attacker, "gloopgetaway")) {
-            //else if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("gloopgetaway"))) {
                 for(ItemStack itemStack : finalHoliedItems) {
                     if(Math.random() > 0.1) continue; //10% chance to negate
                     tryAddNegatedItem(attacker, itemStack, "&2&l[&a&lGloop Getaway&2&l]");
                 }
             }
             else if(StarItemsAPI.playerHasStarItem(attacker, "goldeneyebandage")) {
-            //else if(Objects.equals(StarItemsAPI.getStarItemFromCache(attacker), StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("rustyblindfold"))) {
                 for(ItemStack itemStack : finalHoliedItems) {
                     if(Math.random() > 0.15) continue; //15% chance to negate
                     tryAddNegatedItem(attacker, itemStack, "&e&l[&6&lGolden Eye Bandage&e&l]");
+                }
+            }
+            else if(StarItemsAPI.playerHasStarItem(attacker, "olympus")) {
+                for(ItemStack itemStack : finalHoliedItems) {
+                    if(Math.random() > 0.66) continue; //66% chance to negate
+                    tryAddNegatedItem(attacker, itemStack, "&b&l[&3&lOlympus&b&l]");
                 }
             }
 
