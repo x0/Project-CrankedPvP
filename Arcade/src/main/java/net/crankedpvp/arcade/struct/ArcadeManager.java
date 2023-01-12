@@ -2,10 +2,9 @@ package net.crankedpvp.arcade.struct;
 
 import lombok.Getter;
 import net.crankedpvp.arcade.ArcadeAPI;
-import net.crankedpvp.arcade.cooldowns.GracePeriod;
 import net.crankedpvp.arcade.language.Language;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.EssentialsUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -36,6 +35,7 @@ public class ArcadeManager {
         for (Player player : Bukkit.getServer().getOnlinePlayers()) {
             if (!player.canSee(player1)) player.showPlayer(player1);
             if (!player.canSee(player2)) player.showPlayer(player2);
+            if(EssentialsUtils.isVanished(player)) continue;
             if (!player1.canSee(player)) player1.showPlayer(player);
             if (!player2.canSee(player)) player2.showPlayer(player);
         }

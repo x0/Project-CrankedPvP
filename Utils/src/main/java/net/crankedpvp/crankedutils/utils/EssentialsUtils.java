@@ -6,7 +6,6 @@ import com.earth2me.essentials.User;
 import lombok.Getter;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.player.PlayerTeleportEvent;
 
 public class EssentialsUtils {
     @Getter
@@ -27,5 +26,17 @@ public class EssentialsUtils {
             }
         }
 
+    }
+
+    public static boolean isVanished(Player player) {
+        if (essentials != null) {
+            try {
+                User u = essentials.getUser(player);
+                return u.isVanished();
+            } catch (Exception var3) {
+                var3.printStackTrace();
+            }
+        }
+        return false;
     }
 }
