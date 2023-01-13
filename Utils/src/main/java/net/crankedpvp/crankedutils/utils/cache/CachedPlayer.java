@@ -35,4 +35,6 @@ public class CachedPlayer {
     public void removeCache(String cacheName) {
         this.caches.remove(cacheName);
     }
+
+    //test
 }
