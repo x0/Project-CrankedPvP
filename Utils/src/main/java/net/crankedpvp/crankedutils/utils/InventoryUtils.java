@@ -23,7 +23,7 @@ public final class InventoryUtils {
         return player.getInventory().firstEmpty() != -1;
     }
 
-    public static boolean hasAvaliableSlot(Player player, int amount){
+    public static boolean hasAvaliableSlot(Player player, int amount) {
         int amountOpen = 0;
         Inventory inv = player.getInventory();
         for (ItemStack item : inv.getContents()) {
@@ -32,6 +32,29 @@ public final class InventoryUtils {
             }
         }
         return amountOpen >= amount;
+    }
+
+    public static boolean canPutItemsInInventory(Player player, List<ItemStack> items) {
+        if(hasAvaliableSlot(player, 1)) return true;
+        int amountOpen = 0;
+        Inventory inv = player.getInventory();
+        for (ItemStack item : inv.getContents()) {
+            if(item == null) {
+                amountOpen += 1;
+            }
+
+            ItemStack itemInInventoryClone = item.clone();
+
+            for(ItemStack itemStack : items) {
+                ItemStack itemToSearchClone = itemStack.clone();
+                itemToSearchClone.setAmount(1);
+                if(itemInInventoryClone == itemToSearchClone && ((item.getAmount() + itemStack.getAmount()) <= 64)) {
+                    amountOpen++;
+                }
+            }
+        }
+        return amountOpen >= items.size();
+
     }
 
     public static void giveItemToPlayer(Player player, ItemStack itemStack) {

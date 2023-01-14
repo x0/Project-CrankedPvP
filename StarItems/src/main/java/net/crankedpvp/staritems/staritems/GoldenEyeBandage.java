@@ -21,7 +21,12 @@ public class GoldenEyeBandage extends StarItem {
     }
 
     @Override
-    public Material getMaterial() {
+    public Material getHeldMaterial() {
+        return Material.GOLD_PLATE;
+    }
+
+    @Override
+    public Material getVisualMaterial() {
         return Material.GOLD_PLATE;
     }
 

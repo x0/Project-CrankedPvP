@@ -30,7 +30,12 @@ public class DeterioratedGolem extends StarItem {
     }
 
     @Override
-    public Material getMaterial() {
+    public Material getHeldMaterial() {
+        return Material.IRON_BLOCK;
+    }
+
+    @Override
+    public Material getVisualMaterial() {
         return Material.IRON_BLOCK;
     }
 

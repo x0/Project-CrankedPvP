@@ -18,7 +18,12 @@ public class BlurredSoaker extends StarItem {
     }
 
     @Override
-    public Material getMaterial() {
+    public Material getHeldMaterial() {
+        return Material.SPONGE;
+    }
+
+    @Override
+    public Material getVisualMaterial() {
         return Material.SPONGE;
     }
 

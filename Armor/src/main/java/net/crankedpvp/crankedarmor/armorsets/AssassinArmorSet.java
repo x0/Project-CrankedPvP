@@ -22,6 +22,7 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
 
     private final double damagePercentIncreaseToPlayersBehind = 30;
     private final double damagePercentIncreaseToPlayers = 20;
+    private final double damagePercentDecreaseFromPlayers = 10;
 
     @Override
     public String getName() {
@@ -88,6 +89,7 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
         message.add(CC.translate("&3&lASSASSIN SET BONUS"));
         message.add(CC.translate("&f • &3+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
         message.add(CC.translate("&f • &3+" + (int) this.damagePercentIncreaseToPlayersBehind + "% Outgoing Damage from behind"));
+        message.add(CC.translate("&f • &3-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage"));
         message.add(CC.translate("&f • &3Permanent Speed IV."));
         message.add("");
         return message;
@@ -103,33 +105,11 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
         lore.add(CC.translate("&3&lASSASSIN SET BONUS"));
         lore.add(CC.translate("&f • &3+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
         lore.add(CC.translate("&f • &3+" + (int) this.damagePercentIncreaseToPlayersBehind + "% Outgoing Damage from behind"));
+        lore.add(CC.translate("&f • &3-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage"));
         lore.add(CC.translate("&f • &3Permanent Speed IV."));
         lore.add(CC.translate("&7(&oRequires all 4 assassin set items.&7)"));
         return lore;
     }
-
-    /*
-    @Override
-    public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
-        String name = enchanted ? "&d&lEnchanted Lootbox (&3&lAssassin&d&l)" : "&f&lArmor Lootbox (&3&lAssassin&f&l)";
-        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
-                "&7to receive a random armor piece",
-                "&7from the &3assassin &7set collection",
-                "");
-        itemBuilder.addLoreLine("&f&l * 1x " + this.getBoots().getItemMeta().getDisplayName());
-        itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
-        itemBuilder.addLoreLine("&f&l * 1x " + this.getChestplate().getItemMeta().getDisplayName());
-        itemBuilder.addLoreLine("&f&l * 1x " + this.getHelmet().getItemMeta().getDisplayName());
-
-        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
-        nbtItem.setString("crankedCustomItem", "armorSetLootbox");
-        nbtItem.setString("armorSetLootboxType", getID());
-        nbtItem.setBoolean("enchanted", enchanted);
-        nbtItem.setBoolean("random", random);
-        player.getInventory().addItem(nbtItem.getItem());
-    }
-
-     */
 
     @Override
     public Material getDisplayMaterial() {

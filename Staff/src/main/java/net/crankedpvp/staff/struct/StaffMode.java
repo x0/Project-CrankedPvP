@@ -20,7 +20,7 @@ public class StaffMode {
     public StaffMode(Player player) {
         this.player = player;
         this.staffManager = StaffPlugin.getInstance().getStaffManager();
-        this.playerInventoryContents = new PlayerInventoryContents(this.player.getInventory().getContents(), this.player.getInventory().getArmorContents());
+        this.playerInventoryContents = new PlayerInventoryContents(player.getInventory().getContents(), player.getInventory().getArmorContents());
     }
 
     public void putPlayerInStaffMode() {
@@ -42,7 +42,7 @@ public class StaffMode {
     }
 
     private void reinstateInventory() {
-        this.playerInventoryContents.restoreInventory(this.player);
+        this.playerInventoryContents.restore(this.player);
     }
 
     private void addRandomPlayerSelector() {
