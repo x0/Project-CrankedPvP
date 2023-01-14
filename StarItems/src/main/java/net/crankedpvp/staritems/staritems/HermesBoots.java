@@ -17,7 +17,12 @@ public class HermesBoots extends StarItem {
     }
 
     @Override
-    public Material getMaterial() {
+    public Material getHeldMaterial() {
+        return Material.DIAMOND_BOOTS;
+    }
+
+    @Override
+    public Material getVisualMaterial() {
         return Material.DIAMOND_BOOTS;
     }
 

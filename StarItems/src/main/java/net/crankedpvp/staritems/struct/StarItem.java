@@ -33,7 +33,9 @@ public abstract class StarItem implements Listener {
 
     public abstract String getName();
 
-    public abstract Material getMaterial();
+    public abstract Material getHeldMaterial();
+
+    public abstract Material getVisualMaterial();
 
     public abstract short getData();
 
@@ -62,7 +64,7 @@ public abstract class StarItem implements Listener {
 
 
     public ItemStack buildItem() {
-        ItemBuilder itemBuilder = new ItemBuilder(getMaterial(), 1, getData(), getDisplayName());
+        ItemBuilder itemBuilder = new ItemBuilder(this.getHeldMaterial(), 1, getData(), getDisplayName());
         itemBuilder.setLore(getLore());
         itemBuilder.addLoreLine("&eAbilities:");
         getAbilities().forEach(ability -> itemBuilder.addLoreLine(" &f• " + ability));

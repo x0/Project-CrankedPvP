@@ -35,7 +35,12 @@ public class GloopGetaway extends StarItem implements Listener {
     }
 
     @Override
-    public Material getMaterial() {
+    public Material getHeldMaterial() {
+        return Material.SLIME_BLOCK;
+    }
+
+    @Override
+    public Material getVisualMaterial() {
         return Material.SLIME_BLOCK;
     }
 

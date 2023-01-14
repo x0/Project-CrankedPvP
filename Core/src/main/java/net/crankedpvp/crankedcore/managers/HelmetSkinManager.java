@@ -193,8 +193,10 @@ public class HelmetSkinManager {
         lore.add(CC.Gray + "Durability: " + (int)durabilityLeft + " / " + (int)maxDurability + " (" + Math.round(percent) + "%)");
         itemMeta.setLore(lore);
 
-        itemStack.setType(starItem.getMaterial());
-        itemStack.setDurability(starItem.getData());
+        Material material = starItem.getVisualMaterial();
+        short data = starItem.getData();
+        itemStack.setType(material);
+        itemStack.setDurability(data);
 
         itemStack.setItemMeta(itemMeta);
         return itemStack;

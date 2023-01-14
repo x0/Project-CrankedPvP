@@ -17,7 +17,12 @@ public class BlackoutBlindfold extends StarItem {
     }
 
     @Override
-    public Material getMaterial() {
+    public Material getHeldMaterial() {
+        return Material.IRON_PLATE;
+    }
+
+    @Override
+    public Material getVisualMaterial() {
         return Material.IRON_PLATE;
     }
 
