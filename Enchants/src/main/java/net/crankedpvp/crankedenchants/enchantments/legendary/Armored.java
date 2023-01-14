@@ -14,6 +14,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 import xyz.xenondevs.particle.data.texture.BlockTexture;
@@ -23,7 +24,6 @@ public class Armored extends ArmorIncomingPVPDamageEventEnchant implements Silen
     @ConfigValue
     private double damageNegationMultiplier = 1.85;
     private ParticleBuilder particle;
-
     @ConfigValue
     private int particleAmount = 1000;
     @ConfigValue

@@ -20,7 +20,7 @@ import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 import xyz.xenondevs.particle.data.texture.BlockTexture;
 
-public class Rage extends WeaponDamageEventEnchant implements Reloadable {
+public class Rage extends WeaponDamageEventEnchant  implements Reloadable {
 
     @ConfigValue
     private String damageFormula = "(level * rageStack) * 2";

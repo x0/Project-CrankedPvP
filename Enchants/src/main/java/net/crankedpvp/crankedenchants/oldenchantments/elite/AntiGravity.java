@@ -1,0 +1,40 @@
+package net.crankedpvp.crankedenchants.oldenchantments.elite;
+
+import net.crankedpvp.crankedenchants.language.Language;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
+import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import net.crankedpvp.crankedutils.utils.RomanNumeral;
+import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffectType;
+
+public class AntiGravity extends ArmorEquipEventEnchant {
+
+    public AntiGravity() {
+        super("Anti Gravity", EnchantTier.ELITE, false, 1, GearType.BOOTS, "Added extreme jump boost when equipped.");
+    }
+
+    @Override
+    public void runArmorEquipEvent(Player player, int level) {
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.JUMP, level+2, "AntiGravityEnchant");
+        Language.EQUIP_POTION_ENCHANT.send(player,
+                str -> str
+                        .replace("{effect}", "Jump Boost")
+                        .replace("{effect-level}", RomanNumeral.convertToRoman(level+2))
+                        .replace("{enchant}", this.getName())
+                        .replace("{enchant-level}", RomanNumeral.convertToRoman(level+2))
+        );
+    }
+
+    @Override
+    public void runArmorUnEquipEvent(Player player, int level) {
+        PotionEffectUtils.removePotionEffect(player, "AntiGravityEnchant");
+        Language.UNEQUIP_POTION_ENCHANT.send(player,
+                str -> str
+                        .replace("{effect}", "Jump Boost")
+                        .replace("{enchant}", this.getName())
+                        .replace("{enchant-level}", RomanNumeral.convertToRoman(level+2))
+        );
+    }
+}

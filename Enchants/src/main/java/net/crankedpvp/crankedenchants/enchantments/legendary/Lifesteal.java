@@ -5,18 +5,16 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnch
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
-import net.crankedpvp.crankedmasks.CrankedMasks;
-import net.crankedpvp.crankedmasks.CrankedMasksAPI;
+import net.crankedpvp.crankedenchants.utils.PVPUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 
 public class Lifesteal extends WeaponDamageEventEnchant {
 
     @ConfigValue
     private double procChance = 0.01;
-    @ConfigValue
-    private double healAmount = 5.0;
     @ConfigValue
     private int cooldown = 15;
 
@@ -25,15 +23,12 @@ public class Lifesteal extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
-        if (!(victim instanceof Player)) return;
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
         if (super.isOnCooldown(attacker)) return;
-        if (CrankedMasksAPI.hasMaskEquipped((Player) victim, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("vampire"))) {
-            return;
-        }
-        if (Math.random() < this.procChance * level) {
-            super.getDamageHandler().healEntity(attacker, this.healAmount, this.getName());
-            super.registerCooldown(attacker, this.cooldown);
+
+        if (Math.random() < procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
+            PVPUtils.healPlayer(attacker, (int) event.getDamage(EntityDamageEvent.DamageModifier.BASE));
+            super.registerCooldown(attacker, cooldown);
         }
     }
 }

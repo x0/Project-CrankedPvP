@@ -26,8 +26,8 @@ public class BookBuilder extends CustomItem {
 
         List<String> description = enchantment.getDescription().stream().map(str -> "&f" + str).collect(Collectors.toList());
 
-        ItemStack itemStack = new ItemBuilder(Material.BOOK,
-                enchantment.getTier().getColor() + "&l&n" + enchantment.getName() + " " + RomanNumeral.convertToRoman(level),
+        ItemStack itemStack = new ItemBuilder(Material.EMERALD,
+                "&fRune of " + enchantment.getTier().getColor() + "&l&n" + enchantment.getName() + " " + RomanNumeral.convertToRoman(level),
                 "&a" + success + "% Success Rate",
                 "&c" + destroy + "% Destroy Rate",
                 "&6Max Level: &f" + enchantment.getMax(),
@@ -36,7 +36,9 @@ public class BookBuilder extends CustomItem {
                 .addLore("&7",
                 "&fStackable: " + (enchantment.isStackable() ? "&aYes" : "&cNo"),
                 "&7" + enchantment.getType().getFormatedName() + " Enchantment",
-                "&7Drag n' Drop onto an item to enchant it.").colorize().build();
+                "&7Place this rune on an item that",
+                "&7is applicable to enchant it."
+                ).colorize().build();
 
         NBTItem nbtItem = new NBTItem(itemStack);
         //nbtItem.setString("randomUUID", String.valueOf(UUID.randomUUID()));
