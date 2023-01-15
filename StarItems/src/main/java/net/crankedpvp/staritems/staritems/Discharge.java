@@ -44,7 +44,12 @@ public class Discharge extends StarItem implements Listener {
     }
 
     @Override
-    public Material getMaterial() {
+    public Material getHeldMaterial() {
+        return Material.TNT;
+    }
+
+    @Override
+    public Material getVisualMaterial() {
         return Material.TNT;
     }
 

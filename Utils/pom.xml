@@ -85,7 +85,10 @@
             <systemPath>${project.basedir}/../.lib/EssentialsX-2.19.7.jar</systemPath>
         </dependency>
 
-
+        <dependency>
+            <groupId>com.comphenix.protocol</groupId>
+            <artifactId>ProtocolLib</artifactId>
+        </dependency>
         <dependency>
             <groupId>net.luckperms</groupId>
             <artifactId>api</artifactId>

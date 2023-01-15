@@ -17,7 +17,12 @@ public class Olympus extends StarItem {
     }
 
     @Override
-    public Material getMaterial() {
+    public Material getHeldMaterial() {
+        return Material.BEACON;
+    }
+
+    @Override
+    public Material getVisualMaterial() {
         return Material.BEACON;
     }
 

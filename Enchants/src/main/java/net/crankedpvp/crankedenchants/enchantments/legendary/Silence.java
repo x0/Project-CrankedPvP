@@ -23,7 +23,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 public class Silence extends WeaponDamageEventEnchant {
-
     @ConfigValue
     private double procChance = 0.05;
     @ConfigValue

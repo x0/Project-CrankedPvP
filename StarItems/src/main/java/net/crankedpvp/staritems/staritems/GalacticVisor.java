@@ -25,7 +25,12 @@ public class GalacticVisor extends StarItem {
     }
 
     @Override
-    public Material getMaterial() {
+    public Material getHeldMaterial() {
+        return Material.STAINED_GLASS;
+    }
+
+    @Override
+    public Material getVisualMaterial() {
         return Material.STAINED_GLASS;
     }
 

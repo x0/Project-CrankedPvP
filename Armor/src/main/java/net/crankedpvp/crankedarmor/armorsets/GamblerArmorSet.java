@@ -32,10 +32,9 @@ public class GamblerArmorSet extends ArmorSet implements Weapon {
     @ConfigValue
     private int abilityCooldown = 60;
 
-    private final double damagePercentIncreaseToPlayers = 70;
+    private final double damagePercentIncreaseToPlayers = 60;
 
-    private final double damagePercentIncreaseFromPlayers = 70;
-
+    private final double damagePercentIncreaseFromPlayers = 30;
 
     @Override
     public String getName() {

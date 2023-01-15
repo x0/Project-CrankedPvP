@@ -17,7 +17,12 @@ public class Absence extends StarItem {
     }
 
     @Override
-    public Material getMaterial() {
+    public Material getHeldMaterial() {
+        return Material.SNOW_BLOCK;
+    }
+
+    @Override
+    public Material getVisualMaterial() {
         return Material.SNOW_BLOCK;
     }
 

@@ -11,6 +11,7 @@ import net.crankedpvp.staritems.listeners.PlayerListener;
 import net.crankedpvp.staritems.listeners.PotionAddListener;
 import net.crankedpvp.staritems.struct.StarItem;
 import net.crankedpvp.staritems.struct.StarItemManager;
+import net.crankedpvp.staritems.tasks.ChromaPacketTask;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -39,6 +40,8 @@ public class StarItemsPlugin extends JavaPlugin {
         this.registerCommandParameters();
         this.commandManager.register(new StarItemsAdminCommand(this), new StarItemsCommand(this));
         this.registerListeners();
+
+        new ChromaPacketTask(this).runTaskTimer(this, 60L, 30L);
     }
 
     @Override

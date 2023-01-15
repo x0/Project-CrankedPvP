@@ -20,7 +20,12 @@ public class IgnitedHolograph extends StarItem {
     }
 
     @Override
-    public Material getMaterial() {
+    public Material getHeldMaterial() {
+        return Material.JACK_O_LANTERN;
+    }
+
+    @Override
+    public Material getVisualMaterial() {
         return Material.JACK_O_LANTERN;
     }
 

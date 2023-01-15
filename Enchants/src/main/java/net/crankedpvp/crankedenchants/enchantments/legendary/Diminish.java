@@ -20,7 +20,7 @@ public class Diminish extends ArmorIncomingPVPDamageEventEnchant {
     private double procChance = 0.0015;
     @ConfigValue
     private String message = "&e&l* DIMINISH [&eDMG {damage}&l] *";
-    private DecimalFormat df;
+    private final DecimalFormat df;
 
     public Diminish() {
         super("Diminish", EnchantTier.LEGENDARY, false, 6, GearType.CHESTPLATE, "When this effect procs, the next", "attack dealt to you cannot deal more", "than the total amount of damage / 2", "you took from the previous attack.");

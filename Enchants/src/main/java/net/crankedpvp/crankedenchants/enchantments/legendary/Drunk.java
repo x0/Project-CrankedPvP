@@ -12,7 +12,7 @@ import org.bukkit.potion.PotionEffectType;
 public class Drunk extends ArmorEquipEventEnchant {
 
     public Drunk() {
-        super("Drunk", EnchantTier.LEGENDARY, false, 4, GearType.HELMET, "Slowness and slow swing with", "buffed strength.");
+        super("Drunk", EnchantTier.LEGENDARY, false, 2, GearType.HELMET, "Slowness and slow swing with", "buffed strength.");
     }
 
     @Override

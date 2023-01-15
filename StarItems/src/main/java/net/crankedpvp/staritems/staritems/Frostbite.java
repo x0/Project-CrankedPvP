@@ -17,7 +17,12 @@ public class Frostbite extends StarItem {
     }
 
     @Override
-    public Material getMaterial() {
+    public Material getHeldMaterial() {
+        return Material.ICE;
+    }
+
+    @Override
+    public Material getVisualMaterial() {
         return Material.ICE;
     }
 
@@ -44,9 +49,9 @@ public class Frostbite extends StarItem {
     @Override
     public List<String> getAbilities() {
         return Arrays.asList(
-                "-10% Incoming damage from enemies in water",
+                "Enjoy a 10% damage reduction in water",
                 "Immune to Divine Immolation",
-                "Water Polaroid Ability"
+                "Ice Trap Ability"
         );
     }
 

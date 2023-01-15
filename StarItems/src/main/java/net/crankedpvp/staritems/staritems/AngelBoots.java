@@ -22,7 +22,12 @@ public class AngelBoots extends StarItem {
     }
 
     @Override
-    public Material getMaterial() {
+    public Material getHeldMaterial() {
+        return Material.GOLD_BOOTS;
+    }
+
+    @Override
+    public Material getVisualMaterial() {
         return Material.GOLD_BOOTS;
     }
 
