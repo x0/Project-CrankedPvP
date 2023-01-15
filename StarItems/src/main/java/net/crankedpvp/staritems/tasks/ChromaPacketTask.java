@@ -8,7 +8,6 @@ import net.crankedpvp.staritems.StarItemsPlugin;
 import net.crankedpvp.staritems.staritems.Chroma;
 import net.crankedpvp.staritems.struct.Rotating;
 import net.minecraft.server.v1_8_R3.PacketPlayOutEntityEquipment;
-import net.minecraft.server.v1_8_R3.PlayerConnection;
 import org.bukkit.Material;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.craftbukkit.v1_8_R3.inventory.CraftItemStack;
@@ -42,9 +41,6 @@ public class ChromaPacketTask extends BukkitRunnable {
             Player player = playerItemStackEntry.getKey();
             ItemStack playersHelmet = playerItemStackEntry.getValue();
 
-            CraftPlayer craftPlayer = (CraftPlayer) player;
-            PlayerConnection connection = craftPlayer.getHandle().playerConnection;
-
             ItemStack itemStack = player.getInventory().getHelmet();
             if(itemStack == null || StarItemsAPI.getEquippedStarItem(itemStack) != CHROMA) {
                 playersWithChromaEquipped.remove(player);
@@ -53,7 +49,7 @@ public class ChromaPacketTask extends BukkitRunnable {
 
             ItemStack newHelmet = copyItemStack(playersHelmet.clone(), materialShortPair.getLeft(), materialShortPair.getRight());
             PacketPlayOutEntityEquipment packet = new PacketPlayOutEntityEquipment(player.getEntityId(), 4, CraftItemStack.asNMSCopy(newHelmet));
-            connection.sendPacket(packet);
+            ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packet);
             player.getInventory().addItem(newHelmet);
         }
 
