@@ -72,7 +72,7 @@ public class Silence extends WeaponDamageEventEnchant {
                 }
             }
 
-            if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "shuanggou")) {
+            if(AdminWeaponsAPI.hasAdminWeaponEquipped(victimPlayer, "shuanggou")) {
                 silenceTime*=0.75;
             }
 

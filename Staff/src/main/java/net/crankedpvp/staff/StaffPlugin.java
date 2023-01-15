@@ -51,9 +51,10 @@ public class StaffPlugin extends JavaPlugin {
         PluginManager pluginManager = this.getServer().getPluginManager();
         pluginManager.registerEvents(new VanishToggleListener(this), this);
         pluginManager.registerEvents(new RandomTeleportListener(this), this);
-        pluginManager.registerEvents(new DisableEventsListener(this), this);
+        pluginManager.registerEvents(new PlayerListener(this), this);
         pluginManager.registerEvents(new PlayerKickListener(this), this);
         pluginManager.registerEvents(new PlayerQuitListener(this), this);
         pluginManager.registerEvents(new FreezeListener(this), this);
+        pluginManager.registerEvents(new StaffJoinListener(this), this);
     }
 }

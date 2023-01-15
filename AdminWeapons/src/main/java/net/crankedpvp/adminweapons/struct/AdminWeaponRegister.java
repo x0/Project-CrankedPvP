@@ -29,6 +29,7 @@ public class AdminWeaponRegister {
         this.registerAll(new Trixary(), new Hellforge(), new Deathraze(), new NanoblackReaper(), new YinYangAxe());
         this.registerAll(new DiamondHook());
         this.register(new ShuangGou());
+        this.register(new WitchsForgery());
         //this.register(new ChristmasHook());
     }
 

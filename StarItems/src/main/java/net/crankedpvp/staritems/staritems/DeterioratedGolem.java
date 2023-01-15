@@ -1,9 +1,6 @@
 package net.crankedpvp.staritems.staritems;
 
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.CooldownUtils;
-import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
-import net.crankedpvp.crankedutils.utils.TitleUtils;
+import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.staritems.cooldowns.ShackleAbilityCooldown;
 import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
@@ -21,7 +18,7 @@ import java.util.List;
 public class DeterioratedGolem extends StarItem {
 
     private final static double ABILITY_CHANCE = 0.05;
-    private final static int ABILITY_DURATION = 3;
+    private final static int ABILITY_DURATION = 2;
     private final static int ABILITY_COOLDOWN = 90;
 
     @Override
@@ -57,9 +54,9 @@ public class DeterioratedGolem extends StarItem {
     @Override
     public List<String> getAbilities() {
         return Arrays.asList(
-                "-10% Incoming damage from enemy players",
-                "Negative potion effects have a chance to heal you",
-                "Shackle Ability"
+                "-10% Incoming Damage",
+                "Shackle Ability",
+                "+35% Critical Strike Modifier"
         );
     }
 
@@ -83,6 +80,14 @@ public class DeterioratedGolem extends StarItem {
             att.playSound(att.getLocation(), Sound.PISTON_RETRACT, 2.0F, 3.0F);
             TitleUtils.sendTitle(att, CC.translate("&7&l* SHACKLED *"), CC.translate("&fYou have been shackled in place"), 1, 2, 1);
             Bukkit.getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> att.setWalkSpeed(0.2F), ABILITY_DURATION * 20L);
+        }
+    }
+
+    @Override
+    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
+        if(victim instanceof Player) {
+            if(!PVPUtils.isCritical(attacker)) return;
+            super.getDamageHandler().increaseDamage(35, event, this.getName() + " Critical");
         }
     }
 }

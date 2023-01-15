@@ -23,16 +23,17 @@ public class StarItemManager {
 
     public void initialize() {
         this.registerAll(
+                new DeterioratedGolem(),
                 new BlurredSoaker(),
                 new GalacticVisor(),
                 new Absence(),
                 new GloopGetaway(),
                 new Discharge(),
                 new GoldenEyeBandage(),
-                //new DeterioratedGolem(),
                 new BlackoutBlindfold(),
                 new HermesBoots(),
                 new AngelBoots(),
+                new ShackledBoots(),
                 new IgnitedHolograph(),
                 new Frostbite(),
                 new Olympus()

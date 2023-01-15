@@ -134,6 +134,12 @@ public class PlayerDeathListener implements Listener {
             }
         }
 
+        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "witchsforgery")) {
+            for(ItemStack itemStack : finalHoliedItems) {
+                tryAddNegatedItem(attacker, itemStack, "&5&l[&d&lWITCH'S FORGERY&5&l]");
+            }
+        }
+
         finalHoliedItems.removeAll(this.negatedItems);
         event.getDrops().addAll(this.negatedItems);
 

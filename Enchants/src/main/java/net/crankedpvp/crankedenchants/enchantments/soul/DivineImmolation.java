@@ -64,6 +64,7 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
             if (nearbyEntity.equals(attacker)) continue;
             if (!(nearbyEntity instanceof Player)) continue;
             Player nearbyPlayer = ((Player) nearbyEntity);
+            if(!attacker.canSee(nearbyPlayer)) continue;
             User user = this.essentials.getUser(nearbyPlayer);
             if (user.isGodModeEnabled() || user.isVanished()) continue;
             if (nearbyPlayer.getGameMode() != GameMode.SURVIVAL) continue;
@@ -74,7 +75,6 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
             FPlayer fPlayerNearby = FPlayers.getInstance().getByPlayer(nearbyPlayer);
 
             if (fPlayer.getRelationTo(fPlayerNearby).isAtLeast(Relation.TRUCE)) continue;
-            //nearbyPlayer.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, 60, 1, true, false));
             nearbyPlayer.playSound(nearbyEntity.getLocation(), Sound.FIREWORK_BLAST, 1.0f, 0.3f);
             nearbyPlayer.playSound(nearbyEntity.getLocation(), Sound.ZOMBIE_PIG_ANGRY, 0.8f, 0.5f);
             CacheUtils.getDivineCache(nearbyPlayer).updateLastProcTime();

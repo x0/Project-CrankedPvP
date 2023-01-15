@@ -42,7 +42,7 @@ public class StaffMode {
     }
 
     private void reinstateInventory() {
-        this.playerInventoryContents.restoreInventory(this.player);
+        this.playerInventoryContents.restore(this.player);
     }
 
     private void addRandomPlayerSelector() {
