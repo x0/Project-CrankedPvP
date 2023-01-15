@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedenchants.enchantments.rare;
+package net.crankedpvp.crankedenchants.enchantments.mythic;
 
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
@@ -21,7 +21,7 @@ public class Unholy extends ArmorOutgoingPVPDamageEventEnchant {
     private int weaknessAmplifier = 0;
 
     public Unholy() {
-        super("Unholy", EnchantTier.RARE, false, 5, GearType.ARMOR, "Has a chance to deal weakness to", "your enemy.");
+        super("Unholy", EnchantTier.MYTHIC, false, 5, GearType.ARMOR, "Has a chance to deal weakness to", "your enemy.");
     }
 
     @Override

@@ -2,32 +2,32 @@ package net.crankedpvp.crankedenchants.enchantments.mythic;
 
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.SlownessEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
-public class Bloodthirsty extends WeaponDamageEventEnchant {
+public class IceAspect extends WeaponDamageEventEnchant implements SlownessEnchant {
 
     @ConfigValue
-    private double procChance = 0.025;
+    private double procChance = 0.003;
     @ConfigValue
-    private int cooldown = 10;
+    private int slownessAmplifier = 1;
     @ConfigValue
-    private int healAmount = 2;
+    private int duration = 30;
 
-    public Bloodthirsty() {
-        super("Bloodthirsty", EnchantTier.MYTHIC, 5, GearType.AXE, "Chance of regaining health when", "attacking a player.");
+    public IceAspect() {
+        super("Ice Aspect", EnchantTier.MYTHIC, 3, GearType.SWORD, "A chance of causing the slowness", "effect to your enemy.");
     }
 
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int enchantLevel) {
-        if (super.isOnCooldown(attacker)) return;
-
         if (Math.random() < this.procChance * enchantLevel) {
-            super.getDamageHandler().healEntity(attacker, this.healAmount, this.getName());
-            super.registerCooldown(attacker, this.cooldown);
+            victim.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, this.duration, this.slownessAmplifier, true));
         }
     }
 }

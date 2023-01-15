@@ -24,7 +24,7 @@ public class DualWield extends WeaponDamageEventEnchant {
         if (Math.random() < procChance * enchantLevel) {
             Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {
                 if (victim == null || victim.isDead()) return;
-                victim.damage(event.getFinalDamage(), attacker);
+                super.getDamageHandler().damage(victim, event.getFinalDamage(), this.getName());
             }, 2L);
 
         }

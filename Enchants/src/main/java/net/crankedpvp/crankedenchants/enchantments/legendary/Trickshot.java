@@ -24,7 +24,7 @@ public class Trickshot extends WeaponDamageEventEnchant {
         if (Math.random() < this.procChance * enchantLevel) {
             Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {
                 if (victim == null || victim.isDead()) return;
-                victim.damage(event.getFinalDamage(), attacker);
+                super.getDamageHandler().damage(attacker, event.getFinalDamage(), this.getName());
             }, 20L);
         }
     }

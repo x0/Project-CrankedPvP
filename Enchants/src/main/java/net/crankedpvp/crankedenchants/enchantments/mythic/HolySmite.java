@@ -5,6 +5,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.BowEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -23,8 +24,9 @@ public class HolySmite extends BowEventEnchant {
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Player victim, Player attacker, Arrow arrow, EnchantedItemBuilder enchantedItemBuilder) {
         if (Math.random() < procChance) {
             victim.getWorld().strikeLightningEffect(victim.getLocation());
-            victim.setHealth(victim.getHealth() - enchantedItemBuilder.getEnchantmentLevel(this));
+            super.getDamageHandler().removeHealth(victim, 1, this.getName());
             victim.removePotionEffect(PotionEffectType.INCREASE_DAMAGE);
+            PotionEffectUtils.removePotionEffect(victim, this.getName());
         }
     }
 }

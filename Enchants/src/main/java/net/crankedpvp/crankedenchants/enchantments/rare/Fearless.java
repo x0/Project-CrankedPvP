@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedenchants.enchantments.mythic;
+package net.crankedpvp.crankedenchants.enchantments.rare;
 
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
@@ -17,12 +17,12 @@ public class Fearless extends ArmorIncomingPVPDamageEventEnchant {
     private double procChance = 0.006;
 
     public Fearless() {
-        super("Fearless", EnchantTier.MYTHIC, true, 5, GearType.ARMOR, "Chance to dispel all debuffs when you", "take damage.");
+        super("Fearless", EnchantTier.RARE, true, 5, GearType.ARMOR, "Chance to dispel all debuffs when you", "take damage.");
     }
 
     @Override
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
-        if (Math.random() < (procChance * enchantInfo.getLevel())) {
+        if (Math.random() < (this.procChance * enchantInfo.getLevel())) {
             for (PotionEffect potionEffect : attacker.getActivePotionEffects()) {
                 if (PotionEffectUtils.getDebuffsList().contains(potionEffect.getType()))
                     attacker.removePotionEffect(potionEffect.getType());
