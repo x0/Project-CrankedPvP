@@ -7,12 +7,14 @@ import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.EntityDamageEvent;
 
 public class Eradicate extends WeaponDamageEventEnchant {
 
     @ConfigValue
     private double procChance = 0.04;
+
+    @ConfigValue
+    private double damageBuff = 65;
 
     public Eradicate() {
         super("Eradicate", EnchantTier.MYTHIC, 3, GearType.WEAPON, "When you get a critical hit, there is", "a chance to deal 1.65x damage.");
@@ -23,7 +25,7 @@ public class Eradicate extends WeaponDamageEventEnchant {
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int enchantLevel) {
         if (!isCritical(attacker)) return;
         if (Math.random() < this.procChance * enchantLevel) {
-            event.setDamage(event.getDamage(EntityDamageEvent.DamageModifier.BASE) * 1.65);
+            super.getDamageHandler().increaseDamage(this.damageBuff, event, this.getName());
         }
     }
 

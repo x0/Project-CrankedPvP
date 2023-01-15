@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedenchants.enchantments.rare;
+package net.crankedpvp.crankedenchants.enchantments.mythic;
 
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
@@ -15,7 +15,7 @@ public class Aegis extends ArmorIncomingPVPDamageEventEnchant {
     private double procChance = 0.05;
 
     public Aegis() {
-        super("Aegis", EnchantTier.RARE, false, 5, GearType.CHESTPLATE, "Chance to regain health when blocking", "with a sword");
+        super("Aegis", EnchantTier.MYTHIC, false, 5, GearType.CHESTPLATE, "Chance to regain health when blocking", "with a sword");
     }
 
     @Override

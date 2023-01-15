@@ -25,7 +25,7 @@ public class Dodge extends ArmorIncomingPVPDamageEventEnchant {
         double chance = victim.isSneaking() ? procChance * enchantInfo.getLevel() : procChanceWhenSneaking * enchantInfo.getLevel();
 
         if (Math.random() < chance) {
-            event.setDamage(0);
+            super.getDamageHandler().cancelDamage(event, this.getName());
         }
     }
 }

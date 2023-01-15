@@ -19,8 +19,7 @@ public class Inquisitive extends WeaponDeathEventEnchant {
     }
 
     @Override
-    public void runEntityDeathEvent(EntityDeathEvent event, Player killer, LivingEntity victim, EnchantedItemBuilder enchantedItemBuilder) {
-        int level = enchantedItemBuilder.getEnchantmentLevel(this);
+    public void runEntityDeathEvent(EntityDeathEvent event, Player killer, LivingEntity victim, int level) {
         event.setDroppedExp((event.getDroppedExp() * level) * expMultiplier);
     }
 }

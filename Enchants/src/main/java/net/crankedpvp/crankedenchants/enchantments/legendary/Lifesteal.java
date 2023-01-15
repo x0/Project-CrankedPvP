@@ -4,17 +4,18 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
-import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
-import net.crankedpvp.crankedenchants.utils.PVPUtils;
+import net.crankedpvp.crankedmasks.CrankedMasks;
+import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.EntityDamageEvent;
 
 public class Lifesteal extends WeaponDamageEventEnchant {
 
     @ConfigValue
     private double procChance = 0.01;
+    @ConfigValue
+    private double healAmount = 5.0;
     @ConfigValue
     private int cooldown = 15;
 
@@ -23,12 +24,15 @@ public class Lifesteal extends WeaponDamageEventEnchant {
     }
 
     @Override
-    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, EnchantedItemBuilder enchantedItemBuilder) {
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
+        if (!(victim instanceof Player)) return;
         if (super.isOnCooldown(attacker)) return;
-
-        if (Math.random() < procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
-            PVPUtils.healPlayer(attacker, (int) event.getDamage(EntityDamageEvent.DamageModifier.BASE));
-            super.registerCooldown(attacker, cooldown);
+        if (CrankedMasksAPI.hasMaskEquipped((Player) victim, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("vampire"))) {
+            return;
+        }
+        if (Math.random() < this.procChance * level) {
+            super.getDamageHandler().healEntity(attacker, this.healAmount, this.getName());
+            super.registerCooldown(attacker, this.cooldown);
         }
     }
 }

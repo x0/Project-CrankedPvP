@@ -1,10 +1,12 @@
 package net.crankedpvp.crankedenchants.enchantments.legendary;
 
+import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import net.crankedpvp.crankedutils.utils.RomanNumeral;
 import org.bukkit.entity.Player;
-import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 public class HealthBoost extends ArmorEquipEventEnchant {
@@ -15,11 +17,26 @@ public class HealthBoost extends ArmorEquipEventEnchant {
 
     @Override
     public void runArmorEquipEvent(Player player, int level) {
-        player.addPotionEffect(new PotionEffect(PotionEffectType.HEALTH_BOOST, Integer.MAX_VALUE, level - 1), true);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.HEALTH_BOOST, level - 1, "HealthBoostEnchant");
+
+        Language.EQUIP_POTION_ENCHANT.send(player,
+                str -> str
+                        .replace("{effect}", "Health Boost")
+                        .replace("{effect-level}", RomanNumeral.convertToRoman(level))
+                        .replace("{enchant}", this.getName())
+                        .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
+        );
     }
 
     @Override
     public void runArmorUnEquipEvent(Player player, int level) {
-        player.removePotionEffect(PotionEffectType.HEALTH_BOOST);
+        PotionEffectUtils.removePotionEffect(player, "HealthBoostEnchant");
+
+        Language.UNEQUIP_POTION_ENCHANT.send(player,
+                str -> str
+                        .replace("{effect}", "Health Boost")
+                        .replace("{enchant}", this.getName())
+                        .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
+        );
     }
 }

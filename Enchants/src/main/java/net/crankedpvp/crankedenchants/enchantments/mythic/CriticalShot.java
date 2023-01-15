@@ -8,7 +8,6 @@ import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.EntityDamageEvent;
 
 public class CriticalShot extends BowEventEnchant {
 
@@ -26,10 +25,10 @@ public class CriticalShot extends BowEventEnchant {
             double victimHeight = victim.getLocation().getY();
 
             if (arrowHeight - victimHeight > 1.9) {
-                event.setDamage(event.getDamage(EntityDamageEvent.DamageModifier.BASE) * 1.5);
+                super.getDamageHandler().increaseDamage(50, event, this.getName());
                 return;
             }
-            event.setDamage(event.getDamage(EntityDamageEvent.DamageModifier.BASE) * 1.2);
+            super.getDamageHandler().increaseDamage(20, event, this.getName());
         }
     }
 }

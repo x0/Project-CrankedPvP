@@ -5,7 +5,6 @@ import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
-import net.crankedpvp.crankedenchants.utils.PVPUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -23,8 +22,8 @@ public class LifeEssence extends ArmorIncomingPVPDamageEventEnchant {
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
         if (super.isOnCooldown(victim)) return;
 
-        if (Math.random() < procChance * enchantInfo.getLevel()) {
-            PVPUtils.healPlayer(victim, 1);
+        if (Math.random() < this.procChance * enchantInfo.getLevel()) {
+            this.getDamageHandler().healEntity(victim, 1, this.getName());
             super.registerCooldown(victim, 10);
         }
     }
