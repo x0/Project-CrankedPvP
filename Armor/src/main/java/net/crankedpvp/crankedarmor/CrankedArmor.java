@@ -6,10 +6,7 @@ import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedarmor.commands.AdminArmorSetCommand;
 import net.crankedpvp.crankedarmor.commands.DebugArmorSetCommand;
 import net.crankedpvp.crankedarmor.language.LanguageHandler;
-import net.crankedpvp.crankedarmor.listeners.HeroicDamageFix;
-import net.crankedpvp.crankedarmor.listeners.HeroicUpgradeListener;
-import net.crankedpvp.crankedarmor.listeners.LootboxListener;
-import net.crankedpvp.crankedarmor.listeners.PlayerListener;
+import net.crankedpvp.crankedarmor.listeners.*;
 import net.crankedpvp.crankedarmor.managers.HeadlessAbilityManager;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
@@ -61,6 +58,7 @@ public class CrankedArmor extends JavaPlugin {
         this.getServer().getPluginManager().registerEvents(new LootboxListener(), this);
         this.getServer().getPluginManager().registerEvents(new HeroicUpgradeListener(this), this);
         this.getServer().getPluginManager().registerEvents(new HeroicDamageFix(), this);
+
         this.getServer().getPluginManager().registerEvents(headlessAbilityManager, this);
 
     }

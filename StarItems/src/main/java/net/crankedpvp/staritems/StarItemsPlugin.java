@@ -41,7 +41,7 @@ public class StarItemsPlugin extends JavaPlugin {
         this.commandManager.register(new StarItemsAdminCommand(this), new StarItemsCommand(this));
         this.registerListeners();
 
-        new ChromaPacketTask(this).runTaskTimer(this, 60L, 30L);
+        new ChromaPacketTask(this).runTaskTimer(this, 60L, 20L);
     }
 
     @Override

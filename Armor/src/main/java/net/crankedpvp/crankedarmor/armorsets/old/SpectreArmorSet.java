@@ -1,13 +1,15 @@
-package net.crankedpvp.crankedarmor.armorsets;
+package net.crankedpvp.crankedarmor.armorsets.old;
 
-import io.netty.util.internal.ThreadLocalRandom;
+import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.LucidAbilityCooldown;
+import net.crankedpvp.crankedarmor.listeners.SpectreSetListener;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -19,32 +21,44 @@ import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.UUID;
 
-public class LucidArmorSet extends ArmorSet implements Weapon {
+public class SpectreArmorSet extends ArmorSet implements Weapon {
+    public List<UUID> immuneList;
+
+    public SpectreArmorSet() {
+        CrankedArmor.getInstance().getServer().getPluginManager().registerEvents(new SpectreSetListener(), CrankedArmor.getInstance());
+        this.immuneList = new ArrayList<>();
+    }
+
+    private final double damagePercentIncreaseToPlayers = 12.5;
+    private final double damagePercentDecreaseFromPlayers = 12.5;
 
     @ConfigValue
-    private long abilityDuration = 3;
+    private double spectreAbilityChancePercent = 2.5;
 
     @ConfigValue
-    private double abilityChance = 2.5;
-
-    @ConfigValue
-    private int abilityCooldown = 120;
-
-    private final double damagePercentIncreaseToPlayers = 15;
-
-    private final double damagePercentDecreaseFromPlayers = 15;
+    private int spectreAbilityDurationInSeconds = 3;
 
     @Override
     public String getName() {
-        return "LUCID";
+        return "SPECTRE";
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "&d&lSpectre";
+    }
+
+    @Override
+    public Material getDisplayMaterial() {
+        return Material.WATCH;
     }
 
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &5&lLucid Eyes &8✧"))
+                .setName(CC.translate("&8✧ &d&lSpectre Crown &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -52,7 +66,7 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &5&lLucid Bloody Chain &8✧"))
+                .setName(CC.translate("&8✧ &d&lSpectre Shirt &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -60,7 +74,7 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &5&lLucid Skirt &8✧"))
+                .setName(CC.translate("&8✧ &d&lSpectre Shorts &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -68,7 +82,7 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &5&lLucid Slippers &8✧"))
+                .setName(CC.translate("&8✧ &d&lSpectre Flash Boots &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -77,10 +91,10 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
     public List<String> getEquipMessage() {
         List<String> message = new ArrayList<>();
         message.add("");
-        message.add(CC.translate("&5&lLUCID SET BONUS"));
-        message.add(CC.translate("&f • &5+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        message.add(CC.translate("&f • &5-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        message.add(CC.translate("&f • &5Blinding Ability."));
+        message.add(CC.translate("&d&lSPECTRE SET BONUS"));
+        message.add(CC.translate("&f • &d+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&f • &d-" + this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        message.add(CC.translate("&f • &dSpectre Vanishing Ability."));
         message.add("");
         return message;
     }
@@ -88,63 +102,60 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&7&oLucid dreaming is dreaming but"));
-        lore.add(CC.translate("&7&oyou being aware that you're doing it."));
+        lore.add(CC.translate("&7&oA license to kill also"));
+        lore.add(CC.translate("&7&omeans a license Not to kill."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&5&lLUCID SET BONUS"));
-        lore.add(CC.translate("&f • &5+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        lore.add(CC.translate("&f • &5-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        lore.add(CC.translate("&f • &5Blinding Ability."));
-        lore.add(CC.translate("&7(&oRequires all 4 lucid set items.&7)"));
+        lore.add(CC.translate("&d&lSPECTRE SET BONUS"));
+        lore.add(CC.translate("&f • &d+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&f • &d-" + this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        lore.add(CC.translate("&f • &dSpectre Vanishing Ability."));
+        lore.add(CC.translate("&7(&oRequires all 4 spectre set items.&7)"));
         return lore;
-    }
-
-    public void procLucidAbility(Player player) {
-        if (CooldownUtils.isCooldownActive(player, "lucidAbility")) {
-            return;
-        }
-
-        CooldownUtils.registerCooldown(player, new LucidAbilityCooldown("lucidAbility", abilityCooldown));
-        player.sendMessage(CC.translate("&5&lLucid &8➥ &5Your body fades from existence..."));
-        List<Player> players = player.getNearbyEntities(50D, 50D, 50D)
-                        .stream().filter(entity -> entity instanceof Player)
-                        .map(entity -> (Player)entity)
-                        .collect(Collectors.toList());
-        players.forEach(loopPlayer -> loopPlayer.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 5, 1, false, false)));
     }
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "LucidSet");
+            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "SpectreSet");
         }
     }
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
-            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "LucidSet");
-            if (ThreadLocalRandom.current().nextDouble(100) < abilityChance) {
-                procLucidAbility(attacked);
+            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "SpectreSet");
+
+            if (CooldownUtils.isCooldownActive(attacked, "spectreAbility")) {
+                return;
+            }
+
+            if (Math.random() < this.spectreAbilityChancePercent) {
+                CooldownUtils.registerCooldown(attacked, new LucidAbilityCooldown("spectreAbility", 60));
+                procSpectreAbility(attacked);
             }
         }
     }
 
-    @Override
-    public Material getDisplayMaterial() {
-        return Material.MAGMA_CREAM;
+
+    public void procSpectreAbility(Player player) {
+        player.sendMessage(CC.translate("&d&l* SPECTRE VANISHING ABILITY [&7" + this.spectreAbilityDurationInSeconds + "s&d&l] *"));
+        player.sendMessage(CC.translate("&7&o(Immune to all incoming damage)"));
+
+        player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 20 * this.spectreAbilityDurationInSeconds, 2,false));
+        this.immuneList.add(player.getUniqueId());
+
+        Bukkit.getScheduler().runTaskLaterAsynchronously(CrankedArmor.getInstance(), ()-> {
+            this.immuneList.remove(player.getUniqueId());
+        },spectreAbilityDurationInSeconds * 20L);
+
     }
 
-    @Override
-    public String getDisplayName() {
-        return "&5&lLucid";
-    }
 
     /*
     @Override
     public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
-        String name = enchanted ? "&d&lEnchanted Lootbox (&5&lLucid&d&l)" : "&f&lArmor Lootbox (&5&lLucid&f&l)";
+        String name = enchanted ? "&d&lEnchanted Lootbox (&d&lSpectre&d&l)" : "&f&lArmor Lootbox (&d&lSpectre&f&l)";
         ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
                 "&7to receive a random armor piece",
-                "&7from the &5lucid &7set collection",
+                "&7from the &dspectre &7set collection",
                 "");
         itemBuilder.addLoreLine("&f&l * 1x " + this.getBoots().getItemMeta().getDisplayName());
         itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
@@ -163,19 +174,19 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public String getWeaponName() {
-        return "&8✧ &5&lLucid Dagger &8✧";
+        return "&8✧ &d&lSpectre Scythe &8✧";
     }
 
     @Override
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&7&oLucid dreaming is dreaming but"));
-        lore.add(CC.translate("&7&oyou being aware that you're doing it."));
+        lore.add(CC.translate("&7&oA license to kill also"));
+        lore.add(CC.translate("&7&omeans a license Not to kill."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&5&lLUCID WEAPON BONUS"));
-        lore.add(CC.translate("&f • &5+10% Outgoing Damage"));
-        lore.add(CC.translate("&7(&oRequires all 4 lucid set items.&7)"));
+        lore.add(CC.translate("&d&lSPECTRE WEAPON BONUS"));
+        lore.add(CC.translate("&f • &d+10% Outgoing Damage"));
+        lore.add(CC.translate("&7(&oRequires all 4 spectre set items.&7)"));
         return lore;
     }
 
@@ -188,10 +199,8 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
     public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
 
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(10, event, "LucidWeapon");
+            super.getDamageHandler().increaseDamage(10, event, "SpectreWeapon");
         }
 
     }
-
-
 }
