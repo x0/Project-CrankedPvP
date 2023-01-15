@@ -36,7 +36,7 @@ public class GiveallCommand extends CommandBase {
             player.sendMessage(CC.translate("&c&l(!) &cYou must be holding an item to give all."));
         }
 
-        final ItemStack itemToGive = player.getItemInHand();
+        final ItemStack itemToGive = player.getItemInHand().clone();
         final Map<String, Integer> ipMap = new HashMap<>();
         int given = 0;
         String displayName = itemToGive.hasItemMeta() ? itemToGive.getItemMeta().getDisplayName() : null;
