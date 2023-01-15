@@ -2,7 +2,28 @@ package net.crankedpvp.crankedutils.utils;
 
 import org.bukkit.ChatColor;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class StringUtils {
+
+    public static String rainbowify(String string) {
+        return rainbowify(string, true);
+    }
+
+    public static String rainbowify(String string, boolean bold) {
+        List<String> strings = Arrays.asList("&c&l", "&6&l", "&e&l", "&a&l", "&b&l", "&d&l", "&5&l");
+        List<String> finalStrings = bold ? strings : strings.stream().map(color -> color.replace("&l", "")).collect(Collectors.toList());
+        int index = 0;
+        StringBuilder finalString = new StringBuilder();
+        for(String character : string.split("")) {
+            finalString.append(finalStrings.get(index)).append(character);
+            index++;
+            if(index >= finalStrings.size()-1) index = 0;
+        }
+        return finalString.toString();
+    }
 
     public static String toNiceString(String string) {
         string = ChatColor.stripColor(string).replace('_', ' ').toLowerCase();

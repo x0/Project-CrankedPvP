@@ -1,6 +1,5 @@
 package net.crankedpvp.staritems.tasks;
 
-import com.google.common.collect.Lists;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.Pair;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -15,11 +14,9 @@ import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.craftbukkit.v1_8_R3.inventory.CraftItemStack;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class ChromaPacketTask extends BukkitRunnable {
@@ -38,7 +35,6 @@ public class ChromaPacketTask extends BukkitRunnable {
     @Override
     public void run() {
         if(index >= ((Rotating) CHROMA).getMaterials().size() -1) index = 0;
-        index++;
         Pair<Material, Short> materialShortPair = ((Rotating)CHROMA).getMaterials().get(index);
         for(Map.Entry<Player, ItemStack> playerItemStackEntry : playersWithChromaEquipped.entrySet()) {
 
@@ -62,23 +58,7 @@ public class ChromaPacketTask extends BukkitRunnable {
                 ((CraftPlayer) p).getHandle().playerConnection.sendPacket(packet);
             }
         }
+        index++;
     }
 
-    private ItemStack copyItemStack(ItemStack itemStack, Material material, short data) {
-        double durability = itemStack.getDurability();
-        double maxDurability = itemStack.getType().getMaxDurability();
-        double durabilityLeft = maxDurability - durability;
-        double percent = durabilityLeft / maxDurability * 100.0;
-
-        ItemMeta itemMeta = itemStack.getItemMeta();
-        List<String> lore = itemMeta.hasLore() ? itemMeta.getLore() : Lists.newArrayList();
-        lore.add(CC.Gray + "Durability: " + (int)durabilityLeft + " / " + (int)maxDurability + " (" + Math.round(percent) + "%)");
-        itemMeta.setLore(lore);
-
-        itemStack.setType(material);
-        itemStack.setDurability(data);
-
-        itemStack.setItemMeta(itemMeta);
-        return itemStack;
-    }
 }

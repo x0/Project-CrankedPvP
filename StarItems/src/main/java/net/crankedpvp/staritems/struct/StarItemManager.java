@@ -46,7 +46,8 @@ public class StarItemManager {
                 new Blindfold(),
                 new Chroma(),
                 new FlamingHollow(),
-                new Nitro()
+                new Nitro(),
+                new Radiant()
         );
 
     }

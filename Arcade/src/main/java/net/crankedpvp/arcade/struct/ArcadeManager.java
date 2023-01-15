@@ -35,9 +35,10 @@ public class ArcadeManager {
         for (Player player : Bukkit.getServer().getOnlinePlayers()) {
             if (!player.canSee(player1)) player.showPlayer(player1);
             if (!player.canSee(player2)) player.showPlayer(player2);
-            if(EssentialsUtils.isVanished(player)) continue;
-            if (!player1.canSee(player)) player1.showPlayer(player);
-            if (!player2.canSee(player)) player2.showPlayer(player);
+            if(!EssentialsUtils.isVanished(player)) {
+                if(!player1.canSee(player)) player1.showPlayer(player);
+                if(!player2.canSee(player)) player2.showPlayer(player);
+            }
         }
 
     }

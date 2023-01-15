@@ -4,9 +4,11 @@ import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
 import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.StarItemsPlugin;
+import net.crankedpvp.staritems.staritems.Radiant;
 import net.crankedpvp.staritems.staritems.Chroma;
 import net.crankedpvp.staritems.struct.StarItem;
 import net.crankedpvp.staritems.tasks.ChromaPacketTask;
+import net.crankedpvp.staritems.tasks.CplatePacketTask;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
@@ -78,15 +80,21 @@ public class PlayerListener implements Listener {
         if (event.getOldArmorPiece() != null && event.getOldArmorPiece().getType() != Material.AIR) {
             if (StarItemsAPI.itemHasStarItemEquipped(event.getOldArmorPiece())) {
                 StarItem starItem = StarItemsAPI.getEquippedStarItem(event.getOldArmorPiece().clone());
-                if(!(starItem instanceof Chroma)) return;
-                ChromaPacketTask.playersWithChromaEquipped.remove(event.getPlayer());
+                if(starItem instanceof Chroma) {
+                    ChromaPacketTask.playersWithChromaEquipped.remove(event.getPlayer());
+                } else if(starItem instanceof Radiant) {
+                    CplatePacketTask.playersWithCplateEquipped.remove(event.getPlayer());
+                }
             }
         }
         if (event.getNewArmorPiece() != null && event.getNewArmorPiece().getType() != Material.AIR) {
             if (StarItemsAPI.itemHasStarItemEquipped(event.getNewArmorPiece())) {
                 StarItem starItem = StarItemsAPI.getEquippedStarItem(event.getNewArmorPiece());
-                if(!(starItem instanceof Chroma)) return;
-                ChromaPacketTask.playersWithChromaEquipped.put(event.getPlayer(), event.getNewArmorPiece().clone());
+                if(starItem instanceof Chroma) {
+                    ChromaPacketTask.playersWithChromaEquipped.put(event.getPlayer(), event.getNewArmorPiece().clone());
+                } else if(starItem instanceof Radiant) {
+                    CplatePacketTask.playersWithCplateEquipped.put(event.getPlayer(), event.getNewArmorPiece().clone());
+                }
             }
         }
     }
