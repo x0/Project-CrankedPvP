@@ -4,7 +4,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.StarItemsPlugin;
-import net.crankedpvp.staritems.staritems.Radiant;
+import net.crankedpvp.staritems.staritems.Bonanza;
 import net.minecraft.server.v1_8_R3.PacketPlayOutEntityEquipment;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -19,15 +19,15 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class CplatePacketTask extends BukkitRunnable {
+public class BonanzaPacketTask extends BukkitRunnable {
 
 
     public static Map<Player, ItemStack> playersWithCplateEquipped = new HashMap<>();
-    private static final Radiant RADIANT = (Radiant) StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("radiant");
+    private static final Bonanza BONANZA = (Bonanza) StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("bonanza");
 
 
     private final StarItemsPlugin plugin;
-    public CplatePacketTask(StarItemsPlugin plugin) {
+    public BonanzaPacketTask(StarItemsPlugin plugin) {
         this.plugin = plugin;
     }
 
@@ -37,7 +37,7 @@ public class CplatePacketTask extends BukkitRunnable {
 
             Player player = playerItemStackEntry.getKey();
             ItemStack itemStack = player.getInventory().getChestplate();
-            if(itemStack == null || StarItemsAPI.getEquippedStarItem(itemStack) != RADIANT) {
+            if(itemStack == null || StarItemsAPI.getEquippedStarItem(itemStack) != BONANZA) {
                 playersWithCplateEquipped.remove(player);
                 continue;
             }

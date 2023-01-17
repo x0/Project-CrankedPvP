@@ -23,23 +23,6 @@ public class StarItemManager {
     }
 
     public void initialize() {
-        /*
-        this.registerAll(
-                new BlurredSoaker(),
-                new GalacticVisor(),
-                new Absence(),
-                new GloopGetaway(),
-                new Discharge(),
-                new GoldenEyeBandage(),
-                new DeterioratedGolem(),
-                new BlackoutBlindfold(),
-                new HermesBoots(),
-                new AngelBoots(),
-                new IgnitedHolograph(),
-                new Olympus()
-        );
-
-         */
 
         this.registerAll(
                 new Frostbite(),
@@ -47,7 +30,7 @@ public class StarItemManager {
                 new Chroma(),
                 new FlamingHollow(),
                 new Nitro(),
-                new Radiant()
+                new Bonanza()
         );
 
     }

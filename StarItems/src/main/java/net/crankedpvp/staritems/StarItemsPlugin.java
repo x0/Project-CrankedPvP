@@ -12,7 +12,7 @@ import net.crankedpvp.staritems.listeners.PotionAddListener;
 import net.crankedpvp.staritems.struct.StarItem;
 import net.crankedpvp.staritems.struct.StarItemManager;
 import net.crankedpvp.staritems.tasks.ChromaPacketTask;
-import net.crankedpvp.staritems.tasks.CplatePacketTask;
+import net.crankedpvp.staritems.tasks.BonanzaPacketTask;
 import net.crankedpvp.staritems.tasks.RainbowArmorTask;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -43,9 +43,9 @@ public class StarItemsPlugin extends JavaPlugin {
         this.commandManager.register(new StarItemsAdminCommand(this), new StarItemsCommand(this));
         this.registerListeners();
 
-        new ChromaPacketTask(this).runTaskTimer(this, 60L, 20L);
-        new CplatePacketTask(this).runTaskTimer(this, 60L, 2L);
-        new RainbowArmorTask().runTaskTimer(this, 0L, 2L);
+        new ChromaPacketTask(this).runTaskTimer(this, 60L, 6L);
+        new BonanzaPacketTask(this).runTaskTimer(this, 60L, 6L);
+        new RainbowArmorTask().runTaskTimer(this, 2L, 6L);
     }
 
     @Override

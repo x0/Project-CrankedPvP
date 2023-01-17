@@ -1,12 +1,10 @@
 package net.crankedpvp.staritems.tasks;
 
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.Pair;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.StarItemsPlugin;
 import net.crankedpvp.staritems.staritems.Chroma;
-import net.crankedpvp.staritems.struct.Rotating;
 import net.minecraft.server.v1_8_R3.PacketPlayOutEntityEquipment;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -23,8 +21,6 @@ public class ChromaPacketTask extends BukkitRunnable {
 
     public static Map<Player, ItemStack> playersWithChromaEquipped = new HashMap<>();
     private static final Chroma CHROMA = (Chroma) StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("chroma");
-    private int index = 0;
-    private int currentColor = 0;
 
 
     private final StarItemsPlugin plugin;
@@ -34,8 +30,6 @@ public class ChromaPacketTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        if(index >= ((Rotating) CHROMA).getMaterials().size() -1) index = 0;
-        Pair<Material, Short> materialShortPair = ((Rotating)CHROMA).getMaterials().get(index);
         for(Map.Entry<Player, ItemStack> playerItemStackEntry : playersWithChromaEquipped.entrySet()) {
 
             Player player = playerItemStackEntry.getKey();
@@ -45,7 +39,7 @@ public class ChromaPacketTask extends BukkitRunnable {
                 continue;
             }
             ItemStack playersHelmet = playerItemStackEntry.getValue();
-            ItemStack helmet = new ItemStack(materialShortPair.getLeft(), 1, materialShortPair.getRight());
+            ItemStack helmet = new ItemStack(Material.STAINED_GLASS, 1, RainbowArmorTask.currentStainedGlassPaneShort);
             double durability = itemStack.getDurability();
             double maxDurability = itemStack.getType().getMaxDurability();
             double durabilityLeft = maxDurability - durability;
@@ -58,7 +52,6 @@ public class ChromaPacketTask extends BukkitRunnable {
                 ((CraftPlayer) p).getHandle().playerConnection.sendPacket(packet);
             }
         }
-        index++;
     }
 
 }
