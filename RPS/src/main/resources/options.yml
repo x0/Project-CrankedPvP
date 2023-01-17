@@ -1,0 +1,78 @@
+Inventory:
+  name: 'Viewing %amount% Wages'
+  items:
+    book:
+      name: '&a&lRPS Help'
+      lore:
+        - ''
+        - '&e/rps'
+        - '&7View all active RPS wagers.'
+        - ''
+        - '&e/rps <amount> <r/p/s>'
+        - '&7Start a RPS match with the set wager.'
+        - ''
+        - '&e/rps cancel'
+        - '&7Remove all your existing RPS matches.'
+        - ''
+        - '&e/rps stats <player>'
+        - '&7View your own or a player''s RPS stats.'
+        - ''
+        - '&e/rps top <wins:losses>'
+        - '&7View top users.'
+        - ''
+        - '&e/rps toggle'
+        - '&7Toggle incoming win/lose messages.'
+        - ''
+
+Top-Players:
+  Wins:
+    name: 'Top 9 Winners'
+    items:
+      name: '&7(#%rank%) %relation_color%%name% &l%faction%'
+      lore:
+        - '&7Stats'
+        - ' &7&l* &7Wins: &a%wins%'
+        - ' &7&l* &7Losses: &c%losses%'
+        - ' &7&l* &7Ratio: &6%ratio%'
+  Losses:
+    name: 'Top 9 Losses'
+    items:
+      name: '&7(#%rank%) %relation_color%%name% &l%faction%'
+      lore:
+        - '&7Stats'
+        - ' &7&l* &7Wins: &a%wins%'
+        - ' &7&l* &7Losses: &c%losses%'
+        - ' &7&l* &7Ratio: &6%ratio%'
+
+Prices:
+  minimum: 1
+  maximum: 100000000000
+
+Heads:
+  operator:
+    name: '&r%relation_color%%name% &l%faction%'
+    lore:
+      - ''
+      - '&e&lWager'
+      - ' &7$%money%'
+      - ''
+      - '&e&lChosen'
+      - ' &6%rps%'
+      - ''
+      - '&e&lStats'
+      - '&7 Wins &a%wins%'
+      - '&7 Losses &c%losses%'
+      - ''
+      - '&r%enterable%'
+  normal:
+    name: '&r%relation_color%%name% &l%faction%'
+    lore:
+      - ''
+      - '&e&lWager'
+      - ' &7$%money%'
+      - ''
+      - '&e&lStats'
+      - '&7 Wins &a%wins%'
+      - '&7 Losses &c%losses%'
+      - ''
+      - '&r%enterable%'

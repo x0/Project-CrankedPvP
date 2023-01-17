@@ -72,6 +72,7 @@ public class StarItemManager {
                 }
                 starItems.remove(starItem);
                 this.cachedPlayers.put(player, starItems);
+                return;
             }
         }
         this.removeFromCacheCompletely(player);

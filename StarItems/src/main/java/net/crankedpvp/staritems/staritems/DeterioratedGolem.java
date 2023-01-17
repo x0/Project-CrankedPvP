@@ -17,9 +17,9 @@ import java.util.List;
 
 public class DeterioratedGolem extends StarItem {
 
-    private final static double ABILITY_CHANCE = 0.05;
-    private final static int ABILITY_DURATION = 2;
-    private final static int ABILITY_COOLDOWN = 90;
+    private final static double ABILITY_CHANCE = 0.01;
+    private final static double ABILITY_DURATION_IN_TICKS = 20;
+    private final static int ABILITY_COOLDOWN = 150;
 
     @Override
     public String getName() {
@@ -79,7 +79,7 @@ public class DeterioratedGolem extends StarItem {
             PotionEffectUtils.addPotionEffect(att, PotionEffectType.JUMP, 129, "shackleAbility", 5);
             att.playSound(att.getLocation(), Sound.PISTON_RETRACT, 2.0F, 3.0F);
             TitleUtils.sendTitle(att, CC.translate("&7&l* SHACKLED *"), CC.translate("&fYou have been shackled in place"), 1, 2, 1);
-            Bukkit.getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> att.setWalkSpeed(0.2F), ABILITY_DURATION * 20L);
+            Bukkit.getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> att.setWalkSpeed(0.2F), (long) ABILITY_DURATION_IN_TICKS );
         }
     }
 
@@ -87,7 +87,7 @@ public class DeterioratedGolem extends StarItem {
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
         if(victim instanceof Player) {
             if(!PVPUtils.isCritical(attacker)) return;
-            super.getDamageHandler().increaseDamage(35, event, this.getName() + " Critical");
+            super.getDamageHandler().increaseDamage(10, event, this.getName() + " Critical");
         }
     }
 }

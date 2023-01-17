@@ -86,9 +86,8 @@ public class StarItemsAPI {
     }
 
     public static List<StarItem> getStarItemFromCache(Player player) {
-        List<StarItem> empty = new ArrayList<>();
         Map<Player, List<StarItem>> cachedPlayers = StarItemsPlugin.getInstance().getStarItemManager().getCachedPlayers();
-        if(!cachedPlayers.containsKey(player)) return empty;
+        if(!cachedPlayers.containsKey(player)) return new ArrayList<>();
         return cachedPlayers.get(player);
     }
 
