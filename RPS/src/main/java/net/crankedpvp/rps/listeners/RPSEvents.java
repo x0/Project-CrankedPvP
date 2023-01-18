@@ -7,8 +7,6 @@ import net.crankedpvp.rps.utilities.ItemBuilder;
 import net.crankedpvp.rps.utilities.NBTEditor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.OfflinePlayer;
-import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -45,7 +43,7 @@ public class RPSEvents implements Listener {
         ItemStack item = e.getCurrentItem();
         if (item == null || item.getType() == Material.AIR)
             return;
-        Object obj = NBTEditor.getItemTag(item, new Object[] { "wager" });
+        Object obj = NBTEditor.getItemTag(item, "wager");
         if (!(obj instanceof String))
             return;
         String wagerName = obj.toString();
@@ -53,10 +51,10 @@ public class RPSEvents implements Listener {
         if (wagerName.equalsIgnoreCase(viewer.getName()))
             return;
         if (wagerData.getMoney() == -1L) {
-            this.core.getRpsUtilities().openRps((CommandSender)viewer);
+            this.core.getRpsUtilities().openRps(viewer);
             return;
         }
-        if (this.core.getPlayerDataManager().getBalance((OfflinePlayer)viewer) < wagerData.getMoney())
+        if (this.core.getPlayerDataManager().getBalance(viewer) < wagerData.getMoney())
             return;
         openChoose(viewer, wagerData);
     }

@@ -20,9 +20,9 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.logging.Level;
 
-public class PlayerDataManager
-        implements Listener {
+public class PlayerDataManager implements Listener {
     private final Map<String, PlayerData> map = Maps.newHashMap();
     private final RPSPlugin core;
 
@@ -40,6 +40,11 @@ public class PlayerDataManager
 
     public PlayerData getData(String name) {
         if (!this.map.containsKey(name)) {
+            try {
+                return this.loadPlayer(name, Bukkit.getOfflinePlayer(name).getUniqueId());
+            } catch (NullPointerException ignored) {
+                this.core.getLogger().log(Level.WARNING, "Player: " + name + " was unable to be loaded into memory");
+            }
             throw new RuntimeException("The player: " + name + " is not registered in memory.");
         }
         return this.map.get(name);
@@ -59,7 +64,7 @@ public class PlayerDataManager
     }
 
     public Optional<PlayerData> getDataIgnoreCase(String key) {
-        return this.map.entrySet().stream().filter(entry -> entry.getKey().equalsIgnoreCase(key)).findAny().map(entry -> entry.getValue());
+        return this.map.entrySet().stream().filter(entry -> entry.getKey().equalsIgnoreCase(key)).findAny().map(Map.Entry::getValue);
     }
 
     public boolean isRegistered(String name) {
@@ -71,7 +76,7 @@ public class PlayerDataManager
     }
 
     public void update() {
-        Bukkit.getOnlinePlayers().forEach(player -> this.update(player));
+        Bukkit.getOnlinePlayers().forEach(this::update);
     }
 
     public void update(Player target) {
@@ -91,19 +96,15 @@ public class PlayerDataManager
 
     public void loadTo() {
         FileConfiguration playerBase = this.core.getPlayerBase().getFile();
-        this.map.entrySet().forEach(entry -> {
-            PlayerData data = entry.getValue();
-            playerBase.set("Players." + entry.getKey() + ".wins", data.getWins());
-            playerBase.set("Players." + entry.getKey() + ".losses", data.getLosses());
-            playerBase.set("Players." + entry.getKey() + ".uuid", data.getPlayer().getUniqueId().toString());
+        this.map.forEach((key, data) -> {
+            playerBase.set("Players." + key + ".wins", data.getWins());
+            playerBase.set("Players." + key + ".losses", data.getLosses());
+            playerBase.set("Players." + key + ".uuid", data.getPlayer().getUniqueId().toString());
         });
         this.core.getPlayerBase().saveFile();
     }
 
     public void loadFrom() {
-        Bukkit.getOnlinePlayers().forEach(player -> {
-            PlayerData playerData = this.loadPlayer(player.getName(), player.getUniqueId());
-        });
         FileConfiguration playerBase = this.core.getPlayerBase().getFile();
         this.core.getPlayerBase().getFile().getConfigurationSection("Players").getKeys(false).forEach(name -> {
             if (!playerBase.isSet("Players." + name + ".uuid")) {
