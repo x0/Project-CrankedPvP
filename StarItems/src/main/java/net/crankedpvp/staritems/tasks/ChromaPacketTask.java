@@ -38,19 +38,25 @@ public class ChromaPacketTask extends BukkitRunnable {
                 playersWithChromaEquipped.remove(player);
                 continue;
             }
-            ItemStack playersHelmet = playerItemStackEntry.getValue();
-            ItemStack helmet = new ItemStack(Material.STAINED_GLASS, 1, RainbowArmorTask.currentStainedGlassPaneShort);
-            double durability = itemStack.getDurability();
-            double maxDurability = itemStack.getType().getMaxDurability();
-            double durabilityLeft = maxDurability - durability;
-            double percent = durabilityLeft / maxDurability * 100.0;
-            ItemBuilder itemBuilder = new ItemBuilder(helmet).setLore(playersHelmet.getItemMeta().getLore()).addLoreLine(CC.Gray + "Durability: " + (int)durabilityLeft + " / " + (int)maxDurability + " (" + Math.round(percent) + "%)").setName(playersHelmet.getItemMeta().getDisplayName()).addEnchantments(playersHelmet.getEnchantments()).colorize();
-            PacketPlayOutEntityEquipment packet = new PacketPlayOutEntityEquipment(player.getEntityId(), 4, CraftItemStack.asNMSCopy(itemBuilder.build()).cloneItemStack());
-            PacketPlayOutEntityEquipment packet2 = new PacketPlayOutEntityEquipment(player.getEntityId(), 3, CraftItemStack.asNMSCopy(itemBuilder.build()).cloneItemStack());
-            ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packet2);
-            for (Player p : Bukkit.getOnlinePlayers()) {
-                ((CraftPlayer) p).getHandle().playerConnection.sendPacket(packet);
-            }
+
+            playPacket(player);
+        }
+    }
+
+    public static void playPacket(Player player) {
+        ItemStack itemStack = player.getInventory().getHelmet();
+        ItemStack oldItem = playersWithChromaEquipped.get(player);
+        ItemStack helmet = new ItemStack(Material.STAINED_GLASS, 1, RainbowArmorTask.currentStainedGlassPaneShort);
+        double durability = itemStack.getDurability();
+        double maxDurability = itemStack.getType().getMaxDurability();
+        double durabilityLeft = maxDurability - durability;
+        double percent = durabilityLeft / maxDurability * 100.0;
+        ItemBuilder itemBuilder = new ItemBuilder(helmet).setLore(oldItem.getItemMeta().getLore()).addLoreLine(CC.Gray + "Durability: " + (int)durabilityLeft + " / " + (int)maxDurability + " (" + Math.round(percent) + "%)").setName(oldItem.getItemMeta().getDisplayName()).addEnchantments(oldItem.getEnchantments()).colorize();
+        PacketPlayOutEntityEquipment packet = new PacketPlayOutEntityEquipment(player.getEntityId(), 4, CraftItemStack.asNMSCopy(itemBuilder.build()).cloneItemStack());
+        PacketPlayOutEntityEquipment packet2 = new PacketPlayOutEntityEquipment(player.getEntityId(), 3, CraftItemStack.asNMSCopy(itemBuilder.build()).cloneItemStack());
+        ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packet2);
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            ((CraftPlayer) p).getHandle().playerConnection.sendPacket(packet);
         }
     }
 
