@@ -6,7 +6,6 @@
 // Class Version: 8
 package net.crankedpvp.rps;
 
-import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.rps.commands.RPSCommand;
 import net.crankedpvp.rps.listeners.ChooseEvents;
 import net.crankedpvp.rps.listeners.InventoryCloseListener;
@@ -35,15 +34,13 @@ public class RPSPlugin extends JavaPlugin {
     private final CFG playerBase = new CFG(this, "playerbase", true);
     private final CFG messages = new CFG(this, "messages", false);
     private final VaultAPI vault = new VaultAPI(this);
-    private CommandManager commandManager;
 
     public void onEnable() {
         if (!this.vault.setupEconomy()) {
             Bukkit.getPluginManager().disablePlugin(this);
             return;
         }
-        this.commandManager = new CommandManager(this);
-        this.commandManager.register(new RPSCommand(this));
+        this.getCommand("rps").setExecutor(new RPSCommand(this));
         MessagesX.repairPaths(this.messages);
         this.playerDataManager.loadFrom();
         this.rps.getFile().getConfigurationSection("Bets").getKeys(false).forEach(name -> {

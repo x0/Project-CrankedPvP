@@ -6,6 +6,7 @@ import net.crankedpvp.lootboxes.commands.LootboxCommand;
 import net.crankedpvp.lootboxes.language.FileHandler;
 import net.crankedpvp.lootboxes.listeners.CombineListener;
 import net.crankedpvp.lootboxes.listeners.OpenLootboxListener;
+import net.crankedpvp.lootboxes.listeners.OpenSidePickerListener;
 import net.crankedpvp.lootboxes.listeners.PreviewLootboxListener;
 import net.crankedpvp.lootboxes.struct.LootboxManager;
 import net.crankedpvp.lootboxes.struct.LootboxRegister;
@@ -59,6 +60,7 @@ public class CrankedLootboxes extends JavaPlugin {
         pluginManager.registerEvents(new OpenLootboxListener(this), this);
         pluginManager.registerEvents(new PreviewLootboxListener(this), this);
         pluginManager.registerEvents(new CombineListener(this), this);
+        pluginManager.registerEvents(new OpenSidePickerListener(this), this);
     }
 
     public void registerCommandCompletion() {

@@ -17,7 +17,6 @@ import org.bukkit.entity.Player;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -224,7 +223,7 @@ public class LootboxCommand extends CommandBase {
         commandSender.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_GIVEN.getMessage().replace("%lootbox%", lootbox));
         //sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
         //player.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
-        player.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_RECEIVED.getMessage().replace("%lootbox%", CC.translate(this.plugin.getLootboxRegister().getLootbox(lootbox).getDisplayname())));
+        player.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_RECEIVED.getMessage().replace("%lootbox%", CC.translate(this.plugin.getLootboxRegister().getLootbox(lootbox).getDisplayName())));
     }
 
     @SubCommand("giveall")
@@ -256,7 +255,7 @@ public class LootboxCommand extends CommandBase {
             }
 
             this.plugin.getLootboxManager().giveLootbox(p, this.plugin.getLootboxRegister().getLootbox(lootbox), amount);
-            p.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_RECEIVED.getMessage().replace("%lootbox%",  CC.translate(this.plugin.getLootboxRegister().getLootbox(lootbox).getDisplayname())));
+            p.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_RECEIVED.getMessage().replace("%lootbox%",  CC.translate(this.plugin.getLootboxRegister().getLootbox(lootbox).getDisplayName())));
 
             p.playSound(p.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
             ipMap.put(ip, ipMap.getOrDefault(ip, 0) + 1);
@@ -305,9 +304,11 @@ public class LootboxCommand extends CommandBase {
     }
 
     @SubCommand("half")
+    @Alias({"leftorright", "halfgen", "randomhalf"})
+    @WrongUsage("/lb half <lootbox> [left/right]")
     @Permission("cranked.admin")
-    public void giveHalf(final Player player, String lootbox, String half) {
-        half = Arrays.asList("left", "right").contains(half.toLowerCase(Locale.ROOT)) ? half : "left";
+    public void giveHalf(final Player player, String lootbox, @Optional String half) {
+
         if(!this.plugin.getLootboxRegister().isLootbox(lootbox)) {
             player.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_INVALID.getMessage().replace("%lootbox%", lootbox));
             SoundUtils.tryPlayErrorSound(player);
@@ -315,6 +316,12 @@ public class LootboxCommand extends CommandBase {
         }
 
         Lootbox lootboxObject = this.plugin.getLootboxRegister().getLootbox(lootbox);
+
+        if(half == null) {
+            player.getInventory().addItem(lootboxObject.buildLeftOrRightHalf());
+            return;
+        }
+        half = half.toLowerCase(Locale.ROOT).equals("left") ? "left" : "right";
         player.getInventory().addItem(lootboxObject.buildHalf(half));
         player.sendMessage(CC.translate("&aGiven " + half + " half for " + lootbox));
     }

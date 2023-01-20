@@ -167,10 +167,6 @@ public class RpsUtilities {
             return;
         }
         Player player = (Player)cs;
-        if (!player.hasPermission("rps.cancel")) {
-            MessagesX.NO_PERMISSION.msg(cs);
-            return;
-        }
         PlayerData data = this.core.getPlayerDataManager().getPlayerData().get(player.getName());
         if (data.getMoney() == -1L) {
             MessagesX.CANCEL_FAIL.msg(player);
@@ -256,10 +252,6 @@ public class RpsUtilities {
             }
             data = this.core.getPlayerDataManager().getPlayerData().get(cs.getName());
         } else {
-            if (!cs.hasPermission("rps.stats.other")) {
-                MessagesX.NO_PERMISSION.msg(cs);
-                return;
-            }
             Optional<PlayerData> opt = this.core.getPlayerDataManager().getDataIgnoreCase(input);
             if (!opt.isPresent()) {
                 map.put("%name%", input);
