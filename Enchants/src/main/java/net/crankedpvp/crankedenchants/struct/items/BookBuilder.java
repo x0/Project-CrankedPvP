@@ -30,14 +30,13 @@ public class BookBuilder extends CustomItem {
                 "&fRune of " + enchantment.getTier().getColor() + "&l&n" + enchantment.getName() + " " + RomanNumeral.convertToRoman(level),
                 "&a" + success + "% Success Rate",
                 "&c" + destroy + "% Destroy Rate",
-                "&6Max Level: &f" + enchantment.getMax(),
+                "&eMax Level: &f" + enchantment.getMax(),
                 "&7")
                 .addLore(description)
                 .addLore("&7",
-                "&fStackable: " + (enchantment.isStackable() ? "&aYes" : "&cNo"),
-                "&7" + enchantment.getType().getFormatedName() + " Enchantment",
-                "&7Place this rune on an item that",
-                "&7is applicable to enchant it."
+                "&7&l" + enchantment.getType().getFormatedName() + "&7 Enchantment",
+                "&7&oPlace this rune on an item that",
+                "&7&ois applicable to enchant it."
                 ).colorize().build();
 
         NBTItem nbtItem = new NBTItem(itemStack);
