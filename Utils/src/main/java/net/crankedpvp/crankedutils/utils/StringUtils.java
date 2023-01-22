@@ -4,6 +4,7 @@ import org.bukkit.ChatColor;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class StringUtils {
@@ -19,7 +20,7 @@ public class StringUtils {
         StringBuilder finalString = new StringBuilder();
         for(String character : string.split("")) {
             finalString.append(finalStrings.get(index)).append(character);
-            index++;
+            if(!Objects.equals(character, " ")) index++;
             if(index >= finalStrings.size()-1) index = 0;
         }
         return finalString.toString();

@@ -5,15 +5,10 @@ import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
-import net.crankedpvp.crankedutils.modifiers.ModifierType;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.Pair;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
-import net.minecraft.server.v1_8_R3.EnumDifficulty;
-import net.minecraft.server.v1_8_R3.ItemArmor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
-import org.bukkit.craftbukkit.v1_8_R3.inventory.CraftItemStack;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -22,7 +17,6 @@ import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 
-import java.lang.reflect.Field;
 import java.util.Objects;
 
 public class HeroicUpgradeListener implements Listener {
@@ -64,24 +58,21 @@ public class HeroicUpgradeListener implements Listener {
         leatherArmorMeta.spigot().setUnbreakable(true);
         leatherArmorMeta.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ATTRIBUTES);
         itemStack.setItemMeta(leatherArmorMeta);
-        Pair<ModifierType, Double> armorPair = new Pair<>(ModifierType.ARMOR, getArmorStrengthFromItem(material));
-        Pair<ModifierType, Double> armorToughnessPair = new Pair<>(ModifierType.ARMOR_TOUGHNESS, 2D);
-        //itemStack = AttributeModifier.applyModifications(itemStack, Arrays.asList(armorPair, armorToughnessPair));
         NBTItem nbtItem = new NBTItem(itemStack);
         nbtItem.setBoolean("heroic", true);
+        nbtItem.setInteger("wine-armor-override", getArmorStrengthFromItem(material));
         return nbtItem.getItem();
     }
 
-    private double getArmorStrengthFromItem(Material material) {
+    private int getArmorStrengthFromItem(Material material) {
         switch(material) {
             case DIAMOND_HELMET:
+            case DIAMOND_BOOTS:
                 return 3;
             case DIAMOND_CHESTPLATE:
                 return 8;
             case DIAMOND_LEGGINGS:
                 return 6;
-            case DIAMOND_BOOTS:
-                return 3;
             default:
                 return 0;
         }
