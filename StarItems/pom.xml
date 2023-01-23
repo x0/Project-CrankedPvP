@@ -34,6 +34,10 @@
             <artifactId>Leaderboards</artifactId>
         </dependency>
         <dependency>
+            <groupId>com.comphenix.protocol</groupId>
+            <artifactId>ProtocolLib</artifactId>
+        </dependency>
+        <dependency>
             <groupId>com.golfing.wineSpigot</groupId>
             <artifactId>winespigot</artifactId>
             <version>1.0</version>

@@ -26,4 +26,11 @@ public class PlayerQuitListener implements Listener {
         if(!this.plugin.getStaffManager().isPlayerInStaffMode(event.getPlayer())) return;
         this.plugin.getStaffManager().getStaffModeFromPlayer(event.getPlayer()).removePlayerFromStaffMode();
     }
+
+    @EventHandler
+    public void playerKick(PlayerKickEvent event) {
+        if(event.getPlayer() == null) return;
+        if(!this.plugin.getStaffManager().isPlayerInStaffMode(event.getPlayer())) return;
+        this.plugin.getStaffManager().getStaffModeFromPlayer(event.getPlayer()).removePlayerFromStaffMode();
+    }
 }
