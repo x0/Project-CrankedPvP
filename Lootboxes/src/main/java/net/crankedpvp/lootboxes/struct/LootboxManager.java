@@ -37,6 +37,12 @@ public class LootboxManager {
         return nbtItem.getCompound("cosmicData").hasKey("lootboxID");
     }
 
+    public static boolean isLootboxHalfGenerator(ItemStack itemStack) {
+        if (itemStack == null || itemStack.getType() == Material.AIR) return false;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        return (nbtItem.hasKey("leftOrRightHalf"));
+    }
+
     public static boolean isLootboxHalf(ItemStack itemStack) {
         if (itemStack == null || itemStack.getType() == Material.AIR) return false;
         NBTItem nbtItem = new NBTItem(itemStack);

@@ -15,7 +15,6 @@ public class StarItemManager {
     private final Map<String, StarItem> starItems;
     @Getter
     private final Map<Player, List<StarItem>> cachedPlayers;
-
     public StarItemManager(StarItemsPlugin plugin) {
         this.plugin = plugin;
         this.starItems = Maps.newConcurrentMap();
@@ -23,16 +22,22 @@ public class StarItemManager {
     }
 
     public void initialize() {
-
         this.registerAll(
+                new DeterioratedGolem(),
+                new BlurredSoaker(),
+                new GalacticVisor(),
+                new Absence(),
+                new GloopGetaway(),
+                new Discharge(),
+                new GoldenEyeBandage(),
+                new BlackoutBlindfold(),
+                new HermesBoots(),
+                new AngelBoots(),
+                new ShackledBoots(),
+                new IgnitedHolograph(),
                 new Frostbite(),
-                new Blindfold(),
-                new Chroma(),
-                new FlamingHollow(),
-                new Nitro(),
-                new Bonanza()
+                new Olympus()
         );
-
     }
 
     public void removeFromCacheCompletely(Player player) {
@@ -67,6 +72,7 @@ public class StarItemManager {
                 }
                 starItems.remove(starItem);
                 this.cachedPlayers.put(player, starItems);
+                return;
             }
         }
         this.removeFromCacheCompletely(player);

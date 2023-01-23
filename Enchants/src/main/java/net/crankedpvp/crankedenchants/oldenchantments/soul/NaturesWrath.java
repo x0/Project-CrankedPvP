@@ -21,6 +21,7 @@ import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
+import net.crankedpvp.staritems.StarItemsAPI;
 import org.bukkit.GameMode;
 import org.bukkit.Sound;
 import org.bukkit.entity.Entity;
@@ -48,9 +49,15 @@ public class NaturesWrath extends ArmorIncomingPVPDamageEventEnchant implements 
     private int cooldown = 200;
     @ConfigValue
     private List<String> procMessage = Arrays.asList("&r ", "&c&l** NATURE'S WRATH **", "&c&l- 75 Soul Gems", "&7&n{souls-left}&7 souls left.", "&r ");
+
     @ConfigValue
-    private String zeusBlockedMessage = "&b&l* ZEUS MASK [&7Blocked Natures Wrath&b&l] *";
-    private String luciferSetBlockedMessage = "&5&l* LUCIFER SET [&7Blocked Natures Wrath&5&l] *";
+    private final String zeusBlockedMessage = "&b&l* ZEUS MASK [&7Blocked Natures Wrath&b&l] *";
+    @ConfigValue
+    private final String luciferSetBlockedMessage = "&5&l* LUCIFER SET [&7Blocked Natures Wrath&5&l] *";
+    @ConfigValue
+    private final String shackledBootsBlockedMessage = "&f&l* SHACKLED BOOTS [&7Blocked Natures Wrath&f&l] *";
+
+
     private final SoulManager soulManager;
 
     private final ParticleBuilder spellParticle;
@@ -107,6 +114,7 @@ public class NaturesWrath extends ArmorIncomingPVPDamageEventEnchant implements 
                 Player nearbyPlayer = ((Player) nearbyEntity);
                 if (nearbyPlayer.getGameMode() != GameMode.SURVIVAL) continue;
                 if (!PVPUtils.canPvPInRegion(nearbyPlayer)) continue;
+                if(!victim.canSee(nearbyPlayer)) continue;
 
 
                 FPlayer fPlayerNearby = FPlayers.getInstance().getByPlayer(nearbyPlayer);
@@ -119,6 +127,11 @@ public class NaturesWrath extends ArmorIncomingPVPDamageEventEnchant implements 
 
                 if (Objects.equals(CrankedArmorAPI.getCurrentArmorSet(fPlayerNearby.getPlayer()), CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("lucifer"))) {
                     fPlayerNearby.getPlayer().sendMessage(luciferSetBlockedMessage);
+                    continue;
+                }
+
+                if(StarItemsAPI.playerHasStarItem(fPlayerNearby.getPlayer(), "shackledboots")) {
+                    fPlayerNearby.getPlayer().sendMessage(shackledBootsBlockedMessage);
                     continue;
                 }
 

@@ -3,6 +3,7 @@ package net.crankedpvp.lootboxes.struct;
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.RandomUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
@@ -15,7 +16,7 @@ import java.util.*;
 public class Lootbox {
 
     private final String id;
-    private final String displayname;
+    private final String displayName;
     private final List<String> header;
     private final List<String> footer;
     private final String rewardTitle;
@@ -57,7 +58,7 @@ public class Lootbox {
     public ItemStack createLootbox(int amount) {
         ItemBuilder itemBuilder = this.skullValue.equals("???") ? new ItemBuilder(material) : new ItemBuilder(SkullUtils.getSkullFromSkin(this.skullValue));
         itemBuilder.setAmount(amount);
-        itemBuilder.setName(this.displayname);
+        itemBuilder.setName(this.displayName);
         itemBuilder.setLore(this.getLore()).colorize();
         if (glowing) itemBuilder.setGlowing();
         NBTItem nbtItem = new NBTItem(itemBuilder.build());
@@ -71,15 +72,32 @@ public class Lootbox {
     }
 
     public ItemStack buildHalf(String side) {
-        String string = side.equals("left") ? "&b&lLeft Half (" + this.getDisplayname() + "&b&l)" : "&d&lRight Half (" + this.getDisplayname() + "&d&l)";
+        String string = side.equals("left") ? "&b&lLeft Half (" + this.getDisplayName() + "&b&l)" : "&d&lRight Half (" + this.getDisplayName() + "&d&l)";
         String opposite = side.equals("left") ? "right" : "left";
         ItemBuilder itemBuilder = new ItemBuilder(Material.PRISMARINE_CRYSTALS, string, "&7Combine with the " + opposite + " half to",
-                "&7create a full " + this.getDisplayname());
+                "&7create a full " + this.getDisplayName());
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().setGlowing().build());
         nbtItem.setString("halfLootbox", this.getId());
         nbtItem.setString("side", side);
         return nbtItem.getItem();
 
+    }
+
+    public ItemStack buildLeftOrRightHalf() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.PAPER, "&b&lLEFT &f&l&nOR&r &d&lRIGHT &f&lHalf " + Arrow.arrow() + " " + this.getDisplayName(),
+                "&7Right-Click this lootbox to receive",
+                "&7either the &bleft &7or &dright&7 half",
+                "&7of the " + this.getDisplayName() + "&r &7lootbox",
+                "",
+                "&4&l(!) &7Obtained from &cbuy.crankedpvp.org &7(/buy)",
+                "",
+                "&f&lRandom Loot &7(1 Item)",
+                "&f&l* 1x &b&lLeft Half (" + this.getDisplayName() + "&b&l)",
+                "&f&l* 1x &d&lRight Half (" + this.getDisplayName() + "&d&l)"
+                );
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().setGlowing().build());
+        nbtItem.setString("leftOrRightHalf", this.getId());
+        return nbtItem.getItem();
     }
 
     public ItemStack pickRandomReward() {

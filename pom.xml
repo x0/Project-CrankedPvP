@@ -70,6 +70,7 @@
         <module>WildernessPvP</module>
         <module>Arcade</module>
         <module>AsyncHitDetection</module>
+        <module>RPS</module>
     </modules>
 
     <properties>

@@ -35,7 +35,7 @@ public class ShuangGou extends AdminWeapon implements IVanillaEnchantments, ICus
         return Arrays.asList(
                 "",
                 "&cAbilities:",
-                " &f• -25% Silence Duration",
+                " &f• -25% Incoming Silence Duration",
                 " &f• +35% Chance to negate enemy holy white scrolls",
                 " &f• +3.5% Outgoing Damage to enemy players",
                 "",

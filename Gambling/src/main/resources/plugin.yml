@@ -9,7 +9,7 @@ depend:
 commands:
   coinflip:
     description: Coin flip command.
-    aliases: [ cf, coinflips, rps ]
+    aliases: [ cf, coinflips]
   jackpot:
     description: Jackpot command.
     aliases: [ jp, jackpots ]

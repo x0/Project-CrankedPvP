@@ -1,0 +1,9 @@
+main: net.crankedpvp.rps.RPSPlugin
+name: CrankedRockPaperScissors
+version: ${git.total.commit.count}.0
+depend: [Factions, Vault]
+description: "§fCommit ID: §a${git.commit.id.abbrev}"
+website: https://crankedpvp.net/
+commands:
+  rps:
+
