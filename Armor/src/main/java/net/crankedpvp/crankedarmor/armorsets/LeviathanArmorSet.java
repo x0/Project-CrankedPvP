@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Axe;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -14,7 +15,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LeviathanArmorSet extends ArmorSet implements Weapon {
+public class LeviathanArmorSet extends ArmorSet implements Weapon, Axe {
 
     private final double damagePercentIncreaseToPlayers = 15;
     private final double damagePercentDecreaseFromPlayers = 5;
@@ -104,7 +105,7 @@ public class LeviathanArmorSet extends ArmorSet implements Weapon {
     }
 
     @Override
-    public String getWeaponName() {
+    public String getAxeName() {
         return "&8» &3&lAqua Axe &8«";
     }
 
@@ -119,17 +120,4 @@ public class LeviathanArmorSet extends ArmorSet implements Weapon {
         return lore;
     }
 
-    @Override
-    public Material[] getWeaponMaterials() {
-        return new Material[]{Material.DIAMOND_AXE};
-    }
-
-    @Override
-    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
-
-        if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(10, event, "SacredWeapon");
-        }
-
-    }
 }
