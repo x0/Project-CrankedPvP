@@ -3,6 +3,7 @@ package net.crankedpvp.crankedenchants.struct.enums;
 import net.crankedpvp.crankedenchants.struct.NbtTags;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.MiscUtils;
+import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.AllArgsConstructor;
@@ -61,9 +62,15 @@ public enum EnchantTier {
 
     public static ItemStack createMysteryBook(EnchantTier tier, int amount) {
         ItemStack itemStack = new ItemBuilder(Material.GLASS_BOTTLE, amount, (short) 0,
-                tier.getColor() + tier.getFormatedName() + " Enchantment Book &7(Right Click)",
-                "&7Examine to recieve a random",
-                tier.getColor() + tier.name().toLowerCase(Locale.ROOT) + "&r&7 enchantment book.")
+                tier.getColor() + "&l" + tier.getFormatedName() + "&7 Rune Pouch",
+                "",
+                "&fA pouch which holds a random",
+                "&fassortment of " + tier.getColor() + StringUtils.toNiceString(tier.name()),
+                "&fenchantment runes.",
+                "",
+                "&7&oRight click me to gain",
+                "&7&oyour enchantment runes."
+                )
                 .colorize()
                 .build();
 

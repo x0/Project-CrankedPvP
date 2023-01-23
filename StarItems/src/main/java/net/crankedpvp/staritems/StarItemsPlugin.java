@@ -5,14 +5,11 @@ import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.staritems.commands.StarItemsAdminCommand;
 import net.crankedpvp.staritems.commands.StarItemsCommand;
-import net.crankedpvp.staritems.listeners.ApplyStarItemExtractorListener;
-import net.crankedpvp.staritems.listeners.ApplyStarItemListener;
-import net.crankedpvp.staritems.listeners.PlayerListener;
-import net.crankedpvp.staritems.listeners.PotionAddListener;
+import net.crankedpvp.staritems.listeners.*;
 import net.crankedpvp.staritems.struct.StarItem;
 import net.crankedpvp.staritems.struct.StarItemManager;
-import net.crankedpvp.staritems.tasks.ChromaPacketTask;
 import net.crankedpvp.staritems.tasks.BonanzaPacketTask;
+import net.crankedpvp.staritems.tasks.ChromaPacketTask;
 import net.crankedpvp.staritems.tasks.RainbowArmorTask;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -59,6 +56,7 @@ public class StarItemsPlugin extends JavaPlugin {
         pluginManager.registerEvents(new ApplyStarItemListener(this), this);
         pluginManager.registerEvents(new PotionAddListener(), this);
         pluginManager.registerEvents(new ApplyStarItemExtractorListener(this), this);
+        //pluginManager.registerEvents(new PreventPacketLossListener(), this);
     }
 
 

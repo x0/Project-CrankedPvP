@@ -4,14 +4,10 @@ package net.crankedpvp.crankedenchants.struct;
 import com.google.common.collect.ImmutableList;
 import lombok.Getter;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
-import net.crankedpvp.crankedenchants.oldenchantments.cursed.*;
-import net.crankedpvp.crankedenchants.oldenchantments.elite.*;
-import net.crankedpvp.crankedenchants.oldenchantments.heroic.*;
-import net.crankedpvp.crankedenchants.oldenchantments.legendary.*;
-import net.crankedpvp.crankedenchants.oldenchantments.simple.*;
-import net.crankedpvp.crankedenchants.oldenchantments.soul.*;
-import net.crankedpvp.crankedenchants.oldenchantments.ultimate.*;
-import net.crankedpvp.crankedenchants.oldenchantments.unique.*;
+import net.crankedpvp.crankedenchants.enchantments.common.*;
+import net.crankedpvp.crankedenchants.enchantments.legendary.*;
+import net.crankedpvp.crankedenchants.enchantments.mythic.*;
+import net.crankedpvp.crankedenchants.enchantments.rare.*;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
@@ -39,6 +35,17 @@ public class EnchantRegister {
 
     public void initialize() {
         registerAll(
+                new Aquatic(), new AutoSmelt(), new BatVision(), new EnderShift(), new ExplosiveImmunity(), new FeatherWeight(), new FlameElemental(),
+                new Ghost(), new Obliterate(), new Tray(), new Zeus(), new AntiGravity(), new ArrowLifesteal(), new ArrowRain(), new Bleed(), new Blessed(),
+                new Blind(), new Cleave(), new Corruption(), new DeathCurse(), new Entangle(), new Fearless(), new Frozen(), new Haste(), new Hellforged(),
+                new Implants(), new Jump(), new Longbow(), new Plunder(), new RocketEscape(), new Speed(), new Spiked(), new Teleportation(), new Aegis(),
+                new Angelic(), new BombAura(), new CriticalShot(), new Dodge(), new DoubleStrike(), new DualWield(), new Eradicate(), new Guardians(), new HolySmite(),
+                new IceAspect(), new IceTrap(), new Metaphysical(), new ObsidianBreaker(), new ObsidianShield(), new Petrify(), new Purge(), new SoulShot(), new Tank(),
+                new Unholy(), new Valor(), new Armored(), new BloodLust(), new Crushing(), new Deathbringer(), new Detonate(), new Diminish(), new Drunk(), new Enlighted(),
+                new Execute(), new HealthBoost(), new Inquisitive(), new Insanity(), new Judgement(), new LifeEssence(), new Lifesteal(), new Platemail(), new Rage(), new Silence(),
+                new Trickshot()
+        );
+/*        registerAll(
                 new Aquatic(), new Gears(), new Glowing(), new AutoSmelt(), new EnderShift(), new CreeperArmor(), new Spirits(), new Ghost(), new FeatherWeight(),
                 new Obliterate(), new ThunderingBlow(), new Aegis(), new AntiGravity(), new Bleed(),
                 new Blessed(), new Insomnia(), new Entangle(), new Frozen(), new Haste(), new Blind(),
@@ -58,7 +65,7 @@ public class EnchantRegister {
 
         //register heroic enchantments
         registerAll(new AtomicDetonate(), new GodlyOverload(), new DivineEnlighted(), new EtherealDodge(), new PlanetaryDeathbringer(), new SoulHardened(),
-                new DeepBleed(), new PolymorphicMetaphysical());
+                new DeepBleed(), new PolymorphicMetaphysical());*/
         //this.register(new Platemail());
     }
 

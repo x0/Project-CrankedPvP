@@ -41,23 +41,29 @@ public class BonanzaPacketTask extends BukkitRunnable {
                 playersWithCplateEquipped.remove(player);
                 continue;
             }
-            ItemStack playersHelmet = playerItemStackEntry.getValue();
-            ItemBuilder itemBuilder = new ItemBuilder(Material.LEATHER_CHESTPLATE).setLeatherArmorColor(RainbowArmorTask.currentColor);
-            ItemStack chestplate = itemBuilder.build();
 
-            double durability = itemStack.getDurability();
-            double maxDurability = itemStack.getType().getMaxDurability();
-            double durabilityLeft = maxDurability - durability;
-            double percent = durabilityLeft / maxDurability * 100.0;
-            ItemBuilder itemBuilder2 = new ItemBuilder(chestplate).setLore(playersHelmet.getItemMeta().getLore()).addLoreLine(CC.Gray + "Durability: " + (int)durabilityLeft + " / " + (int)maxDurability + " (" + Math.round(percent) + "%)").setName(playersHelmet.getItemMeta().getDisplayName()).addEnchantments(playersHelmet.getEnchantments()).colorize();
-            PacketPlayOutEntityEquipment packet = new PacketPlayOutEntityEquipment(player.getEntityId(), 3, CraftItemStack.asNMSCopy(itemBuilder2.build()).cloneItemStack());
-            PacketPlayOutEntityEquipment packet2 = new PacketPlayOutEntityEquipment(player.getEntityId(), 2, CraftItemStack.asNMSCopy(itemBuilder2.build()).cloneItemStack());
-            ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packet2);
-            List<Player> playerList = new ArrayList<>(Bukkit.getOnlinePlayers());
-            playerList.remove(player);
-            for (Player p : playerList) {
-                ((CraftPlayer) p).getHandle().playerConnection.sendPacket(packet);
-            }
+            playPacket(player);
+        }
+    }
+
+    public static void playPacket(Player player) {
+        ItemStack oldItem = playersWithCplateEquipped.get(player);
+        ItemStack itemStack = player.getInventory().getChestplate();
+        ItemBuilder itemBuilder = new ItemBuilder(Material.LEATHER_CHESTPLATE).setLeatherArmorColor(RainbowArmorTask.currentColor);
+        ItemStack chestplate = itemBuilder.build();
+
+        double durability = itemStack.getDurability();
+        double maxDurability = itemStack.getType().getMaxDurability();
+        double durabilityLeft = maxDurability - durability;
+        double percent = durabilityLeft / maxDurability * 100.0;
+        ItemBuilder itemBuilder2 = new ItemBuilder(chestplate).setLore(oldItem.getItemMeta().getLore()).addLoreLine(CC.Gray + "Durability: " + (int)durabilityLeft + " / " + (int)maxDurability + " (" + Math.round(percent) + "%)").setName(oldItem.getItemMeta().getDisplayName()).addEnchantments(oldItem.getEnchantments()).colorize();
+        PacketPlayOutEntityEquipment packet = new PacketPlayOutEntityEquipment(player.getEntityId(), 3, CraftItemStack.asNMSCopy(itemBuilder2.build()).cloneItemStack());
+        PacketPlayOutEntityEquipment packet2 = new PacketPlayOutEntityEquipment(player.getEntityId(), 2, CraftItemStack.asNMSCopy(itemBuilder2.build()).cloneItemStack());
+        ((CraftPlayer) player).getHandle().playerConnection.sendPacket(packet2);
+        List<Player> playerList = new ArrayList<>(Bukkit.getOnlinePlayers());
+        playerList.remove(player);
+        for (Player p : playerList) {
+            ((CraftPlayer) p).getHandle().playerConnection.sendPacket(packet);
         }
     }
 }

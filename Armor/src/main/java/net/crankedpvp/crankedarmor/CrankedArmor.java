@@ -57,7 +57,6 @@ public class CrankedArmor extends JavaPlugin {
         this.getServer().getPluginManager().registerEvents(new PlayerListener(), this);
         this.getServer().getPluginManager().registerEvents(new LootboxListener(), this);
         this.getServer().getPluginManager().registerEvents(new HeroicUpgradeListener(this), this);
-        this.getServer().getPluginManager().registerEvents(new HeroicDamageFix(), this);
 
         this.getServer().getPluginManager().registerEvents(headlessAbilityManager, this);
 
