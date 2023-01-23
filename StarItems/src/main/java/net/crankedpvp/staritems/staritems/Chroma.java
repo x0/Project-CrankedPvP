@@ -2,10 +2,8 @@ package net.crankedpvp.staritems.staritems;
 
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
-import net.crankedpvp.crankedutils.utils.Pair;
 import net.crankedpvp.staritems.cooldowns.PhoenixAbilityCooldown;
 import net.crankedpvp.staritems.struct.ArmorType;
-import net.crankedpvp.staritems.struct.Rotating;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -16,7 +14,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import java.util.Arrays;
 import java.util.List;
 
-public class Chroma extends StarItem implements Rotating {
+public class Chroma extends StarItem {
     @Override
     public String getName() {
         return "Chroma";
@@ -76,18 +74,4 @@ public class Chroma extends StarItem implements Rotating {
         }
     }
 
-    @Override
-    public List<Pair<Material, Short>> getMaterials() {
-        return Arrays.asList(
-                new Pair<>(Material.STAINED_GLASS, (short) 11),
-                new Pair<>(Material.STAINED_GLASS, (short) 2),
-                new Pair<>(Material.STAINED_GLASS, (short) 6),
-                new Pair<>(Material.STAINED_GLASS, (short) 14),
-                new Pair<>(Material.STAINED_GLASS, (short) 1),
-                new Pair<>(Material.STAINED_GLASS, (short) 4),
-                new Pair<>(Material.STAINED_GLASS, (short) 5),
-                new Pair<>(Material.STAINED_GLASS, (short) 3),
-                new Pair<>(Material.STAINED_GLASS, (short) 9)
-        );
-    }
 }

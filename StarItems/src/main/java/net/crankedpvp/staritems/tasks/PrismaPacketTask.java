@@ -4,7 +4,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.StarItemsPlugin;
-import net.crankedpvp.staritems.staritems.Bonanza;
+import net.crankedpvp.staritems.staritems.Prisma;
 import net.minecraft.server.v1_8_R3.PacketPlayOutEntityEquipment;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -19,26 +19,26 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class BonanzaPacketTask extends BukkitRunnable {
+public class PrismaPacketTask extends BukkitRunnable {
 
 
-    public static Map<Player, ItemStack> playersWithCplateEquipped = new HashMap<>();
-    private static final Bonanza BONANZA = (Bonanza) StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("bonanza");
+    public static Map<Player, ItemStack> playersWithPrismaEquipped = new HashMap<>();
+    private static final Prisma PRISMA = (Prisma) StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("prisma");
 
 
     private final StarItemsPlugin plugin;
-    public BonanzaPacketTask(StarItemsPlugin plugin) {
+    public PrismaPacketTask(StarItemsPlugin plugin) {
         this.plugin = plugin;
     }
 
     @Override
     public void run() {
-        for(Map.Entry<Player, ItemStack> playerItemStackEntry : playersWithCplateEquipped.entrySet()) {
+        for(Map.Entry<Player, ItemStack> playerItemStackEntry : playersWithPrismaEquipped.entrySet()) {
 
             Player player = playerItemStackEntry.getKey();
             ItemStack itemStack = player.getInventory().getChestplate();
-            if(itemStack == null || StarItemsAPI.getEquippedStarItem(itemStack) != BONANZA) {
-                playersWithCplateEquipped.remove(player);
+            if(itemStack == null || StarItemsAPI.getEquippedStarItem(itemStack) != PRISMA) {
+                playersWithPrismaEquipped.remove(player);
                 continue;
             }
 
@@ -47,7 +47,7 @@ public class BonanzaPacketTask extends BukkitRunnable {
     }
 
     public static void playPacket(Player player) {
-        ItemStack oldItem = playersWithCplateEquipped.get(player);
+        ItemStack oldItem = playersWithPrismaEquipped.get(player);
         ItemStack itemStack = player.getInventory().getChestplate();
         ItemBuilder itemBuilder = new ItemBuilder(Material.LEATHER_CHESTPLATE).setLeatherArmorColor(RainbowArmorTask.currentColor);
         ItemStack chestplate = itemBuilder.build();

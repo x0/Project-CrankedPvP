@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Axe;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -14,7 +15,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class InfernoArmorSet extends ArmorSet implements Weapon {
+public class InfernoArmorSet extends ArmorSet implements Weapon, Axe {
 
     private final double damagePercentIncreaseToPlayers = 20;
 
@@ -105,7 +106,7 @@ public class InfernoArmorSet extends ArmorSet implements Weapon {
     }
 
     @Override
-    public String getWeaponName() {
+    public String getAxeName() {
         return "&8» &6&lSuper Hot Fire &8«";
     }
 
@@ -118,11 +119,6 @@ public class InfernoArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&f • Deal an extra 5% damage to all enemies."));
         lore.add(CC.translate(""));
         return lore;
-    }
-
-    @Override
-    public Material[] getWeaponMaterials() {
-        return new Material[]{Material.DIAMOND_AXE};
     }
 
     @Override

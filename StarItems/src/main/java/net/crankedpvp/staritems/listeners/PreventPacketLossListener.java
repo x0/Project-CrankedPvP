@@ -1,6 +1,6 @@
 package net.crankedpvp.staritems.listeners;
 
-import net.crankedpvp.staritems.tasks.BonanzaPacketTask;
+import net.crankedpvp.staritems.tasks.PrismaPacketTask;
 import net.crankedpvp.staritems.tasks.ChromaPacketTask;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -17,8 +17,8 @@ public class PreventPacketLossListener implements Listener {
         ProjectileSource projectileSource = event.getPotion().getShooter();
         if(!(projectileSource instanceof Player)) return;
         Player shooter = (Player)event.getPotion().getShooter();
-        if(BonanzaPacketTask.playersWithCplateEquipped.containsKey(shooter)) {
-            BonanzaPacketTask.playPacket(shooter);
+        if(PrismaPacketTask.playersWithPrismaEquipped.containsKey(shooter)) {
+            PrismaPacketTask.playPacket(shooter);
         }
         if(ChromaPacketTask.playersWithChromaEquipped.containsKey(shooter)) {
             ChromaPacketTask.playPacket(shooter);

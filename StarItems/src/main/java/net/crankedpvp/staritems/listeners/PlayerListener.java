@@ -4,11 +4,11 @@ import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
 import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.StarItemsPlugin;
-import net.crankedpvp.staritems.staritems.Bonanza;
+import net.crankedpvp.staritems.staritems.Prisma;
 import net.crankedpvp.staritems.staritems.Chroma;
 import net.crankedpvp.staritems.struct.StarItem;
 import net.crankedpvp.staritems.tasks.ChromaPacketTask;
-import net.crankedpvp.staritems.tasks.BonanzaPacketTask;
+import net.crankedpvp.staritems.tasks.PrismaPacketTask;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
@@ -82,8 +82,8 @@ public class PlayerListener implements Listener {
                 StarItem starItem = StarItemsAPI.getEquippedStarItem(event.getOldArmorPiece().clone());
                 if(starItem instanceof Chroma) {
                     ChromaPacketTask.playersWithChromaEquipped.remove(event.getPlayer());
-                } else if(starItem instanceof Bonanza) {
-                    BonanzaPacketTask.playersWithCplateEquipped.remove(event.getPlayer());
+                } else if(starItem instanceof Prisma) {
+                    PrismaPacketTask.playersWithPrismaEquipped.remove(event.getPlayer());
                 }
             }
         }
@@ -92,8 +92,8 @@ public class PlayerListener implements Listener {
                 StarItem starItem = StarItemsAPI.getEquippedStarItem(event.getNewArmorPiece());
                 if(starItem instanceof Chroma) {
                     ChromaPacketTask.playersWithChromaEquipped.put(event.getPlayer(), event.getNewArmorPiece().clone());
-                } else if(starItem instanceof Bonanza) {
-                    BonanzaPacketTask.playersWithCplateEquipped.put(event.getPlayer(), event.getNewArmorPiece().clone());
+                } else if(starItem instanceof Prisma) {
+                    PrismaPacketTask.playersWithPrismaEquipped.put(event.getPlayer(), event.getNewArmorPiece().clone());
                 }
             }
         }

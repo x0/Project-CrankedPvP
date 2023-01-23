@@ -8,7 +8,7 @@ import net.crankedpvp.staritems.commands.StarItemsCommand;
 import net.crankedpvp.staritems.listeners.*;
 import net.crankedpvp.staritems.struct.StarItem;
 import net.crankedpvp.staritems.struct.StarItemManager;
-import net.crankedpvp.staritems.tasks.BonanzaPacketTask;
+import net.crankedpvp.staritems.tasks.PrismaPacketTask;
 import net.crankedpvp.staritems.tasks.ChromaPacketTask;
 import net.crankedpvp.staritems.tasks.RainbowArmorTask;
 import org.bukkit.plugin.PluginManager;
@@ -40,9 +40,9 @@ public class StarItemsPlugin extends JavaPlugin {
         this.commandManager.register(new StarItemsAdminCommand(this), new StarItemsCommand(this));
         this.registerListeners();
 
-        new ChromaPacketTask(this).runTaskTimer(this, 60L, 6L);
-        new BonanzaPacketTask(this).runTaskTimer(this, 60L, 6L);
-        new RainbowArmorTask().runTaskTimer(this, 2L, 6L);
+        new ChromaPacketTask(this).runTaskTimer(this, 60L, 20L);
+        new PrismaPacketTask(this).runTaskTimer(this, 60L, 20L);
+        new RainbowArmorTask().runTaskTimer(this, 2L, 20L);
     }
 
     @Override

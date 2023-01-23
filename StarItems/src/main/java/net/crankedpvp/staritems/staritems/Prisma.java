@@ -11,10 +11,10 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import java.util.Arrays;
 import java.util.List;
 
-public class Bonanza extends StarItem {
+public class Prisma extends StarItem {
     @Override
     public String getName() {
-        return "Bonanza";
+        return "Prisma";
     }
 
     @Override
@@ -34,7 +34,7 @@ public class Bonanza extends StarItem {
 
     @Override
     public String getDisplayName() {
-        return StringUtils.rainbowify("BONANZA");
+        return StringUtils.rainbowify("PRISMA");
     }
 
     @Override

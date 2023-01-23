@@ -1,6 +1,8 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Axe;
+import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -14,13 +16,13 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class KothArmorSet extends ArmorSet implements Weapon {
+public class KothArmorSet extends ArmorSet implements Weapon, Sword, Axe {
 
     private final double damagePercentDecreaseFromPlayers = 10;
 
     @Override
     public String getName() {
-        return "INFERNO";
+        return "KOTH";
     }
 
     @Override
@@ -35,7 +37,7 @@ public class KothArmorSet extends ArmorSet implements Weapon {
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
                 .setName(CC.translate("&8» &f&k;&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH&f&k;&r &f&lShield of the Hill &8«"))
-                .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
+                .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 5)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
@@ -43,7 +45,7 @@ public class KothArmorSet extends ArmorSet implements Weapon {
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
                 .setName(CC.translate("&8» &f&k;&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH&f&k;&r &f&lTrousers of the Hill &8«"))
-                .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
+                .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 5)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
@@ -51,7 +53,7 @@ public class KothArmorSet extends ArmorSet implements Weapon {
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
                 .setName(CC.translate("&8» &f&k;&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH&f&k;&r &f&lShoes of the Hill &8«"))
-                .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
+                .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 5)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
@@ -83,7 +85,6 @@ public class KothArmorSet extends ArmorSet implements Weapon {
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
-            //super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "DiabloSet");
         }
     }
 
@@ -104,8 +105,13 @@ public class KothArmorSet extends ArmorSet implements Weapon {
     }
 
     @Override
-    public String getWeaponName() {
+    public String getSwordName() {
         return "&8» &f&k;&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH&f&k;&r &f&lPoker &8«";
+    }
+
+    @Override
+    public String getAxeName() {
+        return "&8» &f&k;&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH&f&k;&r &f&lScraper &8«";
     }
 
     @Override
@@ -117,19 +123,5 @@ public class KothArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&f • Deal 20% more damage to mobs."));
         lore.add(CC.translate(""));
         return lore;
-    }
-
-    @Override
-    public Material[] getWeaponMaterials() {
-        return new Material[]{Material.DIAMOND_AXE, Material.DIAMOND_SWORD};
-    }
-
-    @Override
-    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
-
-        if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(10, event, "SacredWeapon");
-        }
-
     }
 }
