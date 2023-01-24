@@ -1,10 +1,13 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -15,8 +18,9 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PirateArmorSet extends ArmorSet implements Weapon, Sword {
+public class PirateArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
+    @ConfigValue
     private final double damagePercentIncreaseToPlayers = 20;
 
     @Override
@@ -56,13 +60,6 @@ public class PirateArmorSet extends ArmorSet implements Weapon, Sword {
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
-    @Override
-    public List<String> getEquipMessage() {
-        List<String> message = new ArrayList<>();
-        message.add("&a&lArmorsets &8➥ &7You have &aequipped &7the " + getDisplayName() + " &7armorset!");
-        return message;
-    }
-
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
@@ -77,7 +74,6 @@ public class PirateArmorSet extends ArmorSet implements Weapon, Sword {
         lore.add(CC.translate("&c&lAbility:"));
         lore.add(CC.translate("&fWhile wearing this set, you can become"));
         lore.add(CC.translate("&fa Phoenix and go up to full health!"));
-        lore.add(CC.translate(""));
         return lore;
     }
 
@@ -95,7 +91,7 @@ public class PirateArmorSet extends ArmorSet implements Weapon, Sword {
 
     @Override
     public Material getDisplayMaterial() {
-        return Material.EMERALD;
+        return Material.FLINT_AND_STEEL;
     }
 
     @Override
@@ -114,7 +110,11 @@ public class PirateArmorSet extends ArmorSet implements Weapon, Sword {
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lEffects:"));
         lore.add(CC.translate("&f • Have a 15% chance to negate Holy White Scrolls."));
-        lore.add(CC.translate(""));
         return lore;
+    }
+
+    @Override
+    public Color getColor() {
+        return Color.fromRGB( 253, 42, 38 );
     }
 }

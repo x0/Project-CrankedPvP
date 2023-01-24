@@ -1,10 +1,13 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -15,8 +18,9 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DiabloArmorSet extends ArmorSet implements Weapon, Sword {
+public class DiabloArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
+    @ConfigValue
     private final double damagePercentIncreaseToPlayers = 25;
 
     @Override
@@ -56,12 +60,6 @@ public class DiabloArmorSet extends ArmorSet implements Weapon, Sword {
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
-    @Override
-    public List<String> getEquipMessage() {
-        List<String> message = new ArrayList<>();
-        message.add("&a&lArmorsets &8➥ &7You have &aequipped &7the " + getDisplayName() + " &7armorset!");
-        return message;
-    }
 
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
@@ -78,7 +76,6 @@ public class DiabloArmorSet extends ArmorSet implements Weapon, Sword {
         lore.add(CC.translate(""));
         lore.add(CC.translate("&4&lAbility:"));
         lore.add(CC.translate("&fSoul Devour ability &7&o(Summons bloody swords)"));
-        lore.add(CC.translate(""));
         return lore;
     }
 
@@ -96,7 +93,7 @@ public class DiabloArmorSet extends ArmorSet implements Weapon, Sword {
 
     @Override
     public Material getDisplayMaterial() {
-        return Material.FIREWORK_CHARGE;
+        return Material.FIREBALL;
     }
 
     @Override
@@ -116,7 +113,11 @@ public class DiabloArmorSet extends ArmorSet implements Weapon, Sword {
         lore.add(CC.translate("&4&lEffects:"));
         lore.add(CC.translate("&f • Enjoy a 5% damage reduction."));
         lore.add(CC.translate("&f • Deal 5% more damage in lava."));
-        lore.add(CC.translate(""));
         return lore;
+    }
+
+    @Override
+    public Color getColor() {
+        return Color.fromRGB(219, 0, 0);
     }
 }

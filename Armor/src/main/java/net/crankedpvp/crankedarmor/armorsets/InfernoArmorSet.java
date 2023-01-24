@@ -2,9 +2,12 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Axe;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -15,8 +18,9 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class InfernoArmorSet extends ArmorSet implements Weapon, Axe {
+public class InfernoArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
 
+    @ConfigValue
     private final double damagePercentIncreaseToPlayers = 20;
 
     @Override
@@ -56,13 +60,6 @@ public class InfernoArmorSet extends ArmorSet implements Weapon, Axe {
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
-    @Override
-    public List<String> getEquipMessage() {
-        List<String> message = new ArrayList<>();
-        message.add("&a&lArmorsets &8➥ &7You have &aequipped &7the " + getDisplayName() + " &7armorset!");
-        return message;
-    }
-
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
@@ -79,7 +76,6 @@ public class InfernoArmorSet extends ArmorSet implements Weapon, Axe {
         lore.add(CC.translate("&6&lAbilities:"));
         lore.add(CC.translate("&fAmaterasu ability &7&o(Summons cob webs and bleed effect)"));
         lore.add(CC.translate("&fHeatwave ability &7&o(Pushes back opponents and damages them)"));
-        lore.add(CC.translate(""));
         return lore;
     }
 
@@ -117,7 +113,6 @@ public class InfernoArmorSet extends ArmorSet implements Weapon, Axe {
         lore.add(CC.translate("&6&lEffects:"));
         lore.add(CC.translate("&f • Enjoy a 5% damage reduction from enemies."));
         lore.add(CC.translate("&f • Deal an extra 5% damage to all enemies."));
-        lore.add(CC.translate(""));
         return lore;
     }
 
@@ -128,5 +123,10 @@ public class InfernoArmorSet extends ArmorSet implements Weapon, Axe {
             super.getDamageHandler().increaseDamage(10, event, "SacredWeapon");
         }
 
+    }
+
+    @Override
+    public Color getColor() {
+        return Color.fromRGB( 238, 136, 0 );
     }
 }

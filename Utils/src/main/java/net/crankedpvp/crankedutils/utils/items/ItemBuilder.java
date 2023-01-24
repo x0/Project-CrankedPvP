@@ -244,6 +244,11 @@ public class ItemBuilder {
         return this;
     }
 
+    public ItemBuilder setType(Material type) {
+        itemStack.setType(type);
+        return this;
+    }
+
     public ItemBuilder addItemFlag(ItemFlag itemFlag) {
         itemMeta.addItemFlags(itemFlag);
         return this;

@@ -1,10 +1,13 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -15,8 +18,9 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RoverArmorSet extends ArmorSet implements Weapon, Sword {
+public class RoverArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
+    @ConfigValue
     private final double damagePercentDecreaseFromPlayers = 20;
 
     @Override
@@ -56,12 +60,6 @@ public class RoverArmorSet extends ArmorSet implements Weapon, Sword {
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
-    @Override
-    public List<String> getEquipMessage() {
-        List<String> message = new ArrayList<>();
-        message.add("&a&lArmorsets &8➥ &7You have &aequipped &7the " + getDisplayName() + " &7armorset!");
-        return message;
-    }
 
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
@@ -77,7 +75,6 @@ public class RoverArmorSet extends ArmorSet implements Weapon, Sword {
         lore.add(CC.translate(""));
         lore.add(CC.translate("&f&lAbility:"));
         lore.add(CC.translate("&fSpiritual Damage ability &7&o(Summons a heat seeking lantern)"));
-        lore.add(CC.translate(""));
         return lore;
     }
 
@@ -115,8 +112,11 @@ public class RoverArmorSet extends ArmorSet implements Weapon, Sword {
         lore.add(CC.translate("&f&lEffects:"));
         lore.add(CC.translate("&f • Deal 10% more damage to enemies."));
         lore.add(CC.translate("&f • 100% chance to block enemy Phoenix."));
-        lore.add(CC.translate(""));
         return lore;
     }
 
+    @Override
+    public Color getColor() {
+        return Color.fromRGB( 255, 255, 255 );
+    }
 }

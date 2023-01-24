@@ -1,11 +1,30 @@
-INVALID_ARMOR_SET: "&c&l(!)&c Invalid armor set name."
-
+INVALID_ARMOR_SET: '&c&l(!)&c Invalid armor set name.'
 ADMIN_COMMAND_HELP:
   - '&8--- &3Cranked &fArmor Sets &8---'
   - '&3/ca &fset &7<armorset> [player]'
-  - '&3/ca &feset &7<armorset> <player> [random-level-enchants]'
+  - '&3/ca &feset &7<armorset> [player]'
+  - '&3/ca &fhook &7<armorset> [player]'
+  - '&3/ca &fehook &7<armorset> [player]'
+  - '&3/ca &fweapon &7<armorset> [player]'
+  - '&3/ca &feweapon &7<armorset> [player]'
   - '&3/ca &flootbox &7<armorset> [player]'
-  - '&3/ca &felootbox &7<armorset> <player> [random-level-enchants]'
+  - '&3/ca &felootbox &7<armorset> [player]'
+  - '&3/ca &fbundle &7<armorset> [player]'
+  - '&3/ca &febundle &7<armorset> [player]'
   - '&3/ca &fsets'
-ADMIN_RELOADING: "&3&l(!) &7Reloading configs now..."
-ADMIN_RELOADED: "&3&l(!) &7Reloaded configs and other cool stuff. Took &3%took%ms&7."
+ADMIN_RELOADING: '&3&l(!) &7Reloading configs now...'
+ADMIN_RELOADED: '&3&l(!) &7Reloaded configs and other cool stuff. Took &3%took%ms&7.'
+ADMIN_COMMAND_HEROIC_HELP:
+  - '&8--- &3Cranked &fArmor Sets &8---'
+  - '&3/hca &farmorupgrade &7<armorset> [player]'
+  - '&3/hca &fweaponupgrade &7<armorset> [player]'
+  - '&3/hca &fhookupgrade &7<armorset> [player]'
+  - '&3/hca &fhook &7<armorset> [player]'
+  - '&3/hca &fehook &7<armorset> [player]'
+  - '&3/hca &fweapon &7<armorset> [player]'
+  - '&3/hca &feweapon &7<armorset> [player]'
+  - '&3/hca &fset &7<armorset> [player]'
+  - '&3/hca &feset &7<armorset> [player]'
+
+PER_PIECE_HEROIC_REDUCTION: 4
+HEROIC_WEAPON_DAMAGE_INCREASE: 5

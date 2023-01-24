@@ -1,10 +1,13 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -15,8 +18,9 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class FortuneArmorSet extends ArmorSet implements Weapon, Sword {
+public class FortuneArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
+    @ConfigValue
     private final double damagePercentIncreaseToMobs = 20;
 
     @Override
@@ -56,12 +60,6 @@ public class FortuneArmorSet extends ArmorSet implements Weapon, Sword {
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
-    @Override
-    public List<String> getEquipMessage() {
-        List<String> message = new ArrayList<>();
-        message.add("&a&lArmorsets &8➥ &7You have &aequipped &7the " + getDisplayName() + " &7armorset!");
-        return message;
-    }
 
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
@@ -80,7 +78,6 @@ public class FortuneArmorSet extends ArmorSet implements Weapon, Sword {
         lore.add(CC.translate("&e&lAbility:"));
         lore.add(CC.translate("&fWhile wearing this set, you can occasionally"));
         lore.add(CC.translate("&fkill more than one mob off of a stack at once."));
-        lore.add(CC.translate(""));
         return lore;
     }
 
@@ -92,7 +89,6 @@ public class FortuneArmorSet extends ArmorSet implements Weapon, Sword {
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
-            //super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "DiabloSet");
         }
     }
 
@@ -103,7 +99,7 @@ public class FortuneArmorSet extends ArmorSet implements Weapon, Sword {
 
     @Override
     public String getDisplayName() {
-        return "&4&lDiablo";
+        return "&e&lFortune";
     }
 
     @Override
@@ -121,8 +117,11 @@ public class FortuneArmorSet extends ArmorSet implements Weapon, Sword {
         lore.add(CC.translate("&f • Immune to Purge."));
         lore.add(CC.translate("&f • Permanent Resistance II effect."));
         lore.add(CC.translate("&f • Permanent Haste III effect."));
-        lore.add(CC.translate(""));
         return lore;
     }
 
+    @Override
+    public Color getColor() {
+        return Color.fromRGB( 236, 255, 27 );
+    }
 }

@@ -1,10 +1,13 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -15,9 +18,11 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RavagerArmorSet extends ArmorSet implements Weapon, Sword {
+public class RavagerArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
+    @ConfigValue
     private final double damagePercentIncreaseToPlayers = 15;
+    @ConfigValue
     private final double damagePercentDecreaseFromPlayers = 10;
 
     @Override
@@ -57,13 +62,6 @@ public class RavagerArmorSet extends ArmorSet implements Weapon, Sword {
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
-    @Override
-    public List<String> getEquipMessage() {
-        List<String> message = new ArrayList<>();
-        message.add("&a&lArmorsets &8➥ &7You have &aequipped &7the " + getDisplayName() + " &7armorset!");
-        return message;
-    }
-
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
@@ -80,7 +78,6 @@ public class RavagerArmorSet extends ArmorSet implements Weapon, Sword {
         lore.add(CC.translate(""));
         lore.add(CC.translate("&9&lAbility:"));
         lore.add(CC.translate("&fRavaged Absorption ability &7&o(Resistance II temporarily in claim)"));
-        lore.add(CC.translate(""));
         return lore;
     }
 
@@ -118,7 +115,11 @@ public class RavagerArmorSet extends ArmorSet implements Weapon, Sword {
         lore.add(CC.translate("&9&lEffects:"));
         lore.add(CC.translate("&f • Deal 5% more damage to players holding blocks."));
         lore.add(CC.translate("&f • Chance to disable players from placing blocks temporarily."));
-        lore.add(CC.translate(""));
         return lore;
+    }
+
+    @Override
+    public Color getColor() {
+        return Color.fromRGB( 34, 166, 255 );
     }
 }

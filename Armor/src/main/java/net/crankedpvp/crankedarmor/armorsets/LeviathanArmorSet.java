@@ -2,9 +2,12 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Axe;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -15,9 +18,11 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LeviathanArmorSet extends ArmorSet implements Weapon, Axe {
+public class LeviathanArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
 
+    @ConfigValue
     private final double damagePercentIncreaseToPlayers = 15;
+    @ConfigValue
     private final double damagePercentDecreaseFromPlayers = 5;
 
     @Override
@@ -57,12 +62,6 @@ public class LeviathanArmorSet extends ArmorSet implements Weapon, Axe {
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
-    @Override
-    public List<String> getEquipMessage() {
-        List<String> message = new ArrayList<>();
-        message.add("&a&lArmorsets &8➥ &7You have &aequipped &7the " + getDisplayName() + " &7armorset!");
-        return message;
-    }
 
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
@@ -78,7 +77,6 @@ public class LeviathanArmorSet extends ArmorSet implements Weapon, Axe {
         lore.add(CC.translate(""));
         lore.add(CC.translate("&3&lAbility:"));
         lore.add(CC.translate("&f5% To dodge Incoming Hits"));
-        lore.add(CC.translate(""));
         return lore;
     }
 
@@ -116,8 +114,11 @@ public class LeviathanArmorSet extends ArmorSet implements Weapon, Axe {
         lore.add(CC.translate("&3&lEffects:"));
         lore.add(CC.translate("&f • Deal 10% more damage in water."));
         lore.add(CC.translate("&f • Deal 5% more damage to players holding swords."));
-        lore.add(CC.translate(""));
         return lore;
     }
 
+    @Override
+    public Color getColor() {
+        return Color.fromRGB( 0, 194, 225 );
+    }
 }

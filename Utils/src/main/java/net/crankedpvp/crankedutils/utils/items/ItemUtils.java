@@ -76,20 +76,20 @@ public final class ItemUtils {
 
     public static boolean isWeapon(ItemStack itemStack) {
         return (!isAirOrNull(itemStack) && (itemStack
-                .getType().name().contains("_SWORD") || itemStack
-                .getType().name().contains("_AXE") || itemStack
-                .getType() == Material.DIAMOND_HOE
+                .getType().name().endsWith("_SWORD") || itemStack
+                .getType().name().endsWith("_AXE") || itemStack
+                .getType().name().endsWith("_HOE")
         ));
     }
 
     public static boolean isSword(ItemStack itemStack) {
         return (!isAirOrNull(itemStack) && itemStack
-                .getType().name().contains("_SWORD"));
+                .getType().name().contains("_SWORD") || itemStack.getType().name().endsWith("_HOE"));
     }
 
     public static boolean isAxe(ItemStack itemStack) {
         return (!isAirOrNull(itemStack) && itemStack
-                .getType().name().contains("_AXE"));
+                .getType().name().contains("_AXE") || itemStack.getType().name().endsWith("_HOE"));
     }
 
     public static boolean isEnchantable(ItemStack itemStack) {

@@ -1,21 +1,15 @@
 package net.crankedpvp.crankedarmor.listeners;
 
-import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
-import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
-import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.inventory.ItemFlag;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.LeatherArmorMeta;
 
 import java.util.Objects;
 
@@ -28,54 +22,69 @@ public class HeroicUpgradeListener implements Listener {
 
 
     @EventHandler
-    public void heroicUpgradeClickCheck(InventoryClickEvent event) {
+    public void heroicUpgradeClickCheckArmor(InventoryClickEvent event) {
         if(ItemUtils.isAirOrNull(event.getCurrentItem())) return;
         if(ItemUtils.isAirOrNull(event.getCursor())) return;
         if(!ItemUtils.isArmor(event.getCurrentItem())) return;
         if(!(event.getWhoClicked() instanceof Player)) return;
-        if(!CrankedArmorAPI.isHeroicUpgrade(event.getCursor())) return;
+        if(!CrankedArmorAPI.isHeroicArmorUpgrade(event.getCursor())) return;
         if(!CrankedArmorAPI.isArmorSet(event.getCurrentItem())) return;
-
+        if(CrankedArmorAPI.isArmorHeroic(event.getCurrentItem())) return;
         Player player = (Player)event.getWhoClicked();
-        ArmorSet armorSet = CrankedArmorAPI.getArmorSetFromItem(event.getCurrentItem());
-        if(!Objects.equals(armorSet, CrankedArmorAPI.getArmorSetFromHeroicUpgrade(event.getCursor()))) {
+        ArmorSet armorSet = CrankedArmorAPI.getSetTypeOnItem(event.getCurrentItem());
+        if(!Objects.equals(armorSet, CrankedArmorAPI.getArmorSetFromHeroicArmorUpgrade(event.getCursor()))) {
             player.sendMessage(CC.translate("&cThis is the wrong heroic upgrade for this item"));
             player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0f, 2.0f);
             return;
         }
-
         event.setCancelled(true);
         event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
-        event.setCurrentItem(this.heroify(event.getCurrentItem(), armorSet));
+        event.setCurrentItem(CrankedArmorAPI.heroifyArmor(event.getCurrentItem(), armorSet));
     }
 
-    private ItemStack heroify(ItemStack itemStack, ArmorSet armorSet) {
-        if(!(armorSet instanceof Heroic)) return itemStack;
-        Material material = itemStack.getType();
-        itemStack.setType(Material.getMaterial("LEATHER_" + itemStack.getType().name().split("_")[1]));
-        LeatherArmorMeta leatherArmorMeta = (LeatherArmorMeta) itemStack.getItemMeta().clone();
-        leatherArmorMeta.setColor(((Heroic) armorSet).getColor());
-        leatherArmorMeta.spigot().setUnbreakable(true);
-        leatherArmorMeta.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ATTRIBUTES);
-        itemStack.setItemMeta(leatherArmorMeta);
-        NBTItem nbtItem = new NBTItem(itemStack);
-        nbtItem.setBoolean("heroic", true);
-        nbtItem.setInteger("wine-armor-override", getArmorStrengthFromItem(material));
-        return nbtItem.getItem();
-    }
-
-    private int getArmorStrengthFromItem(Material material) {
-        switch(material) {
-            case DIAMOND_HELMET:
-            case DIAMOND_BOOTS:
-                return 3;
-            case DIAMOND_CHESTPLATE:
-                return 8;
-            case DIAMOND_LEGGINGS:
-                return 6;
-            default:
-                return 0;
+    @EventHandler
+    public void heroicUpgradeClickCheckWeapon(InventoryClickEvent event) {
+        if(ItemUtils.isAirOrNull(event.getCurrentItem())) return;
+        if(ItemUtils.isAirOrNull(event.getCursor())) return;
+        if(!ItemUtils.isWeapon(event.getCurrentItem())) return;
+        if(!(event.getWhoClicked() instanceof Player)) return;
+        if(!CrankedArmorAPI.isHeroicWeaponUpgrade(event.getCursor())) return;
+        if(!CrankedArmorAPI.isWeapon(event.getCurrentItem())) return;
+        if(CrankedArmorAPI.isWeaponHeroic(event.getCurrentItem())) return;
+        Player player = (Player)event.getWhoClicked();
+        ArmorSet armorSet = CrankedArmorAPI.getArmorSetFromWeaponTypeOfItem(event.getCurrentItem());
+        if(!Objects.equals(armorSet, CrankedArmorAPI.getArmorSetFromHeroicWeaponUpgrade(event.getCursor()))) {
+            player.sendMessage(CC.translate("&cThis is the wrong heroic upgrade for this item"));
+            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0f, 2.0f);
+            return;
         }
+        event.setCancelled(true);
+        event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
+        event.setCurrentItem(CrankedArmorAPI.heroifyArmor(event.getCurrentItem(), armorSet));
     }
+
+    @EventHandler
+    public void heroicUpgradeClickCheckHook(InventoryClickEvent event) {
+        if(ItemUtils.isAirOrNull(event.getCurrentItem())) return;
+        if(ItemUtils.isAirOrNull(event.getCursor())) return;
+        if(!ItemUtils.isWeapon(event.getCurrentItem())) return;
+        if(!ItemUtils.isTool(event.getCurrentItem())) return;
+        if(!(event.getWhoClicked() instanceof Player)) return;
+        if(!CrankedArmorAPI.isHeroicHookUpgrade(event.getCursor())) return;
+        if(!CrankedArmorAPI.isWeapon(event.getCurrentItem())) return;
+        if(CrankedArmorAPI.isWeaponHeroic(event.getCurrentItem())) return;
+
+        Player player = (Player)event.getWhoClicked();
+        ArmorSet armorSet = CrankedArmorAPI.getArmorSetFromWeaponTypeOfItem(event.getCurrentItem());
+        if(!Objects.equals(armorSet, CrankedArmorAPI.getArmorSetFromHeroicHookUpgrade(event.getCursor()))) {
+            player.sendMessage(CC.translate("&cThis is the wrong heroic upgrade for this item"));
+            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0f, 2.0f);
+            return;
+        }
+        event.setCancelled(true);
+        event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
+        event.setCurrentItem(CrankedArmorAPI.heroifyHook(event.getCurrentItem(), armorSet));
+    }
+
 
 }

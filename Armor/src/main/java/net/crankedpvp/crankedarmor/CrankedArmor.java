@@ -5,9 +5,9 @@ import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedarmor.commands.AdminArmorSetCommand;
 import net.crankedpvp.crankedarmor.commands.DebugArmorSetCommand;
+import net.crankedpvp.crankedarmor.commands.HeroicArmorSetCommand;
 import net.crankedpvp.crankedarmor.language.LanguageHandler;
 import net.crankedpvp.crankedarmor.listeners.*;
-import net.crankedpvp.crankedarmor.managers.HeadlessAbilityManager;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedarmor.struct.config.ArmorConfigManager;
@@ -26,14 +26,12 @@ public class CrankedArmor extends JavaPlugin {
     private ArmorSetRegister armorSetRegister;
     private LanguageHandler languageHandler;
     private ArmorConfigManager armorConfigManager;
-    //private HeadlessAbilityManager headlessAbilityManager;
 
     @Override
     public void onEnable() {
         instance = this;
         this.languageHandler = new LanguageHandler(this);
         this.languageHandler.load();
-        //this.headlessAbilityManager = new HeadlessAbilityManager();
         this.armorSetRegister = new ArmorSetRegister();
         this.armorSetRegister.initialize();
 
@@ -45,6 +43,7 @@ public class CrankedArmor extends JavaPlugin {
         this.registerCommandCompletion();
         this.commandManager.register(new AdminArmorSetCommand(this));
         this.commandManager.register(new DebugArmorSetCommand());
+        this.commandManager.register(new HeroicArmorSetCommand(this));
         this.registerListeners();
     }
 
@@ -57,8 +56,9 @@ public class CrankedArmor extends JavaPlugin {
         this.getServer().getPluginManager().registerEvents(new PlayerListener(), this);
         this.getServer().getPluginManager().registerEvents(new LootboxListener(), this);
         this.getServer().getPluginManager().registerEvents(new HeroicUpgradeListener(this), this);
-
-        //this.getServer().getPluginManager().registerEvents(headlessAbilityManager, this);
+        this.getServer().getPluginManager().registerEvents(new HeroicArmorDamageListener(), this);
+        this.getServer().getPluginManager().registerEvents(new HeroicWeaponDamageListener(), this);
+        this.getServer().getPluginManager().registerEvents(new AntiHarvesterListener(), this);
 
     }
 

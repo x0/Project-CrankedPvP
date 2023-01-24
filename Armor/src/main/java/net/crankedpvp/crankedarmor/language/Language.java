@@ -15,9 +15,12 @@ import java.util.stream.Collectors;
 public enum Language {
 
     ADMIN_COMMAND_HELP,
+    ADMIN_COMMAND_HEROIC_HELP,
     INVALID_ARMOR_SET,
     ADMIN_RELOADING,
     ADMIN_RELOADED,
+    PER_PIECE_HEROIC_REDUCTION,
+    HEROIC_WEAPON_DAMAGE_INCREASE,
     ;
 
     private String value;

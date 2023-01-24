@@ -4,29 +4,56 @@ import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.cache.ArmorSetCache;
 import net.crankedpvp.crankedutils.CrankedUtils;
+import net.crankedpvp.crankedutils.modifiers.AttributeModifier;
+import net.crankedpvp.crankedutils.modifiers.ModifierType;
+import net.crankedpvp.crankedutils.utils.Pair;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import net.crankedpvp.crankedutils.utils.cache.CachedPlayer;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.LeatherArmorMeta;
 
-import javax.annotation.Nullable;
+import java.util.Collections;
 import java.util.Objects;
 
 public class CrankedArmorAPI {
 
-    public static boolean isHeroicUpgrade(ItemStack itemStack) {
+    public static boolean isHeroicArmorUpgrade(ItemStack itemStack) {
         if(ItemUtils.isAirOrNull(itemStack)) return false;
         NBTItem nbtItem = new NBTItem(itemStack);
         if(!nbtItem.hasKey("crankedCustomItem")) return false;
-        return Objects.equals(nbtItem.getString("crankedCustomItem"), "heroicUpgrade");
+        return Objects.equals(nbtItem.getString("crankedCustomItem"), "heroicArmorUpgrade");
     }
 
-    public static boolean isHeroicPiece(ItemStack itemStack) {
+    public static boolean isHeroicWeaponUpgrade(ItemStack itemStack) {
+        if(ItemUtils.isAirOrNull(itemStack)) return false;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        if(!nbtItem.hasKey("crankedCustomItem")) return false;
+        return Objects.equals(nbtItem.getString("crankedCustomItem"), "heroicWeaponUpgrade");
+    }
+
+    public static boolean isHeroicHookUpgrade(ItemStack itemStack) {
+        if(ItemUtils.isAirOrNull(itemStack)) return false;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        if(!nbtItem.hasKey("crankedCustomItem")) return false;
+        return Objects.equals(nbtItem.getString("crankedCustomItem"), "heroicHookUpgrade");
+    }
+
+    public static boolean isArmorHeroic(ItemStack itemStack) {
         if(!isArmorSet(itemStack)) return false;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        return nbtItem.getBoolean("heroic");
+    }
+
+    public static boolean isWeaponHeroic(ItemStack itemStack) {
+        if(!ItemUtils.isWeapon(itemStack)) return false;
         NBTItem nbtItem = new NBTItem(itemStack);
         return nbtItem.getBoolean("heroic");
     }
@@ -39,16 +66,28 @@ public class CrankedArmorAPI {
         return cosmicData.hasKey("armorSetType");
     }
 
-    public static ArmorSet getArmorSetFromItem(ItemStack itemStack) {
-        if(!isArmorSet(itemStack)) return null;
+    public static boolean isWeapon(ItemStack itemStack) {
+        if(!ItemUtils.isWeapon(itemStack)) return false;
         NBTItem nbtItem = new NBTItem(itemStack);
-        NBTCompound cosmicData = nbtItem.getCompound("cosmicData");
-        if(cosmicData == null) return null;
-        return CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID(cosmicData.getString("armorSetType"));
+        return nbtItem.hasKey("weaponType");
     }
 
-    public static ArmorSet getArmorSetFromHeroicUpgrade(ItemStack itemStack) {
-        if(!isHeroicUpgrade(itemStack)) return null;
+
+
+    public static ArmorSet getArmorSetFromHeroicArmorUpgrade(ItemStack itemStack) {
+        if(!isHeroicArmorUpgrade(itemStack)) return null;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        return CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID(nbtItem.getString("heroicType"));
+    }
+
+    public static ArmorSet getArmorSetFromHeroicWeaponUpgrade(ItemStack itemStack) {
+        if(!isHeroicWeaponUpgrade(itemStack)) return null;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        return CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID(nbtItem.getString("heroicType"));
+    }
+
+    public static ArmorSet getArmorSetFromHeroicHookUpgrade(ItemStack itemStack) {
+        if(!isHeroicHookUpgrade(itemStack)) return null;
         NBTItem nbtItem = new NBTItem(itemStack);
         return CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID(nbtItem.getString("heroicType"));
     }
@@ -77,11 +116,19 @@ public class CrankedArmorAPI {
         return cache.getCurrentArmorSet();
     }
 
-    @Nullable
     public static ArmorSet getArmorSetFromWeaponInHand(Player player) {
         if(player == null) return null;
         if(ItemUtils.isAirOrNull(player.getItemInHand())) return null;
         NBTItem nbtItem = new NBTItem(player.getItemInHand());
+        NBTCompound nbtCompound = nbtItem.getCompound("cosmicData");
+        if(nbtCompound == null) return null;
+        if(!nbtCompound.hasKey("weaponType")) return null;
+        return CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID(nbtCompound.getString("weaponType"));
+    }
+
+    public static ArmorSet getArmorSetFromWeaponTypeOfItem(ItemStack itemStack) {
+        if(ItemUtils.isAirOrNull(itemStack)) return null;
+        NBTItem nbtItem = new NBTItem(itemStack);
         NBTCompound nbtCompound = nbtItem.getCompound("cosmicData");
         if(nbtCompound == null) return null;
         if(!nbtCompound.hasKey("weaponType")) return null;
@@ -117,4 +164,67 @@ public class CrankedArmorAPI {
         return Objects.equals(getArmorSetFromWeaponInHand(player), getCurrentArmorSet(player));
     }
 
+    private static int getArmorStrengthFromItem(Material material) {
+        switch(material) {
+            case DIAMOND_HELMET:
+            case DIAMOND_BOOTS:
+                return 3;
+            case DIAMOND_CHESTPLATE:
+                return 8;
+            case DIAMOND_LEGGINGS:
+                return 6;
+            default:
+                return 0;
+        }
+    }
+
+    public static ItemStack heroifyArmor(ItemStack itemStack, ArmorSet armorSet) {
+        if(!(armorSet instanceof Heroic)) return itemStack;
+        Material material = itemStack.getType();
+        itemStack.setType(Material.getMaterial("LEATHER_" + itemStack.getType().name().split("_")[1]));
+        LeatherArmorMeta leatherArmorMeta = (LeatherArmorMeta) itemStack.getItemMeta().clone();
+        leatherArmorMeta.setColor(((Heroic) armorSet).getColor());
+        leatherArmorMeta.spigot().setUnbreakable(true);
+        leatherArmorMeta.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ATTRIBUTES);
+        itemStack.setItemMeta(leatherArmorMeta);
+        NBTItem nbtItem = new NBTItem(itemStack);
+        nbtItem.setBoolean("heroic", true);
+        nbtItem.setInteger("wine-armor-override", getArmorStrengthFromItem(material));
+        return addLore(nbtItem.getItem());
+    }
+
+    public static ItemStack heroifyWeapon(ItemStack itemStack, ArmorSet armorSet) {
+        if(!(armorSet instanceof Heroic)) return itemStack;
+        ItemBuilder itemBuilder = new ItemBuilder(itemStack);
+        itemBuilder.setUnbreakable(true);
+        itemBuilder.addItemFlag(ItemFlag.HIDE_ATTRIBUTES);
+        itemBuilder.addItemFlag(ItemFlag.HIDE_UNBREAKABLE);
+        itemBuilder.setType(Material.getMaterial("GOLD_" + itemStack.getType().name().split("_")[1]));
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        nbtItem.setBoolean("heroic", true);
+        ItemStack finalItem = addLore(nbtItem.getItem());
+        Pair<ModifierType, Double> modifierTypePair = new Pair<>(ModifierType.ATTACK_DAMAGE, 7D);
+        return AttributeModifier.applyModifications(finalItem, Collections.singletonList(modifierTypePair));
+    }
+
+    public static ItemStack heroifyHook(ItemStack itemStack, ArmorSet armorSet) {
+        if(!(armorSet instanceof Heroic)) return itemStack;
+        ItemBuilder itemBuilder = new ItemBuilder(itemStack);
+        itemBuilder.setUnbreakable(true);
+        itemBuilder.addItemFlag(ItemFlag.HIDE_ATTRIBUTES);
+        itemBuilder.addItemFlag(ItemFlag.HIDE_UNBREAKABLE);
+        itemBuilder.setType(Material.getMaterial("GOLD_" + itemStack.getType().name().split("_")[1]));
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        nbtItem.setBoolean("heroic", true);
+        ItemStack finalItem = addLore(nbtItem.getItem());
+        Pair<ModifierType, Double> modifierTypePair = new Pair<>(ModifierType.ATTACK_DAMAGE, 7D);
+        return AttributeModifier.applyModifications(finalItem, Collections.singletonList(modifierTypePair));
+    }
+
+    private static ItemStack addLore(ItemStack itemStack) {
+        ItemBuilder itemBuilder = new ItemBuilder(itemStack);
+        itemBuilder.addLoreLine("");
+        itemBuilder.addLoreLine("&4This item is stronger than diamond.");
+        return itemBuilder.colorize().build();
+    }
 }

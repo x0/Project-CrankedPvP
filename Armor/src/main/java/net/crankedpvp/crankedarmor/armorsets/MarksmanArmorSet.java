@@ -2,9 +2,12 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Bow;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -15,9 +18,11 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MarksmanArmorSet extends ArmorSet implements Weapon, Bow {
+public class MarksmanArmorSet extends ArmorSet implements Heroic, Weapon, Bow {
 
+    @ConfigValue
     private final double bowDamagePercentIncreaseToPlayers = 30;
+    @ConfigValue
     private final double bowDamagePercentDecreaseFromPlayers = 25;
 
     @Override
@@ -57,12 +62,6 @@ public class MarksmanArmorSet extends ArmorSet implements Weapon, Bow {
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
-    @Override
-    public List<String> getEquipMessage() {
-        List<String> message = new ArrayList<>();
-        message.add("&a&lArmorsets &8➥ &7You have &aequipped &7the " + getDisplayName() + " &7armorset!");
-        return message;
-    }
 
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
@@ -78,7 +77,6 @@ public class MarksmanArmorSet extends ArmorSet implements Weapon, Bow {
         lore.add(CC.translate("&a&lAbility:"));
         lore.add(CC.translate("&fWhile wearing this set, you can go into"));
         lore.add(CC.translate("&fa Spectral mode becoming invincible!"));
-        lore.add(CC.translate(""));
         return lore;
     }
 
@@ -115,9 +113,12 @@ public class MarksmanArmorSet extends ArmorSet implements Weapon, Bow {
         lore.add(CC.translate("&f • Enemy bows deal 25% less damage."));
         lore.add(CC.translate("&f • Marksman Bow gives 30% extra bow damage."));
         lore.add(CC.translate("&f • Tag players and deal more damage."));
-        lore.add(CC.translate(""));
         return lore;
     }
 
 
+    @Override
+    public Color getColor() {
+        return Color.fromRGB( 143, 255, 36 );
+    }
 }

@@ -1,7 +1,10 @@
 package net.crankedpvp.crankedarmor.struct;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedarmor.armorsets.KothArmorSet;
 import net.crankedpvp.crankedutils.CrankedUtils;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.HookUtils;
 import net.crankedpvp.crankedutils.utils.StringUtils;
@@ -17,6 +20,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -40,8 +44,6 @@ public abstract class ArmorSet implements Listener {
     protected abstract ItemStack getLeggings();
 
     protected abstract ItemStack getBoots();
-
-    public abstract List<String> getEquipMessage();
 
     public abstract List<String> getArmorLore();
 
@@ -73,6 +75,10 @@ public abstract class ArmorSet implements Listener {
         getSetItemsWithData().forEach(itemStack -> player.getInventory().addItem(itemStack));
     }
 
+    public void givePlayerHeroifiedArmorSet(Player player) {
+        getSetItemsWithData().forEach(itemStack -> player.getInventory().addItem(CrankedArmorAPI.heroifyArmor(itemStack, this)));
+    }
+
     public List<ItemStack> getSetItemsWithData() {
         return this.getArmorSet().stream().map(this::applyData).collect(Collectors.toList());
     }
@@ -94,7 +100,14 @@ public abstract class ArmorSet implements Listener {
     }
 
     public String getColorAsString() {
+        if(this instanceof KothArmorSet) return "&f";
         return this.getDisplayName().split("&l")[0];
+    }
+
+    public List<String> getEquipMessage() {
+        List<String> message = new ArrayList<>();
+        message.add(CC.translate("&3&lSets &8➥ &7You have &aequipped &7the " + getDisplayName() + " &7armorset!"));
+        return message;
     }
 
     public String getNameWithColor() {
@@ -108,16 +121,55 @@ public abstract class ArmorSet implements Listener {
         }
 
         ItemBuilder itemBuilder = new ItemBuilder(Material.INK_SACK, 1, (short) 11);
-        itemBuilder.setName("&e&lHeroic (" + this.getDisplayName() + "&e&l) Upgrade");
+        itemBuilder.setName("&6&lHeroic (" + this.getDisplayName() + "&6&l) Upgrade");
         itemBuilder.setLore("&7Drag n Drop this item onto any " + this.getNameWithColor(),
-                "&7armor piece for a &e" + chance + "% &7chance",
+                "&farmor piece &7for a &e" + chance + "% &7chance",
                 "&7to empower it with heroic buffs",
                 "",
-                "&eAbilities",
-                "&f • &eSame armor strength as diamond armor",
-                "&f • &e-5% Incoming Damage");
+                "&7&oEmpower your armor with a",
+                "&7&ohigher strength than diamond.");
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
-        nbtItem.setString("crankedCustomItem", "heroicUpgrade");
+        nbtItem.setString("crankedCustomItem", "heroicArmorUpgrade");
+        nbtItem.setString("heroicType", this.getID());
+        return nbtItem.getItem();
+    }
+
+    public ItemStack buildHeroicWeaponUpgrade(int chance) {
+        if(!(this instanceof Heroic)) {
+            CrankedArmor.getInstance().getServer().getLogger().info(this.getName() + " is not heroicable");
+            return null;
+        }
+
+        ItemBuilder itemBuilder = new ItemBuilder(Material.INK_SACK, 1, (short) 11);
+        itemBuilder.setName("&6&lHeroic (" + this.getDisplayName() + "&6&l) Upgrade");
+        itemBuilder.setLore("&7Drag n Drop this item onto any " + this.getNameWithColor(),
+                "&fweapon &7for a &e" + chance + "% &7chance",
+                "&7to empower it with heroic buffs",
+                "",
+                "&7&oEmpower your weapon with a",
+                "&7&ohigher strength than diamond.");
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        nbtItem.setString("crankedCustomItem", "heroicWeaponUpgrade");
+        nbtItem.setString("heroicType", this.getID());
+        return nbtItem.getItem();
+    }
+
+    public ItemStack buildHeroicHookUpgrade(int chance) {
+        if(!(this instanceof Heroic)) {
+            CrankedArmor.getInstance().getServer().getLogger().info(this.getName() + " is not heroicable");
+            return null;
+        }
+
+        ItemBuilder itemBuilder = new ItemBuilder(Material.INK_SACK, 1, (short) 11);
+        itemBuilder.setName("&6&lHeroic (" + this.getDisplayName() + "&6&l) Upgrade");
+        itemBuilder.setLore("&7Drag n Drop this item onto any " + this.getNameWithColor(),
+                "&fhook &7for a &e" + chance + "% &7chance",
+                "&7to empower it with heroic buffs",
+                "",
+                "&7&oEmpower your hook with a",
+                "&7&ohigher strength than diamond.");
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        nbtItem.setString("crankedCustomItem", "heroicHookUpgrade");
         nbtItem.setString("heroicType", this.getID());
         return nbtItem.getItem();
     }

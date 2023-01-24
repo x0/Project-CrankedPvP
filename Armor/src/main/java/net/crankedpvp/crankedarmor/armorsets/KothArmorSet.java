@@ -1,11 +1,10 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
-import net.crankedpvp.crankedarmor.struct.ArmorSet;
-import net.crankedpvp.crankedarmor.struct.Axe;
-import net.crankedpvp.crankedarmor.struct.Sword;
-import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedarmor.struct.*;
+import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -16,8 +15,9 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class KothArmorSet extends ArmorSet implements Weapon, Sword, Axe {
+public class KothArmorSet extends ArmorSet implements Heroic, Weapon, Sword, Axe {
 
+    @ConfigValue
     private final double damagePercentDecreaseFromPlayers = 10;
 
     @Override
@@ -57,12 +57,6 @@ public class KothArmorSet extends ArmorSet implements Weapon, Sword, Axe {
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
-    @Override
-    public List<String> getEquipMessage() {
-        List<String> message = new ArrayList<>();
-        message.add("&a&lArmorsets &8➥ &7You have &aequipped &7the " + getDisplayName() + " &7armorset!");
-        return message;
-    }
 
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
@@ -79,7 +73,6 @@ public class KothArmorSet extends ArmorSet implements Weapon, Sword, Axe {
         lore.add(CC.translate("&f&lAbilities:"));
         lore.add(CC.translate("&fWhile wearing this set, you are able"));
         lore.add(CC.translate("&fto capture outposts much faster!"));
-        lore.add(CC.translate(""));
         return lore;
     }
 
@@ -121,7 +114,11 @@ public class KothArmorSet extends ArmorSet implements Weapon, Sword, Axe {
         lore.add(CC.translate("&6&lEffects:"));
         lore.add(CC.translate("&f • Deal 15% more damage to players."));
         lore.add(CC.translate("&f • Deal 20% more damage to mobs."));
-        lore.add(CC.translate(""));
         return lore;
+    }
+
+    @Override
+    public Color getColor() {
+        return Color.fromRGB( 255, 255, 255 );
     }
 }

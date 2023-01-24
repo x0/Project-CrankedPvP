@@ -156,34 +156,6 @@ public class AdminArmorSetCommand extends CommandBase {
         }
     }
 
-
-    /*
-    @SubCommand("eweapon")
-    @WrongUsage("&cUsage: /ca eweapon <type> <player> [random-level-enchantments]")
-    @Permission("cranked.admin")
-    public void enchantedWeaponCommand(final CommandSender commandSender, @Completion("#sets") final ArmorSet armorSet, @Completion("#players") Player player, @Completion("#boolean") @Optional Boolean random) {
-        if (armorSet == null) {
-            Language.INVALID_ARMOR_SET.send(commandSender);
-            return;
-        }
-
-        if(!(armorSet instanceof Weapon)) {
-            commandSender.sendMessage(CC.translate("&3&lSets &8➥ &cThis armor set has no weapon(s) attached"));
-            return;
-        }
-
-        if (player == null && commandSender instanceof Player) {
-            player = (Player) commandSender;
-        }
-
-        if (player != null) {
-            boolean finalRandom = random != null && random;
-            player.getInventory().addItem(applyEnchants(this.getWeaponFromSet(armorSet), finalRandom));
-        }
-    }
-
-     */
-
     private ItemStack getWeaponFromSet(ArmorSet armorSet) {
         if(!(armorSet instanceof Weapon)) {
             return armorSet.applyData(armorSet.getArmorSet().get(ThreadLocalRandom.current().nextInt(4)));
@@ -246,37 +218,6 @@ public class AdminArmorSetCommand extends CommandBase {
         }
     }
 
-    /*
-    @SubCommand("eset")
-    @Alias("enchantedset")
-    @WrongUsage("&cUsage: /ca eset <armorset> <player> [random]")
-    @Permission("cranked.admin")
-    public void enchantedSetCommand(CommandSender commandSender, @Completion("#sets") ArmorSet armorSet, @Completion("#players") Player player, @Completion("#boolean") @Optional Boolean random) {
-
-        if (armorSet == null) {
-            Language.INVALID_ARMOR_SET.send(commandSender);
-            return;
-        }
-
-        boolean finalRandom = random != null && random;
-
-        List<ItemStack> items = armorSet.getSetItemsWithData()
-                .stream()
-                .map(item -> applyEnchants(item, finalRandom))
-                .collect(Collectors.toList());
-
-        if (player != null) {
-            items.forEach(itemStack -> player.getInventory().addItem(itemStack));
-            return;
-        }
-
-        if (commandSender instanceof Player) {
-            Player sender = (Player) commandSender;
-            items.forEach(itemStack -> sender.getInventory().addItem(itemStack));
-        }
-    }
-
-     */
 
     @SubCommand("lootbox")
     @WrongUsage("&cUsage: /ca lootbox <armorset> [player]")
@@ -314,32 +255,6 @@ public class AdminArmorSetCommand extends CommandBase {
         }
     }
 
-    /*
-    @SubCommand("elootbox")
-    @Alias("enchantedlootbox")
-    @WrongUsage("&cUsage: /ca elootbox <armorset> <player> [random]")
-    @Permission("cranked.admin")
-    public void lootboxCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#players") Player player, @Completion("#boolean") @Optional Boolean random) {
-
-        if(random == null) random = false;
-
-        if (armorSet == null) {
-            Language.INVALID_ARMOR_SET.send(sender);
-            return;
-        }
-
-        if (player != null) {
-            armorSet.givePlayerArmorSetLootbox(player, true, random);
-            return;
-        }
-
-        if (sender instanceof Player) {
-            armorSet.givePlayerArmorSetLootbox((Player) sender, true, random);
-        }
-    }
-
-     */
-
     @SubCommand("bundle")
     @WrongUsage("&cUsage: /ca bundle <armorset> [player]")
     @Permission("cranked.admin")
@@ -374,55 +289,6 @@ public class AdminArmorSetCommand extends CommandBase {
         if (sender instanceof Player) {
             armorSet.givePlayerArmorSetBundle((Player) sender, true, false);
         }
-    }
-/*
-    @SubCommand("ebundle")
-    @Alias("enchantedbundle")
-    @WrongUsage("&cUsage: /ca ebundle <armorset> <player> [random]")
-    @Permission("cranked.admin")
-    public void bundleCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#players") Player player, @Completion("#boolean") @Optional Boolean random) {
-
-        if(random == null) random = false;
-
-        if (armorSet == null) {
-            Language.INVALID_ARMOR_SET.send(sender);
-            return;
-        }
-
-        if (player != null) {
-            armorSet.givePlayerArmorSetBundle(player, true, random);
-            return;
-        }
-
-        if (sender instanceof Player) {
-            armorSet.givePlayerArmorSetBundle((Player) sender, true, random);
-        }
-    }
-
- */
-
-    @SubCommand("heroicarmor")
-    @WrongUsage("&cUsage: /ca heroicarmor <armorset> <chance> [player]")
-    @Permission("cranked.admin")
-    public void heroicCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#range:1-100") final Integer chance, @Optional @Completion("#players") Player player) {
-
-        if(player == null) player = (Player) sender;
-
-        if (armorSet == null) {
-            Language.INVALID_ARMOR_SET.send(sender);
-            return;
-        }
-
-        if(!(armorSet instanceof Heroic)) {
-            SoundUtils.tryPlayErrorSound(player);
-            player.sendMessage(CC.translate("&cThis set can not be heroicified"));
-            return;
-        }
-
-        player.getInventory().addItem(armorSet.buildHeroicArmorUpgrade(chance));
-        player.playSound(player.getLocation(), Sound.LAVA_POP, 2.0f, 2.0f);
-        player.sendMessage(CC.translate("&aReceived heroic upgrade for " + armorSet.getNameWithColor() + " &aset"));
-
     }
 
     @SubCommand("reload")
