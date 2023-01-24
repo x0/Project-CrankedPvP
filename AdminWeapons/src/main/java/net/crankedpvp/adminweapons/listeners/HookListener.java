@@ -29,8 +29,8 @@ public class HookListener implements Listener {
         if(itemStack == null || !itemStack.getType().name().endsWith("_HOE")) return;
         NBTItem nbtItem = new NBTItem(attacker.getItemInHand());
         if(!nbtItem.hasNBTData()) return;
-        if(!nbtItem.hasKey("weaponType")) return;
-        if(nbtItem.getString("weaponType").equals("diamondHook")) {
+        if(!nbtItem.hasKey("hookItem")) return;
+        if(nbtItem.getString("hookItem").equals("hookItem")) {
             CrankedUtils.instance.getDamageHandler().increaseDamage(this.configManager.getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("hook.damage-buff"), event, "Base Hook Damage");
         }
     }

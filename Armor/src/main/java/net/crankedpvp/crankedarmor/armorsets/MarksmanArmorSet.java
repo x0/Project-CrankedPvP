@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Bow;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -14,7 +15,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MarksmanArmorSet extends ArmorSet implements Weapon {
+public class MarksmanArmorSet extends ArmorSet implements Weapon, Bow {
 
     private final double bowDamagePercentIncreaseToPlayers = 30;
     private final double bowDamagePercentDecreaseFromPlayers = 25;
@@ -83,13 +84,11 @@ public class MarksmanArmorSet extends ArmorSet implements Weapon {
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
-            //super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "LeviathanSet");
         }
     }
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
-            //super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "LeviathanSet");
         }
     }
 
@@ -104,7 +103,7 @@ public class MarksmanArmorSet extends ArmorSet implements Weapon {
     }
 
     @Override
-    public String getWeaponName() {
+    public String getBowName() {
         return "&8» &a&lMarksman Sniper &8«";
     }
 
@@ -120,17 +119,5 @@ public class MarksmanArmorSet extends ArmorSet implements Weapon {
         return lore;
     }
 
-    @Override
-    public Material[] getWeaponMaterials() {
-        return new Material[]{Material.BOW};
-    }
 
-    @Override
-    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
-
-        if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(10, event, "SacredWeapon");
-        }
-
-    }
 }

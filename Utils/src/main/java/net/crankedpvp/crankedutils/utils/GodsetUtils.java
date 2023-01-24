@@ -83,5 +83,17 @@ public class GodsetUtils {
                 "silence",
                 "solitude"
         ));
+
+        enchantments.put("hoe", Arrays.asList(
+                "rage",
+                "bleed",
+                "devour",
+                "solitude",
+                "execute",
+                "enrage",
+                "divineimmolation",
+                "doublestrike",
+                "silence"
+        ));
     }
 }

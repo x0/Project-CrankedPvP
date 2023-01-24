@@ -62,7 +62,7 @@ public abstract class AdminWeapon implements Listener {
         itemBuilder.addItemFlag(ItemFlag.HIDE_ATTRIBUTES).addItemFlag(ItemFlag.HIDE_UNBREAKABLE);
         NBTItem wrapper = new NBTItem(itemBuilder.colorize().build());
         wrapper.setString("cosmicType", "adminWeapon");
-        if(this instanceof IHook) wrapper.setString("weaponType", "diamondHook");
+        if(this instanceof IHook) wrapper.setString("hookItem", "hookItem");
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
         cosmicData.setString("adminWeaponType", this.getID());
         ItemStack itemStack = wrapper.getItem();

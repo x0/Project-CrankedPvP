@@ -1,9 +1,7 @@
 package net.crankedpvp.crankedarmor.listeners;
 
 import de.tr7zw.nbtapi.NBTItem;
-import net.crankedpvp.crankedarmor.struct.ArmorSet;
-import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
-import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedarmor.struct.*;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
@@ -70,8 +68,7 @@ public class LootboxListener implements Listener {
     private void runLootboxCode(NBTItem nbtItem, ArmorSet armorSet, Player player) {
         ItemStack randomPiece;
         if(ThreadLocalRandom.current().nextInt(100) < 10) {
-            Weapon weapon = (Weapon)armorSet;
-            randomPiece = armorSet.buildWeaponItem(weapon.getWeaponMaterials()[0]);
+            randomPiece = this.choosePiece(armorSet);
         } else {
             randomPiece = armorSet.applyData(armorSet.getArmorSet().get(ThreadLocalRandom.current().nextInt(4)));
         }
@@ -81,6 +78,21 @@ public class LootboxListener implements Listener {
 
         player.getInventory().addItem(randomPiece);
         player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
+    }
+
+    private ItemStack choosePiece(ArmorSet armorSet) {
+        if(!(armorSet instanceof Weapon)) {
+            return armorSet.applyData(armorSet.getArmorSet().get(ThreadLocalRandom.current().nextInt(4)));
+        } else {
+            if(armorSet instanceof Sword) {
+                return armorSet.tryBuildSword();
+            } else if(armorSet instanceof Axe) {
+                return armorSet.tryBuildAxe();
+            } else if(armorSet instanceof Bow) {
+                return armorSet.tryBuildBow();
+            }
+        }
+        return null;
     }
 
     private ItemStack getItemWithEditedName(NBTItem nbtItem, ArmorSet armorSet, ItemStack itemStack) {

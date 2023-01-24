@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -14,7 +15,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RoverArmorSet extends ArmorSet implements Weapon {
+public class RoverArmorSet extends ArmorSet implements Weapon, Sword {
 
     private final double damagePercentDecreaseFromPlayers = 20;
 
@@ -103,7 +104,7 @@ public class RoverArmorSet extends ArmorSet implements Weapon {
     }
 
     @Override
-    public String getWeaponName() {
+    public String getSwordName() {
         return "&8» &f&lRover Blade &8«";
     }
 
@@ -118,17 +119,4 @@ public class RoverArmorSet extends ArmorSet implements Weapon {
         return lore;
     }
 
-    @Override
-    public Material[] getWeaponMaterials() {
-        return new Material[]{Material.DIAMOND_SWORD};
-    }
-
-    @Override
-    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
-
-        if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(10, event, "SacredWeapon");
-        }
-
-    }
 }

@@ -26,14 +26,14 @@ public class CrankedArmor extends JavaPlugin {
     private ArmorSetRegister armorSetRegister;
     private LanguageHandler languageHandler;
     private ArmorConfigManager armorConfigManager;
-    private HeadlessAbilityManager headlessAbilityManager;
+    //private HeadlessAbilityManager headlessAbilityManager;
 
     @Override
     public void onEnable() {
         instance = this;
         this.languageHandler = new LanguageHandler(this);
         this.languageHandler.load();
-        this.headlessAbilityManager = new HeadlessAbilityManager();
+        //this.headlessAbilityManager = new HeadlessAbilityManager();
         this.armorSetRegister = new ArmorSetRegister();
         this.armorSetRegister.initialize();
 
@@ -58,7 +58,7 @@ public class CrankedArmor extends JavaPlugin {
         this.getServer().getPluginManager().registerEvents(new LootboxListener(), this);
         this.getServer().getPluginManager().registerEvents(new HeroicUpgradeListener(this), this);
 
-        this.getServer().getPluginManager().registerEvents(headlessAbilityManager, this);
+        //this.getServer().getPluginManager().registerEvents(headlessAbilityManager, this);
 
     }
 

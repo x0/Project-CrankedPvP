@@ -3,12 +3,14 @@ package net.crankedpvp.crankedarmor.struct;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
+import net.crankedpvp.crankedutils.utils.HookUtils;
 import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
 import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
@@ -99,7 +101,7 @@ public abstract class ArmorSet implements Listener {
         return this.getColorAsString() + StringUtils.getProperCase(this.getName());
     }
 
-    public ItemStack buildHeroicUpgrade(int chance) {
+    public ItemStack buildHeroicArmorUpgrade(int chance) {
         if(!(this instanceof Heroic)) {
             CrankedArmor.getInstance().getServer().getLogger().info(this.getName() + " is not heroicable");
             return null;
@@ -120,13 +122,59 @@ public abstract class ArmorSet implements Listener {
         return nbtItem.getItem();
     }
 
-    public ItemStack buildWeaponItem(Material material) {
+    public ItemStack tryBuildSword() {
+        if(!(this instanceof Weapon))return null;
+        if(!(this instanceof Sword)) return null;
+        Weapon weapon = (Weapon) this;
+        Sword sword = (Sword) this;
+        ItemBuilder itemBuilder = new ItemBuilder(Material.DIAMOND_SWORD, sword.getSwordName(), weapon.getWeaponLore());
+        itemBuilder.addEnchantment(Enchantment.DAMAGE_ALL, 5);
+        itemBuilder.addEnchantment(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        NBTCompound cosmicData = nbtItem.getOrCreateCompound("cosmicData");
+        cosmicData.setString("weaponType", this.getID());
+        nbtItem.setString("weaponType", this.getID());
+        return nbtItem.getItem();
+    }
+
+    public ItemStack tryBuildAxe() {
+        if(!(this instanceof Weapon))return null;
+        if(!(this instanceof Axe)) return null;
+        Weapon weapon = (Weapon) this;
+        Axe axe = (Axe) this;
+        ItemBuilder itemBuilder = new ItemBuilder(Material.DIAMOND_AXE, axe.getAxeName(), weapon.getWeaponLore());
+        itemBuilder.addEnchantment(Enchantment.DAMAGE_ALL, 5);
+        itemBuilder.addEnchantment(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        NBTCompound cosmicData = nbtItem.getOrCreateCompound("cosmicData");
+        cosmicData.setString("weaponType", this.getID());
+        nbtItem.setString("weaponType", this.getID());
+        return nbtItem.getItem();
+    }
+
+    public ItemStack tryBuildHook() {
         if(!(this instanceof Weapon))return null;
         Weapon weapon = (Weapon) this;
-        ItemBuilder itemBuilder = new ItemBuilder(material, weapon.getWeaponName(), weapon.getWeaponLore());
-        org.bukkit.enchantments.Enchantment enchantment = Arrays.stream(weapon.getWeaponMaterials()).collect(Collectors.toList()).contains(Material.BOW) ? org.bukkit.enchantments.Enchantment.ARROW_DAMAGE : org.bukkit.enchantments.Enchantment.DAMAGE_ALL;
-        itemBuilder.addEnchantment(enchantment, 5);
+
+        ItemBuilder itemBuilder = new ItemBuilder(Material.DIAMOND_HOE, "&8» " + this.getColorAsString() + "&lThe Diamond Hook &8«", weapon.getWeaponLore());
+        itemBuilder.addEnchantment(Enchantment.DAMAGE_ALL, 5);
         itemBuilder.addEnchantment(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        NBTCompound cosmicData = nbtItem.getOrCreateCompound("cosmicData");
+        cosmicData.setString("weaponType", this.getID());
+        nbtItem.setString("weaponType", this.getID());
+        return HookUtils.applyHookData(nbtItem.getItem());
+    }
+
+    public ItemStack tryBuildBow() {
+        if(!(this instanceof Weapon))return null;
+        if(!(this instanceof Bow)) return null;
+        Weapon weapon = (Weapon) this;
+        Bow bow = (Bow) this;
+        ItemBuilder itemBuilder = new ItemBuilder(Material.BOW, bow.getBowName(), weapon.getWeaponLore());
+        itemBuilder.addEnchantment(Enchantment.ARROW_INFINITE, 1);
+        itemBuilder.addEnchantment(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
+        itemBuilder.addEnchantment(Enchantment.ARROW_DAMAGE, 5);
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         NBTCompound cosmicData = nbtItem.getOrCreateCompound("cosmicData");
         cosmicData.setString("weaponType", this.getID());
@@ -147,7 +195,11 @@ public abstract class ArmorSet implements Listener {
         itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
         itemBuilder.addLoreLine("&f&l * 1x " + this.getChestplate().getItemMeta().getDisplayName());
         itemBuilder.addLoreLine("&f&l * 1x " + this.getHelmet().getItemMeta().getDisplayName());
-        if(this instanceof Weapon) itemBuilder.addLoreLine("&f&l * 1x " + ((Weapon)this).getWeaponName());
+        if(this instanceof Weapon) {
+            if(this instanceof Sword) itemBuilder.addLoreLine("&f&l * 1x " + ((Sword)this).getSwordName());
+            if(this instanceof Axe) itemBuilder.addLoreLine("&f&l * 1x " + ((Axe)this).getAxeName());
+            if(this instanceof Bow) itemBuilder.addLoreLine("&f&l * 1x " + ((Bow)this).getBowName());
+        }
 
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("crankedCustomItem", "armorSetLootbox");

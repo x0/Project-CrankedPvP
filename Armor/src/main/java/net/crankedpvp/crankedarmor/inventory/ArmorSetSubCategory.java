@@ -3,8 +3,7 @@ package net.crankedpvp.crankedarmor.inventory;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import net.crankedpvp.crankedarmor.CrankedArmor;
-import net.crankedpvp.crankedarmor.struct.ArmorSet;
-import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedarmor.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -37,10 +36,16 @@ public class ArmorSetSubCategory {
             if(player.hasPermission("cranked.admin")) player.getInventory().addItem(event.getCurrentItem());
         })));
         if(armorSet instanceof Weapon) {
-            Weapon weapon = (Weapon) armorSet;
-            Arrays.stream(weapon.getWeaponMaterials()).forEach(material -> this.armorSetsInventory.addItem(new GuiItem(armorSet.buildWeaponItem(material), event -> {
+            if(armorSet instanceof Sword) this.armorSetsInventory.addItem(new GuiItem(armorSet.tryBuildSword(), event -> {
                 if(player.hasPermission("cranked.admin")) player.getInventory().addItem(event.getCurrentItem());
-            })));
+            }));
+            if(armorSet instanceof Axe) this.armorSetsInventory.addItem(new GuiItem(armorSet.tryBuildAxe(), event -> {
+                if(player.hasPermission("cranked.admin")) player.getInventory().addItem(event.getCurrentItem());
+            }));
+            if(armorSet instanceof Bow) this.armorSetsInventory.addItem(new GuiItem(armorSet.tryBuildBow(), event -> {
+                if(player.hasPermission("cranked.admin")) player.getInventory().addItem(event.getCurrentItem());
+            }));
+
         }
         if(player.hasPermission("cranked.admin")) this.armorSetsInventory.addItem(new GuiItem(collectSetButton(setName), event -> armorSet.getSetItemsWithData().forEach(itemStack -> player.getInventory().addItem(itemStack))));
         if(player.hasPermission("cranked.admin")) this.armorSetsInventory.addItem(new GuiItem(getPlainLootboxButton(setName), event -> armorSet.givePlayerArmorSetLootbox(player, false, false)));

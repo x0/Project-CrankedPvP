@@ -4,7 +4,6 @@ import net.crankedpvp.crankedarmor.CrankedArmor;
 import lombok.Getter;
 import net.crankedpvp.crankedarmor.armorsets.*;
 import net.crankedpvp.crankedarmor.armorsets.KothArmorSet;
-import net.crankedpvp.crankedarmor.armorsets.old.*;
 import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
 

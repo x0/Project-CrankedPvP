@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -14,7 +15,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RavagerArmorSet extends ArmorSet implements Weapon {
+public class RavagerArmorSet extends ArmorSet implements Weapon, Sword {
 
     private final double damagePercentIncreaseToPlayers = 15;
     private final double damagePercentDecreaseFromPlayers = 10;
@@ -106,7 +107,7 @@ public class RavagerArmorSet extends ArmorSet implements Weapon {
     }
 
     @Override
-    public String getWeaponName() {
+    public String getSwordName() {
         return "&8» &9&lRavager's Wraith &8«";
     }
 
@@ -119,19 +120,5 @@ public class RavagerArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&f • Chance to disable players from placing blocks temporarily."));
         lore.add(CC.translate(""));
         return lore;
-    }
-
-    @Override
-    public Material[] getWeaponMaterials() {
-        return new Material[]{Material.DIAMOND_SWORD};
-    }
-
-    @Override
-    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
-
-        if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(10, event, "SacredWeapon");
-        }
-
     }
 }

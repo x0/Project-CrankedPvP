@@ -3,7 +3,6 @@ package net.crankedpvp.adminweapons.struct;
 import com.google.common.collect.Maps;
 import lombok.Getter;
 import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
-import net.crankedpvp.adminweapons.adminweapons.*;
 import org.apache.commons.lang.Validate;
 import org.bukkit.entity.Player;
 
@@ -25,12 +24,6 @@ public class AdminWeaponRegister {
     }
 
     public void initialize() {
-        this.registerAll(new Hofund(), new Retribution(), new Shigenjo(), new Purifier(), new ElementalExcalibur(), new YinYangSword());
-        this.registerAll(new Trixary(), new Hellforge(), new Deathraze(), new NanoblackReaper(), new YinYangAxe());
-        this.registerAll(new DiamondHook());
-        this.register(new ShuangGou());
-        this.register(new WitchsForgery());
-        //this.register(new ChristmasHook());
     }
 
     public void registerAll(AdminWeapon... adminWeapons) {
