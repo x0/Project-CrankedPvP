@@ -24,10 +24,14 @@ public class IceTrapAbility {
     }
 
     public void procAbility(Player sender, Player affected) {
+        this.procAbility(sender, affected, "&bFrostbite");
+    }
+
+    public void procAbility(Player sender, Player affected, String reason) {
         PlayerUtils.teleportPlayerToClosestLocation(affected);
         this.setSurroundingBlocksToIce(affected);
         for(Player nearbyPlayer : PlayerUtils.getNearbyPlayers(affected, 10)) {
-            nearbyPlayer.sendMessage(CC.translate("&6&lStar Items &8" + Arrow.arrow() + " &bFrostbite &7has been activated by &c" + sender.getName() + "&7!"));
+            nearbyPlayer.sendMessage(CC.translate("&6&lStar Items &8" + Arrow.arrow() + " " + reason + " &7has been activated by &c" + sender.getName() + "&7!"));
         }
         this.plugin.getServer().getScheduler().runTaskLater(this.plugin, () -> this.finishAbility(affected), 5 * 20L);
     }

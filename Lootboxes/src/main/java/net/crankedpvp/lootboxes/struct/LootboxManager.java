@@ -161,7 +161,7 @@ public class LootboxManager {
                 } catch (IOException|ClassNotFoundException e) {
                     e.printStackTrace();
                 }
-                Reward reward = new Reward(itemStack, fileConfiguration.getConfigurationSection("rewards." + key).getDouble("chance"), fileConfiguration.getConfigurationSection("rewards." + key).getBoolean("jackpot"));
+                Reward reward = new Reward(itemStack, fileConfiguration.getConfigurationSection("rewards." + key).getDouble("chance"), fileConfiguration.getConfigurationSection("rewards." + key).getBoolean("jackpot"), fileConfiguration.getConfigurationSection("rewards." + key).getString("special-name"));
                 rewards.add(reward);
             });
         return rewards;
@@ -175,9 +175,11 @@ public class LootboxManager {
                 String itemName = ChatColor.stripColor(player.getItemInHand().getItemMeta().getDisplayName());
                 String toBase64 = ItemStackSerializer.serialize(player.getItemInHand());
                 if(!yamlConfiguration.contains("rewards") || !yamlConfiguration.getConfigurationSection("rewards").getKeys(true).contains(itemName + player.getItemInHand().getAmount())) {
-                    yamlConfiguration.set("rewards." + itemName + player.getItemInHand().getAmount() + ".item", toBase64);
-                    yamlConfiguration.set("rewards." + itemName + player.getItemInHand().getAmount() + ".chance", chance);
-                    yamlConfiguration.set("rewards." + itemName + player.getItemInHand().getAmount() + ".jackpot", jackpot);
+                    String name = itemName + player.getItemInHand().getAmount();
+                    yamlConfiguration.set("rewards." + name + ".item", toBase64);
+                    yamlConfiguration.set("rewards." + name + ".chance", chance);
+                    yamlConfiguration.set("rewards." + name + ".jackpot", jackpot);
+                    yamlConfiguration.set("rewards." + name + ".special-name", "&f&l* " + player.getItemInHand().getAmount() + "x " + player.getItemInHand().getItemMeta().getDisplayName());
                     yamlConfiguration.save(file);
                     player.sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_ADDITEM.getMessage().replace("%lootbox%", lootbox).replace("%item%", player.getItemInHand().getItemMeta().getDisplayName()));
                     player.playSound(player.getLocation(), Sound.LEVEL_UP, 2.0F, 2.0F);
