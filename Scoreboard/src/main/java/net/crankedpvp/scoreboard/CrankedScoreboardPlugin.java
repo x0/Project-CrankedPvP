@@ -3,7 +3,9 @@ package net.crankedpvp.scoreboard;
 import com.massivecraft.factions.FPlayers;
 import lombok.Getter;
 import me.neznamy.tab.api.TabAPI;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
+import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.shards.ShardsPlugin;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import org.bukkit.entity.Player;
@@ -18,7 +20,7 @@ public class CrankedScoreboardPlugin extends JavaPlugin {
 
     @Getter
     private static CrankedScoreboardPlugin instance;
-    private final DateFormat format = new SimpleDateFormat("MM/dd");
+    private final DateFormat format = new SimpleDateFormat("h:mm:ss aa ❘ M/d/yy");
 
 
     public void onEnable() {
@@ -35,9 +37,10 @@ public class CrankedScoreboardPlugin extends JavaPlugin {
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%kills%", getMS(5), player -> FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getKills());
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%deaths%", getMS(5), player -> FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getDeaths());
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%kdr%", getMS(5), player -> getPlayerKDR((Player) player.getPlayer()));
-        TabAPI.getInstance().getPlaceholderManager().registerServerPlaceholder("%date%", getMS(60), this::getDateSuffix);
+        TabAPI.getInstance().getPlaceholderManager().registerServerPlaceholder("%date%", getMS(1), this::getDateSuffix);
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%shards%", getMS(1), player -> NumberUtils.formatMoney(ShardsPlugin.getInstance().getShardsManager().getShardsUser(player.getUniqueId()).getBalance()));
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%ftop%", getMS(30), player -> SpawnerPlugin.getInstance().getFactionsTopManager().getFactionTop(FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getFaction()));
+        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%ping%", getMS(1), player -> PlayerUtils.getSpoofedPing((Player) player.getPlayer()));
 
     }
 
@@ -49,7 +52,7 @@ public class CrankedScoreboardPlugin extends JavaPlugin {
         return format.format(new Date());
     }
 
-    public double getPlayerKDR(Player player) {
+    public String getPlayerKDR(Player player) {
         double kdr;
         double kills = FPlayers.getInstance().getByPlayer(player.getPlayer()).getKills();
         double deaths = FPlayers.getInstance().getByPlayer(player.getPlayer()).getDeaths();
@@ -59,7 +62,13 @@ public class CrankedScoreboardPlugin extends JavaPlugin {
         } else {
             kdr = kills / deaths;
         }
-        return round(kdr, 2);
+
+        if (kdr < 1) {
+            return CC.translate("&c" + round(kdr, 2));
+
+        }
+        return CC.translate("&a" + round(kdr, 2));
+
     }
 
     public static double round(double value, int places) {

@@ -4,6 +4,7 @@ import com.earth2me.essentials.utils.DateUtil;
 import io.netty.util.internal.ThreadLocalRandom;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EssentialsUtils;
+import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -20,7 +21,7 @@ public class ServerStatsListener implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void pingCommand(PlayerCommandPreprocessEvent e) {
         Player player = e.getPlayer();
-        int ping = getPing(player);
+        int ping = PlayerUtils.getSpoofedPing(player);
         String tps = df.format(EssentialsUtils.getEssentials().getTimer().getAverageTPS());
         if (e.getMessage().equalsIgnoreCase("/ping") || e.getMessage().equalsIgnoreCase("/tps") || e.getMessage().equalsIgnoreCase("/mem") || e.getMessage().equalsIgnoreCase("/ping") || e.getMessage().equalsIgnoreCase("/lag")) {
             e.setCancelled(true);
@@ -35,18 +36,6 @@ public class ServerStatsListener implements Listener {
 
     }
 
-    public int getPing(Player player) {
-        int ping = ((CraftPlayer) player).getHandle().ping;
-        if (ping == 0) {
-            ping = ThreadLocalRandom.current().nextInt(90, 150);
-        } else if (ping > 80 && ping < 210) {
-            ping = ThreadLocalRandom.current().nextInt(40, 80);
 
-        } else if
-        (ping > 210) {
-            ping = ThreadLocalRandom.current().nextInt(100, 140);
-        }
-        return ping;
-    }
 
 }

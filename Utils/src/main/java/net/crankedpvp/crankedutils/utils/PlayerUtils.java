@@ -1,15 +1,17 @@
 package net.crankedpvp.crankedutils.utils;
 
 
+import io.netty.util.internal.ThreadLocalRandom;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import org.bukkit.Location;
-import org.bukkit.OfflinePlayer;
+import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
 
+import java.text.DecimalFormat;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -22,6 +24,20 @@ public class PlayerUtils {
         }
         dropProtectedItem(player, player.getLocation(), item, protectionTimer);
 
+    }
+
+    public static int getSpoofedPing(Player player) {
+        int ping = ((CraftPlayer) player).getHandle().ping;
+        if (ping == 0) {
+            ping = ThreadLocalRandom.current().nextInt(90, 150);
+        } else if (ping > 80 && ping < 210) {
+            ping = ThreadLocalRandom.current().nextInt(40, 80);
+
+        } else if
+        (ping > 210) {
+            ping = ThreadLocalRandom.current().nextInt(100, 140);
+        }
+        return ping;
     }
 
     public static void dropProtectedItem(Player player, Location location, ItemStack itemStack, int protectionTimer) {
@@ -46,7 +62,7 @@ public class PlayerUtils {
     public static List<Player> getNearbyPlayers(Player player, double radius) {
         return player.getNearbyEntities(radius, radius, radius).stream()
                 .filter(entity -> entity instanceof Player)
-                .map(entity -> (Player)entity)
+                .map(entity -> (Player) entity)
                 .filter(player::canSee)
                 .collect(Collectors.toList());
     }
