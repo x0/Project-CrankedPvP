@@ -41,7 +41,8 @@ public class Prisma extends StarItem {
     public List<String> getLore() {
         return Arrays.asList(
                 "&fThe prism is a wonderful discovery.",
-                "&fSee the mixture of light in individuality."
+                "&fSee the mixture of light in individuality.",
+                ""
         );
     }
 

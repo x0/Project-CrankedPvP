@@ -4,6 +4,7 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.staritems.abilities.IceTrapAbility;
+import net.crankedpvp.staritems.commands.GoldenKnifeCommand;
 import net.crankedpvp.staritems.commands.StarItemsAdminCommand;
 import net.crankedpvp.staritems.commands.StarItemsCommand;
 import net.crankedpvp.staritems.listeners.*;
@@ -41,7 +42,7 @@ public class StarItemsPlugin extends JavaPlugin {
         this.commandManager = new CommandManager(this);
         this.registerCommandCompletion();
         this.registerCommandParameters();
-        this.commandManager.register(new StarItemsAdminCommand(this), new StarItemsCommand(this));
+        this.commandManager.register(new StarItemsAdminCommand(this), new StarItemsCommand(this), new GoldenKnifeCommand(this));
         this.registerListeners();
 
         new ChromaPacketTask(this).runTaskTimer(this, 20L, 20L);
@@ -62,7 +63,7 @@ public class StarItemsPlugin extends JavaPlugin {
         pluginManager.registerEvents(new ApplyStarItemListener(this), this);
         pluginManager.registerEvents(new PotionAddListener(), this);
         pluginManager.registerEvents(new ApplyStarItemExtractorListener(this), this);
-        //pluginManager.registerEvents(new PreventPacketLossListener(), this);
+        pluginManager.registerEvents(new PacketListeners(this), this);
     }
 
 

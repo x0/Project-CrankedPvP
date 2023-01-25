@@ -60,6 +60,7 @@ public class StarItemsAdminCommand extends CommandBase {
         commandSender.sendMessage(CC.translate(""));
         commandSender.sendMessage(CC.translate("&c&lStar Items"));
         commandSender.sendMessage(CC.translate("&c* &f/csi give <staritem> [player]"));
+        commandSender.sendMessage(CC.translate("&c* &f/csi extractor [player]"));
         SoundUtils.playSoundIfPlayer(commandSender, Sound.LAVA_POP);
     }
 

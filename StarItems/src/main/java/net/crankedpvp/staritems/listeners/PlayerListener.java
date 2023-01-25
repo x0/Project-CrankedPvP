@@ -74,31 +74,6 @@ public class PlayerListener implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void armorChangeEvent(ArmorEquipEvent event) {
-
-        if (event.getOldArmorPiece() != null && event.getOldArmorPiece().getType() != Material.AIR) {
-            if (StarItemsAPI.itemHasStarItemEquipped(event.getOldArmorPiece())) {
-                StarItem starItem = StarItemsAPI.getEquippedStarItem(event.getOldArmorPiece().clone());
-                if(starItem instanceof Chroma) {
-                    ChromaPacketTask.playersWithChromaEquipped.remove(event.getPlayer());
-                } else if(starItem instanceof Prisma) {
-                    PrismaPacketTask.playersWithPrismaEquipped.remove(event.getPlayer());
-                }
-            }
-        }
-        if (event.getNewArmorPiece() != null && event.getNewArmorPiece().getType() != Material.AIR) {
-            if (StarItemsAPI.itemHasStarItemEquipped(event.getNewArmorPiece())) {
-                StarItem starItem = StarItemsAPI.getEquippedStarItem(event.getNewArmorPiece());
-                if(starItem instanceof Chroma) {
-                    ChromaPacketTask.playersWithChromaEquipped.put(event.getPlayer(), event.getNewArmorPiece().clone());
-                } else if(starItem instanceof Prisma) {
-                    PrismaPacketTask.playersWithPrismaEquipped.put(event.getPlayer(), event.getNewArmorPiece().clone());
-                }
-            }
-        }
-    }
-
 
     @EventHandler(priority = EventPriority.LOW)
     public void playerReceiveDamage(EntityDamageByEntityEvent event) {

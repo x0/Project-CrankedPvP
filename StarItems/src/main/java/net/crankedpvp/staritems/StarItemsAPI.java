@@ -5,6 +5,7 @@ import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -113,5 +114,21 @@ public class StarItemsAPI {
         NBTItem nbtItem = new NBTItem(itemStack);
         if(!nbtItem.hasNBTData()) return false;
         return nbtItem.getString("crankedCustomItem").equals("starItemExtractor");
+    }
+
+    public static ItemStack buildGoldenKnife() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.GOLD_SWORD);
+        itemBuilder.setDurability((short) 31);
+        itemBuilder.addUnsafeEnchantment(Enchantment.DAMAGE_ALL, 1000);
+        itemBuilder.setName("&8» &6&lThe Golden Knife &8«");
+        itemBuilder.setLore(
+                "",
+                "&fVanquish the soul of anything that",
+                "&fyou strike, in a fair exchange for",
+                "&fthis divine blade.",
+                "",
+                "&7&oThis item is Unrepairable"
+        );
+        return itemBuilder.colorize().build();
     }
 }

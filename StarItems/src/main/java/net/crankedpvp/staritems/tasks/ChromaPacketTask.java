@@ -5,7 +5,9 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.StarItemsPlugin;
 import net.crankedpvp.staritems.staritems.Chroma;
+import net.minecraft.server.v1_8_R3.DataWatcher;
 import net.minecraft.server.v1_8_R3.PacketPlayOutEntityEquipment;
+import net.minecraft.server.v1_8_R3.PacketPlayOutEntityMetadata;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
@@ -43,6 +45,7 @@ public class ChromaPacketTask extends BukkitRunnable {
         }
     }
 
+
     public static void playPacket(Player player) {
         ItemStack itemStack = player.getInventory().getHelmet();
         ItemStack oldItem = playersWithChromaEquipped.get(player);
@@ -59,5 +62,10 @@ public class ChromaPacketTask extends BukkitRunnable {
             ((CraftPlayer) p).getHandle().playerConnection.sendPacket(packet);
         }
     }
+
+
+
+
+
 
 }
