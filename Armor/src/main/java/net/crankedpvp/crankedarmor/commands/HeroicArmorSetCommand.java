@@ -4,6 +4,7 @@ import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedarmor.armorsets.DiabloArmorSet;
 import net.crankedpvp.crankedarmor.inventory.ArmorSetsInventory;
 import net.crankedpvp.crankedarmor.language.Language;
 import net.crankedpvp.crankedarmor.language.LanguageHandler;
@@ -55,75 +56,36 @@ public class HeroicArmorSetCommand extends CommandBase {
 
     @SubCommand("armorupgrade")
     @Alias({"au"})
-    @WrongUsage("&cUsage: /hca armorupgrade <armorset> <chance> [player]")
+    @WrongUsage("&cUsage: /hca armorupgrade [player]")
     @Permission("cranked.admin")
-    public void heroicUpgradeCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#range:1-100") final Integer chance, @Optional @Completion("#players") Player player) {
-
+    public void heroicUpgradeCommand(CommandSender sender, @Optional @Completion("#players") Player player) {
         if(player == null) player = (Player) sender;
-
-        if (armorSet == null) {
-            Language.INVALID_ARMOR_SET.send(sender);
-            return;
-        }
-
-        if(!(armorSet instanceof Heroic)) {
-            SoundUtils.tryPlayErrorSound(player);
-            player.sendMessage(CC.translate("&cThis set can not be heroicified"));
-            return;
-        }
-
-        player.getInventory().addItem(armorSet.buildHeroicArmorUpgrade(chance));
+        ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID("diablo");
+        player.getInventory().addItem(armorSet.buildHeroicArmorUpgrade(100));
         player.playSound(player.getLocation(), Sound.LAVA_POP, 2.0f, 2.0f);
         player.sendMessage(CC.translate("&aReceived heroic upgrade for " + armorSet.getNameWithColor() + " &aset"));
-
     }
 
     @SubCommand("weaponupgrade")
-    @WrongUsage("&cUsage: /hca weaponupgrade <armorset> <chance> [player]")
+    @WrongUsage("&cUsage: /hca weaponupgrade [player]")
     @Permission("cranked.admin")
-    public void heroicWeaponUpgradeCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#range:1-100") final Integer chance, @Optional @Completion("#players") Player player) {
-
+    public void heroicWeaponUpgradeCommand(CommandSender sender, @Optional @Completion("#players") Player player) {
         if(player == null) player = (Player) sender;
-
-        if (armorSet == null) {
-            Language.INVALID_ARMOR_SET.send(sender);
-            return;
-        }
-
-        if(!(armorSet instanceof Heroic)) {
-            SoundUtils.tryPlayErrorSound(player);
-            player.sendMessage(CC.translate("&cThis set can not be heroicified"));
-            return;
-        }
-
-        player.getInventory().addItem(armorSet.buildHeroicWeaponUpgrade(chance));
+        ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID("diablo");
+        player.getInventory().addItem(armorSet.buildHeroicWeaponUpgrade(100));
         player.playSound(player.getLocation(), Sound.LAVA_POP, 2.0f, 2.0f);
         player.sendMessage(CC.translate("&aReceived heroic upgrade for " + armorSet.getNameWithColor() + " &aweapon"));
-
     }
 
     @SubCommand("hookupgrade")
-    @WrongUsage("&cUsage: /hca hookupgrade <armorset> <chance> [player]")
+    @WrongUsage("&cUsage: /hca hookupgrade [player]")
     @Permission("cranked.admin")
-    public void heroicHookUpgradeCommand(CommandSender sender, @Completion("#sets") ArmorSet armorSet, @Completion("#range:1-100") final Integer chance, @Optional @Completion("#players") Player player) {
-
+    public void heroicHookUpgradeCommand(CommandSender sender, @Optional @Completion("#players") Player player) {
         if(player == null) player = (Player) sender;
-
-        if (armorSet == null) {
-            Language.INVALID_ARMOR_SET.send(sender);
-            return;
-        }
-
-        if(!(armorSet instanceof Heroic)) {
-            SoundUtils.tryPlayErrorSound(player);
-            player.sendMessage(CC.translate("&cThis set can not be heroicified"));
-            return;
-        }
-
-        player.getInventory().addItem(armorSet.buildHeroicHookUpgrade(chance));
+        ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID("diablo");
+        player.getInventory().addItem(armorSet.buildHeroicHookUpgrade(100));
         player.playSound(player.getLocation(), Sound.LAVA_POP, 2.0f, 2.0f);
         player.sendMessage(CC.translate("&aReceived heroic upgrade for " + armorSet.getNameWithColor() + " &ahook"));
-
     }
 
 

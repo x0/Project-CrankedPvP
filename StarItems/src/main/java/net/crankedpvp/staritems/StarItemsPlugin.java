@@ -3,6 +3,7 @@ package net.crankedpvp.staritems;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
+import net.crankedpvp.staritems.abilities.IceTrapAbility;
 import net.crankedpvp.staritems.commands.StarItemsAdminCommand;
 import net.crankedpvp.staritems.commands.StarItemsCommand;
 import net.crankedpvp.staritems.listeners.*;
@@ -29,6 +30,9 @@ public class StarItemsPlugin extends JavaPlugin {
     @Getter
     private CommandManager commandManager;
 
+    @Getter
+    private IceTrapAbility iceTrapAbility;
+
     @Override
     public void onEnable() {
         instance = this;
@@ -40,9 +44,11 @@ public class StarItemsPlugin extends JavaPlugin {
         this.commandManager.register(new StarItemsAdminCommand(this), new StarItemsCommand(this));
         this.registerListeners();
 
-        new ChromaPacketTask(this).runTaskTimer(this, 60L, 20L);
-        new PrismaPacketTask(this).runTaskTimer(this, 60L, 20L);
+        new ChromaPacketTask(this).runTaskTimer(this, 20L, 20L);
+        new PrismaPacketTask(this).runTaskTimer(this, 20L, 20L);
         new RainbowArmorTask().runTaskTimer(this, 2L, 20L);
+
+        this.iceTrapAbility = new IceTrapAbility(this);
     }
 
     @Override

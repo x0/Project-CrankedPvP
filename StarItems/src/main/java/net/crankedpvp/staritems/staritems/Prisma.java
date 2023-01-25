@@ -40,16 +40,17 @@ public class Prisma extends StarItem {
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&fTurns your chestplate into a Gaming Chestplate",
-                ""
+                "&fThe prism is a wonderful discovery.",
+                "&fSee the mixture of light in individuality."
         );
     }
 
     @Override
     public List<String> getAbilities() {
         return Arrays.asList(
-                "Example 1",
-                "Example 2"
+                "Negates Protection V",
+                "10% Chance to reflect Halloweenify Ability",
+                "See through Wraith Ability"
         );
     }
 

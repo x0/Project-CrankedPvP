@@ -3,11 +3,15 @@ package net.crankedpvp.crankedutils.utils;
 
 import net.crankedpvp.crankedutils.CrankedUtils;
 import org.bukkit.Location;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class PlayerUtils {
 
@@ -37,5 +41,20 @@ public class PlayerUtils {
         double tvecz = Math.cos(Math.toRadians(targetLoc.getPitch())) * Math.cos(Math.toRadians(targetLoc.getYaw()));
         double dot = tvecx * pvecx + tvecy * pvecy + tvecz * pvecz;
         return dot > 0.6;
+    }
+
+    public static List<Player> getNearbyPlayers(Player player, double radius) {
+        return player.getNearbyEntities(radius, radius, radius).stream()
+                .filter(entity -> entity instanceof Player)
+                .map(entity -> (Player)entity)
+                .filter(player::canSee)
+                .collect(Collectors.toList());
+    }
+
+    public static void teleportPlayerToClosestLocation(Player player) {
+        Location location = player.getLocation().getBlock().getLocation();
+        location.setX(location.getX() + 0.5);
+        location.setZ(location.getZ() + 0.5);
+        player.teleport(location);
     }
 }

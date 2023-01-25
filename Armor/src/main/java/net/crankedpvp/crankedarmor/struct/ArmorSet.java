@@ -120,17 +120,24 @@ public abstract class ArmorSet implements Listener {
             return null;
         }
 
-        ItemBuilder itemBuilder = new ItemBuilder(Material.INK_SACK, 1, (short) 11);
-        itemBuilder.setName("&6&lHeroic (" + this.getDisplayName() + "&6&l) Upgrade");
-        itemBuilder.setLore("&7Drag n Drop this item onto any " + this.getNameWithColor(),
-                "&farmor piece &7for a &e" + chance + "% &7chance",
-                "&7to empower it with heroic buffs",
+        ItemBuilder itemBuilder = new ItemBuilder(Material.INK_SACK, 1, (short) 12);
+        itemBuilder.setName("&b&lHeroic (&3&lArmor&b&l) Upgrade");
+        itemBuilder.setLore(
+                "&fHold the power of heroic armor,",
+                "&fSlaying enemies without any issue.",
                 "",
-                "&7&oEmpower your armor with a",
-                "&7&ohigher strength than diamond.");
+                "&eAbilities:",
+                "&f • Upgrade diamond armor to heroic",
+                "",
+                "&7&oAttach this item to any armor",
+                "&7&oto give it a visual override!",
+                "",
+                "&7To attach, place this item on armor",
+                "&7Once applied, it cannot be removed!"
+        );
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("crankedCustomItem", "heroicArmorUpgrade");
-        nbtItem.setString("heroicType", this.getID());
+        //nbtItem.setString("heroicType", this.getID());
         return nbtItem.getItem();
     }
 
@@ -140,17 +147,24 @@ public abstract class ArmorSet implements Listener {
             return null;
         }
 
-        ItemBuilder itemBuilder = new ItemBuilder(Material.INK_SACK, 1, (short) 11);
-        itemBuilder.setName("&6&lHeroic (" + this.getDisplayName() + "&6&l) Upgrade");
-        itemBuilder.setLore("&7Drag n Drop this item onto any " + this.getNameWithColor(),
-                "&fweapon &7for a &e" + chance + "% &7chance",
-                "&7to empower it with heroic buffs",
+        ItemBuilder itemBuilder = new ItemBuilder(Material.INK_SACK, 1, (short) 1);
+        itemBuilder.setName("&c&lHeroic (&4&lWeapon&c&l) Upgrade");
+        itemBuilder.setLore(
+                "&fHold the power of a heroic weapon,",
+                "&fSlaying enemies without any issue.",
                 "",
-                "&7&oEmpower your weapon with a",
-                "&7&ohigher strength than diamond.");
+                "&eAbilities:",
+                "&f • Upgrade a weapon to a heroic one",
+                "",
+                "&7&oAttach this item to any weapon",
+                "&7&oto give it a visual override!",
+                "",
+                "&7To attach, place this item on a weapon",
+                "&7Once applied, it cannot be removed!"
+        );
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("crankedCustomItem", "heroicWeaponUpgrade");
-        nbtItem.setString("heroicType", this.getID());
+        //nbtItem.setString("heroicType", this.getID());
         return nbtItem.getItem();
     }
 
@@ -160,17 +174,24 @@ public abstract class ArmorSet implements Listener {
             return null;
         }
 
-        ItemBuilder itemBuilder = new ItemBuilder(Material.INK_SACK, 1, (short) 11);
-        itemBuilder.setName("&6&lHeroic (" + this.getDisplayName() + "&6&l) Upgrade");
-        itemBuilder.setLore("&7Drag n Drop this item onto any " + this.getNameWithColor(),
-                "&fhook &7for a &e" + chance + "% &7chance",
-                "&7to empower it with heroic buffs",
+        ItemBuilder itemBuilder = new ItemBuilder(Material.INK_SACK, 1, (short) 14);
+        itemBuilder.setName("&6&lHeroic (&e&lGold Hook&6&l) Upgrade");
+        itemBuilder.setLore(
+                "&fHold the power of a heroic hook,",
+                "&fSlaying enemies without any issue.",
                 "",
-                "&7&oEmpower your hook with a",
-                "&7&ohigher strength than diamond.");
+                "&eAbilities:",
+                "&f • Upgrade a hook to a heroic one",
+                "",
+                "&7&oAttach this item to any hook",
+                "&7&oto give it a visual override!",
+                "",
+                "&7To attach, place this item on a hook",
+                "&7Once applied, it cannot be removed!"
+        );
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("crankedCustomItem", "heroicHookUpgrade");
-        nbtItem.setString("heroicType", this.getID());
+        //nbtItem.setString("heroicType", this.getID());
         return nbtItem.getItem();
     }
 
