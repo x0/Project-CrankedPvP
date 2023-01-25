@@ -202,6 +202,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new SpawnerShopCommand());
         this.commandManager.register(new CrankedStatsCommand());
         this.commandManager.register(new RainbowifyCommand());
+        this.commandManager.register(new LPFixCommand());
 
 
     }
