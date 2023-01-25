@@ -113,17 +113,12 @@ public class ChatListener implements Listener {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set cranked.kit.faction true");
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set cranked.kit.faction true");                        }
 
-        if (player.hasPermission("cranked.kit.media") && !isYoutuber(player)) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent set corrupt");
-        } else if (isYoutuber(player) && !player.hasPermission("cranked.kit.media") && !player.isOp()) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent set media");
+        if (player.hasPermission("cranked.kit.youtube") && !isYoutuber(player)) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent set gunner");
+        } else if (isYoutuber(player) && !player.hasPermission("cranked.kit.youtube") && !player.isOp()) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent set youtube");
         }
 
-        if (player.hasPermission("cranked.kit.famous") && !isFamous(player)) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent set apollo");
-        } else if (isFamous(player) && !player.hasPermission("cranked.kit.famous") && !player.isOp()) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent set famous");
-        }
     }
 
     public Member getMember(User user) {
