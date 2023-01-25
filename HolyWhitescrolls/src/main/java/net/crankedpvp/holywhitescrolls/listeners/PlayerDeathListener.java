@@ -51,33 +51,19 @@ public class PlayerDeathListener implements Listener {
         List<ItemStack> finalHoliedItems = holiedItems.stream().map(HolyWhitescrollAPI::removeHolyWhitescrollFromItem).collect(Collectors.toList());
 
         if(StarItemsAPI.playerHasStarItemInCache(attacker)) {
+            /*
             if(StarItemsAPI.playerHasStarItem(attacker, "galacticvisor")) {
                 for(ItemStack itemStack : finalHoliedItems) {
                     if(Math.random() > 0.75) continue; //75% chance to negate
                     tryAddNegatedItem(attacker, itemStack, "&d&l[&5&lGalactic Visor&d&l]");
                 }
             }
-            else if(StarItemsAPI.playerHasStarItem(attacker, "gloopgetaway")) {
-                for(ItemStack itemStack : finalHoliedItems) {
-                    if(Math.random() > 0.1) continue; //10% chance to negate
-                    tryAddNegatedItem(attacker, itemStack, "&2&l[&a&lGloop Getaway&2&l]");
-                }
-            }
-            else if(StarItemsAPI.playerHasStarItem(attacker, "goldeneyebandage")) {
-                for(ItemStack itemStack : finalHoliedItems) {
-                    if(Math.random() > 0.15) continue; //15% chance to negate
-                    tryAddNegatedItem(attacker, itemStack, "&e&l[&6&lGolden Eye Bandage&e&l]");
-                }
-            }
-            else if(StarItemsAPI.playerHasStarItem(attacker, "olympus")) {
-                for(ItemStack itemStack : finalHoliedItems) {
-                    if(Math.random() > 0.66) continue; //66% chance to negate
-                    tryAddNegatedItem(attacker, itemStack, "&b&l[&3&lOlympus&b&l]");
-                }
-            }
+
+             */
 
         }
 
+        /*
         if(CrankedMasksAPI.hasMaskEquipped(attacker, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("monopoly"))) {
             for(ItemStack itemStack : finalHoliedItems) {
                 if(Math.random() > 0.33) continue; //33% chance to negate
@@ -92,53 +78,7 @@ public class PlayerDeathListener implements Listener {
             }
         }
 
-        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "christmashook")) {
-            for(ItemStack itemStack : finalHoliedItems) {
-                if(Math.random() > 0.35) continue; // 35% chance to negate
-                tryAddNegatedItem(attacker, itemStack, "&f&l[&c&lCHRISTMAS HOOK&f&l]");
-            }
-        }
-
-        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "shigenjo")) {
-            for(ItemStack itemStack : finalHoliedItems) {
-                if(Math.random() > 0.15) continue; //15% chance to negate
-                tryAddNegatedItem(attacker, itemStack, "&3&l[&b&lSHIJENGO&3&l]");
-            }
-        }
-
-        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "deathraze")) {
-            for(ItemStack itemStack : finalHoliedItems) {
-                if(Math.random() > 0.075) continue; //7.5% chance to negate
-                tryAddNegatedItem(attacker, itemStack, "&b&l[&3&lDEATHRAZE&b&l]");
-            }
-        }
-
-        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "nanoblackreaper")) {
-            for(ItemStack itemStack : finalHoliedItems) {
-                if(Math.random() > 0.065) continue; //6.5% chance to negate
-                tryAddNegatedItem(attacker, itemStack, "&5&l[&d&lNANOBLACK&5&l]");
-            }
-        }
-
-        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "shuanggou")) {
-            for(ItemStack itemStack : finalHoliedItems) {
-                if(Math.random() > 0.35) continue; //35% chance to negate
-                tryAddNegatedItem(attacker, itemStack, "&4&l[&c&lS&f&lh&c&lu&f&la&c&ln&f&lg &c&lG&f&lo&c&lu&4&l]");
-            }
-        }
-
-        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "retribution")) {
-            for(ItemStack itemStack : finalHoliedItems) {
-                if(Math.random() > 0.1) continue; //10% chance to negate
-                tryAddNegatedItem(attacker, itemStack, "&c&l[&c&lRETRIBUTION&c&l]");
-            }
-        }
-
-        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "witchsforgery")) {
-            for(ItemStack itemStack : finalHoliedItems) {
-                tryAddNegatedItem(attacker, itemStack, "&5&l[&d&lWITCH'S FORGERY&5&l]");
-            }
-        }
+         */
 
         finalHoliedItems.removeAll(this.negatedItems);
         event.getDrops().addAll(this.negatedItems);

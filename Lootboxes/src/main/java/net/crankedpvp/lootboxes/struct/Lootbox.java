@@ -38,16 +38,26 @@ public class Lootbox {
             if(rewards.stream().anyMatch(rewardObject -> !rewardObject.isJackpot())) {
                 lore.add(rewardTitle.replace("%rewards%", String.valueOf(amountOfRewards)));
                 for(Reward reward : rewards) {
-                    if(!reward.isJackpot())
-                        lore.add(rewardLine.replace("%amount%", String.valueOf(reward.getItemStack().getAmount())).replace("%name%", reward.getItemStack().getItemMeta().getDisplayName()));
+                    if(!reward.isJackpot()) {
+                        if(reward.getSpecialName() == null || reward.getSpecialName().equals("null")) {
+                            lore.add(rewardLine.replace("%amount%", String.valueOf(reward.getItemStack().getAmount())).replace("%name%", reward.getItemStack().getItemMeta().getDisplayName()));
+                        } else {
+                            lore.add(reward.getSpecialName());
+                        }
+                    }
                 }
             }
             if(rewards.stream().anyMatch(Reward::isJackpot)) {
                 if(rewards.stream().anyMatch(rewardObject -> !rewardObject.isJackpot())) lore.add("");
                 lore.add(jackpotTitle);
                 for(Reward reward : rewards) {
-                    if(reward.isJackpot())
-                        lore.add(jackpotLine.replace("%amount%", String.valueOf(reward.getItemStack().getAmount())).replace("%name%", reward.getItemStack().getItemMeta().getDisplayName()));
+                    if(reward.isJackpot()) {
+                        if(reward.getSpecialName() == null || reward.getSpecialName().equals("null")) {
+                            lore.add(jackpotLine.replace("%amount%", String.valueOf(reward.getItemStack().getAmount())).replace("%name%", reward.getItemStack().getItemMeta().getDisplayName()));
+                        } else {
+                            lore.add(reward.getSpecialName());
+                        }
+                    }
                 }
             }
         }

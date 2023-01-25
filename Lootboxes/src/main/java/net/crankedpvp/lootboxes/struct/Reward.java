@@ -11,6 +11,7 @@ public class Reward {
     private final ItemStack itemStack;
     private final double chance;
     private final boolean jackpot;
+    private final String specialName;
 
     public boolean isJackpot() {
         return this.jackpot;
