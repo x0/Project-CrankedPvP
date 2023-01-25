@@ -8,6 +8,7 @@ import net.crankedpvp.staritems.commands.GoldenKnifeCommand;
 import net.crankedpvp.staritems.commands.GoldenKnifeInventoryViewCommand;
 import net.crankedpvp.staritems.commands.StarItemsAdminCommand;
 import net.crankedpvp.staritems.commands.StarItemsCommand;
+import net.crankedpvp.staritems.inventory.StarItemsInventory;
 import net.crankedpvp.staritems.listeners.*;
 import net.crankedpvp.staritems.struct.StarItem;
 import net.crankedpvp.staritems.struct.StarItemManager;
@@ -35,6 +36,9 @@ public class StarItemsPlugin extends JavaPlugin {
     @Getter
     private IceTrapAbility iceTrapAbility;
 
+    @Getter
+    private StarItemsInventory starItemsInventory;
+
     @Override
     public void onEnable() {
         instance = this;
@@ -51,6 +55,10 @@ public class StarItemsPlugin extends JavaPlugin {
         new RainbowArmorTask().runTaskTimer(this, 2L, 20L);
 
         this.iceTrapAbility = new IceTrapAbility(this);
+
+        this.starItemsInventory = new StarItemsInventory();
+        StarItemsAPI.addItemToStarItemsUI(StarItemsAPI.buildGoldenKnife());
+        StarItemsAPI.addItemToStarItemsUI(StarItemsAPI.buildHook());
     }
 
     @Override

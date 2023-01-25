@@ -53,12 +53,12 @@ public abstract class AdminArmor implements Listener {
         EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
         enchantedItemBuilder.addEnchantments(((CustomEnchantments) this).getCustomEnchantments());
         enchantedItemBuilder.sortEnchantLore();
-        if(customEnchantments.isWhitescrolled()) enchantedItemBuilder.setProtected(true);
 
         if(customEnchantments.getArmorOrbLevel() > 9) {
             enchantedItemBuilder.setSlots(customEnchantments.getArmorOrbLevel());
             enchantedItemBuilder.updateSlotsLore(customEnchantments.getArmorOrbLevel());
         }
+        if(customEnchantments.isWhitescrolled()) enchantedItemBuilder.setProtected(true);
         ItemStack finalItemStack = enchantedItemBuilder.build();
         if(customEnchantments.isHolyWhitescrolled()) return HolyWhitescrollAPI.addHolyWhitescrollToItem(finalItemStack);
         return finalItemStack;

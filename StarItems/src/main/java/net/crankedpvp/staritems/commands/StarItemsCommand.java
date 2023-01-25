@@ -20,8 +20,7 @@ public class StarItemsCommand extends CommandBase {
 
     @Default
     public void defaultCommand(final Player player) {
-        StarItemsInventory starItemsInventory = new StarItemsInventory();
-        starItemsInventory.getUI().open(player);
+        this.plugin.getStarItemsInventory().getUI().open(player);
         player.playSound(player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
     }
 

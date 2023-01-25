@@ -3,6 +3,8 @@ package net.crankedpvp.adminweapons;
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
+import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -35,5 +37,9 @@ public class AdminWeaponsAPI {
         AdminWeapon adminWeapon = AdminWeaponsPlugin.getInstance().getAdminWeaponRegister().getAdminWeaponFromID(adminWeaponString);
         if(adminWeapon == null) return false;
         return playersWeapon == adminWeapon;
+    }
+
+    public static ArmorSet getArmorSetFromID(String string) {
+        return CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID(string);
     }
 }

@@ -29,6 +29,10 @@
             <groupId>net.crankedpvp</groupId>
             <artifactId>HolyWhitescrolls</artifactId>
         </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Armor</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

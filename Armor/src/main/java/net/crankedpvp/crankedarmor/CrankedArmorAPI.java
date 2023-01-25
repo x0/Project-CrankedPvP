@@ -210,6 +210,7 @@ public class CrankedArmorAPI {
     public static ItemStack heroifyHook(ItemStack itemStack, ArmorSet armorSet) {
         if(!(armorSet instanceof Heroic)) return itemStack;
         ItemBuilder itemBuilder = new ItemBuilder(itemStack);
+        itemBuilder.setName(itemBuilder.getItemMeta().getDisplayName().replace("Diamond", "Golden"));
         itemBuilder.setUnbreakable(true);
         itemBuilder.addItemFlag(ItemFlag.HIDE_ATTRIBUTES);
         itemBuilder.addItemFlag(ItemFlag.HIDE_UNBREAKABLE);

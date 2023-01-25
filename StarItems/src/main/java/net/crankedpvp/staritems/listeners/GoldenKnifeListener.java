@@ -26,14 +26,16 @@ public class GoldenKnifeListener implements Listener {
 
     @EventHandler
     public void onIncomingDamage(EntityDamageByEntityEvent event) {
-        if(!(event.getDamager() instanceof Player) || !(event.getEntity() instanceof Player)) return;
-        Player victim = (Player) event.getEntity();
+        if(!(event.getDamager() instanceof Player)) return;
         Player attacker = (Player) event.getDamager();
-
         ItemStack knife = attacker.getItemInHand();
         if(ItemUtils.isAirOrNull(knife)) return;
         if(!StarItemsAPI.isGoldenKnife(knife)) return;
-
+        if(!(event.getEntity() instanceof Player)) {
+            event.setCancelled(true);
+            return;
+        }
+        Player victim = (Player) event.getEntity();
         inventories.put(victim.getUniqueId(), new GoldenKnivedInventory(victim));
         event.setCancelled(true);
         attacker.setItemInHand(null);

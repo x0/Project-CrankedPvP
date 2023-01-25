@@ -3,6 +3,7 @@ package net.crankedpvp.adminweapons.struct;
 import com.google.common.collect.Maps;
 import lombok.Getter;
 import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
+import net.crankedpvp.adminweapons.adminweapons.Leviathan;
 import org.apache.commons.lang.Validate;
 import org.bukkit.entity.Player;
 
@@ -24,6 +25,7 @@ public class AdminWeaponRegister {
     }
 
     public void initialize() {
+        this.registerAll(new Leviathan());
     }
 
     public void registerAll(AdminWeapon... adminWeapons) {

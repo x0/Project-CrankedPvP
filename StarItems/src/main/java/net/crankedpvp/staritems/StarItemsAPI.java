@@ -2,6 +2,8 @@ package net.crankedpvp.staritems;
 
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
+import dev.triumphteam.gui.guis.GuiItem;
+import net.crankedpvp.crankedutils.utils.HookUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.staritems.struct.StarItem;
@@ -135,10 +137,25 @@ public class StarItemsAPI {
         return nbtItem.getItem();
     }
 
+    public static ItemStack buildHook() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.DIAMOND_HOE,  "&8» &b&lThe Diamond Hook &8«");
+        itemBuilder.addEnchantment(Enchantment.DAMAGE_ALL, 5);
+        itemBuilder.addEnchantment(Enchantment.DURABILITY, 3);
+        return HookUtils.applyHookData(itemBuilder.colorize().build());
+    }
+
     public static boolean isGoldenKnife(ItemStack itemStack) {
         if(ItemUtils.isAirOrNull(itemStack)) return false;
         NBTItem nbtItem = new NBTItem(itemStack);
         if(!nbtItem.hasKey("crankedCustomItem")) return false;
         return nbtItem.getString("crankedCustomItem").equals("goldenKnife");
+    }
+
+    public static void addItemToStarItemsUI(ItemStack itemStack) {
+        StarItemsPlugin.getInstance().getStarItemsInventory().getUI().addItem(new GuiItem(itemStack, event -> {
+            if(event.getWhoClicked().hasPermission("cranked.admin"))  {
+                event.getWhoClicked().getInventory().addItem(event.getCurrentItem().clone());
+            }
+        }));
     }
 }

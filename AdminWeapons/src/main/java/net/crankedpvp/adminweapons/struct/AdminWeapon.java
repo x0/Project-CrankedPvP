@@ -20,6 +20,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 
+import javax.swing.plaf.TableHeaderUI;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -56,6 +57,14 @@ public abstract class AdminWeapon implements Listener {
 
     public ItemStack buildItem() {
         ItemBuilder itemBuilder = new ItemBuilder(getMaterial(), getDisplayName());
+        if(this instanceof IArmorSet) {
+            IArmorSet iArmorSet = ((IArmorSet) this);
+            if(iArmorSet.getArmorSet() != null) {
+                for(String s : iArmorSet.getArmorSet().getArmorLore()) {
+                    itemBuilder.addLoreLine(s);
+                }
+            }
+        }
         itemBuilder.addLore(getLore());
         if(this instanceof IHook) itemBuilder.addLore(Arrays.asList("&7A powerful hoe that has the ability", "&7to harness Axe & Sword enchants.", ""));
         itemBuilder.setUnbreakable(true);
@@ -76,11 +85,11 @@ public abstract class AdminWeapon implements Listener {
         if(this instanceof ICustomItems) {
             ICustomItems customItems = (ICustomItems) this;
             EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
-            if(customItems.equipWhiteScroll()) enchantedItemBuilder.setProtected(true);
             if(customItems.equipWeaponOrb() > 9) {
                 enchantedItemBuilder.setSlots(customItems.equipWeaponOrb());
                 enchantedItemBuilder.updateSlotsLore(customItems.equipWeaponOrb());
             }
+            if(customItems.equipWhiteScroll()) enchantedItemBuilder.setProtected(true);
             itemStack = enchantedItemBuilder.build();
             if(customItems.equipHolyWhiteScroll()) itemStack = HolyWhitescrollAPI.addHolyWhitescrollToItem(itemStack);
         }
@@ -89,7 +98,13 @@ public abstract class AdminWeapon implements Listener {
             itemStack = AttributeModifier.applyModifications(itemStack, Collections.singletonList(modifierTypePair));
         }
         if(this instanceof IVanillaEnchantments) itemStack.addUnsafeEnchantments(((IVanillaEnchantments) this).getVanillaEnchantments());
-
+        if(this instanceof IArmorSet) {
+            NBTItem nbtItemForArmorSet = new NBTItem(itemStack);
+            NBTCompound cosmicDataForArmorSet = nbtItemForArmorSet.getOrCreateCompound("cosmicData");
+            cosmicDataForArmorSet.setString("weaponType", this.getID());
+            nbtItemForArmorSet.setString("weaponType", this.getID());
+            return nbtItemForArmorSet.getItem();
+        }
         return itemStack;
     }
 

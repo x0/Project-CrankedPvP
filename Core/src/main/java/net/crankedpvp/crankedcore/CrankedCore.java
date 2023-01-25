@@ -12,6 +12,7 @@ import lombok.Getter;
 import lombok.Setter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
+import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedcore.commands.*;
 import net.crankedpvp.crankedcore.data.CrankedUserManager;
 import net.crankedpvp.crankedcore.items.IceWandItem;
@@ -33,6 +34,7 @@ import net.crankedpvp.crankedcore.struct.typeadapters.GiftsListAdapterSerializer
 import net.crankedpvp.crankedcore.tasks.AutoBroadcastTask;
 import net.crankedpvp.crankedcore.utils.ConfigManager;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
+import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.gson.Gson;
 import net.crankedpvp.storageutils.gson.reflect.TypeToken;
@@ -108,6 +110,10 @@ public class CrankedCore extends JavaPlugin {
 
         this.helmetSkinManager = new HelmetSkinManager();
         this.helmetSkinManager.load(this);
+
+        StarItemsAPI.addItemToStarItemsUI(ArmorSetRegister.getInstance().getArmorSetFromID("diablo").buildHeroicArmorUpgrade(100));
+        StarItemsAPI.addItemToStarItemsUI(ArmorSetRegister.getInstance().getArmorSetFromID("diablo").buildHeroicWeaponUpgrade(100));
+        StarItemsAPI.addItemToStarItemsUI(ArmorSetRegister.getInstance().getArmorSetFromID("diablo").buildHeroicHookUpgrade(100));
     }
 
     public void onDisable() {
