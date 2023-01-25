@@ -14,6 +14,7 @@ public class HookUtils {
         if(!itemStack.getType().name().endsWith("_HOE")) return null;
         ItemBuilder itemBuilder = new ItemBuilder(itemStack);
         itemBuilder.addLore(Arrays.asList("", "&7A powerful hoe that has the ability", "&7to harness Axe & Sword enchants."));
+        itemBuilder.setName(itemBuilder.getItemMeta().getDisplayName().replace("Diamond", "Golden"));
         NBTItem wrapper = new NBTItem(itemBuilder.colorize().build());
         wrapper.setString("hookItem", "hookItem");
         ItemStack finalItem = wrapper.getItem();
