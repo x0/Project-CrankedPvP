@@ -3,6 +3,7 @@ package net.crankedpvp.staritems;
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -129,6 +130,15 @@ public class StarItemsAPI {
                 "",
                 "&7&oThis item is Unrepairable"
         );
-        return itemBuilder.colorize().build();
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        nbtItem.setString("crankedCustomItem", "goldenKnife");
+        return nbtItem.getItem();
+    }
+
+    public static boolean isGoldenKnife(ItemStack itemStack) {
+        if(ItemUtils.isAirOrNull(itemStack)) return false;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        if(!nbtItem.hasKey("crankedCustomItem")) return false;
+        return nbtItem.getString("crankedCustomItem").equals("goldenKnife");
     }
 }
