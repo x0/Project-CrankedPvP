@@ -155,6 +155,7 @@ public class CrankedCore extends JavaPlugin {
                 new ProtectLootListener(this),
                 new WarpCommandListener(),
                 new AntiBrewingStandListener(),
+                new LuckpermsRankFixListener(),
                 new LastHitListener()
         );
 
@@ -202,7 +203,6 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new SpawnerShopCommand());
         this.commandManager.register(new CrankedStatsCommand());
         this.commandManager.register(new RainbowifyCommand());
-        this.commandManager.register(new LPFixCommand());
 
 
     }
