@@ -46,6 +46,7 @@ public class BookBuilder extends CustomItem {
         //nbtItem.setInteger("dust-value", generateDustValue());
         nbtItem.setInteger(NbtTags.SUCCESS_RATE_STRING, success);
         nbtItem.setInteger(NbtTags.DESTROY_RATE_STRING, destroy);
+        nbtItem.setString(NbtTags.BOOK_TIER_DATA_STRING, enchantment.getTier().getFormatedName().toUpperCase());
         this.nbtItem = nbtItem;
         super.applyID();
     }
@@ -87,10 +88,8 @@ public class BookBuilder extends CustomItem {
 
     private int generateChanceSuccess(Enchantment enchantment) {
         switch (enchantment.getTier()) {
-            case SOUL:
-                return ThreadLocalRandom.current().nextInt(50, 101);
             case HEROIC:
-                return ThreadLocalRandom.current().nextInt(35, 101);
+                return ThreadLocalRandom.current().nextInt(55, 101);
             case CURSED:
                 return ThreadLocalRandom.current().nextInt(65, 101);
             default:

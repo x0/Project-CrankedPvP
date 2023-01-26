@@ -19,6 +19,7 @@ import java.util.Locale;
 @Getter
 public enum EnchantTier {
 
+    /*
     //cosmic enchants
     SIMPLE(CC.Gray, (short) 0, 10, 1),
     UNIQUE(CC.Green, (short) 5, 9, 2),
@@ -26,15 +27,17 @@ public enum EnchantTier {
     ULTIMATE(CC.Yellow, (short) 4, 7, 10),
     LEGENDARY(CC.Gold, (short) 1, 6, 20),
 
+
+     */
     //cadia enchants
     COMMON(CC.White, (short) 0, 20, 1),
     RARE(CC.Aqua, (short) 3, 19, 2),
     MYTHIC(CC.Yellow, (short) 4, 18, 5),
-    //LEGENDARY(CC.Gold, (short) 1, 17, 10),
+    LEGENDARY(CC.Gold, (short) 1, 17, 10),
 
 
-    HEROIC(CC.LightPurple, (short) 2, 5, 25),
     SOUL(CC.Red, (short) 14, 4, 30),
+    HEROIC(CC.LightPurple, (short) 2, 5, 25),
     CURSED(CC.DarkRed, (short) 14, 3, 35),
     UNDERWORLD(CC.DarkAqua, (short) 9, 2, 0),
     ;

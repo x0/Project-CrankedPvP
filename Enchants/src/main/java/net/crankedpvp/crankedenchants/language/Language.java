@@ -63,6 +63,8 @@ public enum Language {
     NOT_ENOUGH_EXP,
 
     CANNOT_DUPE_ITEM,
+    CANNOT_DUPE_MORE,
+    CANNOT_DUPE_TIER,
     DUPED_ITEM,
 
     ;

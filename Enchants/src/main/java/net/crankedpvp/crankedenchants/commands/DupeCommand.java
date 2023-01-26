@@ -7,13 +7,21 @@ import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.language.Language;
+import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Arrays;
+import java.util.List;
+
 @Command("dupe")
 @Alias("duplicate")
 public class DupeCommand extends CommandBase {
+
+    private final List<EnchantTier> blockedTiers = Arrays.asList(
+            EnchantTier.HEROIC, EnchantTier.CURSED, EnchantTier.UNDERWORLD
+    );
 
     private CrankedEnchants plugin;
     public DupeCommand(CrankedEnchants plugin) {
@@ -25,6 +33,19 @@ public class DupeCommand extends CommandBase {
         ItemStack itemStack = player.getItemInHand();
         if(!(CrankedEnchantsAPI.isRandomEnchantBook(itemStack) || CrankedEnchantsAPI.isEnchantBook(itemStack))) {
             Language.CANNOT_DUPE_ITEM.send(player);
+            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0f, 2.0f);
+            return;
+        }
+
+        EnchantTier enchantTier = CrankedEnchantsAPI.getRandomEnchantBookTier(itemStack);
+        if(blockedTiers.contains(enchantTier)) {
+            Language.CANNOT_DUPE_TIER.send(player);
+            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0f, 2.0f);
+            return;
+        }
+
+        if(itemStack.getAmount() >= 64) {
+            Language.CANNOT_DUPE_MORE.send(player);
             player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0f, 2.0f);
             return;
         }

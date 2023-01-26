@@ -76,4 +76,6 @@ REMOVE_EXP: "&c&l-{amount} EXP"
 NOT_ENOUGH_EXP: "&d&lEnchants &8➥&c Not enough experience!"
 
 CANNOT_DUPE_ITEM: "&d&lEnchants &8➥ &cThis item cannot be duped."
+CANNOT_DUPE_MORE: "&d&lEnchants &8➥ &cThis item is at the max stack size."
+CANNOT_DUPE_TIER: "&d&lEnchants &8➥ &cThis tier of enchantment cannot be duped."
 DUPED_ITEM: "&d&lEnchants &8➥ &aSuccessfully duplicated this item to a stack of 64."
