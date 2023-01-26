@@ -62,6 +62,9 @@ public enum Language {
     REMOVE_EXP,
     NOT_ENOUGH_EXP,
 
+    CANNOT_DUPE_ITEM,
+    DUPED_ITEM,
+
     ;
 
     private String value;

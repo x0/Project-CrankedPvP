@@ -34,7 +34,7 @@ public class Prisma extends StarItem {
 
     @Override
     public String getDisplayName() {
-        return StringUtils.rainbowify("PRISMA");
+        return "&f&ki&r" + StringUtils.rainbowify("PRISMA") + "&f&ki&r";
     }
 
     @Override

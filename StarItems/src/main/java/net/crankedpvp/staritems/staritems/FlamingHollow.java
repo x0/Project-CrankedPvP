@@ -1,13 +1,12 @@
 package net.crankedpvp.staritems.staritems;
 
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
-import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.entity.PotionEffectAddEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
@@ -70,15 +69,12 @@ public class FlamingHollow extends StarItem {
         PotionEffectUtils.removePotionEffect(player, "Flaming Hollow");
     }
 
-    @EventHandler
-    public void onPotionEffect(PotionEffectAddEvent event) {
-        if(event.getEffect().getType() != PotionEffectType.SLOW) return;
-        if (!(event.getEntity() instanceof Player)) return;
-        Player player = ((Player) event.getEntity());
-        if (StarItemsAPI.playerHasStarItem(player, this)) {
-            event.setCancelled(true);
-        }
+    @Override
+    public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
+        super.getStarItemsPlugin().getServer().getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> this.removeFreezes(victim), 1L);
     }
 
-
+    private void removeFreezes(Player player) {
+        player.setWalkSpeed(0.2F);
+    }
 }

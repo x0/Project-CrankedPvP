@@ -14,29 +14,31 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class BloodyCross extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+public class HoodOfDarkSouls extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+
     @Override
     public String getName() {
-        return "Bloody Cross";
+        return "Hood Of Dark Souls";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_CHESTPLATE;
+        return Material.DIAMOND_HELMET;
     }
 
     @Override
     public String getDisplayName() {
-        return "&4&kii&r &c&lBloody Cross &4&kii&r";
+        return "&f&kii&r &4&l&oHood&r &c&lof &4&l&nDark Souls&r &f&kii&r";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
                 "",
-                "&4War is &c&l&nCRUELTY&r&4. There is no point",
-                "&4trying to reform it. The crueler it is,",
-                "&4the sooner it will be over..."
+                "&4You start to feel dizzy as Dark Souls",
+                "&4play tricks on your mind...,",
+                "&4You were told this wouldn't be easy,",
+                "&4and now you &l&nSUFFER&r &4the consequences."
         );
     }
 
@@ -61,7 +63,7 @@ public class BloodyCross extends AdminArmor implements CustomEnchantments, Vanil
 
     @Override
     public int getArmorOrbLevel() {
-        return 0;
+        return 11;
     }
 
     @Override
@@ -74,6 +76,6 @@ public class BloodyCross extends AdminArmor implements CustomEnchantments, Vanil
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminArmorAPI.getArmorSetFromID("leviathan");
+        return AdminArmorAPI.getArmorSetFromID("diablo");
     }
 }

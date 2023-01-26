@@ -26,7 +26,14 @@ public class AdminArmorRegister {
 
     public void initialize() {
         this.registerAll(
-                new BloodyCross()
+                new AbyssWalkingSabatons(),
+                new BloodBoundCuirass(),
+                new CaptainsDreadHelm(),
+                new DevilsHeart(),
+                new EternityBoundCrown(),
+                new HoodOfDarkSouls(),
+                new NemesisAndTheFallen(),
+                new StarForgedChausses()
         );
     }
 

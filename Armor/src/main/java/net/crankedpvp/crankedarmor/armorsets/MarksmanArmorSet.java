@@ -57,7 +57,7 @@ public class MarksmanArmorSet extends ArmorSet implements Heroic, Weapon, Bow {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8» &3&lWater Speed Boots &8«"))
+                .setName(CC.translate("&8» &a&lMarksman Boots &8«"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }

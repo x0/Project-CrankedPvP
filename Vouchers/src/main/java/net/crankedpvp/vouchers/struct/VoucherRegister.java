@@ -51,11 +51,12 @@ public class VoucherRegister {
         }
         String displayName = yamlConfiguration.getString("Item.Display.Name");
         List<String> displayLore = yamlConfiguration.getStringList("Item.Display.Lore");
+        boolean glowing = yamlConfiguration.contains("Item.Display.Glowing") && yamlConfiguration.getBoolean("Item.Display.Glowing");
         List<String> executeCommands = yamlConfiguration.getStringList("Misc.Commands");
         List<String> blockedPermissions = yamlConfiguration.getStringList("Misc.BlockedPermissions");
         List<String> messages = yamlConfiguration.getStringList("Misc.Messages");
         Material material = Material.valueOf(yamlConfiguration.getString("Item.Material").toUpperCase());
-        Voucher voucher = new Voucher(name, material, displayName, displayLore, executeCommands, blockedPermissions, messages);
+        Voucher voucher = new Voucher(name, material, displayName, displayLore, glowing, executeCommands, blockedPermissions, messages);
         register(voucher);
     }
 
@@ -74,6 +75,7 @@ public class VoucherRegister {
         YamlConfiguration yamlConfiguration = new YamlConfiguration();
         yamlConfiguration.set("Item.Display.Name", "&7[Default Voucher Name]");
         yamlConfiguration.set("Item.Display.Lore", Arrays.asList("Lore Line One", "Lore Line Two"));
+        yamlConfiguration.set("Item.Display.Glowing", true);
         yamlConfiguration.set("Item.Material", Material.ENDER_CHEST.name());
         yamlConfiguration.set("Misc.Commands", Arrays.asList("command to execute on %player%", "command to execute on %player% 2"));
         yamlConfiguration.set("Misc.BlockedPermissions", Arrays.asList("luckperms.rank.example"));

@@ -46,19 +46,7 @@ public class Leviathan extends AdminWeapon implements IArmorSet, ICustomEnchantm
     public Map<net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment, Integer>() {{
-            /*
-            put(enchantRegister.getEnchantmentFromID("insanity"), 8);
-            put(enchantRegister.getEnchantmentFromID("rage"), 6);
-            put(enchantRegister.getEnchantmentFromID("execute"), 5);
-            put(enchantRegister.getEnchantmentFromID("crushing"), 5);
-            put(enchantRegister.getEnchantmentFromID("silence"), 4);
-            put(enchantRegister.getEnchantmentFromID("petrify"), 5);
-            put(enchantRegister.getEnchantmentFromID("purge"), 4);
-            put(enchantRegister.getEnchantmentFromID("dualwield"), 3);
-            put(enchantRegister.getEnchantmentFromID("eradicate"), 3);
-            put(enchantRegister.getEnchantmentFromID("deathcurse"), 4);
-
-             */
+            //put(enchantRegister.getEnchantmentFromID("insanity"), 8);
         }};
     }
 
