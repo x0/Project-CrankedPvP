@@ -22,21 +22,14 @@ public class MasksRegister {
 
     public void initialize() {
         this.registerAll(
-            //new SantaMask(),
-                new GhostMask(),
-                new PartyMask(),
-                new ReindeerMask(),
-                new TinkerMask(),
-                new VampireMask(),
-                new ZeusMask(),
-                new MonopolyMask(),
-                new BossMask(),
-                new LeviathanMask(),
-                new DreamMask(),
-                new WitchMask(),
-                new AntiSilenceMask(),
-                //new UnderworldMask(),
-                new PurgeMask()
+                new BandageMask(), new BunnyMask(),
+                new CarverMask(), new DavyJonesMask(),
+                new FishermanMask(), new GhostMask(),
+                new MidasMask(), new PantherMask(),
+                new ParrotMask(), new PartyMask(),
+                new SantaMask(), new SorcererMask(),
+                new TinkerMask(), new VampireMask(),
+                new ZoidMask()
         );
     }
 

@@ -7,36 +7,35 @@ import org.bukkit.entity.Player;
 import java.util.Arrays;
 import java.util.List;
 
-public class UnderworldMask extends Mask {
+public class CarverMask extends Mask {
     @Override
     public String getName() {
-        return "Underworld";
+        return "Carver";
     }
 
     @Override
     public String getDisplayName() {
-        return CC.translate("&4&lUnderworld Mask");
+        return CC.translate("&6&lCarver Mask");
     }
 
     @Override
     public String getTexture() {
-        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTRkNDEyZDhhNmI5NmNkN2FhYTgzMjJlZjc1ZmY1ZjQ0Yzc4ODhjZjMyMjQwYWQ4YzkyM2E1OGNlYTc0MDdhNiJ9fX0=";
+        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTM0YTM2NzUyZmYxNjAzNTAwZDJiMDNhMDBlZjc4M2RmZTA5OGRkNGY3N2Q4MmI4MzcwODBiOWUxYzExM2IxZCJ9fX0=";
     }
 
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&4Abilities:",
-                "&8 ● &4+10% Outgoing damage to underworld mobs",
-                "&8 ● &4-10% Incoming damage from underworld mobs"
+                "&6Abilities:",
+                "&f ● Immune to Halloweenify."
         );
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&7You aim to roam the lands of the underworld",
-                "&7without having to look over your shoulder..");
+                "&f\"My body is different, I can take your soul\"",
+                " &7- &oSleepy Hallow");
     }
 
     @Override

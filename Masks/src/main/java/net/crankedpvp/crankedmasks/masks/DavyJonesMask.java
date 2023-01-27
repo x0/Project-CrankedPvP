@@ -7,36 +7,36 @@ import org.bukkit.entity.Player;
 import java.util.Arrays;
 import java.util.List;
 
-public class BossMask extends Mask {
+public class DavyJonesMask extends Mask {
     @Override
     public String getName() {
-        return "Boss";
+        return "Davy Jones";
     }
 
     @Override
     public String getDisplayName() {
-        return CC.translate("&6&lBoss Mask");
+        return CC.translate("&5&lDavy Jones Mask");
     }
 
     @Override
     public String getTexture() {
-        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDRiOTc4ZTM0YTAyN2VhYzE2Mzc2NDQ4YWY2NmY5MDVkYzAwN2NjOGZhYjFlM2E0MzM4ODVlOTJhZmUzOGY3NSJ9fX0=";
+        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTU2ZWM3MGYwNDQxYzdkMWYwM2ZjOTcwOWZkZjcwZTU1OGY3ZDJlYzE5MWQzNzMwYjhjMDYyMWJlZjg5OWVkZSJ9fX0=";
     }
 
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&6Abilities:",
-                "&8 ● &6+15% Outgoing damage to bosses",
-                "&8 ● &6-20% Incoming damage to bosses"
+                "&5Abilities:",
+                "&f ● 33% Chance to negate Holy White Scrolls"
         );
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&7A seasoned monster hunter, you pride",
-                "&7yourself on your boss slaying record.");
+                "&f\"Are you prepared for what comes after",
+                "&fdeath?\"",
+                " &7- &oDavy Jones");
     }
 
     @Override

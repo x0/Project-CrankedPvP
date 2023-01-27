@@ -34,7 +34,10 @@ public class SantaMask extends Mask {
 
     @Override
     public List<String> getLore() {
-        return Arrays.asList("&7&oAn eerie mask imbued with", "&7&oChristmas Joy that knows", "&7&owho is naughty or nice.");
+        return Arrays.asList(
+                "&f\"Better get your milk and cookies out!",
+                "&fHo ho ho!\"",
+                " &7- &7&oSanta Claus");
     }
 
     @Override

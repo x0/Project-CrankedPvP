@@ -8,6 +8,7 @@ import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.inventories.wavespawner.WaveSpawnerSettingsUI;
 import net.crankedpvp.underworld.struct.events.UnderworldWaveSpawnerGetLootEvent;
+import net.crankedpvp.underworld.struct.items.TreasureItemBuilder;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
 import net.crankedpvp.underworld.struct.wavespawner.BossToSpawn;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
@@ -126,6 +127,9 @@ public class WaveSpawnerListeners implements Listener {
                     ItemStack randomLootItem = LootTableAPI.getRandomLootItem(waveSpawner.getLootTableType());
                     if(randomLootItem == null) continue;
                     PlayerUtils.dropProtectedItem(event.getPlayer(), waveSpawnerLocation, randomLootItem, 10);
+                }
+                if(Math.random() <= 0.01) {
+                    PlayerUtils.dropProtectedItem(event.getPlayer(), waveSpawnerLocation, new TreasureItemBuilder(waveSpawner.getWaveSpawnerTier().ordinal()).build(), 10);
                 }
 
                 UnderworldWaveSpawnerGetLootEvent underworldWaveSpawnerGetLootEvent = new UnderworldWaveSpawnerGetLootEvent(underworldPlayer, waveSpawner);

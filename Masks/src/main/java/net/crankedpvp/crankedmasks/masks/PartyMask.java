@@ -29,8 +29,8 @@ public class PartyMask extends Mask {
     public List<String> getPerks() {
         return Arrays.asList(
                 "&dAbilities:",
-                "&8 ● &d-5% Incoming Damage",
-                "&8 ● &d+2.5% Outgoing Damage"
+                "&8 ● &dDeal an extra 2.5% more damage",
+                "&8 ● &dEnjoy a 5% damage reduction."
 
                 );
     }
@@ -38,9 +38,9 @@ public class PartyMask extends Mask {
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&7&oThere is always time for",
-                "&7&oa party but you should also",
-                "&7&ocreate time for more parties.");
+                "&fThere is always time for",
+                "&fa party but you should also",
+                "&fcreate time for more parties.");
     }
 
     @Override

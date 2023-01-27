@@ -15,6 +15,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
@@ -55,8 +56,6 @@ public abstract class Mask implements Listener {
     }
 
     public ItemStack apply(ItemStack item) {
-        short durability = item.getDurability();
-        short maxDurability = item.getType().getMaxDurability();
         item = new ItemBuilder(item).addLore("&7&lATTACHED: " + this.getDisplayName()).colorize().build();
 
         NBTItem wrapper = new NBTItem(item);
@@ -66,8 +65,6 @@ public abstract class Mask implements Listener {
     }
 
     public ItemStack applyMulti(ItemStack item, List<Mask> masks) {
-        short durability = item.getDurability();
-        short maxDurability = item.getType().getMaxDurability();
         String multiMaskNames = masks.stream().map(Mask::getDisplayName).collect(Collectors.joining("&f&l, "));
         item = new ItemBuilder(item).addLore("&7&lATTACHED: " + multiMaskNames).colorize().build();
 

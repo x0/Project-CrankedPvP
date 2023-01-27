@@ -50,16 +50,18 @@ public class SpawnerBreakListener implements Listener {
             return;
         }
 
-        Creeper c = (Creeper) event.getEntity();
-        if (CreeperListener.creepers.containsKey(c.getUniqueId())) {
-            CreeperTypes egg_type = CreeperListener.creepers.get(c.getUniqueId());
-            if (egg_type == CreeperTypes.LUCKY) {
-                chance = 0.5;
-            }
-            if (egg_type == CreeperTypes.RAID) {
-                chance = 1;
-            }
+        if(event.getEntity() instanceof Creeper) {
+            Creeper c = (Creeper) event.getEntity();
+            if(CreeperListener.creepers.containsKey(c.getUniqueId())) {
+                CreeperTypes egg_type = CreeperListener.creepers.get(c.getUniqueId());
+                if(egg_type == CreeperTypes.LUCKY) {
+                    chance = 0.5;
+                }
+                if(egg_type == CreeperTypes.RAID) {
+                    chance = 1;
+                }
 
+            }
         }
 
         List<Block> blocks = event.blockList();

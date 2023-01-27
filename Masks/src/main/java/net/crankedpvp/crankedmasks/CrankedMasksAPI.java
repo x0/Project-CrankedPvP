@@ -7,12 +7,16 @@ import net.crankedpvp.crankedmasks.struct.MasksRegister;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
+import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class CrankedMasksAPI {
 
@@ -80,8 +84,15 @@ public class CrankedMasksAPI {
         return nbtItem.getString("cosmicType").equals("mask");
     }
 
+    public static boolean isFounderMask(ItemStack item) {
+        if (!isFounderMask(item)) return false;
+        NBTItem nbtItem = new NBTItem(item);
+        return nbtItem.hasKey("founderMask");
+    }
+
     public static ItemStack remove(ItemStack item) {
         NBTItem nbt = new NBTItem(item);
+        if(nbt.hasKey("founderMask")) nbt.removeKey("founderMask");
         NBTCompound cosmicData = nbt.getOrCreateCompound("cosmicData");
         cosmicData.removeKey("maskType");
         item = nbt.getItem();
@@ -92,5 +103,53 @@ public class CrankedMasksAPI {
         }
 
         return item;
+    }
+
+
+    public static ItemStack buildFounderMask() {
+        ItemStack skull = SkullUtils.getSkull("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTUwMjkyNTc0NjVjNWVhYmZkM2QxOTQwOTcxZTNmZDZlNzYxZWEzYjMxNDlmNmQ5MWM4YzY3NmYwYTVmODgzIn19fQ==");
+        ItemBuilder itemBuilder = new ItemBuilder(skull).setName("&4&lFounder Mask");
+
+        itemBuilder.addLoreLine("&fThis mask holds the power of");
+        itemBuilder.addLoreLine("&fall current, unvaulted masks");
+        itemBuilder.addLoreLine("");
+        itemBuilder.addLoreLine("&dAbilities:");
+        Collection<Mask> masks = MasksRegister.getInstance().getMasks();
+        List<String> names = masks.stream().map(mask -> mask.getDisplayName().replace("§l", "")).sorted().collect(Collectors.toList());
+        for(String name : names) {
+            itemBuilder.addLoreLine("&f ● " + name + " Abilities");
+        }
+        itemBuilder.addLoreLine("");
+
+        itemBuilder
+                .addLore("&7&oAttach this mask to any helmet")
+                .addLore("&7&oto give it a visual override!")
+                .addLore("")
+                .addLore("&7To attach, place this mask on a helmet.")
+                .addLore("&7To unattach, right-click helmet while attached.");
+
+        List<String> lore = itemBuilder.getLore();
+        lore.removeIf(line -> line.contains(ChatColor.stripColor("Abilities:")));
+        itemBuilder.setLore(lore);
+        itemBuilder.colorize().build();
+
+        NBTItem wrapper = new NBTItem(skull);
+        wrapper.setString("cosmicType", "mask");
+        wrapper.setString("founderMask", "founderMask");
+        NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
+        String maskIds = masks.stream().map(Mask::getID).collect(Collectors.joining(","));
+        cosmicData.setString("maskType", maskIds);
+        return wrapper.getItem();
+    }
+
+    public static ItemStack applyFounderMask(ItemStack item) {
+        Collection<Mask> masks = MasksRegister.getInstance().getMasks();
+        item = new ItemBuilder(item).addLore("&7&lATTACHED: &4&lFounder Mask").colorize().build();
+        NBTItem wrapper = new NBTItem(item);
+        wrapper.setString("founderMask", "founderMask");
+        NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
+        String maskIds = masks.stream().map(Mask::getID).collect(Collectors.joining(","));
+        cosmicData.setString("maskType", maskIds);
+        return wrapper.getItem();
     }
 }

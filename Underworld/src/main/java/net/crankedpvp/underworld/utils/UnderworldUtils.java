@@ -30,4 +30,14 @@ public class UnderworldUtils {
 
         return nbtItem.getString(NbtTags.DATA_STRING).equals(LEVEL_SKIP_ITEM_ID);
     }
+
+    public static boolean isTreasureBag(ItemStack itemStack) {
+        if (ItemUtils.isAirOrNull(itemStack)) return false;
+
+        NBTItem nbtItem = new NBTItem(itemStack);
+
+        if (!nbtItem.hasKey(NbtTags.DATA_STRING)) return false;
+
+        return nbtItem.getString(NbtTags.DATA_STRING).equals("underworld-treasure-item");
+    }
 }

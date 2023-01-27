@@ -7,36 +7,37 @@ import org.bukkit.entity.Player;
 import java.util.Arrays;
 import java.util.List;
 
-public class ZeusMask extends Mask {
+public class ParrotMask extends Mask {
     @Override
     public String getName() {
-        return "Zeus";
+        return "Parrot";
     }
 
     @Override
     public String getDisplayName() {
-        return CC.translate("&b&lZeus Mask");
+        return CC.translate("&6&lParrot Mask");
     }
 
     @Override
     public String getTexture() {
-        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGNkOWRkZjRmYjllMjVlNjJkMmU5ODU5NWQ1MTY4ZGUyYjMzNjdiYTc4ZjM2OTdiZTFjNDc5ZjM1MTAyYWQ3NiJ9fX0=";
+        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWRmNGIzNDAxYTRkMDZhZDY2YWM4YjVjNGQxODk2MThhZTYxN2Y5YzE0MzA3MWM4YWMzOWE1NjNjZjRlNDIwOCJ9fX0=";
     }
 
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&bAbilities:",
-                "&8 ● &bImmune to Nature Warth"
+                "&6Abilities:",
+                "&f ● Permanent Speed III effect",
+                "&f ● Rocket Escape III effect"
         );
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&7&oLord Zeus, erm. Uncle, please",
-                "&7&oaccept this offering from me",
-                "&7&oand all my gratitude.");
+                "&f\"The bird who dares to fall is the",
+                "&fbird who learns to fly\"",
+                " &7- &7&oA bird");
     }
 
     @Override

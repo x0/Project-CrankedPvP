@@ -1,13 +1,34 @@
 package net.crankedpvp.staritems.staritems;
 
+import gnu.trove.impl.hash.THash;
+import net.crankedpvp.crankedutils.utils.Pair;
 import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
+import org.bukkit.Bukkit;
+import org.bukkit.Effect;
+import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.FallingBlock;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.TNTPrimed;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.metadata.FixedMetadataValue;
 
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
+import java.util.stream.Collectors;
 
-public class Nitro extends StarItem {
+public class Nitro extends StarItem implements Listener {
+
+    private List<Pair<UUID, Player>> allowedUUIDs = new ArrayList<>();
+
+    private int radiusAffected = 5;
+
+    private double chance = 0.5;
+
     @Override
     public String getName() {
         return "Nitro";
@@ -55,4 +76,42 @@ public class Nitro extends StarItem {
     public ArmorType getArmorType() {
         return ArmorType.HELMET;
     }
+
+    @Override
+    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
+        if(victim instanceof Player) {
+            if(Math.random() > this.chance) return;
+            this.procAbility(attacker, (Player) victim);
+        }
+    }
+
+    public void procAbility(Player procer, Player victim) {
+        Location playerLoc = victim.getLocation();
+        for (int i = 0; i < 7; i++) {
+            Location tntLoc = playerLoc.clone().add(Math.random() * 15 - 5, 15, Math.random() * 15 - 5);
+            TNTPrimed tnt = playerLoc.getWorld().spawn(tntLoc, TNTPrimed.class);
+            tnt.setFuseTicks(30);
+            tnt.setIsIncendiary(true);
+            tnt.getWorld().playEffect(tntLoc, Effect.STEP_SOUND, Material.TNT);
+            this.allowedUUIDs.add(new Pair<>(tnt.getUniqueId(), procer));
+        }
+    }
+
+    @EventHandler
+    public void onExplosion(EntityExplodeEvent event) {
+        if (!(event.getEntity() instanceof TNTPrimed)) return;
+        for(Pair<UUID, Player> allowedUUID : this.allowedUUIDs) {
+            if(allowedUUID.getLeft().equals(event.getEntity().getUniqueId())) {
+                event.blockList().clear();
+                for (Player player : Bukkit.getOnlinePlayers()) {
+                    if (player.getLocation().distance(event.getEntity().getLocation()) > this.radiusAffected) continue;
+                    if(player.getUniqueId().equals(allowedUUID.getRight().getUniqueId())) continue;
+                    player.damage(5);
+                }
+            }
+            this.allowedUUIDs.remove(allowedUUID);
+        }
+    }
+
+
 }

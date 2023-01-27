@@ -7,35 +7,36 @@ import org.bukkit.entity.Player;
 import java.util.Arrays;
 import java.util.List;
 
-public class DreamMask extends Mask {
+public class BandageMask extends Mask {
     @Override
     public String getName() {
-        return "Dream";
+        return "Bandage";
     }
 
     @Override
     public String getDisplayName() {
-        return CC.translate("&d&lDream Mask");
+        return CC.translate("&6&lBandage Mask");
     }
 
     @Override
     public String getTexture() {
-        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzg0ODMwNzlkNzAyOWUzNDhlMWJjMmMwN2MzMjIyODBlMTNmM2FhMjlhM2ZhZmViZDdhNGExZmJmYzMwODczMSJ9fX0=";
+        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTY0ZTRiODc0Y2RmN2IyNWFhMmIyODdlMmE3MDYzZDA4MmU2NGY5ZmYxNTEwYzEyMjY5MDUzNDhlMDA1YzNlIn19fQ==";
     }
 
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&dAbilities:",
-                "&8 ● &dImmune to (Nightmare) Headless Ability"
+                "&6Abilities:",
+                "&f ● Immune to Bleed effects."
         );
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&7The attraction of the future..",
-                "&7All men of action are dreamers.");
+                "&f\"That which does not kill us, makes us",
+                "&fstronger\"",
+                " &7- &oFriedrich Nietzsche");
     }
 
     @Override

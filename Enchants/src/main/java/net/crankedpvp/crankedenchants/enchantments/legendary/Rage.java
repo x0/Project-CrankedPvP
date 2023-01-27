@@ -57,8 +57,6 @@ public class Rage extends WeaponDamageEventEnchant  implements Reloadable {
                 .setVariable("level", level)
                 .setVariable("rageStack", rageStacksCache.getRageStack())
                 .evaluate();
-        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "nanoblackreaper")) rageDamage *= 1.075;
-        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "elementalexcalibur")) rageDamage *= 1.035;
         super.getDamageHandler().increaseDamage(rageDamage, event, this.getName());
 
         if (rageStacksCache.getRageStack() > 1) {

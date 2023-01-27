@@ -20,23 +20,24 @@ public class TinkerMask extends Mask {
 
     @Override
     public String getTexture() {
-        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmFhYjJmZDAzN2MzOTk3MTAxYmNmNWNkNDgzODQwNDk0ZmFlMjEzMmViYWY5MjM0MmQ5YmUxZTRiOGI2N2VjIn19fQ==";
+        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTdlMDJiNDI5YzhjZTRmZmZkZWQ4MTkxNjU1NGZkM2RmYmI5MmQxNTc1ZTVmMmU0MWJkNTE1M2I1OGUxOCJ9fX0=";
     }
 
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
                 "&eAbilities:",
-                "&8 ● &e1.5x EXP Multiplier"
+                "&f ● Receive up to a a 1.45x XP Multiplier."
         );
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&7&oYou can't cheat the game, you can't",
-                "&7&ocheat the grind. You get out what you",
-                "&7&oput in at the end of the day.");
+                "&f\"You can't cheat the game. You can't",
+                "&fcheat the grind. You get out what you",
+                "&fput in at the end of the day\"",
+                " &7- &7&oDaBaby");
     }
 
     @Override

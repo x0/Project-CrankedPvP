@@ -2,11 +2,14 @@ package net.crankedpvp.underworld.listeners;
 
 import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.leaderboards.LeaderboardsAPI;
+import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.config.ConfigManager;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
+import net.crankedpvp.underworld.struct.items.TreasureItemBuilder;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
 import net.crankedpvp.underworld.utils.UnderworldUtils;
@@ -15,6 +18,9 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.concurrent.ThreadLocalRandom;
 
 public class UnderworldItemListener implements Listener {
 
@@ -61,6 +67,29 @@ public class UnderworldItemListener implements Listener {
             event.getItem().setAmount(event.getItem().getAmount() - 1);
         } else {
             event.getPlayer().setItemInHand(null);
+        }
+    }
+
+    @EventHandler
+    public void onInteractWithTreasureBag(PlayerInteractEvent event) {
+        if(!UnderworldUtils.isTreasureBag(event.getItem())) return;
+        if(event.getAction() != Action.RIGHT_CLICK_BLOCK && event.getAction() != Action.RIGHT_CLICK_AIR) return;
+
+        event.setCancelled(true);
+        if (event.getItem().getAmount() > 1) {
+            event.getItem().setAmount(event.getItem().getAmount() - 1);
+        } else {
+            event.getPlayer().setItemInHand(null);
+        }
+
+        TreasureItemBuilder treasureItemBuilder = new TreasureItemBuilder(event.getItem());
+        int rewardAmount = ThreadLocalRandom.current().nextInt(1, 4);
+        event.getPlayer().sendMessage(CC.translate("&4&lUnderworld &8" + Arrow.arrow() + " &7You have opened a treasure bag of tier &c" + treasureItemBuilder.getTier() + " &7and received &f" + rewardAmount + " &7rewards"));
+        SoundUtils.playSuccessSound(event.getPlayer());
+        for(int i = 0; i < rewardAmount; i++) {
+            ItemStack randomLootItem = LootTableAPI.getRandomLootItem(treasureItemBuilder.getLootTableType());
+            if(randomLootItem == null) continue;
+            PlayerUtils.giveOrDropProtectedItem(event.getPlayer(), randomLootItem, 10);
         }
     }
 }

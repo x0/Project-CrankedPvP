@@ -3,6 +3,7 @@ package net.crankedpvp.crankedmasks.commands;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedmasks.CrankedMasks;
+import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedmasks.language.Language;
 import net.crankedpvp.crankedmasks.language.LanguageHandler;
 import net.crankedpvp.crankedmasks.struct.Mask;
@@ -44,6 +45,7 @@ public class AdminMaskCommand extends CommandBase {
         Mask mask = MasksRegister.getInstance().getMaskFromID(masks[0]);
 
         if (masks.length == 1) {
+            assert mask != null;
             player.getInventory().addItem(mask.getItem());
             return;
         }
@@ -52,10 +54,18 @@ public class AdminMaskCommand extends CommandBase {
                 .map(id -> MasksRegister.getInstance().getMaskFromID(id))
                 .distinct()
                 .collect(Collectors.toList());
+        assert mask != null;
         player.getInventory().addItem(mask.buildMultiMask(multiMasks));
 
     }
 
+    @SubCommand("founder")
+    @WrongUsage("&cUsage: /cm founder <player>")
+    @Permission("cranked.admin")
+    public void maskCommand(CommandSender sender, @Completion("#players") Player player) {
+        player.getInventory().addItem(CrankedMasksAPI.buildFounderMask());
+
+    }
 
     @SubCommand("reload")
     @WrongUsage("&cUsage: /cm reload")
