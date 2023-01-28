@@ -5,9 +5,15 @@ import com.google.common.collect.ImmutableList;
 import lombok.Getter;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.enchantments.common.*;
+import net.crankedpvp.crankedenchants.enchantments.cursed.*;
+import net.crankedpvp.crankedenchants.enchantments.heroic.DivineEnlighted;
+import net.crankedpvp.crankedenchants.enchantments.heroic.DynamicImmunity;
+import net.crankedpvp.crankedenchants.enchantments.heroic.ShadowAssassin;
+import net.crankedpvp.crankedenchants.enchantments.heroic.SpinfulTrickshot;
 import net.crankedpvp.crankedenchants.enchantments.legendary.*;
 import net.crankedpvp.crankedenchants.enchantments.mythic.*;
 import net.crankedpvp.crankedenchants.enchantments.rare.*;
+import net.crankedpvp.crankedenchants.enchantments.soul.*;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
@@ -35,38 +41,28 @@ public class EnchantRegister {
 
     public void initialize() {
         registerAll(
-                new Aquatic(), new AutoSmelt(), new BatVision(), new EnderShift(), new ExplosiveImmunity(), new FeatherWeight(), new FlameElemental(),
-                new Ghost(), new Obliterate(), new Tray(), new Zeus(), new AntiGravity(), new ArrowLifesteal(), new ArrowRain(), new Bleed(), new Blessed(),
-                new Blind(), new Cleave(), new Corruption(), new DeathCurse(), new Entangle(), new Fearless(), new Frozen(), new Haste(), new Hellforged(),
-                new Implants(), new Jump(), new Longbow(), new Plunder(), new RocketEscape(), new Speed(), new Spiked(), new Teleportation(), new Aegis(),
-                new Angelic(), new BombAura(), new CriticalShot(), new Dodge(), new DoubleStrike(), new DualWield(), new Eradicate(), new Guardians(), new HolySmite(),
-                new IceAspect(), new IceTrap(), new Metaphysical(), new ObsidianBreaker(), new ObsidianShield(), new Petrify(), new Purge(), new SoulShot(), new Tank(),
-                new Unholy(), new Valor(), new Armored(), new BloodLust(), new Crushing(), new Deathbringer(), new Detonate(), new Diminish(), new Drunk(), new Enlighted(),
-                new Execute(), new HealthBoost(), new Inquisitive(), new Insanity(), new Judgement(), new LifeEssence(), new Lifesteal(), new Platemail(), new Rage(), new Silence(),
-                new Trickshot()
-        );
-/*        registerAll(
-                new Aquatic(), new Gears(), new Glowing(), new AutoSmelt(), new EnderShift(), new CreeperArmor(), new Spirits(), new Ghost(), new FeatherWeight(),
-                new Obliterate(), new ThunderingBlow(), new Aegis(), new AntiGravity(), new Bleed(),
-                new Blessed(), new Insomnia(), new Entangle(), new Frozen(), new Haste(), new Blind(),
-                new Implants(), new Trap(), new RocketEscape(), new Cactus(), new Teleportation(), new Voodoo(), new Angelic(),
-                new Shockwave(), new Dodge(), new DoubleStrike(), new Guardians(), new Valor(), new Tank(), new ObsidianDestroyer(), new ObsidianShield(), new Metaphysical(),
-                new Armored(), new BloodLust(), new Deathbringer(), new Diminish(), new Drunk(), new Enlighted(),
-                new Execute(), new Overload(), new Inquisitive(), new Insanity(), new Lifesteal(), new Rage(), new BossSlayer(),
-                new Silence(), new Confusion(), new Springs(), new RepairGuard(), new IceAspect(), new Demonforged(), new Reforged(), new Hardened(),
-                new Wither(), new Vampire(), new Poison(), new Poisoned(), new Stormcaller(), new Solitude(), new Experience(), new Oxygenate(), new Lifebloom(),
-                new Curse(), new SkillSwipe(), new Ravenous(), new Molten(), new Berserk(), new SelfDestruct(), new Ragdoll(), new DeepWounds(), new Pummel(),
-                new Paralyze(), new Greatsword(), new DivineImmolation(), new Dominate(), new Clarity(), new Epicness(), new Decapitation(), new Telepathy(),
-                new Commander(), new Trickster(), new Tray(), new Detonate(), new Teleblock(), new Paradox(), new NaturesWrath(), new DeathGod(), new Barbarian(),
-                new Inversion(), new Devour(), new Cleave(), new SpiritLink(), new Leadership(), new Disintegrate(), new Protection(), new Blacksmith(), new EnderWalker(),
-                new Assassin(), new Destruction(), new PlagueCarrier(), new SelfDestruct(), new UndeadRuse(), new Heavy(), new ArrowDeflect(), new Block(), new SmokeBomb(),
-                new Enrage(), new AntiCactus(), new Immortal(), new AntiGank(), new Headless(), new Lucky(), new Abyss(), new AntiLife(), new Fat(), new KeyGrind(), new Judgement()
-        );
+                new Aquatic(), new ArrowDeflect(), new AutoSmelt(), new BatVision(), new EnderShift(), new ExplosiveImmunity(), new FeatherWeight(), new FlameElemental(),
+                new Ghost(), new Obliterate(), new Tray(), new Zeus(),
 
-        //register heroic enchantments
-        registerAll(new AtomicDetonate(), new GodlyOverload(), new DivineEnlighted(), new EtherealDodge(), new PlanetaryDeathbringer(), new SoulHardened(),
-                new DeepBleed(), new PolymorphicMetaphysical());*/
-        //this.register(new Platemail());
+                new AntiGravity(), new ArrowLifesteal(), new ArrowRain(), new Bleed(), new Blessed(),
+                new Blind(), new Cleave(), new Corruption(), new DeathCurse(), new DemonicAura(), new Entangle(), new Fearless(), new Frozen(), new Haste(), new Hellforged(),
+                new Implants(), new Jump(), new Longbow(), new Plunder(), new Reinforced(), new RocketEscape(), new Speed(), new Spiked(), new Teleportation(), new WildMark(),
+
+                new Aegis(), new Angelic(), new Assassin(), new Backbone(), new BombAura(), new CriticalShot(), new Dodge(), new DoubleStrike(), new DualWield(), new Eradicate(), new Guardians(), new HolySmite(),
+                new IceAspect(), new IceTrap(), new Metaphysical(), new ObsidianBreaker(), new ObsidianShield(), new Petrify(), new Purge(), new SoulShot(), new Tank(),
+                new Unholy(), new Valor(),
+
+                new Armored(), new BloodLust(), new Crushing(), new Deathbringer(), new Detonate(), new Diminish(), new Drunk(), new Enlighted(),
+                new Execute(), new HealthBoost(), new Inquisitive(), new Insanity(), new Judgement(), new LifeEssence(), new Lifesteal(), new Platemail(), new Rage(), new Silence(),
+                new Trickshot(),
+
+                new DivineImmolation(), new Immortal(), new Lockdown(), new Sabotage(), new Shock(), new SoulTrap(), new Teleblock(),
+
+                new DivineEnlighted(), new DynamicImmunity(), new ShadowAssassin(), new SpinfulTrickshot(),
+
+                new Abyss(), new Chef(), new CursedMark(), new Enforcer(), new Enrage(), new Equalizer(), new Fat(), new Halloweenify(), new Internal(), new Jewels(),
+                new Lucky(), new Mirror(), new Ricochet(), new RotAndDecay(), new Spectral() // new TreasureHunt()
+        );
     }
 
     public void registerAll(Enchantment... enchantments) {

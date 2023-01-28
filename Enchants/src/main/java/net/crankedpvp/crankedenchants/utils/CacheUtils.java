@@ -2,6 +2,7 @@ package net.crankedpvp.crankedenchants.utils;
 
 import net.crankedpvp.crankedenchants.struct.cache.SoulTrackerCache;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.*;
+import net.crankedpvp.crankedutils.utils.cache.Cache;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import org.bukkit.entity.Player;
 
@@ -9,6 +10,14 @@ public final class CacheUtils {
 
     private CacheUtils() {
 
+    }
+
+    public static SoulTrapCache getSoulTrapCache(Player player) {
+        SoulTrapCache soulTrap = (SoulTrapCache) CacheManager.getInstance().getCachedPlayer(player).getCache("soul_trap");
+
+        if (soulTrap == null) CacheManager.getInstance().getCachedPlayer(player).registerCache(new SoulTrapCache());
+
+        return (SoulTrapCache) CacheManager.getInstance().getCachedPlayer(player).getCache("soul_trap");
     }
 
     public static BleedStacksCache getBleedStackCache(Player player) {

@@ -1,0 +1,20 @@
+package net.crankedpvp.crankedenchants.enchantments.heroic;
+
+import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
+import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
+import net.crankedpvp.crankedenchants.struct.enums.GearType;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+
+public class ShadowAssassin extends WeaponDamageEventEnchant {
+
+    public ShadowAssassin() {
+        super("Shadow Assassin", EnchantTier.HEROIC, 5, GearType.SWORD, "Chance to deal a delayed hit and spin", "your opponent around. Requires", "Trickshot V enchant on item to apply.");
+    }
+
+    @Override
+    public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int enchantLevel) {
+
+    }
+}

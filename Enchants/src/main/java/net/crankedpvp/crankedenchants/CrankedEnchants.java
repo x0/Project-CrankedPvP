@@ -65,12 +65,6 @@ public class CrankedEnchants extends JavaPlugin {
         this.configManager = new ConfigManager(this);
         this.configManager.setupFiles();
 
-        this.gkitManager = new GkitManager(this);
-        this.gkitManager.initialize();
-
-        this.userManager = new UserManager(this);
-        this.userManager.loadAll();
-
         this.commandManager = new CommandManager(this);
 
         this.registerListeners();
