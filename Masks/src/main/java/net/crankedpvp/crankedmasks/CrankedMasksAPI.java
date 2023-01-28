@@ -85,7 +85,7 @@ public class CrankedMasksAPI {
     }
 
     public static boolean isFounderMask(ItemStack item) {
-        if (!isFounderMask(item)) return false;
+        if (!isMask(item)) return false;
         NBTItem nbtItem = new NBTItem(item);
         return nbtItem.hasKey("founderMask");
     }
@@ -128,9 +128,6 @@ public class CrankedMasksAPI {
                 .addLore("&7To attach, place this mask on a helmet.")
                 .addLore("&7To unattach, right-click helmet while attached.");
 
-        List<String> lore = itemBuilder.getLore();
-        lore.removeIf(line -> line.contains(ChatColor.stripColor("Abilities:")));
-        itemBuilder.setLore(lore);
         itemBuilder.colorize().build();
 
         NBTItem wrapper = new NBTItem(skull);
@@ -148,8 +145,15 @@ public class CrankedMasksAPI {
         NBTItem wrapper = new NBTItem(item);
         wrapper.setString("founderMask", "founderMask");
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
+        cosmicData.setString("maskType", "founderMask");
         String maskIds = masks.stream().map(Mask::getID).collect(Collectors.joining(","));
         cosmicData.setString("maskType", maskIds);
         return wrapper.getItem();
+    }
+
+    public static boolean hasFounderMask(ItemStack clicked) {
+        if(!ItemUtils.isHelmet(clicked)) return false;
+        NBTItem nbtItem = new NBTItem(clicked);
+        return nbtItem.hasKey("founderMask");
     }
 }

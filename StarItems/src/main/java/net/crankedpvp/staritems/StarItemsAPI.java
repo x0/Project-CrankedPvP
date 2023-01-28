@@ -39,9 +39,18 @@ public class StarItemsAPI {
         List<StarItem> starItems = new ArrayList<>();
         for(ItemStack armorContent : player.getInventory().getArmorContents()) {
             if(!itemHasStarItemEquipped(armorContent)) continue;
+            if(isFounderStar(armorContent)) {
+                return new ArrayList<>(StarItemsPlugin.getInstance().getStarItemManager().getStarItems());
+            }
             starItems.add(getEquippedStarItem(armorContent));
         }
         return starItems;
+    }
+
+    private static boolean isFounderStar(ItemStack itemStack) {
+        NBTItem nbtItem = new NBTItem(itemStack);
+        if(!nbtItem.hasNBTData()) return false;
+        return nbtItem.getString("starItem").equals("founderStar");
     }
 
     public static StarItem getEquippedStarItem(ItemStack itemStack) {
@@ -158,4 +167,6 @@ public class StarItemsAPI {
             }
         }));
     }
+
+
 }

@@ -4,9 +4,11 @@ import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.StarItemsPlugin;
 import net.crankedpvp.staritems.staritems.Chroma;
+import net.crankedpvp.staritems.staritems.FounderStar;
 import net.crankedpvp.staritems.staritems.Prisma;
 import net.crankedpvp.staritems.struct.StarItem;
 import net.crankedpvp.staritems.tasks.ChromaPacketTask;
+import net.crankedpvp.staritems.tasks.FounderStarPacketTask;
 import net.crankedpvp.staritems.tasks.PrismaPacketTask;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -34,6 +36,8 @@ public class PacketListeners implements Listener {
                     ChromaPacketTask.playersWithChromaEquipped.put(event.getPlayer(), event.getPlayer().getInventory().getHelmet());
                 } else if(starItem instanceof Prisma) {
                     PrismaPacketTask.playersWithPrismaEquipped.put(event.getPlayer(),  event.getPlayer().getInventory().getChestplate());
+                } else if(starItem instanceof FounderStar) {
+                    FounderStarPacketTask.playersWithFounderStarEquipped.put(event.getPlayer(),  event.getPlayer().getInventory().getHelmet());
                 }
             }
         }, 40L);
@@ -47,6 +51,8 @@ public class PacketListeners implements Listener {
                 ChromaPacketTask.playersWithChromaEquipped.remove(event.getPlayer());
             } else if(starItem instanceof Prisma) {
                 PrismaPacketTask.playersWithPrismaEquipped.remove(event.getPlayer());
+            } else if(starItem instanceof FounderStar) {
+                FounderStarPacketTask.playersWithFounderStarEquipped.remove(event.getPlayer());
             }
         }
     }
@@ -61,6 +67,8 @@ public class PacketListeners implements Listener {
                     ChromaPacketTask.playersWithChromaEquipped.remove(event.getPlayer());
                 } else if(starItem instanceof Prisma) {
                     PrismaPacketTask.playersWithPrismaEquipped.remove(event.getPlayer());
+                } else if(starItem instanceof FounderStar) {
+                    FounderStarPacketTask.playersWithFounderStarEquipped.put(event.getPlayer(),  event.getPlayer().getInventory().getHelmet());
                 }
             }
         }
@@ -71,6 +79,8 @@ public class PacketListeners implements Listener {
                     ChromaPacketTask.playersWithChromaEquipped.put(event.getPlayer(), event.getNewArmorPiece().clone());
                 } else if(starItem instanceof Prisma) {
                     PrismaPacketTask.playersWithPrismaEquipped.put(event.getPlayer(), event.getNewArmorPiece().clone());
+                } else if(starItem instanceof FounderStar) {
+                    FounderStarPacketTask.playersWithFounderStarEquipped.remove(event.getPlayer());
                 }
             }
         }

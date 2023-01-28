@@ -83,7 +83,7 @@ public class MaskListener implements Listener {
         Player player = ((Player) event.getWhoClicked());
 
         event.setCancelled(true);
-        boolean isFounder = CrankedMasksAPI.isFounderMask(clicked);
+        boolean isFounder = CrankedMasksAPI.hasFounderMask(clicked);
         event.setCurrentItem(CrankedMasksAPI.remove(clicked));
         if(isFounder) {
             event.setCursor(CrankedMasksAPI.buildFounderMask());
@@ -181,7 +181,7 @@ public class MaskListener implements Listener {
         event.setCursor(null);
         if(isFounder) {
             event.setCurrentItem(CrankedMasksAPI.applyFounderMask(clicked));
-        } if(masks.size() == 1) {
+        } else if(masks.size() == 1) {
             event.setCurrentItem(masks.get(0).apply(clicked));
         } else {
             event.setCurrentItem(masks.get(0).applyMulti(clicked, masks));

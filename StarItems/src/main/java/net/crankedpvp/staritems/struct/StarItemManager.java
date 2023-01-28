@@ -31,6 +31,8 @@ public class StarItemManager {
                 new Prisma()
 
         );
+
+        this.register(new FounderStar());
     }
 
     public void removeFromCacheCompletely(Player player) {
