@@ -83,7 +83,7 @@ public abstract class AdminWeapon implements Listener {
         if(this instanceof ICustomEnchantments) {
             EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
             enchantedItemBuilder.addEnchantments(((ICustomEnchantments) this).getCustomEnchantments());
-            enchantedItemBuilder.sortEnchantLore();
+            enchantedItemBuilder.sortEnchantLore().addEnchantAmountToName();
             itemStack = enchantedItemBuilder.build();
         }
         if(this instanceof ICustomItems) {

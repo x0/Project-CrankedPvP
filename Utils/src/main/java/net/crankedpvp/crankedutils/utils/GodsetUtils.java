@@ -9,7 +9,7 @@ public class GodsetUtils {
 
     public final static Map<String, List<String>> enchantments = new HashMap<>();
 
-
+/*
     static  {
 
         enchantments.put("boots", Arrays.asList(
@@ -94,6 +94,103 @@ public class GodsetUtils {
                 "divineimmolation",
                 "doublestrike",
                 "silence"
+        ));
+    }
+
+ */
+
+
+    static  {
+
+        enchantments.put("boots", Arrays.asList(
+                "abyss",
+                "armored",
+                "lifeessence",
+                "angelic",
+                "dodge",
+                "metaphysical",
+                "tank",
+                "demonicaura",
+                "fearless",
+                "reinforced"
+        ));
+
+        enchantments.put("leggings", Arrays.asList(
+                "mirror",
+                "rotanddecay",
+                "armored",
+                "deathbringer",
+                "lifeessence",
+                "dodge",
+                "englic",
+                "tank",
+                "unholy",
+                "spiked"
+        ));
+
+        enchantments.put("chestplate", Arrays.asList(
+                "fat",
+                "armored",
+                "diminish",
+                "enlighted",
+                "judgement",
+                "lifeessence",
+                "angelic",
+                "backbone",
+                "tank",
+                "reinforced"
+        ));
+
+        enchantments.put("helmet", Arrays.asList(
+                "cursedmark",
+                "lucky",
+                "armored",
+                "drunk",
+                "enlighted",
+                "healthboost",
+                "lifeessence",
+                "angelic",
+                "dodge",
+                "tank"
+        ));
+
+        enchantments.put("sword", Arrays.asList(
+                "rage",
+                "crushing",
+                "divineimmolation",
+                "lifesteal",
+                "silence",
+                "eradicate",
+                "petrify",
+                "purge",
+                "deathcurse",
+                "iceaspect"
+        ));
+
+        enchantments.put("axe", Arrays.asList(
+                "enforcer",
+                "enrage",
+                "dualwield",
+                "assassin",
+                "rage",
+                "insanity",
+                "execute",
+                "crushing",
+                "eradicate",
+                "petrify"
+        ));
+
+        enchantments.put("hoe", Arrays.asList(
+                "enforcer",
+                "divineimmolation",
+                "rage",
+                "execute",
+                "crushing",
+                "silence",
+                "assassin",
+                "dualwield",
+                "doublestrike",
+                "cleave"
         ));
     }
 }

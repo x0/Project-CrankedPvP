@@ -47,7 +47,7 @@ public class HoodOfDarkSouls extends AdminArmor implements CustomEnchantments, V
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            //put(enchantRegister.getEnchantmentFromID("divineenlighted"), 3);
+            put(enchantRegister.getEnchantmentFromID("spectral"), 7);
         }};
     }
 

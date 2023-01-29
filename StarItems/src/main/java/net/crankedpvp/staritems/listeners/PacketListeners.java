@@ -68,8 +68,9 @@ public class PacketListeners implements Listener {
                 } else if(starItem instanceof Prisma) {
                     PrismaPacketTask.playersWithPrismaEquipped.remove(event.getPlayer());
                 } else if(starItem instanceof FounderStar) {
-                    FounderStarPacketTask.playersWithFounderStarEquipped.put(event.getPlayer(),  event.getPlayer().getInventory().getHelmet());
+                    FounderStarPacketTask.playersWithFounderStarEquipped.remove(event.getPlayer());
                 }
+
             }
         }
         if (event.getNewArmorPiece() != null && event.getNewArmorPiece().getType() != Material.AIR) {
@@ -80,7 +81,7 @@ public class PacketListeners implements Listener {
                 } else if(starItem instanceof Prisma) {
                     PrismaPacketTask.playersWithPrismaEquipped.put(event.getPlayer(), event.getNewArmorPiece().clone());
                 } else if(starItem instanceof FounderStar) {
-                    FounderStarPacketTask.playersWithFounderStarEquipped.remove(event.getPlayer());
+                    FounderStarPacketTask.playersWithFounderStarEquipped.put(event.getPlayer(),  event.getNewArmorPiece().clone());
                 }
             }
         }
