@@ -53,9 +53,9 @@ public class FounderStarPacketTask extends BukkitRunnable {
             }
 
             playPacket(player);
-            index++;
-            if(index >= materials.size()) index = 0;
         }
+        index++;
+        if(index >= materials.size()) index = 0;
     }
 
 

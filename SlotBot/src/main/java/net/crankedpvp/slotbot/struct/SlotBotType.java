@@ -39,12 +39,12 @@ public enum SlotBotType {
     }
 
     public ItemStack build(int amount) {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.PAPER, this.fancyName + " &f&lBot &c&lTicket",
-                "&7Right-Click the Slot Bot located",
-                "&7at &f/spawn &7or use &f/bot &7to",
+        ItemBuilder itemBuilder = new ItemBuilder(Material.DOUBLE_PLANT, this.fancyName + " &e&lRoll &6&lTicket",
+                "&7Right-Click the Slot Roller located",
+                "&7at &f/spawn &7or use &f/roll &7to",
                 "&7open the slot bot machinery.",
                 "",
-                "&7Left-Click to insert a slot bot",
+                "&7Left-Click to insert a roll",
                 "&7ticket into the machine");
         itemBuilder.addLore(this.additionalLore);
         ItemStack itemStack = itemBuilder.colorize().build();

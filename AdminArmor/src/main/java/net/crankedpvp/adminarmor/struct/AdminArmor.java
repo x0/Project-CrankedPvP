@@ -52,7 +52,7 @@ public abstract class AdminArmor implements Listener {
         CustomEnchantments customEnchantments = (CustomEnchantments)this;
         EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
         enchantedItemBuilder.addEnchantments(((CustomEnchantments) this).getCustomEnchantments());
-        enchantedItemBuilder.sortEnchantLore();
+        enchantedItemBuilder.sortEnchantLore().addEnchantAmountToName();
 
         if(customEnchantments.getArmorOrbLevel() > 9) {
             enchantedItemBuilder.setSlots(customEnchantments.getArmorOrbLevel());

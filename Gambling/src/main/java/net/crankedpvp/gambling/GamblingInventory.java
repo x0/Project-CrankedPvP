@@ -26,12 +26,12 @@ public class GamblingInventory {
         this.gamblingInventory.setDefaultClickAction(event -> event.setCancelled(true));
         ItemBuilder crashBuilder = new ItemBuilder(Material.NETHER_STAR, "&c&lCrash",
                 "&7Click to enter the crash menu");
-        ItemBuilder bombsBuilder = new ItemBuilder(Material.TNT, "&4&lBombs",
-                "&7Click to enter the bombs menu");
+        //ItemBuilder bombsBuilder = new ItemBuilder(Material.TNT, "&4&lBombs",
+                //"&7Click to enter the bombs menu");
         ItemBuilder minesBuilder = new ItemBuilder(Material.STONE_PLATE, "&e&lMines",
                 "&7Click to enter the mines menu");
-        ItemBuilder towerBuilder = new ItemBuilder(Material.ARMOR_STAND, "&d&lTowers",
-                "&7Click to enter the towers menu");
+        //ItemBuilder towerBuilder = new ItemBuilder(Material.ARMOR_STAND, "&d&lTowers",
+               // "&7Click to enter the towers menu");
         //ItemBuilder rouletteBuilder = new ItemBuilder(Material.STONE_BUTTON, "&a&lRoulette",
                 //"&7Click to enter the roulette menu");
 
@@ -44,19 +44,23 @@ public class GamblingInventory {
             CrashInventory crashInventory = new CrashInventory(player);
             crashInventory.getUI().open(player);
         }));
+        /*
         this.gamblingInventory.addItem(new GuiItem(bombsBuilder.colorize().build(), event -> {
             BombsInformationInventory bombsInformationInventory = new BombsInformationInventory(player);
             bombsInformationInventory.getUI().open(player);
         }));
+
+         */
         this.gamblingInventory.addItem(new GuiItem(minesBuilder.colorize().build(), event -> {
             MinesInformationInventory minesInformationInventory = new MinesInformationInventory(player);
             minesInformationInventory.getUI().open(player);
         }));
+        /*
         this.gamblingInventory.addItem(new GuiItem(towerBuilder.colorize().build(), event -> {
             TowerInformationInventory towerInformationInventory = new TowerInformationInventory(player);
             towerInformationInventory.getUI().open(player);
         }));
-        /*
+
         this.gamblingInventory.addItem(new GuiItem(rouletteBuilder.colorize().build(), event -> {
             RouletteInformationInventory rouletteInformationInventory = new RouletteInformationInventory(player);
             rouletteInformationInventory.getUI().open(player);

@@ -47,7 +47,7 @@ public class DevilsHeart extends AdminArmor implements CustomEnchantments, Vanil
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            //put(enchantRegister.getEnchantmentFromID("divineenlighted"), 3);
+            put(enchantRegister.getEnchantmentFromID("mirror"), 5);
         }};
     }
 
