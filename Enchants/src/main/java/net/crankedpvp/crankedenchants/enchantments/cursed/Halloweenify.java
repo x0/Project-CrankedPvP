@@ -9,6 +9,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 public class Halloweenify extends WeaponDamageEventEnchant implements Reloadable {
+
     public Halloweenify() {
         super("Halloweenify", EnchantTier.CURSED, 5, GearType.SWORD, "A chance to equip your opponent", "with a pumpkin, causing them to", "take much more damage.");
     }
