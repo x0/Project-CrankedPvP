@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedenchants.struct.cache;
+package net.crankedpvp.crankedenchants.struct.cache.cooldowns;
 
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedutils.utils.cache.cooldown.CurrentCooldown;

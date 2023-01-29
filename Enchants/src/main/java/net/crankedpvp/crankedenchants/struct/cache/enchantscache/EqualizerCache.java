@@ -7,16 +7,16 @@ import org.bukkit.entity.Player;
 import java.util.HashSet;
 import java.util.Set;
 
-public class AntiGankCache extends Cache {
+public class EqualizerCache extends Cache {
 
     @Getter
     private long lastHitTime;
     private final Set<Player> playerHits;
 
-    public AntiGankCache() {
-        super("anti_gank");
+    public EqualizerCache() {
+        super("equalizer");
         this.updateHitTime();
-        playerHits = new HashSet<>();
+        this.playerHits = new HashSet<>();
     }
 
     public void updateHitTime() {

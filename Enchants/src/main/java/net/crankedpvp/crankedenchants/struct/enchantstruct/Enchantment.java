@@ -1,6 +1,6 @@
 package net.crankedpvp.crankedenchants.struct.enchantstruct;
 
-import net.crankedpvp.crankedenchants.struct.cache.EnchantCooldownCache;
+import net.crankedpvp.crankedenchants.struct.cache.cooldowns.EnchantCooldownCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.HeroicEnchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;

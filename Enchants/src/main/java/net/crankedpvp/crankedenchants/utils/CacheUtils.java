@@ -2,7 +2,6 @@ package net.crankedpvp.crankedenchants.utils;
 
 import net.crankedpvp.crankedenchants.struct.cache.SoulTrackerCache;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.*;
-import net.crankedpvp.crankedutils.utils.cache.Cache;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import org.bukkit.entity.Player;
 
@@ -92,12 +91,12 @@ public final class CacheUtils {
         return (DivineCache) CacheManager.getInstance().getCachedPlayer(player).getCache("divine_proc_time");
     }
 
-    public static AntiGankCache getAntiGankCache(Player player) {
-        AntiGankCache antiGankCache = (AntiGankCache) CacheManager.getInstance().getCachedPlayer(player).getCache("anti_gank");
+    public static EqualizerCache getEqualizerCache(Player player) {
+        EqualizerCache equalizerCache = (EqualizerCache) CacheManager.getInstance().getCachedPlayer(player).getCache("equalizer");
 
-        if (antiGankCache == null) CacheManager.getInstance().getCachedPlayer(player).registerCache(new AntiGankCache());
+        if (equalizerCache == null) CacheManager.getInstance().getCachedPlayer(player).registerCache(new EqualizerCache());
 
-        return (AntiGankCache) CacheManager.getInstance().getCachedPlayer(player).getCache("anti_gank");
+        return (EqualizerCache) CacheManager.getInstance().getCachedPlayer(player).getCache("equalizer");
     }
 
     public static AegisCache getAegisCache(Player player) {
