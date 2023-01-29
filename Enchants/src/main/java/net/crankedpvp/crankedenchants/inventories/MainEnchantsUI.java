@@ -10,6 +10,7 @@ import org.bukkit.inventory.ItemStack;
 @Getter
 public class MainEnchantsUI {
     private PaginatedGui enchantsGUI;
+
     public MainEnchantsUI() {
         this.enchantsGUI = new PaginatedGui(1, 9, "Cranked Enchants");
         this.enchantsGUI.setDefaultClickAction(event -> event.setCancelled(true));

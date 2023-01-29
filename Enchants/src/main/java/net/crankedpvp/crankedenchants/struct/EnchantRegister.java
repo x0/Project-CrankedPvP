@@ -19,6 +19,7 @@ import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.event.HandlerList;
 
 import java.util.*;
@@ -127,6 +128,11 @@ public class EnchantRegister {
         return getEnchantments().stream().filter(customEnchantment -> (customEnchantment.getType() == type)).collect(Collectors.toList());
     }
 
+    public Collection<Enchantment> getEnchantments(Material material) {
+        Validate.notNull(material);
+        return getEnchantments().stream().filter(customEnchantment -> (customEnchantment.getType().contains(material))).collect(Collectors.toList());
+    }
+
     public Collection<Enchantment> getOrderedEnchantments(GearType type) {
         Validate.notNull(type);
         return getEnchantments().stream().filter(customEnchantment -> (customEnchantment.getType() == type)).sorted(Comparator.comparing(Enchantment::getTier)).collect(Collectors.toList());
@@ -135,6 +141,11 @@ public class EnchantRegister {
     public List<Enchantment> getOrderedEnchantments(EnchantTier tier) {
         Validate.notNull(tier);
         return getEnchantments().stream().filter(customEnchantment -> (customEnchantment.getTier() == tier)).sorted(Comparator.comparing(Enchantment::getID)).collect(Collectors.toList());
+    }
+
+    public List<Enchantment> getOrderedEnchantments(Material material) {
+        Validate.notNull(material);
+        return getEnchantments().stream().filter(customEnchantment -> (customEnchantment.getType().contains(material))).sorted(Comparator.comparing(Enchantment::getID)).collect(Collectors.toList());
     }
 
     public Collection<Enchantment> getEnchantments() {

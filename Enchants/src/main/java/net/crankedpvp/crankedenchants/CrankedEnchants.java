@@ -85,7 +85,6 @@ public class CrankedEnchants extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        this.userManager.saveAll();
         instance = null;
     }
 
