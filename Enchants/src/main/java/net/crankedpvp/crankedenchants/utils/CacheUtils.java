@@ -11,6 +11,30 @@ public final class CacheUtils {
 
     }
 
+    public static boolean hasRotAndDecayCache(Player player) {
+        return CacheManager.getInstance().getCachedPlayer(player).getCache("rot_and_decay") != null;
+    }
+
+    public static void removeRotAndDecayCache(Player player) {
+        CacheManager.getInstance().getCachedPlayer(player).removeCache("rot_and_decay");
+    }
+
+    public static RotAndDecayCache getRotAndDecayCache(Player player) {
+        RotAndDecayCache cache = (RotAndDecayCache) CacheManager.getInstance().getCachedPlayer(player).getCache("rot_and_decay");
+
+        if (cache == null) CacheManager.getInstance().getCachedPlayer(player).registerCache(new RotAndDecayCache());
+
+        return (RotAndDecayCache) CacheManager.getInstance().getCachedPlayer(player).getCache("rot_and_decay");
+    }
+
+    public static SpectralCache getSpectralCache(Player player) {
+        SpectralCache cache = (SpectralCache) CacheManager.getInstance().getCachedPlayer(player).getCache("spectral");
+
+        if (cache == null) CacheManager.getInstance().getCachedPlayer(player).registerCache(new SpectralCache());
+
+        return (SpectralCache) CacheManager.getInstance().getCachedPlayer(player).getCache("spectral");
+    }
+
     public static CursedMarkCache getCursedMarkCache(Player player) {
         CursedMarkCache cache = (CursedMarkCache) CacheManager.getInstance().getCachedPlayer(player).getCache("cursed_mark");
 
