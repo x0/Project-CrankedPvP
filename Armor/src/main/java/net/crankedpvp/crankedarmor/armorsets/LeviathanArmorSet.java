@@ -4,7 +4,7 @@ import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Axe;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
-import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Color;

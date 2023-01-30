@@ -1,14 +1,20 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
+import net.crankedpvp.crankedarmor.cooldown.PiratePhoenixCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
-import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedarmor.tasks.PirateFireEffectTask;
+import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
+import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Color;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -22,6 +28,7 @@ public class PirateArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
     @ConfigValue
     private final double damagePercentIncreaseToPlayers = 20;
+
 
     @Override
     public String getName() {
@@ -84,9 +91,31 @@ public class PirateArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     }
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
-        if (attacker instanceof Player) {
-            //super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "LeviathanSet");
+        if (attacked.getHealth() - event.getFinalDamage() <= 0) {
+            if (CooldownUtils.isCooldownActive(attacked, "piratePhoenix")) {
+                attacked.sendMessage(CC.translate("&c&l* PIRATE PHOENIX ON COOLDOWN &7[" + CooldownUtils.getFormattedCooldown(attacked, "piratePhoenix") + "&7] &c&l*"));
+                return;
+            }
+            CooldownUtils.registerCooldown(attacked, new PiratePhoenixCooldown("piratePhoenix", 600));
+            attacked.setHealth(attacked.getMaxHealth());
+            attacked.playSound(attacked.getLocation(), Sound.ENDERDRAGON_GROWL, 2, 2);
+            attacked.sendMessage("");
+            attacked.sendMessage(CC.translate("&c&l* PIRATE PHOENIX &7[10m Cooldown] &c&l*"));
+            attacked.sendMessage(CC.translate("&7(( You have healed back to full health! ))"));
+            attacked.sendMessage("");
+            for (Player other : PVPUtils.getNearbyEnemyPlayersExceptPlayer(attacked, 8)) {
+                other.sendMessage(CC.translate("&c&l* PIRATE PHOENIX &7[" + attacked.getName() + "&7] &c&l*"));
+            }
         }
+
+    }
+
+    public void onEquip(Player player) {
+        PirateFireEffectTask.firePlayers.add(player.getUniqueId());
+    }
+
+    public void onUnequip(Player player) {
+        PirateFireEffectTask.firePlayers.remove(player.getUniqueId());
     }
 
     @Override
