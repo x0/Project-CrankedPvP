@@ -17,29 +17,29 @@ public class Drunk extends ArmorEquipEventEnchant {
 
     @Override
     public void runArmorEquipEvent(Player player, int level) {
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.INCREASE_DAMAGE, Math.min(level, 3), "DrunkStrength");
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW, Math.min(level, 3), "DrunkSlow");
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW_DIGGING, Math.min(level, 3), "DrunkSlowDigging");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.INCREASE_DAMAGE, level, "DrunkStrength");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW, level, "DrunkSlow");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW_DIGGING, level, "DrunkSlowDigging");
 
 
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Strength")
-                        .replace("{effect-level}", RomanNumeral.convertToRoman(Math.min(level, 3)))
+                        .replace("{effect-level}", RomanNumeral.convertToRoman(level))
                         .replace("{enchant}", this.getName())
                         .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
         );
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Slowness")
-                        .replace("{effect-level}", RomanNumeral.convertToRoman(Math.min(level, 3)))
+                        .replace("{effect-level}", RomanNumeral.convertToRoman(level))
                         .replace("{enchant}", this.getName())
                         .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
         );
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Mining Fatigue")
-                        .replace("{effect-level}", RomanNumeral.convertToRoman(3))
+                        .replace("{effect-level}", RomanNumeral.convertToRoman(level))
                         .replace("{enchant}", this.getName())
                         .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
         );

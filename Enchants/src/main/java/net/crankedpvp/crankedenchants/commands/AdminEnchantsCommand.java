@@ -2,8 +2,6 @@ package net.crankedpvp.crankedenchants.commands;
 
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
-import net.crankedpvp.crankedenchants.gkits.Gkit;
-import net.crankedpvp.crankedenchants.gkits.GkitManager;
 import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.language.LanguageHandler;
 import net.crankedpvp.crankedenchants.struct.cache.SoulTrackerCache;
@@ -28,7 +26,6 @@ import xyz.xenondevs.particle.data.texture.BlockTexture;
 @Command("ne")
 public class AdminEnchantsCommand extends CommandBase {
 
-    private final GkitManager gkitManager;
     private final ConfigManager configManager;
     private final EnchantConfigManager enchantConfigManager;
     private final LanguageHandler languageHandler;
@@ -37,7 +34,6 @@ public class AdminEnchantsCommand extends CommandBase {
         this.enchantConfigManager = plugin.getEnchantConfigManager();
         this.languageHandler = plugin.getLanguageHandler();
         this.configManager = plugin.getConfigManager();
-        this.gkitManager = plugin.getGkitManager();
     }
 
     @Default
@@ -390,24 +386,6 @@ public class AdminEnchantsCommand extends CommandBase {
         sender.updateInventory();
     }
 
-    @SubCommand("gkit")
-    @WrongUsage("&cUsage: /ne gkit <gkit> [player]")
-    @Permission("cranked.admin")
-    public void gkitCommand(CommandSender sender, @Completion("#gkits") Gkit gkit, @Optional Player player) {
-        if (gkit == null) {
-            return;
-        }
-
-        if (player != null) {
-            gkit.supplyKit(player);
-            return;
-        }
-
-        if (sender instanceof Player) {
-            gkit.supplyKit(((Player) sender));
-        }
-    }
-
     @SubCommand("reload")
     @Permission("cranked.admin")
     public void reloadCommand(Player sender) {
@@ -417,7 +395,6 @@ public class AdminEnchantsCommand extends CommandBase {
         this.configManager.reloadFiles();
         this.languageHandler.load();
         this.enchantConfigManager.reloadFiles();
-        this.gkitManager.reloadGkits();
 
         long diff = System.currentTimeMillis() - then;
         Language.ADMIN_RELOADED.send(sender, str -> str.replace("%took%", String.valueOf(diff)));

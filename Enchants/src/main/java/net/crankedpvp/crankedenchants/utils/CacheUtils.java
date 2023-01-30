@@ -11,6 +11,14 @@ public final class CacheUtils {
 
     }
 
+    public static CursedMarkCache getCursedMarkCache(Player player) {
+        CursedMarkCache cache = (CursedMarkCache) CacheManager.getInstance().getCachedPlayer(player).getCache("cursed_mark");
+
+        if (cache == null) CacheManager.getInstance().getCachedPlayer(player).registerCache(new CursedMarkCache());
+
+        return (CursedMarkCache) CacheManager.getInstance().getCachedPlayer(player).getCache("cursed_mark");
+    }
+
     public static SoulTrapCache getSoulTrapCache(Player player) {
         SoulTrapCache soulTrap = (SoulTrapCache) CacheManager.getInstance().getCachedPlayer(player).getCache("soul_trap");
 

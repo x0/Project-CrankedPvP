@@ -1,14 +1,9 @@
 package net.crankedpvp.crankedenchants;
 
-import com.google.gson.FieldNamingPolicy;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
+import lombok.Getter;
+import me.mattstudios.mf.base.CommandManager;
+import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedenchants.commands.*;
-import net.crankedpvp.crankedenchants.gkits.Gkit;
-import net.crankedpvp.crankedenchants.gkits.GkitManager;
-import net.crankedpvp.crankedenchants.gkits.users.User;
-import net.crankedpvp.crankedenchants.gkits.users.UserAdapter;
-import net.crankedpvp.crankedenchants.gkits.users.UserManager;
 import net.crankedpvp.crankedenchants.language.LanguageHandler;
 import net.crankedpvp.crankedenchants.listeners.*;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
@@ -19,9 +14,6 @@ import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.items.OrbBuilder;
 import net.crankedpvp.crankedenchants.struct.souls.SoulManager;
 import net.crankedpvp.crankedenchants.tasks.SoulDrainTask;
-import lombok.Getter;
-import me.mattstudios.mf.base.CommandManager;
-import me.mattstudios.mf.base.components.TypeResult;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -40,15 +32,6 @@ public class CrankedEnchants extends JavaPlugin {
     private SoulManager soulManager;
     private LanguageHandler languageHandler;
     private ConfigManager configManager;
-    private GkitManager gkitManager;
-    private UserManager userManager;
-    private final Gson gson = new GsonBuilder()
-            .setPrettyPrinting()
-            .serializeNulls()
-            .registerTypeAdapter(User.class, new UserAdapter())
-            .excludeFieldsWithoutExposeAnnotation()
-            .setFieldNamingPolicy(FieldNamingPolicy.IDENTITY)
-            .create();
 
     @Override
     public void onEnable() {
@@ -103,17 +86,10 @@ public class CrankedEnchants extends JavaPlugin {
             OrbBuilder.OrbType orbType = OrbBuilder.OrbType.valueOf(String.valueOf(argument).toUpperCase());
             return new TypeResult(orbType, argument);
         });
-
-        this.commandManager.getParameterHandler().register(Gkit.class, argument -> {
-            Gkit gkit = this.gkitManager.getGkitFromID(String.valueOf(argument).toLowerCase(Locale.ROOT));
-            return new TypeResult(gkit, argument);
-        });
     }
 
     private void registerCommandCompletion() {
         this.commandManager.getCompletionHandler().register("#enchants", input -> this.enchantRegister.getEnchantments().stream().map(Enchantment::getID).collect(Collectors.toList()));
-
-        this.commandManager.getCompletionHandler().register("#gkits", input -> this.gkitManager.getGkits().stream().map(Gkit::getID).collect(Collectors.toList()));
     }
 
     private void registerListeners() {
@@ -124,6 +100,5 @@ public class CrankedEnchants extends JavaPlugin {
         pm.registerEvents(new SoulListener(this), this);
         pm.registerEvents(new ArmorSwapListener(this), this);
         pm.registerEvents(new TinkererListeners(), this);
-        pm.registerEvents(new GkitGemApplyListener(this), this);
     }
 }

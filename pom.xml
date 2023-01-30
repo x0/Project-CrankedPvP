@@ -71,6 +71,7 @@
         <module>Arcade</module>
         <module>AsyncHitDetection</module>
         <module>RPS</module>
+        <module>CustomBlocks</module>
     </modules>
 
     <properties>
@@ -309,6 +310,11 @@
             </dependency>
             <dependency>
                 <artifactId>LootTable</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
+                <artifactId>SlotBot</artifactId>
                 <groupId>net.crankedpvp</groupId>
                 <version>1.0</version>
             </dependency>
