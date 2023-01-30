@@ -111,7 +111,7 @@ public class KothArmorSet extends ArmorSet implements Heroic, Weapon, Sword, Axe
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&6&lEffects:"));
+        lore.add(CC.translate("&f&lEffects:"));
         lore.add(CC.translate("&f • Deal 15% more damage to players."));
         lore.add(CC.translate("&f • Deal 20% more damage to mobs."));
         return lore;
