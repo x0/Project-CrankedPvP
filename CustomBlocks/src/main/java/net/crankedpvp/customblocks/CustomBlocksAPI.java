@@ -9,6 +9,8 @@ import net.crankedpvp.customblocks.struct.CustomBlockType;
 import net.crankedpvp.customblocks.utils.ChunkUtil;
 import net.crankedpvp.crankedutils.utils.LocationUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
+import net.crankedpvp.storageutils.utils.LocationDeserializer;
+import net.crankedpvp.storageutils.utils.LocationSerializer;
 import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
 
@@ -48,12 +50,12 @@ public class CustomBlocksAPI {
     }
 
     public static boolean isCustomBlock(Location location) {
-        return customBlockManager.containsKey(LocationUtils.getStringFromLocation(location));
+        return customBlockManager.containsKey(LocationSerializer.serialize(location));
     }
 
     public static boolean chunkContainsCustomBlock(Location location, CustomBlockType type) {
         for (String key : customBlockManager.getCacheKeys()) {
-            Location loc = LocationUtils.getLocationFromString(key, false);
+            Location loc = LocationDeserializer.deserialize(key);
             CustomBlock data = customBlockManager.getCustomBlockData(loc);
             if (ChunkUtil.isLocationAInSameChunkAsLocationB(loc, location) && type == data.getType()) {
                 return true;

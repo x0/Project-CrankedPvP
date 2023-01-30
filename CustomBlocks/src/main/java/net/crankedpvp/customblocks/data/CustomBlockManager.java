@@ -3,6 +3,8 @@ package net.crankedpvp.customblocks.data;
 import net.crankedpvp.customblocks.CustomBlocks;
 import net.crankedpvp.customblocks.struct.CustomBlock;
 import net.crankedpvp.crankedutils.utils.LocationUtils;
+import net.crankedpvp.storageutils.utils.LocationDeserializer;
+import net.crankedpvp.storageutils.utils.LocationSerializer;
 import net.crankedpvp.storageutils.utils.SaveLoadManager;
 import org.bukkit.Location;
 
@@ -14,7 +16,7 @@ public class CustomBlockManager extends SaveLoadManager<CustomBlock> {
     }
 
     public CustomBlock getCustomBlockData(Location location) {
-        return getFromCache(LocationUtils.getStringFromLocation(location));
+        return getFromCache(LocationSerializer.serialize(location));
     }
 
 }

@@ -27,15 +27,13 @@ public class AutoGrinderGui {
     private static final ItemStack RARE_KEY_ITEM = CrateKeyItem.getItem(CrateKeyType.RARE_KEY);
     private static final ItemStack LEGENDARY_KEY_ITEM = CrateKeyItem.getItem(CrateKeyType.LEGENDARY_KEY);
 
-    private static final EnumMap<CrateKeyType, ItemStack> crateKeyTypeItemStackEnumMap = new EnumMap<CrateKeyType, ItemStack>(CrateKeyType.class) {
-        {
-            crateKeyTypeItemStackEnumMap.put(CrateKeyType.COMMON_KEY, COMMON_KEY_ITEM);
-            crateKeyTypeItemStackEnumMap.put(CrateKeyType.RARE_KEY, RARE_KEY_ITEM);
-            crateKeyTypeItemStackEnumMap.put(CrateKeyType.LEGENDARY_KEY, LEGENDARY_KEY_ITEM);
-        }
-    };
+    private static final EnumMap<CrateKeyType, ItemStack> crateKeyTypeItemStackEnumMap = new EnumMap<CrateKeyType, ItemStack>(CrateKeyType.class);
+
 
     public AutoGrinderGui(Player player, AutoGrinder autoGrinder) {
+        crateKeyTypeItemStackEnumMap.put(CrateKeyType.COMMON_KEY, COMMON_KEY_ITEM);
+        crateKeyTypeItemStackEnumMap.put(CrateKeyType.RARE_KEY, RARE_KEY_ITEM);
+        crateKeyTypeItemStackEnumMap.put(CrateKeyType.LEGENDARY_KEY, LEGENDARY_KEY_ITEM);
         this.gui = new PaginatedGui(3, 27, "Auto Mob Grinder Menu");
         this.gui.setItem(1, 2, getKeyClaimItem(autoGrinder, CrateKeyType.COMMON_KEY));
         this.gui.setItem(2, 2, getKeyClaimItem(autoGrinder, CrateKeyType.RARE_KEY));
@@ -60,7 +58,7 @@ public class AutoGrinderGui {
                 autoGrinder.removeKey(type);
                 PlayerUtils.giveOrDropProtectedItem((Player) event.getWhoClicked(), CrateKeyItem.getItem(type), 60);
             }
-            this.gui.updateItem(2, 2, getKeyClaimItem(autoGrinder, type));
+            this.gui.updateItem(event.getSlot(), getKeyClaimItem(autoGrinder, type));
         });
     }
 
