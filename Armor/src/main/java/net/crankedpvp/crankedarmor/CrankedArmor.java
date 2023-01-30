@@ -11,6 +11,8 @@ import net.crankedpvp.crankedarmor.listeners.*;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedarmor.struct.config.ArmorConfigManager;
+import net.crankedpvp.crankedarmor.tasks.PirateFireEffectTask;
+import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
@@ -26,6 +28,7 @@ public class CrankedArmor extends JavaPlugin {
     private ArmorSetRegister armorSetRegister;
     private LanguageHandler languageHandler;
     private ArmorConfigManager armorConfigManager;
+    private PirateFireEffectTask pirateFireEffectTask;
 
     @Override
     public void onEnable() {
@@ -44,6 +47,8 @@ public class CrankedArmor extends JavaPlugin {
         this.commandManager.register(new AdminArmorSetCommand(this));
         this.commandManager.register(new DebugArmorSetCommand());
         this.commandManager.register(new HeroicArmorSetCommand(this));
+        this.pirateFireEffectTask = new PirateFireEffectTask();
+        this.registerTasks();
         this.registerListeners();
     }
 
@@ -60,6 +65,10 @@ public class CrankedArmor extends JavaPlugin {
         this.getServer().getPluginManager().registerEvents(new HeroicWeaponDamageListener(), this);
         this.getServer().getPluginManager().registerEvents(new AntiHarvesterListener(), this);
 
+    }
+
+    public void registerTasks() {
+        Bukkit.getScheduler().scheduleSyncRepeatingTask(this, pirateFireEffectTask, 20L, 40L);
     }
 
 

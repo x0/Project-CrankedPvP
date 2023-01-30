@@ -26,14 +26,14 @@ public class CustomBlockCommand extends CommandBase {
     }
 
     @SubCommand("give")
-    @Permission("astro.admin")
+    @Permission("cranked.admin")
     public void onGive(Player player, String type, Integer level) {
         player.getInventory().addItem(CustomBlockType.valueOf(type).build(level));
         player.sendMessage(CC.Green + "Received Custom Block!");
     }
 
     @SubCommand("reload")
-    @Permission("astro.admin")
+    @Permission("cranked.admin")
     public void onReload(Player player) {
         CustomBlocks.getInstance().getConfigManager().reloadFiles();
         player.sendMessage(CC.Green + "Reloaded Custom Blocks");

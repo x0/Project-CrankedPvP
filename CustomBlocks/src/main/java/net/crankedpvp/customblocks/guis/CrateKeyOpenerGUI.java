@@ -5,6 +5,9 @@ import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
 
+import net.crankedpvp.crankedcore.utils.ExpBottleAPI;
+import net.crankedpvp.crankedcore.utils.MoneyNotesAPI;
+import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
 import net.crankedpvp.customblocks.struct.CustomBlock;
 import net.crankedpvp.customblocks.utils.ChunkUtil;
 import net.crankedpvp.customblocks.utils.CrateKeyAPI;
@@ -13,6 +16,9 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.cratekeys.enums.CrateKeyType;
+import net.crankedpvp.lootfilter.LootFilterAPI;
+import net.crankedpvp.loottable.LootTableAPI;
+import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -83,15 +89,15 @@ public class CrateKeyOpenerGUI {
                                 chest = (Chest) newNearbyChest.getBlock().getState();
                             }
                         }
-                        ItemStack itemStack = LootTableAPI.getRandomLootItem(net.crankedpvp.loottable.struct.LootTable.valueOf(type.name()));
-                        if (!LootFilterAPI.isFiltered(player, LootTable.valueOf(type.name()), itemStack)) {
-                            if (ArkhamMoneyNotesAPI.isMoneyNote(itemStack)) {
-                                double moneyNoteVal = ArkhamMoneyNotesAPI.getMoneyNoteVal(itemStack);
+                        ItemStack itemStack = LootTableAPI.getRandomLootItem(LootTableType.valueOf(type.name()));
+                        if (!LootFilterAPI.isFiltered(player, LootTableType.valueOf(type.name()), itemStack)) {
+                            if (MoneyNotesAPI.isMoneyNote(itemStack)) {
+                                double moneyNoteVal = MoneyNotesAPI.getMoneyAmount(itemStack);
                                 EconomyUtils.depositBalance(player, moneyNoteVal);
                                 player.playSound(player.getLocation(), Sound.ORB_PICKUP, 1.0f, 1.0f);
                                 player.sendMessage(ChatColor.GREEN.toString() + ChatColor.BOLD.toString() + "+ $" + moneyNoteVal);
-                            } else if (ExpBottles.isXpBottle(itemStack)) {
-                                int xpValue = ExpBottles.getXpAmount(itemStack);
+                            } else if (ExpBottleAPI.isXpBottle(itemStack)) {
+                                int xpValue = ExpBottleAPI.getXpAmount(itemStack);
                                 int exp = (player.getTotalExperience() + xpValue);
                                 player.setTotalExperience(0);
                                 player.setExp(0);
@@ -116,7 +122,7 @@ public class CrateKeyOpenerGUI {
             //remove slots from player inv
             Inventory inventory = player.getInventory();
             for (ItemStack itemStack : inventory) {
-                if (AstroCrateKeysAPI.isCrateKey(itemStack)) {
+                if (CrankedCrateKeysAPI.isCrateKey(itemStack)) {
                     inventory.remove(itemStack);
                 }
             }

@@ -5,6 +5,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.LocationUtils;
 import net.crankedpvp.storageutils.utils.KeyToSave;
+import net.crankedpvp.storageutils.utils.LocationDeserializer;
+import net.crankedpvp.storageutils.utils.LocationSerializer;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
@@ -18,12 +20,12 @@ public abstract class CustomBlock implements KeyToSave {
 
     @Override
     public String getKey() {
-        return LocationUtils.getStringFromLocation(location);
+        return LocationSerializer.serialize(location);
     }
 
     @Override
     public void setKey(String key) {
-        this.location = LocationUtils.getLocationFromString(key, false);
+        this.location = LocationDeserializer.deserialize(key);
     }
 
     public void onClick(Player clicker) {

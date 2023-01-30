@@ -1,19 +1,25 @@
 package net.crankedpvp.customblocks.guis;
 
 
-import com.cosmicpvp.cosmicutils.utils.CC;
-import com.cosmicpvp.cosmicutils.utils.EconomyUtils;
-import com.cosmicpvp.cosmicutils.utils.ItemBuilder;
+
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
-import me.ifamasssxd.cosmicguishop.ArkhamMoneyNotesAPI;
-import me.ily2bb.slotbot.CosmicSlotBotAPI;
+
+import net.crankedpvp.crankedcore.utils.ExpBottleAPI;
+import net.crankedpvp.crankedcore.utils.MoneyNotesAPI;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.EconomyUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.customblocks.struct.CustomBlock;
 import net.crankedpvp.customblocks.utils.ChunkUtil;
+import net.crankedpvp.customblocks.utils.SlotbotsAPI;
 import net.crankedpvp.lootfilter.LootFilterAPI;
-import net.crankedpvp.loottable.struct.LootTable;
-import org.arkhamnetwork.Arkkit.patches.ExpBottles;
+
+import net.crankedpvp.loottable.LootTableAPI;
+import net.crankedpvp.loottable.data.LootTable;
+import net.crankedpvp.loottable.struct.LootTableType;
+import net.crankedpvp.slotbot.SlotBotAPI;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -37,7 +43,7 @@ public class SlotBotOpenerGUI {
         p.playSound(p.getLocation(), Sound.CHEST_OPEN, 5, 5);
         this.customBlockGui = new PaginatedGui(3, 27, "Slotbot Custom Block Menu");
 
-        int tickets = CosmicSlotBotAPI.getSlotsInInventory(p);
+        int tickets = SlotbotsAPI.getSlotsInInv(p);
 
 
 
@@ -73,7 +79,7 @@ public class SlotBotOpenerGUI {
                 //remove slots from player inv
                 Inventory inventory = p.getInventory();
                 for (ItemStack itemStack : inventory) {
-                    if (CosmicSlotBotAPI.isSlotbotTicket(itemStack)) {
+                    if (SlotBotAPI.isSlotBot(itemStack)) {
                         inventory.remove(itemStack);
                     }
                 }
@@ -89,15 +95,15 @@ public class SlotBotOpenerGUI {
                             chest = (Chest) newNearbyChest.getBlock().getState();
                         }
                     }
-                    final ItemStack itemStack = CosmicSlotBotAPI.getRandomSlotBotLootItem();
-                    if (!LootFilterAPI.isFiltered(p, LootTable.SLOTS, itemStack)) {
-                        if (ArkhamMoneyNotesAPI.isMoneyNote(itemStack)) {
-                            double moneyNoteVal = ArkhamMoneyNotesAPI.getMoneyNoteVal(itemStack);
+                    final ItemStack itemStack = LootTableAPI.getRandomLootItem(LootTableType.SLOTBOT);
+                    if (!LootFilterAPI.isFiltered(p, LootTableType.SLOTBOT, itemStack)) {
+                        if (MoneyNotesAPI.isMoneyNote(itemStack)) {
+                            double moneyNoteVal = MoneyNotesAPI.getMoneyAmount(itemStack);
                             EconomyUtils.depositBalance(p, moneyNoteVal);
                             p.playSound(p.getLocation(), Sound.ORB_PICKUP, 1.0f, 1.0f);
                             p.sendMessage(ChatColor.GREEN.toString() + ChatColor.BOLD.toString() + "+ $" + moneyNoteVal);
-                        } else if (ExpBottles.isXpBottle(itemStack)) {
-                            int xpValue = ExpBottles.getXpAmount(itemStack);
+                        } else if (ExpBottleAPI.isXpBottle(itemStack)) {
+                            int xpValue = ExpBottleAPI.getXpAmount(itemStack);
                             int exp = (p.getTotalExperience() + xpValue);
                             p.setTotalExperience(0);
                             p.setExp(0);
@@ -116,7 +122,6 @@ public class SlotBotOpenerGUI {
 
             } else {
                 p.sendMessage(CC.translate("&c&l(!)&c There are no nearby empty chests to fill with loot"));
-                return;
             }
 
 
@@ -125,7 +130,7 @@ public class SlotBotOpenerGUI {
 
         }));
 
-        customBlockGui.getFiller().fillBorder(new GuiItem(new ItemBuilder(new ItemStack(Material.STAINED_GLASS_PANE, 1, (short) 7)).name(CC.translate("&7")).build()));
+        customBlockGui.getFiller().fillBorder(new GuiItem(new ItemBuilder(new ItemStack(Material.STAINED_GLASS_PANE, 1, (short) 7)).setName(CC.translate("&7")).build()));
 
         customBlockGui.setDefaultClickAction(event -> event.setCancelled(true));
 
