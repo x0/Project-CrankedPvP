@@ -7,7 +7,7 @@ import net.crankedpvp.crankedenchants.struct.enums.GearType;
 public class Ghost extends Enchantment {
 
     public Ghost() {
-        super("Ghost", EnchantTier.COMMON, false, 1, GearType.ARMOR, "&fInvisible to /near lookups");
+        super("Ghost", EnchantTier.COMMON, false, 1, GearType.ARMOR, "Invisible to /near lookups");
     }
 
     //TODO: effect needs to be done

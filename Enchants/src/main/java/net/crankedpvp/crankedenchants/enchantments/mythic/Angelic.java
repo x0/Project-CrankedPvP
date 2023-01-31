@@ -30,7 +30,7 @@ public class Angelic extends ArmorIncomingPVPDamageEventEnchant {
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
         if (super.isOnCooldown(victim)) return;
 
-        if (Math.random() < procChance * enchantInfo.getLevel()) {
+        if (Math.random() < this.procChance * enchantInfo.getLevel()) {
             new AngelicTask(victim, this.healAmount, this.timesItHeals).runTaskTimer(CrankedEnchants.getInstance(), 0L, 20L);
             super.registerCooldown(victim, cooldown);
         }

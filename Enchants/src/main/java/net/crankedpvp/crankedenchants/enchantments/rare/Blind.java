@@ -5,6 +5,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.BowEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -23,7 +24,8 @@ public class Blind extends BowEventEnchant {
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Player victim, Player attacker, Arrow arrow, EnchantedItemBuilder enchantedItemBuilder) {
         if (victim.hasPotionEffect(PotionEffectType.BLINDNESS)) return;
-        if (Math.random() <= procChance * enchantedItemBuilder.getEnchantmentLevel(this))
-            victim.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, enchantedItemBuilder.getEnchantmentLevel(this) * 20, 0, true));
+        if (Math.random() < this.procChance * enchantedItemBuilder.getEnchantmentLevel(this))
+            PotionEffectUtils.addPotionEffect(attacker, PotionEffectType.BLINDNESS, 1, this.getID() + "blindness", enchantedItemBuilder.getEnchantmentLevel(this));
+
     }
 }

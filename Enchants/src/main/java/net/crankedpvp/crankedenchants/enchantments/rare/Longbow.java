@@ -19,7 +19,6 @@ public class Longbow extends BowEventEnchant {
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Player victim, Player attacker, Arrow arrow, EnchantedItemBuilder enchantedItemBuilder) {
         if (victim.getItemInHand() == null) return;
         if (victim.getItemInHand().getType() != Material.BOW) return;
-
         //TODO: do damage modifier
     }
 }

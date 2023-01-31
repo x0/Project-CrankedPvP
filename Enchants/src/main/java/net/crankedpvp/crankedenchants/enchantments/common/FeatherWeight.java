@@ -13,7 +13,7 @@ public class FeatherWeight extends WeaponDamageEventEnchant {
 
 
     public FeatherWeight() {
-        super("Feather Weight", EnchantTier.COMMON,  3, GearType.SWORD, "&fHas a chance to give a burst of haste");
+        super("Feather Weight", EnchantTier.COMMON,  3, GearType.SWORD, "Has a chance to give a burst of haste");
     }
 
     @Override
@@ -21,8 +21,7 @@ public class FeatherWeight extends WeaponDamageEventEnchant {
         if (attacker.hasPotionEffect(PotionEffectType.FAST_DIGGING)) return;
 
         if (Math.random() <= level * 0.2) {
-            PotionEffectUtils.addPotionEffect(attacker, PotionEffectType.FAST_DIGGING, level - 1, "featherweight", level* 20);
-            //attacker.addPotionEffect(new PotionEffect(PotionEffectType.FAST_DIGGING, level* 20, level - 1), true);
+            PotionEffectUtils.addPotionEffect(attacker, PotionEffectType.FAST_DIGGING, level - 1, this.getID(), level * 20);
         }
     }
 }

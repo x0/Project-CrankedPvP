@@ -5,6 +5,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnch
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.SlownessEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -17,6 +18,8 @@ public class Petrify extends WeaponDamageEventEnchant implements SlownessEnchant
     private double procChance = 0.005;
     @ConfigValue
     private int slownessAmplifier = 1;
+    @ConfigValue
+    private int duration = 2;
 
     public Petrify() {
         super("Petrify", EnchantTier.MYTHIC, 5, GearType.AXE, "Chance to immobilise your target", "when they are hit.");
@@ -25,7 +28,7 @@ public class Petrify extends WeaponDamageEventEnchant implements SlownessEnchant
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int enchantLevel) {
         if (Math.random() < this.procChance * enchantLevel) {
-            attacker.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, enchantLevel * 20, slownessAmplifier, true));
+            PotionEffectUtils.addPotionEffect(attacker, PotionEffectType.SLOW, this.slownessAmplifier, this.getID() + "slow", this.duration);
         }
     }
 }

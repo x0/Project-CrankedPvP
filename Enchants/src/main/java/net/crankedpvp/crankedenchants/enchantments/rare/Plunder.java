@@ -10,7 +10,6 @@ import org.bukkit.event.entity.EntityDeathEvent;
 
 public class Plunder extends WeaponDeathEventEnchant {
 
-    //TODO: this probs needs to be recoded to work with blazes
 
     public Plunder() {
         super("Plunder", EnchantTier.RARE, 4, GearType.SWORD, "Chance to receive more loot and EXP", "when killing mobs.");
@@ -19,10 +18,6 @@ public class Plunder extends WeaponDeathEventEnchant {
     @Override
     public void runEntityDeathEvent(EntityDeathEvent event, Player killer, LivingEntity victim, int level) {
         if (victim instanceof Player) return;
-
-        event.setDroppedExp(event.getDroppedExp() * level);
-        event.getDrops().forEach(itemStack -> {
-            itemStack.setAmount(itemStack.getAmount() + level);
-        });
+        //TODO: this probs needs to be recoded to work with blazes
     }
 }

@@ -27,10 +27,10 @@ public class Deathbringer extends ArmorOutgoingPVPDamageEventEnchant {
 
     @Override
     public void runOutgoingDamageEvent(EntityDamageByEntityEvent event, Player attacker, LivingEntity victim, EnchantInfo enchantInfo) {
-        if (Math.random() < procChance * enchantInfo.getLevel()) {
+        if (Math.random() < this.procChance * enchantInfo.getLevel()) {
             if (CooldownUtils.isCooldownActive(attacker, "doubleDamageCooldown")) return;
-            CooldownUtils.registerCooldown(attacker, new DoubleDamageCooldown("doubleDamageCooldown", cooldown));
-            super.getDamageHandler().increaseDamage(damageBuff, event, this.getName());
+            CooldownUtils.registerCooldown(attacker, new DoubleDamageCooldown("doubleDamageCooldown", this.cooldown));
+            super.getDamageHandler().increaseDamage(this.damageBuff, event, this.getName());
             attacker.sendMessage(CC.translate("&6&l** DEATHBRINGER **"));
         }
     }

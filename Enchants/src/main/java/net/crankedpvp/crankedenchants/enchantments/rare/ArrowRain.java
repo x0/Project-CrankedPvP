@@ -24,7 +24,7 @@ public class ArrowRain extends BowEventEnchant {
 
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Player victim, Player attacker, Arrow arrow, EnchantedItemBuilder enchantedItemBuilder) {
-        if (Math.random() < procChance) {
+        if (Math.random() < this.procChance) {
             spawnArrows(victim.getLocation());
         }
     }

@@ -10,7 +10,7 @@ import org.bukkit.event.entity.EntityDamageEvent;
 public class ExplosiveImmunity extends ArmorPlayerDamageEventEnchant {
 
     public ExplosiveImmunity() {
-        super("Explosive Immunity", EnchantTier.COMMON, false,1, GearType.ARMOR, "&fWearer gains immunity to explosions.");
+        super("Explosive Immunity", EnchantTier.COMMON, false,1, GearType.ARMOR, "Wearer gains immunity to explosions.");
     }
 
 

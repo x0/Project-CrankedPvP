@@ -5,6 +5,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.BowEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -22,8 +23,8 @@ public class Entangle extends BowEventEnchant {
 
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Player victim, Player attacker, Arrow arrow,  EnchantedItemBuilder enchantedItemBuilder) {
-        if (Math.random() < procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
-            victim.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 40, Integer.MAX_VALUE, true));
+        if (Math.random() < this.procChance * enchantedItemBuilder.getEnchantmentLevel(this)) {
+            PotionEffectUtils.addPotionEffect(attacker, PotionEffectType.SLOW, 10, this.getID() + "slow", 2);
         }
     }
 }

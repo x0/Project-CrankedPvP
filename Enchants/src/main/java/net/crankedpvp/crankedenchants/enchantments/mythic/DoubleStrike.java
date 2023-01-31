@@ -27,7 +27,7 @@ public class DoubleStrike extends WeaponDamageEventEnchant {
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (victim instanceof Player) {
-            if(Math.random() < procChance * level) {
+            if(Math.random() < this.procChance * level) {
                 if (CooldownUtils.isCooldownActive(attacker, "doubleDamageCooldown")) return;
                 CooldownUtils.registerCooldown(attacker, new DoubleDamageCooldown("doubleDamageCooldown", cooldown));
                 Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {

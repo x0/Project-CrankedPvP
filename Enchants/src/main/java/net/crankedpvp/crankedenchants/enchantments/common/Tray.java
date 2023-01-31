@@ -21,7 +21,7 @@ public class Tray extends BlockBreakEventEnchant {
     private final Board board;
 
     public Tray() {
-        super("Tray", EnchantTier.COMMON, 4, GearType.TOOL, "&fSummons up to a 9x9 explosion around you", "&fthat destroys netherrack and dirt.");
+        super("Tray", EnchantTier.COMMON, 4, GearType.TOOL, "Summons up to a 9x9 explosion around you", "that destroys netherrack and dirt.");
         this.fPlayers = FPlayers.getInstance();
         this.board = Board.getInstance();
         this.trayWhiteListedBlocks = Arrays.asList(Material.NETHERRACK, Material.DIRT);

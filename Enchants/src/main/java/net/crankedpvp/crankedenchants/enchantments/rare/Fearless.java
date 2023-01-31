@@ -23,10 +23,7 @@ public class Fearless extends ArmorIncomingPVPDamageEventEnchant {
     @Override
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
         if (Math.random() < (this.procChance * enchantInfo.getLevel())) {
-            for (PotionEffect potionEffect : attacker.getActivePotionEffects()) {
-                if (PotionEffectUtils.getDebuffsList().contains(potionEffect.getType()))
-                    attacker.removePotionEffect(potionEffect.getType());
-            }
+            PotionEffectUtils.bless(victim);
         }
     }
 }

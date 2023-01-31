@@ -28,7 +28,7 @@ public class BombAura extends ArmorIncomingPVPDamageEventEnchant {
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
         if (super.isOnCooldown(victim)) return;
 
-        if (Math.random() < procChance * enchantInfo.getLevel()) {
+        if (Math.random() < this.procChance * enchantInfo.getLevel()) {
             FPlayer fPlayer = FPlayers.getInstance().getByPlayer(victim);
             victim.getNearbyEntities(range, range, range).forEach(entity -> {
                 if (!(entity instanceof Player)) return;

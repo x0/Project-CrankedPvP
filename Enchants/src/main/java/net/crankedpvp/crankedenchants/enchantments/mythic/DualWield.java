@@ -21,12 +21,11 @@ public class DualWield extends WeaponDamageEventEnchant {
 
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int enchantLevel) {
-        if (Math.random() < procChance * enchantLevel) {
+        if (Math.random() < this.procChance * enchantLevel) {
             Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {
                 if (victim == null || victim.isDead()) return;
                 super.getDamageHandler().damage(victim, event.getFinalDamage(), this.getName());
             }, 2L);
-
         }
     }
 }

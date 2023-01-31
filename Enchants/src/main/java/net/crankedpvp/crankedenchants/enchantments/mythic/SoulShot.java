@@ -20,7 +20,10 @@ public class SoulShot extends BowEventEnchant {
 
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Player victim, Player attacker, Arrow arrow, EnchantedItemBuilder enchantedItemBuilder) {
-        event.setDamage(event.getDamage(EntityDamageEvent.DamageModifier.BASE) * (hasArmor(victim) / 10 + 1));
+        double increasePercent = 10 * this.hasArmor(victim);
+        if (increasePercent > 0) {
+            super.getDamageHandler().increaseDamage(increasePercent, event, this.getName());
+        }
     }
 
     private double hasArmor(Player player) {

@@ -23,6 +23,7 @@ public class Guardians extends ArmorIncomingPVPDamageEventEnchant {
     private double procChance = 0.005;
     @ConfigValue
     private int cooldown = 200;
+
     private Player target;
 
     public Guardians() {
@@ -36,7 +37,7 @@ public class Guardians extends ArmorIncomingPVPDamageEventEnchant {
 
         if (super.isOnCooldown(victim)) return;
 
-        if (Math.random() < procChance * enchantInfo.getLevel()) {
+        if (Math.random() < this.procChance * enchantInfo.getLevel()) {
             Entity entity = EntityTypes.spawnEntity(new GuardiansIronGolem(victim.getWorld(), victim, target), victim.getLocation());
             Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), entity::remove, 400L);
             super.registerCooldown(victim, cooldown);

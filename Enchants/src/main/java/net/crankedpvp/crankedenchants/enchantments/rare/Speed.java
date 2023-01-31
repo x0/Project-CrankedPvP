@@ -13,13 +13,13 @@ import org.bukkit.potion.PotionEffectType;
 public class Speed extends ArmorEquipEventEnchant {
 
     public Speed() {
-        super("Speed", EnchantTier.RARE, false, 2, GearType.BOOTS, "&fAdded speed when equipped.");
+        super("Speed", EnchantTier.RARE, false, 2, GearType.BOOTS, "Added speed when equipped.");
     }
 
 
     @Override
     public void runArmorEquipEvent(Player player, int level) {
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, level - 1, "SpeedEnchant");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, level, "SpeedEnchant");
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Speed")

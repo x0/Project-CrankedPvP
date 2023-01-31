@@ -23,8 +23,8 @@ public class IceTrap extends BowEventEnchant implements SlownessEnchant {
 
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Player victim, Player attacker, Arrow arrow, EnchantedItemBuilder enchantedItemBuilder) {
-        if (Math.random() < procChance) {
-            victim.addPotionEffect(new PotionEffect(PotionEffectType.FAST_DIGGING, enchantedItemBuilder.getEnchantmentLevel(this) * 20, enchantedItemBuilder.getEnchantmentLevel(this) - 1), true);
+        if (Math.random() < this.procChance) {
+            //TODO: finish this enchant
         }
     }
 }

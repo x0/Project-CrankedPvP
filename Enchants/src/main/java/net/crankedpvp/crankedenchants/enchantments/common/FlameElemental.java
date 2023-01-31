@@ -16,7 +16,7 @@ public class FlameElemental extends ArmorIncomingPVPDamageEventEnchant {
     //TODO: improve blaze AI
 
     public FlameElemental() {
-        super("Flame Elemental", EnchantTier.COMMON,false,  10, GearType.ARMOR, "&fChance to spawn blazes that attack", "&fyour target.");
+        super("Flame Elemental", EnchantTier.COMMON,false,  10, GearType.ARMOR, "Chance to spawn blazes that attack", "your target.");
     }
 
     @Override

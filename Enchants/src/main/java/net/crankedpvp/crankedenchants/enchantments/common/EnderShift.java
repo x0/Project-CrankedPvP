@@ -19,12 +19,12 @@ public class EnderShift extends ArmorIncomingPVPDamageEventEnchant {
     private double procChance = 0.4;
 
     public EnderShift() {
-        super("Ender Shift", EnchantTier.COMMON, false, 3, GearType.BOOTS_AND_HELMET, "&fGives speed and health boost when on low health", "&ffor a temporary amount of time.");
+        super("Ender Shift", EnchantTier.COMMON, false, 3, GearType.BOOTS_AND_HELMET, "Gives speed and health boost when on low health", "for a temporary amount of time.");
     }
 
     @Override
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
-        if (victim.getHealth() - event.getFinalDamage() > 3) return;
+        if (victim.getHealth() - event.getFinalDamage() > 4) return;
         if (super.isOnCooldown(victim)) return;
 
         if (Math.random() < this.procChance) {

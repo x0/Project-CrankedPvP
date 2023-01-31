@@ -27,7 +27,7 @@ public class Cleave extends WeaponDamageEventEnchant {
 
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
-        if (Math.random() < procChance) {
+        if (Math.random() < this.procChance) {
             FPlayer fPlayer = FPlayers.getInstance().getByPlayer(attacker);
             attacker.getNearbyEntities(level, 10.0, level).forEach(entity -> {
                 if (!(entity instanceof Player)) return;
@@ -36,7 +36,7 @@ public class Cleave extends WeaponDamageEventEnchant {
                 if (!PVPUtils.canPvPInRegion(nearbyPlayer)) return;
                 FPlayer fPlayerNearby = FPlayers.getInstance().getByPlayer(nearbyPlayer);
                 if (fPlayer.getRelationTo(fPlayerNearby).isAtLeast(Relation.TRUCE)) return;
-                super.getDamageHandler().damage(nearbyPlayer, damageAmount, this.getName());
+                super.getDamageHandler().damage(nearbyPlayer, this.damageAmount, this.getName());
             });
 
         }

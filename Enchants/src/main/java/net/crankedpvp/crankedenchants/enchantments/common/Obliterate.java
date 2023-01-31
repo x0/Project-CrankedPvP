@@ -15,12 +15,12 @@ public class Obliterate extends WeaponDamageEventEnchant {
     private double procChance = 0.1;
 
     public Obliterate() {
-        super("Obliterate", EnchantTier.COMMON, 5, GearType.AXE, "&fChance to give extreme knockback", "&fto your enemy.");
+        super("Obliterate", EnchantTier.COMMON, 5, GearType.AXE, "Chance to give extreme knockback", "to your enemy.");
     }
 
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
-        if (Math.random() < procChance * level) {
+        if (Math.random() < this.procChance * level) {
             victim.setVelocity(attacker.getLocation().getDirection().multiply(6));
         }
     }

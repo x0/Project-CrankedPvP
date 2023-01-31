@@ -27,8 +27,6 @@ public class Diminish extends ArmorIncomingPVPDamageEventEnchant {
         this.df = new DecimalFormat("#.##");
     }
 
-    //TODO: finish message
-
     @Override
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
         DiminishCache diminishCache = CacheUtils.getDiminishLastAttackCache(victim);

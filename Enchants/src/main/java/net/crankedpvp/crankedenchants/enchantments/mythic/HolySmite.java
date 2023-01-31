@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedenchants.enchantments.mythic;
 
+import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.BowEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
@@ -22,11 +23,13 @@ public class HolySmite extends BowEventEnchant {
 
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Player victim, Player attacker, Arrow arrow, EnchantedItemBuilder enchantedItemBuilder) {
-        if (Math.random() < procChance) {
+        if (Math.random() < this.procChance) {
             victim.getWorld().strikeLightningEffect(victim.getLocation());
             super.getDamageHandler().removeHealth(victim, 1, this.getName());
-            victim.removePotionEffect(PotionEffectType.INCREASE_DAMAGE);
-            PotionEffectUtils.removePotionEffect(victim, this.getName());
+
+            if (CrankedEnchantsAPI.hasEnchantment(victim, "drunk")) {
+                PotionEffectUtils.removePotionEffect(victim, this.getName());
+            }
         }
     }
 }

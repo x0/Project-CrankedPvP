@@ -6,6 +6,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamag
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.SlownessEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -23,8 +24,8 @@ public class Frozen extends ArmorIncomingPVPDamageEventEnchant implements Slowne
 
     @Override
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
-        if (Math.random() < procChance * enchantInfo.getLevel()) {
-            attacker.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 60, 0, true));
+        if (Math.random() < this.procChance * enchantInfo.getLevel()) {
+            PotionEffectUtils.addPotionEffect(victim, PotionEffectType.SLOW, 2, this.getID() + "slow", 2);
         }
     }
 }

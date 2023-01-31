@@ -20,9 +20,9 @@ public class ArrowLifesteal extends BowEventEnchant {
 
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Player victim, Player attacker, Arrow arrow, EnchantedItemBuilder enchantedItemBuilder) {
-        if (Math.random() < procChance) {
+        if (Math.random() < this.procChance) {
             super.getDamageHandler().healEntity(attacker, enchantedItemBuilder.getEnchantmentLevel(this), this.getName());
-            victim.setHealth(victim.getHealth() - enchantedItemBuilder.getEnchantmentLevel(this));
+            super.getDamageHandler().removeHealth(victim, enchantedItemBuilder.getEnchantmentLevel(this), this.getName());
         }
     }
 }

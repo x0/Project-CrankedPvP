@@ -10,7 +10,7 @@ import org.bukkit.potion.PotionEffectType;
 public class BatVision extends ArmorEquipEventEnchant {
 
     public BatVision() {
-        super("Bat Vision", EnchantTier.COMMON, false,1, GearType.HELMET, "&fAdded Night Vision when equipped.");
+        super("Bat Vision", EnchantTier.COMMON, false,1, GearType.HELMET, "Added Night Vision when equipped.");
     }
 
     @Override

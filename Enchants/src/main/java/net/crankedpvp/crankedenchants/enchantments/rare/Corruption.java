@@ -10,7 +10,6 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 public class Corruption extends WeaponDamageEventEnchant {
 
-    //TODO: needs to be coded
 
     public Corruption() {
         super("Corruption", EnchantTier.RARE, 5, GearType.AXE, "Has a chance to give weakness and bleeding", "effect to your enemies.");
@@ -18,6 +17,6 @@ public class Corruption extends WeaponDamageEventEnchant {
 
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int enchantLevel) {
-
+        //TODO: needs to be coded
     }
 }

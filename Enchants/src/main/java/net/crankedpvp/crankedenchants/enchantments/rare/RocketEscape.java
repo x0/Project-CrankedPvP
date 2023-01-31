@@ -27,7 +27,7 @@ public class RocketEscape extends ArmorIncomingPVPDamageEventEnchant {
         if (super.isOnCooldown(victim)) return;
 
         if (Math.random() < procChance * enchantInfo.getLevel()) {
-            event.setDamage(0);
+            super.getDamageHandler().cancelDamage(event, this.getID());
             victim.setVelocity(new Vector(0, (enchantInfo.getLevel() + 2) * 2, 0));
             super.registerCooldown(victim, cooldown);
         }

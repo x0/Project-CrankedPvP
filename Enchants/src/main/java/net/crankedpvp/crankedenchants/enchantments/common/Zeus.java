@@ -15,14 +15,13 @@ public class Zeus extends BowEventEnchant {
     private double procChance = 0.06;
 
     public Zeus() {
-        super("Zeus", EnchantTier.COMMON, 3, GearType.BOW, "&fChance to smite ur victim", "during combat");
+        super("Zeus", EnchantTier.COMMON, 3, GearType.BOW, "Chance to smite ur victim", "during combat");
     }
 
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, Player victim, Player attacker, Arrow arrow, EnchantedItemBuilder enchantedItemBuilder) {
         if (Math.random() < procChance) {
             victim.getWorld().strikeLightningEffect(victim.getLocation());
-            victim.setHealth(victim.getHealth() - enchantedItemBuilder.getEnchantmentLevel(this));
         }
     }
 }
