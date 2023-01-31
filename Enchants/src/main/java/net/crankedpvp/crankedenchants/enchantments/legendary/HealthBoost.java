@@ -17,7 +17,7 @@ public class HealthBoost extends ArmorEquipEventEnchant {
 
     @Override
     public void runArmorEquipEvent(Player player, int level) {
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.HEALTH_BOOST, level - 1, "HealthBoostEnchant");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.HEALTH_BOOST, level, "HealthBoostEnchant");
 
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str

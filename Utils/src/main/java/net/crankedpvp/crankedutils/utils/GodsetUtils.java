@@ -122,7 +122,7 @@ public class GodsetUtils {
                 "deathbringer",
                 "lifeessence",
                 "dodge",
-                "englic",
+                "angelic",
                 "tank",
                 "unholy",
                 "spiked"
