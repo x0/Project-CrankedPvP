@@ -32,6 +32,7 @@ import net.crankedpvp.crankedcore.struct.reboot.Reboot;
 import net.crankedpvp.crankedcore.struct.typeadapters.GiftAdapterSerializer;
 import net.crankedpvp.crankedcore.struct.typeadapters.GiftsListAdapterSerializer;
 import net.crankedpvp.crankedcore.tasks.AutoBroadcastTask;
+import net.crankedpvp.crankedcore.tasks.ProxyPatchTask;
 import net.crankedpvp.crankedcore.utils.ConfigManager;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
@@ -65,6 +66,7 @@ public class CrankedCore extends JavaPlugin {
     private KitManager kitManager;
     private HelmetSkinManager helmetSkinManager;
     private GiveAwayManager giveAwayManager;
+    private ProxyPatchTask proxyPatchTask;
 
     private Gson gson;
 
@@ -106,6 +108,9 @@ public class CrankedCore extends JavaPlugin {
         this.autoBroadcastTask = new AutoBroadcastTask(this);
         this.autoBroadcastTask.setupMessages();
         this.autoBroadcastTask.runTaskTimerAsynchronously(this, 2, 90*20);
+
+        this.proxyPatchTask = new ProxyPatchTask();
+        this.proxyPatchTask.runTaskTimer(this, 200L, 20L);
         this.protocolFix();
 
         this.helmetSkinManager = new HelmetSkinManager();
@@ -209,6 +214,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new SpawnerShopCommand());
         this.commandManager.register(new CrankedStatsCommand());
         this.commandManager.register(new RainbowifyCommand());
+        this.commandManager.register(new ProxyPatchCommand(this));
 
 
     }

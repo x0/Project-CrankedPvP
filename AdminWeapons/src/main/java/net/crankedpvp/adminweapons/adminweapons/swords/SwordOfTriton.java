@@ -1,4 +1,4 @@
-package net.crankedpvp.adminweapons.adminweapons;
+package net.crankedpvp.adminweapons.adminweapons.swords;
 
 import net.crankedpvp.adminweapons.AdminWeaponsAPI;
 import net.crankedpvp.adminweapons.struct.*;

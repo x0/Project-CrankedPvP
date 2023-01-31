@@ -1,4 +1,4 @@
-package net.crankedpvp.adminweapons.adminweapons;
+package net.crankedpvp.adminweapons.adminweapons.axes;
 
 import net.crankedpvp.adminweapons.AdminWeaponsAPI;
 import net.crankedpvp.adminweapons.struct.*;
@@ -9,10 +9,10 @@ import org.bukkit.Material;
 
 import java.util.*;
 
-public class HellRaiser extends AdminWeapon implements IArmorSet, ICustomEnchantments, ICustomItems, IVanillaEnchantments {
+public class PeaceKeeper extends AdminWeapon implements IArmorSet, ICustomEnchantments, ICustomItems, IVanillaEnchantments {
     @Override
     public String getName() {
-        return "Hell Raiser";
+        return "Peace Keeper";
     }
 
     @Override
@@ -22,22 +22,22 @@ public class HellRaiser extends AdminWeapon implements IArmorSet, ICustomEnchant
 
     @Override
     public String getDisplayName() {
-        return "&f&ki&c&l&nHELL&r&f&l☢&4&l&nRAISER&f&ki&r";
+        return "&f&ki&d&l&nPEACE&r&f&l☯&5&l&nKEEPER&f&ki&r";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
                 "",
-                "&cThose who wield this &4&l&nDEMONIC&r &caxe that",
-                "&cwas once help by the &4&l&nKING&r &cof hell,",
-                "&cbecome powered with &4&l&nFURY&r&c!"
+                "&dThe duty of the wielder of this axe is",
+                "&dto maintain &5&l&nPEACE&r &dand &5&l&nBALANCE&r &dall",
+                "&dacross the seas!"
         );
     }
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminWeaponsAPI.getArmorSetFromID("koth");
+        return AdminWeaponsAPI.getArmorSetFromID("orc");
     }
 
     @Override
@@ -45,18 +45,18 @@ public class HellRaiser extends AdminWeapon implements IArmorSet, ICustomEnchant
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
             put(enchantRegister.getEnchantmentFromID("internal"), 6);
-            put(enchantRegister.getEnchantmentFromID("enrage"), 5);
-            put(enchantRegister.getEnchantmentFromID("enforcer"), 5);
-
 
             put(enchantRegister.getEnchantmentFromID("crushing"), 5);
             put(enchantRegister.getEnchantmentFromID("execute"), 5);
-            put(enchantRegister.getEnchantmentFromID("insanity"), 8);
             put(enchantRegister.getEnchantmentFromID("rage"), 6);
             put(enchantRegister.getEnchantmentFromID("silence"), 4);
+            put(enchantRegister.getEnchantmentFromID("lifesteal"), 5);
 
             put(enchantRegister.getEnchantmentFromID("dualwield"), 3);
             put(enchantRegister.getEnchantmentFromID("eradicate"), 3);
+            put(enchantRegister.getEnchantmentFromID("doublestrike"), 3);
+
+            put(enchantRegister.getEnchantmentFromID("bleed"), 7);
         }};
     }
 

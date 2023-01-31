@@ -3,10 +3,10 @@ package net.crankedpvp.adminweapons.struct;
 import com.google.common.collect.Maps;
 import lombok.Getter;
 import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
-import net.crankedpvp.adminweapons.adminweapons.HellRaiser;
-import net.crankedpvp.adminweapons.adminweapons.Leviathan;
-import net.crankedpvp.adminweapons.adminweapons.PeaceKeeper;
-import net.crankedpvp.adminweapons.adminweapons.SwordOfTriton;
+import net.crankedpvp.adminweapons.adminweapons.axes.HellRaiser;
+import net.crankedpvp.adminweapons.adminweapons.axes.Leviathan;
+import net.crankedpvp.adminweapons.adminweapons.axes.PeaceKeeper;
+import net.crankedpvp.adminweapons.adminweapons.swords.SwordOfTriton;
 import org.apache.commons.lang.Validate;
 import org.bukkit.entity.Player;
 
