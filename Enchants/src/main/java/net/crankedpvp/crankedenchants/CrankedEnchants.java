@@ -54,7 +54,7 @@ public class CrankedEnchants extends JavaPlugin {
 
         new SoulDrainTask(this).runTaskTimer(this, 0L, 10L);
 
-        //So it runs after all plugins are loaded cause I register enchants in other plugins too
+        //So it runs after all plugins are loaded because I register enchants in other plugins too
         Bukkit.getScheduler().runTask(this, () -> {
             this.enchantConfigManager = new EnchantConfigManager(this);
             this.enchantConfigManager.setupFiles();
@@ -62,7 +62,7 @@ public class CrankedEnchants extends JavaPlugin {
             this.registerCommandParameters();
             this.registerCommandCompletion();
 
-            this.commandManager.register(new DupeCommand(this), new AdminEnchantsCommand(this), new EnchantsCommand(), new EnchanterCommand(), new ApplyCommand(), new Tinkerer(), new SplitSoulsCommand(), new WithdrawSoulsCommand());
+            this.commandManager.register(new DupeCommand(this), new AdminEnchantsCommand(this), new EnchantsCommand(), new EnchanterCommand(), new ApplyCommand(), new SplitSoulsCommand(), new WithdrawSoulsCommand());
         });
     }
 
