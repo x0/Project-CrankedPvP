@@ -18,7 +18,7 @@ public class Platemail extends ArmorEquipEventEnchant {
     @Override
     public void runArmorEquipEvent(Player player, int level) {
         PotionEffectUtils.addPotionEffect(player, PotionEffectType.DAMAGE_RESISTANCE, level, "PlatemailEnchantRes");
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW, level, "PlatemailEnchantSlow");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW, 1, "PlatemailEnchantSlow");
 
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
@@ -30,7 +30,7 @@ public class Platemail extends ArmorEquipEventEnchant {
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Slowness")
-                        .replace("{effect-level}", RomanNumeral.convertToRoman(level))
+                        .replace("{effect-level}", RomanNumeral.convertToRoman(1))
                         .replace("{enchant}", this.getName())
                         .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
         );

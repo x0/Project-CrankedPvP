@@ -18,8 +18,8 @@ public class Drunk extends ArmorEquipEventEnchant {
     @Override
     public void runArmorEquipEvent(Player player, int level) {
         PotionEffectUtils.addPotionEffect(player, PotionEffectType.INCREASE_DAMAGE, level, "DrunkStrength");
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW, level, "DrunkSlow");
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW_DIGGING, level, "DrunkSlowDigging");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW, 1, "DrunkSlow");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW_DIGGING, 1, "DrunkSlowDigging");
 
 
         Language.EQUIP_POTION_ENCHANT.send(player,
@@ -32,14 +32,14 @@ public class Drunk extends ArmorEquipEventEnchant {
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Slowness")
-                        .replace("{effect-level}", RomanNumeral.convertToRoman(level))
+                        .replace("{effect-level}", RomanNumeral.convertToRoman(1))
                         .replace("{enchant}", this.getName())
                         .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
         );
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Mining Fatigue")
-                        .replace("{effect-level}", RomanNumeral.convertToRoman(level))
+                        .replace("{effect-level}", RomanNumeral.convertToRoman(1))
                         .replace("{enchant}", this.getName())
                         .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
         );
