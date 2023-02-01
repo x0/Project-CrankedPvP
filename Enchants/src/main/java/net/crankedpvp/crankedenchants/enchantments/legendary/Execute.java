@@ -4,6 +4,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnch
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
+import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -16,6 +17,14 @@ public class Execute extends WeaponDamageEventEnchant {
 
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int enchantLevel) {
-        //TODO: make this enchant
+        if (!(victim instanceof Player)) return;
+
+        if(PlayerUtils.isPlayerBehind(attacker, victim)) {
+            super.getDamageHandler().increaseDamage(50, event, this.getName());
+
+            if (attacker.isSneaking()) {
+                super.getDamageHandler().increaseDamage(50, event, this.getName() + " Sneaking");
+            }
+        }
     }
 }
