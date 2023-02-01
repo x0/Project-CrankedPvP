@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedenchants.enchantments.legendary;
 
-import net.crankedpvp.adminweapons.AdminWeaponsAPI;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.RageStacksCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
@@ -57,9 +56,9 @@ public class Rage extends WeaponDamageEventEnchant  implements Reloadable {
                 .setVariable("level", level)
                 .setVariable("rageStack", rageStacksCache.getRageStack())
                 .evaluate();
-        super.getDamageHandler().increaseDamage(rageDamage, event, this.getName());
 
         if (rageStacksCache.getRageStack() > 1) {
+            super.getDamageHandler().increaseDamage(rageDamage, event, this.getName());
             this.particle.setLocation(victim.getLocation()).display(PVPUtils.getNearbyPlayersExceptPlayer(victimPlayer, 20));
         }
 

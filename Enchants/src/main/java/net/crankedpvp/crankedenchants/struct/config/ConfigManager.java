@@ -43,7 +43,6 @@ public class ConfigManager {
     public enum ConfigFile {
 
         SETTINGS("settings.yml"),
-        GKITS("gkits.yml"),
         ;
 
         private final String fileName;

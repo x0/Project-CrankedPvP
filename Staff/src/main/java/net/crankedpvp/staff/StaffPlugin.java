@@ -3,9 +3,12 @@ package net.crankedpvp.staff;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.staff.commands.FreezeCommand;
+import net.crankedpvp.staff.commands.ReportCommand;
 import net.crankedpvp.staff.commands.StaffModeCommand;
+import net.crankedpvp.staff.commands.ViewReportsCommand;
 import net.crankedpvp.staff.listeners.*;
 import net.crankedpvp.staff.struct.FreezeManager;
+import net.crankedpvp.staff.struct.ReportManager;
 import net.crankedpvp.staff.struct.StaffManager;
 import net.crankedpvp.staff.tasks.FreezeTeleportTask;
 import org.bukkit.plugin.PluginManager;
@@ -24,18 +27,24 @@ public class StaffPlugin extends JavaPlugin {
     @Getter
     private FreezeManager freezeManager;
 
-    private FreezeTeleportTask teleportTask;
+    @Getter
+    private ReportManager reportManager;
 
+    private FreezeTeleportTask teleportTask;
 
     @Override
     public void onEnable() {
         instance = this;
         this.staffManager = new StaffManager(this);
         this.freezeManager = new FreezeManager(this);
+        this.reportManager = new ReportManager(this);
+        this.reportManager.loadAll();
 
         CommandManager commandManager = new CommandManager(this);
         commandManager.register(new StaffModeCommand(this));
         commandManager.register(new FreezeCommand(this));
+        commandManager.register(new ReportCommand(this));
+        commandManager.register(new ViewReportsCommand(this));
         this.registerListeners();
 
         this.teleportTask = new FreezeTeleportTask(this);
@@ -45,6 +54,7 @@ public class StaffPlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         this.staffManager.getPlayersInStaffMode().forEach((player, staffMode) -> staffMode.removePlayerFromStaffMode());
+        this.reportManager.saveAll();
     }
 
     private void registerListeners() {
