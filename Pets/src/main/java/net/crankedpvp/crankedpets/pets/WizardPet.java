@@ -3,6 +3,7 @@ package net.crankedpvp.crankedpets.pets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedpets.struct.PetType;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import org.bukkit.entity.Player;
@@ -51,6 +52,11 @@ public class WizardPet extends Pet {
                 "&7&ogive you potions at the",
                 "&7&oexpense of it's own sanity"
         );
+    }
+
+    @Override
+    public PetType getPetType() {
+        return PetType.CURSED;
     }
 
 

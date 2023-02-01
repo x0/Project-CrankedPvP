@@ -32,7 +32,7 @@ public class Chroma extends StarItem {
 
     @Override
     public short getData() {
-        return 0;
+        return 14;
     }
 
     @Override

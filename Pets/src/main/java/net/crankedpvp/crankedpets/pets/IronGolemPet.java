@@ -5,6 +5,7 @@ import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedpets.struct.PetType;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -35,7 +36,7 @@ public class IronGolemPet extends Pet {
 
     @Override
     public String getTexture() {
-        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTEzZjM0MjI3MjgzNzk2YmMwMTcyNDRjYjQ2NTU3ZDY0YmQ1NjJmYTlkYWIwZTEyYWY1ZDIzYWQ2OTljZjY5NyJ9fX0=";
+        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTIyY2M2ZWEzODdmYWQ1ZjI1Y2VmMjU3YTgzMWVhOGQ5N2UwZGZhMmMzNDU0MWZkOGM3ODMwMjAzOGFkMWZiMyJ9fX0=";
     }
 
     @Override
@@ -51,6 +52,11 @@ public class IronGolemPet extends Pet {
         return Arrays.asList(
                 "&7&oA heavy and bulky pet",
                 "&7&ocreated to protect it's owner.");
+    }
+
+    @Override
+    public PetType getPetType() {
+        return PetType.MYTHIC;
     }
 
 

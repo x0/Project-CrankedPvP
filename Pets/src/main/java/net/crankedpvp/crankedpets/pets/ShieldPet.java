@@ -3,6 +3,7 @@ package net.crankedpvp.crankedpets.pets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedpets.struct.PetType;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -49,6 +50,11 @@ public class ShieldPet extends Pet {
         return Arrays.asList(
                 "&7&oA shield made by the",
                 "&7&oancient warriors from camelot.");
+    }
+
+    @Override
+    public PetType getPetType() {
+        return PetType.COMMON;
     }
 
 
