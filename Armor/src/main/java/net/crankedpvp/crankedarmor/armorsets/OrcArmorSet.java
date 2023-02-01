@@ -6,6 +6,7 @@ import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Color;
 import org.bukkit.Material;
@@ -14,6 +15,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,6 +26,10 @@ public class OrcArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
     private final double damagePercentIncreaseToPlayers = 10;
     @ConfigValue
     private final double damagePercentDecreaseFromPlayers = 10;
+
+
+    @ConfigValue
+    private final double orcAbilityChance = 3;
 
     @Override
     public String getName() {
@@ -76,7 +82,7 @@ public class OrcArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
         lore.add(CC.translate(""));
         lore.add(CC.translate("&b&lAbility:"));
         lore.add(CC.translate("&fWhile wearing this set, you can become"));
-        lore.add(CC.translate("&fEnraged and receive a gerat amount of"));
+        lore.add(CC.translate("&fEnraged and receive a great amount of"));
         lore.add(CC.translate("&fstrength for a limited period of time."));
         return lore;
     }
@@ -90,6 +96,10 @@ public class OrcArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
             super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "LeviathanSet");
+        }
+
+        if (Math.random() < orcAbilityChance/100) {
+            PotionEffectUtils.addPotionEffect(attacked, PotionEffectType.INCREASE_DAMAGE, 3, "OrcAbility", 5);
         }
     }
 
