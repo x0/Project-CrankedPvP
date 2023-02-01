@@ -5,6 +5,7 @@ import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.struct.PassivePet;
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedpets.struct.PetType;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -48,6 +49,11 @@ public class KrakenPet extends Pet implements PassivePet {
                 "&7&oin the form of a pocket",
                 "&7&osized inventory pet."
         );
+    }
+
+    @Override
+    public PetType getPetType() {
+        return PetType.MYTHIC;
     }
 
     @Override

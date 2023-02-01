@@ -3,6 +3,7 @@ package net.crankedpvp.crankedpets.pets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedpets.struct.PetType;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -52,6 +53,11 @@ public class ValentinePet extends Pet {
                 "&7&oto to spread it's positive",
                 "&7&ovibes among it's owners."
         );
+    }
+
+    @Override
+    public PetType getPetType() {
+        return PetType.SEASON;
     }
 
     @Override

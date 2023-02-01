@@ -34,6 +34,8 @@ public abstract class Pet implements Listener {
 
     public abstract List<String> getLore();
 
+    public abstract PetType getPetType();
+
     public abstract int getCooldownInSeconds();
 
     public abstract void procAbility(Player player);
@@ -47,7 +49,8 @@ public abstract class Pet implements Listener {
         if (!(this instanceof PassivePet)) {
             ItemStack skull = SkullUtils.getSkull(this.getTexture());
             skull = new ItemBuilder(skull).setName(this.getDisplayName())
-                    .addLore(this.getLore())
+                    //.addLore(this.getLore())
+                    .addLoreLine(this.getPetType().getLore())
                     .addLore("")
                     .addLore("&f&lAbility:")
                     .addLore(this.getPerks())

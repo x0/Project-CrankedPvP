@@ -2,6 +2,7 @@ package net.crankedpvp.crankedpets.pets;
 
 import net.crankedpvp.crankedpets.struct.PassivePet;
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedpets.struct.PetType;
 import org.bukkit.entity.Player;
 
 import java.util.Arrays;
@@ -40,6 +41,11 @@ public class CowPet extends Pet implements PassivePet {
                 "&7&owhen it did nothing wrong",
                 "&7&oto them. It's just tasty."
         );
+    }
+
+    @Override
+    public PetType getPetType() {
+        return PetType.RARE;
     }
 
     @Override

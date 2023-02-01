@@ -4,6 +4,7 @@ import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedpets.struct.PetType;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.BlockUtil;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
@@ -60,6 +61,11 @@ public class SpiderPet extends Pet {
                 "&7&othat'll lure enemies into it's",
                 "&7&owebs, allowing you to strike."
         );
+    }
+
+    @Override
+    public PetType getPetType() {
+        return PetType.CURSED;
     }
 
     @Override

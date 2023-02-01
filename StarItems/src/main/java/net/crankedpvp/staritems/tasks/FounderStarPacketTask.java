@@ -6,6 +6,8 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.StarItemsPlugin;
 import net.crankedpvp.staritems.staritems.FounderStar;
+import net.crankedpvp.staritems.struct.ArmorType;
+import net.crankedpvp.staritems.struct.StarItem;
 import net.minecraft.server.v1_8_R3.PacketPlayOutEntityEquipment;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -15,20 +17,11 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class FounderStarPacketTask extends BukkitRunnable {
 
-    public static List<Pair<Material, Short>> materials = Arrays.asList(
-            new Pair<>(Material.GOLD_PLATE, (short)0),
-            new Pair<>(Material.STAINED_GLASS, (short)14),
-            new Pair<>(Material.JACK_O_LANTERN, (short)0),
-            new Pair<>(Material.ICE, (short)0),
-            new Pair<>(Material.TNT, (short)0)
-    );
+    public static List<Pair<Material, Short>> materials = new ArrayList<>();
     public static int index = 0;
 
 
@@ -39,6 +32,10 @@ public class FounderStarPacketTask extends BukkitRunnable {
     private final StarItemsPlugin plugin;
     public FounderStarPacketTask(StarItemsPlugin plugin) {
         this.plugin = plugin;
+        for(StarItem starItem : this.plugin.getStarItemManager().getStarItems()) {
+            if(starItem.getArmorType() != ArmorType.HELMET) continue;
+            materials.add(new Pair<>(starItem.getVisualMaterial(), starItem.getData()));
+        }
     }
 
     @Override

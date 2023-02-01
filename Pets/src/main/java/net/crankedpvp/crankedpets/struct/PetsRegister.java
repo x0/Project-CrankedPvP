@@ -22,17 +22,8 @@ public class PetsRegister {
 
     public void initialize() {
         this.registerAll(
-            new ExperiencePet(),
-                new CowPet(),
-                new CagePet(),
-                new IronGolemPet(),
-                new ShieldPet(),
-                new ValentinePet(),
-                new WizardPet(),
-                new KrakenPet(),
-                new LuckyBotPet(),
-                new SpiderPet(),
-                new TitanPet()
+                new ChickenPet(), new CowPet(), new ExperiencePet(), new IronGolemPet(),
+                new KrakenPet(), new ShieldPet(), new SpiderPet(), new ValentinePet(), new WizardPet()
         );
     }
 
