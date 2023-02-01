@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 public class FounderStar extends StarItem {
     @Override
     public String getName() {
-        return "FounderStar";
+        return "Founder Star";
     }
 
     @Override

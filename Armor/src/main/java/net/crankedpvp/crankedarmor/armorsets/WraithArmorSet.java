@@ -1,12 +1,15 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
+import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -14,9 +17,11 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
@@ -24,6 +29,14 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     private final double damagePercentIncreaseToPlayers = 20;
     @ConfigValue
     private final double damagePercentDecreaseFromPlayers = 15;
+    @ConfigValue
+    private final double wraithAbilityChance = 3;
+
+    @ConfigValue
+    private int abilityDuration = 5;
+
+    private List<UUID> wraithDamage = new ArrayList<>();
+
 
     @Override
     public String getName() {
@@ -84,13 +97,32 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "LeviathanSet");
+            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "WraithSet");
+            if (wraithDamage.contains(attacker.getUniqueId())) {
+                super.getDamageHandler().increaseDamage(100, event, "WraithAbility");
+            }
         }
+    }
+
+    public void onEquip(Player player) {
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, 4, "wraithSpeed");
+    }
+
+    public void onUnequip(Player player) {
+        PotionEffectUtils.removePotionEffect(player, "wraithSpeed");
     }
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
-            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "LeviathanSet");
+            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "WraithSet");
+        }
+
+        if (Math.random() < wraithAbilityChance/100) {
+            PotionEffectUtils.addPotionEffect(attacked, PotionEffectType.INVISIBILITY, 1, "wraithAbility", abilityDuration);
+            wraithDamage.add(attacked.getUniqueId());
+            Bukkit.getScheduler().runTaskLaterAsynchronously(CrankedArmor.getInstance(), ()-> {
+                wraithDamage.remove(attacked.getUniqueId());
+            }, abilityDuration* 20L);
         }
     }
 

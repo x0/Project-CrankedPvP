@@ -6,6 +6,7 @@ import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.revive.commands.ReviveCommand;
 import net.crankedpvp.revive.listeners.PlayerDeathListener;
+import net.crankedpvp.revive.managers.AdminLogManager;
 import net.crankedpvp.revive.managers.ReviveManager;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -16,16 +17,19 @@ public class CrankedRevivePlugin extends JavaPlugin {
     @Getter
     public static CrankedRevivePlugin instance;
     private ReviveManager reviveManager;
+    private AdminLogManager adminLogManager;
     private CommandManager commandManager;
 
     public void onEnable() {
         instance = this;
         this.reviveManager = new ReviveManager();
+        this.adminLogManager = new AdminLogManager(this);
+        this.adminLogManager.load();
         this.reviveManager.loadAll();
         this.commandManager = new CommandManager(this, true);
         registerCommandParameters();
-        commandManager.register(new ReviveCommand());
-        PluginUtils.registerListeners(this, new PlayerDeathListener());
+        commandManager.register(new ReviveCommand(this));
+        PluginUtils.registerListeners(this, new PlayerDeathListener(this));
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, () -> {
             System.out.println("[Revive] Started auto saving revive logs");
             this.reviveManager.saveAll();
@@ -42,6 +46,7 @@ public class CrankedRevivePlugin extends JavaPlugin {
     }
 
     public void onDisable() {
+        this.adminLogManager.save();
         this.reviveManager.saveAll();
         instance = null;
     }
