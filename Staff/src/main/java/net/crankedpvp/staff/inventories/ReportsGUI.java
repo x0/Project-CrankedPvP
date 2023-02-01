@@ -48,10 +48,8 @@ public class ReportsGUI {
         this.reportsInventory.getFiller().fillBottom(new GuiItem(new ItemBuilder(Material.STAINED_GLASS_PANE).setName("&7").colorize().setDurability((short) 7).build()));
 
         for (Report report : StaffPlugin.getInstance().getReportManager().getCacheValues()) {
-            Player reported = Bukkit.getPlayer(report.getReported());
+            OfflinePlayer reported = Bukkit.getOfflinePlayer(report.getReported());
             OfflinePlayer reporter = Bukkit.getOfflinePlayer(report.getReporter());
-
-            if (!reported.isOnline()) continue;
 
             this.reportsInventory.addItem(new GuiItem(
                     new ItemBuilder(SkullUtils.getSkullFromPlayer(reported))
@@ -75,7 +73,9 @@ public class ReportsGUI {
                             StaffPlugin.getInstance().getReportManager().removeFromCache(report);
                             event.getWhoClicked().closeInventory();
                         } else if (event.getClick() == ClickType.LEFT) {
-                            event.getWhoClicked().teleport(reported);
+                            if (reported.isOnline()) {
+                                event.getWhoClicked().teleport((Player) reported);
+                            }
                         }
                     }
             ));
