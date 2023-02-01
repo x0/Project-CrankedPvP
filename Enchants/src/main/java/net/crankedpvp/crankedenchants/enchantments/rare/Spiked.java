@@ -6,6 +6,7 @@ import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.RageStacksCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Silenceable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
@@ -19,10 +20,8 @@ import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 import xyz.xenondevs.particle.data.texture.BlockTexture;
 
-public class Spiked extends ArmorIncomingPVPDamageEventEnchant implements Reloadable {
+public class Spiked extends ArmorIncomingPVPDamageEventEnchant implements Reloadable, Silenceable {
 
-    @ConfigValue
-    private final double damage = 0.5;
     private ParticleBuilder particle;
     @ConfigValue
     private final int particleAmount = 1000;
@@ -41,8 +40,6 @@ public class Spiked extends ArmorIncomingPVPDamageEventEnchant implements Reload
         if (!(attacker instanceof Player)) return;
         Player attackerPlayer = ((Player) attacker);
 
-        if (CrankedEnchantsAPI.hasEnchantment(attackerPlayer, "anticactus")) return;
-        //super.getDamageHandler().removeHealth(attackerPlayer, 0.5, this.getName());
         this.particle.setLocation(victim.getLocation()).display(PVPUtils.getNearbyPlayersExceptPlayer(victim, 30));
         attackerPlayer.playEffect(attackerPlayer.getLocation(), Effect.STEP_SOUND, Material.CACTUS);
 

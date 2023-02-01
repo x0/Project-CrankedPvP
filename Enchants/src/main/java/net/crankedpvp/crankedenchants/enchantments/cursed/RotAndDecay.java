@@ -21,7 +21,7 @@ public class RotAndDecay extends ArmorOutgoingPVPDamageEventEnchant {
     @ConfigValue
     public double procChance = 0.01;
     @ConfigValue
-    private int damageIncrease = 50;
+    private double damage = 10;
 
     public RotAndDecay() {
         super("Rot And Decay", EnchantTier.CURSED, false, 10, GearType.LEGGINGS, "Decay the world around you,", "increasingly damage the health and", "durability of enemies standing on the", "decay blocks, dealing massive damage", "on impact.");
@@ -32,22 +32,9 @@ public class RotAndDecay extends ArmorOutgoingPVPDamageEventEnchant {
         if (!(victim instanceof Player)) return;
         if (super.isOnCooldown(attacker)) return;
 
-        if (CacheUtils.hasRotAndDecayCache(attacker)) {
-            RotAndDecayCache cache = CacheUtils.getRotAndDecayCache(attacker);
-            if (cache.isActive()) {
-                super.getDamageHandler().increaseDamage(this.damageIncrease, event, this.getName());
-                return;
-            } else {
-                CacheUtils.removeRotAndDecayCache(attacker);
-            }
-        }
-
         if (Math.random() < this.procChance * enchantInfo.getLevel()) {
-            RotAndDecayTask rotAndDecayTask = new RotAndDecayTask(attacker, 5);
-            rotAndDecayTask.runTaskTimer(CrankedEnchants.getInstance(), 0L, 10L);
-
-            RotAndDecayCache cache = CacheUtils.getRotAndDecayCache(attacker);
-            cache.updateLastProcTime();
+            RotAndDecayTask rotAndDecayTask = new RotAndDecayTask(super.getDamageHandler(), attacker, 5, this.damage);
+            rotAndDecayTask.runTaskTimer(CrankedEnchants.getInstance(), 0L, 20L);
             super.registerCooldown(attacker, this.cooldown);
         }
     }
