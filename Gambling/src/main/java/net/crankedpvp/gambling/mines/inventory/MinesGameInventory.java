@@ -112,7 +112,7 @@ public class MinesGameInventory {
     private ItemStack createFillerItem() {
         ItemStack item = new ItemStack(Material.STAINED_GLASS_PANE, 1, DyeColor.GRAY.getData());
         ItemMeta meta = item.getItemMeta();
-        meta.setDisplayName(CC.translate("&cCranked&fPvP"));
+        meta.setDisplayName(" ");
         item.setItemMeta(meta);
         return item;
     }

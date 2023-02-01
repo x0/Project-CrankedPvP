@@ -22,29 +22,24 @@ public class ReviveLog implements Serializable {
     private final UUID uuid;
     private final long time;
     private final List<ItemStack> items;
-    private final String killerName;
+    private String killerName;
     private final double lastDamage;
     private final Location location;
     private final LocalDateTime localDateTime;
+    private final SetData setData;
 
-    public ReviveLog(UUID uuid, long time, List<ItemStack> items, String killerName, double lastDamage, Location location) {
+    public ReviveLog(UUID uuid, long time, List<ItemStack> items, double lastDamage, Location location, SetData setData) {
         this.uuid = uuid;
         this.time = time;
         this.items = items;
-        this.killerName = killerName;
         this.lastDamage = lastDamage;
         this.location = location;
         this.localDateTime = LocalDateTime.now(ZoneId.of("America/New_York"));
+        this.setData = setData;
     }
 
-    public ReviveLog(UUID uuid, long time, List<ItemStack> items , double lastDamage, Location location) {
-        this.uuid = uuid;
-        this.time = time;
-        this.items = items;
-        this.killerName = "none";
-        this.lastDamage = lastDamage;
-        this.location = location;
-        this.localDateTime = LocalDateTime.now(ZoneId.of("America/New_York"));
+    public void setKiller(String killerName) {
+        this.killerName = killerName;
     }
 
     public void revivePlayer(Player whoRevived) {
