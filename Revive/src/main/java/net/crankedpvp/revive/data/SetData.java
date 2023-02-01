@@ -2,9 +2,7 @@ package net.crankedpvp.revive.data;
 
 import lombok.Getter;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
-import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
-import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
@@ -15,18 +13,10 @@ import org.bukkit.entity.Player;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 @Getter
 public class SetData implements Serializable {
-    /*
-    private List<Mask> masks;
-    private List<StarItem> starItems;
-    private ArmorSet armorSet;
-    private Set<Enchantment> armorEnchantments;
-
-     */
 
     private List<String> masks;
     private List<String> starItems;
@@ -36,13 +26,6 @@ public class SetData implements Serializable {
     public SetData() {}
 
     public void buildSetDataFromPlayer(Player player) {
-        /*&
-        this.armorEnchantments = CrankedEnchantsAPI.getEnchantments(player);
-        if(!ItemUtils.isAirOrNull(player.getInventory().getHelmet())) this.masks = CrankedMasksAPI.getMasksOnItem(player.getInventory().getHelmet());
-        this.armorSet = CrankedArmorAPI.getCurrentArmorSet(player);
-        this.starItems = StarItemsAPI.getStarItemFromCache(player);
-
-         */
 
         this.armorEnchantments = (CrankedEnchantsAPI.getEnchantments(player) == null || CrankedEnchantsAPI.getEnchantments(player).isEmpty()) ? 0 : CrankedEnchantsAPI.getEnchantments(player).size();
         if(!ItemUtils.isAirOrNull(player.getInventory().getHelmet())) {

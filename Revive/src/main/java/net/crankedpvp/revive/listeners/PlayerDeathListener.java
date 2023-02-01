@@ -3,6 +3,7 @@ package net.crankedpvp.revive.listeners;
 import net.crankedpvp.revive.CrankedRevivePlugin;
 import net.crankedpvp.revive.data.ReviveLog;
 import net.crankedpvp.revive.data.SetData;
+import net.crankedpvp.revive.managers.AdminLogManager;
 import net.crankedpvp.revive.managers.ReviveManager;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
@@ -18,9 +19,11 @@ import java.util.List;
 public class PlayerDeathListener implements Listener {
     private final List<String> blockedWorlds = Arrays.asList("tournament_world", "event_world");
     private final ReviveManager reviveManager;
+    private final AdminLogManager adminLogManager;
 
-    public PlayerDeathListener() {
-        this.reviveManager = CrankedRevivePlugin.getInstance().getReviveManager();
+    public PlayerDeathListener(CrankedRevivePlugin plugin) {
+        this.reviveManager = plugin.getReviveManager();
+        this.adminLogManager = plugin.getAdminLogManager();
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
