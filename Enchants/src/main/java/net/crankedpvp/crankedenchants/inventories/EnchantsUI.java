@@ -7,6 +7,7 @@ import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
+import net.crankedpvp.crankedenchants.struct.items.BookBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
@@ -68,7 +69,9 @@ public class EnchantsUI {
                     .build();
 
             this.enchantsGUI.addItem(new GuiItem(itemStack, event -> {
-                if(event.getWhoClicked().hasPermission("cranked.admin")) event.getWhoClicked().getInventory().addItem(itemStack);
+                if(event.getWhoClicked().hasPermission("cranked.admin")) event.getWhoClicked().getInventory().addItem(
+                        new BookBuilder(enchantment).setSuccessRate(100).setDestroyRate(100).build()
+                );
             }));
         }
     }

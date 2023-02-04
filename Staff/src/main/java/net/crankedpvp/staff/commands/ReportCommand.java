@@ -1,6 +1,7 @@
 package net.crankedpvp.staff.commands;
 
 import me.mattstudios.mf.annotations.Command;
+import me.mattstudios.mf.annotations.Completion;
 import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.annotations.WrongUsage;
 import me.mattstudios.mf.base.CommandBase;
@@ -22,7 +23,7 @@ public class ReportCommand extends CommandBase {
 
     @Default
     @WrongUsage("&c/report <player> <reason>")
-    public void defaultCommand(Player sender, Player reported, String[] reason) {
+    public void defaultCommand(Player sender, @Completion("#players")  Player reported, String[] reason) {
         if (CooldownUtils.isCooldownActive(sender, "report_cooldown")) {
             sender.sendMessage(CC.translate("&a&lStaff&8 " + Arrow.arrow() + " &7You are currently on report cooldown for " + CooldownUtils.getFormattedCooldown(sender, "report_cooldown") + "."));
             return;

@@ -1,9 +1,6 @@
 package net.crankedpvp.staff.commands;
 
-import me.mattstudios.mf.annotations.Alias;
-import me.mattstudios.mf.annotations.Command;
-import me.mattstudios.mf.annotations.Default;
-import me.mattstudios.mf.annotations.Permission;
+import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -22,7 +19,7 @@ public class FreezeCommand extends CommandBase {
 
     @Default
     @Permission("staff.freeze")
-    public void defaultCommand(Player player, Player toFreeze) {
+    public void defaultCommand(Player player, @Completion("#players") Player toFreeze) {
         if(this.plugin.getFreezeManager().getFrozenPlayers().containsKey(toFreeze)) {
             this.plugin.getFreezeManager().getFrozenPlayers().remove(toFreeze);
             player.sendMessage(CC.translate("&aYou have unfrozen " + toFreeze.getName()));

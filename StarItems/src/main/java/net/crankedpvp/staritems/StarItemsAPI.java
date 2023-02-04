@@ -160,6 +160,13 @@ public class StarItemsAPI {
         return nbtItem.getString("crankedCustomItem").equals("goldenKnife");
     }
 
+    public static boolean isDeathNote(ItemStack itemStack) {
+        if(ItemUtils.isAirOrNull(itemStack)) return false;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        if(!nbtItem.hasKey("crankedCustomItem")) return false;
+        return nbtItem.getString("crankedCustomItem").equals("deathNote");
+    }
+
     public static void addItemToStarItemsUI(ItemStack itemStack) {
         StarItemsPlugin.getInstance().getStarItemsInventory().getUI().addItem(new GuiItem(itemStack, event -> {
             if(event.getWhoClicked().hasPermission("cranked.admin"))  {
@@ -169,4 +176,21 @@ public class StarItemsAPI {
     }
 
 
+    public static ItemStack buildDeathNote() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.PAPER);
+        itemBuilder.setName("&8» &8&lDeath Note &8«");
+        itemBuilder.setLore(
+                "",
+                "&7One death granted from the shingami world.",
+                "",
+                "&fChoose the player you wish to",
+                "&fvanquish by typing their name",
+                "&fafter using this divine note.",
+                "",
+                "&7&oThis item has ONE use."
+        );
+        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
+        nbtItem.setString("crankedCustomItem", "deathNote");
+        return nbtItem.getItem();
+    }
 }
