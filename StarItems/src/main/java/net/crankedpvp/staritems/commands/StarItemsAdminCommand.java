@@ -64,6 +64,13 @@ public class StarItemsAdminCommand extends CommandBase {
         SoundUtils.playSoundIfPlayer(commandSender, Sound.LAVA_POP);
     }
 
+    @SubCommand("debug")
+    @Permission("cranked.admin")
+    public void debugCommand(final CommandSender commandSender, @Optional @Completion("#players") Player player) {
+        if(player == null) player = (Player) commandSender;
+        player.updateInventory();
+    }
+
 
     @SubCommand("extractor")
     @Permission("cranked.admin")

@@ -28,7 +28,7 @@ public class Fat extends ArmorIncomingPVPDamageEventEnchant {
 
         if (Math.random() < (this.procChance * enchantInfo.getLevel()) && (victim.getMaxHealth() > 20) && victim.getHealth() < 20) {
             PotionEffectUtils.addPotionEffect(victim, PotionEffectType.ABSORPTION, enchantInfo.getLevel(),this.getID(), enchantInfo.getLevel());
-            super.registerCooldown(victim, this.cooldown * 20L);
+            super.registerCooldown(victim, (this.cooldown * 20L));
         }
     }
 }

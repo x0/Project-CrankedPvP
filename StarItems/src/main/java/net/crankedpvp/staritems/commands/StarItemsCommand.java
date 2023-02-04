@@ -23,5 +23,4 @@ public class StarItemsCommand extends CommandBase {
         this.plugin.getStarItemsInventory().getUI().open(player);
         player.playSound(player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
     }
-
 }

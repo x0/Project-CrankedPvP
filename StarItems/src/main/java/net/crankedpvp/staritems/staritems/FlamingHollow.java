@@ -71,7 +71,8 @@ public class FlamingHollow extends StarItem {
 
     @Override
     public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
-        super.getStarItemsPlugin().getServer().getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> this.removeFreezes(victim), 1L);
+        if(victim.getWalkSpeed() == 0.2F) return;
+        super.getStarItemsPlugin().getServer().getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> this.removeFreezes(victim), 3L);
     }
 
     private void removeFreezes(Player player) {
