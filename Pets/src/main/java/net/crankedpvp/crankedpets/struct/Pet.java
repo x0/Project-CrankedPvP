@@ -32,7 +32,10 @@ public abstract class Pet implements Listener {
 
     public abstract List<String> getPerks();
 
-    public abstract List<String> getLore();
+    public List<String> getLore() {
+        return null;
+    }
+    //make abstract if want to use ^
 
     public abstract PetType getPetType();
 
@@ -50,7 +53,7 @@ public abstract class Pet implements Listener {
             ItemStack skull = SkullUtils.getSkull(this.getTexture());
             skull = new ItemBuilder(skull).setName(this.getDisplayName())
                     //.addLore(this.getLore())
-                    .addLoreLine(this.getPetType().getLore())
+                    .addLoreLine(this.getPetType().getName() + " Pet")
                     .addLore("")
                     .addLore("&f&lAbility:")
                     .addLore(this.getPerks())
@@ -71,7 +74,7 @@ public abstract class Pet implements Listener {
         }
         ItemStack skull = SkullUtils.getSkull(this.getTexture());
         skull = new ItemBuilder(skull).setName(this.getDisplayName())
-                .addLore(this.getLore())
+                .addLore(this.getPetType().getName() + " Pet")
                 .addLore("")
                 .addLore("&f&lAbility:")
                 .addLore(this.getPerks())

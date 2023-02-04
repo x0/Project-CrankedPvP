@@ -76,7 +76,6 @@ public class StarItemsPlugin extends JavaPlugin {
         pluginManager.registerEvents(new ApplyStarItemExtractorListener(this), this);
         pluginManager.registerEvents(new PacketListeners(this), this);
         pluginManager.registerEvents(new GoldenKnifeListener(), this);
-        pluginManager.registerEvents(new PacketFixListener(this), this);
     }
 
 

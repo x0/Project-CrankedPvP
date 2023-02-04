@@ -38,7 +38,7 @@ public class SpiderPet extends Pet {
 
     @Override
     public String getDisplayName() {
-        return "&8&lSpider Pet";
+        return "&4&lSpider Pet";
     }
 
     @Override

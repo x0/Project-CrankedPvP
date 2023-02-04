@@ -29,7 +29,7 @@ public class ShieldPet extends Pet {
 
     @Override
     public String getDisplayName() {
-        return "&3&lShield Pet";
+        return "&7&lShield Pet";
     }
 
     @Override

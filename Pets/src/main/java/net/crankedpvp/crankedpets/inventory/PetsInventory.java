@@ -4,6 +4,7 @@ import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedpets.struct.PetType;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.DyeColor;
@@ -22,28 +23,30 @@ public class PetsInventory {
 
     Collection<Pet> pets = CrankedPets.getInstance().getPetRegister().getPets();
 
-    public PetsInventory() {
-        this.petsInventory = new Gui(6, "Cranked Pets");
+    public PetsInventory(PetType type) {
+        this.petsInventory = new Gui(1, type + " Pets");
         this.petsInventory.setDefaultClickAction(event -> event.setCancelled(true));
-        this.petsInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
-        this.petsInventory.updateItem(6, 5, new GuiItem(createExitItem(), event -> event.getWhoClicked().closeInventory()));
-        this.petsInventory.updateItem(1, 5, new GuiItem(createInformationItem()));
-
         for(Pet pet : pets) {
+            if(!pet.getPetType().equals(type)) continue;
             this.petsInventory.addItem(new GuiItem(pet.getItem(), event -> {
                 if(event.getWhoClicked().hasPermission("cranked.admin")) event.getWhoClicked().getInventory().addItem(pet.getItem());
+            }));
+
+            this.petsInventory.setItem(8, new GuiItem(this.createGoBackItem(), event -> {
+                event.getWhoClicked().closeInventory();
+                PetsMainInventory petsMainInventory = new PetsMainInventory();
+                petsMainInventory.getUI().open(event.getWhoClicked());
             }));
         }
     }
 
-    private ItemStack createExitItem() {
-        ItemStack item = new ItemStack(Material.BED);
-        ItemMeta meta = item.getItemMeta();
-        meta.setDisplayName(CC.translate("&cExit Pets menu"));
-        item.setItemMeta(meta);
-        return item;
+    private ItemStack createGoBackItem() {
+        ItemBuilder itemBuilder = new ItemBuilder(Material.ARROW, "&bGo Back", "&7Go back to select",
+                "&7a different tier.");
+        return itemBuilder.colorize().build();
     }
 
+    /*
     private ItemStack createInformationItem() {
         return new ItemBuilder(Material.BOOK, "&a&lCranked Pets",
                 "&7Pets are items which can be USED by",
@@ -59,11 +62,6 @@ public class PetsInventory {
                 .colorize().build();
     }
 
-    private ItemStack createFillerItem() {
-        ItemStack item = new ItemStack(Material.STAINED_GLASS_PANE, 1, DyeColor.GRAY.getData());
-        ItemMeta meta = item.getItemMeta();
-        meta.setDisplayName(CC.translate("&cCranked&fPvP"));
-        item.setItemMeta(meta);
-        return item;
-    }
+     */
+
 }

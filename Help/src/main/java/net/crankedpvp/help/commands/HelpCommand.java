@@ -7,6 +7,7 @@ import me.mattstudios.mf.annotations.SubCommand;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedmasks.inventory.MasksInventory;
 import net.crankedpvp.crankedpets.inventory.PetsInventory;
+import net.crankedpvp.crankedpets.inventory.PetsMainInventory;
 import net.crankedpvp.help.HelpPlugin;
 import net.crankedpvp.help.inventory.FactionsHelpInventory;
 import net.crankedpvp.help.inventory.HelpInventory;
@@ -48,7 +49,7 @@ public class HelpCommand extends CommandBase {
     @SubCommand("pet")
     @Alias("pets")
     public void petHelpCommand(final Player player) {
-        PetsInventory petsInventory = this.plugin.getInventoryManager().getPetsInventory();
+        PetsMainInventory petsInventory = this.plugin.getInventoryManager().getPetsInventory();
         petsInventory.getUI().open(player);
         player.playSound(player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
     }

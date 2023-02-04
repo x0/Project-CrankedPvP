@@ -29,7 +29,7 @@ public class WizardPet extends Pet {
 
     @Override
     public String getDisplayName() {
-        return "&3&lWizard Pet";
+        return "&4&lWizard Pet";
     }
 
     @Override

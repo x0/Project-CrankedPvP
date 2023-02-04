@@ -7,6 +7,7 @@ import net.crankedpvp.bosses.inventory.BossesInventory;
 import net.crankedpvp.crankedenchants.inventories.MainEnchantsUI;
 import net.crankedpvp.crankedmasks.inventory.MasksInventory;
 import net.crankedpvp.crankedpets.inventory.PetsInventory;
+import net.crankedpvp.crankedpets.inventory.PetsMainInventory;
 import net.crankedpvp.help.HelpPlugin;
 import net.crankedpvp.help.inventory.*;
 import net.crankedpvp.staritems.inventory.StarItemsInventory;
@@ -27,7 +28,7 @@ public class InventoryManager {
     private BossesInventory bossesInventory;
     private AdminArmorInventory adminArmorInventory;
     private AdminWeaponsInventory adminWeaponsInventory;
-    private PetsInventory petsInventory;
+    private PetsMainInventory petsInventory;
     private MasksInventory masksInventory;
     private StarItemsInventory starItemsInventory;
     private MainEnchantsUI enchantsInventory;
@@ -41,7 +42,7 @@ public class InventoryManager {
         this.bossesInventory = new BossesInventory();
         this.adminArmorInventory = new AdminArmorInventory();
         this.adminWeaponsInventory = new AdminWeaponsInventory();
-        this.petsInventory = new PetsInventory();
+        this.petsInventory = new PetsMainInventory();
         this.masksInventory = new MasksInventory();
         this.starItemsInventory = new StarItemsInventory();
         this.enchantsInventory = new MainEnchantsUI();

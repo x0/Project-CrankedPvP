@@ -10,6 +10,7 @@ import net.crankedpvp.crankedarmor.inventory.ArmorSetsInventory;
 import net.crankedpvp.crankedenchants.inventories.MainEnchantsUI;
 import net.crankedpvp.crankedmasks.inventory.MasksInventory;
 import net.crankedpvp.crankedpets.inventory.PetsInventory;
+import net.crankedpvp.crankedpets.inventory.PetsMainInventory;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.help.HelpPlugin;
@@ -68,7 +69,7 @@ public class PvPHelpInventory {
                 "&a&l(!) &f&nClick&r &fto view ALL pets");
         this.pvpHelpMenu.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
             event.getWhoClicked().closeInventory();
-            PetsInventory petsInventory = HelpPlugin.getInstance().getInventoryManager().getPetsInventory();
+            PetsMainInventory petsInventory = HelpPlugin.getInstance().getInventoryManager().getPetsInventory();
             petsInventory.getUI().open(event.getWhoClicked());
         }));
     }

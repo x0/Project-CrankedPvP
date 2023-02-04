@@ -5,13 +5,14 @@ import lombok.Getter;
 
 @Getter @AllArgsConstructor
 public enum PetType {
-    COMMON("&7Common Pet"),
-    RARE("&bRare Pet"),
-    MYTHIC("&eMythic Pet"),
-    SEASON("&cSeason Pet"),
-    CURSED("&4Cursed Pet")
+    COMMON("&7Common", (short) 8),
+    RARE("&bRare", (short) 3),
+    MYTHIC("&eMythic", (short) 4),
+    SEASON("&cSeason", (short) 14),
+    CURSED("&4Cursed", (short) 14)
     ;
 
 
-    private final String lore;
+    private final String name;
+    private final short data;
 }

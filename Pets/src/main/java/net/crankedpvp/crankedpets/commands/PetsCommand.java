@@ -4,6 +4,7 @@ import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedpets.inventory.PetsInventory;
+import net.crankedpvp.crankedpets.inventory.PetsMainInventory;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -15,7 +16,7 @@ public class PetsCommand extends CommandBase {
     public void mainCommand(CommandSender sender) {
         if(!(sender instanceof Player)) return;
         Player player = (Player)sender;
-        PetsInventory petsInventory = new PetsInventory();
+        PetsMainInventory petsInventory = new PetsMainInventory();
         petsInventory.getUI().open(player);
         player.playSound(player.getLocation(), Sound.CHEST_OPEN, 2.0F, 2.0F);
     }
