@@ -2,7 +2,9 @@ package net.crankedpvp.crankedmasks.masks;
 
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedutils.utils.CC;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 import java.util.Arrays;
 import java.util.List;
@@ -27,7 +29,7 @@ public class FishermanMask extends Mask {
     public List<String> getPerks() {
         return Arrays.asList(
                 "&eAbilities:",
-                "&f ● Immune to being attacked by by fishing rod.",
+                "&f ● Immune to being attacked by a fishing rod.",
                 "&f ● Enjoy a 5% damage reduction."
         );
     }
@@ -38,6 +40,13 @@ public class FishermanMask extends Mask {
                 "&f\"Not a scam. It's called fishing, not",
                 "&fphishing.\"",
                 " &7- &oFishing Businessman");
+    }
+
+    @Override
+    public void onAttacked(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
+        if(attacker instanceof Player) {
+            super.getDamageHandler().reduceDamage(5, event, this.getName());
+        }
     }
 
     @Override

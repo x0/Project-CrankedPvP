@@ -2,7 +2,9 @@ package net.crankedpvp.crankedmasks.masks;
 
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
 import java.util.List;
@@ -42,11 +44,12 @@ public class ParrotMask extends Mask {
 
     @Override
     public void onEquip(Player player) {
-
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, 3, this.getName());
     }
 
     @Override
     public void onUnequip(Player player) {
+        PotionEffectUtils.removePotionEffect(player, this.getName());
 
     }
 }

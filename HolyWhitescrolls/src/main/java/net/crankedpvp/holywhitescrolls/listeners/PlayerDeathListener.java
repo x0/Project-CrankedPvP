@@ -50,6 +50,13 @@ public class PlayerDeathListener implements Listener {
         event.getDrops().removeAll(holiedItems);
         List<ItemStack> finalHoliedItems = holiedItems.stream().map(HolyWhitescrollAPI::removeHolyWhitescrollFromItem).collect(Collectors.toList());
 
+        if(CrankedMasksAPI.hasMaskEquipped(attacker, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("davyjones"))) {
+            for(ItemStack itemStack : finalHoliedItems) {
+                if(Math.random() > 0.33) continue; //33% chance to negate
+                tryAddNegatedItem(attacker, itemStack, "&d&l[&5&lDavy Jones&d&l]");
+            }
+        }
+
         if(StarItemsAPI.playerHasStarItemInCache(attacker)) {
             /*
             if(StarItemsAPI.playerHasStarItem(attacker, "galacticvisor")) {
@@ -64,20 +71,12 @@ public class PlayerDeathListener implements Listener {
         }
 
         /*
-        if(CrankedMasksAPI.hasMaskEquipped(attacker, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("monopoly"))) {
-            for(ItemStack itemStack : finalHoliedItems) {
-                if(Math.random() > 0.33) continue; //33% chance to negate
-                tryAddNegatedItem(attacker, itemStack, "&3&l[&b&lMonopoly Mask&3&l]");
-            }
-        }
-
         if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "hellforge")) {
             for(ItemStack itemStack : finalHoliedItems) {
                 if(Math.random() > 0.15) continue; //15% chance to negate
                 tryAddNegatedItem(attacker, itemStack, "&c&l[&4&lHELLFORGE&c&l]");
             }
         }
-
          */
 
         finalHoliedItems.removeAll(this.negatedItems);

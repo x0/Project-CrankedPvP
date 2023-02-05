@@ -2,7 +2,9 @@ package net.crankedpvp.crankedmasks.masks;
 
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedutils.utils.CC;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 import java.util.Arrays;
 import java.util.List;
@@ -39,6 +41,13 @@ public class ZoidMask extends Mask {
                 "&fthose who consider themselves hardcore.",
                 "&5&oViper Nest"
         );
+    }
+
+    @Override
+    public void onAttacked(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
+        if(attacker instanceof Player) {
+            super.getDamageHandler().reduceDamage(2.5, event, this.getName());
+        }
     }
 
     @Override

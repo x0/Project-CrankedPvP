@@ -1,8 +1,11 @@
 package net.crankedpvp.crankedmasks.masks;
 
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedutils.utils.CC;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 import java.util.Arrays;
 import java.util.List;
@@ -40,6 +43,15 @@ public class MidasMask extends Mask {
                 "&fmoon, the sky... a universe of gold! - ",
                 "&fKing Midas\"",
                 " &7- &7&oMidas");
+    }
+
+    @Override
+    public void onAttack(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
+        if(victim instanceof Player) {
+            if(CrankedArmorAPI.isWeaponHeroic(((Player) victim).getItemInHand())) {
+                super.getDamageHandler().increaseDamage(5, event, this.getName());
+            }
+        }
     }
 
     @Override
