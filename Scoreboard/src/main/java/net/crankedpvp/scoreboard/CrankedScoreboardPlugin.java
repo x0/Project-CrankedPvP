@@ -47,9 +47,7 @@ public class CrankedScoreboardPlugin extends JavaPlugin {
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%ping%", getMS(1), player -> PlayerUtils.getSpoofedPing((Player) player.getPlayer()));
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%health_with_absorption%", 100, player -> {
             Player actualPlayer = (Player) player.getPlayer();
-            EntityLiving el = ((CraftPlayer)actualPlayer).getHandle();
-            float absorption = el.getAbsorptionHearts();
-            return actualPlayer.getHealth() + absorption;
+            return actualPlayer.getHealth() + ((CraftPlayer)actualPlayer).getHandle().getAbsorptionHearts();
         });
 
     }
