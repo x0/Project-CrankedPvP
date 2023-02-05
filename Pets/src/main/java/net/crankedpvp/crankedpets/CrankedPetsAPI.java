@@ -4,7 +4,9 @@ import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.PetsRegister;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -39,6 +41,7 @@ public class CrankedPetsAPI {
         }
         return false;
     }
+
 
 /*    public static boolean isPetOnCooldown(ItemStack item) {
         Pet pet = getPetFromItem(item);

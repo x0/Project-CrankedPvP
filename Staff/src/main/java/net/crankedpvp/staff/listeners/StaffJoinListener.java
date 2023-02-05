@@ -20,8 +20,9 @@ public class StaffJoinListener implements Listener {
     public void staffPlayerJoin(PlayerJoinEvent event) {
         if(event.getPlayer() == null) return;
         if(!event.getPlayer().hasPermission("cranked.staff")) return;
+        if(event.getPlayer().hasPermission("cranked.admin")) return;
         this.staffPlugin.getServer().getOnlinePlayers().stream().filter(player -> player.hasPermission("cranked.staff")).collect(Collectors.toList()).forEach(player -> {
-            player.sendMessage(CC.translate("&5[Staff] &a+ " + event.getPlayer().getName()));
+            player.sendMessage(CC.translate("&5[Staff] &a+" + event.getPlayer().getName()));
         });
     }
 
@@ -29,8 +30,9 @@ public class StaffJoinListener implements Listener {
     public void staffLeaveJoin(PlayerQuitEvent event) {
         if(event.getPlayer() == null) return;
         if(!event.getPlayer().hasPermission("cranked.staff")) return;
+        if(event.getPlayer().hasPermission("cranked.admin")) return;
         this.staffPlugin.getServer().getOnlinePlayers().stream().filter(player -> player.hasPermission("cranked.staff")).collect(Collectors.toList()).forEach(player -> {
-            player.sendMessage(CC.translate("&5[Staff] &c- " + event.getPlayer().getName()));
+            player.sendMessage(CC.translate("&5[Staff] &c-" + event.getPlayer().getName()));
         });
     }
 }
