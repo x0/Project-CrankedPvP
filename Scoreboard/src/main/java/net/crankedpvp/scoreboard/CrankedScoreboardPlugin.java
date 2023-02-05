@@ -3,13 +3,17 @@ package net.crankedpvp.scoreboard;
 import com.massivecraft.factions.FPlayers;
 import lombok.Getter;
 import me.neznamy.tab.api.TabAPI;
+import me.neznamy.tab.api.TabPlayer;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.shards.ShardsPlugin;
 import net.crankedpvp.spawners.SpawnerPlugin;
+import net.minecraft.server.v1_8_R3.EntityLiving;
+import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.potion.PotionEffectType;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -41,6 +45,12 @@ public class CrankedScoreboardPlugin extends JavaPlugin {
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%shards%", getMS(1), player -> NumberUtils.formatMoney(ShardsPlugin.getInstance().getShardsManager().getShardsUser(player.getUniqueId()).getBalance()));
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%ftop%", getMS(30), player -> SpawnerPlugin.getInstance().getFactionsTopManager().getFactionTop(FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getFaction()));
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%ping%", getMS(1), player -> PlayerUtils.getSpoofedPing((Player) player.getPlayer()));
+        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%health_with_absorption%", 100, player -> {
+            Player actualPlayer = (Player) player.getPlayer();
+            EntityLiving el = ((CraftPlayer)actualPlayer).getHandle();
+            float absorption = el.getAbsorptionHearts();
+            return actualPlayer.getHealth() + absorption;
+        });
 
     }
 
