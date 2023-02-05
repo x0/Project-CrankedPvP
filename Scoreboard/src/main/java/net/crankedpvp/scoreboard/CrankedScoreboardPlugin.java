@@ -7,6 +7,8 @@ import me.neznamy.tab.api.TabPlayer;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
+import net.crankedpvp.scoreboard.listeners.ForceUpdatePlaceholderListener;
+import net.crankedpvp.scoreboard.tasks.UpdateHealthTask;
 import net.crankedpvp.shards.ShardsPlugin;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.minecraft.server.v1_8_R3.EntityLiving;
@@ -30,6 +32,8 @@ public class CrankedScoreboardPlugin extends JavaPlugin {
     public void onEnable() {
         instance = this;
         registerFactionScoreboard();
+        this.getServer().getPluginManager().registerEvents(new ForceUpdatePlaceholderListener(), this);
+        //new UpdateHealthTask().runTaskTimer(this, 20L, 5L);
     }
 
     public void onDisable() {
@@ -45,7 +49,7 @@ public class CrankedScoreboardPlugin extends JavaPlugin {
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%shards%", getMS(1), player -> NumberUtils.formatMoney(ShardsPlugin.getInstance().getShardsManager().getShardsUser(player.getUniqueId()).getBalance()));
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%ftop%", getMS(30), player -> SpawnerPlugin.getInstance().getFactionsTopManager().getFactionTop(FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getFaction()));
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%ping%", getMS(1), player -> PlayerUtils.getSpoofedPing((Player) player.getPlayer()));
-        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%health_with_absorption%", 100, player -> {
+        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%health_with_absorption%", getMS(3), player -> {
             Player actualPlayer = (Player) player.getPlayer();
             return actualPlayer.getHealth() + ((CraftPlayer)actualPlayer).getHandle().getAbsorptionHearts();
         });
