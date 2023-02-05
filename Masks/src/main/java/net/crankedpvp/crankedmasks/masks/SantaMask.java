@@ -28,7 +28,7 @@ public class SantaMask extends Mask {
     public List<String> getPerks() {
         return Arrays.asList(
                 "&cAbilities:",
-                "&8 ● &c+2 Max Hearts"
+                "&f ● +2 Max Hearts"
         );
     }
 

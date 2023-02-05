@@ -27,8 +27,8 @@ public class VampireMask extends Mask {
     public List<String> getPerks() {
         return Arrays.asList(
                 "&4Abilities:",
-                "&8 ● &4Immune to Lifesteal",
-                "&8 ● &4Increased Lifesteal Proc Chance"
+                "&f ● Immune to Lifesteal",
+                "&f ● Increased Lifesteal Proc Chance"
         );
     }
 

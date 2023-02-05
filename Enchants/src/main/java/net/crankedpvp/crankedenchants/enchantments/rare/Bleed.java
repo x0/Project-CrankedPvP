@@ -12,6 +12,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnch
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
+import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Effect;
 import org.bukkit.GameMode;
@@ -35,9 +36,11 @@ public class Bleed extends WeaponDamageEventEnchant {
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (!(victim instanceof Player)) return;
+        Player victimPlayer = (Player) victim;
+        if(CrankedMasksAPI.hasMaskEquipped(victimPlayer, "bandage")) return;
+
         int deepWoundsLevel = CrankedEnchantsAPI.hasEnchantment(attacker, "deepwounds") ? CrankedEnchantsAPI.getEnchantmentLevel(attacker, "deepwounds") : 0;
         if (Math.random() < (this.procChance * (level + deepWoundsLevel))) {
-            Player victimPlayer = (Player) victim;
             BleedStacksCache victimBleedStack = CacheUtils.getBleedStackCache(victimPlayer);
 
             if (victimBleedStack.getLastBleedStackTime() + 30000 < System.currentTimeMillis()) {
