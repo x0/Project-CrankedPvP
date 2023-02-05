@@ -2,7 +2,9 @@ package net.crankedpvp.crankedpets.commands;
 
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
+import net.crankedpvp.crankedpets.CollarAPI;
 import net.crankedpvp.crankedpets.CrankedPets;
+import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.language.Language;
 import net.crankedpvp.crankedpets.language.LanguageHandler;
 import net.crankedpvp.crankedpets.struct.Pet;
@@ -43,6 +45,21 @@ public class AdminPetCommand extends CommandBase {
 
         if (sender instanceof Player) {
             ((Player) sender).getInventory().addItem(pet.getItem());
+        }
+    }
+
+    @SubCommand("leash")
+    @Alias("collar")
+    @WrongUsage("&cUsage: /cp leash [player]")
+    @Permission("cranked.admin")
+    public void leashCommand(final CommandSender commandSender, @Optional @Completion("#players") Player receiver) {
+        if (receiver != null) {
+            receiver.getInventory().addItem(CollarAPI.buildCollar());
+            return;
+        }
+
+        if (commandSender instanceof Player) {
+            ((Player) commandSender).getInventory().addItem(CollarAPI.buildCollar());
         }
     }
 

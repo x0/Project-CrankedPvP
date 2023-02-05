@@ -6,7 +6,9 @@ import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedpets.commands.AdminPetCommand;
 import net.crankedpvp.crankedpets.commands.PetsCommand;
 import net.crankedpvp.crankedpets.language.LanguageHandler;
+import net.crankedpvp.crankedpets.listeners.ApplyPetCollarListener;
 import net.crankedpvp.crankedpets.listeners.PetListeners;
+import net.crankedpvp.crankedpets.listeners.PlayerDeathListener;
 import net.crankedpvp.crankedpets.managers.PassivePetManager;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.PetsRegister;
@@ -49,7 +51,7 @@ public class CrankedPets extends JavaPlugin {
         this.commandManager.register(new PetsCommand());
 
         this.passivePetManager = new PassivePetManager();
-        PluginUtils.registerListeners(this, new PetListeners());
+        PluginUtils.registerListeners(this, new PetListeners(), new ApplyPetCollarListener(this), new PlayerDeathListener(this));
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, new PassivePetTask(), 60L, 20L);
     }
 
@@ -61,9 +63,7 @@ public class CrankedPets extends JavaPlugin {
     }
 
     private void registerCommandCompletion() {
-        this.commandManager.getCompletionHandler().register("#pets", input -> {
-            return this.petRegister.getPets().stream().map(Pet::getID).collect(Collectors.toList());
-        });
+        this.commandManager.getCompletionHandler().register("#pets", input -> this.petRegister.getPets().stream().map(Pet::getID).collect(Collectors.toList()));
     }
 
     @Override
