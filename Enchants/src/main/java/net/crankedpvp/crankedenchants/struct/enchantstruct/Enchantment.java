@@ -45,7 +45,7 @@ public abstract class Enchantment implements Listener {
         return this.getName().replace(" ", "").toLowerCase(Locale.ROOT);
     }
 
-    public void registerCooldown(Player player, long cooldown) {
+    public void registerCooldown(Player player, int cooldown) {
         CachedPlayer cacheManager = CacheManager.getInstance().getCachedPlayer(player);
 
         if (this instanceof HeroicEnchantment) {
