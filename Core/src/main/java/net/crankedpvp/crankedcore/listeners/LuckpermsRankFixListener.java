@@ -20,22 +20,22 @@ public class LuckpermsRankFixListener implements Listener {
                 .map(InheritanceNode::getGroupName)
                 .collect(Collectors.toList());
 
-        if (ranks.contains("explorer")) {
+        if (ranks.contains("explorer") && !event.getPlayer().isOp()) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set member");
         }
-        if (ranks.contains("corrupt")) {
+        if (ranks.contains("corrupt") && !event.getPlayer().isOp()) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set gunner");
         }
-        if (ranks.contains("medusa")) {
+        if (ranks.contains("medusa") && !event.getPlayer().isOp()) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set quartermaster");
         }
-        if (ranks.contains("dracula")) {
+        if (ranks.contains("dracula") && !event.getPlayer().isOp()) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set captain");
         }
-        if (ranks.contains("satan")) {
+        if (ranks.contains("satan") && !event.getPlayer().isOp()) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set kraken");
         }
-        if (ranks.contains("media")) {
+        if (ranks.contains("media") && !event.getPlayer().isOp()) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set youtube");
         }
 

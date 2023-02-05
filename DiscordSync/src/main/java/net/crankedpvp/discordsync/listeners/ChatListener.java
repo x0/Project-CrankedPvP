@@ -25,7 +25,7 @@ public class ChatListener implements Listener {
     private static final Set<UUID> youtuberList =  new HashSet<>();
     private static final Set<UUID> famousList =  new HashSet<>();
 
-    private static final Map<String, String> ranksAndPrefixes = new HashMap() {{
+    private static final Map<String, String> ranksAndPrefixes = new HashMap<String, String>() {{
         put("", "");
     }};
 
@@ -113,7 +113,7 @@ public class ChatListener implements Listener {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set cranked.kit.faction true");
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set cranked.kit.faction true");                        }
 
-        if (player.hasPermission("cranked.kit.youtube") && !isYoutuber(player)) {
+        if (player.hasPermission("cranked.kit.youtube") && !isYoutuber(player) && !player.isOp()) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent set gunner");
         } else if (isYoutuber(player) && !player.hasPermission("cranked.kit.youtube") && !player.isOp()) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent set youtube");
