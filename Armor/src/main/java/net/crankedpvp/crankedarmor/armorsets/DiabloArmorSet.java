@@ -1,13 +1,16 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
+import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedarmor.tasks.DiabloEffectTask;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Color;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -21,7 +24,10 @@ import java.util.List;
 public class DiabloArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
     @ConfigValue
-    private final double damagePercentIncreaseToPlayers = 25;
+    private double damagePercentIncreaseToPlayers = 25;
+
+    @ConfigValue
+    private double diabloEffectChance = 3;
 
     @Override
     public String getName() {
@@ -82,6 +88,9 @@ public class DiabloArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "DiabloSet");
+            if (Math.random() < diabloEffectChance/100) {
+                devourAbility((Player) attacked);
+            }
         }
     }
 
@@ -120,4 +129,29 @@ public class DiabloArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     public Color getColor() {
         return Color.fromRGB(219, 0, 0);
     }
-}
+
+    public void devourAbility(Player player) {
+        //DiabloEffectTask diabloEffectTask = new DiabloEffectTask(player, super.getDamageHandler());
+        //diabloEffectTask.runTaskTimer(CrankedArmor.getInstance(), 0, 100);
+    }
+
+    @Override
+    public void onWeaponAttacked(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+        if (attacker instanceof Player) {
+            super.getDamageHandler().reduceDamage(5, event, "DiabloWeapon");
+        }
+    }
+
+    @Override
+    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+        if (attacked instanceof Player) {
+            Location loc = new Location(attacker.getWorld(), attacker.getLocation().getX(),  attacker.getLocation().clone().getY()-1,  attacker.getLocation().getZ());
+            if (loc.getBlock().isLiquid()) {
+                super.getDamageHandler().increaseDamage(5, event, "DiabloWeaponLava");
+            }
+            }
+        }
+    }
+
+
+

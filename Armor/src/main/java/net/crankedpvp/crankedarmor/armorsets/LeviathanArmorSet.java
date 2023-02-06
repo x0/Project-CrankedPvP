@@ -6,14 +6,18 @@ import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Color;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,9 +25,11 @@ import java.util.List;
 public class LeviathanArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
 
     @ConfigValue
-    private final double damagePercentIncreaseToPlayers = 15;
+    private  double damagePercentIncreaseToPlayers = 15;
     @ConfigValue
-    private final double damagePercentDecreaseFromPlayers = 5;
+    private  double damagePercentDecreaseFromPlayers = 5;
+    @ConfigValue
+    private double dodgeChance = 5;
 
     @Override
     public String getName() {
@@ -86,11 +92,37 @@ public class LeviathanArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
         }
     }
 
+    @Override
+    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+        if (attacked instanceof Player) {
+            if (!ItemUtils.isAirOrNull(((Player) attacked).getItemInHand()) && ((Player) attacked).getItemInHand().getType().name().endsWith("_SWORD")) {
+                super.getDamageHandler().increaseDamage(5, event, "LeviWeaponEnemySword");
+            }
+            Location loc = new Location(attacker.getWorld(), attacker.getLocation().getX(),  attacker.getLocation().clone().getY()-1,  attacker.getLocation().getZ());
+            if (loc.getBlock().isLiquid()) {
+                super.getDamageHandler().reduceDamage(10, event, "LeviWeaponWater");
+            }
+        }
+    }
+
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
             super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "LeviathanSet");
         }
+        if (Math.random() < dodgeChance/100) {
+            super.getDamageHandler().cancelDamage(event, "LeviCancelDMG");
+        }
     }
+
+    public void onEquip(Player player) {
+        PotionEffectUtils.addExtraPotionEffect(player, PotionEffectType.HEALTH_BOOST, 2, "LeviathanExtraHealth");
+    }
+
+    public void onUnequip(Player player) {
+        PotionEffectUtils.removePotionEffect(player, "LeviathanExtraHealth");
+    }
+
+
 
     @Override
     public Material getDisplayMaterial() {

@@ -31,6 +31,10 @@
         </dependency>
         <dependency>
             <groupId>net.crankedpvp</groupId>
+            <artifactId>Armor</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
             <artifactId>Arcade</artifactId>
         </dependency>
         <dependency>

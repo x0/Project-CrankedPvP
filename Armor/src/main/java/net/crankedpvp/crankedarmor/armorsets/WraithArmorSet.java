@@ -26,11 +26,11 @@ import java.util.UUID;
 public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
     @ConfigValue
-    private final double damagePercentIncreaseToPlayers = 20;
+    private double damagePercentIncreaseToPlayers = 20;
     @ConfigValue
-    private final double damagePercentDecreaseFromPlayers = 15;
+    private double damagePercentDecreaseFromPlayers = 15;
     @ConfigValue
-    private final double wraithAbilityChance = 3;
+    private double wraithAbilityChance = 3;
 
     @ConfigValue
     private int abilityDuration = 5;
@@ -117,12 +117,12 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
             super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "WraithSet");
         }
 
-        if (Math.random() < wraithAbilityChance/100) {
+        if (Math.random() < wraithAbilityChance / 100) {
             PotionEffectUtils.addPotionEffect(attacked, PotionEffectType.INVISIBILITY, 1, "wraithAbility", abilityDuration);
             wraithDamage.add(attacked.getUniqueId());
-            Bukkit.getScheduler().runTaskLaterAsynchronously(CrankedArmor.getInstance(), ()-> {
+            Bukkit.getScheduler().runTaskLaterAsynchronously(CrankedArmor.getInstance(), () -> {
                 wraithDamage.remove(attacked.getUniqueId());
-            }, abilityDuration* 20L);
+            }, abilityDuration * 20L);
         }
     }
 
@@ -153,6 +153,13 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
     @Override
     public Color getColor() {
-        return Color.fromRGB( 248, 79, 245 );
+        return Color.fromRGB(248, 79, 245);
+    }
+
+    @Override
+    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(5, event, "WraithWeapon");
+        }
     }
 }

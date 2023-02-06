@@ -6,6 +6,7 @@ import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Color;
 import org.bukkit.Material;
@@ -14,6 +15,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +23,7 @@ import java.util.List;
 public class FortuneArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
     @ConfigValue
-    private final double damagePercentIncreaseToMobs = 20;
+    private  double damagePercentIncreaseToMobs = 20;
 
     @Override
     public String getName() {
@@ -90,6 +92,18 @@ public class FortuneArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
         }
+    }
+
+    public void onEquip(Player player) {
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.DAMAGE_RESISTANCE, 2, "FortuneRes");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.FAST_DIGGING, 3, "FortuneHaste");
+
+    }
+
+    public void onUnequip(Player player) {
+        PotionEffectUtils.removePotionEffect(player, "FortuneRes");
+        PotionEffectUtils.removePotionEffect(player, "FortuneHaste");
+
     }
 
     @Override

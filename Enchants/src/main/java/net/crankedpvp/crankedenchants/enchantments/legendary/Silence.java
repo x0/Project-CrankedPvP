@@ -1,5 +1,7 @@
 package net.crankedpvp.crankedenchants.enchantments.legendary;
 
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.events.EnchantProcOnEntityEvent;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
@@ -39,8 +41,13 @@ public class Silence extends WeaponDamageEventEnchant {
         Player victimPlayer = (Player) victimEntity;
 
         if (Math.random() < this.procChance * level) {
+
             SilenceCache silenceCache = CacheUtils.getSilenceCache(victimPlayer);
             if (silenceCache.isSilenced()) return;
+            ArmorSet armorSet = CrankedArmorAPI.getCurrentArmorSet(victimPlayer);
+            if (armorSet != null) {
+                if (armorSet.getID().equals("diablo")) return;
+            }
 
             silenceCache.setSilenced(true);
 

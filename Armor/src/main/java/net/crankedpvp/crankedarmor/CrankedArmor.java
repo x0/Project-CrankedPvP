@@ -11,7 +11,9 @@ import net.crankedpvp.crankedarmor.listeners.*;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedarmor.struct.config.ArmorConfigManager;
+import net.crankedpvp.crankedarmor.tasks.InfernoBleedTask;
 import net.crankedpvp.crankedarmor.tasks.PirateFireEffectTask;
+import net.crankedpvp.crankedarmor.tasks.RoverLanternTask;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -29,6 +31,8 @@ public class CrankedArmor extends JavaPlugin {
     private LanguageHandler languageHandler;
     private ArmorConfigManager armorConfigManager;
     private PirateFireEffectTask pirateFireEffectTask;
+    private InfernoBleedTask infernoBleedTask;
+    private RoverLanternTask roverLanternTask;
 
     @Override
     public void onEnable() {
@@ -48,6 +52,8 @@ public class CrankedArmor extends JavaPlugin {
         this.commandManager.register(new DebugArmorSetCommand());
         this.commandManager.register(new HeroicArmorSetCommand(this));
         this.pirateFireEffectTask = new PirateFireEffectTask();
+        this.infernoBleedTask = new InfernoBleedTask();
+        this.roverLanternTask = new RoverLanternTask();
         this.registerTasks();
         this.registerListeners();
     }
@@ -69,6 +75,9 @@ public class CrankedArmor extends JavaPlugin {
 
     public void registerTasks() {
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, pirateFireEffectTask, 20L, 40L);
+        Bukkit.getScheduler().scheduleSyncRepeatingTask(this, infernoBleedTask, 20L, 20L);
+        Bukkit.getScheduler().scheduleSyncRepeatingTask(this, roverLanternTask, 20L, 1L);
+
     }
 
 

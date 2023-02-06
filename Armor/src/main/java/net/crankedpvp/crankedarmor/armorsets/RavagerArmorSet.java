@@ -1,29 +1,46 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
+import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.FactionUtils;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.Color;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class RavagerArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
     @ConfigValue
-    private final double damagePercentIncreaseToPlayers = 15;
+    private  double damagePercentIncreaseToPlayers = 15;
     @ConfigValue
-    private final double damagePercentDecreaseFromPlayers = 10;
+    private  double damagePercentDecreaseFromPlayers = 10;
+    @ConfigValue
+    private double ravagerAbilityChance = 7;
+    @ConfigValue
+    private double antiBlockPlaceChance = 5;
+    @ConfigValue
+    private int antiBlockPlaceDuration = 5;
+
+    public static List<UUID> antiBlockPlace = new ArrayList<>();
 
     @Override
     public String getName() {
@@ -83,13 +100,27 @@ public class RavagerArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "LeviathanSet");
+            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "RavagerArmorSet");
+            if (!CrankedArmorAPI.isArmorSet((ItemStack) attacked)) {
+                super.getDamageHandler().increaseDamage(25, event, "RavagerArmorSetNoArmorset");
+
+            }
         }
     }
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
-            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "LeviathanSet");
+            Location loc = new Location(attacker.getWorld(), attacker.getLocation().getX(),  attacker.getLocation().clone().getY()-1,  attacker.getLocation().getZ());
+            if (loc.getBlock().isLiquid()) {
+                super.getDamageHandler().reduceDamage(15, event, "RavagerArmorSetWater");
+            } else {
+                super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "RavagerArmorSet");
+            }
+        }
+        if (Math.random() < ravagerAbilityChance/100) {
+            if (FactionUtils.isInsideOwnFaction(attacked)) {
+                PotionEffectUtils.addPotionEffect(attacked, PotionEffectType.DAMAGE_RESISTANCE, 2, "RavagerAbility", 5);
+            }
         }
     }
 
@@ -122,4 +153,24 @@ public class RavagerArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     public Color getColor() {
         return Color.fromRGB( 34, 166, 255 );
     }
+
+
+    @Override
+    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+        if (attacked instanceof Player) {
+            if (ItemUtils.isAirOrNull(((Player) attacked).getItemInHand())) return;
+            if (((Player) attacked).getItemInHand().getType().isBlock()) {
+                super.getDamageHandler().increaseDamage(5, event, "RavagerWeapon");
+            }
+            if (Math.random() < antiBlockPlaceChance) {
+                if (antiBlockPlace.contains(attacked.getUniqueId())) return;
+                antiBlockPlace.add(attacked.getUniqueId());
+               attacked.sendMessage(CC.translate("&9&l* RAVAGER SWORD ANTI BLOCK PLACE &7[5s] &9&l*"));
+                Bukkit.getScheduler().runTaskLaterAsynchronously(CrankedArmor.getInstance(), ()-> {
+                    antiBlockPlace.remove(attacked.getUniqueId());
+                }, antiBlockPlaceDuration* 20L);
+            }
+        }
+    }
+
 }
