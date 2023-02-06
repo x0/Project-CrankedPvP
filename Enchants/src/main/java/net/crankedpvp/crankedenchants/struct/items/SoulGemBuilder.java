@@ -19,16 +19,17 @@ public class SoulGemBuilder extends CustomItem {
                 .setName(this.getSoulGemName(soulAmount))
                 .addLore(
                         "",
-                        "&c&l*&r &cClick this item to toggle &nSoul Mode&r",
-                        "&7While in Soul Mode your ACTIVE god tier",
-                        "&7enchantment will activate and drain souls",
-                        "&7for as long as the mode is enabled.",
+                        "&fUse this gem to go into &e&lSoul mode&f.",
+                        "&fWhile in Soul Mode. all your &nactive&r",
+                        "&dSoul&f enchants will start proc-ing.",
+                        "&fThe amount of souls will drain as",
+                        "&fenchants proc successfully",
                         "",
-                        "&c&l*&r &7Use &c&n/splitsouls&r &7with this item",
+                        "&7Use &6&n/splitsouls&r &7with this item",
                         "&7to split souls off of it.",
                         "",
-                        "&c&l*&r &7Stack other &cSoul Gems&r &7ontop of this",
-                        "&7one to combine their soul count."
+                        "&7Place me on another &6&lSoul Gems&7 to",
+                        "&7combine the amount of Souls."
                 )
                 .colorize()
                 .build();
@@ -77,18 +78,21 @@ public class SoulGemBuilder extends CustomItem {
     }
 
     private String getSoulGemName(int soulAmount) {
-        return CC.translate("&c&lSoul Gem [" + getColor(soulAmount) + soulAmount + "&c&l]");
+        return CC.translate("&8» &6&lSoul Gem [" + getColor(soulAmount) + soulAmount + "&6&l] &8«");
     }
 
     private static String getColor(int amount) {
+        if (amount >= 20000) {
+            return ChatColor.DARK_PURPLE.toString();
+        }
         if (amount >= 5000) {
-            return ChatColor.DARK_RED.toString() + ChatColor.BOLD.toString();
+            return ChatColor.DARK_RED.toString();
         }
         if (amount >= 1000) {
-            return ChatColor.GOLD.toString() + ChatColor.BOLD.toString();
+            return ChatColor.RED.toString();
         }
         if (amount >= 500) {
-            return ChatColor.AQUA.toString();
+            return ChatColor.BLUE.toString();
         }
         if (amount >= 100) {
             return ChatColor.GREEN.toString();

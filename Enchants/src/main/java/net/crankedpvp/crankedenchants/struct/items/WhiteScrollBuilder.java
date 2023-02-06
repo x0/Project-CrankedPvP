@@ -12,11 +12,14 @@ public class WhiteScrollBuilder extends CustomItem {
         super(NbtTags.WHITE_SCROLL_DATA_STRING);
 
         ItemStack itemStack = new ItemBuilder(Material.EMPTY_MAP)
-                .setName("&fWhite Scroll")
+                .setName("&8» &a&lWhite Scroll&8 «")
                 .addLore(
-                        "&fPrevent an item from being destroyer",
-                        "&fdue to a failed Enchantment Book.",
-                        "&ePlace scroll on item to apply"
+                        "",
+                        "&fIf an enchantment rune or scroll fails to",
+                        "&fapply onto an item, this will prevent",
+                        "&fthe item from being destroyed.",
+                        "",
+                        "&7&oPlace this on an item to use it."
                 )
                 .colorize()
                 .build();

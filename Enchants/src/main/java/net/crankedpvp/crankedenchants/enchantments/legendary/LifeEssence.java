@@ -13,6 +13,8 @@ public class LifeEssence extends ArmorIncomingPVPDamageEventEnchant {
 
     @ConfigValue
     private double procChance = 0.008;
+    @ConfigValue
+    private int cooldown = 10;
 
     public LifeEssence() {
         super("Life Essence", EnchantTier.LEGENDARY, true, 3, GearType.ARMOR, "Chance to regain half a heart when you", "receive damage.");
@@ -24,7 +26,7 @@ public class LifeEssence extends ArmorIncomingPVPDamageEventEnchant {
 
         if (Math.random() < this.procChance * enchantInfo.getLevel()) {
             this.getDamageHandler().healEntity(victim, 1, this.getName());
-            super.registerCooldown(victim, 10);
+            super.registerCooldown(victim, cooldown);
         }
     }
 }
