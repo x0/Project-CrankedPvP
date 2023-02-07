@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.cooldown.DiabloDevourEfectCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
@@ -8,6 +9,7 @@ import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedarmor.tasks.DiabloEffectTask;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -89,6 +91,7 @@ public class DiabloArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "DiabloSet");
             if (Math.random() < diabloEffectChance/100) {
+                if (CooldownUtils.isCooldownActive((Player) attacked, "diabloEffect")) return;
                 devourAbility((Player) attacked);
             }
         }
@@ -130,9 +133,10 @@ public class DiabloArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
         return Color.fromRGB(219, 0, 0);
     }
 
-    public void devourAbility(Player player) {
-        //DiabloEffectTask diabloEffectTask = new DiabloEffectTask(player, super.getDamageHandler());
-        //diabloEffectTask.runTaskTimer(CrankedArmor.getInstance(), 0, 100);
+    public void devourAbility(Player attacked) {
+        CooldownUtils.registerCooldown(attacked, new DiabloDevourEfectCooldown("diabloEffect", 90));
+        DiabloEffectTask diabloEffectTask = new DiabloEffectTask(attacked, super.getDamageHandler());
+        diabloEffectTask.runTaskTimer(CrankedArmor.getInstance(), 0, 100);
     }
 
     @Override
