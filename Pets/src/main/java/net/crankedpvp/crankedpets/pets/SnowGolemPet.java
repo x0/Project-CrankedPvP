@@ -1,0 +1,94 @@
+package net.crankedpvp.crankedpets.pets;
+
+import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedpets.CrankedPets;
+import net.crankedpvp.crankedpets.CrankedPetsAPI;
+import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
+import net.crankedpvp.crankedpets.struct.Pet;
+import net.crankedpvp.crankedpets.struct.PetType;
+import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedutils.utils.Arrow;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.potion.PotionEffectType;
+
+import java.util.*;
+
+public class SnowGolemPet extends Pet implements Listener {
+
+    private Set<Player> proced = Collections.emptySet();
+
+    @ConfigValue
+    private int duration = 7;
+
+    @ConfigValue
+    private int cooldown = 300;
+
+    @Override
+    public String getName() {
+        return "Snow Golem";
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "&c&lSnow Golem Pet";
+    }
+
+    @Override
+    public String getTexture() {
+        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzIwMGExZDc2YTJiODMwMjUyZTAxN2MyMDJjZDUwYzlhM2NkNjIzYjQ5MTdlZDc4NjYxYTlhMzcyNjBhNDE5MSJ9fX0=";
+    }
+
+    @Override
+    public List<String> getPerks() {
+        return Arrays.asList(
+                "&fBecome immune to taking damage in",
+                "&fexchange for the ability to attack",
+                "&ffor a short period of time"
+        );
+    }
+
+    @Override
+    public List<String> getLore() {
+        return Collections.emptyList();
+    }
+
+    @Override
+    public PetType getPetType() {
+        return PetType.SEASON;
+    }
+
+
+    @Override
+    public int getCooldownInSeconds() {
+        return cooldown;
+    }
+
+    @Override
+    public void procAbility(Player player) {
+        CooldownUtils.registerCooldown(player, new PetCooldown(getID(), getCooldownInSeconds()));
+        this.proced.add(player);
+        CrankedPets.getInstance().getServer().getScheduler().runTaskLater(CrankedPets.getInstance(), () -> this.proced.remove(player), this.duration * 20L);
+    }
+
+    @EventHandler
+    public void onEntityDamage(EntityDamageByEntityEvent event) {
+        if(event.getDamager() instanceof Player && event.getEntity() instanceof Player) {
+
+            Player damager = (Player) event.getDamager();
+            Player entity = (Player) event.getEntity();
+
+            if(this.proced.contains(damager) || this.proced.contains(entity)) {
+                event.setCancelled(true);
+                damager.sendMessage(CC.translate("&c&lSnow Golem &8" + Arrow.arrow() + " &eNo damage was dealt due to the Snow Golem Pet"));
+            }
+        }
+    }
+
+}

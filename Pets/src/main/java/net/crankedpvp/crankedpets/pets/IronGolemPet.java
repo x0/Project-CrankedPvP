@@ -42,8 +42,7 @@ public class IronGolemPet extends Pet {
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&7Gain temporary",
-                "&7extra hearts."
+                "&fGain temporary absorption hearts."
         );
     }
 

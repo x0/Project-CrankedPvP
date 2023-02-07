@@ -8,6 +8,10 @@ import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Command("lore")
 public class LoreCommand extends CommandBase {
 
@@ -27,7 +31,9 @@ public class LoreCommand extends CommandBase {
             return;
         }
         ItemBuilder itemBuilder = new ItemBuilder(player.getItemInHand());
-        itemBuilder.addLore(String.join(" ", text));
+        List<String> listOfStrings = Arrays.stream(text).collect(Collectors.toList());
+        listOfStrings.remove(0);
+        itemBuilder.addLore(String.join(" ", listOfStrings));
         player.setItemInHand(itemBuilder.colorize().build());
         player.updateInventory();
         player.sendMessage(CC.translate("&aSuccessfully &nadded&a lore line to your item"));

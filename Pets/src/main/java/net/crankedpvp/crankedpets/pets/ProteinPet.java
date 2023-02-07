@@ -41,7 +41,7 @@ public class ProteinPet extends Pet {
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&7Gives all allies within an 8 block",
+                "&fGives all allies within an 8 block",
                 "&fradius a temporary Strength buff",
                 "&ffor four seconds."
         );

@@ -31,7 +31,7 @@ public class PigPet extends Pet implements PassivePet {
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&7Gain a permanent saturation effect"
+                "&fGain a permanent saturation effect"
         );
     }
 

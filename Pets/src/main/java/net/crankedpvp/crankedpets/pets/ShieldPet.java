@@ -40,8 +40,7 @@ public class ShieldPet extends Pet {
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&7Gain temporary",
-                "&7resistance effect."
+                "&fGain a temporary resistance effect."
         );
     }
 

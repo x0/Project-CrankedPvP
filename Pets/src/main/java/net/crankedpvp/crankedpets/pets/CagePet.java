@@ -53,8 +53,8 @@ public class CagePet extends Pet {
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&7Summons a dimensional",
-                "&7cage for 7 seconds."
+                "&fSummons a dimensional",
+                "&fcage for 7 seconds."
         );
     }
 

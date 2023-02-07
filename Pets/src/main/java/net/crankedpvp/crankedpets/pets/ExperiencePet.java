@@ -50,8 +50,8 @@ public class ExperiencePet extends Pet {
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&7Gain an EXP multiplier",
-                "&7for 5 minutes."
+                "&fGain an EXP multiplier",
+                "&ffor 5 minutes."
         );
     }
 

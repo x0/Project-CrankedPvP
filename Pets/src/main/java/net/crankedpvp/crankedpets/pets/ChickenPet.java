@@ -31,7 +31,7 @@ public class ChickenPet extends Pet implements PassivePet {
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&7Gain a permanent speed effect"
+                "&fGain a permanent speed effect"
         );
     }
 

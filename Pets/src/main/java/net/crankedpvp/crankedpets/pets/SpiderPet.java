@@ -49,8 +49,8 @@ public class SpiderPet extends Pet {
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&7Trap nearby enemies in",
-                "&7a sticky cobweb"
+                "&fTrap nearby enemies in",
+                "&fa sticky cobweb"
         );
     }
 

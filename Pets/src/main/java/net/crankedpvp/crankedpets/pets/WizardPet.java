@@ -40,8 +40,8 @@ public class WizardPet extends Pet {
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&7Give yourself " + this.amountOfPotions + " instant",
-                "&7health two potions"
+                "&fGive yourself " + this.amountOfPotions + " instant",
+                "&fhealth two potions"
         );
     }
 
