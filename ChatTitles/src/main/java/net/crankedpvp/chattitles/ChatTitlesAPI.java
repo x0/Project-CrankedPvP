@@ -51,7 +51,8 @@ public class ChatTitlesAPI {
     }
 
     public static ItemStack buildVoucher(String titleID) {
-        ItemBuilder itemBuilder = new ItemBuilder(Material.PAPER, "&b&lTITLE \"&f" + plugin.getTitleRegister().getTitle(titleID).getFancyName() + "&b&l\"");
+        //ItemBuilder itemBuilder = new ItemBuilder(Material.PAPER, "&b&lTITLE \"&f" + plugin.getTitleRegister().getTitle(titleID).getFancyName() + "&b&l\"");
+        ItemBuilder itemBuilder = new ItemBuilder(Material.PAPER, "&8<" + plugin.getTitleRegister().getTitle(titleID).getFancyName() + "&8> &fTag");
         itemBuilder.setLore("&7Right-Click this title voucher to permanently", "&7unlock the &f" + ChatColor.stripColor(plugin.getTitleRegister().getTitle(titleID).getFancyName()) + " &7title on cranked");
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("titleID", titleID);
