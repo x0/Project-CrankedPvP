@@ -28,31 +28,31 @@ public class MonthlyCrate {
 
     private final List<Reward> rewards;
 
+
     public List<String> getLore(String playerName) {
         List<String> newLore = new ArrayList<>();
-        lore.forEach(line -> {
+        for(String line : lore) {
             if(line.contains("rewards%")) {
                 String color = line.split("color-")[1].replace("%", "");
                 LootType lootType = LootType.valueOf(line.split("-")[0].toUpperCase().replace("%", ""));
-                Stream<Reward> rewardStream = this.getRewards()
-                        .stream()
-                        .filter(reward -> reward.getLootType() == lootType);
+                Stream<Reward> rewardStream = this.rewards.stream().filter(reward -> reward.getLootType() == lootType);
                 rewardStream.forEach(reward -> {
                     ItemStack itemStack = reward.getItemStack();
-                    String amount = itemStack.getAmount() <= 1 ? "" : "&f&l" + itemStack.getAmount() + "x &r";
-                    amount = CC.translate(color + amount);
+                    String amount = itemStack.getAmount() <= 1 ? "&f&l* " : "&f&l* " + itemStack.getAmount() + "x &r";
+                    amount = CC.translate(amount);
                     if(reward.getGetSpecialName() == null || reward.getGetSpecialName().equals("null")) {
-                        lore.add(amount + reward.getItemStack().getItemMeta().getDisplayName());
+                        newLore.add(amount + reward.getItemStack().getItemMeta().getDisplayName());
                     } else {
-                        lore.add(amount + reward.getGetSpecialName());
+                        newLore.add(amount + reward.getGetSpecialName());
                     }
                 });
             } else {
                 newLore.add(line.replace("%player%", playerName));
             }
-        });
+        }
         return newLore;
     }
+
 
     public ItemStack createMonthlyCrate(int amount, Player player) {
         String playerName = (player == null) ? "Console" : player.getName();
