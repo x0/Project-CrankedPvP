@@ -8,6 +8,8 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 public class ProxyPatchTask extends BukkitRunnable {
 
+    private int count = 0;
+
     private List<String> playerNames = Arrays.asList(
             "Haru_s",
             "Xx_Madr1",
@@ -84,10 +86,11 @@ public class ProxyPatchTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        for(String playerName : this.playerNames) {
-            if(Bukkit.getPlayer(playerName) != null) continue; // continue if player exists :p
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "spoof add " + playerName);
-        }
+        if(this.count >= this.playerNames.size()-1) this.count = 0;
+        String playerName = this.playerNames.get(this.count);
+        if(Bukkit.getPlayer(playerName) != null) return;
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "spoof add " + playerName);
+
     }
 
     public void end() {

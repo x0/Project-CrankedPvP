@@ -22,7 +22,7 @@ public class ZoidMask extends Mask {
 
     @Override
     public String getTexture() {
-        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTIxNjJkY2VmZmFjOTU3NDI5OGY5N2MyN2E3YWMyMzg2N2NjNTczYTlhMmYxNzg5ZDNkYjc2ZWE0ZDhlZDE1OSJ9fX0=";
+        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTU4MjZiYTUwMTVkNjE2NjM0YjYyYmQxZGM2MWZhOTJlMTIxZDQ1MzIyNmQ4ZDc4MGVlMjFhMTg0MWE2ZDdjMyJ9fX0=";
     }
 
     @Override

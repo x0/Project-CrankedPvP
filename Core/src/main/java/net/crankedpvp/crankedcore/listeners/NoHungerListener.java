@@ -8,7 +8,8 @@ import org.bukkit.event.entity.FoodLevelChangeEvent;
 public class NoHungerListener implements Listener {
     @EventHandler
     public void onLoseHunger(FoodLevelChangeEvent e) {
-        if (e.getEntity() instanceof Player)
+        if (e.getEntity() instanceof Player) {
             e.setCancelled(true);
+        }
     }
 }

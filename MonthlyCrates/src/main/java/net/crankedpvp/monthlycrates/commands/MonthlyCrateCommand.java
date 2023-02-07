@@ -112,6 +112,7 @@ public class MonthlyCrateCommand extends CommandBase {
                 yamlConfiguration.set("rewards." + itemName + player.getItemInHand().getAmount() + ".item", toBase64);
                 yamlConfiguration.set("rewards." + itemName + player.getItemInHand().getAmount() + ".chance", chance);
                 yamlConfiguration.set("rewards." + itemName + player.getItemInHand().getAmount() + ".loot-type", lootType.name());
+                yamlConfiguration.set("rewards." + itemName + player.getItemInHand().getAmount() + ".special-name", player.getItemInHand().getItemMeta().getDisplayName());
                 yamlConfiguration.save(file);
                 player.sendMessage(Utils.fixColor("&aAdded Item to monthlycrate: " + name));
                 player.playSound(player.getLocation(), Sound.LEVEL_UP, 2.0F, 2.0F);

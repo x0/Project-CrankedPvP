@@ -12,6 +12,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
@@ -49,44 +51,30 @@ public abstract class Pet implements Listener {
 
 
     public ItemStack getItem() {
-        if (!(this instanceof PassivePet)) {
-            ItemStack skull = SkullUtils.getSkull(this.getTexture());
-            skull = new ItemBuilder(skull).setName(this.getDisplayName())
-                    //.addLore(this.getLore())
-                    .addLoreLine(this.getPetType().getName() + " Pet")
-                    .addLore("")
-                    .addLore("&f&lAbility:")
-                    .addLore(this.getPerks())
-                    .addLore("")
-                    .addLore("&f&lCooldown:")
-                    .addLore("&7" + TimeUtils.formatSeconds(this.getCooldownInSeconds()))
-                    .addLore("")
-                    .addLore("&a&lACTIVE")
-                    .colorize()
-                    .build();
-            NBTItem wrapper = new NBTItem(skull);
-            wrapper.setString("cosmicType", "pet");
-            NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
-            cosmicData.setString("petType", this.getID());
-            //cosmicData.setLong("lastUsed", -1L);
-
-            return wrapper.getItem();
+        List<String> lore = new ArrayList<>();
+        lore.add(this.getPetType().getName() + " Pet");
+        lore.add("");
+        lore.add(this instanceof PassivePet ? "&e&lPASSIVE" : "&a&lACTIVE");
+        lore.addAll(this.getPerks());
+        if(!(this instanceof PassivePet)) {
+            lore.add("");
+            lore.add("&f&lCooldown:");
+            lore.add("&7" + TimeUtils.formatSeconds(this.getCooldownInSeconds()));
         }
+        lore.add("");
+        lore.add("&e&lLevel: 100");
+        lore.add("&e&lEXP: 0/10100");
+        lore.add("&c;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;");
+
         ItemStack skull = SkullUtils.getSkull(this.getTexture());
-        skull = new ItemBuilder(skull).setName(this.getDisplayName())
-                .addLore(this.getPetType().getName() + " Pet")
-                .addLore("")
-                .addLore("&f&lAbility:")
-                .addLore(this.getPerks())
-                .addLore("")
-                .addLore("&e&lPASSIVE")
+        skull = new ItemBuilder(skull).setName(this.getDisplayName() + " &7[Level 100]")
+                .setLore(lore)
                 .colorize()
                 .build();
         NBTItem wrapper = new NBTItem(skull);
         wrapper.setString("cosmicType", "pet");
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
         cosmicData.setString("petType", this.getID());
-        //cosmicData.setLong("lastUsed", -1L);
         return wrapper.getItem();
     }
 }

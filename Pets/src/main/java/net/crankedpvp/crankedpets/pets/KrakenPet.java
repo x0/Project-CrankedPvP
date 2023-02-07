@@ -37,8 +37,8 @@ public class KrakenPet extends Pet implements PassivePet {
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&7Deal more outgoing damage",
-                "&7while submerged in water"
+                "&fDeal more outgoing damage",
+                "&fwhile submerged in water"
         );
     }
 

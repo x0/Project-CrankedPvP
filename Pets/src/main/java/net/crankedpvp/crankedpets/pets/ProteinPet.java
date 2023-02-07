@@ -1,19 +1,24 @@
 package net.crankedpvp.crankedpets.pets;
 
 import com.massivecraft.factions.util.RelationUtil;
+import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.PetType;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
-import net.crankedpvp.crankedutils.utils.FactionUtils;
-import net.crankedpvp.crankedutils.utils.PlayerUtils;
-import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import net.crankedpvp.crankedutils.utils.*;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 public class ProteinPet extends Pet {
+
+    @ConfigValue
+    private int potionLevel = 4;
 
     @ConfigValue
     private int cooldown = 300;
@@ -36,7 +41,7 @@ public class ProteinPet extends Pet {
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&7Gives all allies within an 8 block",
+                "&fGives all allies within an 8 block",
                 "&fradius a temporary Strength buff",
                 "&ffor four seconds."
         );
@@ -54,9 +59,11 @@ public class ProteinPet extends Pet {
 
     @Override
     public void procAbility(Player player) {
+        CooldownUtils.registerCooldown(player, new PetCooldown(getID(), getCooldownInSeconds()));
         PlayerUtils.getNearbyPlayers(player, 8)
                 .stream()
                 .filter(loopPlayer -> !FactionUtils.cantPvPFaction(loopPlayer, player))
-                .forEach(loopPlayer -> PotionEffectUtils.addPotionEffect(loopPlayer, PotionEffectType.INCREASE_DAMAGE, 4, this.getName(), 4));
+                .forEach(loopPlayer -> PotionEffectUtils.addPotionEffect(loopPlayer, PotionEffectType.INCREASE_DAMAGE, this.potionLevel, this.getName(), 4));
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.INCREASE_DAMAGE, this.potionLevel, this.getName(), 4);
     }
 }

@@ -49,10 +49,10 @@ public class TitanPet extends Pet implements Listener {
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&7Clear all debuffs",
-                "&71.1x Outgoing damage (5s)",
-                "&71.15x Outgoing critical damage (5s)",
-                "&7Automatic /fix all"
+                "&f* Clear all debuffs",
+                "&f* 1.1x Outgoing damage (5s)",
+                "&f* 1.15x Outgoing critical damage (5s)",
+                "&f* Automatic /fix all"
         );
     }
 

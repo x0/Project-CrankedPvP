@@ -82,10 +82,7 @@ public class DamageHandler {
         if (!(event.getEntity() instanceof LivingEntity)) return;
         if (!(event.getDamager() instanceof LivingEntity)) return;
 
-        LivingEntity victim = ((LivingEntity) event.getEntity());
-        LivingEntity attacker = ((LivingEntity) event.getDamager());
-
-        if (!WorldGuardUtils.canPvPInRegion(attacker) || !WorldGuardUtils.canPvPInRegion(victim)) return;
+        if (event.getDamage() <= 0) return;
         double oldDamage = event.getDamage();
         double newDamage = oldDamage * increaseAmount;
         if (this.plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY).getConfig().getBoolean("debug-enabled")) {
@@ -99,7 +96,7 @@ public class DamageHandler {
     }
 
     private void reduceDamage(double amountInPercentage, EntityDamageEvent event, String damageCause, double decreaseAmount) {
-        if (!WorldGuardUtils.canPvPInRegion(event.getEntity().getLocation())) return;
+        if (event.getDamage() <= 0) return;
 
         double oldDamage = event.getDamage();
         double newDamage = event.getDamage() * decreaseAmount;

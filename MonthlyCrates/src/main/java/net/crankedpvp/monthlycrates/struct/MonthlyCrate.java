@@ -3,6 +3,7 @@ package net.crankedpvp.monthlycrates.struct;
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.RandomUtils;
 import net.crankedpvp.monthlycrates.utils.ItemBuilder;
 import org.bukkit.Material;
@@ -14,6 +15,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Getter @AllArgsConstructor
 public class MonthlyCrate {
@@ -26,28 +28,31 @@ public class MonthlyCrate {
 
     private final List<Reward> rewards;
 
+
     public List<String> getLore(String playerName) {
         List<String> newLore = new ArrayList<>();
-        lore.forEach(line -> {
+        for(String line : lore) {
             if(line.contains("rewards%")) {
                 String color = line.split("color-")[1].replace("%", "");
                 LootType lootType = LootType.valueOf(line.split("-")[0].toUpperCase().replace("%", ""));
-                newLore.addAll(getRewards().stream()
-                        .filter(reward -> reward.getLootType() == lootType)
-                        .map(Reward::getItemStack)
-                        .filter(itemStack -> (itemStack.hasItemMeta() && itemStack.getItemMeta().hasDisplayName()))
-                        .map(itemStack -> color + " * " + getStringLineByAmount(itemStack) + itemStack.getItemMeta().getDisplayName()).collect(Collectors.toList()));
+                Stream<Reward> rewardStream = this.rewards.stream().filter(reward -> reward.getLootType() == lootType);
+                rewardStream.forEach(reward -> {
+                    ItemStack itemStack = reward.getItemStack();
+                    String amount = itemStack.getAmount() <= 1 ? "&f&l* " : "&f&l* " + itemStack.getAmount() + "x &r";
+                    amount = CC.translate(amount);
+                    if(reward.getGetSpecialName() == null || reward.getGetSpecialName().equals("null")) {
+                        newLore.add(amount + reward.getItemStack().getItemMeta().getDisplayName());
+                    } else {
+                        newLore.add(amount + reward.getGetSpecialName());
+                    }
+                });
             } else {
                 newLore.add(line.replace("%player%", playerName));
             }
-        });
-
+        }
         return newLore;
     }
 
-    private String getStringLineByAmount(ItemStack itemStack) {
-        return itemStack.getAmount() == 1 ? "" : itemStack.getAmount() + "x ";
-    }
 
     public ItemStack createMonthlyCrate(int amount, Player player) {
         String playerName = (player == null) ? "Console" : player.getName();

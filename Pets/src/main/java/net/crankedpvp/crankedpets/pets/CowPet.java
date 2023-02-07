@@ -29,8 +29,8 @@ public class CowPet extends Pet implements PassivePet {
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&7Negate all negative",
-                "&7potion effects."
+                "&fNegate all negative",
+                "&fpotion effects."
         );
     }
 

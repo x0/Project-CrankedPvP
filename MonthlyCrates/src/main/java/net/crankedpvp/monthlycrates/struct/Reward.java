@@ -11,5 +11,6 @@ public class Reward {
     private final ItemStack itemStack;
     private final double chance;
     private final LootType lootType;
+    private final String getSpecialName;
 
 }

@@ -62,9 +62,9 @@ public class MonthlyCratesPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
-
         instance = null;
-
+        this.monthlyCrateManager = null;
+        this.commandManager = null;
     }
 
 

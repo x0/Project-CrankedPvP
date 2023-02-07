@@ -26,7 +26,6 @@ public class Banish extends ArmorOutgoingPVPDamageEventEnchant {
     @Override
     public void runOutgoingDamageEvent(EntityDamageByEntityEvent event, Player attacker, LivingEntity victim, EnchantInfo enchantInfo) {
         if (!this.bossManager.isBoss(victim)) return;
-
         super.getDamageHandler().increaseDamage(this.damageIncreasePercent * enchantInfo.getLevel(), event, this.getName());
     }
 }

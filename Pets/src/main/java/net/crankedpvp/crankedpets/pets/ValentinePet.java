@@ -41,8 +41,7 @@ public class ValentinePet extends Pet {
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&7Gain temporary",
-                "&7regeneration effect."
+                "&fGain a temporary regeneration effect."
         );
     }
 
