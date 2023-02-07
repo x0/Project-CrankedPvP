@@ -1,12 +1,13 @@
 package net.crankedpvp.loottable;
 
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.RandomUtils;
 import net.crankedpvp.loottable.data.LootTable;
 import net.crankedpvp.loottable.data.LootTableManager;
 import net.crankedpvp.loottable.struct.LootTableType;
+import org.bukkit.Bukkit;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
@@ -18,6 +19,10 @@ public class LootTableAPI {
 
     public static ItemStack getRandomLootItem(LootTableType lootTableType) {
         LootTable lootTable = lootTableManager.getLootTable(lootTableType);
+        if (lootTable.getLootMap().isEmpty()) {
+            Bukkit.getConsoleSender().sendMessage(CC.translate("&c[LootTableAPI] LootTable " + lootTableType.getFancy() + " is empty, cannot get item, returned null instead."));
+            return null;
+        }
         return RandomUtils.getRandomItem(lootTable.getLootMap());
     }
 

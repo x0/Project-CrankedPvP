@@ -29,6 +29,9 @@ import net.crankedpvp.underworld.tasks.UnderworldPlayersSaveTask;
 import net.crankedpvp.underworld.tasks.WaveSpawnerHologramUpdateTask;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -107,5 +110,11 @@ public class UnderworldPlugin extends JavaPlugin {
 
         this.underworldPlayerManager.saveAll();
         this.underworldLevelManager.saveAll();
+
+        for (Entity entity : Bukkit.getWorld(UNDERWORLD_WORLD_NAME).getEntities()) {
+            if (entity instanceof LivingEntity && !(entity instanceof Player)) {
+                entity.remove();
+            }
+        }
     }
 }
