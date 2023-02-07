@@ -5,6 +5,7 @@ import net.crankedpvp.bosses.struct.BossGear;
 import net.crankedpvp.bosses.struct.BossPhaseInfo;
 import net.crankedpvp.bosses.struct.BossRewardSystem;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
@@ -38,6 +39,10 @@ public class Imp extends UnderworldBoss {
     @Override
     public BossGear getBossGear() {
         return BossGear.builder()
+                .boots(new ItemBuilder(Material.GOLD_BOOTS))
+                .leggings(new ItemBuilder(Material.GOLD_LEGGINGS))
+                .chestplate(new ItemBuilder(Material.GOLD_CHESTPLATE))
+                .helmet(new ItemBuilder(SkullUtils.getSkull("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzhjNGE2NDFmMDE1N2ZlZTNmMzhkYmM5YmY2OWE0MmE0MjhlNzQ1MDMxM2IxZTRlMGJlMTJiZGFhMDYifX19")))
                 .weapon(new ItemBuilder(Material.GOLD_HOE))
                 .build();
     }
@@ -87,7 +92,7 @@ public class Imp extends UnderworldBoss {
 
     @Override
     public EntityType getEntityType() {
-        return EntityType.PIG_ZOMBIE;
+        return EntityType.ZOMBIE;
     }
 
     @Override
