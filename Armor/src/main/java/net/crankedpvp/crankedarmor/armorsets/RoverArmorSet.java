@@ -1,16 +1,22 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
+import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedarmor.tasks.RoverLanternTask;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Bukkit;
 import org.bukkit.Color;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
@@ -21,7 +27,13 @@ import java.util.List;
 public class RoverArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
     @ConfigValue
-    private final double damagePercentDecreaseFromPlayers = 20;
+    private  double damagePercentDecreaseFromPlayers = 20;
+    @ConfigValue
+    private  double damagePercentIncreaseToPlayers = 25;
+    @ConfigValue
+    private  double lanternEffectChance = 3;
+    @ConfigValue
+    private  int lanternEffectDuration = 5;
 
     @Override
     public String getName() {
@@ -80,13 +92,35 @@ public class RoverArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
-            //super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "LeviathanSet");
+            if (RoverLanternTask.lanterned.containsKey(attacked.getUniqueId())) {
+                super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "LanternExtraDamage");
+            }
+            if (Math.random() < lanternEffectChance/100) {
+                if (RoverLanternTask.lanterned.containsKey(attacked.getUniqueId())) return;
+                Location loc = attacked.getLocation().add(0, 1, 0);
+                ArmorStand armorStand = (ArmorStand) attacked.getWorld().spawnEntity(loc, EntityType.ARMOR_STAND);
+                armorStand.setVisible(false);
+                armorStand.setGravity(false);
+                armorStand.setHelmet(new ItemStack(Material.SEA_LANTERN));
+                RoverLanternTask.lanterned.put(attacked.getUniqueId(), armorStand);
+                Bukkit.getScheduler().runTaskLaterAsynchronously(CrankedArmor.getInstance(), ()-> {
+                    RoverLanternTask.stop(attacked.getUniqueId());
+                }, lanternEffectDuration* 20L);
+            }
+
+        }
+    }
+
+    @Override
+    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(10, event, "RoverSet");
         }
     }
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
-            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "LeviathanSet");
+            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "RoverSet");
         }
     }
 

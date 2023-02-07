@@ -61,6 +61,7 @@ public class MonthlyCrateManager {
         List<Reward> rewards = getRewards(yamlConfiguration);
         MonthlyCrate monthlyCrate = new MonthlyCrate(name, displayName, displayLore, material, glowing, rewards);
         register(monthlyCrate);
+        System.out.println("[MonthlyCrates] Registered monthlycrate: " + name);
     }
 
     private List<Reward> getRewards(FileConfiguration fileConfiguration) {
@@ -73,8 +74,9 @@ public class MonthlyCrateManager {
             } catch (IOException|ClassNotFoundException e) {
                 e.printStackTrace();
             }
-            Reward reward = new Reward(itemStack, fileConfiguration.getConfigurationSection("rewards." + key).getDouble("chance"), LootType.valueOf(fileConfiguration.getConfigurationSection("rewards." + key).getString("loot-type").toUpperCase()));
+            Reward reward = new Reward(itemStack, fileConfiguration.getConfigurationSection("rewards." + key).getDouble("chance"), LootType.valueOf(fileConfiguration.getConfigurationSection("rewards." + key).getString("loot-type").toUpperCase()), fileConfiguration.getConfigurationSection("rewards."+key).getString("special-name"));
             rewards.add(reward);
+            System.out.println("added reward: " + reward.getGetSpecialName());
         });
         return rewards;
     }

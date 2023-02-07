@@ -65,14 +65,14 @@ public class EntityStackerListener implements Listener {
             }
 
             Player p = (Player) event.getDamager();
-            ArmorSet goblinSet = CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("goblin");
-            boolean inGoblinSet = CrankedArmorAPI.getCurrentArmorSet(p) != null && CrankedArmorAPI.getCurrentArmorSet(p) == goblinSet;
+            ArmorSet fortuneSet = CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("fortune");
+            boolean inFortuneSet = CrankedArmorAPI.getCurrentArmorSet(p) != null && CrankedArmorAPI.getCurrentArmorSet(p) == fortuneSet;
             int amountMobsToKill = 1;
             int keyGrindLevel = 1;
             int exp = (int) event.getExp(entity.getType());
             GrindingCache grindingCache = grindingManager.getGrindingCache(p);
 
-            if (inGoblinSet && Math.random() < 0.095) {
+            if (inFortuneSet && Math.random() < 0.2) {
                 amountMobsToKill++;
             }
 
@@ -85,7 +85,8 @@ public class EntityStackerListener implements Listener {
                 exp *= 1.5;
             }
 
-            if (Objects.equals(CrankedArmorAPI.getCurrentArmorSet(p), goblinSet)) {
+
+            if (inFortuneSet) {
                 exp *= 2;
             }
 

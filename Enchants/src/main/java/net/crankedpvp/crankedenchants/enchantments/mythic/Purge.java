@@ -1,5 +1,7 @@
 package net.crankedpvp.crankedenchants.enchantments.mythic;
 
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
@@ -29,6 +31,10 @@ public class Purge extends WeaponDamageEventEnchant {
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int enchantLevel) {
         if (!(victim instanceof Player)) return;
         if (Math.random() < this.procChance) {
+            ArmorSet armorSet = CrankedArmorAPI.getCurrentArmorSet((Player) victim);
+            if (armorSet != null) {
+                if (armorSet.getID().equals("fortune")) return;
+            }
             Player victimPlayer = ((Player) victim);
             victim.getWorld().strikeLightningEffect(victim.getLocation());
 

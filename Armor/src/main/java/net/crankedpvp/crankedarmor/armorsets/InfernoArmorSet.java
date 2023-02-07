@@ -5,15 +5,27 @@ import net.crankedpvp.crankedarmor.struct.Axe;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
-import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedarmor.tasks.InfernoBleedTask;
+import net.crankedpvp.crankedpets.CrankedPets;
+import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
+import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Bukkit;
 import org.bukkit.Color;
+import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.metadata.FixedMetadataValue;
+import org.bukkit.metadata.MetadataValue;
+import org.bukkit.plugin.Plugin;
+import org.bukkit.potion.PotionEffectType;
+import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +33,15 @@ import java.util.List;
 public class InfernoArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
 
     @ConfigValue
-    private final double damagePercentIncreaseToPlayers = 20;
+    private  double damagePercentIncreaseToPlayers = 20;
+    @ConfigValue
+    private int cobWebDuration = 5;
+    @ConfigValue
+    private int cobWebRadius = 6;
+    @ConfigValue
+    private double cobWebAbilityChance = 3;
+    @ConfigValue
+    private double pushBackAbilityChance = 3;
 
     @Override
     public String getName() {
@@ -81,14 +101,29 @@ public class InfernoArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "DiabloSet");
+            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "InfernoSet");
+            if (Math.random() < cobWebAbilityChance/100) {
+                cobWebAbility((Player) attacked);
+            }
         }
     }
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
-            //super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "DiabloSet");
+            if (Math.random() < pushBackAbilityChance/100) {
+                pushAwayAbility(attacked.getLocation(), attacker, 1.7);
+            }
         }
+    }
+
+    public void onEquip(Player player) {
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.FIRE_RESISTANCE, 1, "InfernoFireRes");
+
+    }
+
+    public void onUnequip(Player player) {
+        PotionEffectUtils.removePotionEffect(player, "InfernoFireRes");
+
     }
 
     @Override
@@ -118,15 +153,57 @@ public class InfernoArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
 
     @Override
     public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
-
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(10, event, "SacredWeapon");
+            super.getDamageHandler().increaseDamage(5, event, "InfernoWeapon");
         }
+    }
 
+    @Override
+    public void onWeaponAttacked(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+        if (attacked instanceof Player) {
+            super.getDamageHandler().reduceDamage(5, event, "InfernoWeapon");
+        }
     }
 
     @Override
     public Color getColor() {
         return Color.fromRGB( 238, 136, 0 );
+    }
+
+    public void cobWebAbility(Player player) {
+        for(Player target : PVPUtils.getNearbyEnemyPlayersExceptPlayer(player, cobWebRadius)) {
+            Location location = target.getLocation();
+
+            Block underBlock = location.clone().getBlock();
+
+            Material underBlockType = underBlock.getType();
+
+            boolean setAtLeastOne = false;
+            if(underBlockType == Material.AIR) {
+                BlockUtil.setBlockFast(underBlock, Material.WEB.getId(), (byte) 0, false);
+                InfernoBleedTask.bleedPlayers.add(player.getUniqueId());
+                setAtLeastOne = true;
+            }
+            if(setAtLeastOne) {
+                Bukkit.getScheduler().runTaskLater(CrankedPets.getInstance(), () -> {
+                    if (underBlock.getType() == Material.WEB) {
+                        BlockUtil.setAir(underBlock, true);
+                        InfernoBleedTask.bleedPlayers.remove(player.getUniqueId());
+                    }
+                }, cobWebDuration * 20L);
+
+            }
+        }
+    }
+
+
+
+    public void pushAwayAbility( Location center,  Entity entity,  double speed) {
+        final Vector unitVector = entity.getLocation().toVector().subtract(center.toVector());
+        if (unitVector.length() != 0.0) {
+            unitVector.normalize();
+        }
+        entity.setVelocity(unitVector.multiply(speed));
+        super.getDamageHandler().damage((LivingEntity) entity, 5, "InfernoPushback");
     }
 }

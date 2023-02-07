@@ -2,6 +2,8 @@ package net.crankedpvp.holywhitescrolls.listeners;
 
 import net.crankedpvp.adminweapons.AdminWeaponsAPI;
 import net.crankedpvp.arcade.ArcadeAPI;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -54,6 +56,16 @@ public class PlayerDeathListener implements Listener {
             for(ItemStack itemStack : finalHoliedItems) {
                 if(Math.random() > 0.33) continue; //33% chance to negate
                 tryAddNegatedItem(attacker, itemStack, "&d&l[&5&lDavy Jones&d&l]");
+            }
+        }
+
+        ArmorSet armorSet = CrankedArmorAPI.getCurrentArmorSet(attacker);
+        if (armorSet != null && armorSet.getID().equals("pirate")) {
+            if (CrankedArmorAPI.isPlayersWeaponSameAsSet(attacker)) {
+                for (ItemStack itemStack : finalHoliedItems) {
+                    if (Math.random() > 0.15) continue;
+                    tryAddNegatedItem(attacker, itemStack, "&4&l[&c&lPirate Set&4&l]");
+                }
             }
         }
 

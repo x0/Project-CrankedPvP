@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.cooldown.PiratePhoenixCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
@@ -27,7 +28,7 @@ import java.util.List;
 public class PirateArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
     @ConfigValue
-    private final double damagePercentIncreaseToPlayers = 20;
+    private  double damagePercentIncreaseToPlayers = 20;
 
 
     @Override
@@ -94,6 +95,12 @@ public class PirateArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
         if (attacked.getHealth() - event.getFinalDamage() <= 0) {
             if (CooldownUtils.isCooldownActive(attacked, "piratePhoenix")) {
                 attacked.sendMessage(CC.translate("&c&l* PIRATE PHOENIX ON COOLDOWN &7[" + CooldownUtils.getFormattedCooldown(attacked, "piratePhoenix") + "&7] &c&l*"));
+                return;
+            }
+            ArmorSet attackerSet = CrankedArmorAPI.getCurrentArmorSet(attacked);
+            if (attackerSet != null && attackerSet.getID().equals("rover") && CrankedArmorAPI.isPlayersWeaponSameAsSet((Player) attacker)) {
+                attacked.sendMessage(CC.translate("&f&l* ROVER WEAPON &7[Blocked Phoenix] &f&l*"));
+
                 return;
             }
             CooldownUtils.registerCooldown(attacked, new PiratePhoenixCooldown("piratePhoenix", 600));

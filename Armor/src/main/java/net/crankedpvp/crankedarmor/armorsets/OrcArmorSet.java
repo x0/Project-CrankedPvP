@@ -23,13 +23,16 @@ import java.util.List;
 public class OrcArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
 
     @ConfigValue
-    private final double damagePercentIncreaseToPlayers = 10;
+    private double damagePercentIncreaseToPlayers = 10;
     @ConfigValue
-    private final double damagePercentDecreaseFromPlayers = 10;
+    private double damagePercentDecreaseFromPlayers = 10;
 
 
     @ConfigValue
     private final double orcAbilityChance = 3;
+
+    @ConfigValue
+    private final int orcAbilityDuration = 5;
 
     @Override
     public String getName() {
@@ -89,17 +92,17 @@ public class OrcArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "LeviathanSet");
+            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "OrcSet");
         }
     }
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
-            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "LeviathanSet");
+            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "OrcSet");
         }
 
-        if (Math.random() < orcAbilityChance/100) {
-            PotionEffectUtils.addPotionEffect(attacked, PotionEffectType.INCREASE_DAMAGE, 3, "OrcAbility", 5);
+        if (Math.random() < orcAbilityChance / 100) {
+            PotionEffectUtils.addPotionEffect(attacked, PotionEffectType.INCREASE_DAMAGE, 3, "OrcAbility", orcAbilityDuration);
         }
     }
 
@@ -130,6 +133,16 @@ public class OrcArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
 
     @Override
     public Color getColor() {
-        return Color.fromRGB( 0, 255, 253 );
+        return Color.fromRGB(0, 255, 253);
+    }
+
+
+    @Override
+    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(5, event, "OrcWeapon");
+        }
+
+
     }
 }

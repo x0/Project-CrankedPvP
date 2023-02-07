@@ -6,6 +6,7 @@ import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Color;
 import org.bukkit.Material;
@@ -14,6 +15,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,9 +23,9 @@ import java.util.List;
 public class MarksmanArmorSet extends ArmorSet implements Heroic, Weapon, Bow {
 
     @ConfigValue
-    private final double bowDamagePercentIncreaseToPlayers = 30;
+    private  double bowDamagePercentIncreaseToPlayers = 30;
     @ConfigValue
-    private final double bowDamagePercentDecreaseFromPlayers = 25;
+    private  double bowDamagePercentDecreaseFromPlayers = 25;
 
     @Override
     public String getName() {
@@ -88,6 +90,14 @@ public class MarksmanArmorSet extends ArmorSet implements Heroic, Weapon, Bow {
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
         }
+    }
+
+    public void onEquip(Player player) {
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, 3, "MarksmanSet");
+    }
+
+    public void onUnequip(Player player) {
+        PotionEffectUtils.removePotionEffect(player, "MarksmanSet");
     }
 
     @Override

@@ -2,15 +2,21 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.*;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedarmor.tasks.PirateFireEffectTask;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Color;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Monster;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,7 +24,7 @@ import java.util.List;
 public class KothArmorSet extends ArmorSet implements Heroic, Weapon, Sword, Axe {
 
     @ConfigValue
-    private final double damagePercentDecreaseFromPlayers = 10;
+    private double damagePercentDecreaseFromPlayers = 10;
 
     @Override
     public String getName() {
@@ -82,9 +88,31 @@ public class KothArmorSet extends ArmorSet implements Heroic, Weapon, Sword, Axe
     }
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
-        if (attacker instanceof Player) {
-            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "KothSet");
+        if (Math.random() <0.5){
+            super.getDamageHandler().cancelDamage(event, "KothMobEffect");
         }
+        super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "KothSet");
+    }
+
+    @Override
+    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(15, event, "KothWeaponPlayer");
+
+        } else {
+            super.getDamageHandler().increaseDamage(20, event, "KothWeaponMobs");
+
+        }
+    }
+
+    public void onEquip(Player player) {
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, 3, "KothSpeed");
+
+    }
+
+    public void onUnequip(Player player) {
+        PotionEffectUtils.removePotionEffect(player, "KothSpeed");
+
     }
 
     @Override
