@@ -51,9 +51,9 @@ public abstract class Pet implements Listener {
     public ItemStack getItem() {
         if (!(this instanceof PassivePet)) {
             ItemStack skull = SkullUtils.getSkull(this.getTexture());
-            skull = new ItemBuilder(skull).setName(this.getDisplayName())
+            skull = new ItemBuilder(skull).setName(this.getDisplayName() + " &7[Level 100]")
                     //.addLore(this.getLore())
-                    .addLoreLine(this.getPetType().getName() + " Pet &7[Level 100]")
+                    .addLoreLine(this.getPetType().getName() + " Pet")
                     .addLore("")
                     .addLore("&f&lAbility:")
                     .addLore(this.getPerks())
@@ -73,8 +73,8 @@ public abstract class Pet implements Listener {
             return wrapper.getItem();
         }
         ItemStack skull = SkullUtils.getSkull(this.getTexture());
-        skull = new ItemBuilder(skull).setName(this.getDisplayName())
-                .addLore(this.getPetType().getName() + " Pet &7[Level 100]")
+        skull = new ItemBuilder(skull).setName(this.getDisplayName() + " &7[Level 100]")
+                .addLore(this.getPetType().getName() + " Pet")
                 .addLore("")
                 .addLore("&f&lAbility:")
                 .addLore(this.getPerks())
