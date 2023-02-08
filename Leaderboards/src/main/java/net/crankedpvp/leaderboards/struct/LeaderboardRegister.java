@@ -22,7 +22,7 @@ public class LeaderboardRegister {
     public LeaderboardRegister() {
         instance = this;
         this.leaderboards = new HashMap<>();
-        this.hologramLocation = new Location(Bukkit.getWorld("world"), -18.5, 187, -6.5);
+        this.hologramLocation = new Location(Bukkit.getWorld("world"), 0.5, 203.3, -6.5);
     }
 
     public void initialize() {

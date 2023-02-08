@@ -4,6 +4,7 @@ import net.crankedpvp.crankedpets.struct.PassivePet;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.PetType;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
@@ -59,11 +60,12 @@ public class ChickenPet extends Pet implements PassivePet {
 
     @Override
     public void passiveAbility(Player player) {
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, 4, "Chicken Pet");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SPEED, 4, "ChickenPet");
     }
+
 
     @Override
     public void disablePassiveAbility(Player player) {
-        PotionEffectUtils.removePotionEffect(player, "Chicken Pet");
+        PotionEffectUtils.removePotionEffect(player, "ChickenPet");
     }
 }

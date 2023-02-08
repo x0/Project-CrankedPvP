@@ -8,20 +8,40 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import java.util.List;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class PassivePetTask extends BukkitRunnable {
     private final PassivePetManager passivePetManager = CrankedPets.instance.getPassivePetManager();
 
     @Override
     public void run() {
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            List<Pet> pets = passivePetManager.getPassivePets(player);
-            for (Pet pet : pets) {
-                if(!(pet instanceof PassivePet)) continue;
-                PassivePet passivePet = (PassivePet) pet;
-                passivePet.passiveAbility(player);
+        Map<UUID, List<Pet>> mapCopy = new HashMap<>(passivePetManager.getPassivePetsMap());
+        for (Map.Entry<UUID, List<Pet>> entry : mapCopy.entrySet()) {
+            UUID uuid = entry.getKey();
+            Player player = Bukkit.getPlayer(uuid);
+            if (player == null || !player.isOnline()) {
+                passivePetManager.getPassivePetsMap().remove(uuid);
+                continue;
+            }
+            List<Pet> oldPets = entry.getValue();
+            List<Pet> currentPets = passivePetManager.getCurrentPassivePets(player);
+
+            for (Pet pet : oldPets) {
+                if (!currentPets.contains(pet)) {
+                    ((PassivePet)pet).disablePassiveAbility(player);
+                }
+            }
+
+
+            for (Pet pet : currentPets) {
+                ((PassivePet)pet).passiveAbility(player);
             }
         }
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            passivePetManager.scanPlayerInventory(player);
+        }
     }
+
+
 }
