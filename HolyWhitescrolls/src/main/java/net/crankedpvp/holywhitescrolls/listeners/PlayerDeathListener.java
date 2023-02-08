@@ -1,6 +1,5 @@
 package net.crankedpvp.holywhitescrolls.listeners;
 
-import net.crankedpvp.adminweapons.AdminWeaponsAPI;
 import net.crankedpvp.arcade.ArcadeAPI;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
@@ -25,12 +24,13 @@ import java.util.stream.Collectors;
 public class PlayerDeathListener implements Listener {
 
     private final HolyWhitescrollsPlugin plugin;
-    private List<String> disabledWorlds = new ArrayList<>();
+    private final List<String> disabledWorlds = new ArrayList<>();
+    
     public PlayerDeathListener(HolyWhitescrollsPlugin plugin) {
         this.plugin = plugin;
-        disabledWorlds.add("world_nether");
-        disabledWorlds.add("world_duels");
-        disabledWorlds.add(ArcadeAPI.WORLD_NAME);
+        this.disabledWorlds.add("world_nether");
+        this.disabledWorlds.add("world_duels");
+        this.disabledWorlds.add(ArcadeAPI.WORLD_NAME);
     }
 
     private final List<ItemStack> negatedItems = new ArrayList<>();
@@ -38,7 +38,7 @@ public class PlayerDeathListener implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void playerDeathListener(PlayerDeathEvent event) {
         if(event.getEntity() == null) return;
-        if (disabledWorlds.contains(event.getEntity().getWorld().getName())) return;
+        if (this.disabledWorlds.contains(event.getEntity().getWorld().getName())) return;
         final Player victim = event.getEntity();
         final Player attacker = event.getEntity().getKiller();
 
@@ -69,7 +69,7 @@ public class PlayerDeathListener implements Listener {
             }
         }
 
-        if(StarItemsAPI.playerHasStarItemInCache(attacker)) {
+        if (StarItemsAPI.playerHasStarItemInCache(attacker)) {
             /*
             if(StarItemsAPI.playerHasStarItem(attacker, "galacticvisor")) {
                 for(ItemStack itemStack : finalHoliedItems) {
