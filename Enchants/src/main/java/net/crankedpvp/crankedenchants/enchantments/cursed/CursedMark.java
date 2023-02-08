@@ -19,6 +19,10 @@ public class CursedMark extends ArmorOutgoingPVPDamageEventEnchant {
 
     @ConfigValue
     public double procChance = 0.01;
+    @ConfigValue
+    public String attackerMessage = "&4&lCURSED MARK &8-> &c{victim}";
+    @ConfigValue
+    public String victimMessage = "&4&lCURSED MARK &8-> &c{attacker}";
 
     public CursedMark() {
         super("Cursed Mark", EnchantTier.CURSED, false, 6, GearType.HELMET, "Once an enemy is inflicted with this", "mark, all incoming damage is increased", "by 2x for up to 4 seconds.");
@@ -29,11 +33,13 @@ public class CursedMark extends ArmorOutgoingPVPDamageEventEnchant {
         if (!(victim instanceof Player)) return;
 
         if (Math.random() < this.procChance * enchantInfo.getLevel()) {
-            CursedMarkCache cursedMarkCache = CacheUtils.getCursedMarkCache(attacker);
+            CursedMarkCache cursedMarkCache = CacheUtils.getCursedMarkCache(((Player) victim));
 
             if (cursedMarkCache.isActive()) return;
 
             cursedMarkCache.updateLastProcTime();
+            attacker.sendMessage(this.attackerMessage.replace("{victim}", victim.getName()));
+            victim.sendMessage(this.victimMessage.replace("{attacker}", attacker.getName()));
         }
     }
 

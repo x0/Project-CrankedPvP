@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
+import net.crankedpvp.arcade.ArcadeAPI;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
@@ -117,10 +118,18 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
             super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "WraithSet");
         }
 
+        if (attacked.getWorld().getName().equals(ArcadeAPI.WORLD_NAME)) return;
         if (Math.random() < wraithAbilityChance / 100) {
-            PotionEffectUtils.addPotionEffect(attacked, PotionEffectType.INVISIBILITY, 1, "wraithAbility", abilityDuration);
+            for (Player other : Bukkit.getOnlinePlayers()) {
+                if (other.getUniqueId() == attacked.getUniqueId()) continue;
+                if (other.canSee(attacked)) other.hidePlayer(attacked);
+            }
             wraithDamage.add(attacked.getUniqueId());
             Bukkit.getScheduler().runTaskLaterAsynchronously(CrankedArmor.getInstance(), () -> {
+                for (Player other : Bukkit.getOnlinePlayers()) {
+                    if (other.getUniqueId() == attacked.getUniqueId()) continue;
+                    if (!other.canSee(attacked)) other.showPlayer(attacked);
+                }
                 wraithDamage.remove(attacked.getUniqueId());
             }, abilityDuration * 20L);
         }

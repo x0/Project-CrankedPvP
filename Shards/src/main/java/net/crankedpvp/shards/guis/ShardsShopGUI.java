@@ -36,7 +36,7 @@ public class ShardsShopGUI {
         this.player = player;
         this.configManager = ShardsPlugin.getInstance().getConfigManager();
         ShardsUser shardsUser = shardsManager.getShardsUser(player.getUniqueId());
-        this.shardsGUI = new PaginatedGui(6, 54, "Shards Shop Menu");
+        this.shardsGUI = new PaginatedGui(6, 54, "Gold Shop Menu");
         this.shardsGUI.setDefaultClickAction(event -> event.setCancelled(true));
         this.shardsGUI.getFiller().fillBorder(new GuiItem(createFillerItem()));
         this.shardsGUI.setItem(6, 5, new GuiItem(createUserInfoItem(shardsUser)));
@@ -61,7 +61,7 @@ public class ShardsShopGUI {
     public ItemStack createXpShopItem(ItemStack itemStack, double price) {
         double discountedPrice;
 
-        if (LuckpermUtils.getRanks(this.player).contains("satan")) {
+        if (player.hasPermission("gold-discount")) {
             int discountPercent = this.configManager.getAbstractConfig(ConfigManager.ConfigFile.SETTINGS).getConfig().getInt("satan-discount");
             discountedPrice = price - (price * discountPercent / 100);
         } else {
@@ -79,16 +79,16 @@ public class ShardsShopGUI {
 
     public ItemStack createUserInfoItem(ShardsUser shardsUser) {
         return new ItemBuilder(SkullUtils.getSkullFromPlayer(Bukkit.getPlayer(shardsUser.getOfflinePlayer().getUniqueId())))
-                .setName("&b&l"+shardsUser.getOfflinePlayer().getName() + "'s Shards Info")
+                .setName("&e&l"+shardsUser.getOfflinePlayer().getName() + "'s Gold Info")
                 .addLore("")
-                .addLore("&3&lPlayer Info")
-                .addLore("&b&l * &fBalance&7: &3♦&b" + NumberUtils.formatMoney(shardsUser.getBalance()))
-                .addLore("&b&l * &fSpent&7: &3♦&b" + NumberUtils.formatMoney(shardsUser.getSpent()))
-                .addLore("&b&l * &fTransactions&7: &e" + NumberUtils.formatNum(shardsUser.getTransactions().size()))
+                .addLore("&6&lPlayer Info")
+                .addLore("&e&l * &fBalance&7: &6⛃&e" + NumberUtils.formatMoney(shardsUser.getBalance()))
+                .addLore("&e&l * &fSpent&7: &6⛃&e" + NumberUtils.formatMoney(shardsUser.getSpent()))
+                .addLore("&e&l * &fTransactions&7: &e" + NumberUtils.formatNum(shardsUser.getTransactions().size()))
                 .addLore("")
-                .addLore("&3&lServer Info")
-                .addLore("&b&l * &fTotal Shards&7: &3♦&b" + NumberUtils.formatMoney(shardsManager.getTotalShards()))
-                .addLore("&b&l * &fRichest Player&7: &d" + shardsManager.getRichestPlayer().getOfflinePlayer().getName() + " &8➥ &3♦&b" + shardsManager.getRichestPlayer().getBalance())
+                .addLore("&6&lServer Info")
+                .addLore("&e&l * &fTotal Shards&7: &6⛃&e" + NumberUtils.formatMoney(shardsManager.getTotalShards()))
+                .addLore("&e&l * &fRichest Player&7: &d" + shardsManager.getRichestPlayer().getOfflinePlayer().getName() + " &8➥ &6⛃&e" + shardsManager.getRichestPlayer().getBalance())
                 .colorize()
                 .build();
     }

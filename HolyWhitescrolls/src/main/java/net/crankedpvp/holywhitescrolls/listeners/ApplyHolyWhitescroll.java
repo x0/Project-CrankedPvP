@@ -3,7 +3,6 @@ package net.crankedpvp.holywhitescrolls.listeners;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.holywhitescrolls.HolyWhitescrollAPI;
-import net.crankedpvp.holywhitescrolls.HolyWhitescrollsPlugin;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -13,11 +12,6 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
 
 public class ApplyHolyWhitescroll implements Listener {
-
-    private HolyWhitescrollsPlugin plugin;
-    public ApplyHolyWhitescroll(HolyWhitescrollsPlugin plugin) {
-        this.plugin = plugin;
-    }
 
     @EventHandler
     public void applyHolyWhitescroll(InventoryClickEvent event) {

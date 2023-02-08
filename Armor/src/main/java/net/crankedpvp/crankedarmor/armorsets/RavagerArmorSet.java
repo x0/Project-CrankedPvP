@@ -103,7 +103,6 @@ public class RavagerArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "RavagerArmorSet");
             if (!CrankedArmorAPI.isArmorSet((ItemStack) attacked)) {
                 super.getDamageHandler().increaseDamage(25, event, "RavagerArmorSetNoArmorset");
-
             }
         }
     }
