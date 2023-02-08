@@ -12,6 +12,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 public abstract class ArmorIncomingPVPDamageEventEnchant extends Enchantment {
@@ -20,7 +21,7 @@ public abstract class ArmorIncomingPVPDamageEventEnchant extends Enchantment {
         super(name, tier, stackable, max, type, description);
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.LOW)
     public void incomingDamage(EntityDamageByEntityEvent event) {
         if (event.isCancelled()) return;
         if (event.getDamage() == 0) return;
