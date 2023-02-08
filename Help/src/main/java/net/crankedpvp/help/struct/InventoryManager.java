@@ -10,6 +10,7 @@ import net.crankedpvp.crankedpets.inventory.PetsInventory;
 import net.crankedpvp.crankedpets.inventory.PetsMainInventory;
 import net.crankedpvp.help.HelpPlugin;
 import net.crankedpvp.help.inventory.*;
+import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.inventory.StarItemsInventory;
 
 @Getter
@@ -44,7 +45,7 @@ public class InventoryManager {
         this.adminWeaponsInventory = new AdminWeaponsInventory();
         this.petsInventory = new PetsMainInventory();
         this.masksInventory = new MasksInventory();
-        this.starItemsInventory = new StarItemsInventory();
+        this.starItemsInventory = StarItemsAPI.getStarItemsUI();
         this.enchantsInventory = new MainEnchantsUI();
     }
 

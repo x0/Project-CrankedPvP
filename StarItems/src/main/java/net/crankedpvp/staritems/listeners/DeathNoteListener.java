@@ -1,6 +1,9 @@
 package net.crankedpvp.staritems.listeners;
 
+import net.crankedpvp.crankedutils.utils.Arrow;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
+import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.StarItemsPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -9,6 +12,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,6 +34,13 @@ public class DeathNoteListener implements Listener {
         if(chosen == null) return;
         if(!chosen.isOnline()) return;
         if(chosen.getUniqueId().equals(event.getPlayer().getUniqueId())) return;
+        deathNoted.remove(event.getPlayer());
+        chosen.setHealth(0);
+
+        for(Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+            onlinePlayer.sendMessage("");
+            event.getPlayer().sendMessage(CC.translate("&8&lDeath Note &8" + Arrow.arrow() + " &7The player &c" + chosen.getName() + " &7has been vanquished by the &8Death Note"));
+        }
 
     }
 
@@ -37,5 +48,14 @@ public class DeathNoteListener implements Listener {
     public void onInteract(PlayerInteractEvent event) {
         if(event.getPlayer() == null || ItemUtils.isAirOrNull(event.getItem())) return;
         if(event.getAction() != Action.RIGHT_CLICK_AIR || event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+
+        ItemStack itemStack = event.getPlayer().getItemInHand();
+        if(!StarItemsAPI.isDeathNote(itemStack)) return;
+        event.getPlayer().setItemInHand(null);
+        deathNoted.add(event.getPlayer());
+        event.getPlayer().sendMessage("");
+        event.getPlayer().sendMessage(CC.translate("&8&lDeath Note &8" + Arrow.arrow() + " &7Choose a player's name and vanquish their soul..."));
+        event.getPlayer().sendMessage(CC.translate("&8&lDeath Note &8" + Arrow.arrow() + " &7Enter the name of any online player to instantly kill them: "));
+        event.getPlayer().sendMessage("");
     }
 }
