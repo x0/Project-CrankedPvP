@@ -9,7 +9,6 @@ import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.EntityDamageEvent;
 
 public class Tank extends ArmorIncomingPVPDamageEventEnchant {
 
@@ -25,6 +24,7 @@ public class Tank extends ArmorIncomingPVPDamageEventEnchant {
         if (!(attacker instanceof Player)) return;
         if (((Player) attacker).getItemInHand() == null) return;
         if (!ItemUtils.isAxe(((Player) attacker).getItemInHand())) return;
+        if (((Player) attacker).getItemInHand().getType().name().endsWith("_HOE")) return;
         super.getDamageHandler().reduceDamage(this.damageNegation * enchantInfo.getLevel(), event, this.getName());
     }
 }
