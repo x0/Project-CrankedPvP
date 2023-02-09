@@ -6,6 +6,7 @@ import lombok.Getter;
 import net.crankedpvp.adminarmor.inventory.AdminArmorInventory;
 import net.crankedpvp.adminweapons.inventory.AdminWeaponsInventory;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.inventory.StarItemsInventory;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -55,7 +56,7 @@ public class AdminItemsGUI {
                 "&7currently unvaulted on the server");
         this.adminItemGUI.addItem(new GuiItem(itemBuilder.setGlowing().colorize().build(), event -> {
             this.player.closeInventory();
-            StarItemsInventory starItemsInventory = new StarItemsInventory();
+            StarItemsInventory starItemsInventory = StarItemsAPI.getStarItemsUI();
             starItemsInventory.getUI().open(this.player);
         }));
     }
