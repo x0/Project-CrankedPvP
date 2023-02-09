@@ -10,7 +10,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 @Command("underworld")
-@Alias({"uw", "underw", "worldunder"})
+@Alias({"uw", "underw", "worldunder", "expedition", "expeditions"})
 public class UnderworldCommand extends CommandBase {
 
     private final UnderworldPlugin plugin;
