@@ -48,4 +48,5 @@ public abstract class UnderworldBoss extends Boss {
     public double getRandomUnderworldEXPAmount() {
         return ThreadLocalRandom.current().nextDouble(this.getMinExp(), this.getMaxExp());
     }
+
 }

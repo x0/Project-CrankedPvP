@@ -78,13 +78,4 @@ public class AdminWaveSpawnerCommand extends CommandBase {
 
         System.out.println(waveSpawner);
     }
-
-    @SubCommand("treasurebag")
-    @Permission("cranked.admin")
-    public void treasureBagCommand(final Player sender, final Player player, final Integer tier) {
-        TreasureItemBuilder treasureItemBuilder = new TreasureItemBuilder(tier);
-        player.getInventory().addItem(treasureItemBuilder.build());
-        sender.sendMessage(CC.translate("&aGiven treasure bag to " + player.getName()));
-        player.sendMessage(CC.translate("&aReceived treasure bag from " + sender.getName()));
-    }
 }

@@ -117,7 +117,7 @@ public class Imp extends UnderworldBoss {
 
     @Override
     public double getMaxHealth() {
-        return 50;
+        return 25;
     }
 
     @Override

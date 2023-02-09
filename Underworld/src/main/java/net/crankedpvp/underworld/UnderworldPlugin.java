@@ -111,10 +111,5 @@ public class UnderworldPlugin extends JavaPlugin {
         this.underworldPlayerManager.saveAll();
         this.underworldLevelManager.saveAll();
 
-        for (Entity entity : Bukkit.getWorld(UNDERWORLD_WORLD_NAME).getEntities()) {
-            if (entity instanceof LivingEntity && !(entity instanceof Player)) {
-                entity.remove();
-            }
-        }
     }
 }
