@@ -12,7 +12,9 @@ import net.crankedpvp.bosses.listeners.BossListeners;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossManager;
 import net.crankedpvp.bosses.struct.BossRegister;
+import net.crankedpvp.bosses.struct.config.BossConfigManager;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Locale;
@@ -28,6 +30,7 @@ public class BossPlugin extends JavaPlugin {
     private BossRegister bossRegister;
     private BossManager bossManager;
     private LanguageHandler languageHandler;
+    private BossConfigManager bossConfigManager;
 
     @Override
     public void onEnable() {
@@ -39,17 +42,24 @@ public class BossPlugin extends JavaPlugin {
         this.bossRegister.initialize();
 
         this.bossManager = new BossManager();
+        this.commandManager = new CommandManager(this);
 
         PluginUtils.registerListeners(this,
                 new BossListeners(this),
                 new NoPot(),
                 new BroodMotherMinion());
 
-        this.commandManager = new CommandManager(this);
-        this.registerCommandParameters();
-        this.registerCommandCompletion();
-        this.commandManager.register(new AdminCommand(this));
-        this.commandManager.register(new BossesCommand());
+        Bukkit.getScheduler().runTask(this, () -> {
+            this.bossConfigManager = new BossConfigManager(this);
+            this.bossConfigManager.setupFiles();
+
+            this.registerCommandParameters();
+            this.registerCommandCompletion();
+
+            this.commandManager.register(new AdminCommand(this), new BossesCommand());
+        });
+
+
     }
 
     @Override

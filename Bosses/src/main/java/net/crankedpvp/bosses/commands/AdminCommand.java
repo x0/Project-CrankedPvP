@@ -17,7 +17,7 @@ import org.bukkit.inventory.ItemStack;
 public class AdminCommand extends CommandBase {
 
     private final LanguageHandler languageHandler;
-
+    private BossPlugin plugin;
 
 
     private final BossManager bossManager;
@@ -25,6 +25,7 @@ public class AdminCommand extends CommandBase {
     public AdminCommand(BossPlugin plugin) {
         this.bossManager = plugin.getBossManager();
         this.languageHandler = plugin.getLanguageHandler();
+        this.plugin = plugin;
     }
 
     @Default
@@ -41,6 +42,7 @@ public class AdminCommand extends CommandBase {
         long then = System.currentTimeMillis();
 
         this.languageHandler.load();
+        this.plugin.getBossConfigManager().reloadFiles();
 
         long diff = System.currentTimeMillis() - then;
         Language.ADMIN_RELOADED.send(sender, str -> str.replace("%took%", String.valueOf(diff)));

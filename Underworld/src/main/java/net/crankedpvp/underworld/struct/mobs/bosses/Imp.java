@@ -4,6 +4,7 @@ import net.crankedpvp.bosses.struct.BossAttributes;
 import net.crankedpvp.bosses.struct.BossGear;
 import net.crankedpvp.bosses.struct.BossPhaseInfo;
 import net.crankedpvp.bosses.struct.BossRewardSystem;
+import net.crankedpvp.bosses.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.loottable.struct.LootTableType;
@@ -21,6 +22,10 @@ import java.util.Collections;
 import java.util.List;
 
 public class Imp extends UnderworldBoss {
+
+    @ConfigValue
+    private String reward = "LEGENDARY_KEY";
+
     @Override
     public String getName() {
         return "Imp";
@@ -102,7 +107,7 @@ public class Imp extends UnderworldBoss {
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.LEGENDARY_KEY;
+        return LootTableType.valueOf(this.reward);
     }
 
     @Override
