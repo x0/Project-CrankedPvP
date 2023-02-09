@@ -1,8 +1,11 @@
 package net.crankedpvp.staritems.staritems;
 
+import com.golfing8.winespigot.event.PlayerUpdateSpeedEvent;
+import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
+import org.bukkit.event.EventHandler;
 
 import java.util.Arrays;
 import java.util.List;
@@ -57,6 +60,14 @@ public class Blindfold extends StarItem {
     @Override
     public ArmorType getArmorType() {
         return ArmorType.HELMET;
+    }
+
+    @EventHandler
+    public void walkSpeedChangeEvent(PlayerUpdateSpeedEvent event) {
+        if(event.getPlayer() == null) return;
+        if(!StarItemsAPI.playerHasStarItem(event.getPlayer(), this)) return;
+        if(event.getNewSpeed() == 0.2F) return;
+        event.setCancelled(true);
     }
 
 }
