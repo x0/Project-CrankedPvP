@@ -34,7 +34,7 @@ public class AutoGrinderGui {
         crateKeyTypeItemStackEnumMap.put(CrateKeyType.COMMON_KEY, COMMON_KEY_ITEM);
         crateKeyTypeItemStackEnumMap.put(CrateKeyType.RARE_KEY, RARE_KEY_ITEM);
         crateKeyTypeItemStackEnumMap.put(CrateKeyType.LEGENDARY_KEY, LEGENDARY_KEY_ITEM);
-        this.gui = new PaginatedGui(3, 27, "Auto Mob Grinder Menu");
+        this.gui = new PaginatedGui(3, 27, "Key Grinder Menu");
         this.gui.setItem(1, 2, getKeyClaimItem(autoGrinder, CrateKeyType.COMMON_KEY));
         this.gui.setItem(2, 2, getKeyClaimItem(autoGrinder, CrateKeyType.RARE_KEY));
         this.gui.setItem(3, 2, getKeyClaimItem(autoGrinder, CrateKeyType.LEGENDARY_KEY));
@@ -49,7 +49,7 @@ public class AutoGrinderGui {
     public GuiItem getKeyClaimItem(AutoGrinder autoGrinder, CrateKeyType type) {
         ItemStack item = new ItemBuilder(Material.GOLD_NUGGET)
                 .setName(type.getPrefixedName() + " &7(&f" + NumberUtils.formatMoney(autoGrinder.getKeys().getOrDefault(type, 0)) + "&7/" + autoGrinder.getMaxKeys(autoGrinder.getLevel()) + "&7)")
-                .addLoreLine("&7Click to claim the " + type.getName() + " keys in this auto grinder!")
+                .addLoreLine("&7Click to claim the " + type.getName() + " keys in this key grinder!")
                 .colorize()
                 .build();
         return new GuiItem(item, event -> {
@@ -64,13 +64,13 @@ public class AutoGrinderGui {
 
 
     public GuiItem getStatusItem(AutoGrinder autoGrinder) {
-        ItemStack activateButton = new ItemBuilder(Material.STONE_BUTTON, CC.translate("&6&lActivate Grinder"))
+        ItemStack activateButton = new ItemBuilder(Material.STONE_BUTTON, CC.translate("&e&lActivate Key Grinder"))
                 .addLoreLine("")
-                .addLoreLine(CC.translate("&6Expires in: &f" + ((autoGrinder.getLastActivated() + 3600000) - System.currentTimeMillis() <= 0 ? "✗" : TimeUtil.fancy((autoGrinder.getLastActivated() + 3600000) - System.currentTimeMillis()))))
-                .addLoreLine(CC.translate("&6Status: " + (autoGrinder.isActive() ? "&a&lACTIVE" : "&c&lINACTIVE")))
-                .addLoreLine(CC.translate("&6Price: &2$&a" + NumberUtils.formatMoney(autoGrinder.getActivationPrice())))
+                .addLoreLine(CC.translate("&eExpires in: &f" + ((autoGrinder.getLastActivated() + 3600000) - System.currentTimeMillis() <= 0 ? "✗" : TimeUtil.fancy((autoGrinder.getLastActivated() + 3600000) - System.currentTimeMillis()))))
+                .addLoreLine(CC.translate("&eStatus: " + (autoGrinder.isActive() ? "&a&lACTIVE" : "&c&lINACTIVE")))
+                .addLoreLine(CC.translate("&ePrice: &2$&a" + NumberUtils.formatMoney(autoGrinder.getActivationPrice())))
                 .addLoreLine("")
-                .addLoreLine(CC.translate("&7Click to activate this auto grinder"))
+                .addLoreLine(CC.translate("&7Click to activate this key grinder"))
                 .build();
         return new GuiItem(activateButton, event -> {
             if (EconomyUtils.hasBalance((OfflinePlayer) event.getWhoClicked(), autoGrinder.getActivationPrice())) {
@@ -78,7 +78,7 @@ public class AutoGrinderGui {
                 EconomyUtils.withdrawBalance((OfflinePlayer) event.getWhoClicked(), autoGrinder.getActivationPrice());
                 event.getWhoClicked().sendMessage(CC.translate("&c&l- " + NumberUtils.formatMoney(autoGrinder.getActivationPrice())));
             } else {
-                event.getWhoClicked().sendMessage(CC.translate("&c&l(!)&c You do not have enough money to activate this auto grinder!"));
+                event.getWhoClicked().sendMessage(CC.translate("&c&l(!)&c You do not have enough money to activate this key grinder!"));
             }
             this.gui.updateItem(2, 4, getStatusItem(autoGrinder));
 
@@ -88,7 +88,7 @@ public class AutoGrinderGui {
     public GuiItem getExpClaimItem(AutoGrinder autoGrinder) {
         ItemStack item = new ItemBuilder(Material.EXP_BOTTLE)
                 .setName("&a&lEXP &7(" + NumberUtils.formatMoney(autoGrinder.getExp()) + "&7)")
-                .addLoreLine("&7Click to claim the exp in this auto grinder!")
+                .addLoreLine("&7Click to claim the exp in this key grinder!")
                 .colorize()
                 .build();
         return new GuiItem(item, event -> {
@@ -103,18 +103,18 @@ public class AutoGrinderGui {
 
     public GuiItem getUpgradeItem(AutoGrinder autoGrinder) {
         ItemStack item = new ItemBuilder(Material.EMERALD)
-                .setName("&a&lUpgrade Autogrinder")
+                .setName("&a&lUpgrade Key Grinder")
                 .addLoreLine("")
                 .addLoreLine("&aCurrent Level: &f" + autoGrinder.getLevel() + "&7/" + autoGrinder.getMaxLevel())
                 .addLoreLine(autoGrinder.getLevel() == autoGrinder.getMaxLevel() ? "&aUpgrade Price: &c" + "MAX" : "&aUpgrade Price: &f$" + NumberUtils.formatMoney(autoGrinder.getUpgradePrice(autoGrinder.getLevel())))
                 .addLoreLine("")
-                .addLoreLine("&7Click to upgrade the auto grinder!")
+                .addLoreLine("&7Click to upgrade the key grinder!")
                 .colorize()
                 .build();
         return new GuiItem(item, event -> {
             if (autoGrinder.getLevel() == autoGrinder.getMaxLevel()) return;
             if (!EconomyUtils.hasBalance((OfflinePlayer) event.getWhoClicked(), autoGrinder.getUpgradePrice(autoGrinder.getLevel()))) {
-                event.getWhoClicked().sendMessage(CC.translate("&c&l(!)&c You do not have enough money to upgrade your auto grinder! ($" + NumberUtils.formatMoney(autoGrinder.getUpgradePrice(autoGrinder.getLevel())) + ")"));
+                event.getWhoClicked().sendMessage(CC.translate("&c&l(!)&c You do not have enough money to upgrade your key grinder! ($" + NumberUtils.formatMoney(autoGrinder.getUpgradePrice(autoGrinder.getLevel())) + ")"));
                 return;
             }
 

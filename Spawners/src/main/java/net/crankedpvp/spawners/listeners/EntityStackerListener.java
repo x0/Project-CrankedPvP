@@ -16,6 +16,7 @@ import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.events.StackedMobDeathEvent;
 import net.crankedpvp.spawners.struct.grinding.GrindingCache;
 import net.crankedpvp.spawners.struct.grinding.GrindingManager;
+import net.crankedpvp.spawners.utils.ConfigManager;
 import net.crankedpvp.spawners.utils.MobStackerUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Creature;
@@ -144,17 +145,17 @@ public class EntityStackerListener implements Listener {
 
 
     public void handleKeyGiving(Player player, int keyGrindLevel) {
-        double LEGKEY_CHANCE = 0.0055;
+        double LEGKEY_CHANCE = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getInt("legendaryKeyChance") *0.01;
         if (Math.random() < LEGKEY_CHANCE * Math.max(1, keyGrindLevel / 2)) {
             CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.LEGENDARY_KEY, 1);
             return;
         }
-        double RAREKEY_CHANCE = 0.01;
+        double RAREKEY_CHANCE = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getInt("rareKeyChance") *0.01;
         if (Math.random() < RAREKEY_CHANCE * Math.max(1, keyGrindLevel / 2)) {
             CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.RARE_KEY, 1);
             return;
         }
-        double COMMON_CHANCE = 0.03;
+        double COMMON_CHANCE = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getInt("commonKeyChance") *0.01;
         if (Math.random() < COMMON_CHANCE * Math.max(1, keyGrindLevel / 2)) {
             CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.COMMON_KEY, 1);
         }

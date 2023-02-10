@@ -21,15 +21,15 @@ import java.util.List;
 @AllArgsConstructor
 public enum CustomBlockType {
 
-    SLOTBOT_OPENER("Slotbot Opener", ChatColor.GREEN, 1000000, 1000000, Arrays.asList(
-            CC.translate("&7Roll all your slotbot tickets"),
-            CC.translate("&7at once using the slotbot opener."),
+    SLOTBOT_OPENER("Roll Tickets Opener", ChatColor.GOLD, 250000, 250000, Arrays.asList(
+            CC.translate("&7Roll all your tickets"),
+            CC.translate("&7at once using the roll bot opener."),
             "",
             CC.translate("&7Place chests around the block"),
             CC.translate("&7to collect all the loot from the bot.")
     ), SlotOpener.class, "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGUxYzJhNWM0ZDRjMzVmYzM3NTQyOTVmMzljMzMzZWY2NzhiZDJlZGFkOWM4OGYyZDE2ODBmMTQ5NjgyIn19fQ=="),
 
-    KEY_OPENER("Key Opener", ChatColor.AQUA, 1000000, 1000000, Arrays.asList(
+    KEY_OPENER("Key Opener", ChatColor.AQUA, 250000, 250000, Arrays.asList(
             CC.translate("&7Open all your cratekeys"),
             CC.translate("&7at once using the key opener."),
             "",
@@ -37,13 +37,13 @@ public enum CustomBlockType {
             CC.translate("&7to collect all the loot from the keys.")
     ), KeyOpener.class, "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjk4YmM2M2YwNWY2Mzc4YmYyOWVmMTBlM2Q4MmFjYjNjZWI3M2E3MjBiZjgwZjMwYmM1NzZkMGFkOGM0MGNmYiJ9fX0="),
 
-    AUTO_GRINDER("Auto Mob Grinder", ChatColor.RED, 1000000, 1000000, Arrays.asList(
-            CC.translate("&7Automatically grinds Blazes"),
-            CC.translate("&7in a 1 block radius from the block."),
+    AUTO_GRINDER("Key Grinder", ChatColor.YELLOW, 250000, 250000, Arrays.asList(
+            CC.translate("&7Automatically grinds crate keys"),
+            CC.translate("&7while being placed and activated."),
             "",
             CC.translate("&7Dug up from the deep depths of"),
             CC.translate("&7the gold mines, this custom block is"),
-            CC.translate("&7essential for grinding Blazes.")
+            CC.translate("&7essential for grinding Keys.")
     ), AutoGrinder.class, "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjIwNjU3ZTI0YjU2ZTFiMmY4ZmMyMTlkYTFkZTc4OGMwYzI0ZjM2Mzg4YjFhNDA5ZDBjZDJkOGRiYTQ0YWEzYiJ9fX0=");
 
     private final String displayName;

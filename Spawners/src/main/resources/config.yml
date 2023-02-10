@@ -1,3 +1,7 @@
+commonKeyChance: 4
+rareKeyChance: 1
+legendaryKeyChance: 0.35
+
 spawners:
   can-place: true
   max-stack-size: 1000
