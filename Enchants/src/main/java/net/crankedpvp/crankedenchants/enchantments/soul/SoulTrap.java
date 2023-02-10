@@ -1,7 +1,6 @@
 package net.crankedpvp.crankedenchants.enchantments.soul;
 
 import net.crankedpvp.crankedenchants.CrankedEnchants;
-import net.crankedpvp.crankedenchants.events.EnchantProcEvent;
 import net.crankedpvp.crankedenchants.events.EnchantProcOnEntityEvent;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
@@ -22,7 +21,7 @@ public class SoulTrap extends WeaponDamageEventEnchant {
     private double procChance = 0.1;
 
     public SoulTrap() {
-        super("SoulTrap", EnchantTier.SOUL, 3, GearType.AXE, "Active soul enchant. Your axe is", "imbued with sealing magic, and has a", "chance to disable/negate all soul", "enchantments of your enemies on hit", "for (level x 4) seconds.");
+        super("Soul Trap", EnchantTier.SOUL, 3, GearType.AXE, "Active soul enchant. Your axe is", "imbued with sealing magic, and has a", "chance to disable/negate all soul", "enchantments of your enemies on hit", "for (level x 4) seconds.");
     }
 
     @Override

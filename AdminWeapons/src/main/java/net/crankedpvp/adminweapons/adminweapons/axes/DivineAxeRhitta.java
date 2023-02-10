@@ -22,7 +22,7 @@ public class DivineAxeRhitta extends AdminWeapon implements IArmorSet, ICustomEn
 
     @Override
     public String getDisplayName() {
-        return "&c&ki&r&6&l&n\\DivineAxe&e&l&nRhitta/&rc&ki&r";
+        return "&c&ki&r&6&l&n\\DivineAxe&e&l&nRhitta/&r&ki&r";
     }
 
     @Override
@@ -62,12 +62,12 @@ public class DivineAxeRhitta extends AdminWeapon implements IArmorSet, ICustomEn
 
     @Override
     public boolean equipWhiteScroll() {
-        return false;
+        return true;
     }
 
     @Override
     public boolean equipHolyWhiteScroll() {
-        return false;
+        return true;
     }
 
     @Override

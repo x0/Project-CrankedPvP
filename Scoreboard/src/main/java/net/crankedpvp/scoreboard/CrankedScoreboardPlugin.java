@@ -8,6 +8,8 @@ import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.shards.ShardsPlugin;
 import net.crankedpvp.spawners.SpawnerPlugin;
+import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.utils.WaveSpawnerUtils;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -34,6 +36,14 @@ public class CrankedScoreboardPlugin extends JavaPlugin {
     }
 
     public void registerFactionScoreboard() {
+        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%underworld-essence%", getMS(5), player -> NumberUtils.formatNum(UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate(player.getUniqueId()).getEssence()));
+        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%underworld-level%", getMS(5), player -> UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate(player.getUniqueId()).getLevel());
+        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%underworld-tier%", getMS(5), player -> WaveSpawnerUtils.getTierFromLevel(UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate(player.getUniqueId()).getLevel()).getRomanNumber());
+        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%underworld-tier-color%", getMS(5), player -> WaveSpawnerUtils.getTierFromLevel(UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate(player.getUniqueId()).getLevel()).getColor());
+        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%underworld-exp%", getMS(5), player -> NumberUtils.formatNum(UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate(player.getUniqueId()).getExp()));
+        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%underworld-required-exp%", getMS(5), player -> NumberUtils.formatNum(UnderworldPlugin.getInstance().getUnderworldLevelManager().getFromCache(UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate(player.getUniqueId()).getLevel()).getRequiredExp()));
+
+
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%has-faction%", getMS(1), player -> !FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getFaction().isWilderness());
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%kills%", getMS(5), player -> FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getKills());
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%deaths%", getMS(5), player -> FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getDeaths());
@@ -42,7 +52,7 @@ public class CrankedScoreboardPlugin extends JavaPlugin {
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%shards%", getMS(1), player -> NumberUtils.formatMoney(ShardsPlugin.getInstance().getShardsManager().getShardsUser(player.getUniqueId()).getBalance()));
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%ftop%", getMS(30), player -> SpawnerPlugin.getInstance().getFactionsTopManager().getFactionTop(FPlayers.getInstance().getByPlayer((Player) player.getPlayer()).getFaction()));
         TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%ping%", getMS(1), player -> PlayerUtils.getSpoofedPing((Player) player.getPlayer()));
-        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%health_with_absorption%", 50, player -> {
+        TabAPI.getInstance().getPlaceholderManager().registerPlayerPlaceholder("%health-with-absorption%", 50, player -> {
             Player actualPlayer = (Player) player.getPlayer();
             return actualPlayer.getHealth() + ((CraftPlayer)actualPlayer).getHandle().getAbsorptionHearts();
         });
