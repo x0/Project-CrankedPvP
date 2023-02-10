@@ -61,7 +61,7 @@ public class PlayerStats implements NewKeyToSave<UUID> {
         allStats.add("&6EXP Gained: &7[&e" + this.expGained + "&7]");
         allStats.add("&eAverage EXP Per Mob: &7[&6" + this.getAverageXPPerMobKilled() + "&7]");
         allStats.add("&eCores Broken: &7[&6" + this.coresBroken + "&7]");
-        allStats.add("&bShards Spent: &7[&3" + this.shardsSpent + "&7]");
+        allStats.add("&6Gold Spent: &7[&e" + this.shardsSpent + "&7]");
         allStats.add("&cUnderworld Mobs Killed: &7[&4" + this.underworldMobsKilled + "&7]");
         allStats.add("&3Underworld Essence Gained: &7[&b" + this.underworldEssenceGained + "&7]");
         allStats.add("&bUnderworld Skips Used: &7[&3" + this.underworldSkipsUsed + "&7]");

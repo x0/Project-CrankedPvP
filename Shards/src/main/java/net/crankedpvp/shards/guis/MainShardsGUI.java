@@ -32,7 +32,7 @@ public class MainShardsGUI {
 
     public MainShardsGUI(Player player) {
         ShardsUser shardsUser = shardsManager.getShardsUser(player.getUniqueId());
-        this.shardsGUI = new PaginatedGui(6, 54, "Shards Menu");
+        this.shardsGUI = new PaginatedGui(6, 54, "Gold Menu");
         this.shardsGUI.setDefaultClickAction(event -> event.setCancelled(true));
         this.shardsGUI.getFiller().fillBorder(new GuiItem(createFillerItem()));
         this.shardsGUI.setItem(6, 5, new GuiItem(createUserInfoItem(shardsUser)));
@@ -64,7 +64,7 @@ public class MainShardsGUI {
 
     public ItemStack createUserInfoItem(ShardsUser shardsUser) {
         return new ItemBuilder(SkullUtils.getSkullFromPlayer(Bukkit.getPlayer(shardsUser.getOfflinePlayer().getUniqueId())))
-                .setName("&e&l" + shardsUser.getOfflinePlayer().getName() + "'s Shards Info")
+                .setName("&e&l" + shardsUser.getOfflinePlayer().getName() + "'s Gold Info")
                 .addLore("")
                 .addLore("&6&lPlayer Info")
                 .addLore("&e&l * &fBalance&7: &6⛃&e" + NumberUtils.formatMoney(shardsUser.getBalance()))
