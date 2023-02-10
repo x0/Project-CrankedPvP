@@ -9,14 +9,12 @@ import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import net.crankedpvp.shards.ShardsAPI;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.config.ConfigManager;
-import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
+import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
-import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
-import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -72,7 +70,7 @@ public class UnderworldMobListener implements Listener {
             ShardsAPI.addShards(player, shardAmount);
             if (player.isOnline() && underworldPlayer.isInUnderworld()) {
                 DamageIndicatorsUtil.showToPlayer(event.getEntity(), player, CC.translate("&a&l+" + NumberUtils.formatMoney(exp) + " EXP"));
-                DamageIndicatorsUtil.showToPlayer(event.getEntity(), player, CC.translate("&b&l+" + shardAmount + "&3&l♦"));
+                DamageIndicatorsUtil.showToPlayer(event.getEntity(), player, CC.translate("&e&l+" + shardAmount + "&6&l⛃"));
             }
 
             underworldPlayer.addMobKill();

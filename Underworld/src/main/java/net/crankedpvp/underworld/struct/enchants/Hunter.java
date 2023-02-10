@@ -11,8 +11,6 @@ import net.crankedpvp.crankedutils.utils.DamageIndicatorsUtil;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.shards.ShardsAPI;
 import net.crankedpvp.underworld.UnderworldPlugin;
-import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
-import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
 import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
 import org.bukkit.entity.LivingEntity;
@@ -26,7 +24,7 @@ public class Hunter extends WeaponBossDeathEventEnchant {
     private double procChance = 0.03;
 
     public Hunter() {
-        super("Hunter", EnchantTier.UNDERWORLD, 12, GearType.SWORD, "Chance to gain more Shards from killing underworld mobs");
+        super("Hunter", EnchantTier.UNDERWORLD, 12, GearType.SWORD, "Chance to gain more Gold from killing underworld mobs");
     }
 
     @Override
@@ -42,7 +40,7 @@ public class Hunter extends WeaponBossDeathEventEnchant {
             double randomUnderworldEXPAmount = underworldBoss.getRandomUnderworldEXPAmount() / 2;
 
             if (player.isOnline() && underworldPlayer.isInUnderworld()) {
-                DamageIndicatorsUtil.showToPlayer(event.getEntity(), player, CC.translate("&3&l+" + NumberUtils.formatMoney(randomUnderworldEXPAmount) + " ♦&7 (Bonus)"));
+                DamageIndicatorsUtil.showToPlayer(event.getEntity(), player, CC.translate("&3&l+" + NumberUtils.formatMoney(randomUnderworldEXPAmount) + " ⛃&7 (Bonus)"));
             }
 
             ShardsAPI.addShards(player, shardAmount);
