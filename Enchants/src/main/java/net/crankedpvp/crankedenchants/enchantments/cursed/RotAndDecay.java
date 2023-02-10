@@ -3,16 +3,13 @@ package net.crankedpvp.crankedenchants.enchantments.cursed;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
-import net.crankedpvp.crankedenchants.struct.cache.enchantscache.RotAndDecayCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorOutgoingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.tasks.RotAndDecayTask;
-import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import xyz.xenondevs.particle.ParticleBuilder;
 
 public class RotAndDecay extends ArmorOutgoingPVPDamageEventEnchant {
 
