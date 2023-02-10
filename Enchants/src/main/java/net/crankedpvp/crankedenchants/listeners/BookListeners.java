@@ -190,7 +190,7 @@ public class BookListeners implements Listener {
     private EnchantResult applyEnchantment(EnchantedItemBuilder enchantedItemBuilder, BookBuilder bookBuilder) {
         Enchantment enchantment = bookBuilder.getBookEnchantment();
 
-        if (enchantedItemBuilder.build().getAmount() > 1 || bookBuilder.build().getAmount() > 1)
+        if (enchantedItemBuilder.build().getAmount() > 1)
             return EnchantResult.INVALID_COUNT;
 
         if (!enchantment.getType().getItems().contains(enchantedItemBuilder.build().getType())) {
