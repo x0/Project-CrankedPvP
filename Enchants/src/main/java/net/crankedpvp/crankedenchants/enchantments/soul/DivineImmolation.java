@@ -31,7 +31,7 @@ import java.util.List;
 public class DivineImmolation extends WeaponDamageEventEnchant implements DrainSoulEnchant, Reloadable {
 
     @ConfigValue
-    private int cooldown = 5;
+    private int cooldown = 13;
     @ConfigValue
     private String damageFormula = "level * 1.1";
     @ConfigValue
@@ -86,7 +86,8 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
             super.sendMessage(nearbyPlayer, this.message);
         }
 
-        super.registerCooldown(attacker, this.cooldown);
+        if (!StarItemsAPI.playerHasStarItemInCache(attacker) || !StarItemsAPI.playerHasStarItem(attacker, "nitro"))
+            super.registerCooldown(attacker, this.cooldown);
     }
 
     @Override
