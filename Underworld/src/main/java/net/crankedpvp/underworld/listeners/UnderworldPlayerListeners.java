@@ -16,6 +16,7 @@ import net.crankedpvp.underworld.struct.player.UnderworldPlayerGear;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import net.crankedpvp.underworld.utils.UnderworldUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
@@ -103,6 +104,15 @@ public class UnderworldPlayerListeners implements Listener {
 
         if (ItemUtils.isArmor(player.getItemInHand())) {
             event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        if (event.getPlayer().getLocation().getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) {
+            event.getPlayer().teleport(Bukkit.getWorld("world").getSpawnLocation(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
+            this.underworldPlayerManager.getOrCreate(event.getPlayer()).removeGear();
+            PotionEffectUtils.clearPlayerEffects(event.getPlayer());
         }
     }
 

@@ -150,17 +150,17 @@ public class EntityStackerListener implements Listener {
 
 
     public void handleKeyGiving(Player player, int keyGrindLevel) {
-        double MYTHIC_CHANCE = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getInt("mythicKeyChance") *0.01;
-        if (Math.random() < MYTHIC_CHANCE * Math.max(1, keyGrindLevel / 2)) {
+        double MYTHIC_CHANCE = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getDouble("mythicKeyChance") *0.01;
+        if (Math.random() < (MYTHIC_CHANCE * Math.max(1, keyGrindLevel / 2))) {
             CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.MYTHIC_KEY, 1);
             return;
         }
-        double RAREKEY_CHANCE = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getInt("rareKeyChance") *0.01;
+        double RAREKEY_CHANCE = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getDouble("rareKeyChance") *0.01;
         if (Math.random() < RAREKEY_CHANCE * Math.max(1, keyGrindLevel / 2)) {
             CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.RARE_KEY, 1);
             return;
         }
-        double COMMON_CHANCE = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getInt("commonKeyChance") *0.01;
+        double COMMON_CHANCE = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getDouble("commonKeyChance") *0.01;
         if (Math.random() < COMMON_CHANCE * Math.max(1, keyGrindLevel / 2)) {
             CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.COMMON_KEY, 1);
         }
