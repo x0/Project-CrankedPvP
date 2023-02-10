@@ -76,7 +76,7 @@ public class LootboxCommand extends CommandBase {
     }
 
     @SubCommand("delete")
-    @Alias({"remove", "del"})
+    @Alias({"del"})
     @Permission("cranked.admin")
     @WrongUsage("&eUsage: /lootbox delete <lootbox>")
     public void deleteCommand(CommandSender commandSender, @Completion("#lootboxes") String lootbox) {
