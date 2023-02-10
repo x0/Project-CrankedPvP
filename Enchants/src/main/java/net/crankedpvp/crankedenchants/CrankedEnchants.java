@@ -32,6 +32,7 @@ public class CrankedEnchants extends JavaPlugin {
     private SoulManager soulManager;
     private LanguageHandler languageHandler;
     private ConfigManager configManager;
+    private HeadlessAbilityManager headlessAbilityManager;
 
     @Override
     public void onEnable() {
@@ -41,6 +42,8 @@ public class CrankedEnchants extends JavaPlugin {
         this.languageHandler.load();
 
         this.soulManager = new SoulManager();
+
+        Bukkit.getPluginManager().registerEvents(this.headlessAbilityManager = new HeadlessAbilityManager(), this);
 
         this.enchantRegister = new EnchantRegister(this);
         this.enchantRegister.initialize();

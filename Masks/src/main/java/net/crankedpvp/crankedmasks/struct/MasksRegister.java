@@ -29,7 +29,7 @@ public class MasksRegister {
                 new ParrotMask(), new PartyMask(),
                 new SantaMask(), new SorcererMask(),
                 new TinkerMask(), new VampireMask(),
-                new ZoidMask()
+                new ZoidMask(), new BossMask(), new LeviathanMask()
         );
     }
 

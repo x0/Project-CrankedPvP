@@ -4,6 +4,8 @@ import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
 import net.crankedpvp.bosses.events.BossDeathEvent;
 import net.crankedpvp.bosses.events.BossSpawnEvent;
+import net.crankedpvp.bosses.interfaces.Incrementable;
+import net.crankedpvp.bosses.interfaces.LootTableLoot;
 import net.crankedpvp.bosses.language.Language;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.data.CrankedUser;

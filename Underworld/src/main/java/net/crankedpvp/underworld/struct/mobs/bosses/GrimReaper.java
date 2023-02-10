@@ -4,6 +4,7 @@ import net.crankedpvp.bosses.struct.BossAttributes;
 import net.crankedpvp.bosses.struct.BossGear;
 import net.crankedpvp.bosses.struct.BossPhaseInfo;
 import net.crankedpvp.bosses.struct.BossRewardSystem;
+import net.crankedpvp.bosses.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.loottable.struct.LootTableType;
@@ -20,6 +21,16 @@ import java.util.Collections;
 import java.util.List;
 
 public class GrimReaper extends UnderworldBoss {
+
+    @ConfigValue
+    private String reward = "MYTHIC_KEY";
+    @ConfigValue
+    private double minExp = 1500;
+    @ConfigValue
+    private double maxExp = 2500.0;
+    @ConfigValue
+    private int health = 500;
+
     @Override
     public String getName() {
         return "Grim Reaper";
@@ -97,7 +108,7 @@ public class GrimReaper extends UnderworldBoss {
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.LEGENDARY_KEY;
+        return LootTableType.valueOf(this.reward);
     }
 
     @Override
@@ -107,7 +118,7 @@ public class GrimReaper extends UnderworldBoss {
 
     @Override
     public double getMaxHealth() {
-        return 500;
+        return this.health;
     }
 
     @Override
@@ -153,11 +164,11 @@ public class GrimReaper extends UnderworldBoss {
 
     @Override
     public double getMinExp() {
-        return 1500.0;
+        return this.minExp;
     }
 
     @Override
     public double getMaxExp() {
-        return 2500.0;
+        return this.maxExp;
     }
 }

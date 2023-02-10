@@ -1,5 +1,6 @@
 package net.crankedpvp.bosses.bosses;
 
+import net.crankedpvp.bosses.interfaces.Incrementable;
 import net.crankedpvp.bosses.interfaces.TrapAttributes;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.loottable.struct.LootTableType;

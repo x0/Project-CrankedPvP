@@ -1,6 +1,6 @@
 package net.crankedpvp.bosses.struct;
 
-import org.bukkit.Location;
+import net.crankedpvp.bosses.interfaces.Incrementable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;

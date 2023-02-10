@@ -1,5 +1,6 @@
 package net.crankedpvp.bosses.bosses;
 
+import net.crankedpvp.bosses.interfaces.Incrementable;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Sound;
@@ -89,7 +90,7 @@ public class CrazedWerewolf extends Boss implements Incrementable {
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.LEGENDARY_KEY;
+        return LootTableType.MYTHIC_KEY;
     }
 
     @Override

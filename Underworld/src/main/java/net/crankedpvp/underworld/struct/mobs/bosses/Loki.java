@@ -1,6 +1,7 @@
 package net.crankedpvp.underworld.struct.mobs.bosses;
 
 import net.crankedpvp.bosses.struct.*;
+import net.crankedpvp.bosses.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.loottable.struct.LootTableType;
@@ -18,6 +19,15 @@ import java.util.Collections;
 import java.util.List;
 
 public class Loki extends UnderworldBoss {
+
+    @ConfigValue
+    private String reward = "LEGENDARY_KEY";
+    @ConfigValue
+    private double minExp = 1000;
+    @ConfigValue
+    private double maxExp = 1300;
+    @ConfigValue
+    private int health = 800;
 
     @Override
     public String getName() {
@@ -100,7 +110,7 @@ public class Loki extends UnderworldBoss {
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.MYTHIC_KEY;
+        return LootTableType.valueOf(this.reward);
     }
 
     @Override
@@ -110,7 +120,7 @@ public class Loki extends UnderworldBoss {
 
     @Override
     public double getMaxHealth() {
-        return 800;
+        return this.health;
     }
 
     @Override
@@ -162,11 +172,11 @@ public class Loki extends UnderworldBoss {
 
     @Override
     public double getMinExp() {
-        return 1000.0;
+        return this.minExp;
     }
 
     @Override
     public double getMaxExp() {
-        return 1300.0;
+        return this.maxExp;
     }
 }

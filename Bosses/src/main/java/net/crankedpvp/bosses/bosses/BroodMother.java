@@ -1,5 +1,6 @@
 package net.crankedpvp.bosses.bosses;
 
+import net.crankedpvp.bosses.interfaces.Incrementable;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Sound;
@@ -11,7 +12,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.Arrays;
 import java.util.List;
 
-public class BroodMother extends Boss implements Incrementable{
+public class BroodMother extends Boss implements Incrementable {
     @Override
     public String getName() {
         return "Brood Mother";
@@ -87,7 +88,7 @@ public class BroodMother extends Boss implements Incrementable{
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.MYTHIC_KEY;
+        return LootTableType.LEGENDARY_KEY;
     }
 
     @Override

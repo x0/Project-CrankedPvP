@@ -24,7 +24,13 @@ import java.util.List;
 public class Imp extends UnderworldBoss {
 
     @ConfigValue
-    private String reward = "LEGENDARY_KEY";
+    private String reward = "MYTHIC_KEY";
+    @ConfigValue
+    private double minExp = 100.0;
+    @ConfigValue
+    private double maxExp = 250.0;
+    @ConfigValue
+    private int health = 25;
 
     @Override
     public String getName() {
@@ -117,7 +123,7 @@ public class Imp extends UnderworldBoss {
 
     @Override
     public double getMaxHealth() {
-        return 25;
+        return this.health;
     }
 
     @Override
@@ -162,11 +168,11 @@ public class Imp extends UnderworldBoss {
 
     @Override
     public double getMinExp() {
-        return 100.0;
+        return this.minExp;
     }
 
     @Override
     public double getMaxExp() {
-        return 250.0;
+        return this.maxExp;
     }
 }

@@ -1,5 +1,6 @@
 package net.crankedpvp.bosses.bosses;
 
+import net.crankedpvp.bosses.interfaces.Incrementable;
 import net.crankedpvp.bosses.interfaces.TrapAttributes;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -98,7 +99,7 @@ public class Gauntlet extends Boss implements TrapAttributes, Incrementable {
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.MYTHIC_KEY;
+        return LootTableType.LEGENDARY_KEY;
     }
 
     @Override

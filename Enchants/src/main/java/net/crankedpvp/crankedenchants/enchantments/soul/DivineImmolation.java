@@ -31,6 +31,8 @@ import java.util.List;
 public class DivineImmolation extends WeaponDamageEventEnchant implements DrainSoulEnchant, Reloadable {
 
     @ConfigValue
+    private int cooldown = 13;
+    @ConfigValue
     private String damageFormula = "level * 1.1";
     @ConfigValue
     private String message = "&c&l** DIVINE IMMOLATION **";
@@ -53,6 +55,8 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (!(victim instanceof Player)) return;
+        if (super.isOnCooldown(attacker)) return;
+
         FPlayer fPlayer = FPlayers.getInstance().getByPlayer(attacker);
 
         if (AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "elementalexcalibur")) level++;
@@ -81,6 +85,9 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
             super.getDamageHandler().damage(nearbyPlayer, this.damageExpression.setVariable("level", level).evaluate(), "&c&lDivine Tick");
             super.sendMessage(nearbyPlayer, this.message);
         }
+
+        if (!StarItemsAPI.playerHasStarItemInCache(attacker) || !StarItemsAPI.playerHasStarItem(attacker, "nitro"))
+            super.registerCooldown(attacker, this.cooldown);
     }
 
     @Override

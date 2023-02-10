@@ -4,6 +4,7 @@ import net.crankedpvp.bosses.struct.BossAttributes;
 import net.crankedpvp.bosses.struct.BossGear;
 import net.crankedpvp.bosses.struct.BossPhaseInfo;
 import net.crankedpvp.bosses.struct.BossRewardSystem;
+import net.crankedpvp.bosses.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.loottable.struct.LootTableType;
@@ -20,6 +21,16 @@ import java.util.Collections;
 import java.util.List;
 
 public class Devil  extends UnderworldBoss {
+
+    @ConfigValue
+    private String reward = "LEGENDARY_KEY";
+    @ConfigValue
+    private double minExp = 1000.0;
+    @ConfigValue
+    private double maxExp = 1500.0;
+    @ConfigValue
+    private int health = 375;
+
     @Override
     public String getName() {
         return "Devil";
@@ -98,7 +109,7 @@ public class Devil  extends UnderworldBoss {
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.MYTHIC_KEY;
+        return LootTableType.valueOf(this.reward);
     }
 
     @Override
@@ -108,7 +119,7 @@ public class Devil  extends UnderworldBoss {
 
     @Override
     public double getMaxHealth() {
-        return 375;
+        return this.health;
     }
 
     @Override
@@ -157,11 +168,11 @@ public class Devil  extends UnderworldBoss {
 
     @Override
     public double getMinExp() {
-        return 1000.0;
+        return this.minExp;
     }
 
     @Override
     public double getMaxExp() {
-        return 1500.0;
+        return this.maxExp;
     }
 }

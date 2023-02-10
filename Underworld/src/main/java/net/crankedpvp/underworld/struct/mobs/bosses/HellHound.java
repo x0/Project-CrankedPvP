@@ -4,6 +4,7 @@ import net.crankedpvp.bosses.struct.BossAttributes;
 import net.crankedpvp.bosses.struct.BossGear;
 import net.crankedpvp.bosses.struct.BossPhaseInfo;
 import net.crankedpvp.bosses.struct.BossRewardSystem;
+import net.crankedpvp.bosses.struct.annotations.ConfigValue;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
@@ -18,6 +19,15 @@ import java.util.Collections;
 import java.util.List;
 
 public class HellHound extends UnderworldBoss {
+
+    @ConfigValue
+    private String reward = "MYTHIC_KEY";
+    @ConfigValue
+    private double minExp = 250;
+    @ConfigValue
+    private double maxExp = 500;
+    @ConfigValue
+    private int health = 175;
 
     @Override
     public String getName() {
@@ -92,7 +102,7 @@ public class HellHound extends UnderworldBoss {
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.LEGENDARY_KEY;
+        return LootTableType.valueOf(this.reward);
     }
 
     @Override
@@ -102,7 +112,7 @@ public class HellHound extends UnderworldBoss {
 
     @Override
     public double getMaxHealth() {
-        return 175;
+        return this.health;
     }
 
     @Override
@@ -151,11 +161,11 @@ public class HellHound extends UnderworldBoss {
 
     @Override
     public double getMinExp() {
-        return 250.0;
+        return this.minExp;
     }
 
     @Override
     public double getMaxExp() {
-        return 500.0;
+        return this.maxExp;
     }
 }

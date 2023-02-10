@@ -1,5 +1,6 @@
 package net.crankedpvp.bosses.bosses;
 
+import net.crankedpvp.bosses.interfaces.Incrementable;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Sound;
@@ -12,7 +13,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-public class FireLord extends Boss implements Incrementable{
+public class FireLord extends Boss implements Incrementable {
     @Override
     public String getName() {
         return "Fire Lord";
@@ -87,7 +88,7 @@ public class FireLord extends Boss implements Incrementable{
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.LEGENDARY_KEY;
+        return LootTableType.MYTHIC_KEY;
     }
 
     @Override
