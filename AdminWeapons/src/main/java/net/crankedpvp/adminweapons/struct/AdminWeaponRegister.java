@@ -6,7 +6,10 @@ import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
 import net.crankedpvp.adminweapons.adminweapons.axes.HellRaiser;
 import net.crankedpvp.adminweapons.adminweapons.axes.Leviathan;
 import net.crankedpvp.adminweapons.adminweapons.axes.PeaceKeeper;
+import net.crankedpvp.adminweapons.adminweapons.swords.Ace;
+import net.crankedpvp.adminweapons.adminweapons.swords.Amnesia;
 import net.crankedpvp.adminweapons.adminweapons.swords.SwordOfTriton;
+import net.crankedpvp.adminweapons.adminweapons.swords.TotsukaBlade;
 import org.apache.commons.lang.Validate;
 import org.bukkit.entity.Player;
 
@@ -28,7 +31,8 @@ public class AdminWeaponRegister {
     }
 
     public void initialize() {
-        this.registerAll(new Leviathan(), new HellRaiser(), new PeaceKeeper(), new SwordOfTriton());
+        this.registerAll(new Leviathan(), new HellRaiser(), new PeaceKeeper(), new SwordOfTriton(),
+                new TotsukaBlade(), new Amnesia(), new Ace());
     }
 
     public void registerAll(AdminWeapon... adminWeapons) {
