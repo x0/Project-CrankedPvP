@@ -28,7 +28,7 @@ public class SetData implements Serializable {
     public void buildSetDataFromPlayer(Player player) {
 
         this.armorEnchantments = (CrankedEnchantsAPI.getEnchantments(player) == null || CrankedEnchantsAPI.getEnchantments(player).isEmpty()) ? 0 : CrankedEnchantsAPI.getEnchantments(player).size();
-        if(!ItemUtils.isAirOrNull(player.getInventory().getHelmet())) {
+        if(ItemUtils.isHelmet(player.getInventory().getHelmet())) {
             List<Mask> masks = CrankedMasksAPI.getMasksOnItem(player.getInventory().getHelmet());
             this.masks = (masks == null || masks.isEmpty()) ? new ArrayList<>() : CrankedMasksAPI.getMasksOnItem(player.getInventory().getHelmet()).stream().map(Mask::getName).collect(Collectors.toList());
         }
