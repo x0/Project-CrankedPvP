@@ -2,7 +2,6 @@ package net.crankedpvp.staritems.staritems;
 
 import com.golfing8.winespigot.event.PlayerUpdateSpeedEvent;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
-import net.crankedpvp.shards.events.PlayerShardBalanceUpdateEvent;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
