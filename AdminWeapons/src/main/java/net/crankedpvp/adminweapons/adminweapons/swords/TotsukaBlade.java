@@ -26,16 +26,16 @@ public class TotsukaBlade extends AdminWeapon implements IArmorSet, ICustomEncha
 
     @Override
     public String getDisplayName() {
-        return "&d&l&n\\Totsuka &d&l&nBlade/";
+        return "&d&l&n\\Totsuka &5&l&nBlade/";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
                 "",
-                "&dFinally unveiled, the &d&l&nSACRED &d&l&nSWORD, &dsaid to",
-                "&dhave &d&l&nSEALED &dthose who tried to oppose",
-                "&dit's superior powers of &d&l&nENTRAPMENT!"
+                "&dFinally unveiled, the &5&l&nSACRED &d&l&nSWORD, &dsaid to",
+                "&dhave &5&l&nSEALED &dthose who tried to oppose",
+                "&dit's superior powers of &5&l&nENTRAPMENT!"
         );
     }
 
