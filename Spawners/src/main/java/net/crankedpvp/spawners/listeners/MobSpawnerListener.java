@@ -133,10 +133,11 @@ public class MobSpawnerListener implements Listener {
 
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onInteract(PlayerInteractEvent e) {
         if (e.getClickedBlock() == null && e.getPlayer().getItemInHand() != null && e.getPlayer().getItemInHand().getType() == Material.MOB_SPAWNER) {
             Player player = e.getPlayer();
+            if(e.isCancelled()) return;
             EntityType type = ItemSpawner.getEntityTypeFromItem(e.getItem());
             int amount = ItemSpawner.getSpawnerAmount(e.getItem());
             player.sendMessage(CC.translate(""));

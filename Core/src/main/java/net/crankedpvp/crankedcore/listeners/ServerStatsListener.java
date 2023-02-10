@@ -1,11 +1,9 @@
 package net.crankedpvp.crankedcore.listeners;
 
 import com.earth2me.essentials.utils.DateUtil;
-import io.netty.util.internal.ThreadLocalRandom;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EssentialsUtils;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
-import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;

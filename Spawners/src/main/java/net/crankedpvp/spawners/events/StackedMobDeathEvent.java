@@ -65,7 +65,7 @@ public class StackedMobDeathEvent extends Event implements Cancellable {
     }
 
     public double getExp(EntityType entityType) {
-        return xpDrops.get(entityType);
+        return xpDrops.getOrDefault(entityType, 75);
     }
 
     public double getMoney(EntityType entityType) {

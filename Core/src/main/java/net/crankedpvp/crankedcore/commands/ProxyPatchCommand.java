@@ -6,6 +6,7 @@ import me.mattstudios.mf.annotations.Permission;
 import me.mattstudios.mf.annotations.SubCommand;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedcore.CrankedCore;
+import net.crankedpvp.crankedcore.tasks.ProxyPatchTask;
 import org.bukkit.command.CommandSender;
 
 @Command("proxypatch")
@@ -17,7 +18,7 @@ public class ProxyPatchCommand extends CommandBase {
     }
 
     @SubCommand("end")
-    @Alias({"cancel", "stop", "finish"})
+    @Alias({"finish", "reset"})
     @Permission("cranked.admin")
     public void endCommand(final CommandSender commandSender) {
         this.plugin.getProxyPatchTask().end();
@@ -26,13 +27,22 @@ public class ProxyPatchCommand extends CommandBase {
     @SubCommand("start")
     @Permission("cranked.admin")
     public void startCommand(final CommandSender commandSender) {
-        this.plugin.getProxyPatchTask().runTaskTimer(this.plugin, 200L, 20L);
+        this.plugin.setProxyPatchTask(new ProxyPatchTask());
+        this.plugin.getProxyPatchTask().runTaskTimer(this.plugin, 60L, 20L);
     }
 
     @SubCommand("restart")
     @Permission("cranked.admin")
     public void restartCommand(final CommandSender commandSender) {
         this.plugin.getProxyPatchTask().end();
-        this.plugin.getProxyPatchTask().runTaskTimer(this.plugin, 200L, 20L);
+        this.plugin.setProxyPatchTask(new ProxyPatchTask());
+        this.plugin.getProxyPatchTask().runTaskTimer(this.plugin, 60L, 20L);
+    }
+
+    @SubCommand("stop")
+    @Alias("cancel")
+    @Permission("cranked.admin")
+    public void stopCommand(final CommandSender commandSender) {
+        this.plugin.getProxyPatchTask().cancel();
     }
 }

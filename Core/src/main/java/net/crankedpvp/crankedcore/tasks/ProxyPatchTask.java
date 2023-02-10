@@ -1,16 +1,18 @@
 package net.crankedpvp.crankedcore.tasks;
 
-import java.util.*;
-
 import org.bukkit.Bukkit;
-import org.bukkit.plugin.Plugin;
+import org.bukkit.event.server.ServerCommandEvent;
 import org.bukkit.scheduler.BukkitRunnable;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 public class ProxyPatchTask extends BukkitRunnable {
 
     private int count = 0;
 
-    private List<String> playerNames = Arrays.asList(
+    private final List<String> playerNames = Arrays.asList(
             "Haru_s",
             "Xx_Madr1",
             "Charo",
@@ -88,8 +90,11 @@ public class ProxyPatchTask extends BukkitRunnable {
     public void run() {
         if(this.count >= this.playerNames.size()-1) this.count = 0;
         String playerName = this.playerNames.get(this.count);
+        count++;
         if(Bukkit.getPlayer(playerName) != null) return;
-        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "spoof add " + playerName);
+        ServerCommandEvent serverCommandEvent = new ServerCommandEvent(Bukkit.getConsoleSender(), "spoof add " + playerName);
+        serverCommandEvent.callEvent();
+        //new ServerCommandEvent(Bukkit.getConsoleSender(), "spoof add " + playerName);
 
     }
 
@@ -97,7 +102,9 @@ public class ProxyPatchTask extends BukkitRunnable {
         this.cancel();
         for(String playerName : this.playerNames) {
             if(Bukkit.getPlayer(playerName) == null) continue; // continue if player exists :p
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "spoof remove " + playerName);
+            //new ServerCommandEvent(Bukkit.getConsoleSender(), "spoof remove " + playerName);
+            ServerCommandEvent serverCommandEvent = new ServerCommandEvent(Bukkit.getConsoleSender(), "spoof remove " + playerName);
+            serverCommandEvent.callEvent();
         }
     }
 

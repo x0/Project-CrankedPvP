@@ -38,7 +38,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 @Getter
 public class UnderworldPlugin extends JavaPlugin {
 
-    public final static String UNDERWORLD_WORLD_NAME = "world_underworld";
+    public final static String UNDERWORLD_WORLD_NAME = "world_underworld2";
     public static Location UNDERWORLD_SPAWN_LOCATION;
 
     @Getter
