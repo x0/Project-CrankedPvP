@@ -79,7 +79,12 @@ public class EntityStackerListener implements Listener {
 
             if (!ItemUtils.isAirOrNull(p.getItemInHand())) {
                 EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(p.getItemInHand());
-                keyGrindLevel = enchantedItemBuilder.hasEnchantment("keygrind") ? (1 + (enchantedItemBuilder.getEnchantmentLevel("keygrind"))) : 1;
+                keyGrindLevel = enchantedItemBuilder.hasEnchantment("jewels") ? (1 + (enchantedItemBuilder.getEnchantmentLevel("jewels"))) : 1;
+
+                if (enchantedItemBuilder.hasEnchantment("plunder")) {
+                    keyGrindLevel++;
+                    exp *= 1.25;
+                }
             }
 
             if (CrankedMasksAPI.hasMaskEquipped(p, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("tinker"))) {
