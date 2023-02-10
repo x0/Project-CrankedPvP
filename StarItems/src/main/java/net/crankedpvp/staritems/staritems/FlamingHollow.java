@@ -1,11 +1,15 @@
 package net.crankedpvp.staritems.staritems;
 
+import com.golfing8.winespigot.event.PlayerUpdateSpeedEvent;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import net.crankedpvp.shards.events.PlayerShardBalanceUpdateEvent;
+import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.potion.PotionEffectType;
 
@@ -72,10 +76,14 @@ public class FlamingHollow extends StarItem {
     @Override
     public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
         if(victim.getWalkSpeed() == 0.2F) return;
-        super.getStarItemsPlugin().getServer().getScheduler().runTaskLater(super.getStarItemsPlugin(), () -> this.removeFreezes(victim), 3L);
     }
 
-    private void removeFreezes(Player player) {
-        player.setWalkSpeed(0.2F);
+    @EventHandler
+    public void walkSpeedChangeEvent(PlayerUpdateSpeedEvent event) {
+        if(event.getPlayer() == null) return;
+        if(!StarItemsAPI.playerHasStarItem(event.getPlayer(), this)) return;
+        if(event.getNewSpeed() == 0.2F) return;
+        event.setCancelled(true);
     }
+
 }

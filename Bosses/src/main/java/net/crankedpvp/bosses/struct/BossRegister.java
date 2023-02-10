@@ -8,6 +8,8 @@ import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
 import org.bukkit.event.HandlerList;
 
+import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -71,6 +73,10 @@ public class BossRegister {
     public void reload() {
         this.unregisterAll();
         this.initialize();
+    }
+
+    public Collection<Boss> getBosses() {
+        return Collections.unmodifiableCollection(this.registeredBosses.values());
     }
 
     public boolean isBoss(String name) {

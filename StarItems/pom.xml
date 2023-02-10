@@ -42,7 +42,7 @@
             <artifactId>winespigot</artifactId>
             <version>1.0</version>
             <scope>system</scope>
-            <systemPath>${project.basedir}/../.lib/WineSpigot-V1.4.4.3.jar</systemPath>
+            <systemPath>${project.basedir}/../.lib/WineSpigot-V1.7.4.2.jar</systemPath>
         </dependency>
         <dependency>
             <groupId>net.crankedpvp</groupId>

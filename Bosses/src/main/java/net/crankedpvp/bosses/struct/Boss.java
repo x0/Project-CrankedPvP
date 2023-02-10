@@ -170,8 +170,15 @@ public abstract class Boss implements Listener {
 
 
     public void giveLootToPlayer(final Player player, final LootTableType lootTableType) {
-        //final ItemStack itemStack = LootTableAPI.getRandomLootItem(lootTableType);
-        //PlayerUtils.giveOrDropProtectedItem(player, itemStack, 5);
+
+        if (this instanceof LootTableLoot) {
+            for(int i = 0; i < this.getRewardAmount(); i++) {
+                final ItemStack itemStack = LootTableAPI.getRandomLootItem(lootTableType);
+                PlayerUtils.giveOrDropProtectedItem(player, itemStack, 5);
+            }
+            return;
+        }
+
         for(int i = 0; i < this.getRewardAmount(); i++) {
             PlayerUtils.giveOrDropProtectedItem(player, CrateKeyItem.getItem(CrateKeyType.valueOf(lootTableType.name())), 5);
             player.getLocation().getWorld().playSound(player.getLocation(), this.getDeathSound(), 1, 1);
@@ -213,7 +220,6 @@ public abstract class Boss implements Listener {
                     Language.BOSS_DAMAGE_TITLE.sendPlayers(this.getPlayersWhoReceiveBossDeathMessage(), s -> s.replace("{boss}", event.getBoss().getName()));
                 for (Player player : bossInfo.getTop3HighestDamage()) {
                     this.giveRewardsToOnePlayer(event, bossInfo, i, player);
-                    System.out.println(player.getName() + " damage: " + (int) bossInfo.getDamageDealtByPlayer(player));
                     i++;
                 }
                 break;

@@ -69,7 +69,7 @@ public class Chroma extends StarItem {
                 CooldownUtils.registerCooldown(victim, new PhoenixAbilityCooldown("PhoenixAbility", 120));
                 victim.setHealth(victim.getMaxHealth());
                 victim.sendMessage(CC.translate("&c&lC&6&lH&e&lR&a&lO&b&lM&d&lA &8➥ &eYour phoenix ability has &a&lHEALED &eyou to full health"));
-                victim.playSound(victim.getLocation(), Sound.GHAST_DEATH, 1.0F, 1.0F);
+                victim.playSound(victim.getLocation(), Sound.GHAST_DEATH, 3.0F, 3.0F);
             }
         }
     }

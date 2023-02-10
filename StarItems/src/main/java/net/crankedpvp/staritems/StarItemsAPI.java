@@ -6,6 +6,7 @@ import dev.triumphteam.gui.guis.GuiItem;
 import net.crankedpvp.crankedutils.utils.HookUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
+import net.crankedpvp.staritems.inventory.StarItemsInventory;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -173,6 +174,10 @@ public class StarItemsAPI {
                 event.getWhoClicked().getInventory().addItem(event.getCurrentItem().clone());
             }
         }));
+    }
+
+    public static StarItemsInventory getStarItemsUI() {
+        return StarItemsPlugin.getInstance().getStarItemsInventory();
     }
 
 
