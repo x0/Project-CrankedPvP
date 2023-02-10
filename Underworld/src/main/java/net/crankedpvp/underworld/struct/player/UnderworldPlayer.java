@@ -56,7 +56,7 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     public UnderworldPlayer(UUID uuid) {
         this.notClaimedRewards = new HashSet<>();
         this.uuid = uuid;
-        this.level = 0;
+        this.level = 1;
         this.exp = 0.0;
         this.waveSpawnerTier = WaveSpawnerTier.TIER_I;
         this.mobsKilled = 0;

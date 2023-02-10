@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 public class SwordOfTriton extends AdminWeapon implements IArmorSet, ICustomEnchantments, ICustomItems, IVanillaEnchantments {
+
     @Override
     public String getName() {
         return "Sword Of Triton";

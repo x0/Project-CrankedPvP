@@ -33,6 +33,10 @@
             <groupId>net.crankedpvp</groupId>
         </dependency>
         <dependency>
+            <artifactId>Underworld</artifactId>
+            <groupId>net.crankedpvp</groupId>
+        </dependency>
+        <dependency>
             <artifactId>Utils</artifactId>
             <groupId>net.crankedpvp</groupId>
         </dependency>

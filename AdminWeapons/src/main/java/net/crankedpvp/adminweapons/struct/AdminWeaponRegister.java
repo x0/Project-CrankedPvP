@@ -3,6 +3,8 @@ package net.crankedpvp.adminweapons.struct;
 import com.google.common.collect.Maps;
 import lombok.Getter;
 import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
+import net.crankedpvp.adminweapons.adminweapons.axes.DivineAxeRhitta;
+import net.crankedpvp.adminweapons.adminweapons.axes.DivineAxeRhitta;
 import net.crankedpvp.adminweapons.adminweapons.axes.HellRaiser;
 import net.crankedpvp.adminweapons.adminweapons.axes.Leviathan;
 import net.crankedpvp.adminweapons.adminweapons.axes.PeaceKeeper;
@@ -32,7 +34,7 @@ public class AdminWeaponRegister {
 
     public void initialize() {
         this.registerAll(new Leviathan(), new HellRaiser(), new PeaceKeeper(), new SwordOfTriton(),
-                new TotsukaBlade(), new Amnesia(), new Ace());
+                new TotsukaBlade(), new Amnesia(), new Ace(), new DivineAxeRhitta());
     }
 
     public void registerAll(AdminWeapon... adminWeapons) {
