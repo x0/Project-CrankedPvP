@@ -22,6 +22,8 @@ public class SpinfulTrickshot extends WeaponDamageEventEnchant implements Heroic
 
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int enchantLevel) {
+        //TODO: make the player spin
+
         if (Math.random() < this.procChance * enchantLevel) {
             Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> {
                 if (victim == null || victim.isDead()) return;
