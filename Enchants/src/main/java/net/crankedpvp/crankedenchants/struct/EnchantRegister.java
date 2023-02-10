@@ -17,6 +17,7 @@ import net.crankedpvp.crankedenchants.enchantments.soul.*;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
+import net.crankedpvp.crankedutils.utils.CC;
 import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -77,7 +78,7 @@ public class EnchantRegister {
             this.enchantments.put(enchantment.getID(), enchantment);
             this.plugin.getServer().getPluginManager().registerEvents(enchantment, plugin);
         } catch (Exception e) {
-            Bukkit.getLogger().warning("Failed to register enchantment " + enchantment.getName());
+            Bukkit.getConsoleSender().sendMessage(CC.translate("&cFailed to register enchantment " + enchantment.getName()));
             System.out.println(e.getMessage());
         }
     }

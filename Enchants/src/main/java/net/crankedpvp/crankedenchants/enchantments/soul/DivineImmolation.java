@@ -85,7 +85,7 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
 
     @Override
     public int getSoulCost() {
-        return 5;
+        return 1;
     }
 
     @Override

@@ -1,30 +1,29 @@
 package net.crankedpvp.crankedenchants.utils;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import net.crankedpvp.crankedenchants.struct.cache.SoulTrackerCache;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.*;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import org.bukkit.entity.Player;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class CacheUtils {
 
-    private CacheUtils() {
-
+    public static boolean hasLockdownCache(Player player) {
+        return CacheManager.getInstance().getCachedPlayer(player).getCache("lockdown") != null;
     }
 
-    public static boolean hasRotAndDecayCache(Player player) {
-        return CacheManager.getInstance().getCachedPlayer(player).getCache("rot_and_decay") != null;
+    public static void removeLockdownCache(Player player) {
+        CacheManager.getInstance().getCachedPlayer(player).removeCache("lockdown");
     }
 
-    public static void removeRotAndDecayCache(Player player) {
-        CacheManager.getInstance().getCachedPlayer(player).removeCache("rot_and_decay");
-    }
+    public static LockdownCache getLockdownCache(Player player) {
+        LockdownCache cache = (LockdownCache) CacheManager.getInstance().getCachedPlayer(player).getCache("lockdown");
 
-    public static RotAndDecayCache getRotAndDecayCache(Player player) {
-        RotAndDecayCache cache = (RotAndDecayCache) CacheManager.getInstance().getCachedPlayer(player).getCache("rot_and_decay");
+        if (cache == null) CacheManager.getInstance().getCachedPlayer(player).registerCache(new LockdownCache());
 
-        if (cache == null) CacheManager.getInstance().getCachedPlayer(player).registerCache(new RotAndDecayCache());
-
-        return (RotAndDecayCache) CacheManager.getInstance().getCachedPlayer(player).getCache("rot_and_decay");
+        return (LockdownCache) CacheManager.getInstance().getCachedPlayer(player).getCache("lockdown");
     }
 
     public static SpectralCache getSpectralCache(Player player) {
