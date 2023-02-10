@@ -100,7 +100,7 @@ public class Nitro extends StarItem implements Listener {
     @EventHandler
     public void onExplosion(EntityExplodeEvent event) {
         if (!(event.getEntity() instanceof TNTPrimed)) return;
-        for(Pair<UUID, Player> allowedUUID : this.allowedUUIDs) {
+        for(Pair<UUID, Player> allowedUUID : new ArrayList<>(this.allowedUUIDs)) {
             if(allowedUUID.getLeft().equals(event.getEntity().getUniqueId())) {
                 event.blockList().clear();
                 for (Player player : Bukkit.getOnlinePlayers()) {

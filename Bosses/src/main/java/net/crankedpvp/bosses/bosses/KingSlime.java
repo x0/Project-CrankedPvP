@@ -1,5 +1,6 @@
 package net.crankedpvp.bosses.bosses;
 
+import net.crankedpvp.bosses.interfaces.Incrementable;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.loottable.struct.LootTableType;
@@ -95,7 +96,7 @@ public class KingSlime extends Boss implements Incrementable {
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.MYTHIC_KEY;
+        return LootTableType.LEGENDARY_KEY;
     }
 
     @Override

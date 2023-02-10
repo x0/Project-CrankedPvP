@@ -59,9 +59,9 @@ public class DestroyCoreListener implements Listener {
                 if(current >= max-2) {
                     location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.SEASON_KEY));
                 } else if(current >= max-6) {
-                    location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.MYTHIC_KEY));
-                } else {
                     location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.LEGENDARY_KEY));
+                } else {
+                    location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.MYTHIC_KEY));
                 }
                 current++;
             }
@@ -74,27 +74,11 @@ public class DestroyCoreListener implements Listener {
         }, 20L);
     }
 
-    private void handleRewards(Location location, int max) {
-        AtomicInteger test = new AtomicInteger(0);
-        this.taskID = this.plugin.getServer().getScheduler().scheduleSyncRepeatingTask(this.plugin, () -> {
-            test.addAndGet(1);
-            if(test.get() >= max) {
-                location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.SEASON_KEY));
-                this.plugin.getServer().getScheduler().cancelTask(this.taskID);
-                return;
-            }
-            if(test.get() >= max-3) {
-                location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.MYTHIC_KEY));
-            } else {
-                location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.LEGENDARY_KEY));
-            }
-
-        }, 5L, 45 - max);
-    }
 
     private Location getUppedLocation(Location location) {
-        location.setY(location.getY() + 1.5);
-        return location;
+        Location newLocation = location.clone();
+        newLocation.setY(location.getY() + 1.5);
+        return newLocation;
     }
 
     private String getHealth(int health) {

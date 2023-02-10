@@ -1,4 +1,4 @@
-package net.crankedpvp.bosses.struct;
+package net.crankedpvp.bosses.interfaces;
 
 public interface LootTableLoot {
 

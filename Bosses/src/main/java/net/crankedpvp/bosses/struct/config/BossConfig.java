@@ -4,7 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import net.crankedpvp.bosses.BossPlugin;
 import net.crankedpvp.bosses.struct.Boss;
-import net.crankedpvp.bosses.struct.Reloadable;
+import net.crankedpvp.bosses.interfaces.Reloadable;
 import net.crankedpvp.bosses.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.Bukkit;

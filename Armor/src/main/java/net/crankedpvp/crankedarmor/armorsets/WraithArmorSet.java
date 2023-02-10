@@ -2,12 +2,14 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.arcade.ArcadeAPI;
 import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.cooldown.WraithAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
@@ -35,6 +37,8 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
     @ConfigValue
     private int abilityDuration = 5;
+    @ConfigValue
+    private int abilityCooldown = 60;
 
     private List<UUID> wraithDamage = new ArrayList<>();
 
@@ -119,7 +123,9 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
         }
 
         if (attacked.getWorld().getName().equals(ArcadeAPI.WORLD_NAME)) return;
+        if(CooldownUtils.isCooldownActive(attacked, "WraithAbilityCooldown")) return;
         if (Math.random() < wraithAbilityChance / 100) {
+            CooldownUtils.registerCooldown(attacked, new WraithAbilityCooldown(this.abilityCooldown));
             for (Player other : Bukkit.getOnlinePlayers()) {
                 if (other.getUniqueId() == attacked.getUniqueId()) continue;
                 if (other.canSee(attacked)) other.hidePlayer(attacked);
