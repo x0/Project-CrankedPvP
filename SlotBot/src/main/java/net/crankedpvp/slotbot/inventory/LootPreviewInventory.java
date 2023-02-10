@@ -24,7 +24,7 @@ public class LootPreviewInventory {
 
     public LootPreviewInventory(Player player) {
 
-        this.slotBotPreviewInventory = new PaginatedGui(6, 28, "Slot Bot Loot");
+        this.slotBotPreviewInventory = new PaginatedGui(6, 28, "Roll Bot Loot");
         this.slotBotPreviewInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.slotBotPreviewInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
         ItemStack prevPage = new ItemBuilder(Material.ARROW, "&c<- Previous Page", "&7Right-Click&7 to go to the previous page.").colorize().build();
@@ -39,7 +39,7 @@ public class LootPreviewInventory {
         }));
 
 
-        this.slotBotPreviewInventory.updateItem(6, 5, new GuiItem(new ItemBuilder(Material.BED, "&cReturn to Slot Bot").colorize().build(), event -> {
+        this.slotBotPreviewInventory.updateItem(6, 5, new GuiItem(new ItemBuilder(Material.BED, "&cReturn to Roll Bot").colorize().build(), event -> {
             player.closeInventory();
             SlotBotInventory slotBotInventory = new SlotBotInventory(player);
             slotBotInventory.getSlotBotInventory().open(player);

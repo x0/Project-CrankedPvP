@@ -9,7 +9,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 @Command("slot")
-@Alias({"slotbot", "bot"})
+@Alias({"slotbot", "bot", "roll", "rollbot"})
 public class SlotBotCommand extends CommandBase {
 
     private final SlotBotPlugin plugin;

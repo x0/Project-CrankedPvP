@@ -159,7 +159,7 @@ public class SlotBotInventory {
         List<String> lore =
                 this.isSpinning ?
                         Arrays.asList(
-                        "&7Your slot bot tickets are",
+                        "&7Your roll bot tickets are",
                         "&7currently rolling in the machine",
                         "",
                         "&7Click to skip the animation")
@@ -167,7 +167,7 @@ public class SlotBotInventory {
                 : this.insertedTickets == 0 ? Arrays.asList(
                         "&7You must insert at least",
                         "&7one ticket before you can",
-                        "&7roll the slot bot machine") : Collections.singletonList("&7Click to spin the bot");
+                        "&7roll the roll bot machine") : Collections.singletonList("&7Click to spin the bot");
 
         ItemBuilder itemBuilder = new ItemBuilder(material, name, lore).colorize();
         return itemBuilder.colorize().build();
@@ -209,7 +209,7 @@ public class SlotBotInventory {
     private void setupLootTableItem() {
         ItemBuilder itemBuilder = new ItemBuilder(Material.BEACON, "&b&lLoot Table",
                 "&7Click to view all of the possible",
-                "&7loot inside of the slot bot machine"
+                "&7loot inside of the roll bot machine"
         );
         this.slotBotInventory.setItem(1, 1, new GuiItem(itemBuilder.colorize().build(), event -> {
             this.player.closeInventory();
@@ -236,14 +236,14 @@ public class SlotBotInventory {
 
             if(insertedTickets == 0) return;
             this.player.getInventory().addItem(this.slotBotType.build(this.insertedTickets));
-            this.player.sendMessage(CC.translate("&aYour &n" + this.insertedTickets + "&r &aslot bots were returned to your inventory"));
+            this.player.sendMessage(CC.translate("&aYour &n" + this.insertedTickets + "&r &aroll tickets were returned to your inventory"));
             this.given = true;
         });
     }
 
     private void setupHowToPlayItem() {
         ItemBuilder itemBuilder = new ItemBuilder(Material.BOOK, "&b&lHow to Play",
-                "&e&l1. &7Insert up to 3 slot bot tickets",
+                "&e&l1. &7Insert up to 3 roll tickets",
                 "&7into the machine from your inventory",
                 "",
                 "&e&l2. &7Click \"Spin\" (on the right) to roll.",

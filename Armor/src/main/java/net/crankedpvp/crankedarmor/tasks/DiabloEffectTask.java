@@ -56,8 +56,8 @@ public class DiabloEffectTask extends BukkitRunnable {
         if (armorStands.isEmpty()) clearSwords();
         ArmorStand armorStand = armorStands.get(0);
         if (!armorStand.isDead()) {
-            damageHandler.damage(player, 8, "&4&lDiablo Devour");
-            player.sendMessage(CC.translate("&4&l* DIABLO DEVOUR &7[-8HP] &4&l*"));
+            damageHandler.damage(player, 10, "&4&lDiablo Devour");
+            player.sendMessage(CC.translate("&4&l* DIABLO DEVOUR &7[-10HP] &4&l*"));
             armorStand.remove();
             armorStands.remove(0);
         }

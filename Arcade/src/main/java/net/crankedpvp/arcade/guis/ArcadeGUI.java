@@ -4,6 +4,7 @@ import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import lombok.Getter;
 import net.crankedpvp.arcade.ArcadeAPI;
+import net.crankedpvp.arcade.ArcadePlugin;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -19,22 +20,30 @@ import java.util.Map;
 @Getter
 public class ArcadeGUI {
     private Gui arcadeGui;
+    private DyeColor color = DyeColor.WHITE;
+
     public ArcadeGUI() {
         this.arcadeGui = new Gui(1, "Cranked Arcade");
         this.arcadeGui.setDefaultClickAction(event -> event.setCancelled(true));
 
-        this.arcadeGui.setItem(4, new GuiItem(getArcadeItem(), event -> {
-            ((Player)event.getWhoClicked()).chat("/warp arcade");
+        this.arcadeGui.setItem(4, new GuiItem(getArcadeItem(color), event -> {
+            ((Player) event.getWhoClicked()).chat("/warp arcade");
         }));
+        Bukkit.getScheduler().scheduleSyncRepeatingTask(ArcadePlugin.getInstance(), () -> {
+            color = DyeColor.values()[(color.ordinal() + 1) % DyeColor.values().length];
+
+            this.arcadeGui.updateItem(4, new GuiItem(getArcadeItem(color), event -> {
+                ((Player) event.getWhoClicked()).chat("/warp arcade");
+
+            }));
+        }, 0L, 10L);
     }
 
 
-
-
-    public ItemStack getArcadeItem() {
+    public ItemStack getArcadeItem(DyeColor color) {
         Map<ArmorSet, Integer> setsMap = new HashMap<>();
         ItemBuilder itemBuilder = new ItemBuilder(
-                Material.STAINED_CLAY, 1, DyeColor.GREEN.getWoolData())
+                Material.STAINED_CLAY, 1, color.getWoolData())
                 .setName("&d&lArcade Warp")
                 .addLoreLine("&7This area is a warp meant")
                 .addLoreLine("&7only for the warriors who hold")
@@ -51,7 +60,7 @@ public class ArcadeGUI {
             ArmorSet armorSet = CrankedArmorAPI.getCurrentArmorSet(player);
             if (armorSet == null) continue;
             if (setsMap.containsKey(armorSet)) {
-                setsMap.put(armorSet, setsMap.get(armorSet)+1);
+                setsMap.put(armorSet, setsMap.get(armorSet) + 1);
             } else {
                 setsMap.put(armorSet, 1);
             }
