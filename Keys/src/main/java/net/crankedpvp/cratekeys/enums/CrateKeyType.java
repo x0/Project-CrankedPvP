@@ -47,7 +47,7 @@ public enum CrateKeyType {
                 currentColor += "&l";
                 prefix.append(currentColor).append(letter);
             }
-            return StringUtils.toNiceString(CC.translate(prefix  + "&r&l" + " &f&lCrate Key"));
+            return CC.translate(prefix  + "&r&l" + " &f&lCrate Key");
         } else {
             return CC.translate(getPrefix() + CC.Bold + getName() + " &f&lCrate Key");
         }

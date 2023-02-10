@@ -25,7 +25,7 @@ public class AutoGrinderGui {
     private PaginatedGui gui;
     private static final ItemStack COMMON_KEY_ITEM = CrateKeyItem.getItem(CrateKeyType.COMMON_KEY);
     private static final ItemStack RARE_KEY_ITEM = CrateKeyItem.getItem(CrateKeyType.RARE_KEY);
-    private static final ItemStack LEGENDARY_KEY_ITEM = CrateKeyItem.getItem(CrateKeyType.LEGENDARY_KEY);
+    private static final ItemStack MYTHIC_KEY_ITEM = CrateKeyItem.getItem(CrateKeyType.MYTHIC_KEY);
 
     private static final EnumMap<CrateKeyType, ItemStack> crateKeyTypeItemStackEnumMap = new EnumMap<CrateKeyType, ItemStack>(CrateKeyType.class);
 
@@ -33,11 +33,11 @@ public class AutoGrinderGui {
     public AutoGrinderGui(Player player, AutoGrinder autoGrinder) {
         crateKeyTypeItemStackEnumMap.put(CrateKeyType.COMMON_KEY, COMMON_KEY_ITEM);
         crateKeyTypeItemStackEnumMap.put(CrateKeyType.RARE_KEY, RARE_KEY_ITEM);
-        crateKeyTypeItemStackEnumMap.put(CrateKeyType.LEGENDARY_KEY, LEGENDARY_KEY_ITEM);
+        crateKeyTypeItemStackEnumMap.put(CrateKeyType.MYTHIC_KEY, MYTHIC_KEY_ITEM);
         this.gui = new PaginatedGui(3, 27, "Key Grinder Menu");
         this.gui.setItem(1, 2, getKeyClaimItem(autoGrinder, CrateKeyType.COMMON_KEY));
         this.gui.setItem(2, 2, getKeyClaimItem(autoGrinder, CrateKeyType.RARE_KEY));
-        this.gui.setItem(3, 2, getKeyClaimItem(autoGrinder, CrateKeyType.LEGENDARY_KEY));
+        this.gui.setItem(3, 2, getKeyClaimItem(autoGrinder, CrateKeyType.MYTHIC_KEY));
         this.gui.setItem(2, 4, getStatusItem(autoGrinder));
         this.gui.setItem(2, 6, getExpClaimItem(autoGrinder));
         this.gui.setItem(2, 8, getUpgradeItem(autoGrinder));

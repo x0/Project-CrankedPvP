@@ -1,6 +1,6 @@
 commonKeyChance: 4
 rareKeyChance: 1
-legendaryKeyChance: 0.35
+mythicKeyChance: 0.35
 
 spawners:
   can-place: true

@@ -110,9 +110,9 @@ public class GodsetUtils {
                 "dodge",
                 "metaphysical",
                 "tank",
-                "demonicaura",
                 "fearless",
-                "reinforced"
+                "reinforced",
+                "speed"
         ));
 
         enchantments.put("leggings", Arrays.asList(

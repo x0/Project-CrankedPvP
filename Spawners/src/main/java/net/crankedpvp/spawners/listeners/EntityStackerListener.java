@@ -150,9 +150,9 @@ public class EntityStackerListener implements Listener {
 
 
     public void handleKeyGiving(Player player, int keyGrindLevel) {
-        double LEGKEY_CHANCE = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getInt("legendaryKeyChance") *0.01;
-        if (Math.random() < LEGKEY_CHANCE * Math.max(1, keyGrindLevel / 2)) {
-            CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.LEGENDARY_KEY, 1);
+        double MYTHIC_CHANCE = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getInt("mythicKeyChance") *0.01;
+        if (Math.random() < MYTHIC_CHANCE * Math.max(1, keyGrindLevel / 2)) {
+            CrankedCrateKeysAPI.givePlayerKeys(player, CrateKeyType.MYTHIC_KEY, 1);
             return;
         }
         double RAREKEY_CHANCE = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getInt("rareKeyChance") *0.01;

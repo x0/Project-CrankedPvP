@@ -60,14 +60,14 @@ public class AutoGrinder extends CustomBlock implements LevelAble, TickAble, Act
         if (!isActive()) return;
         double commonKeyChance = CustomBlocks.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getDouble("commonKeyChance") * 0.01 * level;
         double rareKeyChance = CustomBlocks.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getDouble("rareKeyChance") * 0.01 * level;
-        double legendaryKeyChance = CustomBlocks.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getDouble("legendaryKeyChance") * 0.01 * level;
+        double mythicKeyChance = CustomBlocks.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getDouble("mythicKeyChance") * 0.01 * level;
 
         int expPer = CustomBlocks.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("expPer") * level;
         exp += expPer;
 
-        if (Math.random() < legendaryKeyChance) {
+        if (Math.random() < mythicKeyChance) {
             if (keys.getOrDefault(CrateKeyType.LEGENDARY_KEY, 0) >= getMaxKeys(level)) return;
-            addKey(CrateKeyType.LEGENDARY_KEY);
+            addKey(CrateKeyType.MYTHIC_KEY);
         } else if (Math.random() < rareKeyChance) {
             if (keys.getOrDefault(CrateKeyType.RARE_KEY, 0) >= getMaxKeys(level)) return;
             addKey(CrateKeyType.RARE_KEY);

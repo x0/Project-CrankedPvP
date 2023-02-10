@@ -6,6 +6,7 @@ import net.crankedpvp.loottable.data.LootTable;
 import net.crankedpvp.loottable.data.LootTableManager;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Comparator;
@@ -20,8 +21,8 @@ public class LootTableAPI {
     public static ItemStack getRandomLootItem(LootTableType lootTableType) {
         LootTable lootTable = lootTableManager.getLootTable(lootTableType);
         if (lootTable.getLootMap().isEmpty()) {
-            Bukkit.getConsoleSender().sendMessage(CC.translate("&c[LootTableAPI] LootTable " + lootTableType.getFancy() + " is empty, cannot get item, returned null instead."));
-            return null;
+            Bukkit.getConsoleSender().sendMessage(CC.translate("&c[LootTableAPI] LootTable " + lootTableType.getFancy() + " is empty, cannot get item, returned grass instead."));
+            return new ItemStack(Material.GRASS);
         }
         return RandomUtils.getRandomItem(lootTable.getLootMap());
     }
