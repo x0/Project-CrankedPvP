@@ -6,6 +6,7 @@ import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.language.Language;
 import net.crankedpvp.crankedcore.struct.kits.Kit;
 import net.crankedpvp.crankedcore.struct.kits.KitManager;
+import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -56,6 +57,10 @@ public class AdminKitCommand extends CommandBase {
         }
 
         this.kitManager.removeFromCache(kitName);
+        sender.sendMessage(CC.Green + "Deleted the kit!!");
+        this.kitManager.saveAll();
+        this.kitManager.purge();
+
     }
 
     @SubCommand("create")
@@ -78,6 +83,10 @@ public class AdminKitCommand extends CommandBase {
                 .toArray(ItemStack[]::new);
 
         this.kitManager.addToCache(new Kit(itemStacks, cooldownInMs, gkit, kitName));
+        this.kitManager.saveAll();
+
+        this.kitManager.purge();
+
         Language.ADMINKIT_CREATED.send(sender);
     }
 }

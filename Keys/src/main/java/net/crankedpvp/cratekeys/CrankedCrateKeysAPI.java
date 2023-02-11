@@ -4,6 +4,7 @@ import com.google.common.collect.Lists;
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.cratekeys.data.CrateData;
 import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.cratekeys.items.CrateKeyItem;
@@ -76,12 +77,13 @@ public class CrankedCrateKeysAPI {
      */
 
     public static boolean isCrateKey(ItemStack item) {
-        if (item == null || item.getType() == Material.AIR)
+        if (ItemUtils.isAirOrNull(item))
             return false;
         NBTItem wrapper = new NBTItem(item);
         if (!wrapper.hasKey("cosmicData"))
             return false;
         NBTCompound tag = wrapper.getCompound("cosmicData");
+        if (tag == null) return false;
         return tag.hasKey("crate_type");
     }
 

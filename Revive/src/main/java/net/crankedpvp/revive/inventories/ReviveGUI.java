@@ -40,6 +40,7 @@ public class ReviveGUI {
 
         for (ReviveLog reviveLog : reviveUser.getReviveLogs()) {
             SetData setData = reviveLog.getSetData();
+            if (setData == null) continue;
             //String starItemsString = (setData.getStarItems() == null || setData.getStarItems().isEmpty()) ? "none" : setData.getStarItems().stream().map(StarItem::getName).collect(Collectors.joining(", "));
             //String masksItemsString = (setData.getMasks() == null || setData.getMasks().isEmpty()) ? "none" : setData.getMasks().stream().map(Mask::getName).collect(Collectors.joining(", "));
             ItemStack reviveLogItem = new ItemBuilder(Material.ENDER_CHEST, "&c&lRevive Inventory &c&l(&7" + date + " EST&c&l)")

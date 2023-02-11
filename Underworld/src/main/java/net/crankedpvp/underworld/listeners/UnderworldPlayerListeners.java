@@ -108,15 +108,6 @@ public class UnderworldPlayerListeners implements Listener {
     }
 
     @EventHandler
-    public void onJoin(PlayerJoinEvent event) {
-        if (event.getPlayer().getLocation().getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) {
-            event.getPlayer().teleport(Bukkit.getWorld("world").getSpawnLocation(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
-            this.underworldPlayerManager.getOrCreate(event.getPlayer()).removeGear();
-            PotionEffectUtils.clearPlayerEffects(event.getPlayer());
-        }
-    }
-
-    @EventHandler
     public void onCommandInUnderworld(PlayerCommandPreprocessEvent event) {
         if (!event.getPlayer().getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) return;
 

@@ -1,7 +1,7 @@
 commonKeyChance: 4
 rareKeyChance: 1
 mythicKeyChance: 0.35
-
+chefRewardChance: 0.2
 spawners:
   can-place: true
   max-stack-size: 1000

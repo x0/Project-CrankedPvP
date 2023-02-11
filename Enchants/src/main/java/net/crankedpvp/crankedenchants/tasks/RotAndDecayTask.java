@@ -3,6 +3,7 @@ package net.crankedpvp.crankedenchants.tasks;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.FactionUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
+import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -107,6 +108,7 @@ public class RotAndDecayTask extends BukkitRunnable {
 
         for (Player nearbyPlayer : PVPUtils.getNearbyPlayersExceptPlayer(this.player, RADIUS)) {
             if (FactionUtils.cantPvPFaction(this.player, nearbyPlayer)) continue;
+            if (!WorldGuardUtils.canPvPInRegion(this.player)) continue;
             this.damageHandler.damage(nearbyPlayer, this.damage, "Rot And Decay Circle");
         }
     }
