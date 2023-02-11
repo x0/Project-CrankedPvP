@@ -10,6 +10,8 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
+import java.util.Collections;
+
 public class UnderworldWarpTask extends BukkitRunnable {
 
     private final Player player;
@@ -57,6 +59,7 @@ public class UnderworldWarpTask extends BukkitRunnable {
             this.player.setFlying(false);
             this.player.setAllowFlight(false);
             this.underworldPlayer.giveGear();
+            UnderworldPlugin.getInstance().getEventManager().sendAllEventsMessage(Collections.singletonList(this.player));
             this.cancel();
             return;
         }

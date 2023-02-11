@@ -2,10 +2,12 @@ package net.crankedpvp.underworld;
 
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
+import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossRegister;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
+import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.gson.Gson;
 import net.crankedpvp.storageutils.utils.ItemStackDeserializer;
@@ -16,6 +18,12 @@ import net.crankedpvp.underworld.commands.AdminUnderworldEssenceCommand;
 import net.crankedpvp.underworld.commands.AdminUnderworldLevelsCommand;
 import net.crankedpvp.underworld.commands.AdminWaveSpawnerCommand;
 import net.crankedpvp.underworld.commands.UnderworldCommand;
+import net.crankedpvp.underworld.eventmanager.listeners.ExtraDamageListener;
+import net.crankedpvp.underworld.eventmanager.manager.EventManager;
+import net.crankedpvp.underworld.eventmanager.struct.EventType;
+import net.crankedpvp.underworld.eventmanager.tasks.EventBroadcastTask;
+import net.crankedpvp.underworld.eventmanager.tasks.EventStartTask;
+import net.crankedpvp.underworld.eventmanager.tasks.EventTimerTickTask;
 import net.crankedpvp.underworld.listeners.*;
 import net.crankedpvp.underworld.struct.config.ConfigManager;
 import net.crankedpvp.underworld.struct.enchants.*;
@@ -50,6 +58,7 @@ public class UnderworldPlugin extends JavaPlugin {
     private CommandManager commandManager;
     private ConfigManager configManager;
     private UnderworldGearManager underworldGearManager;
+    private EventManager eventManager;
 
     private Gson gson;
 
@@ -91,15 +100,26 @@ public class UnderworldPlugin extends JavaPlugin {
         this.underworldGearManager.initialisePricesAndTypes();
 
         this.commandManager = new CommandManager(this);
+        this.registerCommandParameters();
         this.commandManager.register(new AdminWaveSpawnerCommand(this), new AdminUnderworldLevelsCommand(this), new UnderworldCommand(this), new AdminUnderworldEssenceCommand(this));
 
         PluginUtils.registerListeners(this,
                 new WaveSpawnerListeners(this), new UnderworldPlayerListeners(this), new UnderworldMobListener(this),
-                new UnderworldEnchantsListener(), new UnderworldItemListener(this)
+                new UnderworldEnchantsListener(), new UnderworldItemListener(this), new ExtraDamageListener(this)
         );
 
         Bukkit.getScheduler().runTaskTimer(this, new WaveSpawnerHologramUpdateTask(this), 20L, 20L);
         Bukkit.getScheduler().runTaskTimerAsynchronously(this, new UnderworldPlayersSaveTask(this), 6000L, 6000L);
+
+        this.eventManager = new EventManager();
+        EventStartTask eventStartTask = new EventStartTask(this);
+        eventStartTask.runTaskTimer(this, 30 * 20L, 60 * 60 * 20L); // 1hour
+
+        EventTimerTickTask eventTimerTickTask = new EventTimerTickTask(this);
+        eventTimerTickTask.runTaskTimer(this, 30 * 20L, 20L); // 1second
+
+        EventBroadcastTask eventBroadcastTask = new EventBroadcastTask(this);
+        eventBroadcastTask.runTaskTimer(this, 30 * 20L, 60 * 15 * 20L); // 15mins
     }
 
     @Override
@@ -111,5 +131,12 @@ public class UnderworldPlugin extends JavaPlugin {
         this.underworldPlayerManager.saveAll();
         this.underworldLevelManager.saveAll();
 
+    }
+
+    private void registerCommandParameters() {
+        this.commandManager.getParameterHandler().register(EventType.class, argument -> {
+            EventType eventType = EventType.valueOf(String.valueOf(argument).toUpperCase());
+            return new TypeResult(eventType, argument);
+        });
     }
 }

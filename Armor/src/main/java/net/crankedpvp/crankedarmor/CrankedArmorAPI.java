@@ -178,7 +178,8 @@ public class CrankedArmorAPI {
         }
     }
 
-    public static ItemStack heroifyArmor(ItemStack itemStack, ArmorSet armorSet) {
+    public static ItemStack heroifyArmor(ItemStack oldItemStack, ArmorSet armorSet) {
+        ItemStack itemStack = oldItemStack.clone();
         if(!(armorSet instanceof Heroic)) return itemStack;
         Material material = itemStack.getType();
         itemStack.setType(Material.getMaterial("LEATHER_" + itemStack.getType().name().split("_")[1]));

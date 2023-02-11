@@ -23,6 +23,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -85,7 +86,7 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
         if (this.getPlayer().hasPermission("underworld.admin")) {
             this.getPlayer().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You were warped instantly because you have the \"cranked.admin\" permission."));
             this.getPlayer().teleport(UnderworldPlugin.UNDERWORLD_SPAWN_LOCATION);
-
+            UnderworldPlugin.getInstance().getEventManager().sendAllEventsMessage(Collections.singletonList(this.getPlayer()));
             this.giveGear();
             return;
         }

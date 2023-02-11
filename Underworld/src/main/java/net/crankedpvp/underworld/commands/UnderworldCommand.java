@@ -2,17 +2,29 @@ package net.crankedpvp.underworld.commands;
 
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
+import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.StringUtils;
+import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.eventmanager.struct.EventType;
+import net.crankedpvp.underworld.eventmanager.struct.UnderworldEvent;
 import net.crankedpvp.underworld.inventories.players.UnderworldUI;
 import net.crankedpvp.underworld.struct.items.TreasureItemBuilder;
+import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
+import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.concurrent.TimeUnit;
+
 @Command("underworld")
 @Alias({"uw", "underw", "worldunder", "expedition", "expeditions"})
 public class UnderworldCommand extends CommandBase {
+
+    private static DecimalFormat format = new DecimalFormat("##.00");
 
     private final UnderworldPlugin plugin;
     public UnderworldCommand(UnderworldPlugin plugin) {
@@ -43,5 +55,15 @@ public class UnderworldCommand extends CommandBase {
         player.getInventory().addItem(treasureItemBuilder.build());
         sender.sendMessage(CC.translate("&aGiven treasure bag to " + player.getName()));
         player.sendMessage(CC.translate("&aReceived treasure bag from " + sender.getName()));
+    }
+
+    @SubCommand("event")
+    @Alias("events")
+    @Permission("cranked.admin")
+    public void eventCommand(final CommandSender commandSender, @Completion("#enum") final EventType eventType, @Optional Long timeInSeconds) {
+        if(timeInSeconds == null) timeInSeconds = TimeUnit.HOURS.toSeconds(1);
+        UnderworldEvent underworldEvent = new UnderworldEvent(eventType, timeInSeconds * 1000);
+        underworldEvent.start();
+        this.plugin.getEventManager().sendNewEventMessage(underworldEvent, new ArrayList<>(Bukkit.getOnlinePlayers()), commandSender.getName());
     }
 }
