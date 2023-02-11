@@ -123,7 +123,6 @@ public class CrankedCore extends JavaPlugin {
     }
 
     public void onDisable() {
-        this.kitManager.saveAll();
         crankedUserManager.saveAll();
         this.commandBlockerManager.saveCommands(this);
         this.helmetSkinManager.unload();

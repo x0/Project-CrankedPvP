@@ -1,5 +1,6 @@
 package net.crankedpvp.shop.handlers;
 
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.shop.ShopPlugin;
 
 import net.crankedpvp.shop.nbt.NBTApi;
@@ -195,6 +196,7 @@ public class ShopHandler {
     }
 
     public String getItemName(ItemStack i) {
+        if (ItemUtils.isAirOrNull(i)) return "none";
         return NBTApi.getKey(i, "menu");
     }
 }

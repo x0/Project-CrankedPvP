@@ -45,7 +45,7 @@ public class EnvoyPlugin extends JavaPlugin {
         this.registerLocationsFromConfig();
         this.getServer().getScheduler().scheduleSyncRepeatingTask(this, () -> {
             this.envoyManager.startEnvoyEvent();
-        }, 20L * 60L * 30L, 20L * 60L * 30L);
+        }, 20L * 60L * 30L, 20L * 60L * 20L);
         HologramsAPI.registerPlaceholder(EnvoyPlugin.getInstance(), "{envoy_time}", 1, this.getEnvoyManager());
 
     }

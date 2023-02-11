@@ -103,7 +103,7 @@ public class BookListeners implements Listener {
 
         if (event.getCurrentItem().getType() == Material.DIAMOND_HOE) {
             NBTItem nbtItem = new NBTItem(event.getCurrentItem());
-            if (!nbtItem.hasKey("weaponType") || !nbtItem.getString("weaponType").equals("diamondHook")) {
+            if (!nbtItem.hasKey("hookItem") || !nbtItem.getString("hookItem").equals("hookItem")) {
                 return;
             }
         }

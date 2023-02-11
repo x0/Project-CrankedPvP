@@ -8,6 +8,7 @@ import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.PetType;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
@@ -22,7 +23,7 @@ import java.util.*;
 
 public class SnowGolemPet extends Pet implements Listener {
 
-    private Set<Player> proced = Collections.emptySet();
+    private List<UUID> proced = new ArrayList<>();
 
     @ConfigValue
     private int duration = 7;
@@ -73,8 +74,8 @@ public class SnowGolemPet extends Pet implements Listener {
     @Override
     public void procAbility(Player player) {
         CooldownUtils.registerCooldown(player, new PetCooldown(getID(), getCooldownInSeconds()));
-        this.proced.add(player);
-        CrankedPets.getInstance().getServer().getScheduler().runTaskLater(CrankedPets.getInstance(), () -> this.proced.remove(player), this.duration * 20L);
+        this.proced.add(player.getUniqueId());
+        CrankedPets.getInstance().getServer().getScheduler().runTaskLater(CrankedPets.getInstance(), () -> this.proced.remove(player.getUniqueId()), this.duration * 20L);
     }
 
     @EventHandler
@@ -84,8 +85,8 @@ public class SnowGolemPet extends Pet implements Listener {
             Player damager = (Player) event.getDamager();
             Player entity = (Player) event.getEntity();
 
-            if(this.proced.contains(damager) || this.proced.contains(entity)) {
-                event.setCancelled(true);
+            if(this.proced.contains(damager.getUniqueId()) || this.proced.contains(entity.getUniqueId())) {
+                CrankedUtils.getInstance().getDamageHandler().cancelDamage(event, "Snowgolem");
                 damager.sendMessage(CC.translate("&c&lSnow Golem &8" + Arrow.arrow() + " &eNo damage was dealt due to the Snow Golem Pet"));
             }
         }

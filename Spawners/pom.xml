@@ -32,6 +32,10 @@
             <groupId>net.crankedpvp</groupId>
         </dependency>
         <dependency>
+            <artifactId>Lootboxes</artifactId>
+            <groupId>net.crankedpvp</groupId>
+        </dependency>
+        <dependency>
             <artifactId>Masks</artifactId>
             <groupId>net.crankedpvp</groupId>
         </dependency>

@@ -1,6 +1,7 @@
 package net.crankedpvp.customblocks.utils;
 
 
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
 import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import net.crankedpvp.cratekeys.items.CrateKeyItem;
@@ -14,6 +15,7 @@ public class CrateKeyAPI {
         HashMap<CrateKeyType, Integer> keys = new HashMap<>();
 
         for (ItemStack itemStack : inventory) {
+            if (ItemUtils.isAirOrNull(itemStack)) continue;
             if (CrankedCrateKeysAPI.isCrateKey(itemStack)) {
                 CrateKeyType crateType = CrateKeyItem.getCrateType(itemStack);
                 if (keys.containsKey(crateType)) {

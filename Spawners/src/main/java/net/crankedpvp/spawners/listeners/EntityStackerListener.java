@@ -12,6 +12,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
 import net.crankedpvp.cratekeys.enums.CrateKeyType;
+import net.crankedpvp.lootboxes.CrankedLootboxes;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.events.StackedMobDeathEvent;
 import net.crankedpvp.spawners.struct.grinding.GrindingCache;
@@ -85,11 +86,22 @@ public class EntityStackerListener implements Listener {
                     keyGrindLevel++;
                     exp *= 1.25;
                 }
+                double chefChance = SpawnerPlugin.getInstance().getConfigManager().getConfig(ConfigManager.ConfigFile.PRIMARY).getDouble("chefRewardChance") * 0.01;
+
+                if (enchantedItemBuilder.hasEnchantment("chef") && Math.random() <  chefChance) {
+                    try {
+                        CrankedLootboxes.getInstance().getLootboxManager().giveLootbox(p, CrankedLootboxes.getInstance().getLootboxRegister().getLootbox("ValentineCube"), 1);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
             }
 
             if (CrankedMasksAPI.hasMaskEquipped(p, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("tinker"))) {
                 exp *= 1.5;
             }
+
+
 
 
             if (inFortuneSet) {

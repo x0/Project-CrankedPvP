@@ -9,12 +9,13 @@ import net.crankedpvp.crankedpets.struct.PetType;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 import java.util.Arrays;
 import java.util.List;
 
-public class KrakenPet extends Pet implements PassivePet {
+public class KrakenPet extends Pet implements PassivePet, Listener {
 
     @ConfigValue
     private int outgoingDamageWhileInWater;

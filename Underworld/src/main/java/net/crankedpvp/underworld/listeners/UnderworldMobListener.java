@@ -4,6 +4,7 @@ import net.crankedpvp.bosses.BossPlugin;
 import net.crankedpvp.bosses.events.BossDeathEvent;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossManager;
+import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import net.crankedpvp.shards.ShardsAPI;
@@ -25,6 +26,8 @@ import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
+
+import static net.crankedpvp.underworld.UnderworldPlugin.UNDERWORLD_WORLD_NAME;
 
 public class UnderworldMobListener implements Listener {
 
@@ -129,5 +132,22 @@ public class UnderworldMobListener implements Listener {
         event.setCancelled(true);
         player.sendMessage(CC.translate("&4&lUnderworld &8➥ &7You are not a high enough tier to fight this mob."));
         player.getWorld().playSound(player.getLocation(), Sound.VILLAGER_NO, 1, 1);
+    }
+
+    @EventHandler(priority = EventPriority.LOW)
+    public void onUnderworldMobDamageWithoutUnderworldSword(EntityDamageByEntityEvent event) {
+        if (!event.getDamager().getLocation().getWorld().getName().equals(UNDERWORLD_WORLD_NAME)) return;
+        if (!BossPlugin.getInstance().getBossManager().isBoss(event.getEntity())) return;
+
+        Boss boss = BossPlugin.getInstance().getBossManager().getBoss(event.getEntity());
+
+        if (!(boss instanceof UnderworldBoss)) return;
+        if (!(event.getDamager() instanceof Player)) return;
+
+        Player player = (Player) event.getDamager();
+
+        if (player.getInventory().getHeldItemSlot() == 0) return;
+
+        CrankedUtils.getInstance().getDamageHandler().cancelDamage(event, "Not Hitting With Underworld Sword");
     }
 }
