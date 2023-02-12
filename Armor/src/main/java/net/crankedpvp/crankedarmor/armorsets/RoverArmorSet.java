@@ -97,7 +97,7 @@ public class RoverArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
             }
             if (Math.random() < lanternEffectChance/100) {
                 if (RoverLanternTask.lanterned.containsKey(attacked.getUniqueId())) return;
-                Location loc = attacked.getLocation().add(0, 1, 0);
+                Location loc = attacked.getLocation().add(0, 2, 0);
                 ArmorStand armorStand = (ArmorStand) attacked.getWorld().spawnEntity(loc, EntityType.ARMOR_STAND);
                 armorStand.setVisible(false);
                 armorStand.setGravity(false);

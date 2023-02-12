@@ -25,7 +25,7 @@ public class RoverLanternTask extends BukkitRunnable {
                 continue;
             }
             Location location = player.getLocation();
-            armorStand.teleport(new Location(location.getWorld(), location.getX(), location.getY()+1, location.getZ()));
+            armorStand.teleport(new Location(location.getWorld(), location.getX(), location.getY()+2, location.getZ()));
         }
     }
 

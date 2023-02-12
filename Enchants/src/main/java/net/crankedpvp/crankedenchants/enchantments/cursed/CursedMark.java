@@ -16,7 +16,8 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 public class CursedMark extends ArmorOutgoingPVPDamageEventEnchant {
 
     //TODO: still needs a message & sound
-
+    @ConfigValue
+    public double damageIncreasePercent = 50;
     @ConfigValue
     public double procChance = 0.01;
     @ConfigValue
@@ -60,6 +61,6 @@ public class CursedMark extends ArmorOutgoingPVPDamageEventEnchant {
 
         if (!cursedMarkCache.isActive()) return;
 
-        super.getDamageHandler().increaseDamage(100, event, this.getName());
+        super.getDamageHandler().increaseDamage(damageIncreasePercent, event, this.getName());
     }
 }
