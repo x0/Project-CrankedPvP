@@ -3,6 +3,8 @@ package net.crankedpvp.spawners.listeners;
 
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
+import net.coreprotect.CoreProtect;
+import net.coreprotect.CoreProtectAPI;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EntityUtils;
 import net.crankedpvp.customexplosions.listeners.CreeperListener;
@@ -29,7 +31,6 @@ import java.util.List;
 
 public class SpawnerBreakListener implements Listener {
 
-    /*
     private final CoreProtectAPI coreProtectAPI;
 
     public SpawnerBreakListener() {
@@ -37,7 +38,6 @@ public class SpawnerBreakListener implements Listener {
 
     }
 
-     */
 
     //TODO: fix this (Class cast exception)
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -106,7 +106,7 @@ public class SpawnerBreakListener implements Listener {
             Block block = event.getBlock();
             SpawnerData data = SpawnerPlugin.getInstance().getSpawnerManager().getSpawnerData(block.getLocation());
             if (data != null) {
-                //this.coreProtectAPI.logRemoval(event.getPlayer().getName(), block.getLocation(), block.getType(), block.getData());
+                this.coreProtectAPI.logRemoval(event.getPlayer().getName(), block.getLocation(), block.getType(), block.getData());
 
                 EntityType type = data.getEntityType();
                 int amount = data.getSpawnerAmount();
