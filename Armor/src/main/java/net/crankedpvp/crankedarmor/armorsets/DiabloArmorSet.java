@@ -141,7 +141,7 @@ public class DiabloArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
     @Override
     public void onWeaponAttacked(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
-        if (attacker instanceof Player) {
+        if (attacked instanceof Player) {
             super.getDamageHandler().reduceDamage(5, event, "DiabloWeapon");
         }
     }

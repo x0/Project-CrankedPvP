@@ -9,15 +9,17 @@ import net.crankedpvp.underworld.eventmanager.struct.UnderworldEvent;
 import org.bukkit.entity.Player;
 
 import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class EventManager {
 
-    private static DecimalFormat format = new DecimalFormat("##.00");
+    private static final DecimalFormat format = new DecimalFormat("##.00");
 
-    @Getter
-    public List<UnderworldEvent> activeEvents = new ArrayList<>();
+    private final Set<UnderworldEvent> activeEvents = new HashSet<>();
+
+    public Set<UnderworldEvent> getActiveEvents() {
+        return Collections.unmodifiableSet(activeEvents);
+    }
 
     public UnderworldEvent generateNewUnderworldEvent() {
         return new UnderworldEvent();
@@ -31,11 +33,15 @@ public class EventManager {
     }
 
     public double getMultiplier(EventType eventType) {
-        if(!isActive(eventType)) return 0D;
+        if(!isActive(eventType)) return 1D;
         for(UnderworldEvent underworldEvent : activeEvents) {
             if(underworldEvent.getEventType().equals(eventType)) return underworldEvent.getMultiplier();
         }
-        return 0D;
+        return 1D;
+    }
+
+    public String getMultiplierAsString(EventType eventType) {
+        return format.format(this.getMultiplier(eventType));
     }
 
     public void sendNewEventMessage(UnderworldEvent underworldEvent, List<Player> receivers, String startedBy) {
@@ -54,6 +60,7 @@ public class EventManager {
             player.sendMessage(StringUtils.getCenteredMessage("&f • &7Event: &c" + underworldEvent.getEventType().getName()));
             player.sendMessage(StringUtils.getCenteredMessage("&f • &7Multiplier: &a" + format.format(underworldEvent.getMultiplier())));
             player.sendMessage(StringUtils.getCenteredMessage("&f • &7Time Remaining: &a" + TimeUtils.formatSeconds(underworldEvent.getTimeLeftInSeconds())));
+            player.sendMessage("");
         }
     }
 
@@ -68,4 +75,11 @@ public class EventManager {
         }
     }
 
+    public void addEvent(UnderworldEvent underworldEvent) {
+        this.activeEvents.add(underworldEvent);
+    }
+
+    public void removeEvent(UnderworldEvent underworldEvent) {
+        this.activeEvents.remove(underworldEvent);
+    }
 }

@@ -10,6 +10,8 @@ import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.storageutils.gson.annotations.JsonAdapter;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.eventmanager.manager.EventManager;
+import net.crankedpvp.underworld.eventmanager.struct.EventType;
 import net.crankedpvp.underworld.struct.config.ConfigManager;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
 import net.crankedpvp.underworld.struct.items.HealingGemBuilder;
@@ -103,6 +105,8 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     public int giveRandomAmountOfEssence() {
         int amount = this.getWaveSpawnerTier().ordinal() + 1;
         int random = ThreadLocalRandom.current().nextInt(amount * 5, amount * 8);
+        EventManager eventManager = UnderworldPlugin.getInstance().getEventManager();
+        if(eventManager.isActive(EventType.ESSENCE)) random = random * (int) eventManager.getMultiplier(EventType.ESSENCE);
         this.addEssence(random);
         return random;
     }

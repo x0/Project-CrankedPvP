@@ -1,16 +1,14 @@
 package net.crankedpvp.crankedarmor.tasks;
 
-import net.crankedpvp.crankedarmor.CrankedArmor;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.entity.ArmorStand;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 public class RoverLanternTask extends BukkitRunnable {
     public static  Map<UUID, ArmorStand> lanterned = new HashMap<>();
@@ -25,7 +23,7 @@ public class RoverLanternTask extends BukkitRunnable {
                 continue;
             }
             Location location = player.getLocation();
-            armorStand.teleport(new Location(location.getWorld(), location.getX(), location.getY()+2, location.getZ()));
+            armorStand.teleport(new Location(location.getWorld(), location.getX(), location.getY()+2.25, location.getZ()));
         }
     }
 

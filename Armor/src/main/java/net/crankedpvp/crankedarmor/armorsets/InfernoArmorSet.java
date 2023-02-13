@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
+import net.crankedpvp.crankedarmor.cooldown.InfernoAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Axe;
 import net.crankedpvp.crankedarmor.struct.Heroic;
@@ -42,6 +43,8 @@ public class InfernoArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
     private double cobWebAbilityChance = 3;
     @ConfigValue
     private double pushBackAbilityChance = 3;
+    @ConfigValue
+    private int cooldown = 90;
 
     @Override
     public String getName() {
@@ -102,7 +105,9 @@ public class InfernoArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "InfernoSet");
+            if(super.isOnCooldown((Player) attacked)) return;
             if (Math.random() < cobWebAbilityChance/100) {
+                super.registerCooldown((Player) attacked, this.cooldown);
                 cobWebAbility((Player) attacked);
             }
         }
@@ -110,7 +115,9 @@ public class InfernoArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
+            if(super.isOnCooldown(attacked)) return;
             if (Math.random() < pushBackAbilityChance/100) {
+                super.registerCooldown(attacked, this.cooldown);
                 pushAwayAbility(attacked.getLocation(), attacker, 1.7);
             }
         }

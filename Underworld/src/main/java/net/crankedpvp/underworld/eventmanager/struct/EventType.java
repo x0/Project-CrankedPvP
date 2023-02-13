@@ -5,21 +5,16 @@ import net.crankedpvp.underworld.UnderworldPlugin;
 
 @Getter
 public enum EventType {
-    MOB_DAMAGE("Extra Mob Damage"),
-    CHEST_LOOT("Extra Chest Loot"),
-    ESSENCE("Essence Multiplier"),
-    UNDERWORLD_EXP("Underworld EXP Multiplier")
+    MOB_DAMAGE("Extra Mob Damage", 2.5D),
+    CHEST_LOOT("Extra Chest Loot", 1.75),
+    ESSENCE("Essence Multiplier", 1.5),
+    UNDERWORLD_EXP("Underworld EXP Multiplier", 1.5)
     ;
 
     private final String name;
-    EventType(String name) {
+    private final double maxMultiplier;
+    EventType(String name, double maxMultiplier) {
         this.name = name;
-    }
-
-    public boolean isDuplicate() {
-        for(UnderworldEvent activeEvent : UnderworldPlugin.getInstance().getEventManager().activeEvents) {
-            if(activeEvent.getEventType().equals(this)) return true;
-        }
-        return false;
+        this.maxMultiplier = maxMultiplier;
     }
 }

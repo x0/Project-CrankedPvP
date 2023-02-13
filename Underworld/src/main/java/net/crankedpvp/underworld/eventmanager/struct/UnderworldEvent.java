@@ -22,6 +22,13 @@ public class UnderworldEvent {
         this.timeLeftInMs = timeLeftInMs;
     }
 
+    public UnderworldEvent(EventType eventType, double multiplier) {
+        this.id = UUID.randomUUID();
+        this.eventType = eventType;
+        this.multiplier = multiplier;
+        this.timeLeftInMs = TimeUnit.HOURS.toMillis(1);
+    }
+
     public UnderworldEvent() {
         this.id = UUID.randomUUID();
         this.eventType = EventType.values()[ThreadLocalRandom.current().nextInt(EventType.values().length)];
@@ -48,7 +55,7 @@ public class UnderworldEvent {
     }
 
     private double generateMultiplier() {
-        return ThreadLocalRandom.current().nextDouble(1, 2.5);
+        return ThreadLocalRandom.current().nextDouble(1, this.getEventType().getMaxMultiplier());
     }
 
     public int getTimeLeftInSeconds() {
@@ -56,10 +63,6 @@ public class UnderworldEvent {
     }
 
     public void start() {
-        EventManager eventManager = UnderworldPlugin.getInstance().getEventManager();
-        if(this.getEventType().isDuplicate()) {
-            eventManager.activeEvents.removeIf(activeEvent -> false);
-        }
-        UnderworldPlugin.getInstance().getEventManager().activeEvents.add(this);
+        UnderworldPlugin.getInstance().getEventManager().addEvent(this);
     }
 }

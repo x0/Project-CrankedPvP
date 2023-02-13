@@ -57,7 +57,7 @@ public class HeadlessAbilityManager implements Listener {
 
         Player victim = ((Player) event.getEntity());
         if(this.headless.containsKey(victim.getUniqueId())) {
-            CrankedUtils.getInstance().getDamageHandler().reduceDamage(80, event, "HeadlessAbilityNerf");
+            CrankedUtils.getInstance().getDamageHandler().reduceDamage(55, event, "HeadlessAbilityNerf");
         }
     }
 

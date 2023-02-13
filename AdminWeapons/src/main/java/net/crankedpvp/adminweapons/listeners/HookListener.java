@@ -4,6 +4,7 @@ import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
 import net.crankedpvp.adminweapons.struct.config.ConfigManager;
 import net.crankedpvp.crankedutils.CrankedUtils;
+import net.crankedpvp.crankedutils.utils.HookUtils;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -29,8 +30,8 @@ public class HookListener implements Listener {
         if(itemStack == null || !itemStack.getType().name().endsWith("_HOE")) return;
         NBTItem nbtItem = new NBTItem(attacker.getItemInHand());
         if(!nbtItem.hasNBTData()) return;
-        if(!nbtItem.hasKey("hookItem")) return;
-        if(nbtItem.getString("hookItem").equals("hookItem")) {
+        if(!nbtItem.hasKey(HookUtils.NBT_KEY)) return;
+        if(nbtItem.getString(HookUtils.NBT_KEY).equals(HookUtils.NBT_STRING)) {
             CrankedUtils.instance.getDamageHandler().increaseDamage(this.configManager.getConfig(ConfigManager.ConfigFile.SETTINGS).getInt("hook.damage-buff"), event, "Base Hook Damage");
         }
     }

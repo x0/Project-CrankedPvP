@@ -30,6 +30,8 @@ public class LeviathanArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
     private  double damagePercentDecreaseFromPlayers = 5;
     @ConfigValue
     private double dodgeChance = 5;
+    @ConfigValue
+    private int cooldown = 7;
 
     @Override
     public String getName() {
@@ -109,7 +111,9 @@ public class LeviathanArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
         if (attacker instanceof Player) {
             super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "LeviathanSet");
         }
+        if(super.isOnCooldown(attacked)) return;
         if (Math.random() < dodgeChance/100) {
+            super.registerCooldown(attacked, this.cooldown);
             super.getDamageHandler().cancelDamage(event, "LeviCancelDMG");
         }
     }

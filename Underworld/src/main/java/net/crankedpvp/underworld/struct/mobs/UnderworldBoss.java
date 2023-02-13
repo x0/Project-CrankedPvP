@@ -5,6 +5,8 @@ import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerD
 import net.crankedpvp.storageutils.utils.LocationDeserializer;
 import net.crankedpvp.storageutils.utils.LocationSerializer;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.eventmanager.manager.EventManager;
+import net.crankedpvp.underworld.eventmanager.struct.EventType;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.Location;
@@ -46,7 +48,10 @@ public abstract class UnderworldBoss extends Boss {
     }
 
     public double getRandomUnderworldEXPAmount() {
-        return ThreadLocalRandom.current().nextDouble(this.getMinExp(), this.getMaxExp());
+        double exp = ThreadLocalRandom.current().nextDouble(this.getMinExp(), this.getMaxExp());
+        EventManager eventManager = UnderworldPlugin.getInstance().getEventManager();
+        if(eventManager.isActive(EventType.UNDERWORLD_EXP)) exp = exp * eventManager.getMultiplier(EventType.UNDERWORLD_EXP);
+        return exp;
     }
 
 }

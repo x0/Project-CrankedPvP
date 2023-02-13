@@ -34,6 +34,8 @@ public class RoverArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     private  double lanternEffectChance = 3;
     @ConfigValue
     private  int lanternEffectDuration = 5;
+    @ConfigValue
+    private int cooldown = 90;
 
     @Override
     public String getName() {
@@ -97,6 +99,8 @@ public class RoverArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
             }
             if (Math.random() < lanternEffectChance/100) {
                 if (RoverLanternTask.lanterned.containsKey(attacked.getUniqueId())) return;
+                if(super.isOnCooldown((Player) attacked)) return;
+                super.registerCooldown((Player) attacked, this.cooldown);
                 Location loc = attacked.getLocation().add(0, 2, 0);
                 ArmorStand armorStand = (ArmorStand) attacked.getWorld().spawnEntity(loc, EntityType.ARMOR_STAND);
                 armorStand.setVisible(false);

@@ -23,13 +23,13 @@ public class EventTimerTickTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        for(UnderworldEvent underworldEvent : new ArrayList<>(this.plugin.getEventManager().activeEvents)) {
+        for(UnderworldEvent underworldEvent : this.plugin.getEventManager().getActiveEvents()) {
             underworldEvent.tickDown();
             if(underworldEvent.getTimeLeftInMs() <= 0) {
                 for(Player playerInUnderworld : Bukkit.getWorld(UnderworldPlugin.UNDERWORLD_WORLD_NAME).getPlayers()) {
                     playerInUnderworld.sendMessage(CC.translate("&c&lEvents &8" + Arrow.arrow() + " &7The underworld event &c" + underworldEvent.getEventType().getName() + " &7has ended"));
                 }
-                this.plugin.getEventManager().activeEvents.remove(underworldEvent);
+                this.plugin.getEventManager().removeEvent(underworldEvent);
             }
         }
     }

@@ -3,11 +3,16 @@ package net.crankedpvp.crankedarmor.struct;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.armorsets.KothArmorSet;
+import net.crankedpvp.crankedarmor.cooldown.ArmorSetCooldownCache;
+import net.crankedpvp.crankedenchants.struct.cache.cooldowns.EnchantCooldownCache;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.HeroicEnchantment;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.HookUtils;
 import net.crankedpvp.crankedutils.utils.StringUtils;
+import net.crankedpvp.crankedutils.utils.cache.CacheManager;
+import net.crankedpvp.crankedutils.utils.cache.CachedPlayer;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
@@ -302,5 +307,17 @@ public abstract class ArmorSet implements Listener {
         nbtItem.setBoolean("enchanted", enchanted);
         nbtItem.setBoolean("random", random);
         player.getInventory().addItem(nbtItem.getItem());
+    }
+
+    public void registerCooldown(Player player, int cooldown) {
+        CachedPlayer cacheManager = CacheManager.getInstance().getCachedPlayer(player);
+        cacheManager.registerCache(new ArmorSetCooldownCache(this, cooldown));
+
+    }
+
+    public boolean isOnCooldown(Player player) {
+        CachedPlayer cacheManager = CacheManager.getInstance().getCachedPlayer(player);
+        if (!cacheManager.hasCache("armor_cooldown_" + this.getID())) return false;
+        return ((ArmorSetCooldownCache) cacheManager.getCache("armor_cooldown_" + this.getID())).isActive();
     }
 }

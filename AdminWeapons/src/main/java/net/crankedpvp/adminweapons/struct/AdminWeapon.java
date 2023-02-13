@@ -9,6 +9,7 @@ import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.modifiers.AttributeModifier;
 import net.crankedpvp.crankedutils.modifiers.ModifierType;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.HookUtils;
 import net.crankedpvp.crankedutils.utils.Pair;
@@ -70,12 +71,12 @@ public abstract class AdminWeapon implements Listener {
             }
         }
         itemBuilder.addLore(getLore());
-        //if(this instanceof IHook) itemBuilder.addLore(Arrays.asList("&7A powerful hoe that has the ability", "&7to harness Axe & Sword enchants.", ""));
+
         itemBuilder.setUnbreakable(true);
         itemBuilder.addItemFlag(ItemFlag.HIDE_ATTRIBUTES).addItemFlag(ItemFlag.HIDE_UNBREAKABLE);
         NBTItem wrapper = new NBTItem(itemBuilder.colorize().build());
         wrapper.setString("cosmicType", "adminWeapon");
-        //if(this instanceof IHook) wrapper.setString("hookItem", "hookItem");
+
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
         cosmicData.setString("adminWeaponType", this.getID());
         ItemStack itemStack = wrapper.getItem();
@@ -97,13 +98,14 @@ public abstract class AdminWeapon implements Listener {
             itemStack = enchantedItemBuilder.build();
             if(customItems.equipHolyWhiteScroll()) itemStack = HolyWhitescrollAPI.addHolyWhitescrollToItem(itemStack);
         }
-        if(this instanceof IHook && getMaterial().name().endsWith("_HOE")) {
-            itemStack = HookUtils.applyHookData(itemStack);
-            //Pair<ModifierType, Double> modifierTypePair = new Pair<>(ModifierType.ATTACK_DAMAGE, 7D);
-            //itemStack = AttributeModifier.applyModifications(itemStack, Collections.singletonList(modifierTypePair));
+        if(this instanceof IHook && getMaterial().name().endsWith("_HOE")) itemStack = HookUtils.applyHookData(itemStack);
+
+        if(this instanceof IVanillaEnchantments) {
+            assert itemStack != null;
+            itemStack.addUnsafeEnchantments(((IVanillaEnchantments) this).getVanillaEnchantments());
         }
-        if(this instanceof IVanillaEnchantments) itemStack.addUnsafeEnchantments(((IVanillaEnchantments) this).getVanillaEnchantments());
         if(this instanceof IArmorSet) {
+            assert itemStack != null;
             NBTItem nbtItemForArmorSet = new NBTItem(itemStack);
             NBTCompound cosmicDataForArmorSet = nbtItemForArmorSet.getOrCreateCompound("cosmicData");
             cosmicDataForArmorSet.setString("weaponType", this.getID());

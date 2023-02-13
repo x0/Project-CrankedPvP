@@ -58,12 +58,16 @@ public class UnderworldCommand extends CommandBase {
     }
 
     @SubCommand("event")
-    @Alias("events")
     @Permission("cranked.admin")
-    public void eventCommand(final CommandSender commandSender, @Completion("#enum") final EventType eventType, @Optional Long timeInSeconds) {
-        if(timeInSeconds == null) timeInSeconds = TimeUnit.HOURS.toSeconds(1);
-        UnderworldEvent underworldEvent = new UnderworldEvent(eventType, timeInSeconds * 1000);
+    public void eventCommand(final CommandSender commandSender, @Completion("#enum") final EventType eventType, @Optional Double multiplier) {
+        if(multiplier == null) multiplier = 1.01;
+        UnderworldEvent underworldEvent = new UnderworldEvent(eventType, multiplier);
         underworldEvent.start();
         this.plugin.getEventManager().sendNewEventMessage(underworldEvent, new ArrayList<>(Bukkit.getOnlinePlayers()), commandSender.getName());
+    }
+
+    @SubCommand("events")
+    public void eventsCommand(final CommandSender commandSender) {
+        this.plugin.getEventManager().sendAllEventsMessage(new ArrayList<>(Bukkit.getOnlinePlayers()));
     }
 }
