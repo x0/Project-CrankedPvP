@@ -9,9 +9,8 @@ import net.crankedpvp.voyages.commands.VoyageCommand;
 import net.crankedpvp.voyages.listeners.PortalListeners;
 import net.crankedpvp.voyages.struct.VoyageRoomRegister;
 import net.crankedpvp.voyages.struct.config.ConfigManager;
-import net.crankedpvp.voyages.struct.config.RoomConfig;
 import net.crankedpvp.voyages.struct.config.RoomConfigManager;
-import net.crankedpvp.voyages.struct.room.VoyageRoom;
+import net.crankedpvp.voyages.struct.room.RoomID;
 import net.crankedpvp.voyages.struct.voyage.Voyage;
 import net.crankedpvp.voyages.struct.voyage.VoyageLootManager;
 import net.crankedpvp.voyages.struct.voyage.VoyageManager;
@@ -39,19 +38,12 @@ public class VoyagePlugin extends JavaPlugin {
     public void onEnable() {
         instance = this;
 
-        this.commandManager = new CommandManager(this);
-        this.registerCommandCompletion();
-        this.registerCommandParameters();
-        this.commandManager.register(new VoyageCommand(this));
-
-
         this.voyageRoomRegister = new VoyageRoomRegister(this);
-        this.voyageRoomRegister.initialize();
 
         this.voyageManager = new VoyageManager(this);
 
         this.roomConfigManager = new RoomConfigManager(this);
-        this.roomConfigManager.setupFiles();
+        this.roomConfigManager.loadRoomsFromFiles();
 
         this.configManager = new ConfigManager(this);
         this.configManager.setupFiles();
@@ -59,6 +51,11 @@ public class VoyagePlugin extends JavaPlugin {
         this.voyageLootManager = new VoyageLootManager(this);
 
         PluginUtils.registerListeners(this, new PortalListeners(this));
+
+        this.commandManager = new CommandManager(this);
+        this.registerCommandCompletion();
+        this.registerCommandParameters();
+        this.commandManager.register(new VoyageCommand(this));
     }
 
     @Override
@@ -69,14 +66,14 @@ public class VoyagePlugin extends JavaPlugin {
     }
 
     private void registerCommandParameters() {
-        this.commandManager.getParameterHandler().register(VoyageRoom.class, argument -> {
-            VoyageRoom<?> voyageRoom = this.voyageRoomRegister.getVoyageRoom(String.valueOf(argument));
-            return new TypeResult(voyageRoom, argument);
+        this.commandManager.getParameterHandler().register(RoomID.class, argument -> {
+            RoomID roomID = RoomID.valueOf(String.valueOf(argument));
+            return new TypeResult(roomID, argument);
         });
     }
 
     private void registerCommandCompletion() {
-        this.commandManager.getCompletionHandler().register("#rooms", input -> this.voyageRoomRegister.getVoyageRooms().stream().map(VoyageRoom::getID).collect(Collectors.toList()));
+        this.commandManager.getCompletionHandler().register("#rooms", input -> Arrays.stream(RoomID.values()).map(Enum::name).collect(Collectors.toList()));
         this.commandManager.getCompletionHandler().register("#boolean", input -> Arrays.asList("true", "false"));
     }
 }

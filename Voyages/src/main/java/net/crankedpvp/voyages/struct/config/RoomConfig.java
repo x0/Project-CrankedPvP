@@ -3,13 +3,11 @@ package net.crankedpvp.voyages.struct.config;
 import lombok.AccessLevel;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
 import net.crankedpvp.voyages.VoyagePlugin;
 import net.crankedpvp.voyages.struct.annotations.ConfigValue;
 import net.crankedpvp.voyages.struct.room.Reloadable;
 import net.crankedpvp.voyages.struct.room.VoyageRoom;
 import org.bukkit.Bukkit;
-import org.bukkit.Location;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -112,7 +110,8 @@ public class RoomConfig {
                     field.set(this.voyageRoom, configValue);
                 }
             } catch (IllegalAccessException | NullPointerException | IllegalArgumentException e) {
-                Bukkit.getConsoleSender().sendMessage(CC.translate("&c[Voyages] - Error invalid config value for room " + voyageRoom.getName()));
+                Bukkit.getConsoleSender().sendMessage(CC.translate("&c[Voyages] - Error invalid config value for room " + this.voyageRoom.getName()));
+                e.printStackTrace();
             }
 
             if (this.voyageRoom instanceof Reloadable) {

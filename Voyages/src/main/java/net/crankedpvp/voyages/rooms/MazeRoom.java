@@ -2,6 +2,7 @@ package net.crankedpvp.voyages.rooms;
 
 import net.crankedpvp.voyages.struct.annotations.ConfigValue;
 import net.crankedpvp.voyages.struct.player.VoyagePlayer;
+import net.crankedpvp.voyages.struct.room.RoomID;
 import net.crankedpvp.voyages.struct.room.RoomOptions;
 import net.crankedpvp.voyages.struct.room.VoyageRoom;
 import org.bukkit.Bukkit;
@@ -21,8 +22,8 @@ public class MazeRoom extends VoyageRoom<VoyagePlayer> {
     @ConfigValue
     private List<Location> spawnPoints = Collections.singletonList(new Location(Bukkit.getWorld("world_voyage"), 16, 5, -36));
 
-    public MazeRoom() {
-        super("Maze", 300, RoomOptions.builder().build(), "Get to the end of the maze");
+    public MazeRoom(final Location spawnLocation) {
+        super(spawnLocation, "Maze", RoomID.MAZE, 300, RoomOptions.builder().build(), "Get to the end of the maze");
     }
 
     @Override

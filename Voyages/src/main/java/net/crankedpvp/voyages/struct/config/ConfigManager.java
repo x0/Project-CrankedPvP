@@ -43,6 +43,7 @@ public class ConfigManager {
     public enum ConfigFile {
 
         SETTINGS("settings.yml"),
+        TRIVIA("trivia.yml"),
         ;
 
         private final String fileName;

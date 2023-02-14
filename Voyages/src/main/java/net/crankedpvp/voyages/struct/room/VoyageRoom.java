@@ -35,6 +35,7 @@ import java.util.stream.Collectors;
 @Getter
 public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
 
+    private final Location spawnLocation;
     private final String description;
     @Setter
     private RoomStatus roomStatus;
@@ -43,6 +44,7 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
 
     private final VoyagePlugin plugin;
     private final String name;
+    private final RoomID id;
     private final Map<UUID, T> voyagePlayers;
     private final RoomOptions roomOptions;
 
@@ -50,10 +52,12 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
 
     private final int durationOfRoomInSeconds;
 
-    public VoyageRoom(final String name, final int durationOfRoomInSeconds, final RoomOptions roomOptions, final String description) {
+    public VoyageRoom(final Location spawnLocation, final String name, final RoomID id, final int durationOfRoomInSeconds, final RoomOptions roomOptions, final String description) {
+        this.spawnLocation = spawnLocation;
         this.description = description;
         this.plugin = VoyagePlugin.getInstance();
         this.name = name;
+        this.id = id;
         this.durationOfRoomInSeconds = durationOfRoomInSeconds;
         this.roomOptions = roomOptions;
         this.voyage = null;
@@ -254,7 +258,7 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
             event.setCancelled(true);
     }
 
-    public String getID() {
-        return this.name.toLowerCase(Locale.ROOT).replace(" ", "");
+    public RoomID getID() {
+        return this.id;
     }
 }
