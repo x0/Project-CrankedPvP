@@ -3,7 +3,6 @@ package net.crankedpvp.shards.managers;
 import com.google.common.collect.ImmutableList;
 import lombok.Getter;
 import lombok.Setter;
-import net.crankedpvp.crankedutils.utils.LuckpermUtils;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.StringUtils;
@@ -18,6 +17,7 @@ import net.crankedpvp.shards.utils.ConfigManager;
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.utils.SaveLoadManager;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
@@ -59,9 +59,14 @@ public class ShardsManager extends SaveLoadManager<ShardsUser> {
     }
 
     public void purchaseItem(UUID uuid, ItemStack item, double price) {
+        this.purchaseItem(Bukkit.getPlayer(uuid), item, price);
+    }
+
+    public void purchaseItem(Player player, ItemStack item, double price) {
+        final UUID uuid = player.getUniqueId();
         ShardsUser shardsUser = getShardsUser(uuid);
 
-        if (LuckpermUtils.getRanks(Bukkit.getPlayer(uuid)).contains("satan")) {
+        if (player.hasPermission("gold-discount")) {
             int discountPercent = this.configManager.getAbstractConfig(ConfigManager.ConfigFile.SETTINGS).getConfig().getInt("satan-discount");
             price = price - (price * discountPercent / 100);
         }

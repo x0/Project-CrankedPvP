@@ -4,7 +4,6 @@ import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.LuckpermUtils;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
@@ -19,9 +18,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.Arrays;
 import java.util.Map;
-import java.util.UUID;
 
 @Getter
 public class ShardsShopGUI {
@@ -50,7 +47,7 @@ public class ShardsShopGUI {
             double price = entry.getValue();
             ItemStack item = entry.getKey();
             this.shardsGUI.addItem(new GuiItem(createXpShopItem(item.clone(), price), event -> {
-                ShardsPlugin.getInstance().getShardsManager().purchaseItem(player.getUniqueId(), item, price);
+                ShardsPlugin.getInstance().getShardsManager().purchaseItem(player, item, price);
                 this.shardsGUI.updateItem(6, 5, new GuiItem(createUserInfoItem(shardsUser)));
 
             }));
