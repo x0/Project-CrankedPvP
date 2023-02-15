@@ -111,7 +111,7 @@ public class CrankedCore extends JavaPlugin {
         this.autoBroadcastTask.runTaskTimerAsynchronously(this, 2, 90*20);
 
         this.proxyPatchTask = new ProxyPatchTask();
-        this.proxyPatchTask.runTaskTimer(this, 60L, 20L);
+        this.proxyPatchTask.runTaskTimer(this, 80L, 20L);
         this.protocolFix();
 
         this.helmetSkinManager = new HelmetSkinManager();

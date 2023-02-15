@@ -79,14 +79,10 @@ public class GamblingPlugin extends JavaPlugin {
         getCommand("jackpot").setExecutor(new CommandJackpot());
 
         getServer().getPluginManager().registerEvents(new CrashListener(this), this);
-        this.getServer().getScheduler().scheduleAsyncRepeatingTask(this, () -> {
-            this.jackpotManager.onJackpotTick();
-        }, 20L, 20L);
+        this.getServer().getScheduler().scheduleAsyncRepeatingTask(this, () -> this.jackpotManager.onJackpotTick(), 20L, 20L);
 
         this.crashManager.randomizeFinalCrashX();
-        this.getServer().getScheduler().runTaskLater(this, () -> {
-            new CrashTask(this).initializeGame();
-        }, 20L);
+        this.getServer().getScheduler().runTaskLater(this, () -> new CrashTask(this).initializeGame(), 60L);
 
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, ()-> {
             System.out.println("[Gamble] Started auto saving stats");
