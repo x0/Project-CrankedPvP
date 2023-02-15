@@ -72,6 +72,7 @@ public class WaveSpawnerSettingsUI {
 
         this.waveSpawnerInventory.getFiller().fillBorder(new GuiItem(WaveSpawnerUtils.createFillerItem()));
 
+        this.waveSpawnerInventory.setItem(1, 5, new GuiItem(this.createFixWaveSpawnerItem(), this.getFixAction()));
         this.waveSpawnerInventory.setItem(3, 3, new GuiItem(this.createEditBossItem(), this.getEditBossAction()));
         this.waveSpawnerInventory.setItem(3, 5, new GuiItem(this.createEditTimeBetweenWavesItem(), this.getEditTimeAction()));
         this.waveSpawnerInventory.setItem(3, 7, new GuiItem(this.createEditBlockDifficultyItem(), this.getEditDifficultyAction()));
@@ -166,6 +167,34 @@ public class WaveSpawnerSettingsUI {
         return event -> {
             PlayerUtils.giveOrDropProtectedItem(player, WaveSpawnerItem.getWaveSpawnerItem(this.getLocation()), 10);
         };
+    }
+
+    private GuiAction<InventoryClickEvent> getFixAction() {
+        return event -> {
+            this.location.getBlock().setType(this.waveSpawnerTier.getMaterial());
+
+            if (this.waveSpawnerManager.containsKey(location)) {
+                WaveSpawner waveSpawner = this.waveSpawnerManager.getFromCache(location);
+
+                waveSpawner.resetCanCollectRewardsList();
+                waveSpawner.clearMobsFromWave();
+
+                waveSpawner.spawnWaveSpawnerBlock();
+                waveSpawner.updateHologramTier();
+            }
+        };
+    }
+
+    private ItemStack createFixWaveSpawnerItem() {
+        return new ItemBuilder(new ItemStack(Material.GOLD_SWORD))
+                .setName("&4Fix Wave Spawner")
+                .setLore(
+                        "",
+                        "&7Left-Click attempts fix any potential issues",
+                        "&7with this wave spawner"
+                )
+                .colorize()
+                .build();
     }
 
     private ItemStack createIsBossSpawnerItem() {

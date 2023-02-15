@@ -104,6 +104,13 @@ public class WaveSpawner implements NewKeyToSave<Location> {
         this.canCollectRewards.clear();
     }
 
+    public void clearMobsFromWave() {
+        for (Entity entity : this.getMobsFromWave()) {
+            entity.remove();
+        }
+        this.mobsFromWave.clear();
+    }
+
     public void checkAndUpdateWaveSpawnerStatus() {
         if (this.spawnerStatus == null) return;
         switch (this.spawnerStatus) {
