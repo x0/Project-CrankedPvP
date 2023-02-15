@@ -14,7 +14,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 
 public class WildPvPCommand implements CommandExecutor, Listener {
-    private AstroWildPvP plugin;
+    private final AstroWildPvP plugin;
 
     public WildPvPCommand(AstroWildPvP plugin) {
         this.plugin = plugin;
@@ -34,10 +34,10 @@ public class WildPvPCommand implements CommandExecutor, Listener {
             } else if (args[0].equalsIgnoreCase("leave")) {
                 WildQueue queue = this.plugin.getQueueManager().getQueueByHost(player);
                 if (queue == null) {
-                    KrizzUtil.sendMessage((LivingEntity)player, (String)"&c&l(!)&c You are not in the &lWild PvP Queue&c.");
+                    KrizzUtil.sendMessage(player, "&c&l(!)&c You are not in the &lWild PvP Queue&c.");
                 } else {
                     this.plugin.getQueueManager().removeExisitingQueue(queue);
-                    KrizzUtil.sendMessage((LivingEntity)player, (String)"&c&l(!)&c You have left the &lWild PvP Queue&c.");
+                    KrizzUtil.sendMessage(player, "&c&l(!)&c You have left the &lWild PvP Queue&c.");
                 }
                 return true;
             } else {

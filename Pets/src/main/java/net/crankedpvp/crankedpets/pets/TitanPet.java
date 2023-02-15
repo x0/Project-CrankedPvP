@@ -29,6 +29,12 @@ public class TitanPet extends Pet implements Listener {
     @ConfigValue
     private int cooldown = 300;
 
+    @ConfigValue
+    private double damageIncreasePercent = 10;
+
+    @ConfigValue
+    private double damageIncreasePercentCritical = 5;
+
     private List<Player> titanAbility = new ArrayList<>();
 
     @Override
@@ -95,9 +101,9 @@ public class TitanPet extends Pet implements Listener {
         Player player = (Player)event.getDamager();
         if(!this.titanAbility.contains(player)) return;
         if(event.getEntity() instanceof Player && StarItemsAPI.playerHasStarItem((Player) event.getEntity(), "olympus")) return;
-        super.getDamageHandler().increaseDamage(10, event, "TitanPet");
+        super.getDamageHandler().increaseDamage(this.damageIncreasePercent, event, "TitanPet");
         if(PVPUtils.isCritical(player)) {
-            super.getDamageHandler().increaseDamage(15, event, "TitanPetCritical");
+            super.getDamageHandler().increaseDamage(this.damageIncreasePercentCritical, event, "TitanPetCritical");
         }
     }
 }

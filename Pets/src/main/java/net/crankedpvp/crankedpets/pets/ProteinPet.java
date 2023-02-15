@@ -18,10 +18,13 @@ import java.util.Objects;
 public class ProteinPet extends Pet {
 
     @ConfigValue
-    private int potionLevel = 4;
+    private int potionLevel = 3;
 
     @ConfigValue
     private int cooldown = 300;
+
+    @ConfigValue
+    private int duration = 4;
 
     @Override
     public String getName() {
@@ -63,7 +66,7 @@ public class ProteinPet extends Pet {
         PlayerUtils.getNearbyPlayers(player, 8)
                 .stream()
                 .filter(loopPlayer -> !FactionUtils.cantPvPFaction(loopPlayer, player))
-                .forEach(loopPlayer -> PotionEffectUtils.addPotionEffect(loopPlayer, PotionEffectType.INCREASE_DAMAGE, this.potionLevel, this.getName(), 4));
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.INCREASE_DAMAGE, this.potionLevel, this.getName(), 4);
+                .forEach(loopPlayer -> PotionEffectUtils.addPotionEffect(loopPlayer, PotionEffectType.INCREASE_DAMAGE, this.potionLevel, this.getName(), this.duration));
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.INCREASE_DAMAGE, this.potionLevel, this.getName(), this.duration);
     }
 }

@@ -4,6 +4,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.event.server.ServerCommandEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -12,77 +13,78 @@ public class ProxyPatchTask extends BukkitRunnable {
 
     private int count = 0;
 
-    private final List<String> playerNames = Arrays.asList(
-            "Haru_s",
-            "Xx_Madr1",
-            "Charo",
-            "jestq",
-            "Aywi",
-            "1eyn",
-            "Clafory",
-            "babiw",
-            "Eniva",
-            "Hushpuppyzac",
-            "niaT_T",
-            "Keybinded",
-            "Encapsulated",
-            "Fuddruckers",
-            "huric4ne",
-            "revclts",
-            "sohv",
-            "breadmoists",
-            "IMakeSkins",
-            "PhaserPaul",
-            "7kya",
-            "Kosted",
-            "scoa",
-            "waiferthin",
-            "DarthVaderJonah",
-            "poisonz",
-            "revclts",
-            "xeyshh",
-            "_Caramelii",
-            "CosmiKazie",
-            "Aloriie",
-            "Hurrache",
-            "oAnxiety",
-            "Bearz_z",
-            "xxpz",
-            "Clyne",
-            "iRafaNove",
-            "bbito",
-            "intercaetera",
-            "babiw",
-            "WhyYouReadThis",
-            "Blocklist",
-            "dumme0504",
-            "Aestheitc",
-            "babiw",
-            "Clafory",
-            "CraLey",
-            "1eyn",
-            "hwurt",
-            "Eniva",
-            "tomazzzekt",
-            "PeteParker",
-            "iDqxha_",
-            "Dehu",
-            "toxci",
-            "FULLSENDVINCENT",
-            "MissEurope",
-            "SebTheRandomOne",
-            "babiw",
-            "snve",
-            "Miilyh__",
-            "Genesong",
-            "Th3K1ng_",
-            "ChristmasJonas",
-            "GiackyB",
-            "wod1s",
-            "WhyYouReadThis"
-    );
+    private List<String> playerNames;
 
     public ProxyPatchTask() {
+        this.playerNames = Arrays.asList(
+                "Haru_s",
+                "Xx_Madr1",
+                "Charo",
+                "jestq",
+                "Aywi",
+                "1eyn",
+                "Clafory",
+                "babiw",
+                "Eniva",
+                "Hushpuppyzac",
+                "niaT_T",
+                "Keybinded",
+                "Encapsulated",
+                "Fuddruckers",
+                "huric4ne",
+                "revclts",
+                "sohv",
+                "breadmoists",
+                "IMakeSkins",
+                "PhaserPaul",
+                "7kya",
+                "Kosted",
+                "scoa",
+                "waiferthin",
+                "DarthVaderJonah",
+                "poisonz",
+                "revclts",
+                "xeyshh",
+                "_Caramelii",
+                "CosmiKazie",
+                "Aloriie",
+                "Hurrache",
+                "oAnxiety",
+                "Bearz_z",
+                "xxpz",
+                "Clyne",
+                "iRafaNove",
+                "bbito",
+                "intercaetera",
+                "babiw",
+                "WhyYouReadThis",
+                "Blocklist",
+                "dumme0504",
+                "Aestheitc",
+                "babiw",
+                "Clafory",
+                "CraLey",
+                "1eyn",
+                "hwurt",
+                "Eniva",
+                "tomazzzekt",
+                "PeteParker",
+                "iDqxha_",
+                "Dehu",
+                "toxci",
+                "FULLSENDVINCENT",
+                "MissEurope",
+                "SebTheRandomOne",
+                "babiw",
+                "snve",
+                "Miilyh__",
+                "Genesong",
+                "Th3K1ng_",
+                "ChristmasJonas",
+                "GiackyB",
+                "wod1s",
+                "WhyYouReadThis"
+        );
         Collections.shuffle(this.playerNames);
     }
 
@@ -102,7 +104,6 @@ public class ProxyPatchTask extends BukkitRunnable {
         this.cancel();
         for(String playerName : this.playerNames) {
             if(Bukkit.getPlayer(playerName) == null) continue; // continue if player exists :p
-            //new ServerCommandEvent(Bukkit.getConsoleSender(), "spoof remove " + playerName);
             ServerCommandEvent serverCommandEvent = new ServerCommandEvent(Bukkit.getConsoleSender(), "spoof remove " + playerName);
             serverCommandEvent.callEvent();
         }

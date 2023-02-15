@@ -98,7 +98,6 @@ public class KothArmorSet extends ArmorSet implements Heroic, Weapon, Sword, Axe
     public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(15, event, "KothWeaponPlayer");
-
         } else {
             super.getDamageHandler().increaseDamage(20, event, "KothWeaponMobs");
 

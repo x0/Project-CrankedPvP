@@ -1,7 +1,6 @@
 package net.crankedpvp.wildpvp.commands;
 
 
-import me.mattstudios.mf.annotations.Alias;
 import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.annotations.SubCommand;
@@ -18,7 +17,6 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 
 @Command("1v1")
-@Alias("pvp")
 public class CageMatchCommand extends CommandBase {
 
    private final CagePvPPlugin plugin;

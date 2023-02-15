@@ -9,7 +9,7 @@
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
-    <artifactId>WildPvP</artifactId>
+    <artifactId>CagePvP</artifactId>
 
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
