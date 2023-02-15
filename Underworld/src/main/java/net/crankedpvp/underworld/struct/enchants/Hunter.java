@@ -36,11 +36,8 @@ public class Hunter extends WeaponBossDeathEventEnchant {
             Player player = underworldPlayer.getPlayer();
             int shardAmount = ThreadLocalRandom.current().nextInt(15, 20) + 6 * (((UnderworldBoss) event.getBoss()).getWaveSpawnerTier().ordinal() + 1);
 
-            UnderworldBoss underworldBoss = (UnderworldBoss) boss;
-            double randomUnderworldEXPAmount = underworldBoss.getRandomUnderworldEXPAmount() / 2;
-
             if (player.isOnline() && underworldPlayer.isInUnderworld()) {
-                DamageIndicatorsUtil.showToPlayer(event.getEntity(), player, CC.translate("&3&l+" + NumberUtils.formatMoney(randomUnderworldEXPAmount) + " ⛃&7 (Bonus)"));
+                DamageIndicatorsUtil.showToPlayer(event.getEntity(), player, CC.translate("&3&l+" + NumberUtils.formatMoney(shardAmount) + " ⛃&7 (Bonus)"));
             }
 
             ShardsAPI.addShards(player, shardAmount);
