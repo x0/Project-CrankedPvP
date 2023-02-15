@@ -178,7 +178,7 @@ public class MaskListener implements Listener {
 
         event.setCancelled(true);
         boolean isFounder = CrankedMasksAPI.isFounderMask(cursor);
-        event.setCursor(null);
+        event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
         if(isFounder) {
             event.setCurrentItem(CrankedMasksAPI.applyFounderMask(clicked));
         } else if(masks.size() == 1) {
