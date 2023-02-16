@@ -60,11 +60,11 @@ public class EnchantRegister {
 
                 new DivineImmolation(), new Immortal(), new Lockdown(), new Sabotage(), new Shock(), new SoulTrap(), new Teleblock(),
 
-                new DivineEnlighted(), new DynamicImmunity(), new ShadowAssassin(), new SpinfulTrickshot(),
 
                 new Abyss(), new Chef(), new CursedMark(), new Enforcer(), new Enrage(), new Equalizer(), new Fat(), new Halloweenify(), new Internal(), new Jewels(),
                 new Lucky(), new Mirror(), new Ricochet(), new RotAndDecay(), new Spectral() // new TreasureHunt()
         );
+        registerAll(new DivineEnlighted(), new DynamicImmunity(), new ShadowAssassin(), new SpinfulTrickshot());
     }
 
     public void registerAll(Enchantment... enchantments) {

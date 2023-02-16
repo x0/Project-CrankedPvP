@@ -108,8 +108,8 @@ public abstract class AdminWeapon implements Listener {
             assert itemStack != null;
             NBTItem nbtItemForArmorSet = new NBTItem(itemStack);
             NBTCompound cosmicDataForArmorSet = nbtItemForArmorSet.getOrCreateCompound("cosmicData");
-            cosmicDataForArmorSet.setString("weaponType", this.getID());
-            nbtItemForArmorSet.setString("weaponType", this.getID());
+            cosmicDataForArmorSet.setString("weaponType", ((IArmorSet) this).getArmorSet().getID());
+            nbtItemForArmorSet.setString("weaponType", ((IArmorSet) this).getArmorSet().getID());
             return nbtItemForArmorSet.getItem();
         }
         return itemStack;

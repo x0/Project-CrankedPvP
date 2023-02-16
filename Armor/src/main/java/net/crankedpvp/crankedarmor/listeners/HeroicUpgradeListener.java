@@ -38,8 +38,8 @@ public class HeroicUpgradeListener implements Listener {
         if(ItemUtils.isAirOrNull(event.getCursor())) return;
         if(!ItemUtils.isWeapon(event.getCurrentItem())) return;
         if(!(event.getWhoClicked() instanceof Player)) return;
-        if(!CrankedArmorAPI.isHeroicWeaponUpgrade(event.getCursor())) return;
         if(!CrankedArmorAPI.isWeapon(event.getCurrentItem())) return;
+        if(!CrankedArmorAPI.isHeroicWeaponUpgrade(event.getCursor())) return;
         if(CrankedArmorAPI.isWeaponHeroic(event.getCurrentItem())) return;
         ArmorSet armorSet = CrankedArmorAPI.getArmorSetFromWeaponTypeOfItem(event.getCurrentItem());
         event.setCancelled(true);

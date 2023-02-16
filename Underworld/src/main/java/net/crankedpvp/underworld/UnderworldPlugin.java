@@ -112,6 +112,7 @@ public class UnderworldPlugin extends JavaPlugin {
         Bukkit.getScheduler().runTaskTimerAsynchronously(this, new UnderworldPlayersSaveTask(this), 6000L, 6000L);
 
         this.eventManager = new EventManager();
+        /*
         EventStartTask eventStartTask = new EventStartTask(this);
         eventStartTask.runTaskTimer(this, 30 * 20L, 60 * 60 * 20L); // 1hour
 
@@ -120,6 +121,8 @@ public class UnderworldPlugin extends JavaPlugin {
 
         EventBroadcastTask eventBroadcastTask = new EventBroadcastTask(this);
         eventBroadcastTask.runTaskTimer(this, 30 * 20L, 60 * 15 * 20L); // 15mins
+
+         */
     }
 
     @Override

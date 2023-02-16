@@ -90,9 +90,7 @@ public class CollectorManager  {
     private JSONObject save() {
         JSONObject jsonObject = new JSONObject();
 
-        collectors.forEach((key,collector) -> {
-            jsonObject.put(key,collector.toJsonObject());
-        });
+        collectors.forEach((key,collector) -> jsonObject.put(key,collector.toJsonObject()));
 
         return jsonObject;
     }
