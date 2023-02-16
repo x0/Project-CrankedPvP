@@ -29,6 +29,9 @@ public class DiabloArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     private double damagePercentIncreaseToPlayers = 25;
 
     @ConfigValue
+    private double hiddenDamagePercentDecreaseFromPlayers = 20;
+
+    @ConfigValue
     private double diabloEffectChance = 3;
 
     @Override
@@ -99,7 +102,7 @@ public class DiabloArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
-            //super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "DiabloSet");
+            super.getDamageHandler().reduceDamage(this.hiddenDamagePercentDecreaseFromPlayers, event, this.getName() + " Set (Hidden)");
         }
     }
 

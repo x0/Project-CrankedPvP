@@ -46,6 +46,9 @@ public class InfernoArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
     @ConfigValue
     private int cooldown = 90;
 
+    @ConfigValue
+    private double hiddenDamagePercentDecreaseFromPlayers = 20;
+
     @Override
     public String getName() {
         return "INFERNO";
@@ -115,6 +118,7 @@ public class InfernoArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
+            super.getDamageHandler().reduceDamage(this.hiddenDamagePercentDecreaseFromPlayers, event, this.getName() + " Set (Hidden)");
             if(super.isOnCooldown(attacked)) return;
             if (Math.random() < pushBackAbilityChance/100) {
                 super.registerCooldown(attacked, this.cooldown);

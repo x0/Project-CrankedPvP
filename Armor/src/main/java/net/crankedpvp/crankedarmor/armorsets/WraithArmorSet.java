@@ -40,6 +40,9 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     @ConfigValue
     private int abilityCooldown = 60;
 
+    @ConfigValue
+    private double hiddenDamagePercentDecreaseFromPlayers = 10;
+
     private List<UUID> wraithDamage = new ArrayList<>();
 
 
@@ -120,6 +123,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
             super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "WraithSet");
+            super.getDamageHandler().reduceDamage(this.hiddenDamagePercentDecreaseFromPlayers, event, this.getName() + " Set (Hidden)");
         }
 
         if (attacked.getWorld().getName().equals(ArcadeAPI.WORLD_NAME)) return;
