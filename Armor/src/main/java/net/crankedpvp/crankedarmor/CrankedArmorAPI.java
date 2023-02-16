@@ -138,6 +138,7 @@ public class CrankedArmorAPI {
     public static void refreshArmorSets(Player player) {
         CachedPlayer armorSetPlayer = CrankedUtils.getInstance().getCacheManager().getCachedPlayer(player);
         ArmorSetCache cache = (ArmorSetCache) (armorSetPlayer.hasCache("armor_set") ? armorSetPlayer.getCache("armor_set") : armorSetPlayer.registerCache(new ArmorSetCache(player)));
+        cache.getArmorSets().keySet().forEach(toRemove -> toRemove.onUnequip(player));
         cache.setCurrentArmorSet(null);
         cache.getArmorSets().clear();
 
@@ -149,8 +150,8 @@ public class CrankedArmorAPI {
 
             if (hasSetTypeOnItem(item)) {
                 ArmorSet set = getSetTypeOnItem(item);
-                //set.onUnequip(player);
                 //cache.removeArmorSet(set);
+                //set.onUnequip(player);
                 cache.addArmorSet(set);
                 //set.onEquip(player);
             }

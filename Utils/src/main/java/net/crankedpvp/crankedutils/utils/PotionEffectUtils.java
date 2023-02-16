@@ -61,7 +61,7 @@ public final class PotionEffectUtils implements Listener {
         }, (durationInSeconds* 20L) + 1);
     }
 
-    //This means, if player already hasd enchant x, it will add y to the level
+    //This means, if player already has enchant x, it will add y to the level
     public static void addExtraPotionEffect(Player player, PotionEffectType type, int level, String id, int durationInSeconds) {
         Bukkit.getScheduler().runTaskLater(CrankedUtils.getInstance(), () -> {
             potionManager.getCrankedPotionPlayer(player.getUniqueId()).addExtraPotionEffect(type, level, durationInSeconds * 20, id);
@@ -71,7 +71,7 @@ public final class PotionEffectUtils implements Listener {
         }, (durationInSeconds* 20L) + 1);
     }
 
-    //This means, if player already hasd enchant x, it will add y to the level
+    //This means, if player already has enchant x, it will add y to the level
     public static void addExtraPotionEffect(Player player, PotionEffectType type, int level, String id) {
         Bukkit.getScheduler().runTaskLater(CrankedUtils.getInstance(), () -> {
             potionManager.getCrankedPotionPlayer(player.getUniqueId()).addExtraPotionEffect(type, level, Integer.MAX_VALUE, id);

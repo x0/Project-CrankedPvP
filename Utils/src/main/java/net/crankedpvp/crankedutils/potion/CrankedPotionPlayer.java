@@ -75,7 +75,7 @@ public class CrankedPotionPlayer {
         }
     }
 
-    //This means, if player already hasd enchant x, it will add y to the level
+    //This means, if player already has enchant x, it will add y to the level
     public void addExtraPotionEffect(PotionEffectType type, int level, int duration, String id) {
         if (!hasPotionEffect(type)) {
             addPotionEffect(type, level, duration, id);
@@ -84,7 +84,8 @@ public class CrankedPotionPlayer {
             addPotionEffect(type, newLevel, duration, id);
         }
     }
-    //This means, if player already hasd enchant x, it will add y to the level
+
+    //This means, if player already has enchant x, it will add y to the level
     public void addExtraPotionEffect(PotionEffectType type, int level, String id) {
         if (!hasPotionEffect(type)) {
             addPotionEffect(type, level,  id);

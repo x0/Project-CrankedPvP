@@ -33,7 +33,7 @@ public class GoldenKnifeListener implements Listener {
             return;
         }
         Player victim = (Player) event.getEntity();
-        if(WorldGuardUtils.canPvPInRegion(victim)) {
+        if(!WorldGuardUtils.canPvPInRegion(victim)) {
             event.setCancelled(true);
             return;
         }

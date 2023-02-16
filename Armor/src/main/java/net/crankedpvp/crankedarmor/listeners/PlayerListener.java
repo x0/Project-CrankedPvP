@@ -26,18 +26,14 @@ public class PlayerListener  implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onJoin(PlayerJoinEvent event) {
-        Bukkit.getScheduler().runTaskLater(CrankedArmor.getInstance(), () -> {
-            CrankedArmorAPI.refreshArmorSets(event.getPlayer());
-        }, 30L);
+        Bukkit.getScheduler().runTaskLater(CrankedArmor.getInstance(), () -> CrankedArmorAPI.refreshArmorSets(event.getPlayer()), 30L);
 
     }
 
     @EventHandler
     public void onDeath(PlayerDeathEvent event) {
         if (event.getEntity() != null) {
-            Bukkit.getScheduler().runTaskLater(CrankedArmor.getInstance(), () -> {
-                CrankedArmorAPI.refreshArmorSets(event.getEntity());
-            }, 30L);
+            Bukkit.getScheduler().runTaskLater(CrankedArmor.getInstance(), () -> CrankedArmorAPI.refreshArmorSets(event.getEntity()), 30L);
         }
     }
 
