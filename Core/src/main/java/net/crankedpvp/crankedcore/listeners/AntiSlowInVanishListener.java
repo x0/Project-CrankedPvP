@@ -11,8 +11,8 @@ public class AntiSlowInVanishListener implements Listener {
     public void walkSpeedChange(PlayerUpdateSpeedEvent event) {
         if(event.getPlayer() == null) return;
         if(!EssentialsUtils.isVanished(event.getPlayer())) return;
-        if(event.getNewSpeed() != 0.2F || event.getPlayer().getWalkSpeed() != 0.2F) {
-            event.getPlayer().setWalkSpeed(0.2F);
+        if(event.getNewSpeed() != 0.2F) {
+            event.setCancelled(true);
         }
     }
 }

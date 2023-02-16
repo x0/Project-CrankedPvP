@@ -1,9 +1,6 @@
 package net.crankedpvp.staritems.listeners;
 
-import net.crankedpvp.crankedutils.utils.Arrow;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.Clickable;
-import net.crankedpvp.crankedutils.utils.StringUtils;
+import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.inventory.GoldenKnivedInventory;
@@ -36,6 +33,10 @@ public class GoldenKnifeListener implements Listener {
             return;
         }
         Player victim = (Player) event.getEntity();
+        if(WorldGuardUtils.canPvPInRegion(victim)) {
+            event.setCancelled(true);
+            return;
+        }
         inventories.put(victim.getUniqueId(), new GoldenKnivedInventory(victim));
         event.setCancelled(true);
         attacker.setItemInHand(null);
@@ -49,4 +50,6 @@ public class GoldenKnifeListener implements Listener {
             clickable.sendToPlayer(onlinePlayer);
         }
     }
+
+
 }
