@@ -18,6 +18,7 @@ import org.bukkit.entity.Player;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.concurrent.TimeUnit;
 
 @Command("underworld")
@@ -76,6 +77,10 @@ public class UnderworldCommand extends CommandBase {
 
     @SubCommand("events")
     public void eventsCommand(final CommandSender commandSender) {
+        if(commandSender instanceof Player) {
+            this.plugin.getEventManager().sendAllEventsMessage(Collections.singletonList((Player) commandSender));
+            return;
+        }
         this.plugin.getEventManager().sendAllEventsMessage(new ArrayList<>(Bukkit.getOnlinePlayers()));
     }
 }

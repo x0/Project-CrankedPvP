@@ -23,11 +23,11 @@ public class FreezeTeleportTask extends BukkitRunnable {
         for(Map.Entry<Player, Location> playerLocationEntry : this.plugin.getFreezeManager().getFrozenPlayers().entrySet()) {
             Player player = playerLocationEntry.getKey();
             Location location = playerLocationEntry.getValue();
-            player.teleport(location, PlayerTeleportEvent.TeleportCause.UNKNOWN);
             if(!player.getLocation().equals(location)) {
                 player.sendMessage(CC.translate("&b&lFreeze &8" + Arrow.arrow() + "&7Do not logout while you are frozen"));
                 player.playSound(player.getLocation(), Sound.NOTE_BASS_DRUM, 2.0f, 2.0f);
             }
+            player.teleport(location, PlayerTeleportEvent.TeleportCause.UNKNOWN);
         }
     }
 

@@ -48,7 +48,7 @@ public class StaffPlugin extends JavaPlugin {
         this.registerListeners();
 
         this.teleportTask = new FreezeTeleportTask(this);
-        this.teleportTask.runTaskTimer(this, 80L, 30L);
+        this.teleportTask.runTaskTimer(this, 80L, 20L);
     }
 
     @Override
