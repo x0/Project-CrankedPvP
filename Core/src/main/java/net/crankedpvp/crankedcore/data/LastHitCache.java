@@ -8,5 +8,5 @@ import java.util.Map;
 
 public class LastHitCache {
 
-    public static Map<Player, Player> lastHitMap = new HashMap<>();
+    public static Map<Player, Player> lastHitMapVictimAttacker = new HashMap<>();
 }

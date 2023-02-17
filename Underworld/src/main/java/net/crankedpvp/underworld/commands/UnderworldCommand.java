@@ -66,6 +66,14 @@ public class UnderworldCommand extends CommandBase {
         this.plugin.getEventManager().sendNewEventMessage(underworldEvent, new ArrayList<>(Bukkit.getOnlinePlayers()), commandSender.getName());
     }
 
+    @SubCommand("deleteevent")
+    @Permission("cranked.admin")
+    public void deleteEventCommand(final CommandSender commandSender, @Completion("#enum") final EventType eventType) {
+        for(UnderworldEvent activeEvent : this.plugin.getEventManager().getActiveEvents()) {
+            if(activeEvent.getEventType() == eventType) this.plugin.getEventManager().removeEvent(activeEvent);
+        }
+    }
+
     @SubCommand("events")
     public void eventsCommand(final CommandSender commandSender) {
         this.plugin.getEventManager().sendAllEventsMessage(new ArrayList<>(Bukkit.getOnlinePlayers()));

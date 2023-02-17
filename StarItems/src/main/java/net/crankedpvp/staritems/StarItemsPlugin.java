@@ -4,10 +4,7 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.staritems.abilities.IceTrapAbility;
-import net.crankedpvp.staritems.commands.GoldenKnifeCommand;
-import net.crankedpvp.staritems.commands.GoldenKnifeInventoryViewCommand;
-import net.crankedpvp.staritems.commands.StarItemsAdminCommand;
-import net.crankedpvp.staritems.commands.StarItemsCommand;
+import net.crankedpvp.staritems.commands.*;
 import net.crankedpvp.staritems.inventory.StarItemsInventory;
 import net.crankedpvp.staritems.listeners.*;
 import net.crankedpvp.staritems.struct.StarItem;
@@ -48,7 +45,7 @@ public class StarItemsPlugin extends JavaPlugin {
         this.commandManager = new CommandManager(this);
         this.registerCommandCompletion();
         this.registerCommandParameters();
-        this.commandManager.register(new StarItemsAdminCommand(this), new StarItemsCommand(this), new GoldenKnifeCommand(this), new GoldenKnifeInventoryViewCommand());
+        this.commandManager.register(new DeathNoteCommand(this), new StarItemsAdminCommand(this), new StarItemsCommand(this), new GoldenKnifeCommand(this), new GoldenKnifeInventoryViewCommand());
         this.registerListeners();
 
         new ChromaPacketTask(this).runTaskTimer(this, 20L, 20L);
@@ -76,6 +73,7 @@ public class StarItemsPlugin extends JavaPlugin {
         pluginManager.registerEvents(new ApplyStarItemExtractorListener(this), this);
         pluginManager.registerEvents(new PacketListeners(this), this);
         pluginManager.registerEvents(new GoldenKnifeListener(), this);
+        pluginManager.registerEvents(new DeathNoteListener(this), this);
     }
 
 

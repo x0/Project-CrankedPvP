@@ -17,6 +17,6 @@ public class LastHitListener implements Listener {
         Player entity = (Player) event.getEntity();
         Player damager = (Player) event.getDamager();
 
-        LastHitCache.lastHitMap.put(entity, damager);
+        LastHitCache.lastHitMapVictimAttacker.put(entity, damager);
     }
 }

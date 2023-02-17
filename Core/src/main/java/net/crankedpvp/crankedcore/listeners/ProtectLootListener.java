@@ -37,8 +37,8 @@ public class ProtectLootListener implements Listener {
         Player victim = event.getEntity();
         Player killer = victim.getKiller();
         if (killer == null) {
-            if(!LastHitCache.lastHitMap.containsKey(victim)) return;
-            killer = LastHitCache.lastHitMap.get(victim);
+            if(!LastHitCache.lastHitMapVictimAttacker.containsKey(victim)) return;
+            killer = LastHitCache.lastHitMapVictimAttacker.get(victim);
         }
 
         UUID uuid = killer.getUniqueId();

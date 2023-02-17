@@ -31,9 +31,18 @@ public class DeathNoteListener implements Listener {
         if(event.getPlayer() == null || event.getMessage() == null) return;
         if(!deathNoted.contains(event.getPlayer())) return;
         Player chosen = Bukkit.getPlayer(event.getMessage());
-        if(chosen == null) return;
-        if(!chosen.isOnline()) return;
-        if(chosen.getUniqueId().equals(event.getPlayer().getUniqueId())) return;
+        if(chosen == null) {
+            this.sendMessage(event.getPlayer());
+            return;
+        }
+        if(!chosen.isOnline()) {
+            this.sendMessage(event.getPlayer());
+            return;
+        }
+        if(chosen.getUniqueId().equals(event.getPlayer().getUniqueId())) {
+            this.sendMessage(event.getPlayer());
+            return;
+        }
         deathNoted.remove(event.getPlayer());
         chosen.setHealth(0);
 
@@ -42,6 +51,11 @@ public class DeathNoteListener implements Listener {
             event.getPlayer().sendMessage(CC.translate("&8&lDeath Note &8" + Arrow.arrow() + " &7The player &c" + chosen.getName() + " &7has been vanquished by the &8Death Note"));
         }
 
+    }
+
+    private void sendMessage(Player player) {
+        player.sendMessage(CC.translate("&8&lDeath Note &8" + Arrow.arrow() + " &7Choose a player's name and vanquish their soul..."));
+        player.sendMessage(CC.translate("&8&lDeath Note &8" + Arrow.arrow() + " &7Enter the name of any online player to instantly kill them: "));
     }
 
     @EventHandler

@@ -124,7 +124,7 @@ public class GodsetUtils {
                 "dodge",
                 "angelic",
                 "tank",
-                "unholy",
+                "platemail",
                 "spiked"
         ));
 

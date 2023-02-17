@@ -76,6 +76,9 @@ public class EventManager {
     }
 
     public void addEvent(UnderworldEvent underworldEvent) {
+        for(UnderworldEvent activeEvent : this.activeEvents) {
+            if(underworldEvent.getEventType() == activeEvent.getEventType()) return;
+        }
         this.activeEvents.add(underworldEvent);
     }
 
