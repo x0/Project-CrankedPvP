@@ -63,6 +63,12 @@ public class AdminKitCommand extends CommandBase {
 
     }
 
+    @SubCommand("resetcooldown")
+    @Permission("cranked.admin")
+    public void resetCooldownCommand(final CommandSender commandSender, String kitName) {
+
+    }
+
     @SubCommand("create")
     @WrongUsage("&7/ckit &4create &c<name> <cooldown-in-seconds> [gkit]")
     @Permission("cranked.admin")

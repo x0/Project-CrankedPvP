@@ -58,6 +58,7 @@ public class CrankedPotionPlayer {
 
 
     public void addPotionEffect(PotionEffectType type, int level, int duration, String id) {
+        if(id.equals("LeviathanExtraHealth") && potionCacheMap.containsKey(id)) return;
         potionCacheMap.put(id, new PotionCache(level, duration, type, id));
         if (getHighestLevel(type) >= level) {
             Player player = Bukkit.getPlayer(uuid);

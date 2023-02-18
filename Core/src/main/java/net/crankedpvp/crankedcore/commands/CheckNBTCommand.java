@@ -27,7 +27,7 @@ public class CheckNBTCommand extends CommandBase {
             if(nbtItem.getCompound(key) != null) {
                 player.sendMessage(CC.translate(" &5* &fCompound: " + key));
                 for(String key2 : nbtItem.getCompound(key).getKeys()) {
-                    player.sendMessage(CC.translate("  &➥* &fKey: " + key2 + "&8| &fString: " + nbtItem.getCompound(key).getString(key2)));
+                    player.sendMessage(CC.translate("  &d➥ &fKey: " + key2 + "&8| &fString: " + nbtItem.getCompound(key).getString(key2)));
                 }
             }
         }
