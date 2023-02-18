@@ -70,6 +70,11 @@ public class PlayerDeathListener implements Listener {
         }
 
         if (StarItemsAPI.playerHasStarItemInCache(attacker)) {
+            if(StarItemsAPI.playerHasStarItem(attacker, "chroma")) {
+                for(ItemStack itemStack : finalHoliedItems) {
+                    tryAddNegatedItem(attacker, itemStack, "&f&l[&c&lC&6&lH&e&lR&a&lO&b&lM&d&lA&f&l]");
+                }
+            }
             /*
             if(StarItemsAPI.playerHasStarItem(attacker, "galacticvisor")) {
                 for(ItemStack itemStack : finalHoliedItems) {
