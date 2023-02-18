@@ -44,6 +44,12 @@ public class GiveAwayCommand extends CommandBase {
         CrankedCore.getInstance().getGiveAwayManager().cancelGiveAway((Player) sender);
     }
 
+    @SubCommand("addfakejoins")
+    @Permission("cranked.admin")
+    public void addFakeJoinsCommand(final CommandSender commandSender, Integer amount) {
+        CrankedCore.getInstance().getGiveAwayManager().addFakeJoins(amount);
+    }
+
 
 }
 

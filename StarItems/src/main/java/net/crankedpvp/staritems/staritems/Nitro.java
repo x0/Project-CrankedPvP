@@ -1,7 +1,9 @@
 package net.crankedpvp.staritems.staritems;
 
-import gnu.trove.impl.hash.THash;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.Pair;
+import net.crankedpvp.staritems.cooldowns.DirtyBombCooldown;
 import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Bukkit;
@@ -9,17 +11,17 @@ import org.bukkit.Effect;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.FallingBlock;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TNTPrimed;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
-import org.bukkit.metadata.FixedMetadataValue;
 
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.UUID;
 
 public class Nitro extends StarItem implements Listener {
 
@@ -28,6 +30,8 @@ public class Nitro extends StarItem implements Listener {
     private int radiusAffected = 5;
 
     private double chance = 0.5;
+
+    private int cooldown = 90;
 
     @Override
     public String getName() {
@@ -81,7 +85,9 @@ public class Nitro extends StarItem implements Listener {
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
         if(victim instanceof Player) {
             if(Math.random() > this.chance) return;
+            if(CooldownUtils.isCooldownActive((Player) victim, "Nitro")) return;
             this.procAbility(attacker, (Player) victim);
+            CooldownUtils.registerCooldown((Player) victim, new DirtyBombCooldown("Nitro", this.cooldown));
         }
     }
 
@@ -103,7 +109,8 @@ public class Nitro extends StarItem implements Listener {
         for(Pair<UUID, Player> allowedUUID : new ArrayList<>(this.allowedUUIDs)) {
             if(allowedUUID.getLeft().equals(event.getEntity().getUniqueId())) {
                 event.blockList().clear();
-                for (Player player : Bukkit.getOnlinePlayers()) {
+                for (Player player : event.getEntity().getWorld().getPlayers()) {
+                    if(!PVPUtils.canPvPInRegion(player)) continue;
                     if (player.getLocation().distance(event.getEntity().getLocation()) > this.radiusAffected) continue;
                     if(player.getUniqueId().equals(allowedUUID.getRight().getUniqueId())) continue;
                     player.damage(5);

@@ -20,7 +20,8 @@ public class EventStartTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        for(int i = 0; i < ThreadLocalRandom.current().nextInt(EventType.values().length); i++) {
+        int between = ThreadLocalRandom.current().nextInt(EventType.values().length);
+        for(int i = 0; i < between; i++) {
             UnderworldEvent underworldEvent = this.plugin.getEventManager().generateNewUnderworldEvent();
             underworldEvent.start();
             List<Player> playersToSendTo = underworldEvent.getMultiplier() > 1.5 ? new ArrayList<>(Bukkit.getOnlinePlayers()) : Bukkit.getWorld(UnderworldPlugin.UNDERWORLD_WORLD_NAME).getPlayers();

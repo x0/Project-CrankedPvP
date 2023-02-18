@@ -25,6 +25,10 @@ public class GiveAwayManager {
         this.currentGiveAway = null;
     }
 
+    public void addFakeJoins(int amount) {
+        this.currentGiveAway.fakeJoins = this.currentGiveAway.fakeJoins + amount;
+    }
+
     public void startGiveAway(Player player, int winnersAmount, ItemStack prize, int timeInSeconds) {
         if (this.currentGiveAway != null) {
             player.sendMessage(CC.translate("&c&l(!)&c There is already a giveaway running!"));
@@ -86,7 +90,7 @@ public class GiveAwayManager {
             announceWinners(winners, giveAway);
             for (Player winner : winners) {
                 winner.getInventory().addItem(giveAway.getPrize());
-                winner.sendMessage(CC.translate("&a&l(!)&a Congratulations, you have won the giveaway that had a total of &7" + giveAway.playersJoined.size() + " &aentries!"));
+                winner.sendMessage(CC.translate("&a&l(!)&a Congratulations, you have won the giveaway that had a total of &7" + this.getAmountOfPlayersInGiveaway() + " &aentries!"));
             }
             this.currentGiveAway = null;
         }
@@ -97,15 +101,14 @@ public class GiveAwayManager {
         List<Player> winners = new ArrayList<>();
 
         for (int i = 0; i < amountWinners; i++) {
-            int randomIndex = rand.nextInt(this.currentGiveAway.playersJoined.size());
-            UUID uuid = this.currentGiveAway.playersJoined.get(randomIndex);
-            if (Bukkit.getPlayer(uuid) == null || !Bukkit.getPlayer(uuid).isOnline()) {
-                i--;
-            } else if (winners.contains(uuid)) {
-                i--;
-            } else {
-                winners.add(Bukkit.getPlayer(uuid));
-            }
+
+            int randomIndex;
+            do {
+                randomIndex = rand.nextInt(this.currentGiveAway.playersJoined.size());
+                Player player = Bukkit.getPlayer(this.currentGiveAway.playersJoined.get(randomIndex));
+                if(player != null && player.isOnline() && !winners.contains(player)) winners.add(player);
+            } while(winners.contains(Bukkit.getPlayer(this.currentGiveAway.playersJoined.get(randomIndex))));
+
         }
         return winners;
     }
@@ -132,7 +135,7 @@ public class GiveAwayManager {
         Bukkit.broadcastMessage("");
         Bukkit.broadcastMessage(CC.translate("&c&lCranked Giveaway Countdown"));
         Bukkit.broadcastMessage(CC.translate("&c&l * &cTime Left: &f" + seconds + "s"));
-        Bukkit.broadcastMessage(CC.translate("&c&l * &cEntries: &f" + giveAway.getPlayersJoined().size()));
+        Bukkit.broadcastMessage(CC.translate("&c&l * &cEntries: &f" + this.getAmountOfPlayersInGiveaway()));
 
         for (Player player : Bukkit.getOnlinePlayers()) {
             message.sendToPlayer(player);
@@ -172,7 +175,7 @@ public class GiveAwayManager {
         Bukkit.broadcastMessage("");
         Bukkit.broadcastMessage(CC.translate("&c&lCranked Giveaway Ended"));
         Bukkit.broadcastMessage(CC.translate("&c&l * &cWinners: &f" + winnersString));
-        Bukkit.broadcastMessage(CC.translate("&c&l * &cEntries: &f" + giveAway.getPlayersJoined().size()));
+        Bukkit.broadcastMessage(CC.translate("&c&l * &cEntries: &f" + this.getAmountOfPlayersInGiveaway()));
 
 
 
@@ -194,6 +197,9 @@ public class GiveAwayManager {
     }
 
 
+    public int getAmountOfPlayersInGiveaway() {
+        return this.currentGiveAway.playersJoined.size() + this.currentGiveAway.fakeJoins;
+    }
 
 
 }

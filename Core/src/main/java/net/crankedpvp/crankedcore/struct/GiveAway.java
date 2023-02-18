@@ -16,6 +16,7 @@ public class GiveAway {
     public int giveAwayTaskId;
     public int timeInSeconds;
     public List<UUID> playersJoined;
+    public int fakeJoins;
 
     public GiveAway(int winnersAmount, ItemStack prize, int timeInSeconds) {
         this.winnersAmount = winnersAmount;
@@ -23,6 +24,7 @@ public class GiveAway {
         this.timeInSeconds = timeInSeconds;
         this.playersJoined = new ArrayList<>();
         this.giveAwayTaskId = -1;
+        this.fakeJoins = 0;
 
     }
 
