@@ -35,7 +35,7 @@ public class KothArmorSet extends ArmorSet implements Heroic, Weapon, Sword, Axe
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
                 .setName(CC.translate("&8» &f&k;&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH&f&k;&r &f&lCap of the Hill &8«"))
-                .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 5)
+                .addUnsafeEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 5)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
@@ -43,7 +43,7 @@ public class KothArmorSet extends ArmorSet implements Heroic, Weapon, Sword, Axe
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
                 .setName(CC.translate("&8» &f&k;&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH&f&k;&r &f&lShield of the Hill &8«"))
-                .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 5)
+                .addUnsafeEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 5)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
@@ -51,7 +51,7 @@ public class KothArmorSet extends ArmorSet implements Heroic, Weapon, Sword, Axe
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
                 .setName(CC.translate("&8» &f&k;&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH&f&k;&r &f&lTrousers of the Hill &8«"))
-                .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 5)
+                .addUnsafeEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 5)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
@@ -59,7 +59,7 @@ public class KothArmorSet extends ArmorSet implements Heroic, Weapon, Sword, Axe
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
                 .setName(CC.translate("&8» &f&k;&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH&f&k;&r &f&lShoes of the Hill &8«"))
-                .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 5)
+                .addUnsafeEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 5)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
