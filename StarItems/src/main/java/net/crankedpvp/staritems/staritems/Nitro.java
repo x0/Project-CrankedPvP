@@ -1,5 +1,6 @@
 package net.crankedpvp.staritems.staritems;
 
+import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.Pair;
@@ -111,6 +112,7 @@ public class Nitro extends StarItem implements Listener {
                 event.blockList().clear();
                 for (Player player : event.getEntity().getWorld().getPlayers()) {
                     if(!PVPUtils.canPvPInRegion(player)) continue;
+                    if(CrankedMasksAPI.hasMaskEquipped(player, "panther")) continue;
                     if (player.getLocation().distance(event.getEntity().getLocation()) > this.radiusAffected) continue;
                     if(player.getUniqueId().equals(allowedUUID.getRight().getUniqueId())) continue;
                     player.damage(5);

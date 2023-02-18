@@ -195,6 +195,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new BlockCommandCommand(this));
         this.commandManager.register(new HealCommand());
         this.commandManager.register(new AdminKitCommand(this));
+        this.commandManager.register(new CheckNBTCommand());
         this.commandManager.register(new KitCommand());
         this.commandManager.register(new PotsCommand());
         this.commandManager.register(new CrystalCommand());

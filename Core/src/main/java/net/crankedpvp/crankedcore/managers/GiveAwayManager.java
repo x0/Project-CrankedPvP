@@ -100,16 +100,12 @@ public class GiveAwayManager {
         Random rand = new Random();
         List<Player> winners = new ArrayList<>();
 
-        for (int i = 0; i < amountWinners; i++) {
-
-            int randomIndex;
-            do {
-                randomIndex = rand.nextInt(this.currentGiveAway.playersJoined.size());
-                Player player = Bukkit.getPlayer(this.currentGiveAway.playersJoined.get(randomIndex));
-                if(player != null && player.isOnline() && !winners.contains(player)) winners.add(player);
-            } while(winners.contains(Bukkit.getPlayer(this.currentGiveAway.playersJoined.get(randomIndex))));
-
+        while(winners.size() < amountWinners) {
+            int randomIndex = rand.nextInt(this.currentGiveAway.playersJoined.size());
+            Player player = Bukkit.getPlayer(this.currentGiveAway.playersJoined.get(randomIndex));
+            if(player != null && player.isOnline() && !winners.contains(player)) winners.add(player);
         }
+
         return winners;
     }
 
