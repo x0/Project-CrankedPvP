@@ -88,8 +88,10 @@ public class KothArmorSet extends ArmorSet implements Heroic, Weapon, Sword, Axe
     }
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
-        if (Math.random() <0.5){
-            super.getDamageHandler().cancelDamage(event, "KothMobEffect");
+        if(attacker instanceof Monster) {
+            if(Math.random() < 0.5) {
+                super.getDamageHandler().cancelDamage(event, "KothMobEffect");
+            }
         }
         super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "KothSet");
     }

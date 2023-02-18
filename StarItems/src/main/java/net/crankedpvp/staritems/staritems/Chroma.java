@@ -64,7 +64,7 @@ public class Chroma extends StarItem {
     @Override
     public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
         if(attacker instanceof Player) {
-            if(victim.getHealth() < 5) {
+            if(victim.getHealth() < event.getDamage()) {
                 if(CooldownUtils.isCooldownActive(victim, "PhoenixAbility")) return;
                 CooldownUtils.registerCooldown(victim, new PhoenixAbilityCooldown("PhoenixAbility", 120));
                 victim.setHealth(victim.getMaxHealth());
