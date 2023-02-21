@@ -30,7 +30,7 @@ public class Nitro extends StarItem implements Listener {
 
     private int radiusAffected = 5;
 
-    private double chance = 0.5;
+    private double chance = 0.02;
 
     private int cooldown = 90;
 

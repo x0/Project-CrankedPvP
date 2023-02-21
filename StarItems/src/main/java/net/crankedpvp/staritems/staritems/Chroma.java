@@ -66,7 +66,7 @@ public class Chroma extends StarItem {
         if(attacker instanceof Player) {
             if(victim.getHealth() < event.getDamage()) {
                 if(CooldownUtils.isCooldownActive(victim, "PhoenixAbility")) return;
-                CooldownUtils.registerCooldown(victim, new PhoenixAbilityCooldown("PhoenixAbility", 120));
+                CooldownUtils.registerCooldown(victim, new PhoenixAbilityCooldown("PhoenixAbility", 180));
                 victim.setHealth(victim.getMaxHealth());
                 victim.sendMessage(CC.translate("&c&lC&6&lH&e&lR&a&lO&b&lM&d&lA &8➥ &eYour phoenix ability has &a&lHEALED &eyou to full health"));
                 victim.playSound(victim.getLocation(), Sound.GHAST_DEATH, 3.0F, 3.0F);
