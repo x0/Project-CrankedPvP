@@ -109,6 +109,7 @@ public class RotAndDecayTask extends BukkitRunnable {
         for (Player nearbyPlayer : PVPUtils.getNearbyPlayersExceptPlayer(this.player, RADIUS)) {
             if (FactionUtils.cantPvPFaction(this.player, nearbyPlayer)) continue;
             if (!WorldGuardUtils.canPvPInRegion(this.player)) continue;
+            if (!WorldGuardUtils.canPvPInRegion(nearbyPlayer)) continue;
             this.damageHandler.damage(nearbyPlayer, this.damage, "Rot And Decay Circle");
         }
     }
