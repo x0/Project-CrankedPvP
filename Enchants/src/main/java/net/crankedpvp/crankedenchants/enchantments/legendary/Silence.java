@@ -1,8 +1,8 @@
 package net.crankedpvp.crankedenchants.enchantments.legendary;
 
-import net.crankedpvp.crankedarmor.CrankedArmorAPI;
-import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.adminweapons.AdminWeaponsAPI;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
+import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.events.EnchantProcOnEntityEvent;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.SilenceCache;
@@ -11,6 +11,10 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Silenceabl
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
+import net.crankedpvp.crankedmasks.CrankedMasksAPI;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.staritems.StarItemsAPI;
+import net.crankedpvp.staritems.StarItemsPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
@@ -19,6 +23,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 public class Silence extends WeaponDamageEventEnchant {
+
     @ConfigValue
     private double procChance = 0.05;
     @ConfigValue
@@ -41,20 +46,45 @@ public class Silence extends WeaponDamageEventEnchant {
         Player victimPlayer = (Player) victimEntity;
 
         if (Math.random() < this.procChance * level) {
-
             SilenceCache silenceCache = CacheUtils.getSilenceCache(victimPlayer);
             if (silenceCache.isSilenced()) return;
-            ArmorSet armorSet = CrankedArmorAPI.getCurrentArmorSet(victimPlayer);
-            if (armorSet != null) {
-                if (armorSet.getID().equals("diablo")) return;
+
+            if(CrankedMasksAPI.hasMaskEquipped(victimPlayer, "antisilence") && Math.random() <= 0.1) {
+                victimPlayer.sendMessage(CC.translate("&f&l* ANTI SILENCE &7[BLOCKED SILENCE]&f&l *"));
+                return;
+            }
+            silenceCache.setSilenced(true);
+            int silenceTime = level;
+
+            if (CrankedEnchantsAPI.hasWeaponEnchantment(attacker, "solitude")) {
+                silenceTime += CrankedEnchantsAPI.getWeaponEnchantmentLevel(attacker, "solitude");
             }
 
-            silenceCache.setSilenced(true);
+            if (attacker.getInventory().getHelmet() != null && StarItemsAPI.itemHasStarItemEquipped(attacker.getInventory().getHelmet())) {
+                if (StarItemsAPI.getStarItemFromCache(attacker).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("blackoutblindfold"))) {
+                    silenceTime*=1.5;
+                }
+            }
 
-            Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> silenceCache.setSilenced(false), level * 20L);
+            if(StarItemsAPI.playerHasStarItemInCache(victimPlayer)) {
+                if(StarItemsAPI.getStarItemFromCache(victimPlayer).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("piclorammadness"))) {
+                    silenceTime*=0.75;
+                }
+            }
+
+            if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "shuanggou")) {
+                silenceTime*=0.75;
+            }
+
+            if(CrankedMasksAPI.hasMaskEquipped(victimPlayer, "antisilence")) {
+                silenceTime--;
+            }
+
+            Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> silenceCache.setSilenced(false), silenceTime * 20L);
             super.registerCooldown(attacker, this.cooldown);
-            super.sendMessage(attacker, this.messageAttacker, str -> str.replace("{duration}", String.valueOf(level + 3)));
-            super.sendMessage(victimEntity, this.messageVictim, str -> str.replace("{duration}", String.valueOf(level + 3)));
+            int finalSilenceTime = silenceTime;
+            super.sendMessage(attacker, this.messageAttacker, str -> str.replace("{duration}", String.valueOf(finalSilenceTime)));
+            super.sendMessage(victimEntity, this.messageVictim, str -> str.replace("{duration}", String.valueOf(finalSilenceTime)));
             victimEntity.getWorld().playSound(victimEntity.getLocation(), Sound.WITHER_HURT, 1.0f, 0.25f);
         }
     }

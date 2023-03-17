@@ -1,24 +1,32 @@
 package net.crankedpvp.crankedenchants.enchantments.legendary;
 
-import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorEquipEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
-import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
-import net.crankedpvp.crankedutils.utils.RomanNumeral;
 import org.bukkit.entity.Player;
-import org.bukkit.potion.PotionEffectType;
 
 public class Platemail extends ArmorEquipEventEnchant {
 
     public Platemail() {
-        super("Platemail", EnchantTier.LEGENDARY, false, 2, GearType.ARMOR, "Gain damage resistance at the tradeoff", "of slowness.");
+        super("Platemail", EnchantTier.LEGENDARY, false, 2, GearType.ARMOR, "This enchant is currently disabled");
+        //"Gain damage resistance at the tradeoff", "of slowness."
     }
 
     @Override
     public void runArmorEquipEvent(Player player, int level) {
+
+    }
+
+    @Override
+    public void runArmorUnEquipEvent(Player player, int level) {
+
+    }
+    /*
+
+    @Override
+    public void runArmorEquipEvent(Player player, int level) {
         PotionEffectUtils.addPotionEffect(player, PotionEffectType.DAMAGE_RESISTANCE, level, "PlatemailEnchantRes");
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW, 1, "PlatemailEnchantSlow");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW, level, "PlatemailEnchantSlow");
 
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
@@ -30,7 +38,7 @@ public class Platemail extends ArmorEquipEventEnchant {
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Slowness")
-                        .replace("{effect-level}", RomanNumeral.convertToRoman(1))
+                        .replace("{effect-level}", RomanNumeral.convertToRoman(level))
                         .replace("{enchant}", this.getName())
                         .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
         );
@@ -55,4 +63,6 @@ public class Platemail extends ArmorEquipEventEnchant {
                         .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
         );
     }
+
+     */
 }

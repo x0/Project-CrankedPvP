@@ -14,7 +14,6 @@ import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.EntityDamageEvent;
 import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 import xyz.xenondevs.particle.data.texture.BlockTexture;
@@ -23,14 +22,14 @@ public class Armored extends ArmorIncomingPVPDamageEventEnchant implements Silen
 
     @ConfigValue
     private double damageNegationMultiplier = 1.85;
+    private ParticleBuilder particle;
+
     @ConfigValue
     private int particleAmount = 1000;
     @ConfigValue
     private double particleYoffset = 0.7;
     @ConfigValue
     private double particleSpeed = 0.05;
-
-    private ParticleBuilder particle;
 
     public Armored() {
         super("Armored", EnchantTier.LEGENDARY, true, 4, GearType.ARMOR, "Decreases damage from enemy swords by", "x1.85 per level");

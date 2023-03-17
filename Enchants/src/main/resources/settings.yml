@@ -1,18 +1,18 @@
 enchanter:
-  gui-rows: 2
+  gui-rows: 1
   tier-items:
-    COMMON:
+    SIMPLE:
+      slot: 0
+      price: 500
+    UNIQUE:
+      slot: 1
+      price: 1000
+    ELITE:
       slot: 2
-      price: 0
-    RARE:
+      price: 2000
+    ULTIMATE:
       slot: 3
-      price: 0
-    MYTHIC:
-      slot: 4
-      price: 0
+      price: 5000
     LEGENDARY:
-      slot: 5
-      price: 0
-    SOUL:
-      slot: 6
+      slot: 4
       price: 20000

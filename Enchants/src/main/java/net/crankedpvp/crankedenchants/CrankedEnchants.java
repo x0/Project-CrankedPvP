@@ -32,7 +32,6 @@ public class CrankedEnchants extends JavaPlugin {
     private SoulManager soulManager;
     private LanguageHandler languageHandler;
     private ConfigManager configManager;
-    private HeadlessAbilityManager headlessAbilityManager;
 
     @Override
     public void onEnable() {
@@ -42,8 +41,6 @@ public class CrankedEnchants extends JavaPlugin {
         this.languageHandler.load();
 
         this.soulManager = new SoulManager();
-
-        Bukkit.getPluginManager().registerEvents(this.headlessAbilityManager = new HeadlessAbilityManager(), this);
 
         this.enchantRegister = new EnchantRegister(this);
         this.enchantRegister.initialize();
@@ -57,7 +54,7 @@ public class CrankedEnchants extends JavaPlugin {
 
         new SoulDrainTask(this).runTaskTimer(this, 0L, 10L);
 
-        //So it runs after all plugins are loaded because I register enchants in other plugins too
+        //So it runs after all plugins are loaded cause I register enchants in other plugins too
         Bukkit.getScheduler().runTask(this, () -> {
             this.enchantConfigManager = new EnchantConfigManager(this);
             this.enchantConfigManager.setupFiles();
@@ -65,7 +62,7 @@ public class CrankedEnchants extends JavaPlugin {
             this.registerCommandParameters();
             this.registerCommandCompletion();
 
-            this.commandManager.register(new DupeCommand(this), new AdminEnchantsCommand(this), new EnchantsCommand(), new EnchanterCommand(), new ApplyCommand(), new SplitSoulsCommand(), new WithdrawSoulsCommand());
+            this.commandManager.register(new AdminEnchantsCommand(this), new EnchantsCommand(), new EnchanterCommand(), new ApplyCommand(), new SplitSoulsCommand(), new WithdrawSoulsCommand());
         });
     }
 
@@ -93,6 +90,7 @@ public class CrankedEnchants extends JavaPlugin {
 
     private void registerCommandCompletion() {
         this.commandManager.getCompletionHandler().register("#enchants", input -> this.enchantRegister.getEnchantments().stream().map(Enchantment::getID).collect(Collectors.toList()));
+
     }
 
     private void registerListeners() {

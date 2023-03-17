@@ -30,7 +30,7 @@ public class CrankedEnchantsAPI {
 
     public static boolean isRandomEnchantBook(ItemStack itemStack) {
         if (itemStack == null) return false;
-        if (itemStack.getType() != Material.GLASS_BOTTLE) return false;
+        if (itemStack.getType() != Material.BOOK) return false;
         NBTItem nbtItem = new NBTItem(itemStack);
         return nbtItem.getString(NbtTags.DATA_STRING).equals(NbtTags.BOOK_DATA_STRING);
     }
@@ -65,7 +65,7 @@ public class CrankedEnchantsAPI {
 
     public static boolean isEnchantBook(ItemStack itemStack) {
         if (itemStack == null) return false;
-        if (itemStack.getType() != Material.EMERALD) return false;
+        if (itemStack.getType() != Material.BOOK) return false;
         NBTItem nbtItem = new NBTItem(itemStack);
         return nbtItem.getString(NbtTags.DATA_STRING).equals(NbtTags.ENCHANT_BOOK_DATA_STRING);
     }

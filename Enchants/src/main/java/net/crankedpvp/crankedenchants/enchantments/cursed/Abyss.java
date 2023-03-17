@@ -22,7 +22,6 @@ public class Abyss extends ArmorIncomingPVPDamageEventEnchant {
     private double procChance = 0.075;
     @ConfigValue
     private int durationInSeconds = 3;
-
     public Abyss() {
         super("Abyss", EnchantTier.CURSED, false, 4, GearType.BOOTS, "When at low health, you have a chance", "to freeze enemies in a 6 block radius", "for a short amount of time.");
     }

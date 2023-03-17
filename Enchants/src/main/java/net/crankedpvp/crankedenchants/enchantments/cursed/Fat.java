@@ -15,20 +15,18 @@ public class Fat extends ArmorIncomingPVPDamageEventEnchant {
 
     @ConfigValue
     private double procChance = 0.075;
-    @ConfigValue
-    private int cooldown = 60;
 
     public Fat() {
-        super("Fat", EnchantTier.CURSED, false, 6, GearType.CHESTPLATE, "Gain a chance to receive absorption", "hearts when under health boost hearts.");
+        super("Fat", EnchantTier.CURSED, false, 6, GearType.CHESTPLATE, "Gain a chance to receive absorption", "hearts when under health boost hearts");
     }
 
     @Override
     public void runIncomingDamageEvent(EntityDamageByEntityEvent event, Player victim, LivingEntity attacker, EnchantInfo enchantInfo) {
         if (super.isOnCooldown(victim)) return;
 
-        if (Math.random() < (this.procChance * enchantInfo.getLevel()) && (victim.getMaxHealth() > 20) && victim.getHealth() < 20) {
-            PotionEffectUtils.addPotionEffect(victim, PotionEffectType.ABSORPTION, enchantInfo.getLevel(),this.getID(), enchantInfo.getLevel());
-            super.registerCooldown(victim, this.cooldown);
+        if (Math.random() < procChance * enchantInfo.getLevel() && victim.getMaxHealth() > 20 && victim.getHealth() < 20) {
+            PotionEffectUtils.addPotionEffect(victim, PotionEffectType.ABSORPTION, enchantInfo.getLevel(),"FatEnchant", enchantInfo.getLevel());
+            super.registerCooldown(victim, 30);
         }
     }
 }

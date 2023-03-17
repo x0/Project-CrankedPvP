@@ -12,7 +12,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 public class Enlighted extends ArmorIncomingPVPDamageEventEnchant {
 
     @ConfigValue
-    public double procChance = 0.015;
+    public double procChance = 0.075;
     @ConfigValue
     public int cooldown = 20;
 

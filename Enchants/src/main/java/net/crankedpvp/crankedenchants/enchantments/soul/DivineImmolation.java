@@ -1,4 +1,5 @@
 package net.crankedpvp.crankedenchants.enchantments.soul;
+
 import com.earth2me.essentials.Essentials;
 import com.earth2me.essentials.User;
 import com.massivecraft.factions.FPlayer;
@@ -31,8 +32,6 @@ import java.util.List;
 public class DivineImmolation extends WeaponDamageEventEnchant implements DrainSoulEnchant, Reloadable {
 
     @ConfigValue
-    private int cooldown = 13;
-    @ConfigValue
     private String damageFormula = "level * 1.1";
     @ConfigValue
     private String message = "&c&l** DIVINE IMMOLATION **";
@@ -55,8 +54,6 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
         if (!(victim instanceof Player)) return;
-        if (super.isOnCooldown(attacker)) return;
-
         FPlayer fPlayer = FPlayers.getInstance().getByPlayer(attacker);
 
         if (AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "elementalexcalibur")) level++;
@@ -67,7 +64,6 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
             if (nearbyEntity.equals(attacker)) continue;
             if (!(nearbyEntity instanceof Player)) continue;
             Player nearbyPlayer = ((Player) nearbyEntity);
-            if(!attacker.canSee(nearbyPlayer)) continue;
             User user = this.essentials.getUser(nearbyPlayer);
             if (user.isGodModeEnabled() || user.isVanished()) continue;
             if (nearbyPlayer.getGameMode() != GameMode.SURVIVAL) continue;
@@ -78,6 +74,7 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
             FPlayer fPlayerNearby = FPlayers.getInstance().getByPlayer(nearbyPlayer);
 
             if (fPlayer.getRelationTo(fPlayerNearby).isAtLeast(Relation.TRUCE)) continue;
+            //nearbyPlayer.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, 60, 1, true, false));
             nearbyPlayer.playSound(nearbyEntity.getLocation(), Sound.FIREWORK_BLAST, 1.0f, 0.3f);
             nearbyPlayer.playSound(nearbyEntity.getLocation(), Sound.ZOMBIE_PIG_ANGRY, 0.8f, 0.5f);
             CacheUtils.getDivineCache(nearbyPlayer).updateLastProcTime();
@@ -85,14 +82,27 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
             super.getDamageHandler().damage(nearbyPlayer, this.damageExpression.setVariable("level", level).evaluate(), "&c&lDivine Tick");
             super.sendMessage(nearbyPlayer, this.message);
         }
-
-        if (!StarItemsAPI.playerHasStarItemInCache(attacker) || !StarItemsAPI.playerHasStarItem(attacker, "nitro"))
-            super.registerCooldown(attacker, this.cooldown);
     }
+
+/*    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onEntityDamage(EntityDamageEvent event) {
+        if (!(event.getEntity() instanceof Player)) return;
+        if (event.getCause() != EntityDamageEvent.DamageCause.WITHER) return;
+
+        Player player = ((Player) event.getEntity());
+
+        if (CacheUtils.getDivineCache(player).isDivineActive()) {
+            if(StarItemsAPI.playerHasStarItemInCache(player) && StarItemsAPI.playerHasStarItem(player, "frostbite")) return;
+            super.getDamageHandler().damage(player, this.damageExpression.setVariable("level", 4).evaluate(), "&c&lDivine Tick");
+            player.playSound(player.getLocation(), Sound.ZOMBIE_PIG_ANGRY, 0.8f, 0.5f);
+            super.sendMessage(player, this.message);
+            this.particle.setLocation(player.getLocation()).display(PVPUtils.getNearbyPlayersExceptPlayer(player, 30));
+        }
+    }*/
 
     @Override
     public int getSoulCost() {
-        return 1;
+        return 5;
     }
 
     @Override

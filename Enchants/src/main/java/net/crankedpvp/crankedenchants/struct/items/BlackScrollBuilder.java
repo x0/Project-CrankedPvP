@@ -14,16 +14,12 @@ public class BlackScrollBuilder extends CustomItem {
         super(NbtTags.BLACK_SCROLL_DATA_STRING);
 
         ItemStack itemStack = new ItemBuilder(Material.INK_SACK)
-                .setName("&8» &c&lBlack Scroll&8 «")
+                .setName("&f&lBlack Scroll")
                 .addLore(
-                        "&a" + percent + "% Success Rate",
-                        "&c0% Destroy Rate",
-                        "",
-                        "&fIf this item succeeds, a random",
-                        "&fenchant will be taken off. Otherwise,",
-                        "&fit will be destroyed.",
-                        "",
-                        "&7&oPlace this on an item to use it."
+                        "&7Removes a random enchantment",
+                        "&7from an item and converts",
+                        "&7it into a &f" + percent + "%&7 success book.",
+                        "&fPlace scroll onto an item to extract."
                 )
                 .colorize()
                 .build();

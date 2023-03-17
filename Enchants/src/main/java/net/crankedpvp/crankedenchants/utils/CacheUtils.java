@@ -1,53 +1,14 @@
 package net.crankedpvp.crankedenchants.utils;
 
-import lombok.AccessLevel;
-import lombok.NoArgsConstructor;
 import net.crankedpvp.crankedenchants.struct.cache.SoulTrackerCache;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.*;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import org.bukkit.entity.Player;
 
-@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class CacheUtils {
 
-    public static boolean hasLockdownCache(Player player) {
-        return CacheManager.getInstance().getCachedPlayer(player).getCache("lockdown") != null;
-    }
+    private CacheUtils() {
 
-    public static void removeLockdownCache(Player player) {
-        CacheManager.getInstance().getCachedPlayer(player).removeCache("lockdown");
-    }
-
-    public static LockdownCache getLockdownCache(Player player) {
-        LockdownCache cache = (LockdownCache) CacheManager.getInstance().getCachedPlayer(player).getCache("lockdown");
-
-        if (cache == null) CacheManager.getInstance().getCachedPlayer(player).registerCache(new LockdownCache());
-
-        return (LockdownCache) CacheManager.getInstance().getCachedPlayer(player).getCache("lockdown");
-    }
-
-    public static SpectralCache getSpectralCache(Player player) {
-        SpectralCache cache = (SpectralCache) CacheManager.getInstance().getCachedPlayer(player).getCache("spectral");
-
-        if (cache == null) CacheManager.getInstance().getCachedPlayer(player).registerCache(new SpectralCache());
-
-        return (SpectralCache) CacheManager.getInstance().getCachedPlayer(player).getCache("spectral");
-    }
-
-    public static CursedMarkCache getCursedMarkCache(Player player) {
-        CursedMarkCache cache = (CursedMarkCache) CacheManager.getInstance().getCachedPlayer(player).getCache("cursed_mark");
-
-        if (cache == null) CacheManager.getInstance().getCachedPlayer(player).registerCache(new CursedMarkCache());
-
-        return (CursedMarkCache) CacheManager.getInstance().getCachedPlayer(player).getCache("cursed_mark");
-    }
-
-    public static SoulTrapCache getSoulTrapCache(Player player) {
-        SoulTrapCache soulTrap = (SoulTrapCache) CacheManager.getInstance().getCachedPlayer(player).getCache("soul_trap");
-
-        if (soulTrap == null) CacheManager.getInstance().getCachedPlayer(player).registerCache(new SoulTrapCache());
-
-        return (SoulTrapCache) CacheManager.getInstance().getCachedPlayer(player).getCache("soul_trap");
     }
 
     public static BleedStacksCache getBleedStackCache(Player player) {
@@ -122,12 +83,12 @@ public final class CacheUtils {
         return (DivineCache) CacheManager.getInstance().getCachedPlayer(player).getCache("divine_proc_time");
     }
 
-    public static EqualizerCache getEqualizerCache(Player player) {
-        EqualizerCache equalizerCache = (EqualizerCache) CacheManager.getInstance().getCachedPlayer(player).getCache("equalizer");
+    public static AntiGankCache getAntiGankCache(Player player) {
+        AntiGankCache antiGankCache = (AntiGankCache) CacheManager.getInstance().getCachedPlayer(player).getCache("anti_gank");
 
-        if (equalizerCache == null) CacheManager.getInstance().getCachedPlayer(player).registerCache(new EqualizerCache());
+        if (antiGankCache == null) CacheManager.getInstance().getCachedPlayer(player).registerCache(new AntiGankCache());
 
-        return (EqualizerCache) CacheManager.getInstance().getCachedPlayer(player).getCache("equalizer");
+        return (AntiGankCache) CacheManager.getInstance().getCachedPlayer(player).getCache("anti_gank");
     }
 
     public static AegisCache getAegisCache(Player player) {

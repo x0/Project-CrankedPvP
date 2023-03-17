@@ -26,18 +26,17 @@ public class BookBuilder extends CustomItem {
 
         List<String> description = enchantment.getDescription().stream().map(str -> "&f" + str).collect(Collectors.toList());
 
-        ItemStack itemStack = new ItemBuilder(Material.EMERALD,
-                "&fRune of " + enchantment.getTier().getColor() + "&l&n" + enchantment.getName() + " " + RomanNumeral.convertToRoman(level),
+        ItemStack itemStack = new ItemBuilder(Material.BOOK,
+                enchantment.getTier().getColor() + "&l&n" + enchantment.getName() + " " + RomanNumeral.convertToRoman(level),
                 "&a" + success + "% Success Rate",
                 "&c" + destroy + "% Destroy Rate",
-                "&eMax Level: &f" + enchantment.getMax(),
+                "&6Max Level: &f" + enchantment.getMax(),
                 "&7")
                 .addLore(description)
                 .addLore("&7",
-                "&7&l" + enchantment.getType().getFormatedName() + "&7 Enchantment",
-                "&7&oPlace this rune on an item that",
-                "&7&ois applicable to enchant it."
-                ).colorize().build();
+                "&fStackable: " + (enchantment.isStackable() ? "&aYes" : "&cNo"),
+                "&7" + enchantment.getType().getFormatedName() + " Enchantment",
+                "&7Drag n' Drop onto an item to enchant it.").colorize().build();
 
         NBTItem nbtItem = new NBTItem(itemStack);
         //nbtItem.setString("randomUUID", String.valueOf(UUID.randomUUID()));
@@ -46,7 +45,6 @@ public class BookBuilder extends CustomItem {
         //nbtItem.setInteger("dust-value", generateDustValue());
         nbtItem.setInteger(NbtTags.SUCCESS_RATE_STRING, success);
         nbtItem.setInteger(NbtTags.DESTROY_RATE_STRING, destroy);
-        nbtItem.setString(NbtTags.BOOK_TIER_DATA_STRING, enchantment.getTier().getFormatedName().toUpperCase());
         this.nbtItem = nbtItem;
         super.applyID();
     }
@@ -88,8 +86,10 @@ public class BookBuilder extends CustomItem {
 
     private int generateChanceSuccess(Enchantment enchantment) {
         switch (enchantment.getTier()) {
+            case SOUL:
+                return ThreadLocalRandom.current().nextInt(50, 101);
             case HEROIC:
-                return ThreadLocalRandom.current().nextInt(55, 101);
+                return ThreadLocalRandom.current().nextInt(35, 101);
             case CURSED:
                 return ThreadLocalRandom.current().nextInt(65, 101);
             default:

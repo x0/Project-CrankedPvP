@@ -12,14 +12,12 @@ public class TransmogScrollBuilder  extends CustomItem {
         super(NbtTags.TRANSMOG_SCROLL_DATA_STRING);
 
         ItemStack itemStack = new ItemBuilder(Material.PAPER)
-                .setName("&8» &b&lTransmog Scroll&8 «")
+                .setName("&c&lTransmog Scroll")
                 .addLore(
+                        "&7Organizes enchants by &e&nrarity&7 on item",
+                        "&7and adds the &dlore &bcount&7 to name.",
                         "",
-                        "&fThis scroll will rearrange the",
-                        "&forder of the applied enchants",
-                        "&fby their rarity.",
-                        "",
-                        "&7&oPlace this on an item to use it."
+                        "&e&oPlace scroll on item to apply."
                 )
                 .colorize()
                 .build();

@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedenchants.struct.enchantstruct;
 
-import net.crankedpvp.crankedenchants.struct.cache.cooldowns.EnchantCooldownCache;
+import lombok.Getter;
+import net.crankedpvp.crankedenchants.struct.cache.EnchantCooldownCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.HeroicEnchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
@@ -9,7 +10,6 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import net.crankedpvp.crankedutils.utils.cache.CachedPlayer;
-import lombok.Getter;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;

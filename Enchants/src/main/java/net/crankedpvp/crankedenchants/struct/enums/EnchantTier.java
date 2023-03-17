@@ -3,7 +3,6 @@ package net.crankedpvp.crankedenchants.struct.enums;
 import net.crankedpvp.crankedenchants.struct.NbtTags;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.MiscUtils;
-import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.AllArgsConstructor;
@@ -19,25 +18,13 @@ import java.util.Locale;
 @Getter
 public enum EnchantTier {
 
-    /*
-    //cosmic enchants
     SIMPLE(CC.Gray, (short) 0, 10, 1),
     UNIQUE(CC.Green, (short) 5, 9, 2),
     ELITE(CC.Aqua, (short) 3, 8, 5),
     ULTIMATE(CC.Yellow, (short) 4, 7, 10),
     LEGENDARY(CC.Gold, (short) 1, 6, 20),
-
-
-     */
-    //cadia enchants
-    COMMON(CC.White, (short) 0, 20, 1),
-    RARE(CC.Aqua, (short) 3, 19, 2),
-    MYTHIC(CC.Yellow, (short) 4, 18, 5),
-    LEGENDARY(CC.Gold, (short) 1, 17, 10),
-
-
-    SOUL(CC.Red, (short) 14, 4, 30),
     HEROIC(CC.LightPurple, (short) 2, 5, 25),
+    SOUL(CC.Red, (short) 14, 4, 30),
     CURSED(CC.DarkRed, (short) 14, 3, 35),
     UNDERWORLD(CC.DarkAqua, (short) 9, 2, 0),
     ;
@@ -64,16 +51,10 @@ public enum EnchantTier {
     }
 
     public static ItemStack createMysteryBook(EnchantTier tier, int amount) {
-        ItemStack itemStack = new ItemBuilder(Material.GLASS_BOTTLE, amount, (short) 0,
-                tier.getColor() + "&l" + tier.getFormatedName() + "&7 Rune Pouch",
-                "",
-                "&fA pouch which holds a random",
-                "&fassortment of " + tier.getColor() + StringUtils.toNiceString(tier.name()),
-                "&fenchantment runes.",
-                "",
-                "&7&oRight click me to gain",
-                "&7&oyour enchantment runes."
-                )
+        ItemStack itemStack = new ItemBuilder(Material.BOOK, amount, (short) 0,
+                tier.getColor() + tier.getFormatedName() + " Enchantment Book &7(Right Click)",
+                "&7Examine to recieve a random",
+                tier.getColor() + tier.name().toLowerCase(Locale.ROOT) + "&r&7 enchantment book.")
                 .colorize()
                 .build();
 

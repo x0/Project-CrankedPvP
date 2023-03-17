@@ -12,34 +12,34 @@ import org.bukkit.potion.PotionEffectType;
 public class Drunk extends ArmorEquipEventEnchant {
 
     public Drunk() {
-        super("Drunk", EnchantTier.LEGENDARY, false, 2, GearType.HELMET, "Slowness and slow swing with", "buffed strength.");
+        super("Drunk", EnchantTier.LEGENDARY, false, 4, GearType.HELMET, "Slowness and slow swing with", "buffed strength.");
     }
 
     @Override
     public void runArmorEquipEvent(Player player, int level) {
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.INCREASE_DAMAGE, level, "DrunkStrength");
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW, 1, "DrunkSlow");
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW_DIGGING, 1, "DrunkSlowDigging");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.INCREASE_DAMAGE, Math.min(level, 3), "DrunkStrength");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW, Math.min(level, 3), "DrunkSlow");
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.SLOW_DIGGING, Math.min(level, 3), "DrunkSlowDigging");
 
 
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Strength")
-                        .replace("{effect-level}", RomanNumeral.convertToRoman(level))
+                        .replace("{effect-level}", RomanNumeral.convertToRoman(Math.min(level, 3)))
                         .replace("{enchant}", this.getName())
                         .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
         );
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Slowness")
-                        .replace("{effect-level}", RomanNumeral.convertToRoman(1))
+                        .replace("{effect-level}", RomanNumeral.convertToRoman(Math.min(level, 3)))
                         .replace("{enchant}", this.getName())
                         .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
         );
         Language.EQUIP_POTION_ENCHANT.send(player,
                 str -> str
                         .replace("{effect}", "Mining Fatigue")
-                        .replace("{effect-level}", RomanNumeral.convertToRoman(1))
+                        .replace("{effect-level}", RomanNumeral.convertToRoman(3))
                         .replace("{enchant}", this.getName())
                         .replace("{enchant-level}", RomanNumeral.convertToRoman(level))
         );

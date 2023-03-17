@@ -12,14 +12,9 @@ public class ItemRenameTagBuilder extends CustomItem {
         super(NbtTags.RENAME_TAG_DATA_STRING);
 
         ItemStack itemStack = new ItemBuilder(Material.NAME_TAG)
-                .setName("&8» &b&lRename Scroll &8 «")
+                .setName("&6&lItem NameTag")
                 .addLore(
-                        "",
-                        "&fUse this scroll to rename any item",
-                        "&fof your choosing.",
-                        "",
-                        "&7&oRight click me to begin the",
-                        "&7&oRenaming process."
+                        "&7Rename and customize your equipment"
                 )
                 .colorize()
                 .build();

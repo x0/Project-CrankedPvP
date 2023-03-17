@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedenchants.enchantments.legendary;
 
+import net.crankedpvp.adminweapons.AdminWeaponsAPI;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.RageStacksCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
@@ -19,7 +20,7 @@ import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 import xyz.xenondevs.particle.data.texture.BlockTexture;
 
-public class Rage extends WeaponDamageEventEnchant  implements Reloadable {
+public class Rage extends WeaponDamageEventEnchant implements Reloadable {
 
     @ConfigValue
     private String damageFormula = "(level * rageStack) * 2";
@@ -56,9 +57,11 @@ public class Rage extends WeaponDamageEventEnchant  implements Reloadable {
                 .setVariable("level", level)
                 .setVariable("rageStack", rageStacksCache.getRageStack())
                 .evaluate();
+        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "nanoblackreaper")) rageDamage *= 1.075;
+        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "elementalexcalibur")) rageDamage *= 1.035;
+        super.getDamageHandler().increaseDamage(rageDamage, event, this.getName());
 
         if (rageStacksCache.getRageStack() > 1) {
-            super.getDamageHandler().increaseDamage(rageDamage, event, this.getName());
             this.particle.setLocation(victim.getLocation()).display(PVPUtils.getNearbyPlayersExceptPlayer(victimPlayer, 20));
         }
 
