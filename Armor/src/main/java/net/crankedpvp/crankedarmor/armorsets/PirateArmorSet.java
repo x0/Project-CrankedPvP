@@ -144,7 +144,7 @@ public class PirateArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&c&lEffects:"));
+        lore.add(CC.translate("&c&lPirate Effects:"));
         lore.add(CC.translate("&f • Have a 15% chance to negate Holy White Scrolls."));
         return lore;
     }

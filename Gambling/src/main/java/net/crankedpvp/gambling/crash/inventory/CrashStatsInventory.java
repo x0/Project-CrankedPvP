@@ -1,7 +1,5 @@
 package net.crankedpvp.gambling.crash.inventory;
 
-import de.tr7zw.nbtapi.NBTItem;
-import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -10,11 +8,8 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.gambling.crash.CrashAPI;
 import net.crankedpvp.gambling.crash.manager.CrashManager;
-import net.crankedpvp.gambling.crash.struct.CrashGraph;
 import net.crankedpvp.gambling.crash.struct.CrashPlayer;
-import net.crankedpvp.gambling.data.GambleManager;
 import net.crankedpvp.gambling.data.GambleUser;
-import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
@@ -26,7 +21,7 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 
-public class StatsInventory {
+public class CrashStatsInventory {
 
     private static final DecimalFormat decimalFormat = new DecimalFormat("#.##");
     private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###");
@@ -39,7 +34,7 @@ public class StatsInventory {
     }
 
 
-    public StatsInventory(Player player, OfflinePlayer statsOf) {
+    public CrashStatsInventory(Player player, OfflinePlayer statsOf) {
         this.statsMenu = new PaginatedGui(6, 28, "Crash Stats: " + statsOf.getName());
         this.statsMenu.setDefaultClickAction(event -> event.setCancelled(true));
         this.statsMenu.getFiller().fillBorder(new GuiItem(createFillerItem()));

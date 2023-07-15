@@ -93,7 +93,7 @@ public class LuciferArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
         lore.add(CC.translate("&7&odevil out of anyone. But, I will make"));
         lore.add(CC.translate("&7&oyou a believer, of course.."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&4&lL&c&lU&4&lC&c&lI&4&lF&c&lE&4&lR &c&lS&4&lE&c&lT &4&lB&c&lO&4&lN&c&lU&4&lS"));
+        lore.add(CC.translate("&4&lEffects:"));
         lore.add(CC.translate("&f • &4+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
         lore.add(CC.translate("&f • &4-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
         lore.add(CC.translate("&f • &4Permanent Speed IV Effect"));
@@ -139,11 +139,7 @@ public class LuciferArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&7&oCareful. Too much tequila can bring the"));
-        lore.add(CC.translate("&7&odevil out of anyone. But, I will make"));
-        lore.add(CC.translate("&7&oyou a believer, of course.."));
-        lore.add(CC.translate(""));
-        lore.add(CC.translate("&4&lL&c&lU&4&lC&c&lI&4&lF&c&lE&4&lR &c&lS&4&lE&c&lT &4&lW&c&lE&4&lA&c&lP&4&lO&c&lN &4&lB&c&lO&4&lN&c&lU&4&lS"));
+        lore.add(CC.translate("&4&lLucifer Effects:"));
         lore.add(CC.translate("&f • &4+15% Outgoing Damage"));
         lore.add(CC.translate("&7(&oRequires all 4 lucifer set items.&7)"));
         return lore;

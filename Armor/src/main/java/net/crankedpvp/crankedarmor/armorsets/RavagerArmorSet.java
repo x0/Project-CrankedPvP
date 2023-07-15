@@ -142,7 +142,7 @@ public class RavagerArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&9&lEffects:"));
+        lore.add(CC.translate("&9&lRavager Effects:"));
         lore.add(CC.translate("&f • Deal 5% more damage to players holding blocks."));
         lore.add(CC.translate("&f • Chance to disable players from placing blocks temporarily."));
         return lore;

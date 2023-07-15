@@ -125,7 +125,7 @@ public class FortuneArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&e&lEffects:"));
+        lore.add(CC.translate("&e&lFortune Effects:"));
         lore.add(CC.translate("&f • Deal " + (int) this.damagePercentIncreaseToMobs + "% more damage to all mobs."));
         lore.add(CC.translate("&f • Gain 2x more EXP."));
         lore.add(CC.translate("&f • Immune to Purge."));

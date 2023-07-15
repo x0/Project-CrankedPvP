@@ -119,7 +119,7 @@ public class MarksmanArmorSet extends ArmorSet implements Heroic, Weapon, Bow {
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&a&lEffects:"));
+        lore.add(CC.translate("&a&lMarksman Effects:"));
         lore.add(CC.translate("&f • Enemy bows deal 25% less damage."));
         lore.add(CC.translate("&f • Marksman Bow gives 30% extra bow damage."));
         lore.add(CC.translate("&f • Tag players and deal more damage."));

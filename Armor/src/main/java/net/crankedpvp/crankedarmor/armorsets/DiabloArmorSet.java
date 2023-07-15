@@ -125,7 +125,7 @@ public class DiabloArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&4&lEffects:"));
+        lore.add(CC.translate("&4&lDiablo Effects:"));
         lore.add(CC.translate("&f • Enjoy a 5% damage reduction."));
         lore.add(CC.translate("&f • Deal 5% more damage in lava."));
         return lore;

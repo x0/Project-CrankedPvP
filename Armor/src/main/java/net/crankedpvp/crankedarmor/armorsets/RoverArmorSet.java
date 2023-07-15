@@ -147,7 +147,7 @@ public class RoverArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&f&lEffects:"));
+        lore.add(CC.translate("&f&lRover Effects:"));
         lore.add(CC.translate("&f • Deal 10% more damage to enemies."));
         lore.add(CC.translate("&f • 100% chance to block enemy Phoenix."));
         return lore;

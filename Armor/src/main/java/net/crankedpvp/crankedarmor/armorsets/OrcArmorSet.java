@@ -125,7 +125,7 @@ public class OrcArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&b&lEffects:"));
+        lore.add(CC.translate("&b&lOrc Effects:"));
         lore.add(CC.translate("&f • Deal 10% more durability damage."));
         lore.add(CC.translate("&f • Deal 5% more damage to players holding axes."));
         return lore;

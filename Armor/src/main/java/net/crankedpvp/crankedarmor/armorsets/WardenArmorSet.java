@@ -118,7 +118,7 @@ public class WardenArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&e&lEffects:"));
+        lore.add(CC.translate("&e&lWarden Effects:"));
         lore.add(CC.translate("&f • Deal an extra 10% damage to all enemies"));
         lore.add(CC.translate("&f • Chance to disable enemies Grappler's"));
         return lore;

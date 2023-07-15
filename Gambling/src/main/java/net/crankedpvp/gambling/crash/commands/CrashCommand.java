@@ -6,7 +6,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.gambling.crash.CrashAPI;
 import net.crankedpvp.gambling.crash.inventory.CrashInventory;
-import net.crankedpvp.gambling.crash.inventory.StatsInventory;
+import net.crankedpvp.gambling.crash.inventory.CrashStatsInventory;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.Sound;
 import org.bukkit.command.CommandSender;
@@ -56,7 +56,7 @@ public class CrashCommand extends CommandBase {
     @WrongUsage("/crash stats <player>")
     public void statsCommand(CommandSender commandSender, OfflinePlayer player) {
         Player sender = (Player) commandSender;
-        StatsInventory statsInventory = new StatsInventory(sender, player);
+        CrashStatsInventory statsInventory = new CrashStatsInventory(sender, player);
         statsInventory.getUI().open(sender);
         sender.playSound(sender.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
     }

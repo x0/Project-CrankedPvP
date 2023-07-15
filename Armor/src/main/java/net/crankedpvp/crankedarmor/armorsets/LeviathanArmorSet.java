@@ -147,7 +147,7 @@ public class LeviathanArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&3&lEffects:"));
+        lore.add(CC.translate("&3&lLeviathan Effects:"));
         lore.add(CC.translate("&f • Deal 10% more damage in water."));
         lore.add(CC.translate("&f • Deal 5% more damage to players holding swords."));
         return lore;

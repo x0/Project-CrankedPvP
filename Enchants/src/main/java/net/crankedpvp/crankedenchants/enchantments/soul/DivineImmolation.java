@@ -56,7 +56,6 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
         if (!(victim instanceof Player)) return;
         FPlayer fPlayer = FPlayers.getInstance().getByPlayer(attacker);
 
-        if (AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "elementalexcalibur")) level++;
         List<Entity> nearbyPlayers = victim.getNearbyEntities(level, level, level);
         nearbyPlayers.add(victim);
 

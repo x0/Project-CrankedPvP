@@ -5,11 +5,15 @@ import lombok.Setter;
 import net.crankedpvp.gambling.GamblingPlugin;
 import net.crankedpvp.storageutils.utils.KeyToSave;
 
+import java.text.DecimalFormat;
 import java.util.UUID;
 
 @Getter
 @Setter
 public class GambleUser implements KeyToSave {
+
+    private static final DecimalFormat decimalFormat = new DecimalFormat("#.##");
+
     private UUID uuid;
 
     private int coinflipWins;
@@ -49,6 +53,15 @@ public class GambleUser implements KeyToSave {
     private double crashAutoPayout;
     private boolean crashSound;
 
+
+    private double diceWager;
+    private double diceTargetMultiplier;
+    private transient double diceLastMulti;
+    private int diceWins;
+    private int diceLosses;
+    private double diceWinnings;
+    private double diceLosings;
+
     //private CrashGraph crashGraph;
 
     public GambleUser(UUID uuid) {
@@ -81,6 +94,14 @@ public class GambleUser implements KeyToSave {
         this.crashLosses = 0;
         this.crashAutoPayout = 2;
         this.crashSound = true;
+
+        this.diceWins = 0;
+        this.diceWinnings = 0;
+        this.diceLosings = 0;
+        this.diceLosses = 0;
+        this.diceWager = 100;
+        this.diceTargetMultiplier = 2;
+        this.diceLastMulti = 1;
 
         this.rouletteWins = 0;
         this.rouletteWinnings = 0;
@@ -201,6 +222,23 @@ public class GambleUser implements KeyToSave {
         return this.getCrashWins() + delimeter + this.getCrashLosses();
     }
 
+
+
+    public void addDiceWin(double amountWon) {
+        this.diceWins++;
+        this.diceWinnings += amountWon;
+        GamblingPlugin.getInstance().setOverallCrashWinnings(Math.round(GamblingPlugin.getInstance().getOverallCrashWinnings() + amountWon));
+    }
+
+    public void addDiceLoss(double amountLost) {
+        this.diceLosses++;
+        this.diceLosings += amountLost;
+        GamblingPlugin.getInstance().setOverallCrashLosings(Math.round(GamblingPlugin.getInstance().getOverallCrashLosings() + amountLost));
+    }
+
+    public String getLastMultiAsString() {
+        return decimalFormat.format(this.getDiceLastMulti()) + "x";
+    }
 
 
     public void addRouletteWin(double amountWon) {

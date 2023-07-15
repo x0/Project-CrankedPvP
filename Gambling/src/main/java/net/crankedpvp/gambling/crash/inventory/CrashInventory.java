@@ -173,7 +173,7 @@ public class CrashInventory {
                 "&7Click to view stats").colorize().build();
         this.crashInventory.setItem(3, 1, new GuiItem(stats, event -> {
             player.closeInventory();
-            StatsInventory statsInventory = new StatsInventory(player, player);
+            CrashStatsInventory statsInventory = new CrashStatsInventory(player, player);
             statsInventory.getUI().open(player);
         }));
     }

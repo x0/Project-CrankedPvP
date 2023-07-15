@@ -164,7 +164,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&d&lEffects:"));
+        lore.add(CC.translate("&d&lWraith Effects:"));
         lore.add(CC.translate("&f • Deal an extra 5% damage."));
         return lore;
     }

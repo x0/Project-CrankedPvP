@@ -156,7 +156,7 @@ public class InfernoArmorSet extends ArmorSet implements Heroic, Weapon, Axe {
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&6&lEffects:"));
+        lore.add(CC.translate("&6&lInferno Effects:"));
         lore.add(CC.translate("&f • Enjoy a 5% damage reduction from enemies."));
         lore.add(CC.translate("&f • Deal an extra 5% damage to all enemies."));
         return lore;

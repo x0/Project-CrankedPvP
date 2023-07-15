@@ -15,6 +15,7 @@ import net.crankedpvp.gambling.crash.listeners.CrashListener;
 import net.crankedpvp.gambling.crash.manager.CrashManager;
 import net.crankedpvp.gambling.crash.tasks.CrashTask;
 import net.crankedpvp.gambling.data.GambleManager;
+import net.crankedpvp.gambling.dice.commands.DiceCommand;
 import net.crankedpvp.gambling.jackpot.commands.CommandJackpot;
 import net.crankedpvp.gambling.jackpot.listeners.JackpotListener;
 import net.crankedpvp.gambling.jackpot.struct.JackpotManager;
@@ -44,6 +45,10 @@ public class GamblingPlugin extends JavaPlugin {
     @Getter @Setter
     private long overallCrashWinnings;
     @Getter @Setter
+    private long overallDiceLosings;
+    @Getter @Setter
+    private long overallDiceWinnings;
+    @Getter @Setter
     private long overallTowerLosings;
     @Getter @Setter
     private long overallTowerWinnings;
@@ -66,6 +71,7 @@ public class GamblingPlugin extends JavaPlugin {
         this.commandManager.register(new MinesCommand(this));
         this.commandManager.register(new GamblingCommand(this));
         this.commandManager.register(new TowerCommand(this));
+        this.commandManager.register(new DiceCommand(this));
         //this.commandManager.register(new RouletteCommand(this));
         this.gambleManager = new GambleManager(this);
         this.coinFlipManager = new CoinFlipManager();
@@ -113,6 +119,8 @@ public class GamblingPlugin extends JavaPlugin {
     public void onDisable() {
         this.getConfig().set("CRASH-WINNINGS", this.overallCrashWinnings);
         this.getConfig().set("CRASH-LOSINGS", this.overallCrashLosings);
+        this.getConfig().set("DICE-WINNINGS", this.overallDiceWinnings);
+        this.getConfig().set("DICE-LOSINGS", this.overallDiceLosings);
         this.getConfig().set("TOWER-WINNINGS", this.overallTowerWinnings);
         this.getConfig().set("TOWER-LOSINGS", this.overallTowerLosings);
         this.getConfig().set("BOMBS-WINNINGS", this.overallBombsWinnings);

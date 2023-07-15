@@ -2,7 +2,6 @@ package net.crankedpvp.gambling.crash.inventory;
 
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
-import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.gambling.crash.struct.CrashGame;
 import org.bukkit.Bukkit;
@@ -63,7 +62,7 @@ public class CrashGameInventory {
 
             this.crashGameInventory.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
                 player.closeInventory();
-                StatsInventory statsInventory = new StatsInventory(player, Bukkit.getOfflinePlayer(crashPlayer.getPlayerUUID()));
+                CrashStatsInventory statsInventory = new CrashStatsInventory(player, Bukkit.getOfflinePlayer(crashPlayer.getPlayerUUID()));
                 statsInventory.getUI().open(player);
             }));
 
@@ -71,13 +70,13 @@ public class CrashGameInventory {
 
         this.crashGameInventory.setItem(6, 9, new GuiItem(createExitItem(), event -> {
             player.closeInventory();
-            StatsInventory menu = new StatsInventory(player, player);
+            CrashStatsInventory menu = new CrashStatsInventory(player, player);
             menu.getUI().open(player);
         }));
 
         this.crashGameInventory.setItem(6, 1, new GuiItem(createExitItem(), event -> {
             player.closeInventory();
-            StatsInventory menu = new StatsInventory(player, player);
+            CrashStatsInventory menu = new CrashStatsInventory(player, player);
             menu.getUI().open(player);
         }));
     }
