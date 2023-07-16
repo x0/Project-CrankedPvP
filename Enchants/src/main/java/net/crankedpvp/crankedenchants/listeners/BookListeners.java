@@ -60,18 +60,18 @@ public class BookListeners implements Listener {
 
         EnchantTier enchantTier = CrankedEnchantsAPI.getRandomEnchantBookTier(itemStack);
 
-        for (int i = 0; i < ThreadLocalRandom.current().nextInt(1, 4); i++) {
-            Enchantment enchantment = this.enchantRegister.selectRandomEnchantment(enchantTier);
+        Enchantment enchantment = this.enchantRegister.selectRandomEnchantment(enchantTier);
 
-            if (enchantment == null) return;
+        if (enchantment == null) return;
 
-            BookBuilder bookBuilder = new BookBuilder(enchantment);
-            ItemStack book = bookBuilder.build();
+        BookBuilder bookBuilder = new BookBuilder(enchantment);
+        ItemStack book = bookBuilder.build();
+        EnchantTier tier = bookBuilder.getBookEnchantment().getTier();
+        player.getInventory().addItem(book);
 
-            player.getInventory().addItem(book);
-        }
 
         player.playSound(player.getLocation(), Sound.BAT_TAKEOFF, 0.7f, 1.4f);
+        Language.BOOK_OPEN.send(event.getPlayer(), str -> str.replace("{book-type}", tier.getColor() + tier.getFormatedName()).replace("{book}", tier.getColor() + bookBuilder.getBookEnchantment().getName()));
 
         if (itemStack.getAmount() > 1) {
             itemStack.setAmount(itemStack.getAmount() - 1);
@@ -82,7 +82,7 @@ public class BookListeners implements Listener {
         player.updateInventory();
     }
 
-/*
+
     @EventHandler
     public void onBookRightClick(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
@@ -90,7 +90,7 @@ public class BookListeners implements Listener {
 
         Language.BOOK_RIGHT_CLICK.send(event.getPlayer());
     }
-*/
+
 
     @EventHandler
     public void onBookApply(InventoryClickEvent event) {
