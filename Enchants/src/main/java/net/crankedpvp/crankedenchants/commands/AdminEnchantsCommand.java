@@ -2,6 +2,7 @@ package net.crankedpvp.crankedenchants.commands;
 
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
+import net.crankedpvp.crankedenchants.inventories.EnchanterUI;
 import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.language.LanguageHandler;
 import net.crankedpvp.crankedenchants.struct.cache.SoulTrackerCache;
@@ -23,7 +24,7 @@ import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 import xyz.xenondevs.particle.data.texture.BlockTexture;
 
-@Command("ne")
+@Command("ce")
 public class AdminEnchantsCommand extends CommandBase {
 
     private final ConfigManager configManager;
@@ -37,13 +38,25 @@ public class AdminEnchantsCommand extends CommandBase {
     }
 
     @Default
-    @Permission("cranked.admin")
     public void mainCommand(CommandSender sender)  {
+        if (sender instanceof Player) {
+            Player player = (Player) sender;
+
+            if (player.hasPermission("cranked.admin")) {
+                Language.NE_COMMAND_HELP.send(sender);
+                return;
+            }
+
+            EnchanterUI enchanterUI = new EnchanterUI();
+            enchanterUI.getEnchantersUI().open(player);
+            return;
+        }
+
         Language.NE_COMMAND_HELP.send(sender);
     }
 
     @SubCommand("book")
-    @WrongUsage("&cUsage: /ne book <enchant> <level> [player]")
+    @WrongUsage("&cUsage: /ce book <enchant> <level> [player]")
     @Permission("cranked.admin")
     public void bookCommand(CommandSender sender, @Completion("#enchants") Enchantment enchantment, Integer level, @Completion("#players") @Optional Player player) {
 
@@ -73,7 +86,7 @@ public class AdminEnchantsCommand extends CommandBase {
     }
 
     @SubCommand("dust")
-    @WrongUsage("&cUsage: /ne dust <tier> <percent> [player]")
+    @WrongUsage("&cUsage: /ce dust <tier> <percent> [player]")
     @Permission("cranked.admin")
     public void dustCommand(CommandSender sender, @Completion("#enum") EnchantTier tier, @Completion("#range:1-15") Integer percent, @Completion("#players") @Optional Player player) {
         if (tier == null) {
@@ -93,7 +106,7 @@ public class AdminEnchantsCommand extends CommandBase {
     }
 
     @SubCommand("idust")
-    @WrongUsage("&cUsage: /ne idust <tier> [player]")
+    @WrongUsage("&cUsage: /ce idust <tier> [player]")
     @Permission("cranked.admin")
     public void infernalDustCommand(CommandSender sender, @Completion("#enum") EnchantTier tier, @Completion("#players") @Optional Player player) {
         if (tier == null) {
@@ -114,7 +127,7 @@ public class AdminEnchantsCommand extends CommandBase {
 
     @SubCommand("blackscroll")
     @Alias("bscroll")
-    @WrongUsage("&cUsage: /ne blackscroll <percent> [player]")
+    @WrongUsage("&cUsage: /ce blackscroll <percent> [player]")
     @Permission("cranked.admin")
     public void blackScrollCommand(CommandSender sender, @Completion("#range:1-100") Integer percent, @Completion("#players") @Optional Player player) {
         ItemStack itemStack = new BlackScrollBuilder(percent).build();
@@ -131,7 +144,7 @@ public class AdminEnchantsCommand extends CommandBase {
 
     @SubCommand("heroicblackscroll")
     @Alias({"hbscroll", "hblackscroll", "heroicbs", "heroicbscroll"})
-    @WrongUsage("&cUsage: /ne heroicbs <percent> [player]")
+    @WrongUsage("&cUsage: /ce heroicbs <percent> [player]")
     @Permission("cranked.admin")
     public void heroicBlackScrollCommand(CommandSender sender, @Completion("#range:1-100") Integer percent, @Completion("#players") @Optional Player player) {
         ItemStack itemStack = new HeroicBlackScrollBuilder(percent).build();
@@ -148,7 +161,7 @@ public class AdminEnchantsCommand extends CommandBase {
 
     @SubCommand("soulgem")
     @Alias("sgem")
-    @WrongUsage("&cUsage: /ne soulgem <souls> [player]")
+    @WrongUsage("&cUsage: /ce soulgem <souls> [player]")
     @Permission("cranked.admin")
     public void soulGemCommand(CommandSender sender, Integer souls, @Completion("#players") @Optional Player player) {
         ItemStack itemStack = new SoulGemBuilder(souls).build();
@@ -165,7 +178,7 @@ public class AdminEnchantsCommand extends CommandBase {
 
     @SubCommand("orb")
     @Alias("eorb")
-    @WrongUsage("&cUsage: /ne orb <slots> <success> <type> [player]")
+    @WrongUsage("&cUsage: /ce orb <slots> <success> <type> [player]")
     @Permission("cranked.admin")
     public void orbCommand(CommandSender sender, @Completion("#range:10-16") Integer slots, @Completion("#range:1-100") Integer success, @Completion("#enum") OrbBuilder.OrbType type, @Completion("#players") @Optional Player player) {
         ItemStack itemStack = new OrbBuilder(type, slots, success).build();
@@ -182,7 +195,7 @@ public class AdminEnchantsCommand extends CommandBase {
 
     @SubCommand("whitescroll")
     @Alias("wscroll")
-    @WrongUsage("&cUsage: /ne whitescroll <amount> [player]")
+    @WrongUsage("&cUsage: /ce whitescroll <amount> [player]")
     @Permission("cranked.admin")
     public void whiteScrollCommand(CommandSender sender, @Completion("#range:1-64") Integer amount, @Completion("#players") @Optional Player player) {
         ItemStack itemStack = new WhiteScrollBuilder().build();
@@ -201,7 +214,7 @@ public class AdminEnchantsCommand extends CommandBase {
 
     @SubCommand("transmogscroll")
     @Alias({"tscroll", "transmog"})
-    @WrongUsage("&cUsage: /ne transmogscroll <amount> [player]")
+    @WrongUsage("&cUsage: /ce transmogscroll <amount> [player]")
     @Permission("cranked.admin")
     public void transmogScrollCommand(CommandSender sender, @Completion("#range:1-64") Integer amount, @Completion("#players") @Optional Player player) {
         ItemStack itemStack = new TransmogScrollBuilder().build();
@@ -220,7 +233,7 @@ public class AdminEnchantsCommand extends CommandBase {
 
     @SubCommand("randomizationscroll")
     @Alias({"rscroll"})
-    @WrongUsage("&cUsage: /ne randomizationscroll <amount> <tier> [player]")
+    @WrongUsage("&cUsage: /ce randomizationscroll <amount> <tier> [player]")
     @Permission("cranked.admin")
     public void randomizationScrollCommand(CommandSender sender, @Completion("#range:1-64") Integer amount, @Completion("#enum") EnchantTier tier, @Completion("#players") @Optional Player player) {
         if (tier == null) {
@@ -243,7 +256,7 @@ public class AdminEnchantsCommand extends CommandBase {
 
     @SubCommand("nametag")
     @Alias("renametag")
-    @WrongUsage("&cUsage: /ne nametag <amount> [player]")
+    @WrongUsage("&cUsage: /ce nametag <amount> [player]")
     @Permission("cranked.admin")
     public void renameTagCommand(CommandSender sender, @Completion("#range:1-64") Integer amount, @Completion("#players") @Optional Player player) {
         ItemStack itemStack = new ItemRenameTagBuilder().build();
@@ -261,7 +274,7 @@ public class AdminEnchantsCommand extends CommandBase {
     }
 
     @SubCommand("soulpearl")
-    @WrongUsage("&cUsage: /ne soulpearl <amount> [player]")
+    @WrongUsage("&cUsage: /ce soulpearl <amount> [player]")
     @Permission("cranked.admin")
     public void soulPearlCommand(CommandSender sender, @Completion("#range:1-64") Integer amount, @Completion("#players") @Optional Player player) {
         ItemStack itemStack = new SoulPearlBuilder().build();
@@ -279,7 +292,7 @@ public class AdminEnchantsCommand extends CommandBase {
     }
 
     @SubCommand("soultracker")
-    @WrongUsage("&cUsage: /ne soultracker <amount> <tier> [player]")
+    @WrongUsage("&cUsage: /ce soultracker <amount> <tier> [player]")
     @Permission("cranked.admin")
     public void soulTrackerCommand(CommandSender sender, @Completion("#range:1-64") Integer amount, @Completion("#enum") EnchantTier tier, @Completion("#players") @Optional Player player) {
         if (tier == null) {
@@ -302,7 +315,7 @@ public class AdminEnchantsCommand extends CommandBase {
 
     @SubCommand("rbook")
     @Alias({"randombook", "randbook"})
-    @WrongUsage("&cUsage: /ne rbook <tier> <amount> [player]")
+    @WrongUsage("&cUsage: /ce rbook <tier> <amount> [player]")
     @Permission("cranked.admin")
     public void randomBookCommand(CommandSender sender, @Completion("#enum") EnchantTier tier, Integer amount, @Optional Player player) {
 
@@ -328,7 +341,7 @@ public class AdminEnchantsCommand extends CommandBase {
 
     @SubCommand("enchant")
     @Alias({"addenchant", "addenchantment"})
-    @WrongUsage("&cUsage: /ne enchant <enchant> [level]")
+    @WrongUsage("&cUsage: /ce enchant <enchant> [level]")
     @Permission("cranked.admin")
     public void enchantCommand(Player sender, @Completion("#enchants") Enchantment enchantment, @Optional Integer level) {
 
@@ -365,7 +378,7 @@ public class AdminEnchantsCommand extends CommandBase {
 
     @SubCommand("unenchant")
     @Alias({"removeenchant", "removeenchantment", "deenchant"})
-    @WrongUsage("&cUsage: /ne unenchant <enchant>")
+    @WrongUsage("&cUsage: /ce unenchant <enchant>")
     @Permission("cranked.admin")
     public void unenchantCommand(Player sender, @Completion("#enchants") Enchantment enchantment) {
 
