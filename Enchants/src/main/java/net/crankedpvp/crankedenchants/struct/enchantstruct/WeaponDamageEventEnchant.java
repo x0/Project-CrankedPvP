@@ -8,8 +8,8 @@ import net.crankedpvp.crankedenchants.struct.cache.WeaponEnchantCache;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
-import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -17,9 +17,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
-
-import java.util.Map;
-import java.util.UUID;
 
 import static net.crankedpvp.crankedenchants.CrankedEnchantsAPI.getWeaponEnchantCache;
 
@@ -66,23 +63,23 @@ public abstract class WeaponDamageEventEnchant extends Enchantment {
 
             level = enchantmentCache.getEnchantLevel(this);
         } else {
+/*
             EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(itemStack);
 
             if (!enchantedItemBuilder.hasEnchantment(this)) return;
             level = enchantedItemBuilder.getEnchantmentLevel(this);
 
             CrankedEnchantsAPI.cacheWeaponEnchants(attacker, enchantedItemBuilder);
+*/
 
-            /*
 
-            this is going to be the more optimised version, ill uncomment it once im sure it works
+            //this is going to be the more optimised version, ill uncomment it once im sure it works
 
             if (!CrankedEnchantsAPI.itemHasEnchantment(itemStack, this)) return;
             level = CrankedEnchantsAPI.getEnchantmentLevelFromItem(itemStack, this);
 
             CrankedEnchantsAPI.cacheWeaponEnchants(attacker, itemStack);
 
-             */
         }
 
         EnchantProcEvent procEvent = new EnchantProcOnEntityEvent(attacker, victim, this, level);
