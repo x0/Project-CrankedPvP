@@ -23,16 +23,12 @@ public class StarItemManager {
 
     public void initialize() {
         this.registerAll(
-                new Frostbite(),
-                new Blindfold(),
-                new Chroma(),
-                new FlamingHollow(),
-                new Nitro(),
-                new Prisma()
+                new Absence(), new AngelBoots(), new BlackoutBlindfold(),
+                new BlurredSoaker(), new DeterioratedGolem(), new Discharge(), new Frostbite(),
+                new GalacticVisor(), new GloopGetaway(), new GoldenEyeBandage(), new HermesBoots(),
+                new IgnitedHolograph(), new Olympus()
 
         );
-
-        this.register(new FounderStar());
     }
 
     public void removeFromCacheCompletely(Player player) {

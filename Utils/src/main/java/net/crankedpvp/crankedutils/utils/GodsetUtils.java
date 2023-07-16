@@ -9,8 +9,7 @@ public class GodsetUtils {
 
     public final static Map<String, List<String>> enchantments = new HashMap<>();
 
-/*
-    static  {
+    static {
 
         enchantments.put("boots", Arrays.asList(
                 "enlighted",
@@ -96,10 +95,11 @@ public class GodsetUtils {
                 "silence"
         ));
     }
+}
 
- */
 
 
+    /*
     static  {
 
         enchantments.put("boots", Arrays.asList(
@@ -193,4 +193,6 @@ public class GodsetUtils {
                 "cleave"
         ));
     }
-}
+
+
+     */

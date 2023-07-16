@@ -117,9 +117,9 @@ public class CrankedCore extends JavaPlugin {
         this.helmetSkinManager = new HelmetSkinManager();
         this.helmetSkinManager.load(this);
 
-        StarItemsAPI.addItemToStarItemsUI(ArmorSetRegister.getInstance().getArmorSetFromID("diablo").buildHeroicArmorUpgrade(100));
-        StarItemsAPI.addItemToStarItemsUI(ArmorSetRegister.getInstance().getArmorSetFromID("diablo").buildHeroicWeaponUpgrade(100));
-        StarItemsAPI.addItemToStarItemsUI(ArmorSetRegister.getInstance().getArmorSetFromID("diablo").buildHeroicHookUpgrade(100));
+        StarItemsAPI.addItemToStarItemsUI(ArmorSetRegister.getInstance().getArmorSetFromID("spectre").buildHeroicArmorUpgrade(100));
+        StarItemsAPI.addItemToStarItemsUI(ArmorSetRegister.getInstance().getArmorSetFromID("spectre").buildHeroicWeaponUpgrade(100));
+        StarItemsAPI.addItemToStarItemsUI(ArmorSetRegister.getInstance().getArmorSetFromID("spectre").buildHeroicHookUpgrade(100));
     }
 
     public void onDisable() {

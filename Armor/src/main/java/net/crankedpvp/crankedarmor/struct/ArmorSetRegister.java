@@ -22,7 +22,7 @@ public class ArmorSetRegister {
     }
 
     public void initialize() {
-        /*
+
         this.registerAll(
                 new KothArmorSet(), new AgaresArmorSet(), new DracoArmorSet(), new GoblinArmorSet(), new KothArmorSet(), new LucidArmorSet(), new NightmareArmorSet(), new ReaperArmorSet(), new SacredArmorSet(), new SpectreArmorSet(), new SpiritArmorSet()
         );
@@ -31,10 +31,10 @@ public class ArmorSetRegister {
         this.register(new JuggernautArmorSet());
         this.register(new LuciferArmorSet());
 
-         */
 
-        this.registerAll(new DiabloArmorSet(), new FortuneArmorSet(), new InfernoArmorSet(), new KothArmorSet(), new LeviathanArmorSet(), new MarksmanArmorSet(), new OrcArmorSet(),
-                new PirateArmorSet(), new RavagerArmorSet(), new RoverArmorSet(), new WraithArmorSet());
+
+        //this.registerAll(new DiabloArmorSet(), new FortuneArmorSet(), new InfernoArmorSet(), new KothArmorSet(), new LeviathanArmorSet(), new MarksmanArmorSet(), new OrcArmorSet(),
+                //new PirateArmorSet(), new RavagerArmorSet(), new RoverArmorSet(), new WraithArmorSet());
     }
 
     public void registerAll(ArmorSet... armorSets) {

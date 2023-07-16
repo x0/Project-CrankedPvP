@@ -9,10 +9,6 @@ import net.crankedpvp.staritems.inventory.StarItemsInventory;
 import net.crankedpvp.staritems.listeners.*;
 import net.crankedpvp.staritems.struct.StarItem;
 import net.crankedpvp.staritems.struct.StarItemManager;
-import net.crankedpvp.staritems.tasks.FounderStarPacketTask;
-import net.crankedpvp.staritems.tasks.PrismaPacketTask;
-import net.crankedpvp.staritems.tasks.ChromaPacketTask;
-import net.crankedpvp.staritems.tasks.RainbowArmorTask;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -48,10 +44,13 @@ public class StarItemsPlugin extends JavaPlugin {
         this.commandManager.register(new DeathNoteCommand(this), new StarItemsAdminCommand(this), new StarItemsCommand(this), new GoldenKnifeCommand(this), new GoldenKnifeInventoryViewCommand());
         this.registerListeners();
 
+        /*
         new ChromaPacketTask(this).runTaskTimer(this, 20L, 20L);
         new PrismaPacketTask(this).runTaskTimer(this, 20L, 20L);
         new FounderStarPacketTask(this).runTaskTimer(this, 20L, 20L);
         new RainbowArmorTask().runTaskTimer(this, 2L, 20L);
+
+         */
 
         this.iceTrapAbility = new IceTrapAbility(this);
 

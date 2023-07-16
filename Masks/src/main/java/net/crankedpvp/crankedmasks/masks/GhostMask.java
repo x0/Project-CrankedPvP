@@ -2,7 +2,9 @@ package net.crankedpvp.crankedmasks.masks;
 
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.entity.Player;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
 import java.util.List;
@@ -15,28 +17,30 @@ public class GhostMask extends Mask {
 
     @Override
     public String getDisplayName() {
-        return CC.translate("&9&lGhost Mask");
+        return CC.translate("&8&lGhost Mask");
     }
 
     @Override
     public String getTexture() {
-        return "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTgxOTc3OTE4YTExODBlMGRlYzg3OWU2YmNkMWFhMzk0OTQ5NzdiYjkxM2JlMmFiMDFhZmYxZGIxZmE0In19fQ==";
+        return "eyJ0aW1lc3RhbXAiOjE1NDAzNTY0MjgwMjAsInByb2ZpbGVJZCI6ImEzOWVmNTdhMzg3YzRjZDE5NzQwNTliNzMyZWJjN2E1IiwicHJvZmlsZU5hbWUiOiJNZXJjaGFudCIsInRleHR1cmVzIjp7IlNLSU4iOnsidXJsIjoiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8xMDVjNDg3NjllY2MzMjg4YWJkYjcyMThlYmZmMzEyZGNhMmEyOGJjZmNkMjlkMGFjMjk5YWNjMjMyM2VhNzhjIn19fQ==";
     }
 
     @Override
     public List<String> getPerks() {
         return Arrays.asList(
-                "&9Abilities:",
-                "&f ● Immune to /invsee."
-        );
+                "&8Abilities:",
+                "&8 ● &8Immune to /invsee",
+                "&8 ● &8Invisible on /near"
+
+                );
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&f\"A lot of hard work is hidden behind",
-                "&fnice things.\"",
-                " &7- &7&oRalph Lauren");
+                "&7&oNo one knows what or how",
+                "&7&ohe looks. Some call him the",
+                "&7&oghost of crankedpvp.");
     }
 
     @Override

@@ -28,16 +28,13 @@ public class SantaMask extends Mask {
     public List<String> getPerks() {
         return Arrays.asList(
                 "&cAbilities:",
-                "&f ● +2 Max Hearts"
+                "&8 ● &c+2 Max Hearts"
         );
     }
 
     @Override
     public List<String> getLore() {
-        return Arrays.asList(
-                "&f\"Better get your milk and cookies out!",
-                "&fHo ho ho!\"",
-                " &7- &7&oSanta Claus");
+        return Arrays.asList("&7&oAn eerie mask imbued with", "&7&oChristmas Joy that knows", "&7&owho is naughty or nice.");
     }
 
     @Override

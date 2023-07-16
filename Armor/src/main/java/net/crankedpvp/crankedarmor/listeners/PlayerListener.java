@@ -2,12 +2,10 @@ package net.crankedpvp.crankedarmor.listeners;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
-import net.crankedpvp.crankedarmor.armorsets.RavagerArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.cache.ArmorSetCache;
 import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
-import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import org.bukkit.Bukkit;
@@ -17,7 +15,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -116,6 +113,7 @@ public class PlayerListener  implements Listener {
         }
     }
 
+    /*
     @EventHandler(priority = EventPriority.HIGH)
     public void blockPlace(BlockPlaceEvent event) {
         if (RavagerArmorSet.antiBlockPlace.contains(event.getPlayer().getUniqueId())) {
@@ -123,4 +121,6 @@ public class PlayerListener  implements Listener {
             event.getPlayer().sendMessage(CC.translate("&9&l* RAVAGER SWORD &7[Cancelled Block Place] &9&l*"));
         }
     }
+
+     */
 }

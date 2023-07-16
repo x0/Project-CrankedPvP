@@ -1,22 +1,7 @@
 package net.crankedpvp.staritems.listeners;
 
-import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
-import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.StarItemsPlugin;
-import net.crankedpvp.staritems.staritems.Chroma;
-import net.crankedpvp.staritems.staritems.FounderStar;
-import net.crankedpvp.staritems.staritems.Prisma;
-import net.crankedpvp.staritems.struct.StarItem;
-import net.crankedpvp.staritems.tasks.ChromaPacketTask;
-import net.crankedpvp.staritems.tasks.FounderStarPacketTask;
-import net.crankedpvp.staritems.tasks.PrismaPacketTask;
-import org.bukkit.Bukkit;
-import org.bukkit.Material;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.event.player.PlayerQuitEvent;
 
 public class PacketListeners implements Listener {
 
@@ -26,7 +11,7 @@ public class PacketListeners implements Listener {
     }
 
 
-
+/*
     @EventHandler(priority = EventPriority.LOWEST)
     public void onJoin(PlayerJoinEvent event) {
         if(event.getPlayer() == null) return;
@@ -43,6 +28,9 @@ public class PacketListeners implements Listener {
         }, 40L);
     }
 
+ */
+
+    /*
     @EventHandler(priority = EventPriority.LOWEST)
     public void onLeave(PlayerQuitEvent event) {
         if(event.getPlayer() == null) return;
@@ -57,6 +45,9 @@ public class PacketListeners implements Listener {
         }
     }
 
+     */
+
+    /*
     @EventHandler(priority = EventPriority.LOWEST)
     public void armorChangeEvent(ArmorEquipEvent event) {
 
@@ -86,4 +77,6 @@ public class PacketListeners implements Listener {
             }
         }
     }
+
+     */
 }

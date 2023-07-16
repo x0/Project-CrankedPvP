@@ -3,15 +3,7 @@ package net.crankedpvp.adminweapons.struct;
 import com.google.common.collect.Maps;
 import lombok.Getter;
 import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
-import net.crankedpvp.adminweapons.adminweapons.axes.DivineAxeRhitta;
-import net.crankedpvp.adminweapons.adminweapons.axes.DivineAxeRhitta;
-import net.crankedpvp.adminweapons.adminweapons.axes.HellRaiser;
-import net.crankedpvp.adminweapons.adminweapons.axes.Leviathan;
-import net.crankedpvp.adminweapons.adminweapons.axes.PeaceKeeper;
-import net.crankedpvp.adminweapons.adminweapons.swords.Ace;
-import net.crankedpvp.adminweapons.adminweapons.swords.Amnesia;
-import net.crankedpvp.adminweapons.adminweapons.swords.SwordOfTriton;
-import net.crankedpvp.adminweapons.adminweapons.swords.TotsukaBlade;
+import net.crankedpvp.adminweapons.adminweapons.*;
 import org.apache.commons.lang.Validate;
 import org.bukkit.entity.Player;
 
@@ -33,8 +25,9 @@ public class AdminWeaponRegister {
     }
 
     public void initialize() {
-        this.registerAll(new Leviathan(), new HellRaiser(), new PeaceKeeper(), new SwordOfTriton(),
-                new TotsukaBlade(), new Amnesia(), new Ace(), new DivineAxeRhitta());
+        this.registerAll(new ChristmasHook(), new DiamondHook(), new ShuangGou());
+        this.registerAll(new Deathraze(), new ElementalExcalibur(), new Hofund(), new Purifier(), new Retribution(), new Shigenjo(), new YinYangSword());
+        this.registerAll(new Hellforge(), new NanoblackReaper(), new Trixary(), new WitchsForgery(), new YinYangAxe());
     }
 
     public void registerAll(AdminWeapon... adminWeapons) {

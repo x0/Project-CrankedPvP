@@ -29,8 +29,8 @@ public class PartyMask extends Mask {
     public List<String> getPerks() {
         return Arrays.asList(
                 "&dAbilities:",
-                "&f ● Deal an extra 2.5% more damage",
-                "&f ● Enjoy a 5% damage reduction."
+                "&8 ● &d-5% Incoming Damage",
+                "&8 ● &d+2.5% Outgoing Damage"
 
                 );
     }
@@ -38,9 +38,9 @@ public class PartyMask extends Mask {
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&fThere is always time for",
-                "&fa party but you should also",
-                "&fcreate time for more parties.");
+                "&7&oThere is always time for",
+                "&7&oa party but you should also",
+                "&7&ocreate time for more parties.");
     }
 
     @Override
@@ -56,14 +56,14 @@ public class PartyMask extends Mask {
     @Override
     public void onAttacked(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
         if(attacker instanceof Player) {
-            super.getDamageHandler().reduceDamage(5, event, this.getName());
+            super.getDamageHandler().reduceDamage(5, event, "Party Mask");
         }
     }
 
     @Override
     public void onAttack(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
         if(victim instanceof Player) {
-            super.getDamageHandler().increaseDamage(2.5, event, this.getName());
+            super.getDamageHandler().increaseDamage(2.5, event, "Party Mask");
         }
     }
 }

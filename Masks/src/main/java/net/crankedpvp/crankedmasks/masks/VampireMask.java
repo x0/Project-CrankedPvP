@@ -27,17 +27,16 @@ public class VampireMask extends Mask {
     public List<String> getPerks() {
         return Arrays.asList(
                 "&4Abilities:",
-                "&f ● Immune to Lifesteal",
-                "&f ● Increased Lifesteal Proc Chance"
+                "&8 ● &4Immune to Lifesteal"
         );
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "&f\"When them vamps outside, lil' b****,",
-                "&fyou better be ready. \"",
-                " &7- &7&oPlayboi Carti");
+                "&7&oI have never met a vampire",
+                "&7&opersonally, but I don't know",
+                "&7&owhat might happen tomorrow");
     }
 
     @Override

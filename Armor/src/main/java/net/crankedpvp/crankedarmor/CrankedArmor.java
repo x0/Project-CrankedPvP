@@ -8,6 +8,7 @@ import net.crankedpvp.crankedarmor.commands.DebugArmorSetCommand;
 import net.crankedpvp.crankedarmor.commands.HeroicArmorSetCommand;
 import net.crankedpvp.crankedarmor.language.LanguageHandler;
 import net.crankedpvp.crankedarmor.listeners.*;
+import net.crankedpvp.crankedarmor.managers.HeadlessAbilityManager;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedarmor.struct.config.ArmorConfigManager;
@@ -30,9 +31,10 @@ public class CrankedArmor extends JavaPlugin {
     private ArmorSetRegister armorSetRegister;
     private LanguageHandler languageHandler;
     private ArmorConfigManager armorConfigManager;
-    private PirateFireEffectTask pirateFireEffectTask;
-    private InfernoBleedTask infernoBleedTask;
-    private RoverLanternTask roverLanternTask;
+    //private PirateFireEffectTask pirateFireEffectTask;
+    //private InfernoBleedTask infernoBleedTask;
+    //private RoverLanternTask roverLanternTask;
+    private HeadlessAbilityManager headlessAbilityManager;
 
     @Override
     public void onEnable() {
@@ -51,10 +53,12 @@ public class CrankedArmor extends JavaPlugin {
         this.commandManager.register(new AdminArmorSetCommand(this));
         this.commandManager.register(new DebugArmorSetCommand());
         this.commandManager.register(new HeroicArmorSetCommand(this));
-        this.pirateFireEffectTask = new PirateFireEffectTask();
-        this.infernoBleedTask = new InfernoBleedTask();
-        this.roverLanternTask = new RoverLanternTask();
-        this.registerTasks();
+        //this.pirateFireEffectTask = new PirateFireEffectTask();
+        //this.infernoBleedTask = new InfernoBleedTask();
+        //this.roverLanternTask = new RoverLanternTask();
+
+        this.headlessAbilityManager = new HeadlessAbilityManager();
+        //this.registerTasks();
         this.registerListeners();
     }
 
@@ -73,12 +77,15 @@ public class CrankedArmor extends JavaPlugin {
 
     }
 
+    /*
     public void registerTasks() {
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, pirateFireEffectTask, 20L, 40L);
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, infernoBleedTask, 20L, 20L);
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, roverLanternTask, 20L, 1L);
 
     }
+
+     */
 
 
 
