@@ -1,7 +1,6 @@
 package net.crankedpvp.crankedpets.listeners;
 
 
-import net.crankedpvp.arcade.ArcadeAPI;
 import net.crankedpvp.crankedpets.CollarAPI;
 import net.crankedpvp.crankedpets.CrankedPets;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -25,7 +24,7 @@ public class PlayerDeathListener implements Listener {
         this.plugin = plugin;
         disabledWorlds.add("world_nether");
         disabledWorlds.add("world_duels");
-        disabledWorlds.add(ArcadeAPI.WORLD_NAME);
+        //disabledWorlds.add(ArcadeAPI.WORLD_NAME);
     }
 
 
