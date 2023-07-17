@@ -15,7 +15,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 @Command("shards")
-@Alias({"shard", "gold", "goldshop"})
+@Alias("shard")
 public class ShardsCommand extends CommandBase {
     private ShardsManager shardsManager;
 

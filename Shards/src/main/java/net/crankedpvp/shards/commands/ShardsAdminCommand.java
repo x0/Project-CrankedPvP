@@ -15,7 +15,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 @Command("ashards")
-@Alias({"ashard", "agold"})
+@Alias("ashard")
 public class ShardsAdminCommand extends CommandBase {
 
     @SubCommand("reload")

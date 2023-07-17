@@ -23,7 +23,7 @@ public class CrankedScoreboardPlugin extends JavaPlugin {
 
     @Getter
     private static CrankedScoreboardPlugin instance;
-    private final DateFormat format = new SimpleDateFormat("h:mm:ss aa ❘ M/d/yy");
+    private final DateFormat format = new SimpleDateFormat("MM/dd");
 
 
     public void onEnable() {

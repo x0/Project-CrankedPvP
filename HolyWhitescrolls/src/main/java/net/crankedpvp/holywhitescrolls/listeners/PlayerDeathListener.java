@@ -1,6 +1,5 @@
 package net.crankedpvp.holywhitescrolls.listeners;
 
-import net.crankedpvp.arcade.ArcadeAPI;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedmasks.CrankedMasks;
@@ -30,7 +29,7 @@ public class PlayerDeathListener implements Listener {
         this.plugin = plugin;
         this.disabledWorlds.add("world_nether");
         this.disabledWorlds.add("world_duels");
-        this.disabledWorlds.add(ArcadeAPI.WORLD_NAME);
+        //this.disabledWorlds.add(ArcadeAPI.WORLD_NAME);
     }
 
     private final List<ItemStack> negatedItems = new ArrayList<>();
