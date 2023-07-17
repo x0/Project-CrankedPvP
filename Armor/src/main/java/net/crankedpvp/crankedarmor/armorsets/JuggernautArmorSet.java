@@ -4,6 +4,7 @@ import io.netty.util.internal.ThreadLocalRandom;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.GamblerAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -19,7 +20,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class JuggernautArmorSet extends ArmorSet implements Weapon {
+public class JuggernautArmorSet extends ArmorSet implements Weapon, Heroic {
 
     private final List<Player> juggernautAbilityPlayers = new ArrayList<>();
 
@@ -204,5 +205,11 @@ public class JuggernautArmorSet extends ArmorSet implements Weapon {
             super.getDamageHandler().increaseDamage(10, event, "JuggernautWeapon");
         }
 
+    }
+
+
+    @Override
+    public org.bukkit.Color getColor() {
+        return org.bukkit.Color.fromRGB(235, 129, 0);
     }
 }

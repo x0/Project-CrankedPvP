@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -16,7 +17,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LuciferArmorSet extends ArmorSet implements Weapon {
+public class LuciferArmorSet extends ArmorSet implements Weapon, Heroic {
 
     private final double damagePercentIncreaseToPlayers = 30;
     private final double damagePercentDecreaseFromPlayers = 30;
@@ -163,5 +164,10 @@ public class LuciferArmorSet extends ArmorSet implements Weapon {
             super.getDamageHandler().increaseDamage(15, event, "LuciferWeapon");
         }
 
+    }
+
+    @Override
+    public org.bukkit.Color getColor() {
+        return org.bukkit.Color.fromRGB(201, 0, 0);
     }
 }

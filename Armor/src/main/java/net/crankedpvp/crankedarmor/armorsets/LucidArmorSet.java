@@ -3,6 +3,7 @@ package net.crankedpvp.crankedarmor.armorsets;
 import io.netty.util.internal.ThreadLocalRandom;
 import net.crankedpvp.crankedarmor.cooldowns.LucidAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -21,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class LucidArmorSet extends ArmorSet implements Weapon {
+public class LucidArmorSet extends ArmorSet implements Weapon, Heroic {
 
     @ConfigValue
     private long abilityDuration = 3;
@@ -197,6 +198,11 @@ public class LucidArmorSet extends ArmorSet implements Weapon {
             super.getDamageHandler().increaseDamage(10, event, "LucidWeapon");
         }
 
+    }
+
+    @Override
+    public org.bukkit.Color getColor() {
+        return org.bukkit.Color.fromRGB(151, 33, 255);
     }
 
 

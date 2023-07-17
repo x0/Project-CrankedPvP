@@ -55,7 +55,7 @@ public class HeroicArmorSetCommand extends CommandBase {
     @Permission("cranked.admin")
     public void heroicUpgradeCommand(CommandSender sender, @Optional @Completion("#players") Player player) {
         if(player == null) player = (Player) sender;
-        ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID("diablo");
+        ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID("spectre");
         player.getInventory().addItem(armorSet.buildHeroicArmorUpgrade(100));
         player.playSound(player.getLocation(), Sound.LAVA_POP, 2.0f, 2.0f);
         player.sendMessage(CC.translate("&aReceived heroic upgrade for " + armorSet.getNameWithColor() + " &aset"));
@@ -66,7 +66,7 @@ public class HeroicArmorSetCommand extends CommandBase {
     @Permission("cranked.admin")
     public void heroicWeaponUpgradeCommand(CommandSender sender, @Optional @Completion("#players") Player player) {
         if(player == null) player = (Player) sender;
-        ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID("diablo");
+        ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID("spectre");
         player.getInventory().addItem(armorSet.buildHeroicWeaponUpgrade(100));
         player.playSound(player.getLocation(), Sound.LAVA_POP, 2.0f, 2.0f);
         player.sendMessage(CC.translate("&aReceived heroic upgrade for " + armorSet.getNameWithColor() + " &aweapon"));
@@ -77,7 +77,7 @@ public class HeroicArmorSetCommand extends CommandBase {
     @Permission("cranked.admin")
     public void heroicHookUpgradeCommand(CommandSender sender, @Optional @Completion("#players") Player player) {
         if(player == null) player = (Player) sender;
-        ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID("diablo");
+        ArmorSet armorSet = ArmorSetRegister.getInstance().getArmorSetFromID("spectre");
         player.getInventory().addItem(armorSet.buildHeroicHookUpgrade(100));
         player.playSound(player.getLocation(), Sound.LAVA_POP, 2.0f, 2.0f);
         player.sendMessage(CC.translate("&aReceived heroic upgrade for " + armorSet.getNameWithColor() + " &ahook"));

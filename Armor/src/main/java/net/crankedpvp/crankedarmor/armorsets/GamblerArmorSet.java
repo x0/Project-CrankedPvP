@@ -4,6 +4,7 @@ import io.netty.util.internal.ThreadLocalRandom;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.GamblerAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -19,7 +20,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GamblerArmorSet extends ArmorSet implements Weapon {
+public class GamblerArmorSet extends ArmorSet implements Weapon, Heroic {
 
     private final List<Player> gambleAbilityPlayers = new ArrayList<>();
 
@@ -181,6 +182,11 @@ public class GamblerArmorSet extends ArmorSet implements Weapon {
             super.getDamageHandler().increaseDamage(20, event, "GamblerWeapon");
         }
 
+    }
+
+    @Override
+    public org.bukkit.Color getColor() {
+        return org.bukkit.Color.fromRGB(249, 64, 255);
     }
 
 }

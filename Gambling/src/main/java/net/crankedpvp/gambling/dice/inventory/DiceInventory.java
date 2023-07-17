@@ -62,6 +62,7 @@ public class DiceInventory {
     }
 
     private void setupInventory() {
+        this.addInformationButton();
         this.addMainButton();
         this.addWagerButton();
         this.addTargetMultiplierButton();

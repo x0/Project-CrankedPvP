@@ -1,11 +1,13 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -18,7 +20,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
+public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Heroic {
 
     private final double damagePercentIncreaseToPlayersBehind = 30;
     private final double damagePercentIncreaseToPlayers = 20;
@@ -164,4 +166,8 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon {
 
     }
 
+    @Override
+    public org.bukkit.Color getColor() {
+        return org.bukkit.Color.fromRGB(3, 177, 252);
+    }
 }

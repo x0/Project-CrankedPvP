@@ -4,6 +4,7 @@ import io.netty.util.internal.ThreadLocalRandom;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.DracoAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -27,7 +28,7 @@ import org.bukkit.util.Vector;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DracoArmorSet extends ArmorSet implements Weapon {
+public class DracoArmorSet extends ArmorSet implements Weapon, Heroic {
 
     private final double damagePercentIncreaseToPlayers = 25;
     private final double damagePercentDecreaseFromPlayers = 20;
@@ -235,5 +236,9 @@ public class DracoArmorSet extends ArmorSet implements Weapon {
 
     }
 
+    @Override
+    public org.bukkit.Color getColor() {
+        return org.bukkit.Color.fromRGB(255, 64, 64);
+    }
 
 }

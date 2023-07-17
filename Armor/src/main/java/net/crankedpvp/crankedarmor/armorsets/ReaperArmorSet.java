@@ -4,6 +4,7 @@ import com.google.common.collect.Lists;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.ReaperAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -30,7 +31,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class ReaperArmorSet extends ArmorSet implements Weapon {
+public class ReaperArmorSet extends ArmorSet implements Weapon, Heroic {
 
     private final double damagePercentIncreaseToPlayers = 25;
     private final double damagePercentDecreaseFromPlayers = 20;
@@ -300,6 +301,11 @@ public class ReaperArmorSet extends ArmorSet implements Weapon {
             super.getDamageHandler().increaseDamage(15, event, "ReaperWeapon");
         }
 
+    }
+
+    @Override
+    public org.bukkit.Color getColor() {
+        return org.bukkit.Color.fromRGB(199, 0, 0);
     }
 }
 

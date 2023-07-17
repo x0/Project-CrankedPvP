@@ -3,6 +3,7 @@ package net.crankedpvp.crankedarmor.armorsets;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.listeners.SpiritSetListener;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -16,7 +17,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SpiritArmorSet extends ArmorSet implements Weapon {
+public class SpiritArmorSet extends ArmorSet implements Weapon, Heroic {
 
     public SpiritArmorSet() {
         CrankedArmor.getInstance().getServer().getPluginManager().registerEvents(new SpiritSetListener(), CrankedArmor.getInstance());
@@ -173,5 +174,11 @@ public class SpiritArmorSet extends ArmorSet implements Weapon {
             super.getDamageHandler().increaseDamage(10, event, "SpiritWeapon");
         }
 
+    }
+
+
+    @Override
+    public org.bukkit.Color getColor() {
+        return org.bukkit.Color.fromRGB(255, 248, 54);
     }
 }

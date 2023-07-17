@@ -4,6 +4,7 @@ import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.managers.HeadlessAbilityManager;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedmasks.CrankedMasks;
@@ -23,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class NightmareArmorSet extends ArmorSet implements Weapon {
+public class NightmareArmorSet extends ArmorSet implements Weapon, Heroic {
 
     private final double damagePercentIncreaseToPlayers = 15;
 
@@ -193,5 +194,11 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
             super.getDamageHandler().increaseDamage(10, event, "NightmareWeapon");
         }
 
+    }
+
+
+    @Override
+    public org.bukkit.Color getColor() {
+        return org.bukkit.Color.fromRGB(43, 43, 43);
     }
 }
