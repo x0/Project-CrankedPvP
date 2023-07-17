@@ -38,7 +38,7 @@ public class LeaderboardRegister {
                 new Leaderboard("Star Items Applied", "&5", "&d", Material.NETHER_STAR),
                 new Leaderboard("Average XP Per Mob", "&e", "&6", Material.BLAZE_ROD),
                 new Leaderboard("Cores Broken", "&e", "&6", Material.BEACON),
-                new Leaderboard("Gold Spent", "&6", "&e", Material.GOLD_INGOT),
+                new Leaderboard("Shards Spent", "&3", "&b", Material.PRISMARINE_SHARD),
                 new Leaderboard("Tournament Kills", "&e", "&6", Material.STONE_SWORD),
                 new Leaderboard("Tournament Wins", "&4", "&c", Material.DIAMOND),
                 new Leaderboard("Underworld Mobs Killed", "&c", "&4", Material.EYE_OF_ENDER),

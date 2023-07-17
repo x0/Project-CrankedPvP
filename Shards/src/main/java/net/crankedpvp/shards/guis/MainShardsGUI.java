@@ -32,7 +32,7 @@ public class MainShardsGUI {
 
     public MainShardsGUI(Player player) {
         ShardsUser shardsUser = shardsManager.getShardsUser(player.getUniqueId());
-        this.shardsGUI = new PaginatedGui(6, 54, "Gold Menu");
+        this.shardsGUI = new PaginatedGui(6, 54, "Shards Menu");
         this.shardsGUI.setDefaultClickAction(event -> event.setCancelled(true));
         this.shardsGUI.getFiller().fillBorder(new GuiItem(createFillerItem()));
         this.shardsGUI.setItem(6, 5, new GuiItem(createUserInfoItem(shardsUser)));
@@ -64,24 +64,24 @@ public class MainShardsGUI {
 
     public ItemStack createUserInfoItem(ShardsUser shardsUser) {
         return new ItemBuilder(SkullUtils.getSkullFromPlayer(Bukkit.getPlayer(shardsUser.getOfflinePlayer().getUniqueId())))
-                .setName("&e&l" + shardsUser.getOfflinePlayer().getName() + "'s Gold Info")
+                .setName("&b&l" + shardsUser.getOfflinePlayer().getName() + "'s Shards Info")
                 .addLore("")
-                .addLore("&6&lPlayer Info")
-                .addLore("&e&l * &fBalance&7: &6⛃&e" + NumberUtils.formatMoney(shardsUser.getBalance()))
-                .addLore("&e&l * &fSpent&7: &6⛃&e" + NumberUtils.formatMoney(shardsUser.getSpent()))
-                .addLore("&e&l * &fTransactions&7: &e" + NumberUtils.formatNum(shardsUser.getTransactions().size()))
+                .addLore("&3&lPlayer Info")
+                .addLore("&b&l * &fBalance&7: &3♦&b" + NumberUtils.formatMoney(shardsUser.getBalance()))
+                .addLore("&b&l * &fSpent&7: &3♦&b" + NumberUtils.formatMoney(shardsUser.getSpent()))
+                .addLore("&b&l * &fTransactions&7: &e" + NumberUtils.formatNum(shardsUser.getTransactions().size()))
                 .addLore("")
-                .addLore("&6&lServer Info")
-                .addLore("&e&l * &fTotal Gold&7: &6⛃&e" + NumberUtils.formatMoney(shardsManager.getTotalShards()))
-                .addLore("&e&l * &fRichest Player&7: &d" + shardsManager.getRichestPlayer().getOfflinePlayer().getName() + " &8➥ &6⛃&e" + shardsManager.getRichestPlayer().getBalance())
+                .addLore("&3&lServer Info")
+                .addLore("&b&l * &fTotal Shards&7: &3♦&b" + NumberUtils.formatMoney(shardsManager.getTotalShards()))
+                .addLore("&b&l * &fRichest Player&7: &d" + shardsManager.getRichestPlayer().getOfflinePlayer().getName() + " &8➥ &3♦&b" + shardsManager.getRichestPlayer().getBalance())
                 .colorize()
                 .build();
     }
 
     public ItemStack createRecentTransactions() {
-        ItemBuilder builder = new ItemBuilder(Material.PAPER, "&e&lRecent Transactions").addLore("&7This will show the 10 most recent transactions.").addLore("").colorize();
+        ItemBuilder builder = new ItemBuilder(Material.PAPER, "&b&lRecent Transactions").addLore("&7This will show the 10 most recent transactions.").addLore("").colorize();
         for (ShardTransaction transaction : shardsManager.getRecentTransactionsList()) {
-            builder.addLore("&e&l * &f" + Bukkit.getOfflinePlayer(transaction.getBuyer()).getName() + "&7 purchased " + (transaction.getItem().getItemMeta().getDisplayName() == null ? StringUtils.getProperCase(transaction.getItem().getType().name()) : transaction.getItem().getItemMeta().getDisplayName()) + "&7 for &6⛃&e" + NumberUtils.formatMoney(transaction.getPrice()) + "&7. &8(&f" + TimeUtils.formatSeconds(((System.currentTimeMillis() - transaction.getTime()) / 1000)) + " ago&8)");
+            builder.addLore("&b&l * &f" + Bukkit.getOfflinePlayer(transaction.getBuyer()).getName() + "&7 purchased " + (transaction.getItem().getItemMeta().getDisplayName() == null ? StringUtils.getProperCase(transaction.getItem().getType().name()) : transaction.getItem().getItemMeta().getDisplayName()) + "&7 for &3♦&b" + NumberUtils.formatMoney(transaction.getPrice()) + "&7. &8(&f" + TimeUtils.formatSeconds(((System.currentTimeMillis() - transaction.getTime()) / 1000)) + " ago&8)");
         }
 
         return builder.colorize().build();
@@ -103,10 +103,10 @@ public class MainShardsGUI {
 
     public ItemStack createDailyRewardItem(ShardsUser shardsUser) {
         return new ItemBuilder(Material.NETHER_STAR, "&e&lDaily Reward")
-                .addLore("&7Click here to redeem your daily gold.")
+                .addLore("&7Click here to redeem your daily shards.")
                 .addLore("")
                 .addLore("&e&l * &fAvailable: &7" + TimeUtils.formatSeconds(getSecondsTillRewardAvailable(shardsUser)))
-                .addLore("&e&l * &fReward: &6⛃&e" + Language.DAILY_SHARDS.getValue())
+                .addLore("&e&l * &fReward: &3♦&b" + Language.DAILY_SHARDS.getValue())
                 .colorize()
                 .build();
     }
@@ -122,7 +122,7 @@ public class MainShardsGUI {
     public ItemStack createShopItem(UUID uuid) {
         ShardsManager shardsManager = ShardsPlugin.getInstance().getShardsManager();
         ShardsUser shardsUser = shardsManager.getShardsUser(uuid);
-        return new ItemBuilder(Material.CHEST, "&e&lGold ItemShop", Arrays.asList("&7Click here to open the gold", "&7itemshop and purchase goodies", "&7using the gold you earned.", "", "&ePurchaseable Items: &f" + ShardsPlugin.getInstance().getShardsShopManager().getPurchaseAbleItemsAmount(shardsUser.getBalance()))
+        return new ItemBuilder(Material.CHEST, "&b&lShards ItemShop", Arrays.asList("&7Click here to open the shards", "&7itemshop and purchase goodies", "&7using the shards you earned.", "", "&bPurchaseable Items: &f" + ShardsPlugin.getInstance().getShardsShopManager().getPurchaseAbleItemsAmount(shardsUser.getBalance()))
         ).colorize().build();
     }
 }

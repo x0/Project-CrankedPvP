@@ -73,7 +73,7 @@ public class UnderworldMobListener implements Listener {
             ShardsAPI.addShards(player, shardAmount);
             if (player.isOnline() && underworldPlayer.isInUnderworld()) {
                 DamageIndicatorsUtil.showToPlayer(event.getEntity(), player, CC.translate("&a&l+" + NumberUtils.formatMoney(exp) + " EXP"));
-                DamageIndicatorsUtil.showToPlayer(event.getEntity(), player, CC.translate("&e&l+" + shardAmount + "&6&l⛃"));
+                DamageIndicatorsUtil.showToPlayer(event.getEntity(), player, CC.translate("&b&l+" + shardAmount + "&3&l♦"));
             }
 
             underworldPlayer.addMobKill();
