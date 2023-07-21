@@ -1,7 +1,7 @@
 package net.crankedpvp.crankedarmor.listeners;
 
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
-import net.crankedpvp.crankedarmor.armorsets.SpectreArmorSet;
+import net.crankedpvp.crankedarmor.armorsets.old.SpectreArmorSet;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;

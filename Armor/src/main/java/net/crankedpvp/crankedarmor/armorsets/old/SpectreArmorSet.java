@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedarmor.armorsets;
+package net.crankedpvp.crankedarmor.armorsets.old;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.LucidAbilityCooldown;
