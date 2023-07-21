@@ -22,13 +22,14 @@ import java.util.UUID;
 
 public class ProtectLootListener implements Listener {
 
+    private static final int PICKUP_DELAY = 60;
+
     private final CrankedCore plugin;
+    private final HashMap<Item, Pair<UUID, Long>> protectedLoot = new HashMap<>();
+
     public ProtectLootListener(CrankedCore plugin) {
         this.plugin = plugin;
     }
-
-    private final HashMap<Item, Pair<UUID, Long>> protectedLoot = new HashMap<>();
-    private final int pickupDelay = 60;
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onPlayerDeath(PlayerDeathEvent event) {
@@ -36,6 +37,7 @@ public class ProtectLootListener implements Listener {
 
         Player victim = event.getEntity();
         Player killer = victim.getKiller();
+
         if (killer == null) {
             if(!LastHitCache.lastHitMapVictimAttacker.containsKey(victim)) return;
             killer = LastHitCache.lastHitMapVictimAttacker.get(victim);
@@ -43,6 +45,7 @@ public class ProtectLootListener implements Listener {
 
         UUID uuid = killer.getUniqueId();
         List<Item> items = new ArrayList<>();
+
         for (ItemStack drop : event.getDrops()) {
             Item item = victim.getWorld().dropItemNaturally(victim.getLocation(), drop);
             protectedLoot.put(item, new Pair<>(uuid, System.currentTimeMillis()));
@@ -55,37 +58,32 @@ public class ProtectLootListener implements Listener {
 
         Player finalKiller = killer;
         this.plugin.getServer().getScheduler().runTaskLater(this.plugin, () -> {
-            // Check if items are removed
-            for (Item item : items) {
-                if (item.isDead()) continue;
-                //killer.sendMessage(CC.translate(""));
-                break;
-            }
-
             items.forEach(protectedLoot::remove);
             finalKiller.sendMessage(CC.translate("&6&lLoot Protection &8➥ &7The player &f" + event.getEntity().getName() + "'s &7loot is no longer protected!"));
-        }, pickupDelay * 20L);
+        }, PICKUP_DELAY * 20L);
     }
 
     @EventHandler
     public void onPickup(PlayerPickupItemEvent event) {
         if (!protectedLoot.containsKey(event.getItem())) return;
 
-        Pair<UUID, Long> valuePair = protectedLoot.get(event.getItem());
-        if (valuePair.getLeft().equals(event.getPlayer().getUniqueId())) {
+        Pair<UUID, Long> itemUuidAndTimeLeft = protectedLoot.get(event.getItem());
+
+        if (itemUuidAndTimeLeft.getLeft().equals(event.getPlayer().getUniqueId())) {
             protectedLoot.remove(event.getItem());
             return;
         }
 
-        long timeLeft = (System.currentTimeMillis() - valuePair.getRight());
+        long timeLeft = ((itemUuidAndTimeLeft.getRight() + PICKUP_DELAY * 1000) - System.currentTimeMillis());
         timeLeft = timeLeft / 1000;
+
         if(timeLeft <= 0) {
             protectedLoot.remove(event.getItem());
             return;
         }
+
         event.setCancelled(true);
         if (CooldownUtils.isCooldownActive(event.getPlayer(), "lootprotect-pickup-notify")) return;
-        //long timeLeft = pickupDelay - (int) Math.floor((System.currentTimeMillis() - valuePair.getRight()) / 50d);
         CooldownUtils.registerCooldown(event.getPlayer(), new LootProtectCooldown("lootprotect-pickup-notify", 3));
         event.getPlayer().sendMessage(CC.translate("&6&lLoot Protection &8➥ &7You cannot pick this item up for &f" + timeLeft + "s&7!"));
     }
