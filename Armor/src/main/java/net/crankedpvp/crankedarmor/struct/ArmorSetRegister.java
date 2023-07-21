@@ -4,6 +4,7 @@ import net.crankedpvp.crankedarmor.CrankedArmor;
 import lombok.Getter;
 import net.crankedpvp.crankedarmor.armorsets.*;
 import net.crankedpvp.crankedarmor.armorsets.KothArmorSet;
+import net.crankedpvp.crankedarmor.armorsets.old.*;
 import org.apache.commons.lang.Validate;
 import org.bukkit.Bukkit;
 
@@ -24,12 +25,9 @@ public class ArmorSetRegister {
     public void initialize() {
 
         this.registerAll(
-                new KothArmorSet(), new AgaresArmorSet(), new DracoArmorSet(), new GoblinArmorSet(), new KothArmorSet(), new LucidArmorSet(), new NightmareArmorSet(), new ReaperArmorSet(), new SacredArmorSet(), new SpectreArmorSet(), new SpiritArmorSet()
+                new KothArmorSet(), new GoblinArmorSet()
         );
-        this.register(new AssassinArmorSet());
-        this.register(new GamblerArmorSet());
-        this.register(new JuggernautArmorSet());
-        this.register(new LuciferArmorSet());
+
 
 
 

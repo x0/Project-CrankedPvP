@@ -1,50 +1,34 @@
-package net.crankedpvp.crankedarmor.armorsets;
+package net.crankedpvp.crankedarmor.armorsets.old;
 
-import net.crankedpvp.crankedarmor.CrankedArmor;
-import net.crankedpvp.crankedarmor.CrankedArmorAPI;
-import net.crankedpvp.crankedarmor.managers.HeadlessAbilityManager;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
-import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
-import net.crankedpvp.crankedmasks.CrankedMasks;
-import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
-public class NightmareArmorSet extends ArmorSet implements Weapon {
+public class SacredArmorSet extends ArmorSet implements Weapon {
 
-    private final double damagePercentIncreaseToPlayers = 15;
+    private final double damagePercentIncreaseToPlayers = 5;
 
     private final double damagePercentDecreaseFromPlayers = 15;
 
-    @ConfigValue
-    private double headlessAbilityChance = 0.5;
-
-    private HeadlessAbilityManager headlessAbilityManager = CrankedArmor.getInstance().getHeadlessAbilityManager();
-
-
-
     @Override
     public String getName() {
-        return "NIGHTMARE";
+        return "SACRED";
     }
 
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &8&lNightmare Sleepy Eyes &8✧"))
+                .setName(CC.translate("&8✧ &b&lSacred Grail &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -52,7 +36,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &8&lNightmare Chest &8✧"))
+                .setName(CC.translate("&8✧ &b&lSacred Chained Torso &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -60,7 +44,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &8&lNightmare Shorts Eyes &8✧"))
+                .setName(CC.translate("&8✧ &b&lSacred Jeans &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -68,7 +52,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &8&lNightmare Feet Eyes &8✧"))
+                .setName(CC.translate("&8✧ &b&lSacred Jumpers &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -77,11 +61,10 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
     public List<String> getEquipMessage() {
         List<String> message = new ArrayList<>();
         message.add("");
-        message.add(CC.translate("&8&lNIGHTMARE SET BONUS"));
-        message.add(CC.translate("&f • &8+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        message.add(CC.translate("&f • &8-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        message.add(CC.translate("&f • &8Headless Ability."));
-        message.add(CC.translate("&f • &8Immune to ignited holograph damage"));
+        message.add(CC.translate("&b&lSACRED SET BONUS"));
+        message.add(CC.translate("&f • &b+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&f • &b-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        message.add(CC.translate("&f • &b+5% Outgoing Axe Damage."));
         message.add("");
         return message;
     }
@@ -89,57 +72,50 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&7&oTeamwork makes the dream work,"));
-        lore.add(CC.translate("&7&obut a vision becomes a nightmare when"));
-        lore.add(CC.translate("&7&othe leader has a big dream and a bad team."));
+        lore.add(CC.translate("&7&oYour sacred space is where you"));
+        lore.add(CC.translate("&7&ocan find yourself again and again."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&8&lNIGHTMARE SET BONUS"));
-        lore.add(CC.translate("&f • &8+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        lore.add(CC.translate("&f • &8-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        lore.add(CC.translate("&f • &8Headless Ability."));
-        lore.add(CC.translate("&f • &8Immune to ignited holograph damage"));
-        lore.add(CC.translate("&7(&oRequires all 4 nightmare set items.&7)"));
+        lore.add(CC.translate("&b&lSACRED SET BONUS"));
+        lore.add(CC.translate("&f • &b+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&f • &b-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        lore.add(CC.translate("&f • &b+5% Outgoing Axe Damage."));
+        lore.add(CC.translate("&7(&oRequires all 4 sacred set items.&7)"));
         return lore;
     }
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "NightmareSet");
-            if (Math.random() < headlessAbilityChance * 0.01) {
-                if (!PVPUtils.canPVP(attacker, (LivingEntity) attacked)) return;
-                Player victim = (Player) attacked;
-                if(CrankedMasksAPI.hasMaskEquipped(victim, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("dream"))) return;
-                if(Objects.equals(CrankedArmorAPI.getCurrentArmorSet(victim), CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("lucifer"))) return;
-                headlessAbilityManager.activateAbility(attacker, (Player) attacked);
+            if (attacker.getItemInHand() != null && attacker.getItemInHand().getType().name().endsWith("_AXE")) {
+                super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers + 5, event, "SacredSetAxe");
+            } else {
+                super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "SacredSet");
             }
         }
     }
 
-
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
-            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "NightmareSet");
+            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "SacredSet");
         }
     }
 
-
     @Override
     public Material getDisplayMaterial() {
-        return Material.COAL;
+        return Material.SNOW_BALL;
     }
 
     @Override
     public String getDisplayName() {
-        return "&8&lNightmare";
+        return "&b&lSacred";
     }
 
     /*
     @Override
     public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
-        String name = enchanted ? "&d&lEnchanted Lootbox (&8&lNightmare&d&l)" : "&f&lArmor Lootbox (&8&lNightmare&f&l)";
+        String name = enchanted ? "&d&lEnchanted Lootbox (&b&lSacred&d&l)" : "&f&lArmor Lootbox (&b&lSacred&f&l)";
         ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
                 "&7to receive a random armor piece",
-                "&7from the &8nightmare &7set collection",
+                "&7from the &bsacred &7set collection",
                 "");
         itemBuilder.addLoreLine("&f&l * 1x " + this.getBoots().getItemMeta().getDisplayName());
         itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
@@ -159,7 +135,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
     /*
     @Override
     public String getWeaponName() {
-        return "&8✧ &8&lNightmare Blade &8✧";
+        return "&8✧ &b&lSacred Tomohawk &8✧";
     }
 
      */
@@ -168,20 +144,19 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&7&oTeamwork makes the dream work,"));
-        lore.add(CC.translate("&7&out a vision becomes a nightmare when"));
-        lore.add(CC.translate("&7the leader has a big dream and a bad team."));
+        lore.add(CC.translate("&7&oYour sacred space is where you"));
+        lore.add(CC.translate("&7&ocan find yourself again and again."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&8&lNIGHTMARE WEAPON BONUS"));
-        lore.add(CC.translate("&f • &8+10% Outgoing Damage"));
-        lore.add(CC.translate("&7(&oRequires all 4 nightmare set items.&7)"));
+        lore.add(CC.translate("&b&lSACRED WEAPON BONUS"));
+        lore.add(CC.translate("&f • &b+10% Outgoing Damage"));
+        lore.add(CC.translate("&7(&oRequires all 4 sacred set items.&7)"));
         return lore;
     }
 
     /*
     @Override
     public Material[] getWeaponMaterials() {
-        return new Material[] { Material.DIAMOND_SWORD };
+        return new Material[] { Material.DIAMOND_AXE };
     }
 
      */
@@ -190,7 +165,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon {
     public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
 
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(10, event, "NightmareWeapon");
+            super.getDamageHandler().increaseDamage(10, event, "SacredWeapon");
         }
 
     }

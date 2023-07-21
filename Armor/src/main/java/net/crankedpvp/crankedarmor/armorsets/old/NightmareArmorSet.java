@@ -1,44 +1,50 @@
-package net.crankedpvp.crankedarmor.armorsets;
+package net.crankedpvp.crankedarmor.armorsets.old;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
-import net.crankedpvp.crankedarmor.listeners.SpiritSetListener;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedarmor.managers.HeadlessAbilityManager;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedmasks.CrankedMasks;
+import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
-public class SpiritArmorSet extends ArmorSet implements Weapon {
+public class NightmareArmorSet extends ArmorSet implements Weapon {
 
-    public SpiritArmorSet() {
-        CrankedArmor.getInstance().getServer().getPluginManager().registerEvents(new SpiritSetListener(), CrankedArmor.getInstance());
-    }
+    private final double damagePercentIncreaseToPlayers = 15;
 
-    private final double damagePercentIncreaseToPlayers = 7.5;
     private final double damagePercentDecreaseFromPlayers = 15;
+
+    @ConfigValue
+    private double headlessAbilityChance = 0.5;
+
+    private HeadlessAbilityManager headlessAbilityManager = CrankedArmor.getInstance().getHeadlessAbilityManager();
+
+
 
     @Override
     public String getName() {
-        return "SPIRIT";
-    }
-
-    @Override
-    public String getDisplayName() {
-        return "&e&lSpirit";
+        return "NIGHTMARE";
     }
 
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &e&lSpirit Cap &8✧"))
+                .setName(CC.translate("&8✧ &8&lNightmare Sleepy Eyes &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -46,7 +52,7 @@ public class SpiritArmorSet extends ArmorSet implements Weapon {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &e&lSpirit Vest &8✧"))
+                .setName(CC.translate("&8✧ &8&lNightmare Chest &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -54,7 +60,7 @@ public class SpiritArmorSet extends ArmorSet implements Weapon {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &e&lSpirit Cape &8✧"))
+                .setName(CC.translate("&8✧ &8&lNightmare Shorts Eyes &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -62,7 +68,7 @@ public class SpiritArmorSet extends ArmorSet implements Weapon {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &e&lSpirit Shoes &8✧"))
+                .setName(CC.translate("&8✧ &8&lNightmare Feet Eyes &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -71,10 +77,11 @@ public class SpiritArmorSet extends ArmorSet implements Weapon {
     public List<String> getEquipMessage() {
         List<String> message = new ArrayList<>();
         message.add("");
-        message.add(CC.translate("&e&lSPIRIT SET BONUS"));
-        message.add(CC.translate("&f • &e+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        message.add(CC.translate("&f • &e-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        message.add(CC.translate("&f • &e-50% Incoming Armor Durability."));
+        message.add(CC.translate("&8&lNIGHTMARE SET BONUS"));
+        message.add(CC.translate("&f • &8+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&f • &8-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        message.add(CC.translate("&f • &8Headless Ability."));
+        message.add(CC.translate("&f • &8Immune to ignited holograph damage"));
         message.add("");
         return message;
     }
@@ -82,45 +89,57 @@ public class SpiritArmorSet extends ArmorSet implements Weapon {
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&7&oLife without liberty is"));
-        lore.add(CC.translate("&7&olike a body without spirit."));
+        lore.add(CC.translate("&7&oTeamwork makes the dream work,"));
+        lore.add(CC.translate("&7&obut a vision becomes a nightmare when"));
+        lore.add(CC.translate("&7&othe leader has a big dream and a bad team."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&e&lSPIRIT SET BONUS"));
-        lore.add(CC.translate("&f • &e+" + this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        lore.add(CC.translate("&f • &e-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        lore.add(CC.translate("&f • &e-50% Incoming Armor Durability."));
-        lore.add(CC.translate("&7(&oRequires all 4 spirit set items.&7)"));
+        lore.add(CC.translate("&8&lNIGHTMARE SET BONUS"));
+        lore.add(CC.translate("&f • &8+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&f • &8-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        lore.add(CC.translate("&f • &8Headless Ability."));
+        lore.add(CC.translate("&f • &8Immune to ignited holograph damage"));
+        lore.add(CC.translate("&7(&oRequires all 4 nightmare set items.&7)"));
         return lore;
     }
 
-
-
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "SpiritSet");
+            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "NightmareSet");
+            if (Math.random() < headlessAbilityChance * 0.01) {
+                if (!PVPUtils.canPVP(attacker, (LivingEntity) attacked)) return;
+                Player victim = (Player) attacked;
+                if(CrankedMasksAPI.hasMaskEquipped(victim, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("dream"))) return;
+                if(Objects.equals(CrankedArmorAPI.getCurrentArmorSet(victim), CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("lucifer"))) return;
+                headlessAbilityManager.activateAbility(attacker, (Player) attacked);
+            }
         }
     }
+
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
-            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "SpiritSet");
+            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "NightmareSet");
         }
     }
 
-    //TODO decrease armor dura damage
 
     @Override
     public Material getDisplayMaterial() {
-        return Material.GOLD_INGOT;
+        return Material.COAL;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "&8&lNightmare";
     }
 
     /*
     @Override
     public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
-        String name = enchanted ? "&d&lEnchanted Lootbox (&e&lSpirit&d&l)" : "&f&lArmor Lootbox (&e&lSpirit&f&l)";
+        String name = enchanted ? "&d&lEnchanted Lootbox (&8&lNightmare&d&l)" : "&f&lArmor Lootbox (&8&lNightmare&f&l)";
         ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
                 "&7to receive a random armor piece",
-                "&7from the &espirit &7set collection",
+                "&7from the &8nightmare &7set collection",
                 "");
         itemBuilder.addLoreLine("&f&l * 1x " + this.getBoots().getItemMeta().getDisplayName());
         itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
@@ -140,7 +159,7 @@ public class SpiritArmorSet extends ArmorSet implements Weapon {
     /*
     @Override
     public String getWeaponName() {
-        return "&8✧ &e&lSpirit Sword &8✧";
+        return "&8✧ &8&lNightmare Blade &8✧";
     }
 
      */
@@ -149,12 +168,13 @@ public class SpiritArmorSet extends ArmorSet implements Weapon {
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&7&oLife without liberty is"));
-        lore.add(CC.translate("&7&olike a body without spirit."));
+        lore.add(CC.translate("&7&oTeamwork makes the dream work,"));
+        lore.add(CC.translate("&7&out a vision becomes a nightmare when"));
+        lore.add(CC.translate("&7the leader has a big dream and a bad team."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&e&lSPIRIT WEAPON BONUS"));
-        lore.add(CC.translate("&f • &e+10% Outgoing Damage"));
-        lore.add(CC.translate("&7(&oRequires all 4 spirit set items.&7)"));
+        lore.add(CC.translate("&8&lNIGHTMARE WEAPON BONUS"));
+        lore.add(CC.translate("&f • &8+10% Outgoing Damage"));
+        lore.add(CC.translate("&7(&oRequires all 4 nightmare set items.&7)"));
         return lore;
     }
 
@@ -170,7 +190,7 @@ public class SpiritArmorSet extends ArmorSet implements Weapon {
     public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
 
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(10, event, "SpiritWeapon");
+            super.getDamageHandler().increaseDamage(10, event, "NightmareWeapon");
         }
 
     }

@@ -1,0 +1,131 @@
+package net.crankedpvp.crankedarmor.armorsets;
+
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class PhantomArmorSet extends ArmorSet implements Weapon {
+
+    private final double damagePercentIncreaseToPlayers = 25;
+
+
+    @Override
+    public String getName() {
+        return "SACRED";
+    }
+
+    @Override
+    protected ItemStack getHelmet() {
+        return (new ItemBuilder(Material.DIAMOND_HELMET))
+                .setName(CC.translate("&c&lPhantom Hood"))
+                .addLoreLine(CC.translate("&cThe fabled hood of the Phantom."))
+                .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
+                .addEnchantment(Enchantment.DURABILITY, 3).build();
+    }
+
+    @Override
+    protected ItemStack getChestplate() {
+        return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
+                .setName(CC.translate("&c&lPhantom Shroud"))
+                .addLoreLine(CC.translate("&cThe legendary shroud of the Phantom."))
+                .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
+                .addEnchantment(Enchantment.DURABILITY, 3).build();
+    }
+
+    @Override
+    protected ItemStack getLeggings() {
+        return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
+                .setName(CC.translate("&c&lPhantom Robeset"))
+                .addLoreLine(CC.translate("&cThe demonic robe of the Phantom."))
+                .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
+                .addEnchantment(Enchantment.DURABILITY, 3).build();
+    }
+
+    @Override
+    protected ItemStack getBoots() {
+        return (new ItemBuilder(Material.DIAMOND_BOOTS))
+                .setName(CC.translate("&c&lPhantom Sandals"))
+                .addLoreLine(CC.translate("&cThe silent sandals of the Phantom."))
+                .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
+                .addEnchantment(Enchantment.DURABILITY, 3).build();
+    }
+
+    @Override
+    public List<String> getEquipMessage() {
+        List<String> message = new ArrayList<>();
+        message.add("");
+        message.add(CC.translate("&c&lPHANTOM SET BONUS"));
+        message.add(CC.translate("&cDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to all enemies."));
+        message.add("");
+        return message;
+    }
+
+    public List<String> getArmorLore() {
+        List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&c&lPHANTOM SET BONUS"));
+        lore.add(CC.translate("&cDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to all enemies."));
+        lore.add(CC.translate("&7&o(Requires all 4 phantom items.)"));
+        return lore;
+    }
+
+    public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "PhantomSet");
+        }
+    }
+
+    public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
+
+    }
+
+    @Override
+    public Material getDisplayMaterial() {
+        return Material.SNOW_BALL;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "&b&lSacred";
+    }
+
+    @Override
+    public List<String> getWeaponLore() {
+        List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&7An eerie blade designed to"));
+        lore.add(CC.translate("&7cut through the enemies."));
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&c&lPHANTOM WEAPON BONUS"));
+        lore.add(CC.translate("&cDeal +10% damage to all enemies."));
+        lore.add(CC.translate("&7(&oRequires all 4 phantom set items.&7)"));
+        return lore;
+    }
+
+    /*
+    @Override
+    public Material[] getWeaponMaterials() {
+        return new Material[] { Material.DIAMOND_AXE };
+    }
+
+     */
+
+    @Override
+    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(10, event, "PhantomWeapon");
+        }
+
+    }
+}
