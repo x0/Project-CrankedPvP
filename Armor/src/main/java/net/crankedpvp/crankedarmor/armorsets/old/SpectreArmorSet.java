@@ -4,6 +4,7 @@ import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.LucidAbilityCooldown;
 import net.crankedpvp.crankedarmor.listeners.SpectreSetListener;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -23,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public class SpectreArmorSet extends ArmorSet implements Weapon {
+public class SpectreArmorSet extends ArmorSet implements Weapon, Heroic {
     public List<UUID> immuneList;
 
     public SpectreArmorSet() {
@@ -208,5 +209,11 @@ public class SpectreArmorSet extends ArmorSet implements Weapon {
             super.getDamageHandler().increaseDamage(10, event, "SpectreWeapon");
         }
 
+    }
+
+
+    @Override
+    public org.bukkit.Color getColor() {
+        return org.bukkit.Color.fromRGB(84, 238, 255);
     }
 }

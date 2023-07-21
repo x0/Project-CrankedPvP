@@ -2,6 +2,7 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -21,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class KothArmorSet extends ArmorSet implements Listener, Weapon {
+public class KothArmorSet extends ArmorSet implements Listener, Weapon, Heroic {
 
     private final double damagePercentIncreaseToPlayers = 30;
 
@@ -179,5 +180,10 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon {
             super.getDamageHandler().increaseDamage(20, event, "KothWeapon");
         }
 
+    }
+
+    @Override
+    public org.bukkit.Color getColor() {
+        return org.bukkit.Color.fromRGB(255, 255, 255);
     }
 }

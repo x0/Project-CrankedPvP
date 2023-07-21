@@ -69,7 +69,7 @@ public class MainShardsGUI {
                 .addLore("&3&lPlayer Info")
                 .addLore("&b&l * &fBalance&7: &3♦&b" + NumberUtils.formatMoney(shardsUser.getBalance()))
                 .addLore("&b&l * &fSpent&7: &3♦&b" + NumberUtils.formatMoney(shardsUser.getSpent()))
-                .addLore("&b&l * &fTransactions&7: &e" + NumberUtils.formatNum(shardsUser.getTransactions().size()))
+                .addLore("&b&l * &fTransactions&7: &b" + NumberUtils.formatNum(shardsUser.getTransactions().size()))
                 .addLore("")
                 .addLore("&3&lServer Info")
                 .addLore("&b&l * &fTotal Shards&7: &3♦&b" + NumberUtils.formatMoney(shardsManager.getTotalShards()))
@@ -102,11 +102,11 @@ public class MainShardsGUI {
     }
 
     public ItemStack createDailyRewardItem(ShardsUser shardsUser) {
-        return new ItemBuilder(Material.NETHER_STAR, "&e&lDaily Reward")
+        return new ItemBuilder(Material.NETHER_STAR, "&b&lDaily Reward")
                 .addLore("&7Click here to redeem your daily shards.")
                 .addLore("")
-                .addLore("&e&l * &fAvailable: &7" + TimeUtils.formatSeconds(getSecondsTillRewardAvailable(shardsUser)))
-                .addLore("&e&l * &fReward: &3♦&b" + Language.DAILY_SHARDS.getValue())
+                .addLore("&b&l * &fAvailable: &7" + TimeUtils.formatSeconds(getSecondsTillRewardAvailable(shardsUser)))
+                .addLore("&b&l * &fReward: &3♦&b" + Language.DAILY_SHARDS.getValue())
                 .colorize()
                 .build();
     }

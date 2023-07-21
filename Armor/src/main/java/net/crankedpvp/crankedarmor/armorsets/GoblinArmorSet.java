@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -14,7 +15,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GoblinArmorSet extends ArmorSet implements Weapon {
+public class GoblinArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     public String getName() {
         return "GOBLIN";
@@ -160,4 +161,9 @@ public class GoblinArmorSet extends ArmorSet implements Weapon {
     }
 
      */
+
+    @Override
+    public org.bukkit.Color getColor() {
+        return org.bukkit.Color.fromRGB(255, 136, 18);
+    }
 }

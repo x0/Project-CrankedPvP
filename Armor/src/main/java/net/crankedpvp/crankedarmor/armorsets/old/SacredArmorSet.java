@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedarmor.armorsets.old;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -14,7 +15,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SacredArmorSet extends ArmorSet implements Weapon {
+public class SacredArmorSet extends ArmorSet implements Weapon, Heroic {
 
     private final double damagePercentIncreaseToPlayers = 5;
 
@@ -168,5 +169,10 @@ public class SacredArmorSet extends ArmorSet implements Weapon {
             super.getDamageHandler().increaseDamage(10, event, "SacredWeapon");
         }
 
+    }
+
+    @Override
+    public org.bukkit.Color getColor() {
+        return org.bukkit.Color.fromRGB(84, 238, 255);
     }
 }
