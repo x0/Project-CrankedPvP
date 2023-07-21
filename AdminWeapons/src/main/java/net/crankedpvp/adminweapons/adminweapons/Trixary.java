@@ -1,8 +1,11 @@
 package net.crankedpvp.adminweapons.adminweapons;
 
+import net.crankedpvp.adminweapons.AdminWeaponsAPI;
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
+import net.crankedpvp.adminweapons.struct.IArmorSet;
 import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
 import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import org.bukkit.Material;
@@ -16,7 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Trixary extends AdminWeapon implements ICustomEnchantments, IVanillaEnchantments {
+public class Trixary extends AdminWeapon implements ICustomEnchantments, IVanillaEnchantments, IArmorSet {
 
     @Override
     public String getName() {
@@ -36,10 +39,10 @@ public class Trixary extends AdminWeapon implements ICustomEnchantments, IVanill
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "",
-                "&5Abilities:",
-                " &f• +10% Outgoing damage while submerged in water",
-                " &f• +5% Outgoing Damage to players wielding swords",
+                //"",
+                //"&5Abilities:",
+                //" &f• +10% Outgoing damage while submerged in water",
+                //" &f• +5% Outgoing Damage to players wielding swords",
                 "",
                 "&5The trixary has &nsurfaced&r &5again..",
                 "&5It's power runs deep through your blood",
@@ -78,5 +81,10 @@ public class Trixary extends AdminWeapon implements ICustomEnchantments, IVanill
             put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 5);
             put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
         }};
+    }
+
+    @Override
+    public ArmorSet getArmorSet() {
+        return AdminWeaponsAPI.getArmorSetFromID("nightmare");
     }
 }
