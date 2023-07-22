@@ -70,9 +70,9 @@ public class AdminKitCommand extends CommandBase {
     }
 
     @SubCommand("create")
-    @WrongUsage("&7/ckit &4create &c<name> <cooldown-in-seconds> [gkit]")
+    @WrongUsage("&7/ckit &4create &c<name> <cooldown-in-seconds> <weight> [gkit]")
     @Permission("cranked.admin")
-    public void kitCreate(final CommandSender sender, String kitName, final Integer cooldownInSeconds, @Optional Boolean gkit) {
+    public void kitCreate(final CommandSender sender, String kitName, final Integer cooldownInSeconds, final Integer weight, @Optional Boolean gkit) {
         if(gkit == null) gkit = false;
         kitName = kitName.toLowerCase();
         final long cooldownInMs = TimeUnit.SECONDS.toMillis(cooldownInSeconds);
@@ -88,7 +88,7 @@ public class AdminKitCommand extends CommandBase {
                 .map(ItemStack::clone)
                 .toArray(ItemStack[]::new);
 
-        this.kitManager.addToCache(new Kit(itemStacks, cooldownInMs, gkit, kitName));
+        this.kitManager.addToCache(new Kit(itemStacks, cooldownInMs, gkit, weight, kitName));
         this.kitManager.saveAll();
 
         this.kitManager.purge();
