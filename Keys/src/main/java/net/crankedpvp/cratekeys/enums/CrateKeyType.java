@@ -2,14 +2,13 @@ package net.crankedpvp.cratekeys.enums;
 
 
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.StringUtils;
 
 public enum CrateKeyType {
     COMMON_KEY("Common", "&f", ""),
     RARE_KEY("Rare", "&b", ""),
     LEGENDARY_KEY("Legendary", "&6", ""),
     MYTHIC_KEY("Mythic", "&e", ""),
-    SEASON_KEY("Winter", "&3", "&b");
+    SEASON_KEY("Summer", "&6", "&e");
     private final String name;
 
     private final String prefix;
