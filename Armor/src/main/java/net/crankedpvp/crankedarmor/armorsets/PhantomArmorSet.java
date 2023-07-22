@@ -21,7 +21,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public String getName() {
-        return "SACRED";
+        return "PHANTOM";
     }
 
     @Override
@@ -96,7 +96,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public String getDisplayName() {
-        return "&b&lSacred";
+        return "&c&lPhantom";
     }
 
     @Override
