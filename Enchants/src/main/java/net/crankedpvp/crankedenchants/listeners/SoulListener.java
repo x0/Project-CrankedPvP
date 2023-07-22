@@ -53,7 +53,7 @@ public class SoulListener implements Listener {
         } else {
             player.setItemOnCursor(null);
         }
-
+        soulManager.disableSoulMode(player);
         currentSoulGem.addSouls(cursorSouls);
         event.setCurrentItem(currentSoulGem.build());
         player.playSound(player.getLocation(), Sound.ANVIL_USE, 1.0f, 1.4f);
