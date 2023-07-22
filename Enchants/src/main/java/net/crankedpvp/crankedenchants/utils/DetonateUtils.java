@@ -59,9 +59,6 @@ public class DetonateUtils {
                     if (!trenchBlackListedBlocks.contains(type)) {
                         BlockUtil.setAir(world, startX + x, startY + y, startZ + z, false);
                     }
-                    if (type == Material.WATER || type == Material.STATIONARY_WATER) {
-                        BlockUtil.updatePhysics(world, startX + x, startY + y, startZ + z);
-                    }
                 }
             }
         }
