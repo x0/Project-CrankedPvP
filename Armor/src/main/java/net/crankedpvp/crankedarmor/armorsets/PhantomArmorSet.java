@@ -1,20 +1,23 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class PhantomArmorSet extends ArmorSet implements Weapon {
+public class PhantomArmorSet extends ArmorSet implements Weapon, Listener, Heroic {
 
     private final double damagePercentIncreaseToPlayers = 25;
 
@@ -91,7 +94,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public Material getDisplayMaterial() {
-        return Material.SNOW_BALL;
+        return Material.DIAMOND_CHESTPLATE;
     }
 
     @Override
@@ -128,4 +131,11 @@ public class PhantomArmorSet extends ArmorSet implements Weapon {
         }
 
     }
+
+    @Override
+    public Color getColor() {
+        return org.bukkit.Color.fromRGB(255, 64, 64);
+    }
+
+
 }

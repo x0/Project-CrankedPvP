@@ -1,20 +1,23 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class YijkiArmorSet extends ArmorSet implements Weapon {
+public class YijkiArmorSet extends ArmorSet implements Weapon, Listener, Heroic {
 
     private final double damagePercentDecreaseFromPlayers = 30;
 
@@ -76,7 +79,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate(""));
         lore.add(CC.translate("&f&lYIJKI SET BONUS"));
         lore.add(CC.translate("&fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you."));
-        lore.add(CC.translate("Revenge of Yijki Passive Ability."));
+        lore.add(CC.translate("&fRevenge of Yijki Passive Ability."));
         lore.add(CC.translate("&7&o(Requires all 4 yijki items.)"));
         return lore;
     }
@@ -92,7 +95,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon {
 
     @Override
     public Material getDisplayMaterial() {
-        return Material.SNOW_BALL;
+        return Material.DIAMOND_CHESTPLATE;
     }
 
     @Override
@@ -109,7 +112,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon {
         lore.add(CC.translate("&7highly destructive dark magic."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&f&lYIJKI WEAPON BONUS"));
-        lore.add(CC.translate("&bfDeal +20% damage to all enemies."));
+        lore.add(CC.translate("&ffDeal +20% damage to all enemies."));
         lore.add(CC.translate("&f+25% Revenge of Yijki Ability."));
         lore.add(CC.translate("&7(&oRequires all 4 yijki set items.&7)"));
         return lore;
@@ -130,5 +133,10 @@ public class YijkiArmorSet extends ArmorSet implements Weapon {
             super.getDamageHandler().increaseDamage(20, event, "YijkiWeapon");
         }
 
+    }
+
+    @Override
+    public Color getColor() {
+        return org.bukkit.Color.fromRGB(255, 255, 255);
     }
 }

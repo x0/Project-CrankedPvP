@@ -25,8 +25,9 @@ public class ArmorSetRegister {
     public void initialize() {
 
         this.registerAll(
-                new KothArmorSet(), new GoblinArmorSet()
+                new KothArmorSet(), new GoblinArmorSet(), new PhantomArmorSet(), new YijkiArmorSet(), new YetiArmorSet()
         );
+
 
 
 
@@ -69,15 +70,17 @@ public class ArmorSetRegister {
     }
 
     public ArmorSet getArmorSetFromID(String name) {
-        Validate.notNull(name);
-        Validate.notEmpty(name);
+        if (this.sets.get(name.toLowerCase()) == null) {
+            return this.sets.get("phantom");
+        }
         return this.sets.get(name.toLowerCase());
     }
 
     public ArmorSet getArmorSetFromName(String name) {
-        Validate.notNull(name);
-        Validate.notEmpty(name);
         name = this.getArmorIDFromName(name);
+        if (this.sets.get(name.toLowerCase()) == null) {
+            return this.sets.get("phantom");
+        }
         return this.sets.get(name.toLowerCase());
     }
 

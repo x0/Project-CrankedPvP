@@ -104,36 +104,15 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon, Heroic {
 
     @Override
     public Material getDisplayMaterial() {
-        return Material.EMERALD;
+        return Material.DIAMOND_CHESTPLATE;
     }
+
 
     @Override
     public String getDisplayName() {
         return "&f&l&k;&r &c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&l&k;&r";
     }
 
-    /*
-    @Override
-    public void givePlayerArmorSetLootbox(Player player, boolean enchanted, boolean random) {
-        String name = enchanted ? "&d&lEnchanted Lootbox (&c&lK&6&l&e&lo&a&l&b&lt&5&l&d&lh&d&l)" : "&f&lArmor Lootbox (&c&lK&6&l&e&lo&a&l&b&lt&5&l&d&lh&f&l)";
-        ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, name, "&7Right-Click this armor set lootbox",
-                "&7to receive a random armor piece",
-                "&7from the &cK&6&eo&a&bt&5&dh&f &7set collection",
-                "");
-        itemBuilder.addLoreLine("&f&l * 1x " + this.getBoots().getItemMeta().getDisplayName());
-        itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
-        itemBuilder.addLoreLine("&f&l * 1x " + this.getChestplate().getItemMeta().getDisplayName());
-        itemBuilder.addLoreLine("&f&l * 1x " + this.getHelmet().getItemMeta().getDisplayName());
-
-        NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
-        nbtItem.setString("crankedCustomItem", "armorSetLootbox");
-        nbtItem.setString("armorSetLootboxType", getID());
-        nbtItem.setBoolean("enchanted", enchanted);
-        nbtItem.setBoolean("random", random);
-        player.getInventory().addItem(nbtItem.getItem());
-    }
-
-     */
 
     @EventHandler
     public void onPotionEffectInKothSet(PotionEffectAddEvent event) {
