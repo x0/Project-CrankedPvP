@@ -56,8 +56,8 @@ SUCCESSFULLY_RENAMED: "&6&l(!) &6You have successfully renamed your item to: {ne
 FULL_INVENTORY: "&d&lEnchants &8➥ &cWarning, you have a &lFULL&c inventory."
 
 BOOK_OPEN:
-  - "&e&l(!) &eYou examine the {book-type}&r&e Enchantment Book...&r"
-  - "&eand discover {book}&r&e!"
+  - "&e&l(!) &eYou examine the {book-type} Enchantment Book...&r"
+  - "&eand discover &l&n{book}&r&e!"
 BOOK_RIGHT_CLICK:
   - "&e&l(!) &eTo apply this enchantment to an item, simply drag n' drop the book onto the item you'd like to enchant in your inventory!"
   - "&7The &bSuccess Rate&7 is the chance of the book successfully being applied to your equipment. The &bDestruction Chance&7 is the percent chance of your piece of equipment being &nDESTROYED&7 if the book fails to apply."
