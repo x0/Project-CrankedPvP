@@ -1,6 +1,5 @@
 package net.crankedpvp.events.commands;
 
-import com.sun.org.glassfish.gmbal.Description;
 import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.annotations.SubCommand;
@@ -33,7 +32,6 @@ public class ParkourEventCommand extends CommandBase {
 
 
     @SubCommand("join")
-    @Description("joins the parkour event")
     public void joinParkour(Player sender) {
 
         if (miniGameRegister.getMiniGame(MiniGameType.PARKOUR) == null) return;
@@ -70,7 +68,6 @@ public class ParkourEventCommand extends CommandBase {
     }
 
     @SubCommand("leave")
-    @Description("leaves the parkour event")
     public void leaveParkour(Player sender) {
         if (miniGameRegister.getMiniGame(MiniGameType.PARKOUR) == null) return;
 

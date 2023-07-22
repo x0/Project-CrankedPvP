@@ -1,6 +1,5 @@
 package net.crankedpvp.events.commands;
 
-import com.sun.org.glassfish.gmbal.Description;
 import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.annotations.SubCommand;
@@ -33,7 +32,6 @@ public class SumoEventCommand extends CommandBase {
 
 
     @SubCommand("join")
-    @Description("joins the sumo event")
     public void joinSumo(Player sender) {
 
         if (miniGameRegister.getMiniGame(MiniGameType.SUMO) == null) return;
@@ -70,7 +68,6 @@ public class SumoEventCommand extends CommandBase {
     }
 
     @SubCommand("leave")
-    @Description("leaves the sumo event")
     public void leaveSumo(Player sender) {
         if (miniGameRegister.getMiniGame(MiniGameType.SUMO) == null) return;
 

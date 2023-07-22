@@ -1,7 +1,6 @@
 package net.crankedpvp.events.commands;
 
 
-import com.sun.org.glassfish.gmbal.Description;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.events.EventsPlugin;
@@ -13,7 +12,6 @@ import net.crankedpvp.events.utils.configuration.ConfigManager;
 import net.minecraft.server.v1_8_R3.CommandHelp;
 import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
-import org.bukkit.configuration.file.FileConfiguration;
 
 import java.util.Arrays;
 import java.util.List;
@@ -34,7 +32,6 @@ public class AdminEventsCommand extends CommandBase {
     }
 
     @SubCommand("start")
-    @Description("starts an event")
     @Permission("cranked.admin")
     public void startEvent(CommandSender sender, String eventName) {
         if (Arrays.stream(MiniGameType.values()).noneMatch(miniGameType -> miniGameType.name().equals(eventName.toUpperCase(Locale.ROOT)))) {
@@ -47,7 +44,6 @@ public class AdminEventsCommand extends CommandBase {
     }
 
     @SubCommand("stop")
-    @Description("stops an event")
     @Permission("cranked.admin")
     public void stopEvent(CommandSender sender, String eventName) {
         if (Arrays.stream(MiniGameType.values()).noneMatch(miniGameType -> miniGameType.name().equals(eventName.toUpperCase(Locale.ROOT)))) {
@@ -60,7 +56,6 @@ public class AdminEventsCommand extends CommandBase {
     }
 
     @SubCommand("list")
-    @Description("list of event")
     @Permission("cranked.admin")
     public void listEvent(CommandSender sender) {
         sender.sendMessage(Utils.color(languageFile.getConfig(ConfigManager.ConfigFile.LANGUAGE).getString("messages.event.list-header")));
@@ -93,7 +88,6 @@ public class AdminEventsCommand extends CommandBase {
     }
 
     @SubCommand("reload")
-    @Description("reload events")
     @Permission("cranked.admin")
     public void reloadEvent(CommandSender sender) {
         this.plugin.getConfigManager().reloadFiles();
