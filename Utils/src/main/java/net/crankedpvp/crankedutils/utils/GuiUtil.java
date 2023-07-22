@@ -40,6 +40,14 @@ public class GuiUtil {
         return item;
     }
 
+    public static GuiItem createFillerGuiItem() {
+        ItemStack item = new ItemStack(Material.STAINED_GLASS_PANE, 1, DyeColor.GRAY.getData());
+        ItemMeta meta = item.getItemMeta();
+        meta.setDisplayName(CC.translate(""));
+        item.setItemMeta(meta);
+        return new GuiItem(item);
+    }
+
     public static ItemStack createExitItem() {
         return (new ItemBuilder(Material.REDSTONE, "&cExit Menu")).colorize().build();
     }
