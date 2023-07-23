@@ -87,16 +87,14 @@ public class PlayerListener implements Listener {
     }
 
     private final String[] excludedBlockedCommands = {"f c", "bless", "feed", "msg", "r "};
-    /*
+
     @EventHandler
     public void teleport(PlayerTeleportEvent event) {
         if(DuelsAPI.isParticipant(event.getPlayer())) {
-            if(event.getCause() != PlayerTeleportEvent.TeleportCause.ENDER_PEARL && event.getCause() != PlayerTeleportEvent.TeleportCause.UNKNOWN) {
+            if(event.getCause() != PlayerTeleportEvent.TeleportCause.ENDER_PEARL) {
                 event.setCancelled(true);
                 event.getPlayer().sendMessage(CC.translate(DuelManager.prefix + "&cYou cannot teleport during a duel match"));
             }
         }
     }
-
-     */
 }

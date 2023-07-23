@@ -2,6 +2,7 @@ package net.crankedpvp.teams.struct;
 
 import org.bukkit.entity.Player;
 import java.util.List;
+import java.util.function.Predicate;
 
 public class Team {
 

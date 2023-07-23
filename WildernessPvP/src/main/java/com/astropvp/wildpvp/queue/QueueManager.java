@@ -18,9 +18,9 @@ import org.bukkit.inventory.ItemStack;
 import java.util.*;
 
 public class QueueManager {
-    private List<WildQueue> queues = Lists.newArrayList();
-    private Set<UUID> acceptingPlayers = Sets.newHashSet();
-    private AstroWildPvP plugin;
+    private final List<WildQueue> queues = Lists.newArrayList();
+    private final Set<UUID> acceptingPlayers = Sets.newHashSet();
+    private final AstroWildPvP plugin;
 
     public QueueManager(AstroWildPvP plugin) {
         this.plugin = plugin;
@@ -36,10 +36,8 @@ public class QueueManager {
     }
 
     public Inventory getQueueInventory(Player viewer) {
-        Inventory queueInventory = Bukkit.createInventory((InventoryHolder)null, 9, ChatColor.DARK_GRAY + "Wild PvP Queue");
-        this.queues.stream().filter((queue) -> {
-            return queue.getHost() != viewer;
-        }).forEach((queue) -> {
+        Inventory queueInventory = Bukkit.createInventory(null, 9, ChatColor.DARK_GRAY + "Wild PvP Queue");
+        this.queues.stream().filter((queue) -> queue.getHost() != viewer).forEach((queue) -> {
             queueInventory.addItem(queue.getQueueDisplayItem(viewer));
         });
         queueInventory.setItem(8, KrizzUtil.createItem(Material.STAINED_GLASS_PANE, "&a&lEnter Wild PvP Queue", 1, 5, Arrays.asList("", "&7Click to create a &nWild PvP", "&7match at your current location.", "", "&a&lWhat is Wild PvP?", "&7Wild PvP is when a player or", "&7players fight inside Wilderness", "&7chunks (unclaimed land) to", "&7ensure the most fair fight.", "", "&7Once an opponent accepts your Wild PvP", "&7match they will be teleported to your", "&7location and you will each receive", "&77 seconds of immunity - then, you fight!")));
@@ -58,19 +56,19 @@ public class QueueManager {
     }
 
     public WildQueue getQueueByChunk(Chunk chunk) {
-        return (WildQueue)this.queues.stream().filter((queue) -> {
+        return this.queues.stream().filter((queue) -> {
             return queue.getCreationLocation().getChunk().equals(chunk);
         }).findFirst().orElse(null);
     }
 
     public WildQueue getQueueByHost(Player player) {
-        return (WildQueue)this.queues.stream().filter((queue) -> {
+        return this.queues.stream().filter((queue) -> {
             return queue.getHost().equals(player);
         }).findFirst().orElse(null);
     }
 
     public WildQueue getQueueContainingPlayer(Player player) {
-        return (WildQueue)this.queues.stream().filter((queue) -> {
+        return this.queues.stream().filter((queue) -> {
             return queue.containsPlayer(player);
         }).findFirst().orElse(null);
     }
@@ -82,7 +80,7 @@ public class QueueManager {
         Bukkit.getPluginManager().callEvent(event);
         if (!event.isCancelled()) {
             List<String> messages = Lists.newArrayList("&a&l(!)&a You have entered into the Wild PvP queue!", "&7Please wait for an opponent to join.", "", "&c&lGlass Border &7- &cThe glass border displays the outside of the current chunk you are standing in, this chunk will not be claimable until after player invincibility is removed.");
-            KrizzUtil.sendMessage((CommandSender)host, messages);
+            KrizzUtil.sendMessage(host, messages);
             queue.showChunkBorder();
             this.queues.add(queue);
         }
@@ -92,11 +90,11 @@ public class QueueManager {
         QueueRemoveEvent event = new QueueRemoveEvent(queue);
         Bukkit.getPluginManager().callEvent(event);
         queue.hideChunkBorder();
-        queue.setHost((Player)null);
-        queue.setCreationLocation((Location)null);
-        queue.setOpponent((Player)null);
-        queue.setState((QueueState)null);
-        queue.setPreviousLocationMap((Map)null);
+        queue.setHost(null);
+        queue.setCreationLocation(null);
+        queue.setOpponent(null);
+        queue.setState(null);
+        queue.setPreviousLocationMap(null);
         this.queues.remove(queue);
     }
 
