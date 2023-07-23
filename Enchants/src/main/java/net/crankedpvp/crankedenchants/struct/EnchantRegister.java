@@ -50,7 +50,7 @@ public class EnchantRegister {
                 new Wither(), new Vampire(), new Poison(), new Poisoned(), new Stormcaller(), new Solitude(), new Experience(), new Oxygenate(), new Lifebloom(),
                 new Curse(), new SkillSwipe(), new Ravenous(), new Molten(), new Berserk(), new SelfDestruct(), new Ragdoll(), new DeepWounds(), new Pummel(),
                 new Paralyze(), new Greatsword(), new DivineImmolation(), new Dominate(), new Clarity(), new Epicness(), new Decapitation(), new Telepathy(),
-                new Commander(), new Trickster(), new Tray(), new Detonate(), new Teleblock(), new Paradox(), new NaturesWrath(), new DeathGod(), new Barbarian(),
+                new Commander(), new Tray(), new Detonate(), new Teleblock(), new Paradox(), new NaturesWrath(), new DeathGod(), new Barbarian(),
                 new Inversion(), new Devour(), new Cleave(), new SpiritLink(), new Leadership(), new Disintegrate(), new Protection(), new Blacksmith(), new EnderWalker(),
                 new Assassin(), new Destruction(), new PlagueCarrier(), new SelfDestruct(), new UndeadRuse(), new Heavy(), new ArrowDeflect(), new Block(), new SmokeBomb(),
                 new Enrage(), new AntiCactus(), new Immortal(), new AntiGank(), new Headless(), new Lucky(), new Abyss(), new AntiLife(), new Fat(), new KeyGrind(), new Judgement()
