@@ -28,6 +28,8 @@ public class Loki extends UnderworldBoss {
     private double maxExp = 1300;
     @ConfigValue
     private int health = 800;
+    @ConfigValue
+    private double chanceToGetKey = 0.5;
 
     @Override
     public String getName() {
@@ -178,5 +180,9 @@ public class Loki extends UnderworldBoss {
     @Override
     public double getMaxExp() {
         return this.maxExp;
+    }
+
+    public double chanceToGetReward() {
+        return this.chanceToGetKey;
     }
 }
