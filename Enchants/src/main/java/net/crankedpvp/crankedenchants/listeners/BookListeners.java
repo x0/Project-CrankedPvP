@@ -101,7 +101,7 @@ public class BookListeners implements Listener {
         if (!CrankedEnchantsAPI.isEnchantBook(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem())) return;
         if (player.getWorld().getName().contains("underworld")) return;
 
-        if (event.getCurrentItem().getType() == Material.DIAMOND_HOE) {
+        if (event.getCurrentItem().getType() == Material.DIAMOND_HOE && event.getCurrentItem().getType() == Material.GOLD_HOE) {
             NBTItem nbtItem = new NBTItem(event.getCurrentItem());
             if (!nbtItem.hasKey("hookItem") || !nbtItem.getString("hookItem").equals("hookItem")) {
                 return;
