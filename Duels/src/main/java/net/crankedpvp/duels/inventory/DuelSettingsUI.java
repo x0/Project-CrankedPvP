@@ -66,7 +66,7 @@ public class DuelSettingsUI {
             DuelMatch duelMatch = new DuelMatch(senderTeam, receiverTeam, this.currentSettings, duelArena, DuelStatus.INACTIVE);
             duelMatch.setDuelStatus(DuelStatus.SELECTING);
             DuelsPlugin.getInstance().getDuelManager().getDuelMatches().add(duelMatch);
-            Clickable clickable = new Clickable(CC.translate("&e&l(!) &eThe player &7" + senderTeam.getDuelTeamLeader().getName() + " &ehas sent your team a duel request"),
+            Clickable clickable = new Clickable(CC.translate(DuelManager.prefix + "&eThe player &7" + senderTeam.getDuelTeamLeader().getName() + " &ehas sent your team a duel request"),
                     "&7Click &fhere &7to accept the duel",
                     "/duel accept " + senderTeam.getDuelTeamLeader().getName());
             clickable.sendToPlayer(receiverTeam.getDuelTeamLeader());

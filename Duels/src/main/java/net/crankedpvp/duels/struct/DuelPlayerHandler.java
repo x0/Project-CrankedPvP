@@ -23,7 +23,7 @@ public class DuelPlayerHandler {
 
     private final DecimalFormat decimalFormat = new DecimalFormat("##.00");
 
-    private DuelsPlugin plugin;
+    private final DuelsPlugin plugin;
     public DuelPlayerHandler(DuelsPlugin plugin) {
         this.plugin = plugin;
     }

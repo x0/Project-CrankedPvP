@@ -46,20 +46,20 @@ public class DuelConfirmUI {
         this.duelConfirmUI.setDefaultClickAction(event -> event.setCancelled(true));
         this.duelConfirmUI.setCloseGuiAction(inventoryCloseEvent -> {
             if(!this.forceClose) {
+                duelMatch.setDuelStatus(DuelStatus.CANCELLED);
                 Player closingPlayer = (Player)inventoryCloseEvent.getPlayer();
                 List<Player> players = duelMatch.getAllPlayers();
                 players.remove(closingPlayer);
-
+                this.stopCountdown();
                 closingPlayer.sendMessage(CC.translate(DuelManager.prefix + "&cYou have aborted your duel"));
                 this.forceClose = true;
                 DuelsPlugin.getInstance().getDuelManager().getDuelMatches().remove(duelMatch);
                 players.forEach(player -> {
                     player.closeInventory();
-                    player.sendMessage(CC.translate(DuelManager.prefix + "&cThis duel has been aborted"));
+                    player.sendMessage(CC.translate(DuelManager.prefix + "&cThis duel has been aborted by " + closingPlayer.getName()));
                 });
-                return;
             }
-            if(duelMatch.getDuelStatus().isActive()) return;
+            if(duelMatch.getDuelStatus() == DuelStatus.CANCELLED) return;
             List<Player> players = duelMatch.getAllPlayers();
             duelMatch.setDuelStatus(DuelStatus.ACTIVE);
             players.forEach(player -> {
@@ -77,13 +77,13 @@ public class DuelConfirmUI {
     private void startDuel() {
         for(Player teamOnePlayer : duelMatch.getTeamOne().getDuelPlayersAsPlayers()) {
             resetInventory(teamOnePlayer);
-            teamOnePlayer.teleport(duelMatch.getDuelArena().getSpawnPointOne(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
+            teamOnePlayer.teleport(duelMatch.getDuelArena().getSpawnPointOne(), PlayerTeleportEvent.TeleportCause.ENDER_PEARL);
             InventorySettings.applyInventorySettings(teamOnePlayer, this.duelMatch.getSettings());
         }
 
         for(Player teamTwoPlayer : duelMatch.getTeamTwo().getDuelPlayersAsPlayers()) {
             resetInventory(teamTwoPlayer);
-            teamTwoPlayer.teleport(duelMatch.getDuelArena().getSpawnPointTwo(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
+            teamTwoPlayer.teleport(duelMatch.getDuelArena().getSpawnPointTwo(), PlayerTeleportEvent.TeleportCause.ENDER_PEARL);
             InventorySettings.applyInventorySettings(teamTwoPlayer, this.duelMatch.getSettings());
         }
     }

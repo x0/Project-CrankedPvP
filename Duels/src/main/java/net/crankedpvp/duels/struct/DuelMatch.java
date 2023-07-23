@@ -9,6 +9,7 @@ import org.bukkit.entity.Player;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
+import java.util.function.Predicate;
 
 @Getter @AllArgsConstructor
 public class DuelMatch {
@@ -45,6 +46,13 @@ public class DuelMatch {
 
     public void sendToAllPlayers(String message) {
         this.getAllPlayers().forEach(player -> player.sendMessage(CC.translate(message)));
+    }
+
+    public boolean checkConditionOnMembers(Predicate<Player> condition) {
+        for(Player player : this.getAllPlayers()) {
+            if(!condition.test(player)) return false;
+        }
+        return true;
     }
 
 }

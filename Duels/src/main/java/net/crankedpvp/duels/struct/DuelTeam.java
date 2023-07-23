@@ -7,6 +7,7 @@ import org.bukkit.entity.Player;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 @AllArgsConstructor
@@ -47,4 +48,12 @@ public class DuelTeam {
         }
         return null;
     }
+
+    public boolean checkConditionOnMembers(Predicate<Player> condition) {
+        for(Player player : this.getDuelPlayersAsPlayers()) {
+            if(!condition.test(player)) return false;
+        }
+        return true;
+    }
+
 }

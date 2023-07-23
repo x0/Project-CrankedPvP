@@ -51,7 +51,7 @@ public class AcceptInventory  implements InventoryProvider {
     }
 
     public void init(Player player, InventoryContents contents) {
-        ClickableItem denyItem = ClickableItem.of(KrizzUtil.createItem(Material.STAINED_GLASS_PANE, "&cDeny match", 1, 14, new String[]{"&7Deny the offer and keep looking", "&7for another opponent."}), (event) -> {
+        ClickableItem denyItem = ClickableItem.of(KrizzUtil.createItem(Material.STAINED_GLASS_PANE, "&cDeny match", 1, 14, "&7Deny the offer and keep looking", "&7for another opponent."), (event) -> {
             KrizzUtil.sendMessage(this.joiner, "&cYour PvP match request to " + this.owner.getName() + " has been &4&lDENIED&c.");
             AstroWildPvP.getInstance().getQueueManager().getAcceptingPlayers().remove(this.joiner.getUniqueId());
             this.expiringMap.remove(player);
@@ -59,15 +59,15 @@ public class AcceptInventory  implements InventoryProvider {
             this.queue.setState(QueueState.IDLE);
             this.inventory.close(player);
         });
-        ClickableItem acceptItem = ClickableItem.of(KrizzUtil.createItem(Material.STAINED_GLASS_PANE, "&aAccept match", 1, 5, new String[]{"&7Accept the offer and allow", "&7the opponent to PvP with you."}), (event) -> {
+        ClickableItem acceptItem = ClickableItem.of(KrizzUtil.createItem(Material.STAINED_GLASS_PANE, "&aAccept match", 1, 5, "&7Accept the offer and allow", "&7the opponent to PvP with you."), (event) -> {
             AstroWildPvP.getInstance().getQueueManager().getAcceptingPlayers().remove(this.joiner.getUniqueId());
             this.expiringMap.remove(player);
             this.queue.setState(QueueState.IDLE);
             this.queue.addOpponentToQueue(this.joiner);
             this.inventory.close(player);
         });
-        String factionTag = ((FPlayer)FPlayers.getInstance().getByPlayer(this.joiner)).getFaction().getTag();
-        int factionSize = ((FPlayer)FPlayers.getInstance().getByPlayer(this.joiner)).getFaction().getOnlinePlayers().size();
+        String factionTag = FPlayers.getInstance().getByPlayer(this.joiner).getFaction().getTag();
+        int factionSize = FPlayers.getInstance().getByPlayer(this.joiner).getFaction().getOnlinePlayers().size();
         ItemStack headItem = KrizzUtil.createPlayerSkull(this.joiner.getName(), "&a" + this.joiner.getName(), "&a&lPlayer HP&a: &a&n" + (new Double(this.joiner.getHealth())).intValue(), "", "&a&lFaction", factionTag + " &7(&a" + factionSize + "&7 online)", "", "&7Click to view their inventory.");
         contents.fillRect(0, 0, 0, 3, denyItem);
         contents.fillRect(0, 5, 0, 8, acceptItem);

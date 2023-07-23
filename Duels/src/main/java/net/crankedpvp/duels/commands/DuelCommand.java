@@ -4,6 +4,7 @@ import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
+import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import net.crankedpvp.duels.DuelsAPI;
 import net.crankedpvp.duels.DuelsPlugin;
 import net.crankedpvp.duels.inventory.DuelAcceptUI;
@@ -43,7 +44,18 @@ public class DuelCommand extends CommandBase {
         }
 
         if(this.plugin.getDuelManager().getDuelMatches().contains(DuelsAPI.getDuelMatchByPlayer(sender))) {
-            sender.sendMessage(CC.translate(DuelManager.prefix + "&cYou have already sent another team a duel request"));
+            DuelMatch duelMatch = DuelsAPI.getDuelMatchByPlayer(sender);
+            if(duelMatch.getSendingTeam().getDuelPlayersAsPlayers().contains(sender)) {
+                sender.sendMessage(CC.translate(DuelManager.prefix + "&cYou have already sent another team a duel request"));
+                SoundUtils.tryPlayErrorSound(sender);
+                return;
+            }
+            DuelsPlugin.getInstance().getDuelManager().getDuelMatches().remove(duelMatch);
+            sender.sendMessage(CC.translate(DuelManager.prefix + "&cYour incoming duel request has been cancelled"));
+        }
+
+        if(WorldGuardUtils.canPvPInRegion(sender)) {
+            sender.sendMessage(CC.translate(DuelManager.prefix + "&cYou cannot send a duel request unless you are in a safezone"));
             SoundUtils.tryPlayErrorSound(sender);
             return;
         }
@@ -104,6 +116,20 @@ public class DuelCommand extends CommandBase {
 
 
         DuelMatch duelMatch = this.plugin.getDuelManager().getDuelMatchFromTeam(duelReceiver);
+        if(WorldGuardUtils.canPvPInRegion(sender)) {
+            sender.sendMessage(CC.translate(DuelManager.prefix + "&cYou cannot accept a duel request unless you are in a safezone"));
+            SoundUtils.tryPlayErrorSound(sender);
+            return;
+        }
+
+        for(Player duelMatchPlayer : duelMatch.getAllPlayers()) {
+            if(WorldGuardUtils.canPvPInRegion(duelMatchPlayer)) {
+                duelMatch.sendToAllPlayers(CC.translate(DuelManager.prefix + "&cThe duel cannot be accepted as &4" + duelMatchPlayer.getName() + " &cis not in a safezone"));
+                SoundUtils.tryPlayErrorSound(sender);
+                return;
+            }
+        }
+
         if(duelMatch.getDuelStatus() == DuelStatus.ACTIVE) {
             sender.sendMessage(DuelManager.prefix + "&cThis duel has already begun");
             sender.playSound(sender.getLocation(), Sound.ANVIL_BREAK, 2.0f, 2.0f);
