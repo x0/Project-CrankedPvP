@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor;
+package net.crankedpvp.adminarmor.adminarmor.old;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,33 +14,38 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Jester extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+public class CloakOfInvisibility extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
     @Override
     public String getName() {
-        return "Jester";
+        return "Cloak Of Invisibility";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_HELMET;
+        return Material.DIAMOND_CHESTPLATE;
     }
 
     @Override
     public String getDisplayName() {
-        return "&8~=&6=-&e- &6&lJ&e&le&6&ls&e&lt&6&le&e&lr &6&l666 &e-&6-=&8=~";
+        return "&4&l~-&7&l&o==&4&lCloak of &8&l&mInvisibility&7&l&o==&4&l-~";
     }
 
     @Override
     public List<String> getLore() {
-        return Arrays.asList("", "&6The juggernaut has not shown all", "&6of it's immersive power yet...", "");
+        return Arrays.asList("", "&7&oI &c&osolemnly &7&oswear that I am &c&o&mup to no good.", "");
     }
 
     @Override
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("tank"), 5);
-            put(enchantRegister.getEnchantmentFromID("valor"), 6);
+            put(enchantRegister.getEnchantmentFromID("tank"), 4);
+            put(enchantRegister.getEnchantmentFromID("deathbringer"), 3);
+            put(enchantRegister.getEnchantmentFromID("godlyoverload"), 1);
+            put(enchantRegister.getEnchantmentFromID("armored"), 4);
+            put(enchantRegister.getEnchantmentFromID("angelic"), 5);
+            put(enchantRegister.getEnchantmentFromID("valor"), 5);
+            put(enchantRegister.getEnchantmentFromID("leadership"), 5);
         }};
     }
 
@@ -51,12 +56,12 @@ public class Jester extends AdminArmor implements CustomEnchantments, VanillaEnc
 
     @Override
     public boolean isHolyWhitescrolled() {
-        return true;
+        return false;
     }
 
     @Override
     public int getArmorOrbLevel() {
-        return 0;
+        return 11;
     }
 
     @Override
@@ -69,6 +74,6 @@ public class Jester extends AdminArmor implements CustomEnchantments, VanillaEnc
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminArmorAPI.getArmorSetFromID("juggernaut");
+        return AdminArmorAPI.getArmorSetFromID("nightmare");
     }
 }

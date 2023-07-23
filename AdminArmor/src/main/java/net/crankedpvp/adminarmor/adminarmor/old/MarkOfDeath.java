@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor;
+package net.crankedpvp.adminarmor.adminarmor.old;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,38 +14,34 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class CloakOfInvisibility extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+public class MarkOfDeath extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
     @Override
     public String getName() {
-        return "Cloak Of Invisibility";
+        return "Mark Of Death";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_CHESTPLATE;
+        return Material.DIAMOND_HELMET;
     }
 
     @Override
     public String getDisplayName() {
-        return "&4&l~-&7&l&o==&4&lCloak of &8&l&mInvisibility&7&l&o==&4&l-~";
+        return "&f&l<&8~=&c=-&4- &4&l&oMark of &nDEATH&r &4-&c-=&8=~&f&l>";
     }
 
     @Override
     public List<String> getLore() {
-        return Arrays.asList("", "&7&oI &c&osolemnly &7&oswear that I am &c&o&mup to no good.", "");
+        return Arrays.asList("", "&4Embrace the power.. suffer" , "&4the consequences...", "&4I behold the power of evil.");
     }
 
     @Override
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("tank"), 4);
-            put(enchantRegister.getEnchantmentFromID("deathbringer"), 3);
+            put(enchantRegister.getEnchantmentFromID("planetarydeathbringer"), 3);
+            put(enchantRegister.getEnchantmentFromID("divineenlighted"), 3);
             put(enchantRegister.getEnchantmentFromID("godlyoverload"), 1);
-            put(enchantRegister.getEnchantmentFromID("armored"), 4);
-            put(enchantRegister.getEnchantmentFromID("angelic"), 5);
-            put(enchantRegister.getEnchantmentFromID("valor"), 5);
-            put(enchantRegister.getEnchantmentFromID("leadership"), 5);
         }};
     }
 
@@ -56,12 +52,12 @@ public class CloakOfInvisibility extends AdminArmor implements CustomEnchantment
 
     @Override
     public boolean isHolyWhitescrolled() {
-        return false;
+        return true;
     }
 
     @Override
     public int getArmorOrbLevel() {
-        return 11;
+        return 12;
     }
 
     @Override
@@ -74,6 +70,6 @@ public class CloakOfInvisibility extends AdminArmor implements CustomEnchantment
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminArmorAPI.getArmorSetFromID("nightmare");
+        return AdminArmorAPI.getArmorSetFromID("lucifer");
     }
 }

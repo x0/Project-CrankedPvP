@@ -73,6 +73,6 @@ public class TasteTheRainbow extends AdminArmor implements CustomEnchantments, V
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminArmorAPI.getArmorSetFromID("lucid");
+        return AdminArmorAPI.getArmorSetFromID("phantom");
     }
 }

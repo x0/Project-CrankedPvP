@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor;
+package net.crankedpvp.adminarmor.adminarmor.old;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,34 +14,39 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class MarkOfDeath extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+public class RocketBoots extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
     @Override
     public String getName() {
-        return "Mark Of Death";
+        return "Rocket Boots";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_HELMET;
+        return Material.DIAMOND_BOOTS;
     }
 
     @Override
     public String getDisplayName() {
-        return "&f&l<&8~=&c=-&4- &4&l&oMark of &nDEATH&r &4-&c-=&8=~&f&l>";
+        return "&5&l~=-&d&l- &5&lRocket &d&lBoots -&5&l=~";
     }
 
     @Override
     public List<String> getLore() {
-        return Arrays.asList("", "&4Embrace the power.. suffer" , "&4the consequences...", "&4I behold the power of evil.");
+        return Arrays.asList("", "&5The only way is up...", "");
     }
 
     @Override
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("planetarydeathbringer"), 3);
-            put(enchantRegister.getEnchantmentFromID("divineenlighted"), 3);
-            put(enchantRegister.getEnchantmentFromID("godlyoverload"), 1);
+            put(enchantRegister.getEnchantmentFromID("tank"), 4);
+            put(enchantRegister.getEnchantmentFromID("gears"), 3);
+            put(enchantRegister.getEnchantmentFromID("armored"), 4);
+            put(enchantRegister.getEnchantmentFromID("angelic"), 5);
+            put(enchantRegister.getEnchantmentFromID("valor"), 5);
+            put(enchantRegister.getEnchantmentFromID("metaphysical"), 4);
+            put(enchantRegister.getEnchantmentFromID("etherealdodge"), 1);
+            put(enchantRegister.getEnchantmentFromID("hardened"), 3);
         }};
     }
 
@@ -52,12 +57,12 @@ public class MarkOfDeath extends AdminArmor implements CustomEnchantments, Vanil
 
     @Override
     public boolean isHolyWhitescrolled() {
-        return true;
+        return false;
     }
 
     @Override
     public int getArmorOrbLevel() {
-        return 12;
+        return 0;
     }
 
     @Override
@@ -70,6 +75,6 @@ public class MarkOfDeath extends AdminArmor implements CustomEnchantments, Vanil
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminArmorAPI.getArmorSetFromID("lucifer");
+        return AdminArmorAPI.getArmorSetFromID("spectre");
     }
 }

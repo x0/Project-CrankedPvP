@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor;
+package net.crankedpvp.adminarmor.adminarmor.old;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,37 +14,38 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class TuxedoClad extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+public class MrCrux extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
     @Override
     public String getName() {
-        return "Tuxedo Clad";
+        return "Mr Crux";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_CHESTPLATE;
+        return Material.DIAMOND_LEGGINGS;
     }
 
     @Override
     public String getDisplayName() {
-        return "&8~=&c=-&4- &c&lTuxedo Clad &4-&c-=&8=~";
+        return "&3~=-&b-[ &b&lMr. &3&lCrux &b]-&3-=~";
     }
 
     @Override
     public List<String> getLore() {
-        return Arrays.asList("", "&cKnowledge is stronger than memory.." , "&cand we should not trust the weaker...", "");
+        return Arrays.asList("", "&3It is YOUR time...", "&3Don't get upset over Mr Crux :)", "");
     }
 
     @Override
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("planetarydeathbringer"), 2);
-            put(enchantRegister.getEnchantmentFromID("godlyoverload"), 1);
-            put(enchantRegister.getEnchantmentFromID("valor"), 5);
-            put(enchantRegister.getEnchantmentFromID("angelic"), 5);
-            put(enchantRegister.getEnchantmentFromID("armored"), 4);
             put(enchantRegister.getEnchantmentFromID("tank"), 4);
+            put(enchantRegister.getEnchantmentFromID("soulhardened"), 1);
+            put(enchantRegister.getEnchantmentFromID("armored"), 4);
+            put(enchantRegister.getEnchantmentFromID("angelic"), 5);
+            put(enchantRegister.getEnchantmentFromID("valor"), 5);
+            put(enchantRegister.getEnchantmentFromID("cactus"), 2);
+            put(enchantRegister.getEnchantmentFromID("voodoo"), 6);
         }};
     }
 
@@ -60,7 +61,7 @@ public class TuxedoClad extends AdminArmor implements CustomEnchantments, Vanill
 
     @Override
     public int getArmorOrbLevel() {
-        return 12;
+        return 0;
     }
 
     @Override
@@ -73,6 +74,6 @@ public class TuxedoClad extends AdminArmor implements CustomEnchantments, Vanill
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminArmorAPI.getArmorSetFromID("draco");
+        return AdminArmorAPI.getArmorSetFromID("assassin");
     }
 }

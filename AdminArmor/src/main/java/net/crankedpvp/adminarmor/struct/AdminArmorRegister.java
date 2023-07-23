@@ -3,7 +3,8 @@ package net.crankedpvp.adminarmor.struct;
 import net.crankedpvp.adminarmor.AdminArmorPlugin;
 import com.google.common.collect.Maps;
 import lombok.Getter;
-import net.crankedpvp.adminarmor.adminarmor.*;
+import net.crankedpvp.adminarmor.adminarmor.TasteTheRainbow;
+import net.crankedpvp.adminarmor.adminarmor.old.*;
 import org.apache.commons.lang.Validate;
 import org.bukkit.entity.Player;
 
@@ -25,6 +26,9 @@ public class AdminArmorRegister {
     }
 
     public void initialize() {
+        this.registerAll(new TasteTheRainbow());
+        /*
+        old cranked
         this.registerAll(
                 new AddictionPants(),
                 new AgniMani(),
@@ -39,6 +43,8 @@ public class AdminArmorRegister {
                 new TiaraOfBliss(),
                 new TuxedoClad()
         );
+
+         */
     }
 
     public void registerAll(AdminArmor... adminArmors) {
