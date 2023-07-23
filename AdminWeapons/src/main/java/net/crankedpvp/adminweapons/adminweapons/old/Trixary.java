@@ -1,25 +1,29 @@
-package net.crankedpvp.adminweapons.adminweapons;
+package net.crankedpvp.adminweapons.adminweapons.old;
 
+import net.crankedpvp.adminweapons.AdminWeaponsAPI;
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
+import net.crankedpvp.adminweapons.struct.IArmorSet;
 import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
 import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class NanoblackReaper extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments {
+public class Trixary extends AdminWeapon implements ICustomEnchantments, IVanillaEnchantments {
 
     @Override
     public String getName() {
-        return "Nanoblack Reaper";
+        return "Trixary";
     }
 
     @Override
@@ -29,7 +33,7 @@ public class NanoblackReaper extends AdminWeapon implements IVanillaEnchantments
 
     @Override
     public String getDisplayName() {
-        return "&f&ki&r&5✦&f&ki&r &5&lN&d&la&5&ln&d&lo&5&lb&d&ll&5&la&d&lc&5&lk &8&lReaper &f&ki&r&5✦&f&ki&r";
+        return "&f&ki&r&d✦&f&ki&r &5&lT&d&lr&5&li&d&lx&5&la&d&lr&5&ly &f&ki&r&d✦&f&ki&r";
     }
 
     @Override
@@ -37,36 +41,36 @@ public class NanoblackReaper extends AdminWeapon implements IVanillaEnchantments
         return Arrays.asList(
                 "",
                 "&5Abilities:",
-                " &f• +7.5% Outgoing rage damage",
-                " &f• -3.5% Incoming damage from enemies",
-                " &f• +6.5% Holy white scroll negation chance",
+                " &f• +10% Outgoing damage while submerged in water",
+                " &f• +5% Outgoing Damage to players wielding swords",
                 "",
-                "&5She smothered them in her &chatred",
-                "&5Unleash a &bstorm &5of &dnanoblack &5energy blades",
-                "&5A good critique will find a &cflaw&5 in",
-                "&5things that you may think are &dperfect"
-
+                "&5The trixary has &nsurfaced&r &5again..",
+                "&5It's power runs deep through your blood",
+                "&5as you are struck by it's glazing edge."
         );
     }
 
     @Override
-    public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
-        if(attacker instanceof Player) {
-            super.getDamageHandler().reduceDamage(3.5, event, this.getName());
+    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
+        if (victim instanceof Player) {
+            if(attacker.getLocation().getBlock().isLiquid())
+                super.getDamageHandler().increaseDamage(10, event, this.getName() + " Water");
+            Player victimPlayer = (Player)victim;
+            ItemStack itemStack = victimPlayer.getItemInHand();
+            if(itemStack == null) return;
+            if(!itemStack.getType().name().endsWith("_SWORD")) return;
+            super.getDamageHandler().increaseDamage(5, event, this.getName() + " Sword");
         }
     }
+
 
     @Override
     public Map<Enchantment, Integer> getCustomEnchantments() {
         return new HashMap<Enchantment, Integer>() {{
             put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("divineimmolation"), 2);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
             put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("antigank"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
             put(EnchantRegister.getInstance().getEnchantmentFromID("barbarian"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("cleave"), 7);
             put(EnchantRegister.getInstance().getEnchantmentFromID("bleed"), 6);
         }};
     }
@@ -74,8 +78,15 @@ public class NanoblackReaper extends AdminWeapon implements IVanillaEnchantments
     @Override
     public Map<org.bukkit.enchantments.Enchantment, Integer> getVanillaEnchantments() {
         return new HashMap<org.bukkit.enchantments.Enchantment, Integer>() {{
-            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 6);
+            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 5);
             put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
         }};
     }
+
+    /*
+    @Override
+    public ArmorSet getArmorSet() {
+        return AdminWeaponsAPI.getArmorSetFromID("nightmare");
+    }
+     */
 }

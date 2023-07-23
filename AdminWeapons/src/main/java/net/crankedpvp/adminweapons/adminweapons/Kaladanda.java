@@ -1,6 +1,8 @@
 package net.crankedpvp.adminweapons.adminweapons;
 
 import net.crankedpvp.adminweapons.struct.*;
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -13,47 +15,28 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ChristmasHook extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IHook {
+public class Kaladanda extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet {
 
     @Override
     public String getName() {
-        return "Christmas Hook";
+        return "Kaladanda";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_HOE;
+        return Material.DIAMOND_SWORD;
     }
 
     @Override
     public String getDisplayName() {
-        return "&8&l~=&c&l=-&f&l- &c&lC&f&lh&c&lr&f&li&c&ls&f&lt&c&lm&f&la&c&ls &f&lH&c&lo&f&lo&c&lk &f&l-&c&l-=&8&l=~";
+        return "&c&l&oK&8&l&oa&c&l&ol&8&l&oa&c&l&od&8&l&oa&c&l&on&8&l&od&c&l&oa";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "",
-                "&bAbilities:",
-                " &f• Deal +8.5% more outgoing damage to enemies",
-                " &f• Take -4.5% less incoming damage from enemies",
-                " &f• +35% Holy white scroll negation",
                 ""
         );
-    }
-
-    @Override
-    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
-        if (victim instanceof Player) {
-            super.getDamageHandler().increaseDamage(7.5, event, "Christmas Hook");
-        }
-    }
-
-    @Override
-    public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
-        if(attacker instanceof Player) {
-            super.getDamageHandler().reduceDamage(4.5, event, "Christmas Hook");
-        }
     }
 
     @Override
@@ -67,12 +50,20 @@ public class ChristmasHook extends AdminWeapon implements IVanillaEnchantments, 
     @Override
     public Map<net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment, Integer> getCustomEnchantments() {
         return new HashMap<net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment, Integer>() {{
-            put(EnchantRegister.getInstance().getEnchantmentFromID("execute"), 8);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("paralyze"), 5);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("execute"), 7);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("paralyze"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
             put(EnchantRegister.getInstance().getEnchantmentFromID("doublestrike"), 3);
             put(EnchantRegister.getInstance().getEnchantmentFromID("divineimmolation"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("insomnia"), 7);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("lifesteal"), 5);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("enrage"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("solitude"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("inversion"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("dominate"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("assassin"), 5);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("block"), 3);
         }};
     }
 
@@ -83,11 +74,16 @@ public class ChristmasHook extends AdminWeapon implements IVanillaEnchantments, 
 
     @Override
     public boolean equipHolyWhiteScroll() {
-        return true;
+        return false;
     }
 
     @Override
     public int equipWeaponOrb() {
-        return 11;
+        return 14;
+    }
+
+    @Override
+    public ArmorSet getArmorSet() {
+        return ArmorSetRegister.getInstance().getArmorSetFromID("phantom");
     }
 }

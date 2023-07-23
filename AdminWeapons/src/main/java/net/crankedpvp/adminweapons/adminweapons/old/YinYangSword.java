@@ -1,4 +1,4 @@
-package net.crankedpvp.adminweapons.adminweapons;
+package net.crankedpvp.adminweapons.adminweapons.old;
 
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
 import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
@@ -16,16 +16,16 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class YinYangAxe extends AdminWeapon implements ICustomEnchantments, IVanillaEnchantments {
+public class YinYangSword extends AdminWeapon implements ICustomEnchantments, IVanillaEnchantments {
 
     @Override
     public String getName() {
-        return "Yin Yang Axe";
+        return "Yin Yang Sword";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_AXE;
+        return Material.DIAMOND_SWORD;
     }
 
     @Override
@@ -39,7 +39,7 @@ public class YinYangAxe extends AdminWeapon implements ICustomEnchantments, IVan
                 "",
                 "&5Abilities:",
                 " &f• +6% Outgoing damage to enemy players",
-                " &f• -9% Incoming damage from players wielding swords",
+                " &f• -9% Incoming damage from players wielding axes",
                 " &f• Yin & Yang Mark Ability",
                 "",
                 "&dTwo halves that together &5complete &dwholeness",
@@ -64,22 +64,22 @@ public class YinYangAxe extends AdminWeapon implements ICustomEnchantments, IVan
 
             ItemStack itemStack = attackingPlayer.getItemInHand();
             if(itemStack == null || itemStack.getType() == Material.AIR) return;
-            if(itemStack.getType().name().endsWith("_SWORD")) super.getDamageHandler().reduceDamage(9, event, "Yin Yang Axe");
+            if(itemStack.getType().name().endsWith("_AXE")) super.getDamageHandler().reduceDamage(9, event, "Yin Yang Sword");
         }
     }
 
     @Override
     public Map<Enchantment, Integer> getCustomEnchantments() {
         return new HashMap<Enchantment, Integer>() {{
+            put(EnchantRegister.getInstance().getEnchantmentFromID("divineimmolation"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("execute"), 8);
             put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("antigank"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("barbarian"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("cleave"), 7);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("bleed"), 6);
             put(EnchantRegister.getInstance().getEnchantmentFromID("doublestrike"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("lifesteal"), 5);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("enrage"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("inversion"), 4);
         }};
     }
 

@@ -1,4 +1,4 @@
-package net.crankedpvp.adminweapons.adminweapons;
+package net.crankedpvp.adminweapons.adminweapons.old;
 
 import net.crankedpvp.adminweapons.cooldowns.AbilityCooldown;
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
