@@ -6,6 +6,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamag
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.Effect;
@@ -47,6 +48,7 @@ public class EnderShift extends ArmorIncomingPVPDamageEventEnchant implements Re
         if (super.isOnCooldown(victim)) return;
 
         if (Math.random() < procChance) {
+            victim.sendMessage(CC.translate(message));
             super.getDamageHandler().cancelDamage(event, this.getName());
             victim.playSound(victim.getLocation(), Sound.ENDERDRAGON_GROWL, 1.0F, 0.5F);
             PotionEffectUtils.addPotionEffect(victim, PotionEffectType.SPEED,  enchantInfo.getLevel() + 1, "endershift_speed", (enchantInfo.getLevel() + 1) * 20);
