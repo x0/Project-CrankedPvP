@@ -2,6 +2,7 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
+import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -17,9 +18,9 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class YijkiArmorSet extends ArmorSet implements Weapon, Listener, Heroic {
+public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, Heroic {
 
-    private final double damagePercentDecreaseFromPlayers = 30;
+    private final double damagePercentDecreaseFromPlayers = 25;
 
 
     @Override
@@ -48,7 +49,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Listener, Heroic 
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&f&lThe fabled robes of yijki."))
+                .setName(CC.translate("&f&lFabled Robes of Yijki."))
                 .addLoreLine(CC.translate("&fThe fabled robes of yijki."))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
@@ -68,7 +69,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Listener, Heroic 
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&f&lYIJKI SET BONUS"));
-        message.add(CC.translate("&f • &fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you."));
+        message.add(CC.translate("&f • &fEnemies deal 30% less damage to you."));
         message.add(CC.translate("&f • &fRevenge of Yijki Passive Ability."));
         message.add("");
         return message;
@@ -78,7 +79,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Listener, Heroic 
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
         lore.add(CC.translate("&f&lYIJKI SET BONUS"));
-        lore.add(CC.translate("&f • &fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you."));
+        lore.add(CC.translate("&f • &fEnemies deal 30% less damage to you."));
         lore.add(CC.translate("&f • &fRevenge of Yijki Passive Ability."));
         lore.add(CC.translate("&7&o(Requires all 4 yijki items.)"));
         return lore;
@@ -112,7 +113,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Listener, Heroic 
         lore.add(CC.translate("&7highly destructive dark magic."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&f&lYIJKI WEAPON BONUS"));
-        lore.add(CC.translate("&fDeal +20% damage to all enemies."));
+        lore.add(CC.translate("&fDeal +10% damage to all enemies."));
         lore.add(CC.translate("&f+25% Revenge of Yijki Ability."));
         lore.add(CC.translate("&7(&oRequires all 4 yijki set items.&7)"));
         return lore;
@@ -130,7 +131,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Listener, Heroic 
     public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
 
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(20, event, "YijkiWeapon");
+            super.getDamageHandler().increaseDamage(5, event, "YijkiWeapon");
         }
 
     }
@@ -138,5 +139,10 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Listener, Heroic 
     @Override
     public Color getColor() {
         return org.bukkit.Color.fromRGB(255, 255, 255);
+    }
+
+    @Override
+    public String getSwordName() {
+        return "&f&lYijki Dagger";
     }
 }

@@ -1,8 +1,6 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
-import net.crankedpvp.crankedarmor.struct.ArmorSet;
-import net.crankedpvp.crankedarmor.struct.Heroic;
-import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedarmor.struct.*;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Color;
@@ -17,10 +15,10 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class YetiArmorSet extends ArmorSet implements Weapon, Listener, Heroic {
+public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Heroic {
 
-    private final double damagePercentIncreaseToPlayers = 10;
-    private final double damagePercentDecreaseFromPlayers = 10;
+    private final double damagePercentIncreaseToPlayers = 8;
+    private final double damagePercentDecreaseFromPlayers = 8;
 
 
     @Override
@@ -69,8 +67,8 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Listener, Heroic {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&b&lYETI SET BONUS"));
-        message.add(CC.translate("&f • &bDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to all enemies."));
-        message.add(CC.translate("&f • &bEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you."));
+        message.add(CC.translate("&f • &bDeal +10% damage to all enemies."));
+        message.add(CC.translate("&f • &bEnemies deal 10% less damage to you."));
         message.add("");
         return message;
     }
@@ -79,8 +77,8 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Listener, Heroic {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
         lore.add(CC.translate("&b&lYETI SET BONUS"));
-        lore.add(CC.translate("&f • &bDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to all enemies."));
-        lore.add(CC.translate("&f • &bEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you."));
+        lore.add(CC.translate("&f • &bDeal +10% damage to all enemies."));
+        lore.add(CC.translate("&f • &bEnemies deal 10% less damage to you."));
         lore.add(CC.translate("&7&o(Requires all 4 yeti items.)"));
         return lore;
     }
@@ -130,7 +128,7 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Listener, Heroic {
     public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
 
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(7.5, event, "YetiWeapon");
+            super.getDamageHandler().increaseDamage(5, event, "YetiWeapon");
         }
 
     }
@@ -140,5 +138,11 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Listener, Heroic {
     @Override
     public Color getColor() {
         return org.bukkit.Color.fromRGB(0, 255, 255);
+    }
+
+
+    @Override
+    public String getAxeName() {
+        return "&b&lYeti Maul";
     }
 }

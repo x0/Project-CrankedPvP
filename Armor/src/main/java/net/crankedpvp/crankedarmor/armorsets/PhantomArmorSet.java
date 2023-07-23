@@ -2,6 +2,7 @@ package net.crankedpvp.crankedarmor.armorsets;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
+import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -17,9 +18,9 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PhantomArmorSet extends ArmorSet implements Weapon, Listener, Heroic {
+public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener, Heroic {
 
-    private final double damagePercentIncreaseToPlayers = 25;
+    private final double damagePercentIncreaseToPlayers = 15;
 
 
     @Override
@@ -68,7 +69,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Listener, Heroi
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&c&lPHANTOM SET BONUS"));
-        message.add(CC.translate("&f • &cDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to all enemies."));
+        message.add(CC.translate("&f • &cDeal +25% damage to all enemies."));
         message.add("");
         return message;
     }
@@ -77,7 +78,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Listener, Heroi
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lPHANTOM SET BONUS"));
-        lore.add(CC.translate("&f • &cDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to all enemies."));
+        lore.add(CC.translate("&f • &cDeal +25% damage to all enemies."));
         lore.add(CC.translate("&7&o(Requires all 4 phantom items.)"));
         return lore;
     }
@@ -127,7 +128,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Listener, Heroi
     public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
 
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(10, event, "PhantomWeapon");
+            super.getDamageHandler().increaseDamage(5, event, "PhantomWeapon");
         }
 
     }
@@ -138,4 +139,8 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Listener, Heroi
     }
 
 
+    @Override
+    public String getSwordName() {
+        return "&c&lPhantom Scythe";
+    }
 }
