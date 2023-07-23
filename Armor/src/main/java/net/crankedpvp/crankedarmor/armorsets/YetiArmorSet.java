@@ -69,8 +69,8 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Listener, Heroic {
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&b&lYETI SET BONUS"));
-        message.add(CC.translate("&bDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to all enemies."));
-        message.add(CC.translate("&bEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you."));
+        message.add(CC.translate("&f • &bDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to all enemies."));
+        message.add(CC.translate("&f • &bEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you."));
         message.add("");
         return message;
     }
@@ -79,8 +79,8 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Listener, Heroic {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
         lore.add(CC.translate("&b&lYETI SET BONUS"));
-        lore.add(CC.translate("&bDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to all enemies."));
-        lore.add(CC.translate("&bEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you."));
+        lore.add(CC.translate("&f • &bDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to all enemies."));
+        lore.add(CC.translate("&f • &bEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you."));
         lore.add(CC.translate("&7&o(Requires all 4 yeti items.)"));
         return lore;
     }

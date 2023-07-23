@@ -31,8 +31,8 @@ public class ArmorSetRegister {
 
 
 
-
-        //this.registerAll(new DiabloArmorSet(), new FortuneArmorSet(), new InfernoArmorSet(), new KothArmorSet(), new LeviathanArmorSet(), new MarksmanArmorSet(), new OrcArmorSet(),
+        //cadia sets
+        //this.registerAll(new DiabloArmorSet(), new FortuneArmorSet(), new InfernoArmorSet(), new CadiaKothArmorSet(), new LeviathanArmorSet(), new MarksmanArmorSet(), new OrcArmorSet(),
                 //new PirateArmorSet(), new RavagerArmorSet(), new RoverArmorSet(), new WraithArmorSet());
     }
 

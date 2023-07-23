@@ -1,7 +1,7 @@
 package net.crankedpvp.crankedarmor.armorsets.old;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
-import net.crankedpvp.crankedarmor.cooldowns.LucidAbilityCooldown;
+import net.crankedpvp.crankedarmor.cooldowns.old.LucidAbilityCooldown;
 import net.crankedpvp.crankedarmor.listeners.SpectreSetListener;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;

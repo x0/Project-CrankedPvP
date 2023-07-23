@@ -2,7 +2,7 @@ package net.crankedpvp.crankedarmor.armorsets.old;
 
 import com.google.common.collect.Lists;
 import net.crankedpvp.crankedarmor.CrankedArmor;
-import net.crankedpvp.crankedarmor.cooldowns.ReaperAbilityCooldown;
+import net.crankedpvp.crankedarmor.cooldowns.old.ReaperAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;

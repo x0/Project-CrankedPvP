@@ -1,7 +1,7 @@
 package net.crankedpvp.crankedarmor.managers;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
-import net.crankedpvp.crankedarmor.cooldowns.HeadlessAbilityCooldown;
+import net.crankedpvp.crankedarmor.cooldowns.old.HeadlessAbilityCooldown;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;

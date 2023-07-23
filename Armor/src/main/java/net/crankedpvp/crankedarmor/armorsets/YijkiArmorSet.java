@@ -68,8 +68,8 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Listener, Heroic 
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&f&lYIJKI SET BONUS"));
-        message.add(CC.translate("&fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you."));
-        message.add(CC.translate("Revenge of Yijki Passive Ability."));
+        message.add(CC.translate("&f • &fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you."));
+        message.add(CC.translate("&f • &fRevenge of Yijki Passive Ability."));
         message.add("");
         return message;
     }
@@ -78,8 +78,8 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Listener, Heroic 
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
         lore.add(CC.translate("&f&lYIJKI SET BONUS"));
-        lore.add(CC.translate("&fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you."));
-        lore.add(CC.translate("&fRevenge of Yijki Passive Ability."));
+        lore.add(CC.translate("&f • &fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you."));
+        lore.add(CC.translate("&f • &fRevenge of Yijki Passive Ability."));
         lore.add(CC.translate("&7&o(Requires all 4 yijki items.)"));
         return lore;
     }
@@ -112,7 +112,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Listener, Heroic 
         lore.add(CC.translate("&7highly destructive dark magic."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&f&lYIJKI WEAPON BONUS"));
-        lore.add(CC.translate("&ffDeal +20% damage to all enemies."));
+        lore.add(CC.translate("&fDeal +20% damage to all enemies."));
         lore.add(CC.translate("&f+25% Revenge of Yijki Ability."));
         lore.add(CC.translate("&7(&oRequires all 4 yijki set items.&7)"));
         return lore;

@@ -68,7 +68,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Listener, Heroi
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&c&lPHANTOM SET BONUS"));
-        message.add(CC.translate("&cDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to all enemies."));
+        message.add(CC.translate("&f • &cDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to all enemies."));
         message.add("");
         return message;
     }
@@ -77,7 +77,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Listener, Heroi
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lPHANTOM SET BONUS"));
-        lore.add(CC.translate("&cDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to all enemies."));
+        lore.add(CC.translate("&f • &cDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to all enemies."));
         lore.add(CC.translate("&7&o(Requires all 4 phantom items.)"));
         return lore;
     }

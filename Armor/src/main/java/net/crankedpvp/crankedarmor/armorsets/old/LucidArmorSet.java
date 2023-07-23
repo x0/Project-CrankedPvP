@@ -1,7 +1,7 @@
 package net.crankedpvp.crankedarmor.armorsets.old;
 
 import io.netty.util.internal.ThreadLocalRandom;
-import net.crankedpvp.crankedarmor.cooldowns.LucidAbilityCooldown;
+import net.crankedpvp.crankedarmor.cooldowns.old.LucidAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Weapon;

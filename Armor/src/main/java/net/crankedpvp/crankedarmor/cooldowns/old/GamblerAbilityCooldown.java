@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedarmor.cooldowns;
+package net.crankedpvp.crankedarmor.cooldowns.old;
 
 import net.crankedpvp.crankedutils.utils.cache.cooldown.CurrentCooldown;
 
