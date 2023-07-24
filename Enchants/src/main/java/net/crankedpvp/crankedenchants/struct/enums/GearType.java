@@ -14,7 +14,7 @@ public enum GearType {
     CHESTPLATE(Material.DIAMOND_CHESTPLATE, true, Material.LEATHER_CHESTPLATE, Material.IRON_CHESTPLATE, Material.CHAINMAIL_CHESTPLATE, Material.GOLD_CHESTPLATE, Material.DIAMOND_CHESTPLATE),
     LEGGINGS(Material.DIAMOND_LEGGINGS, true, Material.LEATHER_LEGGINGS, Material.IRON_LEGGINGS, Material.CHAINMAIL_LEGGINGS, Material.GOLD_LEGGINGS, Material.DIAMOND_LEGGINGS),
     BOOTS(Material.DIAMOND_BOOTS, true, Material.LEATHER_BOOTS, Material.IRON_BOOTS, Material.CHAINMAIL_BOOTS, Material.GOLD_BOOTS, Material.DIAMOND_BOOTS),
-    SWORD(Material.DIAMOND_SWORD, true, Material.WOOD_SWORD, Material.IRON_SWORD, Material.STONE_SWORD, Material.GOLD_SWORD, Material.DIAMOND_SWORD, Material.DIAMOND_HOE),
+    SWORD(Material.DIAMOND_SWORD, true, Material.WOOD_SWORD, Material.IRON_SWORD, Material.STONE_SWORD, Material.GOLD_SWORD, Material.DIAMOND_SWORD, Material.DIAMOND_HOE, Material.GOLD_HOE),
     BOW(Material.BOW,true, Material.BOW),
     PICKAXE(Material.DIAMOND_PICKAXE, true, Material.WOOD_PICKAXE, Material.IRON_PICKAXE, Material.STONE_PICKAXE, Material.GOLD_PICKAXE, Material.DIAMOND_PICKAXE),
     SHOVEL(Material.DIAMOND_SPADE, true, Material.WOOD_SPADE, Material.IRON_SPADE, Material.STONE_SPADE, Material.GOLD_SPADE, Material.DIAMOND_SPADE),

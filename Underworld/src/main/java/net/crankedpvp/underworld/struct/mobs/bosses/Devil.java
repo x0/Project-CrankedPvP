@@ -30,6 +30,9 @@ public class Devil  extends UnderworldBoss {
     private double maxExp = 1500.0;
     @ConfigValue
     private int health = 375;
+    @ConfigValue
+    private double chanceToGetKey = 0.5;
+
 
     @Override
     public String getName() {
@@ -174,5 +177,9 @@ public class Devil  extends UnderworldBoss {
     @Override
     public double getMaxExp() {
         return this.maxExp;
+    }
+
+    public double chanceToGetReward() {
+        return this.chanceToGetKey;
     }
 }

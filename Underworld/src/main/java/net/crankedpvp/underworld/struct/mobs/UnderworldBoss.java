@@ -1,9 +1,6 @@
 package net.crankedpvp.underworld.struct.mobs;
 
 import net.crankedpvp.bosses.struct.Boss;
-import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
-import net.crankedpvp.storageutils.utils.LocationDeserializer;
-import net.crankedpvp.storageutils.utils.LocationSerializer;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.eventmanager.manager.EventManager;
 import net.crankedpvp.underworld.eventmanager.struct.EventType;
@@ -11,7 +8,6 @@ import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.Location;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.metadata.FixedMetadataValue;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -53,5 +49,4 @@ public abstract class UnderworldBoss extends Boss {
         if(eventManager.isActive(EventType.UNDERWORLD_EXP)) exp = exp * eventManager.getMultiplier(EventType.UNDERWORLD_EXP);
         return exp;
     }
-
 }

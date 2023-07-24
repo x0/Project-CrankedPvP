@@ -30,6 +30,8 @@ public class Wraith extends UnderworldBoss {
     private double maxExp = 750.0;
     @ConfigValue
     private int health = 300;
+    @ConfigValue
+    private double chanceToGetKey = 0.5;
 
     @Override
     public String getName() {
@@ -170,5 +172,9 @@ public class Wraith extends UnderworldBoss {
     @Override
     public double getMaxExp() {
         return this.maxExp;
+    }
+
+    public double chanceToGetReward() {
+        return this.chanceToGetKey;
     }
 }

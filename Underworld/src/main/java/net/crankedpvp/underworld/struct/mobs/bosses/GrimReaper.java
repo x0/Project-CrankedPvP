@@ -30,6 +30,8 @@ public class GrimReaper extends UnderworldBoss {
     private double maxExp = 2500.0;
     @ConfigValue
     private int health = 500;
+    @ConfigValue
+    private double chanceToGetKey = 0.5;
 
     @Override
     public String getName() {
@@ -170,5 +172,9 @@ public class GrimReaper extends UnderworldBoss {
     @Override
     public double getMaxExp() {
         return this.maxExp;
+    }
+
+    public double chanceToGetReward() {
+        return this.chanceToGetKey;
     }
 }

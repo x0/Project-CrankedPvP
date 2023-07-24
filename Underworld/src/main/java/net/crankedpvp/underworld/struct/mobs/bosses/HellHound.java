@@ -28,6 +28,8 @@ public class HellHound extends UnderworldBoss {
     private double maxExp = 500;
     @ConfigValue
     private int health = 175;
+    @ConfigValue
+    private double chanceToGetKey = 0.5;
 
     @Override
     public String getName() {
@@ -167,5 +169,9 @@ public class HellHound extends UnderworldBoss {
     @Override
     public double getMaxExp() {
         return this.maxExp;
+    }
+
+    public double chanceToGetReward() {
+        return this.chanceToGetKey;
     }
 }

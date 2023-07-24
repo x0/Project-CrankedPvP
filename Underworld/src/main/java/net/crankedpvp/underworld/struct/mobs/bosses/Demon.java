@@ -31,6 +31,8 @@ public class Demon extends UnderworldBoss {
     private double maxExp = 1000.0;
     @ConfigValue
     private int health = 325;
+    @ConfigValue
+    private double chanceToGetKey = 0.5;
 
     @Override
     public String getName() {
@@ -175,5 +177,9 @@ public class Demon extends UnderworldBoss {
     @Override
     public double getMaxExp() {
         return this.maxExp;
+    }
+
+    public double chanceToGetReward() {
+        return this.chanceToGetKey;
     }
 }

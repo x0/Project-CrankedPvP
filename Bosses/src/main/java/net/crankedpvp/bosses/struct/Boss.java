@@ -91,6 +91,10 @@ public abstract class Boss implements Listener {
 
     protected abstract void afterSpawn(LivingEntity livingEntity);
 
+    public double chanceToGetReward() {
+        return 1;
+    }
+
     public void onIncomingDamage(EntityDamageByEntityEvent event, LivingEntity bossEntity, Player player) {
         BossPhaseInfo bossPhaseInfo = this.fightPhases.get(this.getBossPhase(bossEntity));
         BossPhase bossPhase = this.getBossPhase(bossEntity);
@@ -139,7 +143,7 @@ public abstract class Boss implements Listener {
     }
 
     public LivingEntity spawnBoss(Location spawnLocation) {
-        String[] disabledWorlds = new String[]{"world_outpost", "desert_world", "Desert"};
+        String[] disabledWorlds = new String[]{"world_outpost", "desert_world", "Desert", "world_routpost"};
         if(Arrays.stream(disabledWorlds).anyMatch(worldName -> worldName.equals(spawnLocation.getWorld().getName()))) {
             System.out.println("Disabling boss spawn of boss: " + this.getName() + " at " + LocationUtils.locationToFancy(spawnLocation) + " due to being a disabled world");
             return null;
@@ -168,22 +172,24 @@ public abstract class Boss implements Listener {
         return boss;
     }
 
-
-
-
     public void giveLootToPlayer(final Player player, final LootTableType lootTableType) {
+        if (player == null) return;
 
         if (this instanceof LootTableLoot) {
             for(int i = 0; i < this.getRewardAmount(); i++) {
-                final ItemStack itemStack = LootTableAPI.getRandomLootItem(lootTableType);
-                PlayerUtils.giveOrDropProtectedItem(player, itemStack, 5);
+                if (Math.random() < chanceToGetReward()) {
+                    final ItemStack itemStack = LootTableAPI.getRandomLootItem(lootTableType);
+                    PlayerUtils.giveOrDropProtectedItem(player, itemStack, 5);
+                }
             }
             return;
         }
 
         for(int i = 0; i < this.getRewardAmount(); i++) {
-            PlayerUtils.giveOrDropProtectedItem(player, CrateKeyItem.getItem(CrateKeyType.valueOf(lootTableType.name())), 5);
-            player.getLocation().getWorld().playSound(player.getLocation(), this.getDeathSound(), 1, 1);
+            if (Math.random() < chanceToGetReward()) {
+                PlayerUtils.giveOrDropProtectedItem(player, CrateKeyItem.getItem(CrateKeyType.valueOf(lootTableType.name())), 5);
+                player.getLocation().getWorld().playSound(player.getLocation(), this.getDeathSound(), 1, 1);
+            }
         }
     }
 
