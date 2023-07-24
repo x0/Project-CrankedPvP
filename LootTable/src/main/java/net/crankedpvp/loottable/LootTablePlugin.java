@@ -38,9 +38,7 @@ public class LootTablePlugin extends JavaPlugin {
         registerCommandCompletion();
         commandManager.register(new LootTableCommand());
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, ()-> {
-            System.out.println("[LootTable] Started auto saving");
             lootTableManager.saveAll();
-            System.out.println("[LootTable] Finished auto saving");
 
         }, 60L, 10*20*60);
     }

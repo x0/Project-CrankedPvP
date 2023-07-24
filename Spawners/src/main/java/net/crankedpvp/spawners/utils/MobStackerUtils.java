@@ -18,7 +18,6 @@ import org.bukkit.event.entity.SpawnerSpawnEvent;
 
 import java.util.HashMap;
 import java.util.List;
-import java.util.UUID;
 
 
 public class MobStackerUtils {
@@ -38,7 +37,6 @@ public class MobStackerUtils {
                 }
                 stackMobs(entity);
             }
-            System.out.println("[Spawner] Attempting to stack nearby entities!");
         }, 40L, delayS * 20L);
     }
 

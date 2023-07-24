@@ -23,9 +23,7 @@ public class LootFilterPlugin extends JavaPlugin {
         this.commandManager = new CommandManager(this);
         this.commandManager.register(new LootFilterCommand());
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, () -> {
-            System.out.println("[LootFilter] Started auto saving lootfilter data");
             lootFilterManager.saveAll();
-            System.out.println("[LootFilter] Finished auto saving lootfilter data");
         },60L, 10*20*60);
     }
 

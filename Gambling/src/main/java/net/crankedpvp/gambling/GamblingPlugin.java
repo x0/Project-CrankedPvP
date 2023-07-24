@@ -5,7 +5,6 @@ import lombok.Setter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
-import net.crankedpvp.gambling.bombs.commands.BombsCommand;
 import net.crankedpvp.gambling.coinflip.commands.CommandCoinFlip;
 import net.crankedpvp.gambling.coinflip.listeners.InventoryListener;
 import net.crankedpvp.gambling.coinflip.listeners.PlayerListener;
@@ -91,10 +90,7 @@ public class GamblingPlugin extends JavaPlugin {
         this.getServer().getScheduler().runTaskLater(this, () -> new CrashTask(this).initializeGame(), 60L);
 
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, ()-> {
-            System.out.println("[Gamble] Started auto saving stats");
             gambleManager.saveAll();
-            System.out.println("[Gamble] Finished auto saving stats");
-
         }, 60L, 10*20*60);
 
         this.setOverallCrashLosings(getConfig().getLong("CRASH-LOSINGS"));

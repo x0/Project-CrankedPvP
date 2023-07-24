@@ -31,10 +31,7 @@ public class CrankedRevivePlugin extends JavaPlugin {
         commandManager.register(new ReviveCommand(this));
         PluginUtils.registerListeners(this, new PlayerDeathListener(this));
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, () -> {
-            System.out.println("[Revive] Started auto saving revive logs");
             this.reviveManager.saveAll();
-            System.out.println("[Revive] Finished auto saving revive logs");
-
         }, 60L, 10 * 20 * 60);
     }
 

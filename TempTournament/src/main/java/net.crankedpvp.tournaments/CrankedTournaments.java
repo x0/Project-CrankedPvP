@@ -44,11 +44,7 @@ public class CrankedTournaments extends JavaPlugin {
 
 
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, ()-> {
-            System.out.println("[Tournaments] Started auto saving tournament data");
-
             getTournamentManager().saveAll();
-            System.out.println("[Tournaments] Finished auto saving tournament data");
-
         },60L, 20L*10);
     }
 

@@ -7,7 +7,6 @@ import net.crankedpvp.collect.listeners.PlayerListener;
 import net.crankedpvp.collect.struct.CollectCategory;
 import net.crankedpvp.collect.struct.CollectManager;
 import net.crankedpvp.collect.struct.PlayerCollect;
-import net.crankedpvp.storageutils.StorageUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -29,9 +28,7 @@ public class CollectPlugin extends JavaPlugin {
         this.registerCommands();
         Bukkit.getPluginManager().registerEvents(new PlayerListener(), this);
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, ()-> {
-            System.out.println("[Collect] Started auto saving all collects");
             collectManager.saveAll();
-            System.out.println("[Collect] Finished auto saving all collects");
             final OfflinePlayer[] onlinePlayers = Bukkit.getOfflinePlayers();
             for (OfflinePlayer player : onlinePlayers) {
                 UUID uuid = player.getUniqueId();

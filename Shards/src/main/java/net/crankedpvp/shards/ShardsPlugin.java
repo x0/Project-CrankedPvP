@@ -46,9 +46,7 @@ public class ShardsPlugin extends JavaPlugin {
         this.commandManager.register(new ShardsCommand(this), new ShardsAdminCommand());
 
         Bukkit.getScheduler().runTaskTimer(this, ()-> {
-            System.out.println("[Shards] Started auto saving");
             shardsManager.saveAll();
-            System.out.println("[Shards] Finished auto saving");
         }, 60L, 5*20*60);
     }
 
