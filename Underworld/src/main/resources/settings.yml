@@ -1,4 +1,11 @@
 underworld:
+  warps:
+    - "world_underworld:0:100:0:0:0"
+    - "world_underworld:0:100:0:0:0"
+    - "world_underworld:0:100:0:0:0"
+    - "world_underworld:0:100:0:0:0"
+    - "world_underworld:0:100:0:0:0"
+    - "world_underworld:0:100:0:0:0"
   max-level: 16
   blacklisted-commands:
     - f claim
@@ -7,3 +14,31 @@ underworld:
     - spawn
     - warp
     - home
+    - pin
+    - msg
+    - r
+    - uw
+    - underworld
+    - trash
+    - invsee
+    - f c f
+    - f c p
+    - f c a
+    - tempmute
+    - mute
+    - tempban
+    - ban
+    - warn
+    - sc
+    - staffchat
+    - hist
+    - dupeip
+    - alts
+    - ft
+    - filter
+    - f who
+    - f kick
+    - f ban
+    - f promote
+    - f mod
+    - logs

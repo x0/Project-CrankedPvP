@@ -21,6 +21,7 @@ import net.crankedpvp.underworld.struct.typeadapters.UnderworldPlayerGearSeriali
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import net.crankedpvp.underworld.tasks.UnderworldWarpTask;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -69,14 +70,9 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
         this.resetBanTime();
     }
 
-    public void warpToTheUnderworld() {
+    public void warpToTheUnderworld(Location location) {
         if (CooldownUtils.isCooldownActive(this.getPlayer(), UnderworldWarpCooldown.COOLDOWN_NAME)) {
             this.getPlayer().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You already have an active teleportation request."));
-            return;
-        }
-
-        if (this.getPlayer().getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) {
-            this.getPlayer().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You are already in the underworld."));
             return;
         }
 
@@ -87,7 +83,7 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
 
         if (this.getPlayer().hasPermission("underworld.admin")) {
             this.getPlayer().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You were warped instantly because you have the \"cranked.admin\" permission."));
-            this.getPlayer().teleport(UnderworldPlugin.UNDERWORLD_SPAWN_LOCATION);
+            this.getPlayer().teleport(location);
             UnderworldPlugin.getInstance().getEventManager().sendAllEventsMessage(Collections.singletonList(this.getPlayer()));
             this.giveGear();
             return;
@@ -99,7 +95,7 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
             return;
         }
 
-        new UnderworldWarpTask(this.getPlayer(), this).runTaskTimer(UnderworldPlugin.getInstance(), 0L, 20L);
+        new UnderworldWarpTask(this.getPlayer(), this, location).runTaskTimer(UnderworldPlugin.getInstance(), 0L, 20L);
     }
 
     public int giveRandomAmountOfEssence() {

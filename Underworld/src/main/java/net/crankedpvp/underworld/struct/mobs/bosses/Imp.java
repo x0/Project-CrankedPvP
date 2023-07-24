@@ -20,6 +20,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 public class Imp extends UnderworldBoss {
 
@@ -33,6 +34,17 @@ public class Imp extends UnderworldBoss {
     private int health = 25;
     @ConfigValue
     private double chanceToGetKey = 0.5;
+
+    private static final String[] headSkins = new String[] {
+            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzVhNWVjZjNkMGIwNjU5OWE1NmY2NDhiZjY0MzM1OWUwZTg0YTg1MjVhM2UwMzYwNTQ1OTgyOTc3Mjk1ODY4NyJ9fX0=",
+            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWE3ZDU5NGUxODc4MjYyOWVjMTIwYWFlODBmZjg2OWJmMTg1ZTMwYzg5OWEyZmEzYzNiN2U1ZTk4NzAwNTE3In19fQ==",
+            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWUwMGI3MzMzMmQ1ZDc2Yzc0NzY2ODAyOTZiNGMzNmNiZmQ3YWM1MDI0NjMyYjcyYjVmMDQ1NjQ4YTRlMDVkYiJ9fX0=",
+            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTMzMzBhZGMxNTZkOTlhOGYxZTQzM2RjMDMxODNjMzBmMDI3YmE2NWJkZjM5NWIwODI3ZWZjY2ZjZWRlNDJkMSJ9fX0=",
+            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWVkODBiZjk5ZGZiMDc1MTkyYjAyYTVkZDZiZjkxZWRkZDRjYjFmNDgxODkyMzIxMjExZmUyMTQyZDlkZjIyYyJ9fX0=",
+            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzhjNGE2NDFmMDE1N2ZlZTNmMzhkYmM5YmY2OWE0MmE0MjhlNzQ1MDMxM2IxZTRlMGJlMTJiZGFhMDYifX19",
+            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTFhOWZjNDY5ZmRhM2RmMjk3M2JlNjkzM2VhMTdlMWMxYTJhNDRmMTQ2OGU2NmNlYmI4N2FiOTM0OWEzYzA0In19fQ==",
+            "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmE5ZjAwNDZkYTQ1ZGYzNjM2YzE3OGJjZGViYjEyMWRiNGJkMTQ3M2Y2ZDQ5NWFjNDk3MmQyYzM3YTNhMTM0MyJ9fX0="
+    };
 
     @Override
     public String getName() {
@@ -55,7 +67,6 @@ public class Imp extends UnderworldBoss {
                 .boots(new ItemBuilder(Material.GOLD_BOOTS))
                 .leggings(new ItemBuilder(Material.GOLD_LEGGINGS))
                 .chestplate(new ItemBuilder(Material.GOLD_CHESTPLATE))
-                .helmet(new ItemBuilder(SkullUtils.getSkull("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzhjNGE2NDFmMDE1N2ZlZTNmMzhkYmM5YmY2OWE0MmE0MjhlNzQ1MDMxM2IxZTRlMGJlMTJiZGFhMDYifX19")))
                 .weapon(new ItemBuilder(Material.GOLD_HOE))
                 .build();
     }
@@ -105,7 +116,7 @@ public class Imp extends UnderworldBoss {
 
     @Override
     public EntityType getEntityType() {
-        return EntityType.ZOMBIE;
+        return EntityType.PIG_ZOMBIE;
     }
 
     @Override
@@ -160,7 +171,7 @@ public class Imp extends UnderworldBoss {
 
     @Override
     protected void afterSpawn(LivingEntity livingEntity) {
-
+        livingEntity.getEquipment().setHelmet(new ItemBuilder(SkullUtils.getSkull(this.getRandomHead())).build());
     }
 
     @Override
@@ -180,5 +191,10 @@ public class Imp extends UnderworldBoss {
 
     public double chanceToGetReward() {
         return this.chanceToGetKey;
+    }
+
+    public String getRandomHead() {
+        Random random = new Random();
+        return headSkins[random.nextInt(headSkins.length)];
     }
 }

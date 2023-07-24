@@ -139,9 +139,9 @@ public class UnderworldUI {
         return new GuiItem(itemBuilder.colorize().build(), event -> {
             if (!(event.getWhoClicked() instanceof Player)) return;
 
-            UnderworldPlayer underworldPlayer = UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate((Player) event.getWhoClicked());
-            underworldPlayer.warpToTheUnderworld();
-            event.getWhoClicked().closeInventory();
+           event.getWhoClicked().closeInventory();
+           UnderworldWarpsUI underworldWarpsUI = new UnderworldWarpsUI();
+           underworldWarpsUI.getUnderworldInventory().open(player);
         });
     }
 

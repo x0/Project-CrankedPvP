@@ -69,7 +69,7 @@ public class UnderworldMobListener implements Listener {
             UnderworldPlayer underworldPlayer = this.underworldPlayerManager.getOrCreate(player);
             UnderworldLevel underworldLevel = this.underworldLevelManager.getFromCache(underworldPlayer.getNextLevel());
 
-            int shardAmount = ThreadLocalRandom.current().nextInt(15, 20) + 6 * (underworldBoss.getWaveSpawnerTier().ordinal() + 1);
+            int shardAmount = ThreadLocalRandom.current().nextInt(4, 12) + 8 * (underworldBoss.getWaveSpawnerTier().ordinal() + 1);
             ShardsAPI.addShards(player, shardAmount);
             if (player.isOnline() && underworldPlayer.isInUnderworld()) {
                 DamageIndicatorsUtil.showToPlayer(event.getEntity(), player, CC.translate("&a&l+" + NumberUtils.formatMoney(exp) + " EXP"));

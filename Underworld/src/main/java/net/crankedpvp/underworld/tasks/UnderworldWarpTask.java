@@ -19,7 +19,7 @@ public class UnderworldWarpTask extends BukkitRunnable {
     private int teleportWarmupTime;
     private final Location location;
 
-    public UnderworldWarpTask(Player player, UnderworldPlayer underworldPlayer) {
+    public UnderworldWarpTask(Player player, UnderworldPlayer underworldPlayer, Location location) {
         this.player = player;
         this.underworldPlayer = underworldPlayer;
         this.teleportWarmupTime = 5;
@@ -54,7 +54,7 @@ public class UnderworldWarpTask extends BukkitRunnable {
                 return;
             }
 
-            this.player.teleport(UnderworldPlugin.UNDERWORLD_SPAWN_LOCATION);
+            this.player.teleport(this.location);
             this.player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7Warping you to the &cUnderworld&7."));
             this.player.setFlying(false);
             this.player.setAllowFlight(false);

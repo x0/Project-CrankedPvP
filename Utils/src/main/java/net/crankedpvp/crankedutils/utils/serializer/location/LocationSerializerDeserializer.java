@@ -4,6 +4,9 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class LocationSerializerDeserializer {
 
     public static String serialize(Location obj) {
@@ -40,4 +43,10 @@ public class LocationSerializerDeserializer {
 
         return null;
     }
+
+   public static List<Location> deserializeArray(List<String> strings) {
+      return strings.stream()
+              .map(LocationSerializerDeserializer::deserialize)
+              .collect(Collectors.toList());
+   }
 }

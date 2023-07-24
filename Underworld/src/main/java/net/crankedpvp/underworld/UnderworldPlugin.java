@@ -7,7 +7,7 @@ import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.bosses.struct.BossRegister;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
-import net.crankedpvp.cratekeys.enums.CrateKeyType;
+import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.gson.Gson;
 import net.crankedpvp.storageutils.utils.ItemStackDeserializer;
@@ -29,25 +29,26 @@ import net.crankedpvp.underworld.struct.config.ConfigManager;
 import net.crankedpvp.underworld.struct.enchants.*;
 import net.crankedpvp.underworld.struct.gear.UnderworldGearManager;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
-import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
 import net.crankedpvp.underworld.struct.mobs.bosses.*;
-import net.crankedpvp.underworld.struct.typeadapters.*;
+import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
+import net.crankedpvp.underworld.struct.typeadapters.BossDeserializer;
+import net.crankedpvp.underworld.struct.typeadapters.BossSerializer;
+import net.crankedpvp.underworld.struct.typeadapters.UnderworldPlayerGearSerializer;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerManager;
 import net.crankedpvp.underworld.tasks.UnderworldPlayersSaveTask;
 import net.crankedpvp.underworld.tasks.WaveSpawnerHologramUpdateTask;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.LivingEntity;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.List;
 
 @Getter
 public class UnderworldPlugin extends JavaPlugin {
 
     public final static String UNDERWORLD_WORLD_NAME = "world_underworld";
-    public static Location UNDERWORLD_SPAWN_LOCATION;
+    public static List<Location> UNDERWORLD_SPAWN_LOCATIONS;
 
     @Getter
     private static UnderworldPlugin instance;
@@ -65,7 +66,6 @@ public class UnderworldPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         instance = this;
-        UNDERWORLD_SPAWN_LOCATION = new Location(Bukkit.getWorld(UNDERWORLD_WORLD_NAME), -169.5, 103.1, -110.5, (float) 130.0, (float) 0.5);
 
         BossRegister.getInstance().registerAll(new Wraith(), new Demon(), new GrimReaper(), new HellHound(), new Imp(), new Devil(), new Loki());
         EnchantRegister.getInstance().registerAll(new Collector(), new Scavenger(), new LevelUp(), new Hunter(), new Gatherer(), new Shield(), new Grace(), new Banish());
@@ -85,7 +85,9 @@ public class UnderworldPlugin extends JavaPlugin {
         this.configManager = new ConfigManager(this);
         this.configManager.setupFiles();
 
-        this.waveSpawnerManager = new WaveSpawnerManager(this);
+        this.updateUnderworldWarpLocations();
+
+                this.waveSpawnerManager = new WaveSpawnerManager(this);
         this.waveSpawnerManager.loadAll();
         this.waveSpawnerManager.loadAllHolograms();
         this.waveSpawnerManager.loadDefaultWaveSpawnerValues();
@@ -139,5 +141,13 @@ public class UnderworldPlugin extends JavaPlugin {
             EventType eventType = EventType.valueOf(String.valueOf(argument).toUpperCase());
             return new TypeResult(eventType, argument);
         });
+    }
+
+    public void updateUnderworldWarpLocations() {
+        List<String> underworldWarpsLocationsAsString = this.configManager.getConfig(ConfigManager.ConfigFile.SETTINGS)
+                .getConfigurationSection("underworld")
+                .getStringList("warps");
+
+        UNDERWORLD_SPAWN_LOCATIONS = LocationSerializerDeserializer.deserializeArray(underworldWarpsLocationsAsString);
     }
 }

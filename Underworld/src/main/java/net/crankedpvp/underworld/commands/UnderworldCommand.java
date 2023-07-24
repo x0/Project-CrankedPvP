@@ -2,10 +2,7 @@ package net.crankedpvp.underworld.commands;
 
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
-import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.StringUtils;
-import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.eventmanager.struct.EventType;
 import net.crankedpvp.underworld.eventmanager.struct.UnderworldEvent;
@@ -19,7 +16,6 @@ import org.bukkit.entity.Player;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.concurrent.TimeUnit;
 
 @Command("underworld")
 @Alias({"uw", "underw", "worldunder", "expedition", "expeditions"})
@@ -45,6 +41,7 @@ public class UnderworldCommand extends CommandBase {
         sender.sendMessage(CC.translate("&aReloading the shit... be patient..."));
         this.plugin.getConfigManager().reloadFiles();
         this.plugin.getUnderworldGearManager().reloadPricesAndTypes();
+        this.plugin.updateUnderworldWarpLocations();
         sender.sendMessage(CC.translate("&aReloaded"));
     }
 
