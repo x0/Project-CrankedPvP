@@ -28,11 +28,13 @@ public class WarpGUI {
         ItemStack nether = new ItemBuilder(Material.NETHERRACK, CC.translate("&4&lNether Warp"), CC.translate("&7Click to teleport to this warp")).build();
         ItemStack flat = new ItemBuilder(Material.RED_SANDSTONE, CC.translate("&6&lFlat World"), CC.translate("&7Click to teleport to this warp")).build();
         ItemStack koth = new ItemBuilder(Material.STICK, CC.translate("&d&lKoth Warp"), CC.translate("&7Click to teleport to this warp")).build();
+        ItemStack routpost = new ItemBuilder(Material.TNT, CC.translate("&c&lRaiding Outpost World"), CC.translate("&7Click to teleport to this warp")).build();
 
         warpUI.setItem(1, 1, new GuiItem((desert), event -> player.performCommand("warp desert")));
         warpUI.setItem(1, 2, new GuiItem((crates), event -> player.performCommand("warp crates")));
         warpUI.setItem(1, 3, new GuiItem((flat), event -> player.performCommand("warp flat")));
         warpUI.setItem(1, 4, new GuiItem((koth), event -> player.performCommand("warp koth")));
         warpUI.setItem(1, 5, new GuiItem((nether), event -> player.performCommand("warp nether")));
+        warpUI.setItem(1, 6, new GuiItem((routpost), event -> player.performCommand("warp routpost")));
     }
 }
