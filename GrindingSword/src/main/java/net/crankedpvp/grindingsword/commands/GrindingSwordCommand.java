@@ -8,6 +8,7 @@ import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.grindingsword.GrindingSwordAPI;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -18,6 +19,7 @@ import java.util.UUID;
 public class GrindingSwordCommand extends CommandBase {
 
     @Default
+    @Permission("cranked.admin")
     public void defaultCommand(final CommandSender commandSender, @Optional Player receiver) {
 
         if(receiver == null) {
@@ -28,8 +30,16 @@ public class GrindingSwordCommand extends CommandBase {
             receiver = (Player) commandSender;
         }
 
-        ItemBuilder itemBuilder = new ItemBuilder(Material.GOLD_SWORD, "&c&lCranked &f&lGrinding &c&lSword");
+        ItemBuilder itemBuilder = new ItemBuilder(Material.GOLD_SWORD, "&4&lGrinding&8 &8➥ &f&lSword",
+                "", "&7&oAn upgradeable sword used to",
+                "&7&omake the most out of grinding...",
+                "",
+                "&4Enchantments:",
+                "",
+                "&7&nShift Right-Click&r &7to &fupgrade &7this weapon");
 
+        itemBuilder.addEnchantment(Enchantment.DAMAGE_ALL, 5);
+        itemBuilder.setUnbreakable(true);
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         nbtItem.setString("crankedCustomItem", "grindingSword");
         nbtItem.setString("grindingSwordUUID", UUID.randomUUID().toString());

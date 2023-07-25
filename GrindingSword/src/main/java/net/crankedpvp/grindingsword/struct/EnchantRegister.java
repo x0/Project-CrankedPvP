@@ -4,6 +4,8 @@ package net.crankedpvp.grindingsword.struct;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Maps;
 import net.crankedpvp.grindingsword.GrindingSwordPlugin;
+import net.crankedpvp.grindingsword.enchants.Inquisitive;
+import net.crankedpvp.grindingsword.enchants.KeyGrind;
 import net.crankedpvp.grindingsword.enchants.ShardGrind;
 import org.apache.commons.lang.Validate;
 import org.bukkit.event.Listener;
@@ -25,7 +27,7 @@ public class EnchantRegister {
 
     public void initialize() {
         registerAll(new Enchant[] {
-                new ShardGrind()
+                new ShardGrind(), new KeyGrind(), new Inquisitive()
         });
     }
 
