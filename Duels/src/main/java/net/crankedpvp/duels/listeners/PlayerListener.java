@@ -91,7 +91,7 @@ public class PlayerListener implements Listener {
     @EventHandler
     public void teleport(PlayerTeleportEvent event) {
         if(DuelsAPI.isParticipant(event.getPlayer())) {
-            if(event.getCause() != PlayerTeleportEvent.TeleportCause.ENDER_PEARL) {
+            if(!(event.getCause() == PlayerTeleportEvent.TeleportCause.ENDER_PEARL || event.getCause() == PlayerTeleportEvent.TeleportCause.PLUGIN)) {
                 event.setCancelled(true);
                 event.getPlayer().sendMessage(CC.translate(DuelManager.prefix + "&cYou cannot teleport during a duel match"));
             }
