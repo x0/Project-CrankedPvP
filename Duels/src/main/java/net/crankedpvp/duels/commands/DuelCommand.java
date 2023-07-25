@@ -88,6 +88,28 @@ public class DuelCommand extends CommandBase {
 
     }
 
+    @SubCommand("cancel")
+    public void cancelCommand(final CommandSender commandSender) {
+        if(!(commandSender instanceof Player)) {
+            commandSender.sendMessage(CC.translate("&cOnly players can execute this command"));
+            return;
+        }
+
+        Player sender = ((Player) commandSender);
+        DuelTeam duelReceiver = DuelsAPI.getDuelTeamByPlayer(sender);
+        if(!sender.getName().equals(duelReceiver.getDuelTeamLeader().getName())) {
+            sender.sendMessage(CC.translate(DuelManager.prefix + "&cOnly the team leader can cancel duel requests"));
+            return;
+        }
+
+        DuelMatch duelMatch = this.plugin.getDuelManager().getDuelMatchFromTeam(duelReceiver);
+        this.plugin.getDuelManager().getDuelMatches().remove(duelMatch);
+        for(Player allPlayer : duelMatch.getAllPlayers()) {
+            allPlayer.sendMessage(CC.translate(DuelManager.prefix + "&cThis duel has been aborted by " + sender.getName()));
+        }
+
+    }
+
 
     @SubCommand("accept")
     public void acceptCommand(final CommandSender commandSender, @Completion("#players") final Player player) {
