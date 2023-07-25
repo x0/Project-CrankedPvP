@@ -67,18 +67,24 @@ public class EntityStackerListener implements Listener {
             }
 
             Player p = (Player) event.getDamager();
+            /*
             ArmorSet fortuneSet = CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("fortune");
             boolean inFortuneSet = CrankedArmorAPI.getCurrentArmorSet(p) != null && CrankedArmorAPI.getCurrentArmorSet(p) == fortuneSet;
+
+             */
             int amountMobsToKill = 1;
             int keyGrindLevel = 1;
             int exp = (int) event.getExp(entity.getType());
             GrindingCache grindingCache = grindingManager.getGrindingCache(p);
 
+            /*
             if (inFortuneSet && Math.random() < 0.2) {
                 amountMobsToKill++;
             }
 
+
             if (!ItemUtils.isAirOrNull(p.getItemInHand())) {
+
                 EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(p.getItemInHand());
                 keyGrindLevel = enchantedItemBuilder.hasEnchantment("jewels") ? (1 + (enchantedItemBuilder.getEnchantmentLevel("jewels"))) : 1;
 
@@ -95,18 +101,23 @@ public class EntityStackerListener implements Listener {
                         e.printStackTrace();
                     }
                 }
+
             }
 
+
+             */
             if (CrankedMasksAPI.hasMaskEquipped(p, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("tinker"))) {
                 exp *= 1.5;
             }
 
 
 
-
+/*
             if (inFortuneSet) {
                 exp *= 2;
             }
+
+ */
 
             if (((ExperiencePet) CrankedPets.getInstance().getPetRegister().getPetFromID("experience")).getPlayersUsingExpPet().contains(p.getUniqueId())) {
                 exp *= ((ExperiencePet) CrankedPets.getInstance().getPetRegister().getPetFromID("experience")).getExpMultiplier();

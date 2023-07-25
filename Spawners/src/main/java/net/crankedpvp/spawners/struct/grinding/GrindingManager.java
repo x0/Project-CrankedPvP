@@ -15,11 +15,14 @@ public class GrindingManager {
 
     public GrindingManager() {
         this.grindingCacheMap = new HashMap<>();
+        /*
         Bukkit.getScheduler().scheduleSyncRepeatingTask(SpawnerPlugin.getInstance(), ()-> {
             for (GrindingCache grindingCache : grindingCacheMap.values()) {
                 grindingCache.claimGrindingRewards();
             }
         }, 40L, 10*20L);
+
+         */
 
     }
 
