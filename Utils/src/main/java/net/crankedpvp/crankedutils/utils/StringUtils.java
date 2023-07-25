@@ -55,6 +55,14 @@ public class StringUtils {
         return sb.toString().trim();
     }
 
+    public static String fixName(String string) {
+        StringBuilder fixedString = new StringBuilder();
+        for(String string2 : string.split("_")) {
+            fixedString.append(getProperCase(string2)).append(" ");
+        }
+        return fixedString.substring(0, fixedString.length() -1);
+    }
+
     public static String getCenteredMessage(String message) {
         message = ChatColor.translateAlternateColorCodes('&', message);
         int messagePxSize = 0;
