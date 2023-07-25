@@ -124,12 +124,12 @@ public class ChatListener  implements Listener {
                 }
 
                 clickable.add( "&8[" + faction.getRelationTo(recipientFaction).getColor() + fPlayer.getChatTag() + "&8]&r ",
-                        "&6&lFaction Info: &f" + faction.getTag() + " \n" +
-                                "&8 • &eStrikes: &f" + faction.getStrikes().size() + " \n" +
-                                "&8 • &ePower: &a" + (int) faction.getPower() + "&8/&a" + (int) faction.getPowerMax() + " \n" +
-                                "&8 • &eShield: &f" + shieldStatus + "\n" +
-                                "&8 • &eOnline: &f" + faction.getOnlinePlayers().size() + " \n" +
-                                "&8 • &eFtop: &f#" + SpawnerPlugin.getInstance().getFactionsTopManager().getFactionTop(faction) + " \n" + " \n" +
+                        "&4&lFaction Info: &f" + faction.getTag() + " \n" +
+                                "&8 • &cStrikes: &f" + faction.getStrikes().size() + " \n" +
+                                "&8 • &cPower: &a" + (int) faction.getPower() + "&8/&a" + (int) faction.getPowerMax() + " \n" +
+                                "&8 • &cShield: &f" + shieldStatus + "\n" +
+                                "&8 • &cOnline: &f" + faction.getOnlinePlayers().size() + " \n" +
+                                "&8 • &cFtop: &f#" + SpawnerPlugin.getInstance().getFactionsTopManager().getFactionTop(faction) + " \n" + " \n" +
                                 //"&4* &cFaction Koth Wins: &f" + CosmicKOTHAPI.getFactionKothWins(FactionUtils.getFaction(event.getPlayer())) + " \n\n" +
                                 "&7&oClick to view this faction",
                         "/f who " + player.getName()
@@ -138,11 +138,11 @@ public class ChatListener  implements Listener {
 
 
             clickable.add(Objects.requireNonNull(LuckPermsProvider.get().getUserManager().getUser(player.getUniqueId())).getCachedData().getMetaData().getPrefix() + " " +  player.getName(),
-                    "&6&lUser: &f" + player.getName() + " \n" +
-                            "&8 • &eNick: &f" + player.getDisplayName() + " \n" +
-                            "&8 • &eFaction: &f" +faction.getTag() + " \n" +
-                            "&8 • &eBalance: &a$" + NumberUtils.formatMoney(EconomyUtils.getBalance(player)) + " \n" +
-                            "&8 • &eLogged in: &f" + DateUtil.formatDateDiff(EssentialsUtils.getEssentials().getUser(player).getLastLogin()) + " ago" + " \n" + " \n" +
+                    "&4&lUser: &f" + player.getName() + " \n" +
+                            "&8 • &cNick: &f" + player.getDisplayName() + " \n" +
+                            "&8 • &cFaction: &f" +faction.getTag() + " \n" +
+                            "&8 • &cBalance: &a$" + NumberUtils.formatMoney(EconomyUtils.getBalance(player)) + " \n" +
+                            "&8 • &cLogged in: &f" + DateUtil.formatDateDiff(EssentialsUtils.getEssentials().getUser(player).getLastLogin()) + " ago" + " \n" + " \n" +
                             "&7&oClick to see when the player logged online",
                     "/stats " + player.getName()
             );
