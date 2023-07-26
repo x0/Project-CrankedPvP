@@ -1,10 +1,11 @@
-package net.crankedpvp.crankedarmor.armorsets.old;
+package net.crankedpvp.crankedarmor.armorsets.cranked;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.managers.HeadlessAbilityManager;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
+import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedmasks.CrankedMasks;
@@ -24,7 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class NightmareArmorSet extends ArmorSet implements Weapon, Heroic {
+public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
 
     private final double damagePercentIncreaseToPlayers = 15;
 
@@ -186,6 +187,11 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Heroic {
     }
 
      */
+
+    @Override
+    public String getSwordName() {
+        return "&8✧ &8&lNightmare's Blade &8✧";
+    }
 
     @Override
     public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {

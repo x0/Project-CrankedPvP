@@ -1,10 +1,11 @@
-package net.crankedpvp.crankedarmor.armorsets.old;
+package net.crankedpvp.crankedarmor.armorsets.cranked;
 
 import com.google.common.collect.Lists;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.old.ReaperAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
+import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -31,7 +32,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class ReaperArmorSet extends ArmorSet implements Weapon, Heroic {
+public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
 
     private final double damagePercentIncreaseToPlayers = 25;
     private final double damagePercentDecreaseFromPlayers = 20;
@@ -147,6 +148,11 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     public String getDisplayName() {
         return "&4&lReaper";
+    }
+
+    @Override
+    public String getSwordName() {
+        return "&8✧ &4&lReaper's Sickle &8✧";
     }
 
 

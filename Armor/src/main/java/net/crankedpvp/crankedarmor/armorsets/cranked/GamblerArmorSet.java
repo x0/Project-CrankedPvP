@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedarmor.armorsets.old;
+package net.crankedpvp.crankedarmor.armorsets.cranked;
 
 import io.netty.util.internal.ThreadLocalRandom;
 import net.crankedpvp.crankedarmor.CrankedArmor;

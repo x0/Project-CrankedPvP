@@ -96,7 +96,7 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
 
     @Override
     public Material getDisplayMaterial() {
-        return Material.DIAMOND_CHESTPLATE;
+        return Material.SNOW_BALL;
     }
 
     @Override
@@ -143,6 +143,6 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
 
     @Override
     public String getAxeName() {
-        return "&b&lYeti Maul";
+        return "&8✧ &b&lYeti Maul &8✧";
     }
 }

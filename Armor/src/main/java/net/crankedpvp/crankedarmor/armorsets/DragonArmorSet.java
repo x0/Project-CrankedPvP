@@ -1,0 +1,156 @@
+package net.crankedpvp.crankedarmor.armorsets;
+
+
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.Heroic;
+import net.crankedpvp.crankedarmor.struct.Sword;
+import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.PotionEffectAddEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffectType;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword, Heroic {
+
+    private final double damagePercentIncreaseToPlayers = 30;
+
+
+    private final double damagePercentDecreaseFromPlayers = 20;
+
+
+    @Override
+    public String getName() {
+        return "Dragon";
+    }
+
+    public ItemStack getHelmet() {
+        return (new ItemBuilder(Material.DIAMOND_HELMET)).setName(CC.translate("&8✧ &e&lDecapitated Dragon Skull &8✧")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).build();
+    }
+
+    public ItemStack getChestplate() {
+        return (new ItemBuilder(Material.DIAMOND_CHESTPLATE)).setName(CC.translate("&8✧ &e&lFiery Chestplate of Dragons &8✧")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).build();
+    }
+
+    public ItemStack getLeggings() {
+        return (new ItemBuilder(Material.DIAMOND_LEGGINGS)).setName(CC.translate("&8✧ &e&lScorched Leggings of Dragons &8✧")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).build();
+    }
+
+    public ItemStack getBoots() {
+        return (new ItemBuilder(Material.DIAMOND_BOOTS)).setName(CC.translate("&8✧ &e&lDragon Slayer Battle Boots &8✧")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).build();
+    }
+
+    @Override
+    public List<String> getEquipMessage() {
+        List<String> message = new ArrayList<>();
+        message.add("");
+        message.add(CC.translate("&e&lDRAGON SET BONUS"));
+        message.add(CC.translate("&f • &e+15% Outgoing Damage."));
+        message.add(CC.translate("&f • &e-20% Incoming Damage."));
+        message.add(CC.translate("&f • &eImmune to freezes."));
+        message.add(CC.translate("&f • &eChance to reflect silence"));
+        message.add("");
+        return message;
+    }
+
+    public List<String> getArmorLore() {
+        List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&e&lDRAGON SET BONUS"));
+        lore.add(CC.translate("&f • &e+15% Outgoing Damage."));
+        lore.add(CC.translate("&f • &e-20% Incoming Damage."));
+        lore.add(CC.translate("&f • &eImmune to freezes."));
+        lore.add(CC.translate("&f • &eChance to reflect silence"));
+        lore.add(CC.translate("&7(&oRequires all 4 dragon set items.&7)"));
+        return lore;
+    }
+
+    public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "DragonSetIncrease");
+        }
+    }
+
+    @Override
+    public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
+        if(attacker instanceof Player) {
+            super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "DragonSetReduce");
+        }
+    }
+
+    public void onEquip(Player player) {
+    }
+
+    public void onUnequip(Player player) {
+    }
+
+
+    @Override
+    public Material getDisplayMaterial() {
+        return Material.EYE_OF_ENDER;
+    }
+
+
+    @Override
+    public String getDisplayName() {
+        return "&e&lDragon";
+    }
+
+    /*
+    @Override
+    public String getWeaponName() {
+        return "&8✧ &f&l&k;&r &c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&l&k;&r &f&l&nScalpel&r &8✧";
+    }
+
+     */
+
+    @Override
+    public List<String> getWeaponLore() {
+        List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
+        lore.add(CC.translate("&e&lDRAGON WEAPON BONUS"));
+        lore.add(CC.translate("&f • &e+10% Outgoing Damage"));
+        lore.add(CC.translate("&7(&oRequires all 4 dragon set items.&7)"));
+        return lore;
+    }
+
+    /*
+    @Override
+    public Material[] getWeaponMaterials() {
+        return new Material[] { Material.DIAMOND_SWORD };
+    }
+
+     */
+
+    @Override
+    public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
+
+        if (attacked instanceof Player) {
+            super.getDamageHandler().increaseDamage(10, event, "KothWeapon");
+        }
+
+    }
+
+    @Override
+    public org.bukkit.Color getColor() {
+        return org.bukkit.Color.fromRGB(255, 255, 255);
+    }
+
+    @Override
+    public String getSwordName() {
+        return "&8✧ &e&lDragon Dagger &8✧";
+    }
+}

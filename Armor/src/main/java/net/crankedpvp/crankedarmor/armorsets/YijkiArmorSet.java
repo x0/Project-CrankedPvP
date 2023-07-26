@@ -96,7 +96,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
 
     @Override
     public Material getDisplayMaterial() {
-        return Material.DIAMOND_CHESTPLATE;
+        return Material.NETHER_WARTS;
     }
 
     @Override
@@ -143,6 +143,6 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
 
     @Override
     public String getSwordName() {
-        return "&f&lYijki Dagger";
+        return "&8✧ &f&lYijki Dagger &8✧";
     }
 }

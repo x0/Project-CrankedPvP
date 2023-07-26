@@ -1,13 +1,13 @@
-package net.crankedpvp.crankedarmor.armorsets.old;
+package net.crankedpvp.crankedarmor.armorsets.cranked;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
+import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -20,7 +20,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Heroic {
+public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Sword, Heroic {
 
     private final double damagePercentIncreaseToPlayersBehind = 30;
     private final double damagePercentIncreaseToPlayers = 20;
@@ -169,5 +169,10 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Hero
     @Override
     public org.bukkit.Color getColor() {
         return org.bukkit.Color.fromRGB(3, 177, 252);
+    }
+
+    @Override
+    public String getSwordName() {
+        return "&8✧ &3&lAssassin Scythe &8✧";
     }
 }

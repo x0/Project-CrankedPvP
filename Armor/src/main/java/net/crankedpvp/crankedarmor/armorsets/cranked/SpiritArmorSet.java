@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedarmor.armorsets.old;
+package net.crankedpvp.crankedarmor.armorsets.cranked;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.listeners.SpiritSetListener;

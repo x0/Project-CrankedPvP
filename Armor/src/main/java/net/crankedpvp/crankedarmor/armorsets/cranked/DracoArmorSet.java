@@ -1,10 +1,11 @@
-package net.crankedpvp.crankedarmor.armorsets.old;
+package net.crankedpvp.crankedarmor.armorsets.cranked;
 
 import io.netty.util.internal.ThreadLocalRandom;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.old.DracoAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
+import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -27,7 +28,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DracoArmorSet extends ArmorSet implements Weapon, Heroic {
+public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
 
     private final double damagePercentIncreaseToPlayers = 25;
     private final double damagePercentDecreaseFromPlayers = 20;
@@ -240,4 +241,8 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Heroic {
         return org.bukkit.Color.fromRGB(255, 64, 64);
     }
 
+    @Override
+    public String getSwordName() {
+        return "&8✧ &c&lDraco Cutlass &8✧";
+    }
 }

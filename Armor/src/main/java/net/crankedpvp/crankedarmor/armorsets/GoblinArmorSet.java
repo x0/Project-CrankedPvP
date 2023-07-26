@@ -15,7 +15,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GoblinArmorSet extends ArmorSet implements Weapon, Heroic {
+public class GoblinArmorSet extends ArmorSet implements Heroic {
     @Override
     public String getName() {
         return "GOBLIN";
@@ -101,7 +101,7 @@ public class GoblinArmorSet extends ArmorSet implements Weapon, Heroic {
 
     @Override
     public Material getDisplayMaterial() {
-        return Material.DIAMOND_CHESTPLATE;
+        return Material.EXP_BOTTLE;
     }
 
     @Override
@@ -117,6 +117,7 @@ public class GoblinArmorSet extends ArmorSet implements Weapon, Heroic {
 
      */
 
+    /*
     @Override
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
@@ -132,6 +133,8 @@ public class GoblinArmorSet extends ArmorSet implements Weapon, Heroic {
         lore.add(CC.translate("&7(&oRequires all 4 goblin set items.&7)"));
         return lore;
     }
+
+     */
 
     /*
     @Override

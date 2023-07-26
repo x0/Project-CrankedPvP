@@ -95,7 +95,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
 
     @Override
     public Material getDisplayMaterial() {
-        return Material.DIAMOND_CHESTPLATE;
+        return Material.BLAZE_POWDER;
     }
 
     @Override
@@ -141,6 +141,6 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
 
     @Override
     public String getSwordName() {
-        return "&c&lPhantom Scythe";
+        return "&8✧ &c&lPhantom Scythe &8✧";
     }
 }
