@@ -22,6 +22,7 @@ public class OpenSwordInventoryListener implements Listener {
         if(ItemUtils.isAirOrNull(event.getItem())) return;
         if(event.getPlayer() == null) return;
         if(!(event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK)) return;
+        if(!event.getPlayer().isSneaking()) return;
 
         ItemStack itemStack = event.getItem();
         if(!GrindingSwordAPI.isGrindingSword(itemStack)) return;

@@ -81,10 +81,7 @@ public class PlayerCache {
     }
 
     public void giveRewardsToPlayer() {
-        if(this.areDefaultValues()) {
-            System.out.println("default vals");
-            return;
-        }
+        if(this.areDefaultValues()) return;
         this.keys.forEach((keyName, amount) -> CrankedCrateKeysAPI.givePlayerKeys(player, keyName, amount));
         XPUtils.addExperience(this.player, (int)this.exp);
         ShardsAPI.getShardsUser(this.player).addShards(this.shards);
