@@ -57,12 +57,12 @@ public class GoblinArmorSet extends ArmorSet implements Heroic {
     public List<String> getEquipMessage() {
         List<String> message = new ArrayList<>();
         message.add("");
-        message.add(CC.translate("&6&lGOBLIN SET BONUS"));
-        message.add(CC.translate("&f • &62x EXP from Mobs."));
-        message.add(CC.translate("&f • &6Permanent Haste III."));
-        message.add(CC.translate("&f • &6Permanent Speed IV."));
-        message.add(CC.translate("&f • &6Chance to kill multiple mobs at once."));
-        message.add(CC.translate("&f • &6Increased % to obtain keys while grinding."));
+        message.add(CC.translate("&6&lGoblin Effects"));
+        message.add(CC.translate("&6 • &f2x EXP from Mobs."));
+        message.add(CC.translate("&6 • &fPermanent Haste III."));
+        message.add(CC.translate("&6 • &fPermanent Speed IV."));
+        message.add(CC.translate("&6 • &fChance to kill multiple mobs at once."));
+        message.add(CC.translate("&6 • &fIncreased % to obtain keys while grinding."));
         message.add("");
         return message;
     }
@@ -74,13 +74,13 @@ public class GoblinArmorSet extends ArmorSet implements Heroic {
         lore.add(CC.translate("&7&oIt doesn’t matter who pays."));
         lore.add(CC.translate("&7&oYou’ll both pay a heavy price for it anyway."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&6&lGOBLIN SET BONUS"));
-        lore.add(CC.translate("&f • &62x EXP from Mobs."));
-        lore.add(CC.translate("&f • &6Permanent Haste III."));
-        lore.add(CC.translate("&f • &6Permanent Speed IV."));
-        lore.add(CC.translate("&f • &6Chance to kill multiple mobs at once."));
-        lore.add(CC.translate("&f • &6Increased % to obtain keys while grinding."));
-        lore.add(CC.translate("&7(&oRequires all 4 goblin set items.&7)"));
+        lore.add(CC.translate("&6&lGoblin Effects"));
+        lore.add(CC.translate("&6 • &f2x EXP from Mobs."));
+        lore.add(CC.translate("&6 • &fPermanent Haste III."));
+        lore.add(CC.translate("&6 • &fPermanent Speed IV."));
+        lore.add(CC.translate("&6 • &fChance to kill multiple mobs at once."));
+        lore.add(CC.translate("&6 • &fIncreased % to obtain keys while grinding."));
+        //lore.add(CC.translate("&7(&oRequires all 4 goblin set items.&7)"));
         return lore;
     }
 

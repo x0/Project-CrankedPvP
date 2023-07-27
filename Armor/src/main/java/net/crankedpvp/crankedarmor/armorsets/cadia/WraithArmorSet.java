@@ -92,14 +92,15 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
         lore.add(CC.translate("&7&oUtilize the power of the Void to your"));
         lore.add(CC.translate("&7&oadvantage."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&d&lEffects:"));
-        lore.add(CC.translate("&f • Permanent Speed IV effect."));
-        lore.add(CC.translate("&f • Deal an extra " + (int) this.damagePercentIncreaseToPlayers + "% damage."));
-        lore.add(CC.translate("&f • Enjoy a " + (int) this.damagePercentDecreaseFromPlayers + "% damage reduction."));
-        lore.add(CC.translate("&f • Dimensional Rift Ability."));
+        lore.add(CC.translate("&d&lWraith Effects"));
+        lore.add(CC.translate("&d • &fPermanent Speed IV effect."));
+        lore.add(CC.translate("&d • &fDeal an extra " + (int) this.damagePercentIncreaseToPlayers + "% damage."));
+        lore.add(CC.translate("&d • &fEnjoy a " + (int) this.damagePercentDecreaseFromPlayers + "% damage reduction."));
+        lore.add(CC.translate("&d • &fDimensional Rift Ability."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&d&lAbility:"));
-        lore.add(CC.translate("&fDimensional Rift ability &7&o(Chance to go invisible and deal 2x damage)"));
+        lore.add(CC.translate("&d • &fDimensional Rift ability &7&o(Chance to go"));
+        lore.add(CC.translate(" &7&oinvisible and deal 2x damage)"));
         return lore;
     }
 
@@ -110,6 +111,22 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
                 super.getDamageHandler().increaseDamage(100, event, "WraithAbility");
             }
         }
+    }
+
+    @Override
+    public List<String> getEquipMessage() {
+        List<String> message = new ArrayList<>();
+        message.add("");
+        message.add(CC.translate("&d&lWraith Effects"));
+        message.add(CC.translate("&d • &fPermanent Speed IV effect."));
+        message.add(CC.translate("&d • &fDeal an extra " + (int) this.damagePercentIncreaseToPlayers + "% damage."));
+        message.add(CC.translate("&d • &fEnjoy a " + (int) this.damagePercentDecreaseFromPlayers + "% damage reduction."));
+        message.add(CC.translate("&d • &fDimensional Rift Ability."));
+        message.add(CC.translate(""));
+        message.add(CC.translate("&d&lAbility:"));
+        message.add(CC.translate("&d • &fDimensional Rift ability &7&o(Chance to go"));
+        message.add(CC.translate(" &7&oinvisible and deal 2x damage)"));
+        return message;
     }
 
     public void onEquip(Player player) {
@@ -165,7 +182,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
         lore.add(CC.translate("&d&lWraith Effects:"));
-        lore.add(CC.translate("&f • Deal an extra 5% damage."));
+        lore.add(CC.translate("&d • &fDeal an extra 5% damage."));
         return lore;
     }
 

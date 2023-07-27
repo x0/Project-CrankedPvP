@@ -32,7 +32,8 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
                 .setName(CC.translate("&f&lYijki Mask"))
-                .addLoreLine(CC.translate("&fYijki face mask."))
+                .addLoreLine("")
+                .addLoreLine(CC.translate("&7&oYijki face mask."))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -41,7 +42,8 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
                 .setName(CC.translate("&f&lYijki Torso"))
-                .addLoreLine(CC.translate("&fThe forbidden mantel of yijki."))
+                .addLoreLine("")
+                .addLoreLine(CC.translate("&7&oThe forbidden mantel of yijki."))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -50,7 +52,8 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
                 .setName(CC.translate("&f&lFabled Robes of Yijki."))
-                .addLoreLine(CC.translate("&fThe fabled robes of yijki."))
+                .addLoreLine("")
+                .addLoreLine(CC.translate("&7&oThe fabled robes of yijki."))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -59,7 +62,8 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
                 .setName(CC.translate("&f&lYijki Footwraps"))
-                .addLoreLine(CC.translate("&fLight as feather, heavy as stone."))
+                .addLoreLine("")
+                .addLoreLine(CC.translate("&7&oLight as feather, heavy as stone."))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -68,7 +72,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
     public List<String> getEquipMessage() {
         List<String> message = new ArrayList<>();
         message.add("");
-        message.add(CC.translate("&f&lYIJKI SET BONUS"));
+        message.add(CC.translate("&f&lYijki Effects"));
         message.add(CC.translate("&f • &fEnemies deal 30% less damage to you."));
         message.add(CC.translate("&f • &fRevenge of Yijki Passive Ability."));
         message.add("");
@@ -77,11 +81,13 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
 
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
+        lore.add(CC.translate("&7&oFeeling threatened by the Yijki"));
+        lore.add(CC.translate("&7&othat awaits you round the corner."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&f&lYIJKI SET BONUS"));
+        lore.add(CC.translate("&f&lYijki Effects"));
         lore.add(CC.translate("&f • &fEnemies deal 30% less damage to you."));
         lore.add(CC.translate("&f • &fRevenge of Yijki Passive Ability."));
-        lore.add(CC.translate("&7&o(Requires all 4 yijki items.)"));
+        //lore.add(CC.translate("&7&o(Requires all 4 yijki items.)"));
         return lore;
     }
 
@@ -112,10 +118,10 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
         lore.add(CC.translate("&7executioner blade imbued with"));
         lore.add(CC.translate("&7highly destructive dark magic."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&f&lYIJKI WEAPON BONUS"));
-        lore.add(CC.translate("&fDeal +10% damage to all enemies."));
-        lore.add(CC.translate("&f+25% Revenge of Yijki Ability."));
-        lore.add(CC.translate("&7(&oRequires all 4 yijki set items.&7)"));
+        lore.add(CC.translate("&f&lYijki Eeffects"));
+        lore.add(CC.translate("&f • &fDeal +10% damage to all enemies."));
+        lore.add(CC.translate("&f • &f+25% Revenge of Yijki Ability."));
+        //lore.add(CC.translate("&7(&oRequires all 4 yijki set items.&7)"));
         return lore;
     }
 

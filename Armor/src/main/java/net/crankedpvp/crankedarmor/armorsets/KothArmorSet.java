@@ -56,11 +56,11 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
     public List<String> getEquipMessage() {
         List<String> message = new ArrayList<>();
         message.add("");
-        message.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lSET BONUS"));
-        message.add(CC.translate("&f • &b+30% Outgoing Damage."));
-        message.add(CC.translate("&f • &b-30% Incoming Damage."));
-        message.add(CC.translate("&f • &bPermanent Speed IV."));
-        message.add(CC.translate("&f • &bAuto Bless."));
+        message.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lEffects"));
+        message.add(CC.translate("&b • &f+30% Outgoing Damage."));
+        message.add(CC.translate("&b • &f-30% Incoming Damage."));
+        message.add(CC.translate("&b • &fPermanent Speed IV."));
+        message.add(CC.translate("&b • &fAuto Bless."));
         message.add("");
         return message;
     }
@@ -70,12 +70,12 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
         lore.add(CC.translate(""));
         lore.add(CC.translate("&7&oObtained from open the KOTH Lootbag."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lSET BONUS"));
-        lore.add(CC.translate("&f • &b+30% Outgoing Damage."));
-        lore.add(CC.translate("&f • &b-30% Incoming Damage."));
-        lore.add(CC.translate("&f • &bPermanent Speed IV."));
-        lore.add(CC.translate("&f • &bAuto Bless."));
-        lore.add(CC.translate("&7(&oRequires all 4 koth set items.&7)"));
+        lore.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lEffects"));
+        lore.add(CC.translate("&b • &f+30% Outgoing Damage."));
+        lore.add(CC.translate("&b • &f-30% Incoming Damage."));
+        lore.add(CC.translate("&b • &fPermanent Speed IV."));
+        lore.add(CC.translate("&b • &fAuto Bless."));
+        //lore.add(CC.translate("&7(&oRequires all 4 koth set items.&7)"));
         return lore;
     }
     
@@ -139,9 +139,9 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
         lore.add(CC.translate(""));
         lore.add(CC.translate("&7&oObtained from open the KOTH Lootbag."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lWEAPON BONUS"));
-        lore.add(CC.translate("&f • &b+15% Outgoing Damage"));
-        lore.add(CC.translate("&7(&oRequires all 4 koth set items.&7)"));
+        lore.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lEffects"));
+        lore.add(CC.translate("&b • &f+15% Outgoing Damage"));
+        //lore.add(CC.translate("&7(&oRequires all 4 koth set items.&7)"));
         return lore;
     }
 

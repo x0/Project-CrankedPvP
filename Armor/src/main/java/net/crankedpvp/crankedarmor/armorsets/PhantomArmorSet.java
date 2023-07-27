@@ -32,7 +32,8 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
                 .setName(CC.translate("&c&lPhantom Hood"))
-                .addLoreLine(CC.translate("&cThe fabled hood of the Phantom."))
+                .addLoreLine("")
+                .addLoreLine(CC.translate("&7&oThe fabled hood of the Phantom."))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -41,7 +42,8 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
                 .setName(CC.translate("&c&lPhantom Shroud"))
-                .addLoreLine(CC.translate("&cThe legendary shroud of the Phantom."))
+                .addLoreLine("")
+                .addLoreLine(CC.translate("&7&oThe legendary shroud of the Phantom."))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -50,7 +52,8 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
                 .setName(CC.translate("&c&lPhantom Robeset"))
-                .addLoreLine(CC.translate("&cThe demonic robe of the Phantom."))
+                .addLoreLine("")
+                .addLoreLine(CC.translate("&7&oThe demonic robe of the Phantom."))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -59,7 +62,8 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
                 .setName(CC.translate("&c&lPhantom Sandals"))
-                .addLoreLine(CC.translate("&cThe silent sandals of the Phantom."))
+                .addLoreLine("")
+                .addLoreLine(CC.translate("&7&oThe silent sandals of the Phantom."))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -68,18 +72,20 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     public List<String> getEquipMessage() {
         List<String> message = new ArrayList<>();
         message.add("");
-        message.add(CC.translate("&c&lPHANTOM SET BONUS"));
-        message.add(CC.translate("&f • &cDeal +25% damage to all enemies."));
+        message.add(CC.translate("&c&lPhantom Effects"));
+        message.add(CC.translate("&c • &fDeal +25% damage to all enemies."));
         message.add("");
         return message;
     }
 
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
+        lore.add(CC.translate("&7&oThe phantom awaits you as"));
+        lore.add(CC.translate("&7&oyour presence is necessary.."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&c&lPHANTOM SET BONUS"));
-        lore.add(CC.translate("&f • &cDeal +25% damage to all enemies."));
-        lore.add(CC.translate("&7&o(Requires all 4 phantom items.)"));
+        lore.add(CC.translate("&c&lPhantom Effects"));
+        lore.add(CC.translate("&c • &fDeal +25% damage to all enemies."));
+        //lore.add(CC.translate("&7&o(Requires all 4 phantom items.)"));
         return lore;
     }
 
@@ -110,9 +116,9 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
         lore.add(CC.translate("&7An eerie blade designed to"));
         lore.add(CC.translate("&7cut through the enemies."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&c&lPHANTOM WEAPON BONUS"));
-        lore.add(CC.translate("&cDeal +10% damage to all enemies."));
-        lore.add(CC.translate("&7(&oRequires all 4 phantom set items.&7)"));
+        lore.add(CC.translate("&c&lPhantom Effects"));
+        lore.add(CC.translate("&c • &fDeal +10% damage to all enemies."));
+        //lore.add(CC.translate("&7(&oRequires all 4 phantom set items.&7)"));
         return lore;
     }
 

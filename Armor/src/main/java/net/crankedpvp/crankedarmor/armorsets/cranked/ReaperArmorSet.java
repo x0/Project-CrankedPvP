@@ -91,12 +91,12 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
     public List<String> getEquipMessage() {
         List<String> message = new ArrayList<>();
         message.add("");
-        message.add(CC.translate("&4&lREAPER SET BONUS"));
-        message.add(CC.translate("&f • &4+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        message.add(CC.translate("&f • &4-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        message.add(CC.translate("&f • &4Reaper Hell Trap Ability."));
-        message.add(CC.translate("&f • &4Chance to bypass armored"));
-        message.add(CC.translate("&f • &4Extra hearts from iron golem pet"));
+        message.add(CC.translate("&4&lReaper Effects"));
+        message.add(CC.translate("&4 • &f+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&4 • &f-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        message.add(CC.translate("&4 • &fReaper Hell Trap Ability."));
+        message.add(CC.translate("&4 • &fChance to bypass armored"));
+        message.add(CC.translate("&4 • &fExtra hearts from iron golem pet"));
         message.add("");
         return message;
     }
@@ -108,13 +108,13 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
         lore.add(CC.translate("&7&oliving longer, we beat the reaper"));
         lore.add(CC.translate("&7&oby living well and living fully."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&4&lREAPER SET BONUS"));
-        lore.add(CC.translate("&f • &4+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        lore.add(CC.translate("&f • &4-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        lore.add(CC.translate("&f • &4Reaper Hell Trap Ability."));
-        lore.add(CC.translate("&f • &4Chance to bypass armored"));
-        lore.add(CC.translate("&f • &4Extra hearts from iron golem pet"));
-        lore.add(CC.translate("&7(&oRequires all 4 reaper set items.&7)"));
+        lore.add(CC.translate("&4&lReaper Effects"));
+        lore.add(CC.translate("&4 • &f+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&4 • &f-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        lore.add(CC.translate("&4 • &fReaper Hell Trap Ability."));
+        lore.add(CC.translate("&4 • &fChance to bypass armored"));
+        lore.add(CC.translate("&4 • &fExtra hearts from iron golem pet"));
+        //lore.add(CC.translate("&7(&oRequires all 4 reaper set items.&7)"));
         return lore;
     }
 
@@ -286,9 +286,9 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
         lore.add(CC.translate("&7&oliving longer, we beat the reaper"));
         lore.add(CC.translate("&7&oby living well and living fully."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&4&lREAPER WEAPON BONUS"));
-        lore.add(CC.translate("&f • &4+15% Outgoing Damage"));
-        lore.add(CC.translate("&7(&oRequires all 4 reaper set items.&7)"));
+        lore.add(CC.translate("&4&lReaper Effects"));
+        lore.add(CC.translate("&4 • &f+15% Outgoing Damage"));
+        //lore.add(CC.translate("&7(&oRequires all 4 reaper set items.&7)"));
         return lore;
     }
 

@@ -30,7 +30,8 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
                 .setName(CC.translate("&b&lYeti Facemask"))
-                .addLoreLine(CC.translate("&bThe savage mask of the Yeti."))
+                .addLoreLine("")
+                .addLoreLine(CC.translate("&7&oThe savage mask of the Yeti."))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -39,7 +40,8 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
                 .setName(CC.translate("&b&lBloody Yeti Torso"))
-                .addLoreLine(CC.translate("&bThe impermable chestplate of the Yeti."))
+                .addLoreLine("")
+                .addLoreLine(CC.translate("&7&oThe impermable chestplate of the Yeti."))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -48,7 +50,8 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
                 .setName(CC.translate("&b&lFuzzy Yeti Leggings"))
-                .addLoreLine(CC.translate("&bThe cosy yet monstrous legs of the Yeti."))
+                .addLoreLine("")
+                .addLoreLine(CC.translate("&7&oThe cosy yet monstrous legs of the Yeti."))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -57,7 +60,8 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
                 .setName(CC.translate("&b&lBig-Yeti Boots"))
-                .addLoreLine(CC.translate("&bBigfoot has nothing on these boots."))
+                .addLoreLine("")
+                .addLoreLine(CC.translate("&7&oBigfoot has nothing on these boots."))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -66,20 +70,22 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
     public List<String> getEquipMessage() {
         List<String> message = new ArrayList<>();
         message.add("");
-        message.add(CC.translate("&b&lYETI SET BONUS"));
-        message.add(CC.translate("&f • &bDeal +10% damage to all enemies."));
-        message.add(CC.translate("&f • &bEnemies deal 10% less damage to you."));
+        message.add(CC.translate("&b&lYeti Effects"));
+        message.add(CC.translate("&b • &fDeal +10% damage to all enemies."));
+        message.add(CC.translate("&b • &fEnemies deal 10% less damage to you."));
         message.add("");
         return message;
     }
 
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
+        lore.add(CC.translate("&7&oHidden amongst the icy depths"));
+        lore.add(CC.translate("&7&oof the antarctic mountains.."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&b&lYETI SET BONUS"));
-        lore.add(CC.translate("&f • &bDeal +10% damage to all enemies."));
-        lore.add(CC.translate("&f • &bEnemies deal 10% less damage to you."));
-        lore.add(CC.translate("&7&o(Requires all 4 yeti items.)"));
+        lore.add(CC.translate("&b&lYeti Effects"));
+        lore.add(CC.translate("&b • &fDeal +10% damage to all enemies."));
+        lore.add(CC.translate("&b • &fEnemies deal 10% less damage to you."));
+        //lore.add(CC.translate("&7&o(Requires all 4 yeti items.)"));
         return lore;
     }
 
@@ -110,9 +116,9 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
         lore.add(CC.translate(""));
         lore.add(CC.translate("&7A penetrating axe used by a Yeti"));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&b&lYETI WEAPON BONUS"));
-        lore.add(CC.translate("&bDeal +7.5% damage to all enemies."));
-        lore.add(CC.translate("&7(&oRequires all 4 yeti set items.&7)"));
+        lore.add(CC.translate("&b&lYeti Effects"));
+        lore.add(CC.translate("&b • &fDeal +7.5% damage to all enemies."));
+        //lore.add(CC.translate("&7(&oRequires all 4 yeti set items.&7)"));
         return lore;
     }
 

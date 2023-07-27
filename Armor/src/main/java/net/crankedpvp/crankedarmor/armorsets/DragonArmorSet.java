@@ -57,11 +57,11 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
     public List<String> getEquipMessage() {
         List<String> message = new ArrayList<>();
         message.add("");
-        message.add(CC.translate("&e&lDRAGON SET BONUS"));
-        message.add(CC.translate("&f • &e+15% Outgoing Damage."));
-        message.add(CC.translate("&f • &e-20% Incoming Damage."));
-        message.add(CC.translate("&f • &eImmune to freezes."));
-        message.add(CC.translate("&f • &eChance to reflect silence"));
+        message.add(CC.translate("&e&lDragon Effects"));
+        message.add(CC.translate("&e • &f+15% Outgoing Damage."));
+        message.add(CC.translate("&e • &f-20% Incoming Damage."));
+        message.add(CC.translate("&e • &fImmune to freezes."));
+        message.add(CC.translate("&e • &fChance to reflect silence"));
         message.add("");
         return message;
     }
@@ -69,12 +69,12 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&e&lDRAGON SET BONUS"));
-        lore.add(CC.translate("&f • &e+15% Outgoing Damage."));
-        lore.add(CC.translate("&f • &e-20% Incoming Damage."));
-        lore.add(CC.translate("&f • &eImmune to freezes."));
-        lore.add(CC.translate("&f • &eChance to reflect silence"));
-        lore.add(CC.translate("&7(&oRequires all 4 dragon set items.&7)"));
+        lore.add(CC.translate("&e&lDragon Effects"));
+        lore.add(CC.translate("&e • &f+15% Outgoing Damage."));
+        lore.add(CC.translate("&e • &f-20% Incoming Damage."));
+        lore.add(CC.translate("&e • &fImmune to freezes."));
+        lore.add(CC.translate("&e • &fChance to reflect silence"));
+        //lore.add(CC.translate("&7(&oRequires all 4 dragon set items.&7)"));
         return lore;
     }
 
@@ -121,9 +121,9 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&e&lDRAGON WEAPON BONUS"));
-        lore.add(CC.translate("&f • &e+10% Outgoing Damage"));
-        lore.add(CC.translate("&7(&oRequires all 4 dragon set items.&7)"));
+        lore.add(CC.translate("&e&lDragon Effects"));
+        lore.add(CC.translate("&e • &f+10% Outgoing Damage"));
+        //lore.add(CC.translate("&7(&oRequires all 4 dragon set items.&7)"));
         return lore;
     }
 

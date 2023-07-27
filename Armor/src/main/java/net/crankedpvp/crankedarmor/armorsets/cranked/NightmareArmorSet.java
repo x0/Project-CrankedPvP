@@ -79,11 +79,11 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
     public List<String> getEquipMessage() {
         List<String> message = new ArrayList<>();
         message.add("");
-        message.add(CC.translate("&8&lNIGHTMARE SET BONUS"));
-        message.add(CC.translate("&f • &8+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        message.add(CC.translate("&f • &8-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        message.add(CC.translate("&f • &8Headless Ability."));
-        message.add(CC.translate("&f • &8Immune to ignited holograph damage"));
+        message.add(CC.translate("&8&lNightmare Effects"));
+        message.add(CC.translate("&8 • &f+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        message.add(CC.translate("&8 • &f-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        message.add(CC.translate("&8 • &fHeadless Ability."));
+        message.add(CC.translate("&8 • &fImmune to ignited holograph damage"));
         message.add("");
         return message;
     }
@@ -95,12 +95,12 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
         lore.add(CC.translate("&7&obut a vision becomes a nightmare when"));
         lore.add(CC.translate("&7&othe leader has a big dream and a bad team."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&8&lNIGHTMARE SET BONUS"));
-        lore.add(CC.translate("&f • &8+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        lore.add(CC.translate("&f • &8-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        lore.add(CC.translate("&f • &8Headless Ability."));
-        lore.add(CC.translate("&f • &8Immune to ignited holograph damage"));
-        lore.add(CC.translate("&7(&oRequires all 4 nightmare set items.&7)"));
+        lore.add(CC.translate("&8&lNightmare Effects"));
+        lore.add(CC.translate("&8 • &f+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
+        lore.add(CC.translate("&8 • &f-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        lore.add(CC.translate("&8 • &fHeadless Ability."));
+        lore.add(CC.translate("&8 • &fImmune to ignited holograph damage"));
+        //lore.add(CC.translate("&7(&oRequires all 4 nightmare set items.&7)"));
         return lore;
     }
 
@@ -174,9 +174,9 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
         lore.add(CC.translate("&7&out a vision becomes a nightmare when"));
         lore.add(CC.translate("&7the leader has a big dream and a bad team."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&8&lNIGHTMARE WEAPON BONUS"));
-        lore.add(CC.translate("&f • &8+10% Outgoing Damage"));
-        lore.add(CC.translate("&7(&oRequires all 4 nightmare set items.&7)"));
+        lore.add(CC.translate("&8&lNightmare Effects"));
+        lore.add(CC.translate("&8 • &f+10% Outgoing Damage"));
+        //lore.add(CC.translate("&7(&oRequires all 4 nightmare set items.&7)"));
         return lore;
     }
 
