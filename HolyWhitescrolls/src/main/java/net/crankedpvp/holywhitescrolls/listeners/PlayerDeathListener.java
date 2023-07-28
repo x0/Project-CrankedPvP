@@ -1,5 +1,6 @@
 package net.crankedpvp.holywhitescrolls.listeners;
 
+import net.crankedpvp.adminweapons.AdminWeaponsAPI;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedmasks.CrankedMasks;
@@ -55,7 +56,7 @@ public class PlayerDeathListener implements Listener {
         if(CrankedMasksAPI.hasMaskEquipped(attacker, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("monopoly"))) {
             for(ItemStack itemStack : finalHoliedItems) {
                 if(Math.random() > 0.33) continue; //33% chance to negate
-                tryAddNegatedItem(attacker, itemStack, "&3&l[&b&lMonopoly&3&l]");
+                tryAddNegatedItem(attacker, itemStack, "&3&l[&b&lMonopoly Mask&3&l]");
             }
         }
 
@@ -97,6 +98,8 @@ public class PlayerDeathListener implements Listener {
             }
         }
 
+
+
          */
 
         /*
@@ -107,6 +110,13 @@ public class PlayerDeathListener implements Listener {
             }
         }
          */
+
+        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "shigenjo")) {
+            for(ItemStack itemStack : finalHoliedItems) {
+                if(Math.random() > 0.15) continue; //15% chance to negate
+                tryAddNegatedItem(attacker, itemStack, CC.translateAlternating("[Shigenjo]", "&b&l", "&f&l"));
+            }
+        }
 
         finalHoliedItems.removeAll(this.negatedItems);
         event.getDrops().addAll(this.negatedItems);
