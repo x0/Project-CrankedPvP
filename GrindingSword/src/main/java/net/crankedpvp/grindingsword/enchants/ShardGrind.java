@@ -9,7 +9,7 @@ import org.bukkit.entity.Player;
 public class ShardGrind extends Enchant {
     public ShardGrind() {
         super("shard_grind", 10, Material.PRISMARINE_SHARD, "&b&lShard Grind", new String[]{"&7Gain shards from killing hostile", "&7mobs with this grinding sword"}, 15,
-                new int[]{50, 100, 150, 200, 250, 300, 400, 500, 750, 1000});
+                new int[]{0, 75, 125, 165, 200, 250, 325, 425, 550, 750});
     }
 
     @Override
