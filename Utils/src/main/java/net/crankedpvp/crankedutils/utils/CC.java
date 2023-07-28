@@ -8,6 +8,7 @@ import org.bukkit.ChatColor;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 public class CC {
     public static final String Black = ChatColor.BLACK.toString();
@@ -86,6 +87,19 @@ public class CC {
 
     public static String prefix(char color) {
         return CC.translate("&" + color + "&l<!> &" + color);
+    }
+
+    public static String translateAlternating(String string, String colorWayOne, String colourWayTwo) {
+        StringBuilder stringBuilder = new StringBuilder();
+
+        boolean color = true;
+        for(String letter : string.split("")) {
+            if(Objects.equals(letter, " ")) continue;
+            String toAppend = color ? colorWayOne : colourWayTwo;
+            color = !color;
+            stringBuilder.append(toAppend).append(letter);
+        }
+        return CC.translate(stringBuilder.toString());
     }
 
     public static String translate(String string) {
