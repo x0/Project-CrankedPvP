@@ -4,6 +4,7 @@ import net.crankedpvp.adminweapons.struct.*;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
+import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -35,6 +36,11 @@ public class Kaladanda extends AdminWeapon implements IVanillaEnchantments, ICus
     @Override
     public List<String> getLore() {
         return Arrays.asList(
+                "",
+                "&7&oOnly the &f&ostrongest &7&oplayers wield the",
+                CC.translateAlternating("Kaladanda", "&c&o", "&8&o") + " &7&oas it is",
+                "&7&oa rare &c&oritualized &7&oweapon used to take",
+                "&7&odown &2&omutated &7&obosses and &e&ocorrupt &7&ofactions."
         );
     }
 
@@ -75,7 +81,7 @@ public class Kaladanda extends AdminWeapon implements IVanillaEnchantments, ICus
 
     @Override
     public boolean equipHolyWhiteScroll() {
-        return false;
+        return true;
     }
 
     @Override
