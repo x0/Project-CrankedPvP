@@ -30,8 +30,11 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
                 .setName(CC.translate("&b&lYeti Facemask"))
+                /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe savage mask of the Yeti."))
+
+                 */
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -40,8 +43,11 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
                 .setName(CC.translate("&b&lBloody Yeti Torso"))
+                /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe impermable chestplate of the Yeti."))
+
+                 */
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -50,8 +56,11 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
                 .setName(CC.translate("&b&lFuzzy Yeti Leggings"))
+                /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe cosy yet monstrous legs of the Yeti."))
+
+                 */
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -60,8 +69,11 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
                 .setName(CC.translate("&b&lBig-Yeti Boots"))
+                /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oBigfoot has nothing on these boots."))
+
+                 */
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -79,6 +91,7 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
 
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
         lore.add(CC.translate("&7&oHidden amongst the icy depths"));
         lore.add(CC.translate("&7&oof the antarctic mountains.."));
         lore.add(CC.translate(""));

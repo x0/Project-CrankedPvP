@@ -94,8 +94,8 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
         message.add(CC.translate("&c&lDraco Effects"));
         message.add(CC.translate("&c • &f+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
         message.add(CC.translate("&c • &f-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        message.add(CC.translate("&c • &fDraco's Web Stickler"));
         message.add(CC.translate("&c • &f+25% Critical Damage Modifier"));
+        message.add(CC.translate("&c • &fDraco's Web Stickler"));
         message.add(CC.translate("&c • &fBlock phoenix ability"));
         message.add("");
         return message;
@@ -111,8 +111,8 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
         lore.add(CC.translate("&c&lDraco Effects"));
         lore.add(CC.translate("&c • &f+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
         lore.add(CC.translate("&c • &f-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
-        lore.add(CC.translate("&c • &fDraco's Web Stickler"));
         lore.add(CC.translate("&c • &f+25% Critical Damage Modifier"));
+        lore.add(CC.translate("&c • &fDraco's Web Stickler"));
         lore.add(CC.translate("&c • &fBlock phoenix ability"));
         //lore.add(CC.translate("&7(&oRequires all 4 draco set items.&7)"));
         return lore;

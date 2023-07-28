@@ -122,10 +122,13 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
         message.add(CC.translate("&d • &fDeal an extra " + (int) this.damagePercentIncreaseToPlayers + "% damage."));
         message.add(CC.translate("&d • &fEnjoy a " + (int) this.damagePercentDecreaseFromPlayers + "% damage reduction."));
         message.add(CC.translate("&d • &fDimensional Rift Ability."));
+        /*
         message.add(CC.translate(""));
         message.add(CC.translate("&d&lAbility:"));
         message.add(CC.translate("&d • &fDimensional Rift ability &7&o(Chance to go"));
         message.add(CC.translate(" &7&oinvisible and deal 2x damage)"));
+
+         */
         return message;
     }
 

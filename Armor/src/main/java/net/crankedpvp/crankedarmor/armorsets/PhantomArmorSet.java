@@ -32,8 +32,10 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
                 .setName(CC.translate("&c&lPhantom Hood"))
+                /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe fabled hood of the Phantom."))
+                 */
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -42,8 +44,10 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
                 .setName(CC.translate("&c&lPhantom Shroud"))
+                /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe legendary shroud of the Phantom."))
+                 */
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -52,8 +56,10 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
                 .setName(CC.translate("&c&lPhantom Robeset"))
+                /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe demonic robe of the Phantom."))
+                 */
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -62,8 +68,10 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
                 .setName(CC.translate("&c&lPhantom Sandals"))
+                /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe silent sandals of the Phantom."))
+                 */
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -80,6 +88,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
 
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
         lore.add(CC.translate("&7&oThe phantom awaits you as"));
         lore.add(CC.translate("&7&oyour presence is necessary.."));
         lore.add(CC.translate(""));

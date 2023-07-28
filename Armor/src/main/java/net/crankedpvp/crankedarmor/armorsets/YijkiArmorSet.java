@@ -32,8 +32,11 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
                 .setName(CC.translate("&f&lYijki Mask"))
+                /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oYijki face mask."))
+
+                 */
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -42,8 +45,11 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
                 .setName(CC.translate("&f&lYijki Torso"))
+                /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe forbidden mantel of yijki."))
+
+                 */
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -52,8 +58,11 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
                 .setName(CC.translate("&f&lFabled Robes of Yijki."))
+                /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe fabled robes of yijki."))
+
+                 */
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -62,8 +71,11 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
                 .setName(CC.translate("&f&lYijki Footwraps"))
+                /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oLight as feather, heavy as stone."))
+
+                 */
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -81,6 +93,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
 
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
+        lore.add(CC.translate(""));
         lore.add(CC.translate("&7&oFeeling threatened by the Yijki"));
         lore.add(CC.translate("&7&othat awaits you round the corner."));
         lore.add(CC.translate(""));
@@ -102,7 +115,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
 
     @Override
     public Material getDisplayMaterial() {
-        return Material.NETHER_WARTS;
+            return Material.NETHER_STALK;
     }
 
     @Override
