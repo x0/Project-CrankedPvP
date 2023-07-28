@@ -29,6 +29,7 @@ public class AdminWeaponRegister {
 
     public void initialize() {
         this.registerAll(new Kaladanda(), new BlackMirror(), new Kusangi());
+        this.registerAll(new Shigenjo(), new Purifier(), new Trixary());
         /*
         old
         this.registerAll(new ChristmasHook(), new DiamondHook(), new ShuangGou());

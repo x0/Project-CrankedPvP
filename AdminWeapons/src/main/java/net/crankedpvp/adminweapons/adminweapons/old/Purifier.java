@@ -40,7 +40,7 @@ public class Purifier extends AdminWeapon implements ICustomEnchantments, IVanil
                 "&6Abilities:",
                 " &f• +10% Outgoing damage to enemy players",
                 " &f• +5% Outgoing damage to players wielding axes",
-                " &f• Infernal Ability",
+                //" &f• Infernal Ability",
                 "",
                 "&6The return of Tyranny calls for the return of the purifier.",
                 "&6A blade of anguish and destruction that",
