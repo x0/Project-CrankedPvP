@@ -1,0 +1,81 @@
+package net.crankedpvp.adminweapons.adminweapons;
+
+
+
+import net.crankedpvp.adminweapons.struct.*;
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
+import net.crankedpvp.crankedenchants.struct.EnchantRegister;
+import net.crankedpvp.crankedutils.utils.CC;
+import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class BlackMirror extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet {
+
+    @Override
+    public String getName() {
+        return "Black Mirror";
+    }
+
+    @Override
+    public Material getMaterial() {
+        return Material.DIAMOND_AXE;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return CC.translateAlternating("Black Mirror", "&8&l&o", "&7&l&o");
+    }
+
+    @Override
+    public List<String> getLore() {
+        return Arrays.asList(
+                ""
+        );
+    }
+
+    @Override
+    public Map<Enchantment, Integer> getVanillaEnchantments() {
+        return new HashMap<Enchantment, Integer>() {{
+            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 5);
+            put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
+        }};
+    }
+
+    @Override
+    public Map<net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment, Integer> getCustomEnchantments() {
+        return new HashMap<net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment, Integer>() {{
+            put(EnchantRegister.getInstance().getEnchantmentFromID("hex"), 5);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("bleed"), 6);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("cleave"), 7);
+        }};
+    }
+
+    @Override
+    public boolean equipWhiteScroll() {
+        return true;
+    }
+
+    @Override
+    public boolean equipHolyWhiteScroll() {
+        return false;
+    }
+
+    @Override
+    public int equipWeaponOrb() {
+        return 0;
+    }
+
+    @Override
+    public ArmorSet getArmorSet() {
+        return ArmorSetRegister.getInstance().getArmorSetFromID("nightmare");
+    }
+}
