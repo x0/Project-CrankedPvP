@@ -22,7 +22,7 @@ public class TasteTheRainbow extends AdminArmor implements CustomEnchantments, V
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_HELMET;
+        return Material.DIAMOND_LEGGINGS;
     }
 
     @Override
@@ -40,7 +40,7 @@ public class TasteTheRainbow extends AdminArmor implements CustomEnchantments, V
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
             put(enchantRegister.getEnchantmentFromID("tank"), 4);
-            put(enchantRegister.getEnchantmentFromID("implants"), 3);
+            put(enchantRegister.getEnchantmentFromID("obsidianshield"), 1);
             put(enchantRegister.getEnchantmentFromID("divineenlighted"), 1);
             put(enchantRegister.getEnchantmentFromID("armored"), 4);
             put(enchantRegister.getEnchantmentFromID("angelic"), 5);
