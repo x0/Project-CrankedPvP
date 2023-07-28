@@ -171,7 +171,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
         lore.add(CC.translate("&7&oTeamwork makes the dream work,"));
-        lore.add(CC.translate("&7&out a vision becomes a nightmare when"));
+        lore.add(CC.translate("&7&obut a vision becomes a nightmare when"));
         lore.add(CC.translate("&7the leader has a big dream and a bad team."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&8&lNightmare Effects"));
