@@ -3,6 +3,7 @@ package net.crankedpvp.adminweapons.struct;
 import com.google.common.collect.Maps;
 import lombok.Getter;
 import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
+import net.crankedpvp.adminweapons.adminweapons.BlackMirror;
 import net.crankedpvp.adminweapons.adminweapons.Kaladanda;
 import net.crankedpvp.adminweapons.adminweapons.old.*;
 import org.apache.commons.lang.Validate;
@@ -26,7 +27,7 @@ public class AdminWeaponRegister {
     }
 
     public void initialize() {
-        this.registerAll(new Kaladanda());
+        this.registerAll(new Kaladanda(), new BlackMirror());
         /*
         old
         this.registerAll(new ChristmasHook(), new DiamondHook(), new ShuangGou());

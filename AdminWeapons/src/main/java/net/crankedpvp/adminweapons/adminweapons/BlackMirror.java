@@ -29,7 +29,7 @@ public class BlackMirror extends AdminWeapon implements IVanillaEnchantments, IC
 
     @Override
     public String getDisplayName() {
-        return CC.translateAlternating("Black Mirror", "&8&l&o", "&7&l&o");
+        return CC.translateAlternating("Black Mirror", "&7&l&o", "&7&l&o");
     }
 
     @Override
@@ -50,7 +50,7 @@ public class BlackMirror extends AdminWeapon implements IVanillaEnchantments, IC
     @Override
     public Map<net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment, Integer> getCustomEnchantments() {
         return new HashMap<net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment, Integer>() {{
-            put(EnchantRegister.getInstance().getEnchantmentFromID("hex"), 5);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("barbarian"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
             put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
