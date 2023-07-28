@@ -94,7 +94,10 @@ public class CC {
 
         boolean color = true;
         for(String letter : string.split("")) {
-            if(Objects.equals(letter, " ")) continue;
+            if(Objects.equals(letter, " ")) {
+                stringBuilder.append(" ");
+                continue;
+            }
             String toAppend = color ? colorWayOne : colourWayTwo;
             color = !color;
             stringBuilder.append(toAppend).append(letter);
