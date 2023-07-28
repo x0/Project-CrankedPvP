@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Kaladanda extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet {
+public class Kaladanda extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems{
 
     @Override
     public String getName() {
@@ -35,7 +35,6 @@ public class Kaladanda extends AdminWeapon implements IVanillaEnchantments, ICus
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                ""
         );
     }
 
@@ -43,7 +42,6 @@ public class Kaladanda extends AdminWeapon implements IVanillaEnchantments, ICus
     public Map<Enchantment, Integer> getVanillaEnchantments() {
         return new HashMap<Enchantment, Integer>() {{
             put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 5);
-            put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
         }};
     }
 
@@ -64,6 +62,9 @@ public class Kaladanda extends AdminWeapon implements IVanillaEnchantments, ICus
             put(EnchantRegister.getInstance().getEnchantmentFromID("dominate"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("assassin"), 5);
             put(EnchantRegister.getInstance().getEnchantmentFromID("block"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("poison"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("trap"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("paralyze"), 4);
         }};
     }
 
@@ -79,11 +80,7 @@ public class Kaladanda extends AdminWeapon implements IVanillaEnchantments, ICus
 
     @Override
     public int equipWeaponOrb() {
-        return 14;
+        return 0;
     }
 
-    @Override
-    public ArmorSet getArmorSet() {
-        return ArmorSetRegister.getInstance().getArmorSetFromID("phantom");
-    }
 }

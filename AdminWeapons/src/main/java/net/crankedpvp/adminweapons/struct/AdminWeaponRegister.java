@@ -5,6 +5,7 @@ import lombok.Getter;
 import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
 import net.crankedpvp.adminweapons.adminweapons.BlackMirror;
 import net.crankedpvp.adminweapons.adminweapons.Kaladanda;
+import net.crankedpvp.adminweapons.adminweapons.Kusangi;
 import net.crankedpvp.adminweapons.adminweapons.old.*;
 import org.apache.commons.lang.Validate;
 import org.bukkit.entity.Player;
@@ -27,7 +28,7 @@ public class AdminWeaponRegister {
     }
 
     public void initialize() {
-        this.registerAll(new Kaladanda(), new BlackMirror());
+        this.registerAll(new Kaladanda(), new BlackMirror(), new Kusangi());
         /*
         old
         this.registerAll(new ChristmasHook(), new DiamondHook(), new ShuangGou());

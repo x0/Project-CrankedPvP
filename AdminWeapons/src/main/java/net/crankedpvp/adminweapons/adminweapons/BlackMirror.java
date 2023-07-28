@@ -29,13 +29,15 @@ public class BlackMirror extends AdminWeapon implements IVanillaEnchantments, IC
 
     @Override
     public String getDisplayName() {
-        return CC.translateAlternating("Black Mirror", "&7&l&o", "&7&l&o");
+        return CC.translateAlternating("Black Mirror", "&7&l&o", "&8&l&o");
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                ""
+                "",
+                "&7&oMirror mirror, on the wall..",
+                "&7&oWho's most likely to &c&odie &7&oin this &8&obrawl&7&o?"
         );
     }
 
