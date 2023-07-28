@@ -26,7 +26,7 @@ public class ReviveLog implements Serializable {
     private String killerName;
     private final double lastDamage;
     private final Location location;
-    private final LocalDateTime localDateTime;
+
     private final SetData setData;
 
     public ReviveLog(UUID uuid, long time, List<ItemStack> items, double lastDamage, Location location, SetData setData) {
@@ -35,7 +35,6 @@ public class ReviveLog implements Serializable {
         this.items = items;
         this.lastDamage = lastDamage;
         this.location = location;
-        this.localDateTime = LocalDateTime.now(ZoneId.of("America/New_York"));
         this.setData = setData;
     }
 
@@ -45,6 +44,7 @@ public class ReviveLog implements Serializable {
 
     public void revivePlayer(Player whoRevived) {
         DateTimeFormatter formattedDate = DateTimeFormatter.ofPattern("EEE, MMM dd | HH:mm");
+        LocalDateTime localDateTime = LocalDateTime.now(ZoneId.of("America/New_York"));
         String date = localDateTime.format(formattedDate);
         if(CrankedRevivePlugin.getInstance().getReviveManager().getReviveUser(uuid).getPlayer() != null) {
             CrankedRevivePlugin.getInstance().getReviveManager().getReviveUser(uuid).getPlayer().sendMessage(CC.translate("&a&l(!)&a A revive inventory has been added to your /collect"));
@@ -54,7 +54,7 @@ public class ReviveLog implements Serializable {
         }
         CrankedRevivePlugin.getInstance().getReviveManager().getReviveUser(uuid).getReviveLogs().remove(this);
         CollectPlugin.getInstance().getCollectManager().getOrCreate(uuid.toString()).add(new CollectCategory(CollectType.REVIVE, items.toArray(new ItemStack[items.size() - 1]), "&c&lRevive Inventory &c&l(&7" + date + " EST&c&l)", System.currentTimeMillis()));
-        CrankedRevivePlugin.getInstance().getAdminLogManager().addLog("&fRevived: &c" + Bukkit.getOfflinePlayer(this.uuid).getName() + "&7, " + "&fBy: &a" + whoRevived.getName() + "&7, " + "&fAt: &7" + this.localDateTime.format(formattedDate));
+        CrankedRevivePlugin.getInstance().getAdminLogManager().addLog("&fRevived: &c" + Bukkit.getOfflinePlayer(this.uuid).getName() + "&7, " + "&fBy: &a" + whoRevived.getName() + "&7, " + "&fAt: &7" + localDateTime.format(formattedDate));
     }
 
 
