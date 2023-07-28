@@ -38,16 +38,17 @@ public class Kaladanda extends AdminWeapon implements IVanillaEnchantments, ICus
         return Arrays.asList(
                 "",
                 "&7&oOnly the &f&ostrongest &7&oplayers wield the",
-                CC.translateAlternating("Kaladanda", "&c&o", "&8&o") + " &7&oas it is",
+                "&7&ofamous " + CC.translateAlternating("Kaladanda", "&c&o", "&8&o") + " &7&oas it is known as",
                 "&7&oa rare &c&oritualized &7&oweapon used to take",
-                "&7&odown &2&omutated &7&obosses and &e&ocorrupt &7&ofactions."
+                "&7&odown &2&omutated &7&obosses and &e&ocorrupt &7&ofactions.",
+                ""
         );
     }
 
     @Override
     public Map<Enchantment, Integer> getVanillaEnchantments() {
         return new HashMap<Enchantment, Integer>() {{
-            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 5);
+            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 6);
         }};
     }
 
