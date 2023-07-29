@@ -1,5 +1,6 @@
 package net.crankedpvp.staritems.staritems;
 
+import com.google.common.util.concurrent.ListenableFuture;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.struct.ArmorType;
@@ -8,6 +9,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PotionEffectAddEvent;
 import org.bukkit.potion.PotionEffectType;
@@ -77,13 +79,4 @@ public class AngelBoots extends StarItem {
         }
     }
 
-    @EventHandler
-    public void onPotionEffect(PotionEffectAddEvent event) {
-        if (!(event.getEntity() instanceof Player)) return;
-        Player player = ((Player) event.getEntity());
-        if (StarItemsAPI.playerHasStarItem(player, this)) {
-            if (PotionEffectUtils.getDebuffsList().contains(event.getEffect().getType()))
-                event.setCancelled(true);
-        }
-    }
 }

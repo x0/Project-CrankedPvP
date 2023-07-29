@@ -65,9 +65,9 @@ public class GoldenEyeBandage extends StarItem {
     @Override
     public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
         if(attacker instanceof Player) {
-            if(Math.random() > 0.01) return;
+            if(Math.random() > 0.02) return;
             if(CooldownUtils.isCooldownActive(victim, "eyebandagehealcooldown")) return;
-            CooldownUtils.registerCooldown(victim, new EyeBandageHealCooldown("eyebandagehealcooldown", 90));
+            CooldownUtils.registerCooldown(victim, new EyeBandageHealCooldown("eyebandagehealcooldown", 20));
             super.getDamageHandler().healEntity(victim, 4, "Golden Eye Bandage");
             victim.sendMessage(CC.translate("&6&lEye Bandage &8➥ &eYou have been healed by your eye bandage &7(&a+4HP&7)"));
         }

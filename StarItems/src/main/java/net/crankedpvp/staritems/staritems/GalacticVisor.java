@@ -79,9 +79,11 @@ public class GalacticVisor extends StarItem {
                 }
                 if(StarItemsAPI.playerHasStarItemInCache(attackingPlayer)) {
                     if(StarItemsAPI.getStarItemFromCache(attackingPlayer).contains(super.getStarItemsPlugin().getStarItemManager().getStarItemFromID("modernblindfold"))) {
-                        victim.sendMessage(CC.translate("&5&lGalactic Visor &8➥ &cYour phoenix ability has been &nblocked&r &cby " + attackingPlayer.getName() + "'s modern blindfold"));
-                        victim.playSound(victim.getLocation(), Sound.ANVIL_BREAK, 1.0F, 1.0F);
-                        return;
+                        if(Math.random() < 0.1) {
+                            victim.sendMessage(CC.translate("&5&lGalactic Visor &8➥ &cYour phoenix ability has been &nblocked&r &cby " + attackingPlayer.getName() + "'s modern blindfold"));
+                            victim.playSound(victim.getLocation(), Sound.ANVIL_BREAK, 1.0F, 1.0F);
+                            return;
+                        }
                     }
                 }
                 victim.setHealth(victim.getMaxHealth());

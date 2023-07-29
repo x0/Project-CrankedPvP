@@ -15,7 +15,9 @@ import java.util.Map;
 
 public class IceTrapAbility {
 
-    private Map<Player, Location> playersAffected;
+    private final static int ABILITY_DURATION = 4;
+
+    private final Map<Player, Location> playersAffected;
 
     private final StarItemsPlugin plugin;
     public IceTrapAbility(StarItemsPlugin plugin) {
@@ -33,7 +35,7 @@ public class IceTrapAbility {
         for(Player nearbyPlayer : PlayerUtils.getNearbyPlayers(affected, 10)) {
             nearbyPlayer.sendMessage(CC.translate("&6&lStar Items &8" + Arrow.arrow() + " " + reason + " &7has been activated by &c" + sender.getName() + "&7!"));
         }
-        this.plugin.getServer().getScheduler().runTaskLater(this.plugin, () -> this.finishAbility(affected), 5 * 20L);
+        this.plugin.getServer().getScheduler().runTaskLater(this.plugin, () -> this.finishAbility(affected), ABILITY_DURATION * 20L);
     }
 
     public void finishAbility(Player affected) {

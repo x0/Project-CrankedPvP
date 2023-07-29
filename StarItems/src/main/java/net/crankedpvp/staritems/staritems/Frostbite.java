@@ -11,6 +11,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public class Frostbite extends StarItem {
+
+    private final static double ABILITY_CHANCE = 0.01;
     @Override
     public String getName() {
         return "Frostbite";
@@ -60,7 +62,17 @@ public class Frostbite extends StarItem {
         if(attacker instanceof Player) {
             if(victim.getLocation().getBlock().isLiquid())
                 super.getDamageHandler().reduceDamage(10, event, "Frostbite");
+
+
         }
+    }
+
+    @Override
+    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
+        if(!(victim instanceof Player)) return;
+        if(Math.random() > ABILITY_CHANCE) return;
+        Player victimPlayer = (Player)victim;
+        super.getStarItemsPlugin().getIceTrapAbility().procAbility(attacker, victimPlayer);
     }
 
     @Override

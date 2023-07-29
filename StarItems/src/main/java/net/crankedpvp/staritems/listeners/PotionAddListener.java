@@ -13,6 +13,7 @@ import java.util.Objects;
 
 public class PotionAddListener implements Listener {
 
+
     @EventHandler
     public void onPotionEffectWithBlurredSoaker(PotionEffectAddEvent event) {
         if (!(event.getEntity() instanceof Player)) return;
@@ -24,6 +25,11 @@ public class PotionAddListener implements Listener {
                 event.setCancelled(true);
         }
 
+        if(Objects.requireNonNull(StarItemsAPI.getStarItemFromCache(player)).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("angelboots"))) {
+            if (PotionEffectUtils.getDebuffsList().contains(event.getEffect().getType()))
+                event.setCancelled(true);
+        }
+
         /*
         if (Objects.requireNonNull(StarItemsAPI.getStarItemFromCache(player)).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("detioratedgolem"))) {
             if (PotionEffectUtils.getDebuffsList().contains(event.getEffect().getType()))
@@ -31,7 +37,9 @@ public class PotionAddListener implements Listener {
         }
          */
 
-        if (Objects.requireNonNull(StarItemsAPI.getStarItemFromCache(player)).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("modernblindfold"))) {
+        if (Objects.requireNonNull(StarItemsAPI.getStarItemFromCache(player)).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("blackoutblindfold"))) {
+            if(player.hasPotionEffect(PotionEffectType.BLINDNESS))
+                player.removePotionEffect(PotionEffectType.BLINDNESS);
             if(event.getEffect().getType() != PotionEffectType.BLINDNESS) return;
             event.setCancelled(true);
         }
