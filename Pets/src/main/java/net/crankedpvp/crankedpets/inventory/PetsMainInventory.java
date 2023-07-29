@@ -27,28 +27,31 @@ public class PetsMainInventory {
         this.petsMainInventory = new Gui(1, "Cranked Pets");
         this.petsMainInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
-        this.petsMainInventory.setItem(0, new GuiItem(this.buildItemForType(PetType.COMMON), event -> {
+        this.petsMainInventory.setItem(1, new GuiItem(this.buildItemForType(PetType.COMMON), event -> {
             event.getWhoClicked().closeInventory();
             PetsInventory petsInventory = new PetsInventory(PetType.COMMON);
             petsInventory.getUI().open(event.getWhoClicked());
         }));
 
-        this.petsMainInventory.setItem(2, new GuiItem(this.buildItemForType(PetType.RARE), event -> {
+        this.petsMainInventory.setItem(3, new GuiItem(this.buildItemForType(PetType.RARE), event -> {
             event.getWhoClicked().closeInventory();
             PetsInventory petsInventory = new PetsInventory(PetType.RARE);
             petsInventory.getUI().open(event.getWhoClicked());
         }));
-        this.petsMainInventory.setItem(4, new GuiItem(this.buildItemForType(PetType.MYTHIC), event -> {
+        this.petsMainInventory.setItem(5, new GuiItem(this.buildItemForType(PetType.MYTHIC), event -> {
             event.getWhoClicked().closeInventory();
             PetsInventory petsInventory = new PetsInventory(PetType.MYTHIC);
             petsInventory.getUI().open(event.getWhoClicked());
         }));
+        /*
         this.petsMainInventory.setItem(6, new GuiItem(this.buildItemForType(PetType.SEASON), event -> {
             event.getWhoClicked().closeInventory();
             PetsInventory petsInventory = new PetsInventory(PetType.SEASON);
             petsInventory.getUI().open(event.getWhoClicked());
         }));
-        this.petsMainInventory.setItem(8, new GuiItem(this.buildItemForType(PetType.CURSED), event -> {
+
+         */
+        this.petsMainInventory.setItem(7, new GuiItem(this.buildItemForType(PetType.CURSED), event -> {
             event.getWhoClicked().closeInventory();
             PetsInventory petsInventory = new PetsInventory(PetType.CURSED);
             petsInventory.getUI().open(event.getWhoClicked());

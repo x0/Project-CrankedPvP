@@ -38,7 +38,7 @@ public class SnowGolemPet extends Pet implements Listener {
 
     @Override
     public String getDisplayName() {
-        return "&c&lSnow Golem Pet";
+        return "&e&lSnow Golem Pet";
     }
 
     @Override
@@ -62,7 +62,7 @@ public class SnowGolemPet extends Pet implements Listener {
 
     @Override
     public PetType getPetType() {
-        return PetType.SEASON;
+        return PetType.MYTHIC;
     }
 
 

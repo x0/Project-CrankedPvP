@@ -30,7 +30,7 @@ public class ValentinePet extends Pet {
 
     @Override
     public String getDisplayName() {
-        return "&c&lValentine Pet";
+        return "&e&lValentine Pet";
     }
 
     @Override
@@ -56,7 +56,7 @@ public class ValentinePet extends Pet {
 
     @Override
     public PetType getPetType() {
-        return PetType.SEASON;
+        return PetType.MYTHIC;
     }
 
     @Override

@@ -38,7 +38,7 @@ public class SpiderPet extends Pet {
 
     @Override
     public String getDisplayName() {
-        return "&c&lSpider Pet";
+        return "&e&lSpider Pet";
     }
 
     @Override
@@ -65,7 +65,7 @@ public class SpiderPet extends Pet {
 
     @Override
     public PetType getPetType() {
-        return PetType.SEASON;
+        return PetType.MYTHIC;
     }
 
     @Override

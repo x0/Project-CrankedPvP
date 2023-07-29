@@ -60,7 +60,7 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
         message.add(CC.translate("&e&lDragon Effects"));
         message.add(CC.translate("&e • &fDeal +15% damage to enemies"));
         message.add(CC.translate("&e • &fEnemies deal 20% less damage to you"));
-        message.add(CC.translate("&e • &fImmune to freezes."));
+        message.add(CC.translate("&e • &fImmune to slowness."));
         message.add(CC.translate("&e • &fChance to reflect silence"));
         message.add("");
         return message;
@@ -72,7 +72,7 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
         lore.add(CC.translate("&e&lDragon Effects"));
         lore.add(CC.translate("&e • &fDeal +15% damage to enemies"));
         lore.add(CC.translate("&e • &fEnemies deal 20% less damage to you"));
-        lore.add(CC.translate("&e • &fImmune to freezes."));
+        lore.add(CC.translate("&e • &fImmune to slowness."));
         lore.add(CC.translate("&e • &fChance to reflect silence"));
         //lore.add(CC.translate("&7(&oRequires all 4 dragon set items.&7)"));
         return lore;
@@ -109,14 +109,6 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
         return "&e&lDragon";
     }
 
-    /*
-    @Override
-    public String getWeaponName() {
-        return "&8✧ &f&l&k;&r &c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&l&k;&r &f&l&nScalpel&r &8✧";
-    }
-
-     */
-
     @Override
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
@@ -126,14 +118,6 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
         //lore.add(CC.translate("&7(&oRequires all 4 dragon set items.&7)"));
         return lore;
     }
-
-    /*
-    @Override
-    public Material[] getWeaponMaterials() {
-        return new Material[] { Material.DIAMOND_SWORD };
-    }
-
-     */
 
     @Override
     public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
@@ -152,5 +136,17 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
     @Override
     public String getSwordName() {
         return "&8✧ &e&lDragon Dagger &8✧";
+    }
+
+
+
+    @EventHandler
+    public void onPotionEffectInKothSet(PotionEffectAddEvent event) {
+        if (!(event.getEntity() instanceof Player)) return;
+        Player player = ((Player) event.getEntity());
+        if (CrankedArmorAPI.getCurrentArmorSet(player) != null && Objects.equals(CrankedArmorAPI.getCurrentArmorSet(player), this)) {
+            if (PotionEffectUtils.getDebuffsList().contains(event.getEffect().getType()))
+                event.setCancelled(true);
+        }
     }
 }

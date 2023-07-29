@@ -31,7 +31,7 @@ public class IronGolemPet extends Pet {
 
     @Override
     public String getDisplayName() {
-        return "&c&lIron Golem Pet";
+        return "&e&lIron Golem Pet";
     }
 
     @Override
@@ -55,7 +55,7 @@ public class IronGolemPet extends Pet {
 
     @Override
     public PetType getPetType() {
-        return PetType.SEASON;
+        return PetType.MYTHIC;
     }
 
 
