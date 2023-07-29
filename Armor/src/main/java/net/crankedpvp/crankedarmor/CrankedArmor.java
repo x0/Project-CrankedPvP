@@ -41,6 +41,7 @@ public class CrankedArmor extends JavaPlugin {
         instance = this;
         this.languageHandler = new LanguageHandler(this);
         this.languageHandler.load();
+        this.headlessAbilityManager = new HeadlessAbilityManager();
         this.armorSetRegister = new ArmorSetRegister();
         this.armorSetRegister.initialize();
 
@@ -57,7 +58,6 @@ public class CrankedArmor extends JavaPlugin {
         //this.infernoBleedTask = new InfernoBleedTask();
         //this.roverLanternTask = new RoverLanternTask();
 
-        this.headlessAbilityManager = new HeadlessAbilityManager();
         //this.registerTasks();
         this.registerListeners();
     }
@@ -74,6 +74,7 @@ public class CrankedArmor extends JavaPlugin {
         this.getServer().getPluginManager().registerEvents(new HeroicArmorDamageListener(), this);
         this.getServer().getPluginManager().registerEvents(new HeroicWeaponDamageListener(), this);
         this.getServer().getPluginManager().registerEvents(new AntiHarvesterListener(), this);
+        this.getServer().getPluginManager().registerEvents(this.headlessAbilityManager, this);
 
     }
 

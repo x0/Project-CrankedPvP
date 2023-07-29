@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.UUID;
 
 public class HeadlessAbilityManager implements Listener {
-    private Map<UUID, ItemStack> headless;
+    private final Map<UUID, ItemStack> headless;
 
     public HeadlessAbilityManager() {
         this.headless = new HashMap<>();
@@ -63,7 +63,7 @@ public class HeadlessAbilityManager implements Listener {
 
         Player victim = ((Player) event.getEntity());
         if(this.headless.containsKey(victim.getUniqueId())) {
-            CrankedUtils.instance.getDamageHandler().increaseDamage(20, event, "HeadlessAbilityNerf");
+            CrankedUtils.instance.getDamageHandler().increaseDamage(30, event, "HeadlessAbilityDmg");
         }
     }
 

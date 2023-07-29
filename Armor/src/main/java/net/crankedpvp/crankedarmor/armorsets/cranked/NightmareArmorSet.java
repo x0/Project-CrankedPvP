@@ -24,6 +24,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
 
@@ -34,7 +35,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
     @ConfigValue
     private double headlessAbilityChance = 0.5;
 
-    private HeadlessAbilityManager headlessAbilityManager = CrankedArmor.getInstance().getHeadlessAbilityManager();
+    private final HeadlessAbilityManager headlessAbilityManager = CrankedArmor.getInstance().getHeadlessAbilityManager();
 
 
 
@@ -107,12 +108,16 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "NightmareSet");
-            if (Math.random() < headlessAbilityChance * 0.01) {
+            if (ThreadLocalRandom.current().nextInt(101) < headlessAbilityChance) {
                 if (!PVPUtils.canPVP(attacker, (LivingEntity) attacked)) return;
                 Player victim = (Player) attacked;
                 if(CrankedMasksAPI.hasMaskEquipped(victim, CrankedMasks.getInstance().getMasksRegister().getMaskFromID("dream"))) return;
-                if(Objects.equals(CrankedArmorAPI.getCurrentArmorSet(victim), CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("lucifer"))) return;
-                headlessAbilityManager.activateAbility(attacker, (Player) attacked);
+                //if(Objects.equals(CrankedArmorAPI.getCurrentArmorSet(victim), CrankedArmor.getInstance().getArmorSetRegister().getArmorSetFromID("lucifer"))) return;
+                if(this.headlessAbilityManager == null) {
+                    System.out.println("ability manager is null");
+                    return;
+                }
+                this.headlessAbilityManager.activateAbility(attacker, (Player) attacked);
             }
         }
     }
