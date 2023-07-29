@@ -7,6 +7,7 @@ import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -39,6 +40,7 @@ public class WarzoneChestListeners implements Listener {
 
     @EventHandler
     public void warzoneChestInteract(PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         if (event.getClickedBlock() == null || event.getClickedBlock().getType() == Material.AIR) return;
         if (event.getClickedBlock().getType() != Material.CHEST) return;
         if (!this.warzoneChestManager.containsKey(event.getClickedBlock().getLocation())) return;
