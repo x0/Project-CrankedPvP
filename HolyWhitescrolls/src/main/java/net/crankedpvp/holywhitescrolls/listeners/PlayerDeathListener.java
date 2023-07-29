@@ -82,13 +82,16 @@ public class PlayerDeathListener implements Listener {
          */
 
 
-        /*
+
         if (StarItemsAPI.playerHasStarItemInCache(attacker)) {
+            /*
             if(StarItemsAPI.playerHasStarItem(attacker, "chroma")) {
                 for(ItemStack itemStack : finalHoliedItems) {
                     tryAddNegatedItem(attacker, itemStack, "&f&l[&c&lC&6&lH&e&lR&a&lO&b&lM&d&lA&f&l]");
                 }
             }
+
+             */
 
             if(StarItemsAPI.playerHasStarItem(attacker, "galacticvisor")) {
                 for(ItemStack itemStack : finalHoliedItems) {
@@ -96,11 +99,29 @@ public class PlayerDeathListener implements Listener {
                     tryAddNegatedItem(attacker, itemStack, "&d&l[&5&lGalactic Visor&d&l]");
                 }
             }
+
+            if(StarItemsAPI.playerHasStarItem(attacker, "goldeneyebandage")) {
+                for(ItemStack itemStack : finalHoliedItems) {
+                    if(Math.random() > 0.15) continue; //15% chance to negate
+                    tryAddNegatedItem(attacker, itemStack, "&e&l[&6&lGolden Eye Bandage&e&l]");
+                }
+            }
+
+            if(StarItemsAPI.playerHasStarItem(attacker, "gloopgetaway")) {
+                for(ItemStack itemStack : finalHoliedItems) {
+                    if(Math.random() > 0.1) continue; //10% chance to negate
+                    tryAddNegatedItem(attacker, itemStack, "&2&l[&a&lGloop Getaway&2&l]");
+                }
+            }
+
+            if(StarItemsAPI.playerHasStarItem(attacker, "olympus")) {
+                for(ItemStack itemStack : finalHoliedItems) {
+                    if(Math.random() > 0.66) continue; //66% chance to negate
+                    tryAddNegatedItem(attacker, itemStack, "&f&l[&3&lO&b&ll&3&ly&b&lm&3&lp&b&lu&3&ls&f&l]");
+                }
+            }
         }
 
-
-
-         */
 
         /*
         if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "hellforge")) {
