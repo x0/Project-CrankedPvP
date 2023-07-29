@@ -73,6 +73,7 @@
         <module>RPS</module>
         <module>CustomBlocks</module>
         <module>GrindingSword</module>
+        <module>WarzoneChests</module>
     </modules>
 
     <properties>
@@ -93,7 +94,8 @@
         <essentials-version>2.17.2</essentials-version>
         <protocol-lib-version>4.7.0</protocol-lib-version>
         <core-protect-version>2.15.0</core-protect-version>
-
+        <guava-version>31.1-jre</guava-version>
+        <caffeine-version>2.9.3</caffeine-version>
     </properties>
 
     <repositories>
@@ -158,6 +160,11 @@
                 <groupId>net.ess3</groupId>
                 <artifactId>EssentialsX</artifactId>
                 <version>${essentials-version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.github.ben-manes.caffeine</groupId>
+                <artifactId>caffeine</artifactId>
+                <version>${caffeine-version}</version>
             </dependency>
             <dependency>
                 <groupId>net.luckperms</groupId>
@@ -382,6 +389,11 @@
                 <artifactId>Factions</artifactId>
                 <version>${factions-version}</version>
                 <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava-version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
