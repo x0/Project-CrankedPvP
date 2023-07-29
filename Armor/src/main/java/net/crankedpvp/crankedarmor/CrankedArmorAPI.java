@@ -179,6 +179,12 @@ public class CrankedArmorAPI {
         }
     }
 
+    public static ItemStack addWineArmorOverride(ItemStack itemStack, int amount) {
+        NBTItem nbtItem = new NBTItem(itemStack);
+        nbtItem.setInteger("wine-armor-override", amount);
+        return nbtItem.getItem();
+    }
+
     public static ItemStack heroifyArmor(ItemStack oldItemStack, ArmorSet armorSet) {
         ItemStack itemStack = oldItemStack.clone();
         if(!(armorSet instanceof Heroic)) return itemStack;

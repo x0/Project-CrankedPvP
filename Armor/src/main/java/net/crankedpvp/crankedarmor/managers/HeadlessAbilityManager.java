@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedarmor.managers;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.cooldowns.old.HeadlessAbilityCooldown;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -8,6 +9,7 @@ import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -43,7 +45,8 @@ public class HeadlessAbilityManager implements Listener {
             headless.put(attacked.getUniqueId(), null);
 
         }
-        ItemStack pumpkin = new ItemBuilder(Material.JACK_O_LANTERN).setName("&6&lHeadless Ability").addLoreLine("&7&o" + attacker.getName() + "'s Nightmare Armorset Ability.").colorize().build();
+        ItemStack pumpkin = new ItemBuilder(Material.JACK_O_LANTERN).setName("&6&lHeadless Ability").addLoreLine("&7&o" + attacker.getName() + "'s Nightmare Armorset Ability.").addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).colorize().build();
+        pumpkin = CrankedArmorAPI.addWineArmorOverride(pumpkin, 3);
         attacked.getInventory().setHelmet(pumpkin);
         Bukkit.getScheduler().runTaskLater(CrankedArmor.getInstance(), () -> {
             if(!headless.containsKey(attacked.getUniqueId())) return;
@@ -60,7 +63,7 @@ public class HeadlessAbilityManager implements Listener {
 
         Player victim = ((Player) event.getEntity());
         if(this.headless.containsKey(victim.getUniqueId())) {
-            CrankedUtils.instance.getDamageHandler().reduceDamage(20, event, "HeadlessAbilityNerf");
+            CrankedUtils.instance.getDamageHandler().increaseDamage(20, event, "HeadlessAbilityNerf");
         }
     }
 
