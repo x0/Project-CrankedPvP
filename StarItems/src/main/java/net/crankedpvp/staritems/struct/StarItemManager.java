@@ -11,6 +11,8 @@ import java.util.*;
 
 public class StarItemManager {
 
+    private Discharge discharge;
+
     private final StarItemsPlugin plugin;
     private final Map<String, StarItem> starItems;
     @Getter
@@ -22,9 +24,11 @@ public class StarItemManager {
     }
 
     public void initialize() {
+        this.discharge = new Discharge();
+        this.plugin.getServer().getPluginManager().registerEvents(new Discharge(), this.plugin);
         this.registerAll(
                 new Absence(), new AngelBoots(), new BlackoutBlindfold(),
-                new BlurredSoaker(), new DeterioratedGolem(), new Discharge(), new Frostbite(),
+                new BlurredSoaker(), new DeterioratedGolem(), this.discharge, new Frostbite(),
                 new GalacticVisor(), new GloopGetaway(), new GoldenEyeBandage(), new HermesBoots(),
                 new IgnitedHolograph(), new Olympus()
 
