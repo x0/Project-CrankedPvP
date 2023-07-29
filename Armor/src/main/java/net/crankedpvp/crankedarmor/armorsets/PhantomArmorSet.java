@@ -31,7 +31,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&c&lPhantom Hood"))
+                .setName(CC.translate("&8✧ &c&lPhantom Hood &8✧"))
                 /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe fabled hood of the Phantom."))
@@ -43,7 +43,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&c&lPhantom Shroud"))
+                .setName(CC.translate("&8✧ &c&lPhantom Shroud &8✧"))
                 /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe legendary shroud of the Phantom."))
@@ -55,7 +55,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&c&lPhantom Robeset"))
+                .setName(CC.translate("&8✧ &c&lPhantom Robeset &8✧"))
                 /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe demonic robe of the Phantom."))
@@ -67,7 +67,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&c&lPhantom Sandals"))
+                .setName(CC.translate("&8✧ &c&lPhantom Sandals &8✧"))
                 /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe silent sandals of the Phantom."))

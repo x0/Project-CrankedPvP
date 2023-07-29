@@ -54,7 +54,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8» &d&lGlasses of Travel &8«"))
+                .setName(CC.translate("&8✧ &d&lGlasses of Travel &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -62,7 +62,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8» &d&lCompressed Shield &8«"))
+                .setName(CC.translate("&8✧ &d&lCompressed Shield &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -70,7 +70,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8» &d&lObsidian Plated Leggings &8«"))
+                .setName(CC.translate("&8✧ &d&lObsidian Plated Leggings &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -78,7 +78,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8» &d&lAnkle Weighted Boots &8«"))
+                .setName(CC.translate("&8✧ &d&lAnkle Weighted Boots &8✧"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -177,7 +177,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
 
     @Override
     public String getSwordName() {
-        return "&8» &d&lVoicer &8«";
+        return "&8✧ &d&lVoicer &8✧";
     }
 
     @Override

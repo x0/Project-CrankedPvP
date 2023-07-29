@@ -139,7 +139,7 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
     public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
 
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(10, event, "KothWeapon");
+            super.getDamageHandler().increaseDamage(10, event, "DragonWeapon");
         }
 
     }
