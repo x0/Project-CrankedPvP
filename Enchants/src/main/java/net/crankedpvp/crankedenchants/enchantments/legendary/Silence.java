@@ -60,21 +60,22 @@ public class Silence extends WeaponDamageEventEnchant {
                 silenceTime += CrankedEnchantsAPI.getWeaponEnchantmentLevel(attacker, "solitude");
             }
 
-            if (attacker.getInventory().getHelmet() != null && StarItemsAPI.itemHasStarItemEquipped(attacker.getInventory().getHelmet())) {
-                if (StarItemsAPI.getStarItemFromCache(attacker).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("blackoutblindfold"))) {
-                    silenceTime*=1.5;
-                }
-            }
 
             if(StarItemsAPI.playerHasStarItemInCache(victimPlayer)) {
-                if(StarItemsAPI.getStarItemFromCache(victimPlayer).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("piclorammadness"))) {
+                if (StarItemsAPI.getStarItemFromCache(attacker).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("blackoutblindfold"))) {
+                    silenceTime*=1.35;
+                }
+                if (StarItemsAPI.getStarItemFromCache(victimPlayer).contains(StarItemsPlugin.getInstance().getStarItemManager().getStarItemFromID("absence"))) {
                     silenceTime*=0.75;
                 }
             }
 
+            /*
             if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "shuanggou")) {
                 silenceTime*=0.75;
             }
+
+             */
 
             if(CrankedMasksAPI.hasMaskEquipped(victimPlayer, "antisilence")) {
                 silenceTime--;
