@@ -29,7 +29,7 @@ public class ReindeerMask extends Mask {
     public List<String> getPerks() {
         return Arrays.asList(
                 "&aAbilities:",
-                "&8 ● &aSpeed IV"
+                "&8 ● &aPermanent Speed IV Effect"
         );
     }
 
