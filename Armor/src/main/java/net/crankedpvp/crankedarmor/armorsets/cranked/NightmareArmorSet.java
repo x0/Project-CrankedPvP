@@ -81,8 +81,8 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&8&lNightmare Effects"));
-        message.add(CC.translate("&8 • &f+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        message.add(CC.translate("&8 • &f-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        message.add(CC.translate("&8 • &fDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to enemies."));
+        message.add(CC.translate("&8 • &fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you"));
         message.add(CC.translate("&8 • &fHeadless Ability."));
         message.add(CC.translate("&8 • &fImmune to ignited holograph damage"));
         message.add("");
@@ -97,8 +97,8 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
         lore.add(CC.translate("&7&othe leader has a big dream and a bad team."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&8&lNightmare Effects"));
-        lore.add(CC.translate("&8 • &f+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage."));
-        lore.add(CC.translate("&8 • &f-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage."));
+        lore.add(CC.translate("&8 • &fDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to enemies."));
+        lore.add(CC.translate("&8 • &fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you"));
         lore.add(CC.translate("&8 • &fHeadless Ability."));
         lore.add(CC.translate("&8 • &fImmune to ignited holograph damage"));
         //lore.add(CC.translate("&7(&oRequires all 4 nightmare set items.&7)"));

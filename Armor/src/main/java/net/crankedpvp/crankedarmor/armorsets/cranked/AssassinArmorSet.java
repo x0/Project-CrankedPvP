@@ -89,9 +89,9 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Swor
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&3&lAssassin Effects"));
-        message.add(CC.translate("&3 • &f+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
-        message.add(CC.translate("&3 • &f+" + (int) this.damagePercentIncreaseToPlayersBehind + "% Outgoing Damage from behind"));
-        message.add(CC.translate("&3 • &f-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage"));
+        message.add(CC.translate("&3 • &fDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to enemies"));
+        message.add(CC.translate("&3 • &fDeal +" + (int) this.damagePercentIncreaseToPlayersBehind + "% damage to enemies from behind"));
+        message.add(CC.translate("&3 • &fEnemies deal" + (int) this.damagePercentDecreaseFromPlayers + "% less damage yo you"));
         message.add(CC.translate("&3 • &fPermanent Speed IV."));
         message.add("");
         return message;
@@ -105,9 +105,9 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Swor
         lore.add(CC.translate("&7&ofor a fresh start."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&3&lAssassin Effects"));
-        lore.add(CC.translate("&3 • &f+" + (int) this.damagePercentIncreaseToPlayers + "% Outgoing Damage"));
-        lore.add(CC.translate("&3 • &f+" + (int) this.damagePercentIncreaseToPlayersBehind + "% Outgoing Damage from behind"));
-        lore.add(CC.translate("&3 • &f-" + (int) this.damagePercentDecreaseFromPlayers + "% Incoming Damage"));
+        lore.add(CC.translate("&3 • &fDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to enemies"));
+        lore.add(CC.translate("&3 • &fDeal +" + (int) this.damagePercentIncreaseToPlayersBehind + "% damage to enemies from behind"));
+        lore.add(CC.translate("&3 • &fEnemies deal" + (int) this.damagePercentDecreaseFromPlayers + "% less damage yo you"));
         lore.add(CC.translate("&3 • &fPermanent Speed IV."));
         //lore.add(CC.translate("&7(&oRequires all 4 assassin set items.&7)"));
         return lore;

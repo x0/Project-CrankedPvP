@@ -94,13 +94,16 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
         lore.add(CC.translate(""));
         lore.add(CC.translate("&d&lWraith Effects"));
         lore.add(CC.translate("&d • &fPermanent Speed IV effect."));
-        lore.add(CC.translate("&d • &fDeal an extra " + (int) this.damagePercentIncreaseToPlayers + "% damage."));
-        lore.add(CC.translate("&d • &fEnjoy a " + (int) this.damagePercentDecreaseFromPlayers + "% damage reduction."));
+        lore.add(CC.translate("&d • &fDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to enemies."));
+        lore.add(CC.translate("&d • &fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you"));
         lore.add(CC.translate("&d • &fDimensional Rift Ability."));
+        /*
         lore.add(CC.translate(""));
         lore.add(CC.translate("&d&lAbility:"));
         lore.add(CC.translate("&d • &fDimensional Rift ability &7&o(Chance to go"));
         lore.add(CC.translate(" &7&oinvisible and deal 2x damage)"));
+
+         */
         return lore;
     }
 
@@ -119,8 +122,8 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
         message.add("");
         message.add(CC.translate("&d&lWraith Effects"));
         message.add(CC.translate("&d • &fPermanent Speed IV effect."));
-        message.add(CC.translate("&d • &fDeal an extra " + (int) this.damagePercentIncreaseToPlayers + "% damage."));
-        message.add(CC.translate("&d • &fEnjoy a " + (int) this.damagePercentDecreaseFromPlayers + "% damage reduction."));
+        message.add(CC.translate("&d • &fDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to enemies."));
+        message.add(CC.translate("&d • &fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you"));
         message.add(CC.translate("&d • &fDimensional Rift Ability."));
         /*
         message.add(CC.translate(""));

@@ -58,8 +58,8 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&e&lDragon Effects"));
-        message.add(CC.translate("&e • &f+15% Outgoing Damage."));
-        message.add(CC.translate("&e • &f-20% Incoming Damage."));
+        message.add(CC.translate("&e • &fDeal +15% damage to enemies"));
+        message.add(CC.translate("&e • &fEnemies deal 20% less damage to you"));
         message.add(CC.translate("&e • &fImmune to freezes."));
         message.add(CC.translate("&e • &fChance to reflect silence"));
         message.add("");
@@ -70,8 +70,8 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
         lore.add(CC.translate("&e&lDragon Effects"));
-        lore.add(CC.translate("&e • &f+15% Outgoing Damage."));
-        lore.add(CC.translate("&e • &f-20% Incoming Damage."));
+        lore.add(CC.translate("&e • &fDeal +15% damage to enemies"));
+        lore.add(CC.translate("&e • &fEnemies deal 20% less damage to you"));
         lore.add(CC.translate("&e • &fImmune to freezes."));
         lore.add(CC.translate("&e • &fChance to reflect silence"));
         //lore.add(CC.translate("&7(&oRequires all 4 dragon set items.&7)"));
