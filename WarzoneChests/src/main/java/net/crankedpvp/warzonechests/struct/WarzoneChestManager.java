@@ -1,0 +1,28 @@
+package net.crankedpvp.warzonechests.struct;
+
+import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
+import net.crankedpvp.storageutils.StorageUtils;
+import net.crankedpvp.storageutils.struct.NewSaveLoadManager;
+import org.bukkit.Location;
+import org.bukkit.plugin.java.JavaPlugin;
+
+public class WarzoneChestManager extends NewSaveLoadManager<Location, WarzoneChest> {
+
+    public WarzoneChestManager(JavaPlugin plugin) {
+        super(plugin, StorageUtils.getInstance().getGson(), "chests/", WarzoneChest.class);
+    }
+
+    public void placeWarzoneChest(Location location) {
+        this.addToCache(new WarzoneChest(location));
+    }
+
+    @Override
+    public String serialize(Location location) {
+        return LocationSerializerDeserializer.serialize(location);
+    }
+
+    @Override
+    public Location deserialize(String s) {
+        return LocationSerializerDeserializer.deserialize(s);
+    }
+}

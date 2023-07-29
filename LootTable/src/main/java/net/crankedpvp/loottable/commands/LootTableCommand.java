@@ -40,6 +40,7 @@ public class LootTableCommand extends CommandBase {
 
     @Permission("cranked.admin")
     @SubCommand("additem")
+    @WrongUsage("&c/loottable additem <loot-table> <chance>")
     public void addItem(Player player, @Completion("#loottables") LootTableType lootTableType, Double chance) {
         if (ItemUtils.isAirOrNull(player.getItemInHand())) {
             player.sendMessage(CC.translate("&c&l(!)&c Please hold an item!"));

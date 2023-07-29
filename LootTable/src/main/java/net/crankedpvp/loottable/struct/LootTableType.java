@@ -30,6 +30,7 @@ public enum LootTableType {
     VOYAGE_TIER_4(Material.ENDER_PORTAL_FRAME,  ChatColor.YELLOW),
     VOYAGE_TIER_5(Material.ENDER_PORTAL_FRAME,  ChatColor.RED),
     VOYAGE_TIER_6(Material.ENDER_PORTAL_FRAME,  ChatColor.DARK_RED),
+    WARZONE_CHEST(Material.CHEST,  ChatColor.AQUA),
     ;
 
     public String getFancy() {
