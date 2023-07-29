@@ -33,7 +33,7 @@ public class ProteinPet extends Pet {
 
     @Override
     public String getDisplayName() {
-        return "&4&lProtein Pet";
+        return "&c&lProtein Pet";
     }
 
     @Override
@@ -52,7 +52,7 @@ public class ProteinPet extends Pet {
 
     @Override
     public PetType getPetType() {
-        return PetType.CURSED;
+        return PetType.SEASON;
     }
 
     @Override

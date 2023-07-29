@@ -39,7 +39,7 @@ public class ExperiencePet extends Pet {
 
     @Override
     public String getDisplayName() {
-        return "&e&lExperience Pet";
+        return "&b&lExperience Pet";
     }
 
     @Override
@@ -66,7 +66,7 @@ public class ExperiencePet extends Pet {
 
     @Override
     public PetType getPetType() {
-        return PetType.MYTHIC;
+        return PetType.RARE;
     }
 
     @Override

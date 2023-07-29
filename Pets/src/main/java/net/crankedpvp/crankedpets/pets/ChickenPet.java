@@ -21,7 +21,7 @@ public class ChickenPet extends Pet implements PassivePet {
 
     @Override
     public String getDisplayName() {
-        return "&e&lChicken Pet";
+        return "&7&lChicken Pet";
     }
 
     @Override
@@ -46,7 +46,7 @@ public class ChickenPet extends Pet implements PassivePet {
 
     @Override
     public PetType getPetType() {
-        return PetType.MYTHIC;
+        return PetType.COMMON;
     }
 
     @Override

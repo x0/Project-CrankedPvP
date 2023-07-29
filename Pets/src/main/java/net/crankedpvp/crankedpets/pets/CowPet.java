@@ -18,7 +18,7 @@ public class CowPet extends Pet implements PassivePet {
 
     @Override
     public String getDisplayName() {
-        return "&b&lCow Pet";
+        return "&4&lCow Pet";
     }
 
     @Override
@@ -45,7 +45,7 @@ public class CowPet extends Pet implements PassivePet {
 
     @Override
     public PetType getPetType() {
-        return PetType.RARE;
+        return PetType.CURSED;
     }
 
     @Override
