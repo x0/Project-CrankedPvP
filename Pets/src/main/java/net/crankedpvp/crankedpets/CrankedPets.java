@@ -16,6 +16,7 @@ import net.crankedpvp.crankedpets.struct.config.PetConfigManager;
 import net.crankedpvp.crankedpets.tasks.PassivePetTask;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import org.bukkit.Bukkit;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.stream.Collectors;
