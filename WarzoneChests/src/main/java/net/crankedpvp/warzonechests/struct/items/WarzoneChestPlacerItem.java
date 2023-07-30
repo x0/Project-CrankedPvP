@@ -10,11 +10,11 @@ public class WarzoneChestPlacerItem {
 
     private static final String WARZONE_CHEST_NBT = "warzoneChest";
     public static ItemStack getItem() {
-        ItemStack warzoneChestPlacer = new ItemBuilder(Material.CHEST)
+        ItemStack warzoneChestPlacer = new ItemBuilder(Material.CHEST).setName("&4Warzone Chest Placer")
                 .build();
 
         NBTItem nbtItem = new NBTItem(warzoneChestPlacer);
-        nbtItem.setString("CosmicData", WARZONE_CHEST_NBT);
+        nbtItem.setString("crankedCustomItem", WARZONE_CHEST_NBT);
         return nbtItem.getItem();
     }
 
@@ -24,8 +24,8 @@ public class WarzoneChestPlacerItem {
 
         NBTItem nbtItem = new NBTItem(itemStack);
 
-        if (!nbtItem.hasKey("CosmicData")) return false;
+        if (!nbtItem.hasKey("crankedCustomItem")) return false;
 
-        return nbtItem.getString("CosmicData").equals(WARZONE_CHEST_NBT);
+        return nbtItem.getString("crankedCustomItem").equals(WARZONE_CHEST_NBT);
     }
 }
