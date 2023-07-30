@@ -3,6 +3,7 @@ package net.crankedpvp.adminarmor;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.adminarmor.commands.AdminArmorCommand;
+import net.crankedpvp.adminarmor.inventory.AdminArmorInventory;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
 import net.crankedpvp.adminarmor.struct.AdminArmorRegister;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -19,6 +20,9 @@ public class AdminArmorPlugin extends JavaPlugin {
     @Getter
     private CommandManager commandManager;
 
+    @Getter
+    private AdminArmorInventory adminArmorInventory;
+
     @Override
     public void onEnable() {
         instance = this;
@@ -27,7 +31,12 @@ public class AdminArmorPlugin extends JavaPlugin {
 
         this.commandManager = new CommandManager(this);
         this.registerCommandCompletion();
-        this.commandManager.register(new AdminArmorCommand(this));}
+        this.commandManager.register(new AdminArmorCommand(this));
+
+        this.adminArmorInventory = new AdminArmorInventory();
+
+    }
+
 
     @Override
     public void onDisable() {

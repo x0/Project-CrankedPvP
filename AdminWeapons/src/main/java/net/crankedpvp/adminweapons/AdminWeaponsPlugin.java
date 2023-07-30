@@ -3,6 +3,7 @@ package net.crankedpvp.adminweapons;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.adminweapons.commands.AdminWeaponsCommand;
+import net.crankedpvp.adminweapons.inventory.AdminWeaponsInventory;
 import net.crankedpvp.adminweapons.listeners.HookListener;
 import net.crankedpvp.adminweapons.listeners.PlayerListener;
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
@@ -28,6 +29,9 @@ public class AdminWeaponsPlugin extends JavaPlugin {
     @Getter
     private ConfigManager configManager;
 
+    @Getter
+    private AdminWeaponsInventory adminWeaponsInventory;
+
     @Override
     public void onEnable() {
         instance = this;
@@ -44,6 +48,8 @@ public class AdminWeaponsPlugin extends JavaPlugin {
         this.registerCommandCompletion();
         this.commandManager.register(new AdminWeaponsCommand(this));
         this.registerListeners(this.getServer().getPluginManager());
+
+        this.adminWeaponsInventory = new AdminWeaponsInventory();
     }
 
     @Override

@@ -28,8 +28,7 @@ public class AdminWeaponsCommand extends CommandBase {
 
     @Default
     public void defaultCommand(final Player player) {
-        AdminWeaponsInventory adminItemsInventory = new AdminWeaponsInventory();
-        adminItemsInventory.getUI().open(player);
+        this.plugin.getAdminWeaponsInventory().getUI().open(player);
     }
 
     @SubCommand("give")
