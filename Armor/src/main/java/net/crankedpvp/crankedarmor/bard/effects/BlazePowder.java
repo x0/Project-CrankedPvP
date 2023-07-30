@@ -38,7 +38,7 @@ public class BlazePowder extends BardEffect {
         for(Player nearbyPlayer : PlayerUtils.getNearbyPlayers(player, 10)) {
             if(!FactionUtils.inSameFaction(player, nearbyPlayer)) continue;
             if(PotionEffectUtils.hasPotionEffect(nearbyPlayer, "BardClickedStrength")) continue;
-            PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.INCREASE_DAMAGE, 2, "BardHeldStrength", getHeldDuration());
+            PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.INCREASE_DAMAGE, 3, "BardHeldStrength", getHeldDuration());
         }
     }
 

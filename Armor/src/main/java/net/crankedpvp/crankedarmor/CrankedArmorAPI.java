@@ -165,14 +165,18 @@ public class CrankedArmorAPI {
         return Objects.equals(getArmorSetFromWeaponInHand(player), getCurrentArmorSet(player));
     }
 
-    private static int getArmorStrengthFromItem(Material material) {
+    public static int getArmorStrengthFromItem(Material material) {
         switch(material) {
+            case GOLD_HELMET:
+            case GOLD_BOOTS:
             case DIAMOND_HELMET:
             case DIAMOND_BOOTS:
                 return 3;
             case DIAMOND_CHESTPLATE:
+            case GOLD_CHESTPLATE:
                 return 8;
             case DIAMOND_LEGGINGS:
+            case GOLD_LEGGINGS:
                 return 6;
             default:
                 return 0;

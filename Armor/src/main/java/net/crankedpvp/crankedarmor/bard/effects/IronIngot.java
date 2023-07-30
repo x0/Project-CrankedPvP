@@ -47,11 +47,11 @@ public class IronIngot extends BardEffect {
         CooldownUtils.registerCooldown(player, new BardEffectCooldown(this.getCooldown()));
         for(Player nearbyPlayer : PlayerUtils.getNearbyPlayers(player, 10)) {
             if(!FactionUtils.inSameFaction(player, nearbyPlayer)) continue;
-            PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.DAMAGE_RESISTANCE, 3, "BardClickedResistance", getClickedDuration());
-            new ActionBarUtils(CC.translate("&6Bard&8: &7Resistance " + RomanNumeral.convertToRoman(3) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(nearbyPlayer);
+            PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.DAMAGE_RESISTANCE, 2, "BardClickedResistance", getClickedDuration());
+            new ActionBarUtils(CC.translate("&6Bard&8: &7Resistance " + RomanNumeral.convertToRoman(2) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(nearbyPlayer);
         }
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.DAMAGE_RESISTANCE, 3, "BardClickedResistance", getClickedDuration());
-        new ActionBarUtils(CC.translate("&6Bard&8: &7Resistance " + RomanNumeral.convertToRoman(3) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(player);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.DAMAGE_RESISTANCE, 2, "BardClickedResistance", getClickedDuration());
+        new ActionBarUtils(CC.translate("&6Bard&8: &7Resistance " + RomanNumeral.convertToRoman(2) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(player);
 
     }
 

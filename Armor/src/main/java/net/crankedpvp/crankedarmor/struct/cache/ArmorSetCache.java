@@ -41,8 +41,8 @@ public class ArmorSetCache extends Cache {
 
                 for (String s : type.getEquipMessage()) {
                     this.player.sendMessage(s);
-                    type.onEquip(player);
                 }
+                type.onEquip(player);
             }
         }
 

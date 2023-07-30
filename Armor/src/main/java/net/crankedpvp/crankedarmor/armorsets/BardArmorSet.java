@@ -1,6 +1,8 @@
 package net.crankedpvp.crankedarmor.armorsets;
 
 import de.tr7zw.nbtapi.NBTItem;
+import net.crankedpvp.crankedarmor.CrankedArmor;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
@@ -143,21 +145,8 @@ public class BardArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
         ItemStack itemStack = oldItemStack.clone();
         Material material = itemStack.getType();
         NBTItem nbtItem = new NBTItem(itemStack);
-        nbtItem.setInteger("wine-armor-override", getArmorStrengthFromItem(material));
+        nbtItem.setInteger("wine-armor-override", CrankedArmorAPI.getArmorStrengthFromItem(material));
         return nbtItem.getItem();
     }
 
-    private int getArmorStrengthFromItem(Material material) {
-        switch(material) {
-            case GOLD_HELMET:
-            case GOLD_BOOTS:
-                return 3;
-            case GOLD_CHESTPLATE:
-                return 8;
-            case GOLD_LEGGINGS:
-                return 6;
-            default:
-                return 0;
-        }
-    }
 }
