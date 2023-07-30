@@ -69,6 +69,10 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
+        lore.add(CC.translate("&7&oDid dragons even exist..?"));
+        lore.add(CC.translate("&7&oWait, do they still exist..?"));
+        lore.add(CC.translate("&7&oUnleash undeniable power with this set."));
+        lore.add(CC.translate(""));
         lore.add(CC.translate("&e&lDragon Effects"));
         lore.add(CC.translate("&e • &fDeal +15% damage to enemies"));
         lore.add(CC.translate("&e • &fEnemies deal 20% less damage to you"));
@@ -130,7 +134,7 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
 
     @Override
     public org.bukkit.Color getColor() {
-        return org.bukkit.Color.fromRGB(255, 255, 255);
+        return org.bukkit.Color.fromRGB(232, 220, 0);
     }
 
     @Override
