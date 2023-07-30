@@ -41,7 +41,7 @@ public class CounterApplyListener implements Listener {
     }
 
     private boolean itemIsWeapon(ItemStack itemStack) {
-        return itemStack.getType().name().endsWith("_SWORD") || itemStack.getType().name().endsWith("_AXE");
+        return itemStack.getType().name().endsWith("_SWORD") || itemStack.getType().name().endsWith("_AXE") || itemStack.getType().name().endsWith("_HOE");
     }
 
     private ItemStack removeHeldItem(ItemStack itemStack, int amount) {
