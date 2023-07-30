@@ -1,0 +1,10 @@
+name: CrankedPluginViewer
+main: net.crankedpvp.pluginviewer.PluginViewerPlugin
+version: ${git.total.commit.count}.0
+description: "§fCommit ID: §a${git.commit.id.abbrev}"
+website: https://crankedpvp.net/
+depend:
+  - CrankedUtils
+  - CrankedCore
+softdepend:
+  - zzzzzz

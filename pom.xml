@@ -74,6 +74,7 @@
         <module>CustomBlocks</module>
         <module>GrindingSword</module>
         <module>WarzoneChests</module>
+        <module>PluginViewer</module>
     </modules>
 
     <properties>
