@@ -1,0 +1,19 @@
+Messages:
+  Given: "&cCranked&fPvP &8| &7You have given a kill counter orb to %receiving%"
+  # Use %giving% as a placeholder for the player that is running the command
+  # Use %receiving% as a placeholder for the player that is receiving the item
+  Received: "&cCranked&fPvP &8| &7You have received a kill counter orb from %giving%"
+  # Use %giving% as a placeholder for the player that has given the item (defaulted to Console)
+  # Use %receiving% as a placeholder for the player that is receiving the item
+  Applied: "&cCranked&fPvP &8| &7You have applied a kill counter orb to your weapon"
+  # Use %item% as a placeholder for the name of the item being equipped to
+  Incremented: "&cCranked&fPvP &8| &7Your items kill counter has been incremented by %amount%"
+  # Use %amount% as the amount the kill counter has been increased by
+  Removed: "&cCranked&fPvP &8| &7Your items kill counter has had %amount% kills removed from it"
+  # Use %amount% as the amount the kill counter has been decreased by
+  Deleted: "&cCranked&fPvP &8| &7Your items kill counter has been deleted"
+
+  Reloaded: "&cCranked&fPvP &8| &7Kill counters language.yml reloaded."
+
+  Already:
+    Applied: "&cCranked&fPvP &8| &7This item already has a kill counter applied"

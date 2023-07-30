@@ -75,6 +75,7 @@
         <module>GrindingSword</module>
         <module>WarzoneChests</module>
         <module>PluginViewer</module>
+        <module>KillCounters</module>
     </modules>
 
     <properties>

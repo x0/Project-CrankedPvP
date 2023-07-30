@@ -1,0 +1,11 @@
+Item:
+  Material: SLIME_BALL
+  Name: "&6&lKill Counter Orb &7(Apply)"
+  Lore:
+    - "&7Drag n' Drop this orb onto any &fweapon"
+    - "&7to start &ftracking &7the amount of kills"
+    - "&7you get while wielding it!"
+Applied:
+  Lore:
+    - "&f&l(&c&l*&f&l) &cKill Count: &f%kills%"
+  # Use %kills% as a place holder for the amount of kills the kill counter has
