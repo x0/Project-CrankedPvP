@@ -15,6 +15,7 @@ import org.bukkit.entity.Player;
 import java.text.DecimalFormat;
 
 @Command("dice")
+@Alias({"bustadice", "dices"})
 public class DiceCommand extends CommandBase {
 
     private static final DecimalFormat moneyFormat = new DecimalFormat("#,###");

@@ -67,7 +67,7 @@ public class GamblingPlugin extends JavaPlugin {
         this.registerCommandParameters();
         this.commandManager.register(new CrashCommand(this));
         //this.commandManager.register(new BombsCommand(this));
-        this.commandManager.register(new MinesCommand(this));
+        //this.commandManager.register(new MinesCommand(this));
         this.commandManager.register(new GamblingCommand(this));
         this.commandManager.register(new TowerCommand(this));
         this.commandManager.register(new DiceCommand(this));
