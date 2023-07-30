@@ -1,5 +1,8 @@
 package net.crankedpvp.warzonechests.listener;
 
+import net.crankedpvp.combatlog.CombatTagAPI;
+import net.crankedpvp.crankedutils.utils.Arrow;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.warzonechests.WarzoneChestsPlugin;
 import net.crankedpvp.warzonechests.struct.WarzoneChestManager;
 import net.crankedpvp.warzonechests.struct.items.WarzoneChestPlacerItem;
@@ -15,10 +18,11 @@ import org.bukkit.event.player.PlayerInteractEvent;
 public class WarzoneChestListeners implements Listener {
 
     private final WarzoneChestManager warzoneChestManager;
+    private final WarzoneChestsPlugin plugin;
 
     public WarzoneChestListeners(WarzoneChestsPlugin plugin) {
         this.warzoneChestManager = plugin.getWarzoneChestManager();
-
+        this.plugin = plugin;
     }
 
     @EventHandler
@@ -44,6 +48,11 @@ public class WarzoneChestListeners implements Listener {
         if (event.getClickedBlock() == null || event.getClickedBlock().getType() == Material.AIR) return;
         if (event.getClickedBlock().getType() != Material.CHEST) return;
         if (!this.warzoneChestManager.containsKey(event.getClickedBlock().getLocation())) return;
+
+        if (CombatTagAPI.isInCombat(event.getPlayer())) {
+            event.getPlayer().sendMessage(CC.translate("&e&lWarzone Chests &8" + Arrow.arrow() + " &7You cannot loot a &ewarzone chest&7 while you are in &ecombat."));
+            return;
+        }
 
         event.setCancelled(true);
         this.warzoneChestManager.getFromCache(event.getClickedBlock().getLocation())

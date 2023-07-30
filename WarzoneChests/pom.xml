@@ -43,6 +43,11 @@
         </dependency>
         <dependency>
             <groupId>net.crankedpvp</groupId>
+            <artifactId>CombatLog</artifactId>
+            <version>1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
             <artifactId>LootTable</artifactId>
             <exclusions>
                 <exclusion>
