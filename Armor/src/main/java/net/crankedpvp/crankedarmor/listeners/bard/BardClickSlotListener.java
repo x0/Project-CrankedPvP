@@ -1,0 +1,37 @@
+package net.crankedpvp.crankedarmor.listeners.bard;
+
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedarmor.bard.BardEffectRegister;
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedutils.utils.Arrow;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.ItemStack;
+
+public class BardClickSlotListener implements Listener {
+
+    @EventHandler
+    public void clickBardBuff(PlayerInteractEvent event) {
+        if(!(event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK)) return;
+        ItemStack itemStack = event.getItem();
+        if(ItemUtils.isAirOrNull(itemStack)) return;
+        ArmorSet armorSet = CrankedArmorAPI.getCurrentArmorSet(event.getPlayer());
+        if(armorSet == null || !armorSet.getID().equals("bard")) return;
+        BardEffectRegister bardEffectRegister = BardEffectRegister.getInstance();
+        String bardEffectName = itemStack.getType().name();
+        if (!bardEffectRegister.isBardEffect(bardEffectName)) return;
+        if(CooldownUtils.isCooldownActive(event.getPlayer(), "BardCooldown")) {
+            event.getPlayer().sendMessage(CC.translate("&6&lBard &8" + Arrow.arrow() + "&cYou are still on cooldown for " + CooldownUtils.getFormattedCooldown(event.getPlayer(), "BardCooldown")));
+            return;
+        }
+        bardEffectRegister.getBardEffectFromName(bardEffectName).runEffectWhenClicked(event.getPlayer());
+        event.getPlayer().setItemInHand(ItemUtils.decreaseItemStackAmountByOne(itemStack));
+    }
+
+
+}

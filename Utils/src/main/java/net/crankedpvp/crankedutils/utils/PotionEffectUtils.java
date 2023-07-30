@@ -94,6 +94,13 @@ public final class PotionEffectUtils implements Listener {
         return -1;
     }
 
+    public static boolean hasPotionEffect(Player player, String string) {
+        for(PotionCache value : potionManager.getCrankedPotionPlayer(player.getUniqueId()).getPotionCacheMap().values()) {
+            if(value.getId().equals(string)) return true;
+        }
+        return false;
+    }
+
     public static void removePotionEffect(Player player, String id) {
         potionManager.getCrankedPotionPlayer(player.getUniqueId()).removePotionEffect(id);
     }

@@ -3,19 +3,18 @@ package net.crankedpvp.crankedarmor;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
+import net.crankedpvp.crankedarmor.bard.BardEffectRegister;
 import net.crankedpvp.crankedarmor.commands.AdminArmorSetCommand;
 import net.crankedpvp.crankedarmor.commands.DebugArmorSetCommand;
 import net.crankedpvp.crankedarmor.commands.HeroicArmorSetCommand;
 import net.crankedpvp.crankedarmor.language.LanguageHandler;
 import net.crankedpvp.crankedarmor.listeners.*;
+import net.crankedpvp.crankedarmor.listeners.bard.BardChangeHeldSlotListener;
+import net.crankedpvp.crankedarmor.listeners.bard.BardClickSlotListener;
 import net.crankedpvp.crankedarmor.managers.HeadlessAbilityManager;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedarmor.struct.config.ArmorConfigManager;
-import net.crankedpvp.crankedarmor.tasks.InfernoBleedTask;
-import net.crankedpvp.crankedarmor.tasks.PirateFireEffectTask;
-import net.crankedpvp.crankedarmor.tasks.RoverLanternTask;
-import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
@@ -27,6 +26,7 @@ public class CrankedArmor extends JavaPlugin {
     @Getter
     private static CrankedArmor instance;
 
+    private BardEffectRegister bardEffectRegister;
     private CommandManager commandManager;
     private ArmorSetRegister armorSetRegister;
     private LanguageHandler languageHandler;
@@ -44,6 +44,9 @@ public class CrankedArmor extends JavaPlugin {
         this.headlessAbilityManager = new HeadlessAbilityManager();
         this.armorSetRegister = new ArmorSetRegister();
         this.armorSetRegister.initialize();
+
+        this.bardEffectRegister = new BardEffectRegister();
+        this.bardEffectRegister.initialize();
 
         this.armorConfigManager = new ArmorConfigManager(this);
         this.armorConfigManager.setupFiles();
@@ -74,6 +77,8 @@ public class CrankedArmor extends JavaPlugin {
         this.getServer().getPluginManager().registerEvents(new HeroicArmorDamageListener(), this);
         this.getServer().getPluginManager().registerEvents(new HeroicWeaponDamageListener(), this);
         this.getServer().getPluginManager().registerEvents(new AntiHarvesterListener(), this);
+        this.getServer().getPluginManager().registerEvents(new BardChangeHeldSlotListener(), this);
+        this.getServer().getPluginManager().registerEvents(new BardClickSlotListener(), this);
         this.getServer().getPluginManager().registerEvents(this.headlessAbilityManager, this);
 
     }
