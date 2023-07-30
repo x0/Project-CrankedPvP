@@ -5,6 +5,8 @@ import net.crankedpvp.crankedutils.utils.*;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
+import java.util.List;
+
 public class IronIngot extends BardEffect {
 
     @Override
@@ -29,14 +31,13 @@ public class IronIngot extends BardEffect {
 
     @Override
     public int getCooldown() {
-        return 30;
+        return 25;
     }
 
 
     @Override
-    public void runEffectWhenHeld(Player player) {
-        for(Player nearbyPlayer : PlayerUtils.getNearbyPlayers(player, 10)) {
-            if(!FactionUtils.inSameFaction(player, nearbyPlayer)) continue;
+    public void runEffectWhenHeld(List<Player> players) {
+        for(Player nearbyPlayer : players) {
             if(PotionEffectUtils.hasPotionEffect(nearbyPlayer, "BardClickedResistance")) continue;
             PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.DAMAGE_RESISTANCE, 1, "BardHeldResistance", getHeldDuration());
         }

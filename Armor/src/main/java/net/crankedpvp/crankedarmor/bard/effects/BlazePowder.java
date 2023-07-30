@@ -5,7 +5,11 @@ import net.crankedpvp.crankedutils.utils.*;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
+import java.util.List;
+
 public class BlazePowder extends BardEffect {
+
+    private final static int POTION_LEVEL = 5;
 
     @Override
     public String getName() {
@@ -29,14 +33,13 @@ public class BlazePowder extends BardEffect {
 
     @Override
     public int getCooldown() {
-        return 30;
+        return 20;
     }
 
 
     @Override
-    public void runEffectWhenHeld(Player player) {
-        for(Player nearbyPlayer : PlayerUtils.getNearbyPlayers(player, 10)) {
-            if(!FactionUtils.inSameFaction(player, nearbyPlayer)) continue;
+    public void runEffectWhenHeld(List<Player> players) {
+        for(Player nearbyPlayer : players) {
             if(PotionEffectUtils.hasPotionEffect(nearbyPlayer, "BardClickedStrength")) continue;
             PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.INCREASE_DAMAGE, 3, "BardHeldStrength", getHeldDuration());
         }
@@ -47,17 +50,11 @@ public class BlazePowder extends BardEffect {
         CooldownUtils.registerCooldown(player, new BardEffectCooldown(this.getCooldown()));
         for(Player nearbyPlayer : PlayerUtils.getNearbyPlayers(player, 10)) {
             if(!FactionUtils.inSameFaction(player, nearbyPlayer)) continue;
-            int currentLevel = PotionEffectUtils.getPlayerEffectLevel(nearbyPlayer, PotionEffectType.INCREASE_DAMAGE);
-            if(currentLevel < 3) currentLevel = 3;
-            currentLevel = currentLevel + 1;
-            PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.INCREASE_DAMAGE, currentLevel, "BardClickedStrength", getClickedDuration());
-            new ActionBarUtils(CC.translate("&6Bard&8: &cStrength " + RomanNumeral.convertToRoman(currentLevel) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(nearbyPlayer);
+            PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.INCREASE_DAMAGE, POTION_LEVEL, "BardClickedStrength", getClickedDuration());
+            new ActionBarUtils(CC.translate("&6Bard&8: &cStrength " + RomanNumeral.convertToRoman(POTION_LEVEL) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(nearbyPlayer);
         }
-        int currentLevel = PotionEffectUtils.getPlayerEffectLevel(player, PotionEffectType.INCREASE_DAMAGE);
-        if(currentLevel < 3) currentLevel = 3;
-        currentLevel = currentLevel + 1;
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.INCREASE_DAMAGE, currentLevel, "BardClickedStrength", getClickedDuration());
-        new ActionBarUtils(CC.translate("&6Bard&8: &cStrength " + RomanNumeral.convertToRoman(currentLevel) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(player);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.INCREASE_DAMAGE, POTION_LEVEL, "BardClickedStrength", getClickedDuration());
+        new ActionBarUtils(CC.translate("&6Bard&8: &cStrength " + RomanNumeral.convertToRoman(POTION_LEVEL) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(player);
 
     }
 

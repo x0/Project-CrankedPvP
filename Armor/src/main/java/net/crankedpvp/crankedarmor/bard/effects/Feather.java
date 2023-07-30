@@ -6,6 +6,8 @@ import net.crankedpvp.crankedutils.utils.*;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
+import java.util.List;
+
 public class Feather extends BardEffect {
 
     @Override
@@ -35,9 +37,8 @@ public class Feather extends BardEffect {
 
 
     @Override
-    public void runEffectWhenHeld(Player player) {
-        for(Player nearbyPlayer : PlayerUtils.getNearbyPlayers(player, 10)) {
-            if(!FactionUtils.inSameFaction(player, nearbyPlayer)) continue;
+    public void runEffectWhenHeld(List<Player> players) {
+        for(Player nearbyPlayer : players) {
             if(PotionEffectUtils.hasPotionEffect(nearbyPlayer, "BardClickedJump")) continue;
             PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.JUMP, 2, "BardHeldJump", getHeldDuration());
         }
