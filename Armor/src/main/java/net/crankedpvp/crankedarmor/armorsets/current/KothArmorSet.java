@@ -5,6 +5,7 @@ import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -25,10 +26,11 @@ import java.util.Objects;
 
 public class KothArmorSet extends ArmorSet implements Listener, Weapon, Sword, Heroic {
 
-    private final double damagePercentIncreaseToPlayers = 30;
+    @ConfigValue
+    private double damagePercentIncreaseToPlayers = 20;
 
-
-    private final double damagePercentDecreaseFromPlayers = 20;
+    @ConfigValue
+    private double damagePercentDecreaseFromPlayers = 20;
 
 
     @Override
@@ -57,8 +59,8 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lEffects"));
-        message.add(CC.translate("&b • &fDeal +30% damage to enemies"));
-        message.add(CC.translate("&b • &fEnemies deal 30% less damage to you"));
+        message.add(CC.translate("&b • &fDeal +20% damage to enemies"));
+        message.add(CC.translate("&b • &fEnemies deal 20% less damage to you"));
         message.add(CC.translate("&b • &fPermanent Speed IV."));
         message.add(CC.translate("&b • &fAuto Bless."));
         message.add("");
@@ -71,8 +73,8 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
         lore.add(CC.translate("&7&oObtained from open the KOTH Lootbag."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lEffects"));
-        lore.add(CC.translate("&b • &fDeal +30% damage to enemies"));
-        lore.add(CC.translate("&b • &fEnemies deal 30% less damage to you"));
+        lore.add(CC.translate("&b • &fDeal +20% damage to enemies"));
+        lore.add(CC.translate("&b • &fEnemies deal 20% less damage to you"));
         lore.add(CC.translate("&b • &fPermanent Speed IV."));
         lore.add(CC.translate("&b • &fAuto Bless."));
         //lore.add(CC.translate("&7(&oRequires all 4 koth set items.&7)"));
