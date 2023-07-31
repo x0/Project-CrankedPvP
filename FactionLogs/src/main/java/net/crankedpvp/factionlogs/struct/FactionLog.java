@@ -13,8 +13,6 @@ public abstract class FactionLog implements Comparable<FactionLog> {
     @Setter
     private Long time = System.currentTimeMillis();
 
-    public abstract String serialize();
-
     @Override
     public int compareTo(FactionLog e) {
         return this.getTime().compareTo(e.getTime());

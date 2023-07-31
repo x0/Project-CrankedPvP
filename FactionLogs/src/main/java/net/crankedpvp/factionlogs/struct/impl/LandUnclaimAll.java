@@ -10,34 +10,24 @@ import java.util.UUID;
 
 @Getter
 public class LandUnclaimAll extends FactionLog {
-    private final UUID uuid;
+    private final String uuid;
 
     public LandUnclaimAll(UUID uuid) {
         super(LogType.UNCLAIMALL);
-        this.uuid = uuid;
+        this.uuid = uuid.toString();
 
     }
 
     public LandUnclaimAll(UUID uuid, long time) {
         super(LogType.UNCLAIMALL);
-        this.uuid = uuid;
+        this.uuid = uuid.toString();
         super.setTime(time);
     }
 
-    @Override
-    public String serialize() {
-        return (super.getTime() + ";-;" + uuid);
-    }
-
-    public static FactionLog deserialize(String string) {
-        String[] splitString = string.split(";-;");
-        UUID uuid = UUID.fromString(splitString[1]);
-        return new LandUnclaimAll(uuid, Long.parseLong(splitString[0]));
-    }
 
     @Override
     public String toString() {
-        return "(" + TimeDateUtils.splitToComponentTimes((System.currentTimeMillis() - getTime()) / 1000) + "ago) " + Bukkit.getOfflinePlayer(uuid).getName() + " unclaimed ALL land";
+        return "(" + TimeDateUtils.splitToComponentTimes((System.currentTimeMillis() - getTime()) / 1000) + "ago) " + Bukkit.getOfflinePlayer(UUID.fromString(uuid)).getName() + " unclaimed ALL land";
 
     }
 }

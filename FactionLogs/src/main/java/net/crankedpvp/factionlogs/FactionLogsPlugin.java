@@ -2,30 +2,45 @@ package net.crankedpvp.factionlogs;
 
 import lombok.Getter;
 import net.crankedpvp.factionlogs.commands.FactionLogsCommand;
+import net.crankedpvp.factionlogs.data.FactionLogsData;
+import net.crankedpvp.factionlogs.data.FactionLogsManager;
 import net.crankedpvp.factionlogs.listeners.FactionListeners;
-import net.crankedpvp.factionlogs.struct.LogManager;
+import net.crankedpvp.factionlogs.struct.typeadapters.FactionLogDeserializer;
+import net.crankedpvp.storageutils.StorageUtils;
+import net.crankedpvp.storageutils.gson.Gson;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
 
 @Getter
 public class FactionLogsPlugin extends JavaPlugin {
-    public LogManager logManager;
+
+    public FactionLogsManager logManager;
     private static FactionLogsPlugin instance;
+    private Gson gson;
+
 
     public void onEnable() {
         instance = this;
+
+        this.gson = StorageUtils.getInstance()
+                .getGson()
+                .newBuilder()
+                .registerTypeAdapter(FactionLogsData.class, new FactionLogDeserializer()).setLenient()
+                .create();
+
+        this.logManager = new FactionLogsManager();
+        this.logManager.loadAll();
         loadListeners();
         loadCommands();
-        this.logManager = new LogManager();
-        this.logManager.load();
-        Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, () -> {
-            this.logManager.save();
+        Bukkit.getScheduler().runTaskTimer(this, () -> {
+            this.logManager.saveAll();
         }, 100L, 20 * 60 * 15);
     }
 
     public void onDisable() {
-        this.logManager.save();
+        //this.logManager.purge();
+        this.logManager.saveAll();
         instance = null;
     }
 

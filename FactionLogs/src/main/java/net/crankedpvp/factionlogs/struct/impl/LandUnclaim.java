@@ -1,45 +1,35 @@
 package net.crankedpvp.factionlogs.struct.impl;
 
-import com.massivecraft.factions.FLocation;
 import lombok.Getter;
 import net.crankedpvp.factionlogs.enums.LogType;
 import net.crankedpvp.factionlogs.struct.FactionLog;
+import net.crankedpvp.factionlogs.utils.LocationUtils;
 import net.crankedpvp.factionlogs.utils.TimeDateUtils;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 
 import java.util.UUID;
 
 @Getter
 public class LandUnclaim extends FactionLog {
-    private final UUID uuid;
-    private final FLocation fLocation;
+    private final String uuid;
+    private final Location fLocation;
 
-    public LandUnclaim(UUID uuid, FLocation fLocation) {
+    public LandUnclaim(UUID uuid, Location fLocation) {
         super(LogType.UNCLAIM);
-        this.uuid = uuid;
+        this.uuid = uuid.toString();
         this.fLocation = fLocation;
     }
 
-    public LandUnclaim(UUID uuid, FLocation fLocation, long time) {
+    public LandUnclaim(UUID uuid, Location fLocation, long time) {
         super(LogType.UNCLAIM);
-        this.uuid = uuid;
+        this.uuid = uuid.toString();
         this.fLocation = fLocation;
         super.setTime(time);
     }
 
     @Override
-    public String serialize() {
-        return (this.getTime() + ";-;" + uuid + ";-;" + fLocation.toString());
-    }
-
-    public static FactionLog deserialize(String string) {
-        String[] splitString = string.split(";-;");
-        UUID uuid = UUID.fromString(splitString[1]);
-        return new LandUnclaim(uuid, FLocation.fromString(splitString[2]), Long.parseLong(splitString[0]));
-    }
-
-    @Override
     public String toString() {
-        return "(" + TimeDateUtils.splitToComponentTimes((System.currentTimeMillis() - getTime()) / 1000) + "ago) " + Bukkit.getOfflinePlayer(uuid).getName() + " unclaimed land at " + fLocation.toString();
+        return "(" + TimeDateUtils.splitToComponentTimes((System.currentTimeMillis() - getTime()) / 1000) + "ago) " + Bukkit.getOfflinePlayer(UUID.fromString(uuid)).getName() + " unclaimed land at " + LocationUtils.locToString(fLocation);
     }
 }

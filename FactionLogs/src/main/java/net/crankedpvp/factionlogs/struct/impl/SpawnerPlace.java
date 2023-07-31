@@ -1,10 +1,9 @@
 package net.crankedpvp.factionlogs.struct.impl;
 
 import lombok.Getter;
-import net.crankedpvp.crankedutils.utils.EntityUtils;
 import net.crankedpvp.factionlogs.enums.LogType;
 import net.crankedpvp.factionlogs.struct.FactionLog;
-import net.crankedpvp.factionlogs.utils.LocationSerializer;
+import net.crankedpvp.factionlogs.utils.EntityUtils;
 import net.crankedpvp.factionlogs.utils.LocationUtils;
 import net.crankedpvp.factionlogs.utils.TimeDateUtils;
 import org.bukkit.Bukkit;
@@ -15,46 +14,32 @@ import java.util.UUID;
 
 @Getter
 public class SpawnerPlace extends FactionLog {
-    private final int amount;
+    private final Integer amount;
     private final Location location;
-    private final EntityType entityType;
-    private final UUID uuid;
+    private final String entityType;
+    private final String uuid;
 
 
     public SpawnerPlace(int amount, Location location, EntityType entityType, UUID uuid) {
         super(LogType.SPAWNER_PLACE);
         this.amount = amount;
         this.location = location;
-        this.uuid = uuid;
-        this.entityType = entityType;
+        this.uuid = uuid.toString();
+        this.entityType = entityType.toString();
     }
 
     public SpawnerPlace(int amount, Location location, EntityType entityType, UUID uuid, long time) {
         super(LogType.SPAWNER_PLACE);
         this.amount = amount;
         this.location = location;
-        this.uuid = uuid;
-        this.entityType = entityType;
+        this.uuid = uuid.toString();
+        this.entityType = entityType.toString();
         super.setTime(time);
     }
 
     @Override
-    public String serialize() {
-        return (this.getTime() + ";-;" + amount + ";-;" + LocationSerializer.serialize(location) + ";-;" + entityType.name() + ";-;" + uuid);
-    }
-
-    public static FactionLog deserialize(String string) {
-        String[] splitString = string.split(";-;");
-        int amount = Integer.parseInt(splitString[1]);
-        Location location = LocationSerializer.deserialize(splitString[2]);
-        EntityType entityType = EntityType.valueOf(splitString[3]);
-        UUID uuid = UUID.fromString(splitString[4]);
-        return new SpawnerPlace(amount, location, entityType, uuid, Long.parseLong(splitString[0]));
-    }
-
-    @Override
     public String toString() {
-        return "(" + TimeDateUtils.splitToComponentTimes((System.currentTimeMillis() - getTime()) / 1000) + "ago) " + Bukkit.getOfflinePlayer(getUuid()).getName() + " placed x" + getAmount() + " " + EntityUtils.getEntityName(getEntityType()) + " at " + LocationUtils.locToString(getLocation()) + ".";
+        return "(" + TimeDateUtils.splitToComponentTimes((System.currentTimeMillis() - getTime()) / 1000) + "ago) " + Bukkit.getOfflinePlayer(UUID.fromString(getUuid())).getName() + " placed x" + getAmount() + " " + EntityUtils.getEntityName(EntityType.valueOf(getEntityType())) + " at " + LocationUtils.locToString(getLocation()) + ".";
 
     }
 }

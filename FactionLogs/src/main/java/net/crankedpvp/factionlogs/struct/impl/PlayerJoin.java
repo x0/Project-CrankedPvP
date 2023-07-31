@@ -11,38 +11,28 @@ import java.util.UUID;
 
 @Getter
 public class PlayerJoin extends FactionLog {
-    private final UUID uuid;
-    private final FPlayerJoinEvent.PlayerJoinReason playerJoinReason;
+    private final String uuid;
+    private transient final FPlayerJoinEvent.PlayerJoinReason playerJoinReason;
 
     public PlayerJoin(UUID uuid, FPlayerJoinEvent.PlayerJoinReason playerJoinReason) {
         super(LogType.PLAYER_JOIN);
-        this.uuid = uuid;
+        this.uuid = uuid.toString();
         this.playerJoinReason = playerJoinReason;
 
     }
 
     public PlayerJoin(UUID uuid, FPlayerJoinEvent.PlayerJoinReason playerJoinReason, long time) {
         super(LogType.PLAYER_JOIN);
-        this.uuid = uuid;
+        this.uuid = uuid.toString();
         this.playerJoinReason = playerJoinReason;
         super.setTime(time);
 
     }
 
-    @Override
-    public String serialize() {
-        return (this.getTime() + ";-;" + uuid + ";-;" + playerJoinReason.name());
-    }
-
-    public static FactionLog deserialize(String string) {
-        String[] splitString = string.split(";-;");
-        UUID uuid = UUID.fromString(splitString[1]);
-        return new PlayerJoin(uuid, FPlayerJoinEvent.PlayerJoinReason.valueOf(splitString[2]), Long.parseLong(splitString[0]));
-    }
 
     @Override
     public String toString() {
-        return "(" + TimeDateUtils.splitToComponentTimes((System.currentTimeMillis() - getTime()) / 1000) + "ago) " + Bukkit.getOfflinePlayer(uuid).getName() + " joined the faction because of: " + playerJoinReason;
+        return "(" + TimeDateUtils.splitToComponentTimes((System.currentTimeMillis() - getTime()) / 1000) + "ago) " + Bukkit.getOfflinePlayer(UUID.fromString(uuid)).getName() + " joined the faction because of: " + playerJoinReason;
 
     }
 }
