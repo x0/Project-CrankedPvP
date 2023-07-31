@@ -31,6 +31,7 @@ public class CrankedUser implements KeyToSave {
 
     public CrankedUser(UUID uuid) {
         this.chatColor = ChatColor.WHITE;
+        this.isCombatTagTimerEnabled = true;
         this.kitCooldownMap = new HashMap<>();
         this.gifts = new ArrayList<>();
         this.uuid = uuid;
