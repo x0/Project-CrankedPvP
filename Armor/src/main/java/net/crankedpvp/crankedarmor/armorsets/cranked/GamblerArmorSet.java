@@ -45,7 +45,7 @@ public class GamblerArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &d&lGambler's Poker Hat &8✧"))
+                .setName(CC.translate("&d&lGambler's Poker Hat"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -53,7 +53,7 @@ public class GamblerArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &d&lGamblers Waistcoat &8✧"))
+                .setName(CC.translate("&d&lGamblers Waistcoat"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -61,7 +61,7 @@ public class GamblerArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &d&lGamblers Lucky Undies &8✧"))
+                .setName(CC.translate("&d&lGamblers Lucky Undies"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -69,7 +69,7 @@ public class GamblerArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &d&lGamblers Black Leather Shoes &8✧"))
+                .setName(CC.translate("&d&lGamblers Black Leather Shoes"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -148,7 +148,7 @@ public class GamblerArmorSet extends ArmorSet implements Weapon, Heroic {
 /*
     @Override
     public String getWeaponName() {
-        return "&8✧ &d&lGambler Machete &8✧";
+        return "&d&lGambler Machete";
     }
 
  */

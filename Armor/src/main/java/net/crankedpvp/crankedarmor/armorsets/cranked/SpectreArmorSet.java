@@ -59,7 +59,7 @@ public class SpectreArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &d&lSpectre Crown &8✧"))
+                .setName(CC.translate("&d&lSpectre Crown"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -67,7 +67,7 @@ public class SpectreArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &d&lSpectre Shirt &8✧"))
+                .setName(CC.translate("&d&lSpectre Shirt"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -75,7 +75,7 @@ public class SpectreArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &d&lSpectre Shorts &8✧"))
+                .setName(CC.translate("&d&lSpectre Shorts"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -83,7 +83,7 @@ public class SpectreArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &d&lSpectre Flash Boots &8✧"))
+                .setName(CC.translate("&d&lSpectre Flash Boots"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -176,7 +176,7 @@ public class SpectreArmorSet extends ArmorSet implements Weapon, Heroic {
     /*
     @Override
     public String getWeaponName() {
-        return "&8✧ &d&lSpectre Scythe &8✧";
+        return "&8✧ &d&lSpectre Scythe";
     }
 
      */

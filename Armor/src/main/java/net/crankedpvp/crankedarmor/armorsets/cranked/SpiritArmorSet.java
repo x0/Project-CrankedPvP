@@ -39,7 +39,7 @@ public class SpiritArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &e&lSpirit Cap &8✧"))
+                .setName(CC.translate("&e&lSpirit Cap"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -47,7 +47,7 @@ public class SpiritArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &e&lSpirit Vest &8✧"))
+                .setName(CC.translate("&e&lSpirit Vest"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -55,7 +55,7 @@ public class SpiritArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &e&lSpirit Cape &8✧"))
+                .setName(CC.translate("&e&lSpirit Cape"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -63,7 +63,7 @@ public class SpiritArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &e&lSpirit Shoes &8✧"))
+                .setName(CC.translate("&e&lSpirit Shoes"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -141,7 +141,7 @@ public class SpiritArmorSet extends ArmorSet implements Weapon, Heroic {
     /*
     @Override
     public String getWeaponName() {
-        return "&8✧ &e&lSpirit Sword &8✧";
+        return "&e&lSpirit Sword";
     }
 
      */

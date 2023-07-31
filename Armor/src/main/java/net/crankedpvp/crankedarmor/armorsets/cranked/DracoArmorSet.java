@@ -56,7 +56,7 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &c&lDraco Horns &8✧"))
+                .setName(CC.translate("&c&lDraco Horns"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -64,7 +64,7 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &c&lDraco Chest of Fire &8✧"))
+                .setName(CC.translate("&c&lDraco Chest of Fire"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -72,7 +72,7 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &c&lDraco Pants of Hell &8✧"))
+                .setName(CC.translate("&c&lDraco Pants of Hell"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -80,7 +80,7 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &c&lDraco Flamey Boots &8✧"))
+                .setName(CC.translate("&c&lDraco Flamey Boots"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }

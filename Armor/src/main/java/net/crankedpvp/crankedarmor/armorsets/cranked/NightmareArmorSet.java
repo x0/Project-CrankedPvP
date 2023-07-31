@@ -47,7 +47,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &8&lNightmare Sleepy Eyes &8✧"))
+                .setName(CC.translate("&8&lNightmare Sleepy Eyes"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -55,7 +55,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &8&lNightmare Chest &8✧"))
+                .setName(CC.translate("&8&lNightmare Chest"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -63,7 +63,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &8&lNightmare Shorts Eyes &8✧"))
+                .setName(CC.translate("&8&lNightmare Shorts Eyes"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -71,7 +71,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &8&lNightmare Feet Eyes &8✧"))
+                .setName(CC.translate("&8&lNightmare Feet Eyes"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -166,7 +166,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
     /*
     @Override
     public String getWeaponName() {
-        return "&8✧ &8&lNightmare Blade &8✧";
+        return "&8&lNightmare Blade";
     }
 
      */
@@ -195,7 +195,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
 
     @Override
     public String getSwordName() {
-        return "&8✧ &8&lNightmare's Blade &8✧";
+        return "&8&lNightmare's Blade";
     }
 
     @Override

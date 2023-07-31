@@ -25,7 +25,7 @@ public class AgaresArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &a&lAgares Scope Goggles &8✧"))
+                .setName(CC.translate("&a&lAgares Scope Goggles"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -33,7 +33,7 @@ public class AgaresArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &a&lAgares Bullet Vest &8✧"))
+                .setName(CC.translate("&a&lAgares Bullet Vest"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -41,7 +41,7 @@ public class AgaresArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &a&lAgares Camo Pants &8✧"))
+                .setName(CC.translate("&a&lAgares Camo Pants"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -49,7 +49,7 @@ public class AgaresArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &a&lAgares Airmax 45's &8✧"))
+                .setName(CC.translate("&a&lAgares Airmax 45's"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -132,7 +132,7 @@ public class AgaresArmorSet extends ArmorSet implements Weapon, Heroic {
 /*
     @Override
     public String getWeaponName() {
-        return "&8✧ &a&lAgares Longbow &8✧";
+        return "&a&lAgares Longbow";
     }
 
  */

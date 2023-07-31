@@ -71,7 +71,7 @@ public abstract class ArmorSet implements Listener {
     }
 
     public String getID() {
-        return this.getName().toLowerCase(Locale.ROOT).replace(" ", "");
+        return this.getName().toLowerCase().replace(" ", "");
     }
 
     public void givePlayerArmorSet(Player player) {

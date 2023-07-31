@@ -29,7 +29,7 @@ public class SacredArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &b&lSacred Grail &8✧"))
+                .setName(CC.translate("&b&lSacred Grail"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -37,7 +37,7 @@ public class SacredArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &b&lSacred Chained Torso &8✧"))
+                .setName(CC.translate("&b&lSacred Chained Torso"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -45,7 +45,7 @@ public class SacredArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &b&lSacred Jeans &8✧"))
+                .setName(CC.translate("&b&lSacred Jeans"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -53,7 +53,7 @@ public class SacredArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &b&lSacred Jumpers &8✧"))
+                .setName(CC.translate("&b&lSacred Jumpers"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -136,7 +136,7 @@ public class SacredArmorSet extends ArmorSet implements Weapon, Heroic {
     /*
     @Override
     public String getWeaponName() {
-        return "&8✧ &b&lSacred Tomohawk &8✧";
+        return "&b&lSacred Tomohawk";
     }
 
      */

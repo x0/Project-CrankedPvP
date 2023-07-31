@@ -30,7 +30,7 @@ public class LuciferArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &4&lL&c&lu&4&lc&c&li&4&lf&c&le&4&lr &c&lH&4&lo&c&lr&4&ln&c&ls &8✧"))
+                .setName(CC.translate("&4&lL&c&lu&4&lc&c&li&4&lf&c&le&4&lr &c&lH&4&lo&c&lr&4&ln&c&ls"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -38,7 +38,7 @@ public class LuciferArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &4&lL&c&lu&4&lc&c&li&4&lf&c&le&4&lr &c&lW&4&li&c&ln&4&lg&c&ls &8✧"))
+                .setName(CC.translate("&4&lL&c&lu&4&lc&c&li&4&lf&c&le&4&lr &c&lW&4&li&c&ln&4&lg&c&ls"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -46,7 +46,7 @@ public class LuciferArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &4&lL&c&lu&4&lc&c&li&4&lf&c&le&4&lr &c&lC&4&lh&c&la&4&lp&c&ls &8✧"))
+                .setName(CC.translate("&4&lL&c&lu&4&lc&c&li&4&lf&c&le&4&lr &c&lC&4&lh&c&la&4&lp&c&ls"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -54,7 +54,7 @@ public class LuciferArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &4&lL&c&lu&4&lc&c&li&4&lf&c&le&4&lr &4&lT&c&lr&4&le&c&la&4&ld&c&ls &8✧"))
+                .setName(CC.translate("&4&lL&c&lu&4&lc&c&li&4&lf&c&le&4&lr &4&lT&c&lr&4&le&c&la&4&ld&c&ls"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -130,7 +130,7 @@ public class LuciferArmorSet extends ArmorSet implements Weapon, Heroic {
 
     @Override
     public String getWeaponName() {
-        return "&8✧ &4&lL&c&lu&4&lc&c&li&4&lf&c&le&4&lr Scythe &8✧";
+        return "&4&lL&c&lu&4&lc&c&li&4&lf&c&le&4&lr Scythe";
     }
 
      */

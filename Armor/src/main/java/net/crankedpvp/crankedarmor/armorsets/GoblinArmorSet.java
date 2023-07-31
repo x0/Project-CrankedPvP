@@ -24,7 +24,7 @@ public class GoblinArmorSet extends ArmorSet implements Heroic {
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &6&lGoblin Hat &8✧"))
+                .setName(CC.translate("&6&lGoblin Hat"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -32,7 +32,7 @@ public class GoblinArmorSet extends ArmorSet implements Heroic {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &6&lGoblin Golden Chain &8✧"))
+                .setName(CC.translate("&6&lGoblin Golden Chain"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -40,7 +40,7 @@ public class GoblinArmorSet extends ArmorSet implements Heroic {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &6&lGoblin Black Jeans &8✧"))
+                .setName(CC.translate("&6&lGoblin Black Jeans"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -48,7 +48,7 @@ public class GoblinArmorSet extends ArmorSet implements Heroic {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &6&lGoblin Leather Boots &8✧"))
+                .setName(CC.translate("&6&lGoblin Leather Boots"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -112,7 +112,7 @@ public class GoblinArmorSet extends ArmorSet implements Heroic {
     /*
     @Override
     public String getWeaponName() {
-        return "&8✧ &6&lGoblin Pick Pocket &8✧";
+        return "&6&lGoblin Pick Pocket";
     }
 
      */

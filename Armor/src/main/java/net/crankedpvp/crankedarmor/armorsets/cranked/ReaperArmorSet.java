@@ -58,7 +58,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &4&lReaper Red Eyes &8✧"))
+                .setName(CC.translate("&4&lReaper Red Eyes"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -66,7 +66,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &4&lReaper Vest &8✧"))
+                .setName(CC.translate("&4&lReaper Vest"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -74,7 +74,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &4&lReaper Pants of Cuts &8✧"))
+                .setName(CC.translate("&4&lReaper Pants of Cuts"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -82,7 +82,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &4&lReaper Dark Timbs &8✧"))
+                .setName(CC.translate("&4&lReaper Dark Timbs"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -152,7 +152,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
 
     @Override
     public String getSwordName() {
-        return "&8✧ &4&lReaper's Sickle &8✧";
+        return "&4&lReaper's Sickle";
     }
 
 
@@ -273,7 +273,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
     /*
     @Override
     public String getWeaponName() {
-        return "&8✧ &4&lReaper's Sickle &8✧";
+        return "&8✧ &4&lReaper's Sickle";
     }
 
      */

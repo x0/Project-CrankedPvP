@@ -46,7 +46,7 @@ public class JuggernautArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &6&lJuggernaut's Helmet &8✧"))
+                .setName(CC.translate("&6&lJuggernaut's Helmet"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -54,7 +54,7 @@ public class JuggernautArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &6&lJuggernaut's Bullet-Proof Vest &8✧"))
+                .setName(CC.translate("&6&lJuggernaut's Bullet-Proof Vest"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -62,7 +62,7 @@ public class JuggernautArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &6&lJuggernaut's Metal Legs &8✧"))
+                .setName(CC.translate("&6&lJuggernaut's Metal Legs"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -70,7 +70,7 @@ public class JuggernautArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &6&lJuggernaut's Stompers &8✧"))
+                .setName(CC.translate("&6&lJuggernaut's Stompers"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -171,7 +171,7 @@ public class JuggernautArmorSet extends ArmorSet implements Weapon, Heroic {
     /*
     @Override
     public String getWeaponName() {
-        return "&8✧ &6&lJuggernaut Bayonet &8✧";
+        return "&8✧ &6&lJuggernaut Bayonet";
     }
 
 

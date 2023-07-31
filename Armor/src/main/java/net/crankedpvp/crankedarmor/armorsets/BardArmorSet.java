@@ -35,20 +35,20 @@ public class BardArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
     }
 
     public ItemStack getHelmet() {
-        return addDiamondArmorData((new ItemBuilder(Material.GOLD_HELMET)).setName(CC.translate("&8✧ &6&lBard Helmet &8✧")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).setUnbreakable(true).build());
+        return addDiamondArmorData((new ItemBuilder(Material.GOLD_HELMET)).setName(CC.translate("&6&lBard Helmet")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).setUnbreakable(true).build());
 
     }
 
     public ItemStack getChestplate() {
-        return addDiamondArmorData((new ItemBuilder(Material.GOLD_CHESTPLATE)).setName(CC.translate("&8✧ &6&lBard Chestplate &8✧")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).setUnbreakable(true).build());
+        return addDiamondArmorData((new ItemBuilder(Material.GOLD_CHESTPLATE)).setName(CC.translate("&6&lBard Chestplate")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).setUnbreakable(true).build());
     }
 
     public ItemStack getLeggings() {
-        return addDiamondArmorData((new ItemBuilder(Material.GOLD_LEGGINGS)).setName(CC.translate("&8✧ &6&lBard Leggings &8✧")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).setUnbreakable(true).build());
+        return addDiamondArmorData((new ItemBuilder(Material.GOLD_LEGGINGS)).setName(CC.translate("&6&lBard Leggings")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).setUnbreakable(true).build());
     }
 
     public ItemStack getBoots() {
-        return addDiamondArmorData((new ItemBuilder(Material.GOLD_BOOTS)).setName(CC.translate("&8✧ &6&lBard Boots &8✧")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).setUnbreakable(true).build());
+        return addDiamondArmorData((new ItemBuilder(Material.GOLD_BOOTS)).setName(CC.translate("&6&lBard Boots")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).setUnbreakable(true).build());
     }
 
     @Override
@@ -137,7 +137,7 @@ public class BardArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
 
     @Override
     public String getSwordName() {
-        return "&8✧ &6&lBards Dagger &8✧";
+        return "&6&lBards Dagger";
     }
 
 

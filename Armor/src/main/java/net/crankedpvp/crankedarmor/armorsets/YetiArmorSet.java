@@ -29,7 +29,7 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &b&lYeti Facemask &8✧"))
+                .setName(CC.translate("&b&lYeti Facemask"))
                 /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe savage mask of the Yeti."))
@@ -42,7 +42,7 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &b&lBloody Yeti Torso &8✧"))
+                .setName(CC.translate("&b&lBloody Yeti Torso"))
                 /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe impermable chestplate of the Yeti."))
@@ -55,7 +55,7 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &b&lFuzzy Yeti Leggings &8✧"))
+                .setName(CC.translate("&b&lFuzzy Yeti Leggings"))
                 /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe cosy yet monstrous legs of the Yeti."))
@@ -68,7 +68,7 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &b&lBig-Yeti Boots &8✧"))
+                .setName(CC.translate("&b&lBig-Yeti Boots"))
                 /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oBigfoot has nothing on these boots."))
@@ -162,6 +162,6 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
 
     @Override
     public String getAxeName() {
-        return "&8✧ &b&lYeti Maul &8✧";
+        return "&b&lYeti Maul";
     }
 }

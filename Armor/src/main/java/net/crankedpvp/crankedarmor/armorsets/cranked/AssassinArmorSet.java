@@ -34,7 +34,7 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Swor
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &3&lAssassin Horns &8✧"))
+                .setName(CC.translate("&3&lAssassin Horns"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -42,7 +42,7 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Swor
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &3&lAssassin Shield &8✧"))
+                .setName(CC.translate("&3&lAssassin Shield"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -50,7 +50,7 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Swor
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &3&lAssassin Joggers &8✧"))
+                .setName(CC.translate("&3&lAssassin Joggers"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -58,7 +58,7 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Swor
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &3&lAssassin Spiked Shoes &8✧"))
+                .setName(CC.translate("&3&lAssassin Spiked Shoes"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -126,7 +126,7 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Swor
     /*
     @Override
     public String getWeaponName() {
-        return "&8✧ &3&lAssassin Scythe &8✧";
+        return "&3&lAssassin Scythe";
     }
 
      */
@@ -173,6 +173,6 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Swor
 
     @Override
     public String getSwordName() {
-        return "&8✧ &3&lAssassin Scythe &8✧";
+        return "&3&lAssassin Scythe";
     }
 }

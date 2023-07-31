@@ -31,7 +31,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &f&lYijki Mask &8✧"))
+                .setName(CC.translate("&f&lYijki Mask"))
                 /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oYijki face mask."))
@@ -44,7 +44,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &f&lYijki Torso &8✧"))
+                .setName(CC.translate("&f&lYijki Torso"))
                 /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe forbidden mantel of yijki."))
@@ -57,7 +57,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &f&lFabled Robes of Yijki. &8✧"))
+                .setName(CC.translate("&f&lFabled Robes of Yijki."))
                 /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe fabled robes of yijki."))
@@ -70,7 +70,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &f&lYijki Footwraps &8✧"))
+                .setName(CC.translate("&f&lYijki Footwraps"))
                 /*
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oLight as feather, heavy as stone."))
@@ -162,6 +162,6 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
 
     @Override
     public String getSwordName() {
-        return "&8✧ &f&lYijki Dagger &8✧";
+        return "&f&lYijki Dagger";
     }
 }

@@ -45,7 +45,7 @@ public class LucidArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &5&lLucid Eyes &8✧"))
+                .setName(CC.translate("&5&lLucid Eyes"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -53,7 +53,7 @@ public class LucidArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &5&lLucid Bloody Chain &8✧"))
+                .setName(CC.translate("&5&lLucid Bloody Chain"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -61,7 +61,7 @@ public class LucidArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &5&lLucid Skirt &8✧"))
+                .setName(CC.translate("&5&lLucid Skirt"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -69,7 +69,7 @@ public class LucidArmorSet extends ArmorSet implements Weapon, Heroic {
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &5&lLucid Slippers &8✧"))
+                .setName(CC.translate("&5&lLucid Slippers"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -165,7 +165,7 @@ public class LucidArmorSet extends ArmorSet implements Weapon, Heroic {
     /*
     @Override
     public String getWeaponName() {
-        return "&8✧ &5&lLucid Dagger &8✧";
+        return "&5&lLucid Dagger";
     }
 
      */
