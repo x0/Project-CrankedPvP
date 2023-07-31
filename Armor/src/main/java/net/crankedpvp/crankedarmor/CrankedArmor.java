@@ -5,6 +5,7 @@ import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedarmor.bard.BardEffectRegister;
 import net.crankedpvp.crankedarmor.commands.AdminArmorSetCommand;
+import net.crankedpvp.crankedarmor.commands.BardEffectsCommand;
 import net.crankedpvp.crankedarmor.commands.DebugArmorSetCommand;
 import net.crankedpvp.crankedarmor.commands.HeroicArmorSetCommand;
 import net.crankedpvp.crankedarmor.language.LanguageHandler;
@@ -57,6 +58,7 @@ public class CrankedArmor extends JavaPlugin {
         this.commandManager.register(new AdminArmorSetCommand(this));
         this.commandManager.register(new DebugArmorSetCommand());
         this.commandManager.register(new HeroicArmorSetCommand(this));
+        this.commandManager.register(new BardEffectsCommand());
         //this.pirateFireEffectTask = new PirateFireEffectTask();
         //this.infernoBleedTask = new InfernoBleedTask();
         //this.roverLanternTask = new RoverLanternTask();
