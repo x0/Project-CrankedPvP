@@ -5,6 +5,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PlayerInventoryContents;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.staff.StaffPlugin;
+import net.crankedpvp.staff.managers.StaffManager;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.Sound;

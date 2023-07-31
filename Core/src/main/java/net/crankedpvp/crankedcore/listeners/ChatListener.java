@@ -13,8 +13,8 @@ import net.crankedpvp.crankedcore.cooldowns.ChatCooldown;
 import net.crankedpvp.crankedcore.data.CrankedUserManager;
 import net.crankedpvp.crankedcore.managers.StaffChatManager;
 import net.crankedpvp.crankedutils.utils.*;
-import net.crankedpvp.crankedutils.utils.cache.cooldown.CurrentCooldown;
 import net.crankedpvp.spawners.SpawnerPlugin;
+import net.crankedpvp.staff.StaffPlugin;
 import net.luckperms.api.LuckPermsProvider;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -26,8 +26,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.Arrays;
-import java.util.List;
+import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -54,7 +53,7 @@ public class ChatListener  implements Listener {
 
         event.setCancelled(true);
 
-        Set<Player> recipients = event.getRecipients();
+        Set<Player> recipients = StaffPlugin.getInstance().getGhostMuteManager().isPlayerInGhostMute(event.getPlayer()) ? new HashSet<Player>() {{ add(event.getPlayer()); }} : event.getRecipients();
         Player player = event.getPlayer();
         FPlayer fPlayer = FPlayers.getInstance().getByPlayer(player);
 

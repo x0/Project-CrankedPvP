@@ -1,8 +1,9 @@
-package net.crankedpvp.staff.struct;
+package net.crankedpvp.staff.managers;
 
 import com.google.common.collect.Maps;
 import lombok.Getter;
 import net.crankedpvp.staff.StaffPlugin;
+import net.crankedpvp.staff.struct.StaffMode;
 import org.bukkit.entity.Player;
 
 import java.util.Map;
