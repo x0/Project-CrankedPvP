@@ -29,7 +29,7 @@ public class BardChangeHeldSlotListener implements Listener {
         if(!bardEffectRegister.isBardEffect(bardEffectName)) return;
 
         List<Player> nearByPlayers = PlayerUtils.getNearbyPlayers(event.getPlayer(), 10).stream().filter(player -> FactionUtils.inSameFaction(event.getPlayer(), player)).collect(Collectors.toList());
-        bardEffectRegister.getBardEffectFromName(bardEffectName).runEffectWhenHeld(PlayerUtils.getNearbyPlayers(event.getPlayer(), 10));
+        bardEffectRegister.getBardEffectFromName(bardEffectName).runEffectWhenHeld(nearByPlayers);
 
     }
 
