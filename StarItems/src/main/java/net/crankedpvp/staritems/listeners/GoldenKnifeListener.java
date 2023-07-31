@@ -5,7 +5,6 @@ import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.inventory.GoldenKnivedInventory;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -34,6 +33,10 @@ public class GoldenKnifeListener implements Listener {
         }
         Player victim = (Player) event.getEntity();
         if(!WorldGuardUtils.canPvPInRegion(victim)) {
+            event.setCancelled(true);
+            return;
+        }
+        if(!FactionUtils.inSameFaction(attacker, victim)) {
             event.setCancelled(true);
             return;
         }
