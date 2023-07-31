@@ -2,7 +2,7 @@ package net.crankedpvp.crankedarmor.struct;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
-import net.crankedpvp.crankedarmor.armorsets.KothArmorSet;
+import net.crankedpvp.crankedarmor.armorsets.current.KothArmorSet;
 import net.crankedpvp.crankedarmor.cooldowns.ArmorSetCooldownCache;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;

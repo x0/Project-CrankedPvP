@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedarmor.armorsets;
+package net.crankedpvp.crankedarmor.armorsets.current;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
@@ -18,23 +18,24 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener, Heroic {
+public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, Heroic {
 
-    private final double damagePercentIncreaseToPlayers = 15;
+    private final double damagePercentDecreaseFromPlayers = 25;
 
 
     @Override
     public String getName() {
-        return "PHANTOM";
+        return "YIJKI";
     }
 
     @Override
     protected ItemStack getHelmet() {
         return (new ItemBuilder(Material.DIAMOND_HELMET))
-                .setName(CC.translate("&8✧ &c&lPhantom Hood &8✧"))
+                .setName(CC.translate("&8✧ &f&lYijki Mask &8✧"))
                 /*
                 .addLoreLine("")
-                .addLoreLine(CC.translate("&7&oThe fabled hood of the Phantom."))
+                .addLoreLine(CC.translate("&7&oYijki face mask."))
+
                  */
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
@@ -43,10 +44,11 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     @Override
     protected ItemStack getChestplate() {
         return (new ItemBuilder(Material.DIAMOND_CHESTPLATE))
-                .setName(CC.translate("&8✧ &c&lPhantom Shroud &8✧"))
+                .setName(CC.translate("&8✧ &f&lYijki Torso &8✧"))
                 /*
                 .addLoreLine("")
-                .addLoreLine(CC.translate("&7&oThe legendary shroud of the Phantom."))
+                .addLoreLine(CC.translate("&7&oThe forbidden mantel of yijki."))
+
                  */
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
@@ -55,10 +57,11 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     @Override
     protected ItemStack getLeggings() {
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
-                .setName(CC.translate("&8✧ &c&lPhantom Robeset &8✧"))
+                .setName(CC.translate("&8✧ &f&lFabled Robes of Yijki. &8✧"))
                 /*
                 .addLoreLine("")
-                .addLoreLine(CC.translate("&7&oThe demonic robe of the Phantom."))
+                .addLoreLine(CC.translate("&7&oThe fabled robes of yijki."))
+
                  */
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
@@ -67,10 +70,11 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     @Override
     protected ItemStack getBoots() {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
-                .setName(CC.translate("&8✧ &c&lPhantom Sandals &8✧"))
+                .setName(CC.translate("&8✧ &f&lYijki Footwraps &8✧"))
                 /*
                 .addLoreLine("")
-                .addLoreLine(CC.translate("&7&oThe silent sandals of the Phantom."))
+                .addLoreLine(CC.translate("&7&oLight as feather, heavy as stone."))
+
                  */
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
@@ -80,8 +84,9 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     public List<String> getEquipMessage() {
         List<String> message = new ArrayList<>();
         message.add("");
-        message.add(CC.translate("&c&lPhantom Effects"));
-        message.add(CC.translate("&c • &fDeal +25% damage to enemies."));
+        message.add(CC.translate("&f&lYijki Effects"));
+        message.add(CC.translate("&f • &fEnemies deal 30% less damage to you."));
+        message.add(CC.translate("&f • &fRevenge of Yijki Passive Ability."));
         message.add("");
         return message;
     }
@@ -89,45 +94,47 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     public List<String> getArmorLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&7&oThe phantom awaits you as"));
-        lore.add(CC.translate("&7&oyour presence is necessary.."));
+        lore.add(CC.translate("&7&oFeeling threatened by the Yijki"));
+        lore.add(CC.translate("&7&othat awaits you round the corner."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&c&lPhantom Effects"));
-        lore.add(CC.translate("&c • &fDeal +25% damage to enemies."));
-        //lore.add(CC.translate("&7&o(Requires all 4 phantom items.)"));
+        lore.add(CC.translate("&f&lYijki Effects"));
+        lore.add(CC.translate("&f • &fEnemies deal 30% less damage to you."));
+        lore.add(CC.translate("&f • &fRevenge of Yijki Passive Ability."));
+        //lore.add(CC.translate("&7&o(Requires all 4 yijki items.)"));
         return lore;
     }
 
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
-        if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "PhantomSet");
-        }
+
     }
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
+        super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "YijkiSet");
 
     }
 
     @Override
     public Material getDisplayMaterial() {
-        return Material.BLAZE_POWDER;
+            return Material.NETHER_STALK;
     }
 
     @Override
     public String getDisplayName() {
-        return "&c&lPhantom";
+        return "&f&lYijki";
     }
 
     @Override
     public List<String> getWeaponLore() {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&7An eerie blade designed to"));
-        lore.add(CC.translate("&7cut through the enemies."));
+        lore.add(CC.translate("&7An absolute massive, corrupted"));
+        lore.add(CC.translate("&7executioner blade imbued with"));
+        lore.add(CC.translate("&7highly destructive dark magic."));
         lore.add(CC.translate(""));
-        lore.add(CC.translate("&c&lPhantom Effects"));
-        lore.add(CC.translate("&c • &fDeal +10% damage to all enemies."));
-        //lore.add(CC.translate("&7(&oRequires all 4 phantom set items.&7)"));
+        lore.add(CC.translate("&f&lYijki Effects"));
+        lore.add(CC.translate("&f • &fDeal +10% damage to all enemies."));
+        lore.add(CC.translate("&f • &f+25% Revenge of Yijki Ability."));
+        //lore.add(CC.translate("&7(&oRequires all 4 yijki set items.&7)"));
         return lore;
     }
 
@@ -143,19 +150,18 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
 
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(5, event, "PhantomWeapon");
+            super.getDamageHandler().increaseDamage(5, event, "YijkiWeapon");
         }
 
     }
 
     @Override
     public Color getColor() {
-        return org.bukkit.Color.fromRGB(255, 64, 64);
+        return org.bukkit.Color.fromRGB(255, 255, 255);
     }
-
 
     @Override
     public String getSwordName() {
-        return "&8✧ &c&lPhantom Scythe &8✧";
+        return "&8✧ &f&lYijki Dagger &8✧";
     }
 }

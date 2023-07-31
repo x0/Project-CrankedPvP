@@ -243,6 +243,6 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
 
     @Override
     public String getSwordName() {
-        return "&8✧ &c&lDraco Cutlass &8✧";
+        return "&c&lDraco Cutlass";
     }
 }
