@@ -9,7 +9,6 @@ import net.crankedpvp.events.game.MiniGameRegister;
 import net.crankedpvp.events.game.MiniGameType;
 import net.crankedpvp.events.utils.Utils;
 import net.crankedpvp.events.utils.configuration.ConfigManager;
-import net.minecraft.server.v1_8_R3.CommandHelp;
 import org.bukkit.Location;
 import org.bukkit.command.CommandSender;
 
@@ -101,7 +100,7 @@ public class AdminEventsCommand extends CommandBase {
 
     @Default
     @Permission("cranked.admin")
-    public void doHelp(CommandSender sender, CommandHelp help) {
+    public void doHelp(CommandSender sender) {
         List<String> helpMessageList =  languageFile.getConfig(ConfigManager.ConfigFile.LANGUAGE).getStringList("messages.events-help-message");
         String[] helpMessage = new String[helpMessageList.size()];
         helpMessage = Utils.color(helpMessageList.toArray(helpMessage));

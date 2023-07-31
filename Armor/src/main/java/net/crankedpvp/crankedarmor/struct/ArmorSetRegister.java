@@ -2,8 +2,7 @@ package net.crankedpvp.crankedarmor.struct;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import lombok.Getter;
-import net.crankedpvp.crankedarmor.armorsets.*;
-import net.crankedpvp.crankedarmor.armorsets.KothArmorSet;
+import net.crankedpvp.crankedarmor.armorsets.current.*;
 import net.crankedpvp.crankedarmor.armorsets.cadia.WraithArmorSet;
 import net.crankedpvp.crankedarmor.armorsets.cranked.*;
 import org.bukkit.Bukkit;

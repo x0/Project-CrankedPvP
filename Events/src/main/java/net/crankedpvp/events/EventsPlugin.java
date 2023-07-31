@@ -40,7 +40,7 @@ public class EventsPlugin extends JavaPlugin {
         this.commandManager = new CommandManager(this);
 
         this.miniGameManager = new MiniGameManager(this);
-        this.miniGameManager.startAutoMiniGameTask();
+//        this.miniGameManager.startAutoMiniGameTask();
 
         this.registerCommands();
     }
