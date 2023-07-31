@@ -5,10 +5,10 @@ import org.bukkit.potion.PotionEffectType;
 
 @Getter
 public class PotionCache {
-    private int level;
-    private int duration;
-    private PotionEffectType type;
-    private String id;
+    private final int level;
+    private final int duration;
+    private final PotionEffectType type;
+    private final String id;
 
     public PotionCache(int level, int duration, PotionEffectType type, String id) {
         this.level = level;
