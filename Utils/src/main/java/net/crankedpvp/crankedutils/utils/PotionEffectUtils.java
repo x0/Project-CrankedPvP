@@ -14,7 +14,7 @@ import java.util.*;
 
 public final class PotionEffectUtils implements Listener {
 
-    private static PotionManager potionManager = CrankedUtils.getInstance().getPotionManager();
+    private static final PotionManager potionManager = CrankedUtils.getInstance().getPotionManager();
 
     private PotionEffectUtils() {
     }
