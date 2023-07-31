@@ -267,6 +267,7 @@ public abstract class ArmorSet implements Listener {
                 "&7to receive a random armor piece",
                 "&7from the " + this.getDisplayName().replace("&l", "").toLowerCase(Locale.ROOT) + " &7set collection",
                 "");
+        itemBuilder.addLoreLine("&f&lRandom Loot (&71 Item&f&l)");
         itemBuilder.addLoreLine("&f&l * 1x " + this.getBoots().getItemMeta().getDisplayName());
         itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
         itemBuilder.addLoreLine("&f&l * 1x " + this.getChestplate().getItemMeta().getDisplayName());
@@ -294,6 +295,7 @@ public abstract class ArmorSet implements Listener {
                 "&7Right-Click this bundle of treasures",
                 "&7to receive ALL of the following rewards",
                 "").setGlowing();
+        itemBuilder.addLoreLine("&f&lBonus Loot (&74 Items&f&l)");
         itemBuilder.addLoreLine("&f&l * 1x " + this.getBoots().getItemMeta().getDisplayName());
         itemBuilder.addLoreLine("&f&l * 1x " + this.getLeggings().getItemMeta().getDisplayName());
         itemBuilder.addLoreLine("&f&l * 1x " + this.getChestplate().getItemMeta().getDisplayName());
