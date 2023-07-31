@@ -1,6 +1,7 @@
-package net.crankedpvp.staff.struct;
+package net.crankedpvp.staff.managers;
 
 import net.crankedpvp.staff.StaffPlugin;
+import net.crankedpvp.staff.struct.Report;
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.struct.NewSaveLoadManager;
 import org.bukkit.entity.Player;

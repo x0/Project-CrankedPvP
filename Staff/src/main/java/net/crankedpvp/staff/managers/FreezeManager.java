@@ -1,4 +1,4 @@
-package net.crankedpvp.staff.struct;
+package net.crankedpvp.staff.managers;
 
 import lombok.Getter;
 import net.crankedpvp.staff.StaffPlugin;
