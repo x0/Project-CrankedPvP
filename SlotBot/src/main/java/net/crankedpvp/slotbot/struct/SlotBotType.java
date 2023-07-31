@@ -15,9 +15,9 @@ import java.util.List;
 
 @Getter
 public enum SlotBotType {
-    SLOT_BOT("&e&lCranked", Material.DOUBLE_PLANT, Collections.emptyList()),
-    HEROIC_SLOT_BOT("&5&ki&r&d&lHeroic&5&ki&r", Material.DOUBLE_PLANT, Arrays.asList("", "&7This slot bot will &fnot &7give", "&7common or uncommon rewards.")),
-    MASTERY_SLOT_BOT("&c&ki&r&4&lMastery&c&ki&r", Material.DOUBLE_PLANT, Arrays.asList("", "&7This slot bot will &fnot &7give", "&7common, uncommon or rare rewards.")),
+    SLOT_BOT("", Material.DOUBLE_PLANT, Collections.emptyList()),
+    HEROIC_SLOT_BOT("&5&ki&r&d&lHeroic&5&ki&r ", Material.DOUBLE_PLANT, Arrays.asList("", "&7This /slot ticket will &fnot &7give", "&7common or uncommon rewards.")),
+    MASTERY_SLOT_BOT("&c&ki&r&4&lMastery&c&ki&r ", Material.DOUBLE_PLANT, Arrays.asList("", "&7This /slot ticket will &fnot &7give", "&7common, uncommon or rare rewards.")),
     ;
 
     private final String fancyName;
@@ -39,12 +39,12 @@ public enum SlotBotType {
     }
 
     public ItemStack build(int amount) {
-        ItemBuilder itemBuilder = new ItemBuilder(this.getMaterial(), this.fancyName + " &6&lRoll &e&lTicket",
-                "&7Right-Click the Slot Roller located",
-                "&7at &f/spawn &7or use &f/roll &7to",
+        ItemBuilder itemBuilder = new ItemBuilder(this.getMaterial(), this.fancyName + "&c&lSlot &f&lBot &c&lTicket",
+                "&7Right-Click the Slot Bot located",
+                "&7at &f/spawn &7or use &f/bot &7to",
                 "&7open the slot bot machinery.",
                 "",
-                "&7Left-Click to insert a roll",
+                "&7Left-Click to insert a slot bot",
                 "&7ticket into the machine");
         itemBuilder.addLore(this.additionalLore);
         ItemStack itemStack = itemBuilder.colorize().build();
