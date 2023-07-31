@@ -15,9 +15,9 @@ import java.util.List;
 
 @Getter
 public enum SlotBotType {
-    SLOT_BOT("", Material.DOUBLE_PLANT, Collections.emptyList()),
-    HEROIC_SLOT_BOT("&5&ki&r&d&lHeroic&5&ki&r ", Material.DOUBLE_PLANT, Arrays.asList("", "&7This /slot ticket will &fnot &7give", "&7common or uncommon rewards.")),
-    MASTERY_SLOT_BOT("&c&ki&r&4&lMastery&c&ki&r ", Material.DOUBLE_PLANT, Arrays.asList("", "&7This /slot ticket will &fnot &7give", "&7common, uncommon or rare rewards.")),
+    SLOT_BOT("", Material.PAPER, Collections.emptyList()),
+    HEROIC_SLOT_BOT("&5&ki&r&d&lHeroic&5&ki&r ", Material.PAPER, Arrays.asList("", "&7This /slot ticket will &fnot &7give", "&7common or uncommon rewards.")),
+    MASTERY_SLOT_BOT("&c&ki&r&4&lMastery&c&ki&r ", Material.PAPER, Arrays.asList("", "&7This /slot ticket will &fnot &7give", "&7common, uncommon or rare rewards.")),
     ;
 
     private final String fancyName;
