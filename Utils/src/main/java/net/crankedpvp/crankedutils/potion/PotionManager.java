@@ -8,7 +8,7 @@ import java.util.UUID;
 
 @Getter
 public class PotionManager {
-    private Map<UUID, CrankedPotionPlayer> potionPlayerMap;
+    private final Map<UUID, CrankedPotionPlayer> potionPlayerMap;
 
     public PotionManager() {
         this.potionPlayerMap = new HashMap<>();
