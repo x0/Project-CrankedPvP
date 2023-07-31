@@ -18,7 +18,7 @@ public class PluginsCommand implements Listener {
         if(event.getMessage().equals("/plugins")) {
             event.setCancelled(true);
             if(!event.getPlayer().hasPermission("*")) return;
-            this.plugin.getPluginViewerInventory().getUI().open(event.getPlayer());
+            if(event.getPlayer().isOp()) this.plugin.getPluginViewerInventory().getUI().open(event.getPlayer());
         }
     }
 }
