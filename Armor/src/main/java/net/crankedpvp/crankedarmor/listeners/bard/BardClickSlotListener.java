@@ -1,5 +1,7 @@
 package net.crankedpvp.crankedarmor.listeners.bard;
 
+import net.crankedpvp.combatlog.CombatTagAPI;
+import net.crankedpvp.combatlog.CombatlogPlugin;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.bard.BardEffectRegister;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
@@ -33,6 +35,7 @@ public class BardClickSlotListener implements Listener {
             event.getPlayer().sendMessage(CC.translate("&6&lBard &8" + Arrow.arrow() + "&cYou are still on cooldown for " + CooldownUtils.getFormattedCooldown(event.getPlayer(), "BardCooldown")));
             return;
         }
+        CombatTagAPI.putPlayerInCombat(event.getPlayer());
         bardEffectRegister.getBardEffectFromName(bardEffectName).runEffectWhenClicked(event.getPlayer());
         event.getPlayer().setItemInHand(ItemUtils.decreaseItemStackAmountByOne(itemStack));
     }

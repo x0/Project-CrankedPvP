@@ -42,6 +42,11 @@
             <artifactId>Masks</artifactId>
         </dependency>
         <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>CombatLog</artifactId>
+            <version>1.0</version>
+        </dependency>
+        <dependency>
             <groupId>com.golfing.wineSpigot</groupId>
             <artifactId>winespigot</artifactId>
             <version>1.0</version>
