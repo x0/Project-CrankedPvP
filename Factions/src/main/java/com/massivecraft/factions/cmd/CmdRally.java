@@ -65,7 +65,9 @@ public class CmdRally extends FCommand {
 
         this.cooldownMap.put(player, System.currentTimeMillis());
         LCWaypoint waypoint = new LCWaypoint(player.getName() + "'s Rally", player.getLocation(), 20, true);
-        this.rallyWaypointMap.put(player, new RallyWaypoint(waypoint, context.faction.getOnlinePlayers()));
+        RallyWaypoint rallyWaypoint = new RallyWaypoint(waypoint, context.faction.getOnlinePlayers());
+        this.removeAfterThirtySeconds(rallyWaypoint);
+        this.rallyWaypointMap.put(player, rallyWaypoint);
         for(Player loopPlayer : context.faction.getOnlinePlayers()) {
             String message = (TL.RALLY_COORDS_MESSAGE.toString()).replace("%player%", player.getName())
                     .replace("%x%", String.valueOf(waypoint.getX()))
@@ -80,6 +82,14 @@ public class CmdRally extends FCommand {
             LunarClientAPI.getInstance().sendWaypoint(loopPlayer, waypoint);
         }
 
+    }
+
+    private void removeAfterThirtySeconds(RallyWaypoint rallyWaypoint) {
+        super.plugin.getServer().getScheduler().runTaskLater(super.plugin, () -> {
+            for(Player playersSentTo : rallyWaypoint.getPlayersSentTo()) {
+                LunarClientAPI.getInstance().removeWaypoint(playersSentTo, rallyWaypoint.getLcWaypoint());
+            }
+        }, 30 * 20L);
     }
 
     @Override
