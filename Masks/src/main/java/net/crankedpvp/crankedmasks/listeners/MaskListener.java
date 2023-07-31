@@ -38,7 +38,9 @@ public class MaskListener implements Listener {
 
         if (masks == null) return;
 
-        for(Mask mask : masks) mask.onEquip(player);
+        for(Mask mask : masks) {
+            mask.onEquip(player);
+        }
     }
 
     @EventHandler
