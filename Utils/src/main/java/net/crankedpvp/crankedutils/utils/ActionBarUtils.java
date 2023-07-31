@@ -7,7 +7,7 @@ import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 
 public class ActionBarUtils {
-    private PacketPlayOutChat packet;
+    private final PacketPlayOutChat packet;
 
     public ActionBarUtils(String text) {
         this.packet = new PacketPlayOutChat(IChatBaseComponent.ChatSerializer.a("{\"text\":\"" + text + "\"}"), (byte)2);

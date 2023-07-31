@@ -1,18 +1,20 @@
 package net.crankedpvp.crankedutils.potion;
 
 import lombok.Getter;
-import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 @Getter
 public class CrankedPotionPlayer {
-    private Map<String, PotionCache> potionCacheMap;
-    private UUID uuid;
+    private final Map<String, PotionCache> potionCacheMap;
+    private final UUID uuid;
     public CrankedPotionPlayer(UUID uuid) {
         this.potionCacheMap = new HashMap<>();
         this.uuid = uuid;
@@ -58,21 +60,26 @@ public class CrankedPotionPlayer {
 
 
     public void addPotionEffect(PotionEffectType type, int level, int duration, String id) {
-        if(id.equals("LeviathanExtraHealth") && potionCacheMap.containsKey(id)) return;
+        //if(id.equals("LeviathanExtraHealth") && potionCacheMap.containsKey(id)) return;
         potionCacheMap.put(id, new PotionCache(level, duration, type, id));
         if (getHighestLevel(type) >= level) {
-            Player player = Bukkit.getPlayer(uuid);
-            player.removePotionEffect(type);
-            player.addPotionEffect(new PotionEffect(type, duration, level-1));
+            if(isPlayerOnline()) {
+                Player player = Bukkit.getPlayer(uuid);
+                player.removePotionEffect(type);
+                player.addPotionEffect(new PotionEffect(type, duration, level-1));
+            }
         }
     }
 
     public void addPotionEffect(PotionEffectType type, int level, String id) {
         potionCacheMap.put(id, new PotionCache(level, Integer.MAX_VALUE, type, id));
         if (getHighestLevel(type) >= level) {
-            Player player = Bukkit.getPlayer(uuid);
-            player.removePotionEffect(type);
-            player.addPotionEffect(new PotionEffect(type, Integer.MAX_VALUE, level-1));
+
+            if(isPlayerOnline()) {
+                Player player = Bukkit.getPlayer(uuid);
+                player.removePotionEffect(type);
+                player.addPotionEffect(new PotionEffect(type, Integer.MAX_VALUE, level-1));
+            }
         }
     }
 
@@ -98,6 +105,7 @@ public class CrankedPotionPlayer {
 
     public void removePotionEffect(String id) {
         PotionCache potionCache = potionCacheMap.get(id);
+        if(!isPlayerOnline()) return;
         Player player = Bukkit.getPlayer(uuid);
         potionCacheMap.remove(id);
         if (potionCache == null) return;
@@ -115,5 +123,14 @@ public class CrankedPotionPlayer {
         this.getPotionCacheMap().clear();
     }
 
+    private boolean isPlayerOnline() {
+        OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(uuid);
+        return offlinePlayer.isOnline();
+    }
+
+    private Player getPlayerFromUUIDIfOnline() {
+        if(isPlayerOnline()) return Bukkit.getPlayer(uuid);
+        return null;
+    }
 
 }

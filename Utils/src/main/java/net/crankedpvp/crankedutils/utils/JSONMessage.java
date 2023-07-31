@@ -28,7 +28,7 @@ import org.json.simple.JSONArray;
 
 public class JSONMessage {
     private JsonObject json;
-    private JsonParser parser = new JsonParser();
+    private final JsonParser parser = new JsonParser();
 
     public JSONMessage() {
         this.initiateData();
@@ -159,12 +159,12 @@ public class JSONMessage {
 
     private void initiateData() {
         this.json = new JsonObject();
-        this.json.add("extra", (JsonElement) new JsonArray());
+        this.json.add("extra", new JsonArray());
     }
 
     private JsonArray getExtra() {
         if (!this.json.has("extra")) {
-            this.json.add("extra", (JsonElement) new JsonArray());
+            this.json.add("extra", new JsonArray());
         }
         return (JsonArray) this.json.get("extra");
     }
@@ -180,7 +180,7 @@ public class JSONMessage {
         if (pl != null && pl.hasPermission("arkhamnetwork.joker_perks")) {
             data.addProperty("bold", Boolean.valueOf(true));
         }
-        this.getExtra().add((JsonElement) data);
+        this.getExtra().add(data);
     }
 
     public void addInsertionText(String text, ChatColor color, String insertion) {
@@ -188,7 +188,7 @@ public class JSONMessage {
         o.addProperty("text", text);
         o.addProperty("color", color.name().toLowerCase());
         o.addProperty("insertion", insertion);
-        this.getExtra().add((JsonElement) o);
+        this.getExtra().add(o);
     }
 
     public void addURL(String text, ChatColor color, String url) {
@@ -198,8 +198,8 @@ public class JSONMessage {
         JsonObject u = new JsonObject();
         u.addProperty("action", "open_url");
         u.addProperty("value", url);
-        o.add("clickEvent", (JsonElement) u);
-        this.getExtra().add((JsonElement) o);
+        o.add("clickEvent", u);
+        this.getExtra().add(o);
     }
 
     public void addItem(ItemStack item, String text) {
@@ -217,8 +217,8 @@ public class JSONMessage {
         JsonObject a = new JsonObject();
         a.addProperty("action", "show_text");
         a.addProperty("value", data);
-        o.add("hoverEvent", (JsonElement) a);
-        this.getExtra().add((JsonElement) o);
+        o.add("hoverEvent", a);
+        this.getExtra().add(o);
     }
 
     public void addHoverData(String text, String data, String URL2, ChatColor color) {
@@ -228,12 +228,12 @@ public class JSONMessage {
         JsonObject a = new JsonObject();
         a.addProperty("action", "show_text");
         a.addProperty("value", data);
-        o.add("hoverEvent", (JsonElement) a);
+        o.add("hoverEvent", a);
         JsonObject u = new JsonObject();
         u.addProperty("action", "open_url");
         u.addProperty("value", URL2);
-        o.add("clickEvent", (JsonElement) u);
-        this.getExtra().add((JsonElement) o);
+        o.add("clickEvent", u);
+        this.getExtra().add(o);
     }
 
     public void addRunCommand(String text, ChatColor color, String cmd, String hoverData) {
@@ -243,12 +243,12 @@ public class JSONMessage {
         JsonObject u = new JsonObject();
         u.addProperty("action", "run_command");
         u.addProperty("value", cmd);
-        o.add("clickEvent", (JsonElement) u);
+        o.add("clickEvent", u);
         JsonObject a = new JsonObject();
         a.addProperty("action", "show_text");
         a.addProperty("value", hoverData);
-        o.add("hoverEvent", (JsonElement) a);
-        this.getExtra().add((JsonElement) o);
+        o.add("hoverEvent", a);
+        this.getExtra().add(o);
     }
 
     public void addItem(ItemStack item, String text, ChatColor color) {
@@ -262,11 +262,11 @@ public class JSONMessage {
         JsonObject a = new JsonObject();
         a.addProperty("action", "show_item");
         JsonObject i = new JsonObject();
-        i.addProperty("id", (Number) item.getTypeId());
-        i.addProperty("Damage", (Number) item.getDurability());
+        i.addProperty("id", item.getTypeId());
+        i.addProperty("Damage", item.getDurability());
         JsonObject x = new JsonObject();
         boolean added = false;
-        if (item.getType() == Material.POTION && (nmsItem = CraftItemStack.asNMSCopy((ItemStack) item)).getTag() != null && nmsItem.getTag().hasKey("CustomPotionEffects")) {
+        if (item.getType() == Material.POTION && (nmsItem = CraftItemStack.asNMSCopy(item)).getTag() != null && nmsItem.getTag().hasKey("CustomPotionEffects")) {
             x.addProperty("CustomPotionEffects", nmsItem.getTag().get("CustomPotionEffects").toString());
             added = true;
         }
@@ -282,10 +282,10 @@ public class JSONMessage {
             if (m.getLore() != null || item.getEnchantments() != null) {
                 v.addProperty("Lore", "%LORE%");
             }
-            x.add("display", (JsonElement) v);
-            i.add("tag", (JsonElement) x);
+            x.add("display", v);
+            i.add("tag", x);
         } else if (added) {
-            i.add("tag", (JsonElement) x);
+            i.add("tag", x);
         }
         String is = i.toString();
         is = is.replace("\"", "");
@@ -310,8 +310,8 @@ public class JSONMessage {
             is = is.replace("%LORE%", lore);
         }
         a.addProperty("value", is);
-        o.add("hoverEvent", (JsonElement) a);
-        this.getExtra().add((JsonElement) o);
+        o.add("hoverEvent", a);
+        this.getExtra().add(o);
     }
 
     public List<String> getEnchantsAsList(Map<Enchantment, Integer> map) {
@@ -329,8 +329,8 @@ public class JSONMessage {
         JsonObject u = new JsonObject();
         u.addProperty("action", "suggest_command");
         u.addProperty("value", cmd);
-        o.add("clickEvent", (JsonElement) u);
-        this.getExtra().add((JsonElement) o);
+        o.add("clickEvent", u);
+        this.getExtra().add(o);
     }
 
     public void addRunCommand(String text, ChatColor color, String cmd) {
@@ -340,8 +340,8 @@ public class JSONMessage {
         JsonObject u = new JsonObject();
         u.addProperty("action", "run_command");
         u.addProperty("value", cmd);
-        o.add("clickEvent", (JsonElement) u);
-        this.getExtra().add((JsonElement) o);
+        o.add("clickEvent", u);
+        this.getExtra().add(o);
     }
 
     public String toString() {

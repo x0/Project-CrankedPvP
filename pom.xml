@@ -76,6 +76,7 @@
         <module>WarzoneChests</module>
         <module>PluginViewer</module>
         <module>KillCounters</module>
+        <module>LunarAPI</module>
         <module>FactionLogs</module>
     </modules>
 

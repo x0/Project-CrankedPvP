@@ -11,13 +11,13 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ReflectionUtils {
-    private static Map<String, Field> cachedFields = new HashMap<String, Field>();
-    private static Map<String, Method> cachedMethods = new HashMap<String, Method>();
-    private static String nmsVersion;
-    private static Class<?> entityLivingClass;
-    private static Class<?> genericAttributesClass;
-    private static Class<?> iattributeInstanceClass;
-    private static Class<?> attributeInstanceClass;
+    private static final Map<String, Field> cachedFields = new HashMap<String, Field>();
+    private static final Map<String, Method> cachedMethods = new HashMap<String, Method>();
+    private static final String nmsVersion;
+    private static final Class<?> entityLivingClass;
+    private static final Class<?> genericAttributesClass;
+    private static final Class<?> iattributeInstanceClass;
+    private static final Class<?> attributeInstanceClass;
 
     static {
         String name = Bukkit.getServer().getClass().getPackage().getName();
@@ -45,7 +45,7 @@ public class ReflectionUtils {
         if (cached != null) {
             return cached;
         }
-        Method f = clazz.getDeclaredMethod(field, new Class[0]);
+        Method f = clazz.getDeclaredMethod(field);
         f.setAccessible(true);
         cachedMethods.put(clazz.getName() + ":" + field, f);
         return f;
@@ -62,7 +62,7 @@ public class ReflectionUtils {
 
     public static Object invokeMethod(Method method, Object instance) {
         try {
-            return method.invoke(instance, new Object[0]);
+            return method.invoke(instance);
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -129,7 +129,7 @@ public class ReflectionUtils {
                 return m.invoke(instance, objcs);
             }
             Method m = ReflectionUtils.getMethod(clazz, method);
-            return m.invoke(instance, new Object[0]);
+            return m.invoke(instance);
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -164,7 +164,7 @@ public class ReflectionUtils {
 
     public static Object getNMSHandle(Object obj) {
         try {
-            return ReflectionUtils.getMethod(obj.getClass(), "getHandle", new Class[0]).invoke(obj, new Object[0]);
+            return ReflectionUtils.getMethod(obj.getClass(), "getHandle", new Class[0]).invoke(obj);
         } catch (Exception e) {
             e.printStackTrace();
             return null;

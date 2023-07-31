@@ -38,9 +38,9 @@ public abstract class FakeEquipment {
         CHESTPLATE(3),
         HELMET(4);
 
-        private int id;
+        private final int id;
 
-        private EquipmentSlot(int id) {
+        EquipmentSlot(int id) {
             this.id = id;
         }
 
@@ -98,8 +98,8 @@ public abstract class FakeEquipment {
      * @author Kristian
      */
     public static class EquipmentSendingEvent {
-        private Player client;
-        private LivingEntity visibleEntity;
+        private final Player client;
+        private final LivingEntity visibleEntity;
         private EquipmentSlot slot;
         private ItemStack equipment;
 
@@ -160,10 +160,10 @@ public abstract class FakeEquipment {
     }
 
     // Necessary to detect duplicate
-    private Map<Object, EquipmentSlot> processedPackets = new MapMaker().weakKeys().makeMap();
+    private final Map<Object, EquipmentSlot> processedPackets = new MapMaker().weakKeys().makeMap();
 
-    private Plugin plugin;
-    private ProtocolManager manager;
+    private final Plugin plugin;
+    private final ProtocolManager manager;
 
     // Current listener
     private PacketListener listener;

@@ -82,6 +82,6 @@ public final class ArmorEquipEvent extends PlayerEvent implements Cancellable {
 		DEATH,
 		DOUBLE_PICK_DROP,
 		HOTBAR_ARMOR_SWITCH,
-		QUIT_SERVER;
-	}
+		QUIT_SERVER
+    }
 }

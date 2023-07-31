@@ -15,7 +15,6 @@ public enum ModifierType {
     LUCK("generic.luck"),
     JUMP_STRENGTH("horse.jumpStrength"),
     SPAWN_REINFORCEMENTS("zombie.spawnReinforcements");
-    ;
 
     @Getter
     private final String modifier;

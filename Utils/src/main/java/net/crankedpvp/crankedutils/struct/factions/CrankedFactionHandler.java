@@ -16,9 +16,9 @@ public class CrankedFactionHandler extends FactionHandler {
 
     @Override
     public boolean isInOwnFaction(Player player) {
-        Faction at = Board.getInstance().getFactionAt((FLocation) new FLocation(player.getLocation()));
+        Faction at = Board.getInstance().getFactionAt(new FLocation(player.getLocation()));
         FPlayer fpla = this.getFPlayer(player);
-        return at != null && fpla != null && at.getFPlayers().contains((Object) fpla);
+        return at != null && fpla != null && at.getFPlayers().contains(fpla);
     }
 
     @Override
@@ -28,7 +28,7 @@ public class CrankedFactionHandler extends FactionHandler {
         }
         FPlayer pl = this.getFPlayer(player);
         FPlayer otherFPlayer = this.getFPlayer(other);
-        return pl != null && otherFPlayer != null && pl.hasFaction() && pl.getFaction().getFPlayers().contains((Object) otherFPlayer);
+        return pl != null && otherFPlayer != null && pl.hasFaction() && pl.getFaction().getFPlayers().contains(otherFPlayer);
     }
 
     @Override
@@ -102,12 +102,12 @@ public class CrankedFactionHandler extends FactionHandler {
 
     @Override
     public Faction getFactionAt(Location location) {
-        return Board.getInstance().getFactionAt((FLocation) new FLocation(location));
+        return Board.getInstance().getFactionAt(new FLocation(location));
     }
 
     @Override
     public Faction getFactionAt(FLocation location) {
-        return Board.getInstance().getFactionAt((FLocation) location);
+        return Board.getInstance().getFactionAt(location);
     }
 
     @Override

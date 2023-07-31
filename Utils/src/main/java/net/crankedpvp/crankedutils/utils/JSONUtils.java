@@ -39,11 +39,11 @@ public class JSONUtils {
     }
 
     public static Object fromJson(File f, Object clazz) throws FileNotFoundException {
-        return gson.fromJson((Reader) new FileReader(f), JSONUtils.getTypeFromObject(clazz));
+        return gson.fromJson(new FileReader(f), JSONUtils.getTypeFromObject(clazz));
     }
 
     public static Object fromJson(File f, Object clazz, Object defaultObj) throws FileNotFoundException {
-        Object retr = gson.fromJson((Reader) new FileReader(f), JSONUtils.getTypeFromObject(clazz));
+        Object retr = gson.fromJson(new FileReader(f), JSONUtils.getTypeFromObject(clazz));
         if (retr == null) {
             return defaultObj;
         }
@@ -55,7 +55,7 @@ public class JSONUtils {
     }
 
     public static Object fromJson(File f, Type token, Gson gson) throws FileNotFoundException {
-        return gson.fromJson((Reader) new FileReader(f), token);
+        return gson.fromJson(new FileReader(f), token);
     }
 
     public static String toJSON(Object object, Object token) {

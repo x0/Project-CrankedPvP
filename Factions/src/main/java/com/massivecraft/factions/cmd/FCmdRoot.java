@@ -64,6 +64,7 @@ public class FCmdRoot extends FCommand implements CommandExecutor {
     public CmdPermanent cmdPermanent = new CmdPermanent();
     public CmdPermanentPower cmdPermanentPower = new CmdPermanentPower();
     public CmdPowerBoost cmdPowerBoost = new CmdPowerBoost();
+    public CmdRally cmdRally = new CmdRally();
     public CmdPower cmdPower = new CmdPower();
     public CmdDTR cmdDTR = new CmdDTR();
     public CmdRelationAlly cmdRelationAlly = new CmdRelationAlly();
@@ -140,6 +141,7 @@ public class FCmdRoot extends FCommand implements CommandExecutor {
         this.setHelpShort("The faction base command");
         this.helpLong.add(FactionsPlugin.getInstance().txt().parseTags("<i>This command contains all faction stuff."));
 
+        this.addSubCommand(this.cmdRally);
         this.addSubCommand(this.cmdAlts);
         this.addSubCommand(this.cmdAdmin);
         this.addSubCommand(this.cmdAutoClaim);

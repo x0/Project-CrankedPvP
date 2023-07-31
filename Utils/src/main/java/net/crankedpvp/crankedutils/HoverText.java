@@ -49,13 +49,13 @@ public class HoverText {
                     }
                     for (ChatColor color : letterColors) {
                         if (color == null) continue;
-                        newWord.append(color.toString());
+                        newWord.append(color);
                     }
                     newWord.append(c);
                     lastLetterLegit = true;
                 }
                 newWord.append(" ");
-                main.append(newWord.toString());
+                main.append(newWord);
             }
         } else {
             main.append(s);

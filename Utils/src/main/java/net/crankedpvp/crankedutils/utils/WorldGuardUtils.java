@@ -40,10 +40,6 @@ public class WorldGuardUtils {
         }
     }
 
-    ;
-
-
-
 
     public static boolean canPvPInRegion(Player player) {
         return canPvPInRegion(player.getLocation());
@@ -67,7 +63,7 @@ public class WorldGuardUtils {
 
     public static String getRegionName(Location l) {
         try {
-            Vector blockVector = (Vector)toVector.invoke((Object)null, l.getBlock());
+            Vector blockVector = (Vector)toVector.invoke(null, l.getBlock());
             List<String> regionSet = worldGuard.getGlobalRegionManager().get(l.getWorld()).getApplicableRegionsIDs(blockVector);
             if (regionSet.size() < 1) {
                 return "";

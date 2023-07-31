@@ -8,8 +8,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class InventoryItem {
-    private ItemStack item;
-    private Map<ClickType, Runnable> clickMap = new HashMap<ClickType, Runnable>();
+    private final ItemStack item;
+    private final Map<ClickType, Runnable> clickMap = new HashMap<ClickType, Runnable>();
     private Runnable runnable;
 
     public InventoryItem(ItemStack original) {
@@ -31,7 +31,7 @@ public class InventoryItem {
         if (this.clickMap.isEmpty() && this.runnable != null) {
             this.runnable.run();
         } else {
-            Runnable found = this.clickMap.get((Object) event.getClick());
+            Runnable found = this.clickMap.get(event.getClick());
             if (found != null) {
                 found.run();
             }

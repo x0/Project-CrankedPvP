@@ -4,7 +4,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class ParamBuilder {
-    private List<RParam> parameters = new LinkedList<RParam>();
+    private final List<RParam> parameters = new LinkedList<RParam>();
     private int validObjectCount = 0;
 
     public ParamBuilder() {

@@ -79,19 +79,19 @@ public final class FactionUtils {
     }
 
     public static boolean isNormal(Faction faction) {
-        return faction != null && (Boolean) ReflectionUtils.callReflectionMethod((Object) faction, Faction.class, "isNormal", null);
+        return faction != null && (Boolean) ReflectionUtils.callReflectionMethod(faction, Faction.class, "isNormal", null);
     }
 
     public static boolean isWarZone(Faction faction) {
-        return faction != null && (Boolean) ReflectionUtils.callReflectionMethod((Object) faction, Faction.class, "isWarZone", null) != false;
+        return faction != null && (Boolean) ReflectionUtils.callReflectionMethod(faction, Faction.class, "isWarZone", null) != false;
     }
 
     public static boolean isWilderness(Faction faction) {
-        return (Boolean) ReflectionUtils.callReflectionMethod((Object) faction, Faction.class, "isNone", null);
+        return (Boolean) ReflectionUtils.callReflectionMethod(faction, Faction.class, "isNone", null);
     }
 
     public static boolean isSafeZone(Faction faction) {
-        return faction != null && (Boolean) ReflectionUtils.callReflectionMethod((Object) faction, Faction.class, "isSafeZone", null) != false;
+        return faction != null && (Boolean) ReflectionUtils.callReflectionMethod(faction, Faction.class, "isSafeZone", null) != false;
     }
 
     public static boolean isWarZone(Location location) {
@@ -132,11 +132,11 @@ public final class FactionUtils {
     }
 
     public static boolean isFactionMember(Faction faction, FPlayer player) {
-        return faction != null && player != null && ReflectionUtils.callReflectionMethod((Object) faction, RelationParticipator.class, "getRelationTo", new ParamBuilder(RelationParticipator.class, (Object) player)) == Relation.MEMBER;
+        return faction != null && player != null && ReflectionUtils.callReflectionMethod(faction, RelationParticipator.class, "getRelationTo", new ParamBuilder(RelationParticipator.class, player)) == Relation.MEMBER;
     }
 
     public static Relation getRelationTo(RelationParticipator first, RelationParticipator second) {
-        return (Relation) ReflectionUtils.callReflectionMethod((Object) first, RelationParticipator.class, "getRelationTo", new ParamBuilder(RelationParticipator.class, (Object) second));
+        return (Relation) ReflectionUtils.callReflectionMethod(first, RelationParticipator.class, "getRelationTo", new ParamBuilder(RelationParticipator.class, second));
     }
 
     public static boolean isInsideOwnFaction(Player player) {
@@ -170,7 +170,7 @@ public final class FactionUtils {
         if (getFactionTag == null) {
             Bukkit.getLogger().info("getTag null!");
         }
-        return (String) ReflectionUtils.invokeMethod(getFactionTag, (Object) faction);
+        return (String) ReflectionUtils.invokeMethod(getFactionTag, faction);
     }
 
     public static String getFactionId(Player player) {
@@ -242,29 +242,29 @@ public final class FactionUtils {
     }
 
     public static Object callFPlayerMethod(FPlayer fplayer, String method) {
-        return ReflectionUtils.callReflectionMethod((Object) fplayer, factionHandler.getMainFPlayerClass(), method, null);
+        return ReflectionUtils.callReflectionMethod(fplayer, factionHandler.getMainFPlayerClass(), method, null);
     }
 
     public static Object callFPlayerMethod(FPlayer fplayer, String method, ParamBuilder builder) {
-        return ReflectionUtils.callReflectionMethod((Object) fplayer, factionHandler.getMainFPlayerClass(), method, builder);
+        return ReflectionUtils.callReflectionMethod(fplayer, factionHandler.getMainFPlayerClass(), method, builder);
     }
 
     public static Object callFactionMethod(String id, String method, ParamBuilder builder) {
         Faction fac = FactionUtils.getFactionByTag(id);
-        return ReflectionUtils.callReflectionMethod((Object) fac, factionHandler.getMainFactionClass(), method, builder);
+        return ReflectionUtils.callReflectionMethod(fac, factionHandler.getMainFactionClass(), method, builder);
     }
 
     public static Object callFactionMethod(Faction faction, String method, ParamBuilder builder) {
-        return ReflectionUtils.callReflectionMethod((Object) faction, factionHandler.getMainFactionClass(), method, builder);
+        return ReflectionUtils.callReflectionMethod(faction, factionHandler.getMainFactionClass(), method, builder);
     }
 
     public static Map getRelationWishes(Faction faction) throws NoSuchFieldException, IllegalAccessException {
-        return (Map) ReflectionUtils.getObject(factionHandler.getMainFactionClass(), (Object) faction, "relationWish");
+        return (Map) ReflectionUtils.getObject(factionHandler.getMainFactionClass(), faction, "relationWish");
     }
 
     public static Object callFactionMethodByTag(String tag, String method, ParamBuilder builder) {
         Faction fac = FactionUtils.getFactionByTag(tag);
-        return ReflectionUtils.callReflectionMethod((Object) fac, factionHandler.getMainFactionClass(), method, builder);
+        return ReflectionUtils.callReflectionMethod(fac, factionHandler.getMainFactionClass(), method, builder);
     }
 
     public static boolean canPvP(Player victim, Player attacker) {

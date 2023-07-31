@@ -1,7 +1,7 @@
 package net.crankedpvp.crankedutils.compat;
 
 public class RParam {
-    private Class<?> methodClass;
+    private final Class<?> methodClass;
     private Object instance;
 
     public RParam(Class<?> clazz) {

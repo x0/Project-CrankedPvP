@@ -1100,6 +1100,9 @@ public enum TL {
     DTR_FROZEN_STATUS_FALSE("Not frozen"),
     DTR_FROZEN_TIME_MESSAGE("%s"),
     DTR_FROZEN_TIME_NOTFROZEN(""),
+
+    RALLY_DESCRIPTION("Create a ping that your faction members can see"),
+    RALLY_COORDS_MESSAGE("&f%player% has rallied your faction at: x: %x%, y: %y%, z: %z% in world %world%"),
     ;
 
     private String path;

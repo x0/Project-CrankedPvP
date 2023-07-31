@@ -6,7 +6,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -22,7 +21,7 @@ public abstract class CosmicGUI {
     protected int size;
     protected Player player;
     protected Inventory inventory;
-    private Map<Integer, InventoryItem> inventoryItems;
+    private final Map<Integer, InventoryItem> inventoryItems;
     private String owningPluginName;
     private Runnable closeRunnable;
 
@@ -32,7 +31,7 @@ public abstract class CosmicGUI {
 
     public CosmicGUI(Player player, String title, int size, InventoryType type) {
         this.inventoryItems = new HashMap();
-        this.inventory = type == InventoryType.CHEST ? Bukkit.createInventory((InventoryHolder)null, size, title) : Bukkit.createInventory((InventoryHolder)null, type);
+        this.inventory = type == InventoryType.CHEST ? Bukkit.createInventory(null, size, title) : Bukkit.createInventory(null, type);
         this.player = player;
         this.size = size;
         this.title = title;
@@ -40,7 +39,7 @@ public abstract class CosmicGUI {
     }
 
     public static CosmicGUI getActiveGUI(UUID uuid) {
-        return (CosmicGUI)activeGUIs.get(uuid);
+        return activeGUIs.get(uuid);
     }
 
     public static void removeGUI(UUID uuid) {
@@ -54,7 +53,7 @@ public abstract class CosmicGUI {
 
     public void openGUI(JavaPlugin owning) {
         this.owningPluginName = owning.getName();
-        CosmicGUI currentlyActive = (CosmicGUI)activeGUIs.get(this.player.getUniqueId());
+        CosmicGUI currentlyActive = activeGUIs.get(this.player.getUniqueId());
         if (currentlyActive != null) {
             Bukkit.getLogger().info("Closing already open menu first!");
             Bukkit.getScheduler().scheduleSyncDelayedTask(owning, () -> {
@@ -80,7 +79,7 @@ public abstract class CosmicGUI {
     }
 
     public void closeWithDelay() {
-        this.closeWithDelay((Consumer)null);
+        this.closeWithDelay(null);
     }
 
     public void closeWithDelay(Consumer<Player> afterClose) {
@@ -110,7 +109,7 @@ public abstract class CosmicGUI {
     }
 
     public void removeItem(int slot) {
-        this.inventory.setItem(slot, (ItemStack)null);
+        this.inventory.setItem(slot, null);
         this.inventoryItems.remove(slot);
     }
 

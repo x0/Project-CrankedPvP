@@ -35,8 +35,8 @@ public class NumberUtils {
         return (double) Math.round(value * scale) / scale;
     }
 
-    private static String[] suffix = new String[]{"","k", "m", "b", "t"};
-    private static int MAX_LENGTH = 4;
+    private static final String[] suffix = new String[]{"","k", "m", "b", "t"};
+    private static final int MAX_LENGTH = 4;
 
     public static String coolFormat(double number) {
         String r = new DecimalFormat("##0E0").format(number);
@@ -48,7 +48,7 @@ public class NumberUtils {
     }
 
     public static double getValueFromFormat(String formatted_value) {
-        String numb_val = ChatColor.stripColor((String)formatted_value.replaceAll(",", "").replace("$", "")).toLowerCase();
+        String numb_val = ChatColor.stripColor(formatted_value.replaceAll(",", "").replace("$", "")).toLowerCase();
         numb_val = numb_val.replace("k", "000");
         numb_val = numb_val.replace("million", "000000");
         numb_val = numb_val.replace("billion", "000000000");
