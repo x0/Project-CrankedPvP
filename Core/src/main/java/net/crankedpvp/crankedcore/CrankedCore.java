@@ -166,7 +166,7 @@ public class CrankedCore extends JavaPlugin {
                 new ProtectLootListener(this),
                 new WarpCommandListener(),
                 new AntiBrewingStandListener(),
-                //new LuckpermsRankFixListener(),
+                new LuckpermsRankFixListener(),
                 new LastHitListener(),
                 new AntiSlowInVanishListener(),
                 new ResetSpeedOnJoinListener()

@@ -20,20 +20,23 @@ public class LuckpermsRankFixListener implements Listener {
                 .map(InheritanceNode::getGroupName)
                 .collect(Collectors.toList());
 
-        if (ranks.contains("explorer") && !event.getPlayer().hasPermission("crankedcore.staffchat")) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set member");
+        if (ranks.contains("member") && !event.getPlayer().hasPermission("crankedcore.staffchat")) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set explorer");
         }
-        if (ranks.contains("corrupt") && !event.getPlayer().hasPermission("crankedcore.staffchat")) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set gunner");
+        if (ranks.contains("gunner") && !event.getPlayer().hasPermission("crankedcore.staffchat")) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set corrupt");
         }
-        if (ranks.contains("medusa") && !event.getPlayer().hasPermission("crankedcore.staffchat")) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set quartermaster");
+        if (ranks.contains("quartermaster") && !event.getPlayer().hasPermission("crankedcore.staffchat")) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set medusa");
         }
-        if (ranks.contains("dracula") && !event.getPlayer().hasPermission("crankedcore.staffchat")) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set captain");
+        if (ranks.contains("captain") && !event.getPlayer().hasPermission("crankedcore.staffchat")) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set dracula");
         }
-        if (ranks.contains("satan") && !event.getPlayer().hasPermission("crankedcore.staffchat")) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set kraken");
+        if (ranks.contains("kraken") && !event.getPlayer().hasPermission("crankedcore.staffchat")) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set satan");
+        }
+        if (ranks.contains("kraken+") && !event.getPlayer().hasPermission("crankedcore.staffchat")) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set satan");
         }
         if (ranks.contains("media") && !event.getPlayer().hasPermission("crankedcore.staffchat")) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set youtube");

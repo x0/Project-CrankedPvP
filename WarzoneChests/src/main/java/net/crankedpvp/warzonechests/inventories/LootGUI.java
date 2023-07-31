@@ -1,6 +1,7 @@
 package net.crankedpvp.warzonechests.inventories;
 
 import lombok.Getter;
+import lombok.Setter;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.warzonechests.struct.WarzoneChest;
 import org.bukkit.Bukkit;
@@ -13,10 +14,13 @@ public class LootGUI {
 
     private final Inventory gui;
     private final long timeOfCreation;
+    @Setter
+    private boolean firstOpen;
 
     public LootGUI() {
         this.gui = Bukkit.createInventory(null, 27, "Warzone Chest");
         this.timeOfCreation = System.currentTimeMillis();
+        this.firstOpen = true;
         this.populateGui();
     }
 
