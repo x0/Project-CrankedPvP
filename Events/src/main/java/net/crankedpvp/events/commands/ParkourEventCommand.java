@@ -11,7 +11,6 @@ import net.crankedpvp.events.game.MiniGameType;
 import net.crankedpvp.events.game.games.ParkourMiniGame;
 import net.crankedpvp.events.utils.Utils;
 import net.crankedpvp.events.utils.configuration.ConfigManager;
-import net.minecraft.server.v1_8_R3.CommandHelp;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
@@ -102,7 +101,7 @@ public class ParkourEventCommand extends CommandBase {
     }
 
     @Default
-    public void doHelp(CommandSender sender, CommandHelp help) {
+    public void doHelp(CommandSender sender) {
         List<String> helpMessageList =  languageFile.getStringList("messages.parkour-help-message");
         String[] helpMessage = new String[helpMessageList.size()];
         helpMessage = Utils.color(helpMessageList.toArray(helpMessage));
