@@ -20,14 +20,14 @@ public class ItemSpawner {
     public static ItemStack getItem(EntityType creatureType, int amount) {
         ItemStack item = new ItemStack(Material.MOB_SPAWNER);
         ItemMeta meta = item.getItemMeta();
-        meta.setDisplayName(CC.translate("&6&l" + EntityUtils.getEntityName(creatureType) + " &f&lSpawner &7(" + amount + "x)"));
+        meta.setDisplayName(CC.translate("&c&l" + EntityUtils.getEntityName(creatureType) + " &f&lSpawner &7(" + amount + "x)"));
         meta.setLore(Arrays.asList(
                 CC.translate("&8Stacked Spawner"),
                 CC.translate(""),
-                CC.translate("&6&lSpawner Info"),
-                CC.translate("&6┇ &eType: &7" + EntityUtils.getEntityName(creatureType)),
-                CC.translate("&6┇ &eAmount: &7" + amount),
-                CC.translate("&6┖")
+                CC.translate("&4&lSpawner Info"),
+                CC.translate("&4┇ &cType: &7" + EntityUtils.getEntityName(creatureType)),
+                CC.translate("&4┇ &cAmount: &7" + amount),
+                CC.translate("&4┖")
 
                 ));
         item.setItemMeta(meta);
