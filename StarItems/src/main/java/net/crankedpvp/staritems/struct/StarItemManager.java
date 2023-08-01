@@ -26,7 +26,7 @@ public class StarItemManager {
                 new Absence(), new AngelBoots(), new BlackoutBlindfold(),
                 new BlurredSoaker(), new DeterioratedGolem(), new Discharge(), new Frostbite(),
                 new GalacticVisor(), new GloopGetaway(), new GoldenEyeBandage(), new HermesBoots(),
-                new IgnitedHolograph(), new Olympus()
+                new IgnitedHolograph(), new Olympus(), new PortableBard()
 
         );
     }

@@ -2,7 +2,6 @@ package net.crankedpvp.crankedarmor.listeners.bard;
 
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.bard.BardEffectRegister;
-import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedutils.utils.FactionUtils;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
@@ -21,8 +20,7 @@ public class BardChangeHeldSlotListener implements Listener {
     public void changePlayersHeldSlot(PlayerItemHeldEvent event) {
         ItemStack itemStack = event.getPlayer().getInventory().getItem(event.getNewSlot());
         if(ItemUtils.isAirOrNull(itemStack)) return;
-        ArmorSet armorSet = CrankedArmorAPI.getCurrentArmorSet(event.getPlayer());
-        if(armorSet == null || !armorSet.getID().equals("bard")) return;
+        if(!CrankedArmorAPI.canUseBardEffects(event.getPlayer())) return;
 
         BardEffectRegister bardEffectRegister = BardEffectRegister.getInstance();
         String bardEffectName = itemStack.getType().name();

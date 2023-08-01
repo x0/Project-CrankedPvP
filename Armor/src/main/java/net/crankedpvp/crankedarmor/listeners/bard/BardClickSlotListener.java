@@ -1,10 +1,8 @@
 package net.crankedpvp.crankedarmor.listeners.bard;
 
 import net.crankedpvp.combatlog.CombatTagAPI;
-import net.crankedpvp.combatlog.CombatlogPlugin;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.bard.BardEffectRegister;
-import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedutils.utils.ActionBarUtils;
 import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -24,8 +22,7 @@ public class BardClickSlotListener implements Listener {
         if(!(event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK)) return;
         ItemStack itemStack = event.getItem();
         if(ItemUtils.isAirOrNull(itemStack)) return;
-        ArmorSet armorSet = CrankedArmorAPI.getCurrentArmorSet(event.getPlayer());
-        if(armorSet == null || !armorSet.getID().equals("bard")) return;
+        if(!CrankedArmorAPI.canUseBardEffects(event.getPlayer())) return;
         BardEffectRegister bardEffectRegister = BardEffectRegister.getInstance();
         String bardEffectName = itemStack.getType().name();
         if (!bardEffectRegister.isBardEffect(bardEffectName)) return;

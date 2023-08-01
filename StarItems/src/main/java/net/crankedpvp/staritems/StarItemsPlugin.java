@@ -7,7 +7,6 @@ import net.crankedpvp.staritems.abilities.IceTrapAbility;
 import net.crankedpvp.staritems.commands.*;
 import net.crankedpvp.staritems.inventory.StarItemsInventory;
 import net.crankedpvp.staritems.listeners.*;
-import net.crankedpvp.staritems.staritems.Discharge;
 import net.crankedpvp.staritems.struct.StarItem;
 import net.crankedpvp.staritems.struct.StarItemManager;
 import org.bukkit.plugin.PluginManager;
@@ -57,7 +56,7 @@ public class StarItemsPlugin extends JavaPlugin {
 
         this.starItemsInventory = new StarItemsInventory();
         StarItemsAPI.addItemToStarItemsUI(StarItemsAPI.buildGoldenKnife());
-        //StarItemsAPI.addItemToStarItemsUI(StarItemsAPI.buildHook());
+        StarItemsAPI.addItemToStarItemsUI(StarItemsAPI.buildHook());
     }
 
     @Override

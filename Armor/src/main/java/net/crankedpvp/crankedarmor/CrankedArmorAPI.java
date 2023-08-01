@@ -14,6 +14,7 @@ import net.crankedpvp.crankedutils.utils.cache.CacheManager;
 import net.crankedpvp.crankedutils.utils.cache.CachedPlayer;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
+import net.crankedpvp.staritems.StarItemsAPI;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
@@ -239,5 +240,12 @@ public class CrankedArmorAPI {
         itemBuilder.addLoreLine("");
         itemBuilder.addLoreLine("&4This item is stronger than diamond.");
         return itemBuilder.colorize().build();
+    }
+
+    public static boolean canUseBardEffects(Player player) {
+        if(StarItemsAPI.playerHasStarItem(player, "portablebard")) return true;
+        ArmorSet armorSet = getCurrentArmorSet(player);
+        if(armorSet == null) return false;
+        return armorSet.getID().equals("bard");
     }
 }
