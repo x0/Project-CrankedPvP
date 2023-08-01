@@ -96,12 +96,12 @@ public class KingSlime extends Boss implements Incrementable {
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.LEGENDARY_KEY;
+        return LootTableType.MYTHIC_KEY;
     }
 
     @Override
     public int getRewardAmount() {
-        return 1;
+        return 5;
     }
 
     @Override

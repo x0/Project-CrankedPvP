@@ -96,7 +96,7 @@ public class Slimicle extends Boss implements Incrementable {
 
     @Override
     public int getRewardAmount() {
-        return 5;
+        return 2;
     }
 
     @Override

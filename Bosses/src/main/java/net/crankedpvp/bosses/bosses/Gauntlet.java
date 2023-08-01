@@ -99,7 +99,7 @@ public class Gauntlet extends Boss implements TrapAttributes, Incrementable {
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.LEGENDARY_KEY;
+        return LootTableType.SEASON_KEY;
     }
 
     @Override

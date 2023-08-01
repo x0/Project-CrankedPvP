@@ -98,7 +98,7 @@ public class Warlord extends Boss implements Incrementable {
 
     @Override
     public int getRewardAmount() {
-        return 5;
+        return 3;
     }
 
     @Override
