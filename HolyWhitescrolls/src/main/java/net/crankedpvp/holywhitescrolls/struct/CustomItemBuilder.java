@@ -8,6 +8,22 @@ import org.bukkit.inventory.ItemStack;
 public class CustomItemBuilder {
 
     public static ItemStack buildHolyWhiteScroll(int amount) {
+        ItemStack itemStack = new ItemBuilder(Material.PAPER, "&6&lHoly White Scroll",
+                "&7A legendary reward that can be",
+                "&7applied to armor & weapons to",
+                "&7give a 100% chance of not losing",
+                "&7the blessed item upon death.",
+                "",
+                "&7However, there are some items which",
+                "&7can block your holy white scroll",
+                "&7from saving your item upon death.",
+                "",
+                "&7&oPlace this on an item to protect it."
+        )
+                .setAmount(amount)
+                .colorize()
+                .build();
+        /*
         ItemStack itemStack = new ItemBuilder(Material.PAPER, "&8» &6&lHoly White Scroll&8 «",
                     "",
                     "&fThis scroll can be applied to any piece",
@@ -22,6 +38,8 @@ public class CustomItemBuilder {
                 .setAmount(amount)
                 .colorize()
                 .build();
+
+         */
 
         NBTItem nbtItem = new NBTItem(itemStack);
         nbtItem.setString("crankedCustomItem", "holyWhiteScroll");
