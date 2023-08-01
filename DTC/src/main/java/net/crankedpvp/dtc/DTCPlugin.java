@@ -4,6 +4,7 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
 import net.crankedpvp.dtc.commands.DTCCommand;
+import net.crankedpvp.dtc.inventory.DTCInventory;
 import net.crankedpvp.dtc.listeners.DTCSummonerListener;
 import net.crankedpvp.dtc.listeners.DestroyCoreListener;
 import net.crankedpvp.dtc.listeners.PlaceLocationSetter;
@@ -23,8 +24,12 @@ public class DTCPlugin extends JavaPlugin {
 
     private CommandManager commandManager;
 
+    @Getter
+    private DTCInventory dtcInventory;
+
     @Override
     public void onEnable() {
+
 
         this.saveDefaultConfig();
 
@@ -36,6 +41,7 @@ public class DTCPlugin extends JavaPlugin {
 
 
         this.registerListeners(this.getServer().getPluginManager());
+        this.dtcInventory = new DTCInventory();
 
     }
 

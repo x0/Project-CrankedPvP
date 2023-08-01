@@ -7,20 +7,17 @@ import net.crankedpvp.dtc.struct.DTCManager;
 import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Sound;
+import org.bukkit.*;
+import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.meta.FireworkMeta;
 
 import java.util.concurrent.ThreadLocalRandom;
-import java.util.concurrent.atomic.AtomicInteger;
 
 public class DestroyCoreListener implements Listener {
-
-    private int taskID;
 
     private final DTCPlugin plugin;
     private final DTCManager manager;
@@ -41,19 +38,18 @@ public class DestroyCoreListener implements Listener {
         if(this.manager.getCooldownToHit().contains(player)) return;
         this.manager.getCooldownToHit().add(player);
         this.manager.setHealth(this.manager.getHealth() - 1);
-        player.playSound(player.getLocation(), Sound.GLASS, 2.0F, 2.0F);
+        player.playSound(player.getLocation(), Sound.GLASS, 4.0F, 2.0F);
 
         if(this.manager.getHealth() <= 0) {
             LeaderboardsAPI.getPlayerStats(player.getUniqueId()).incrementCoresBroken();
             this.manager.endEvent();
             int max = ThreadLocalRandom.current().nextInt(3, 14);
-            //this.handleRewards(location, max);
             Bukkit.broadcastMessage("");
-            Bukkit.broadcastMessage(CC.translate(" &e&l✧&6&l✧&e&l✧ &6&lDestroy The Core &e&l✧&6&l✧&e&l✧ "));
-            Bukkit.broadcastMessage(CC.translate(" &eCore Location: &6" + LocationUtils.locationToFancySav(location)));
-            Bukkit.broadcastMessage(CC.translate(" &eCore Breaker: &6" + player.getDisplayName()));
-            Bukkit.broadcastMessage(CC.translate(" &eCore Rewards: &6" + max + " Items"));
+            Bukkit.broadcastMessage(CC.translate("&6&lCore Destroyed: &f" + LocationUtils.locationToFancySav(location)));
+            Bukkit.broadcastMessage(CC.translate(" &6• &eBroken By: &f" + player.getDisplayName()));
+            Bukkit.broadcastMessage(CC.translate(" &6• &eRewards: &f" + max + " Items"));
             Bukkit.broadcastMessage("");
+            this.sendFirework();
             int current = 0;
             while (current != max) {
                 if(current >= max-2) {
@@ -65,6 +61,8 @@ public class DestroyCoreListener implements Listener {
                 }
                 current++;
             }
+            this.manager.getCooldownToHit().remove(player);
+            return;
 
         }
 
@@ -72,6 +70,17 @@ public class DestroyCoreListener implements Listener {
         this.plugin.getServer().getScheduler().runTaskLater(this.plugin, () -> {
             this.manager.getCooldownToHit().remove(player);
         }, 20L);
+    }
+
+    private void sendFirework() {
+        Location location = this.plugin.getDtcManager().getCurrentLocation();
+        Firework firework = location.getWorld().spawn(location.clone().add(0.5D, 0.0D, 0.5D), Firework.class);
+        FireworkMeta fireworkMeta = firework.getFireworkMeta();
+        fireworkMeta.addEffect(FireworkEffect.builder().withColor(Color.YELLOW).withFade(Color.ORANGE)
+                .with(FireworkEffect.Type.BURST).flicker(true).withTrail().build());
+        firework.setFireworkMeta(fireworkMeta);
+        fireworkMeta.setPower(6);
+        Bukkit.getScheduler().runTaskLater(this.plugin, firework::detonate, 25L);
     }
 
 
@@ -83,11 +92,11 @@ public class DestroyCoreListener implements Listener {
 
     private String getHealth(int health) {
         return
-                health > 55 ? ("&a" + health + "HP") :
-                health > 40 ? ("&e" + health + "HP") :
-                health > 25 ? ("&6" + health + "HP") :
-                health > 9 ? ("&c" + health + "HP") :
-                ("&4" + health + "HP");
+                health > 55 ? ("&a" + health + " ♥") :
+                health > 40 ? ("&e" + health + " ♥") :
+                health > 25 ? ("&6" + health + " ♥") :
+                health > 9 ? ("&c" + health + " ♥") :
+                ("&4" + health + " ♥");
     }
 
     private boolean locationEquals(Location location1, Location location2) {

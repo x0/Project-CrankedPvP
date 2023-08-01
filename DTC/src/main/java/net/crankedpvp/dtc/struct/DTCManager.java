@@ -25,7 +25,7 @@ public class DTCManager {
         this.cooldownToHit = new ArrayList<>();
     }
 
-    public static String prefix = "&6&lCore &8➥ ";
+    public static String prefix = "&6&lDTC &8➥ ";
 
     @Getter
     private List<Location> locationList;

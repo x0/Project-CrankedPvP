@@ -22,8 +22,8 @@ public class DTCCommand extends CommandBase {
     }
 
     @Default
-    public void defaultCommand(final CommandSender commandSender) {
-
+    public void defaultCommand(final Player player) {
+        this.plugin.getDtcInventory().getUI().open(player);
     }
 
     @SubCommand("save")
