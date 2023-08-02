@@ -197,6 +197,10 @@ public abstract class Boss implements Listener {
         entity.setCustomName(CC.translate(this.getBossDisplayName().replace("{health}", this.getHealthString(entity, entityHealth))));
     }
 
+    public void updateBossDisplayNameAndHealthDisplay(LivingEntity entity) {
+        entity.setCustomName(CC.translate(this.getBossDisplayName().replace("{health}", this.getHealthString(entity, entity.getHealth()))));
+    }
+
     public BossPhase getBossPhase(LivingEntity entity) {
         double entityHealth = entity.getHealth();
         double entityMaxHealth = entity.getMaxHealth();
