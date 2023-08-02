@@ -1,6 +1,5 @@
 package net.crankedpvp.underworld.eventmanager.manager;
 
-import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
@@ -9,7 +8,10 @@ import net.crankedpvp.underworld.eventmanager.struct.UnderworldEvent;
 import org.bukkit.entity.Player;
 
 import java.text.DecimalFormat;
-import java.util.*;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 public class EventManager {
 
@@ -49,7 +51,7 @@ public class EventManager {
             player.sendMessage(StringUtils.getCenteredMessage("&c&lUnderworld Event Started"));
             player.sendMessage(StringUtils.getCenteredMessage("&f • &7Started By: &c" + startedBy));
             player.sendMessage(StringUtils.getCenteredMessage("&f • &7Event: &c" + underworldEvent.getEventType().getName()));
-            player.sendMessage(StringUtils.getCenteredMessage("&f • &7Multiplier: &a" + format.format(underworldEvent.getMultiplier())));
+            player.sendMessage(StringUtils.getCenteredMessage("&f • &7Multiplier: &a" + format.format(underworldEvent.getMultiplier()) + "x"));
             player.sendMessage(StringUtils.getCenteredMessage("&f • &7Time Remaining: &a" + TimeUtils.formatSeconds(underworldEvent.getTimeLeftInSeconds())));
         }
     }
@@ -58,7 +60,7 @@ public class EventManager {
         for(Player player : receivers) {
             player.sendMessage(StringUtils.getCenteredMessage("&c&lUnderworld Event Started"));
             player.sendMessage(StringUtils.getCenteredMessage("&f • &7Event: &c" + underworldEvent.getEventType().getName()));
-            player.sendMessage(StringUtils.getCenteredMessage("&f • &7Multiplier: &a" + format.format(underworldEvent.getMultiplier())));
+            player.sendMessage(StringUtils.getCenteredMessage("&f • &7Multiplier: &a" + format.format(underworldEvent.getMultiplier()) + "x"));
             player.sendMessage(StringUtils.getCenteredMessage("&f • &7Time Remaining: &a" + TimeUtils.formatSeconds(underworldEvent.getTimeLeftInSeconds())));
             player.sendMessage("");
         }
