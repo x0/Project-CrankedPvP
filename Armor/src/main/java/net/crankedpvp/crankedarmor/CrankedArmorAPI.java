@@ -175,9 +175,11 @@ public class CrankedArmorAPI {
                 return 3;
             case DIAMOND_CHESTPLATE:
             case GOLD_CHESTPLATE:
+            case CHAINMAIL_CHESTPLATE:
                 return 8;
             case DIAMOND_LEGGINGS:
             case GOLD_LEGGINGS:
+            case CHAINMAIL_LEGGINGS:
                 return 6;
             default:
                 return 0;
@@ -247,5 +249,12 @@ public class CrankedArmorAPI {
         ArmorSet armorSet = getCurrentArmorSet(player);
         if(armorSet == null) return false;
         return armorSet.getID().equals("bard");
+    }
+
+    public static boolean canUseMageEffects(Player player) {
+        if(StarItemsAPI.playerHasStarItem(player, "portablemage")) return true;
+        ArmorSet armorSet = getCurrentArmorSet(player);
+        if(armorSet == null) return false;
+        return armorSet.getID().equals("mage");
     }
 }

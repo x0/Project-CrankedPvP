@@ -2,6 +2,7 @@ package net.crankedpvp.crankedarmor.bard.effects;
 
 
 import net.crankedpvp.crankedarmor.bard.BardEffect;
+import net.crankedpvp.crankedarmor.bard.BardEffectCooldown;
 import net.crankedpvp.crankedutils.utils.*;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;

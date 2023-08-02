@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedarmor.bard.effects;
+package net.crankedpvp.crankedarmor.bard;
 
 import net.crankedpvp.crankedutils.utils.cache.cooldown.CurrentCooldown;
 
