@@ -203,7 +203,7 @@ public class CrankedArmorAPI {
         NBTItem nbtItem = new NBTItem(itemStack);
         nbtItem.setBoolean("heroic", true);
         nbtItem.setInteger("wine-armor-override", getArmorStrengthFromItem(material));
-        return addLore(nbtItem.getItem());
+        return addLore(nbtItem.getItem()).clone();
     }
 
     public static ItemStack heroifyWeapon(ItemStack itemStack, ArmorSet armorSet) {
@@ -217,7 +217,7 @@ public class CrankedArmorAPI {
         nbtItem.setBoolean("heroic", true);
         ItemStack finalItem = addLore(nbtItem.getItem());
         Pair<ModifierType, Double> modifierTypePair = new Pair<>(ModifierType.ATTACK_DAMAGE, 7D);
-        return AttributeModifier.applyModifications(finalItem, Collections.singletonList(modifierTypePair));
+        return AttributeModifier.applyModifications(finalItem, Collections.singletonList(modifierTypePair)).clone();
     }
 
     public static ItemStack heroifyHook(ItemStack itemStack, ArmorSet armorSet) {
@@ -232,7 +232,7 @@ public class CrankedArmorAPI {
         nbtItem.setBoolean("heroic", true);
         ItemStack finalItem = addLore(nbtItem.getItem());
         Pair<ModifierType, Double> modifierTypePair = new Pair<>(ModifierType.ATTACK_DAMAGE, 7D);
-        return AttributeModifier.applyModifications(finalItem, Collections.singletonList(modifierTypePair));
+        return AttributeModifier.applyModifications(finalItem, Collections.singletonList(modifierTypePair)).clone();
     }
 
     private static ItemStack addLore(ItemStack itemStack) {
