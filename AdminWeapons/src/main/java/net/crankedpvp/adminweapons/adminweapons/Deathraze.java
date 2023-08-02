@@ -1,4 +1,4 @@
-package net.crankedpvp.adminweapons.adminweapons.old;
+package net.crankedpvp.adminweapons.adminweapons;
 
 import net.crankedpvp.adminweapons.cooldowns.AbilityCooldown;
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
@@ -43,7 +43,7 @@ public class Deathraze extends AdminWeapon implements IVanillaEnchantments, ICus
                 "&3Abilities:",
                 " &f• +10% Outgoing damage to players wielding swords",
                 " &f• +7.5% Holy white scroll negation",
-                " &f• Thunderous Striking Ability",
+                //" &f• Thunderous Striking Ability",
                 "",
                 "&3A weapon of mass destruction",
                 "&3that razes its opponents to the ground.",
@@ -82,10 +82,12 @@ public class Deathraze extends AdminWeapon implements IVanillaEnchantments, ICus
             put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 9);
             put(EnchantRegister.getInstance().getEnchantmentFromID("barbarian"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 4);
+
             put(EnchantRegister.getInstance().getEnchantmentFromID("enrage"), 3);
             put(EnchantRegister.getInstance().getEnchantmentFromID("cleave"), 7);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("solitude"), 3);
             put(EnchantRegister.getInstance().getEnchantmentFromID("bleed"), 6);
+
+            put(EnchantRegister.getInstance().getEnchantmentFromID("solitude"), 3);
         }};
     }
 
