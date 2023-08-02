@@ -16,6 +16,9 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 
 @Getter
@@ -38,7 +41,10 @@ public class XPShopInventory {
         this.xpShopGui.updateItem(6, 5, new GuiItem(createUserInfoItem()));
 
 
-        for (Map.Entry<ItemStack, Integer> entry : xpShopManager.getShopItems().entrySet()) {
+        List<Map.Entry<ItemStack, Integer>> entries =  new ArrayList<>(xpShopManager.getShopItems().entrySet());
+        entries.sort(Comparator.comparing((itemStackIntegerEntry -> itemStackIntegerEntry.getKey().getType())));
+
+        for (Map.Entry<ItemStack, Integer> entry : entries) {
             float price = entry.getValue();
             ItemStack item = entry.getKey();
             this.xpShopGui.addItem(new GuiItem(createXpShopItem(item.clone(), price), event -> {
