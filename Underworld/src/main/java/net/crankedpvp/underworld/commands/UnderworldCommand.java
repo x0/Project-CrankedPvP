@@ -16,6 +16,7 @@ import org.bukkit.entity.Player;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 @Command("underworld")
 @Alias({"uw", "underw", "worldunder", "expedition", "expeditions"})
@@ -67,8 +68,12 @@ public class UnderworldCommand extends CommandBase {
     @SubCommand("deleteevent")
     @Permission("cranked.admin")
     public void deleteEventCommand(final CommandSender commandSender, @Completion("#enum") final EventType eventType) {
+        List<UnderworldEvent> eventsToRemove = new ArrayList<>();
         for(UnderworldEvent activeEvent : this.plugin.getEventManager().getActiveEvents()) {
-            if(activeEvent.getEventType() == eventType) this.plugin.getEventManager().removeEvent(activeEvent);
+            if(activeEvent.getEventType() == eventType) eventsToRemove.add(activeEvent);
+        }
+        for(UnderworldEvent underworldEvent : eventsToRemove) {
+            this.plugin.getEventManager().removeEvent(underworldEvent);
         }
     }
 

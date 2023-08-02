@@ -100,11 +100,12 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
 
     public int giveRandomAmountOfEssence() {
         int amount = this.getWaveSpawnerTier().ordinal() + 1;
-        int random = ThreadLocalRandom.current().nextInt(amount * 5, amount * 8);
+        double random = ThreadLocalRandom.current().nextInt(amount * 5, amount * 8);
         EventManager eventManager = UnderworldPlugin.getInstance().getEventManager();
-        if(eventManager.isActive(EventType.ESSENCE)) random = random * (int) eventManager.getMultiplier(EventType.ESSENCE);
-        this.addEssence(random);
-        return random;
+        if(eventManager.isActive(EventType.ESSENCE)) random = random * eventManager.getMultiplier(EventType.ESSENCE);
+        int rounded = (int)random;
+        this.addEssence(rounded);
+        return rounded;
     }
 
     public HealingGemBuilder getHealingGem() {
@@ -114,6 +115,7 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     public void addEssence(int amount) {
         this.essence = this.essence + amount;
     }
+
 
     public void removeEssence(int amount) {
         this.essence = this.essence - amount;
