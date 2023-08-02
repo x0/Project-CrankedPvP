@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor.cadia;
+package net.crankedpvp.adminarmor.adminarmor;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;

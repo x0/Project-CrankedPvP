@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor.cadia;
+package net.crankedpvp.adminarmor.adminarmor;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,31 +14,29 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class DevilsHeart extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
-
+public class EternityBoundCrown extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
     @Override
     public String getName() {
-        return "The Devils Heart";
+        return "Eternity Bound Crown";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_CHESTPLATE;
+        return Material.DIAMOND_HELMET;
     }
 
     @Override
     public String getDisplayName() {
-        return "&f&l<&c&l❤ &4&lThe Devil's Heart &c&l❤&f&l>";
+        return "&5&kii&r &d&lEternity Bound Crown &5&kii&r";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
                 "",
-                "&cA legendary object of unsurpassed power and mystery.",
-                "&cAn isolated archaeological outpost has suddenly",
-                "&cstopped responding to repeated requests for information"
-
+                "&dA headgear bound with ancient magic that",
+                "&dgrants the wearer eternal life and",
+                "&dprotection against death."
         );
     }
 
@@ -47,7 +45,8 @@ public class DevilsHeart extends AdminArmor implements CustomEnchantments, Vanil
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("mirror"), 5);
+            //put(enchantRegister.getEnchantmentFromID("cursedmark"), 6);
+            put(enchantRegister.getEnchantmentFromID("antilife"), 10);
         }};
     }
 
@@ -63,7 +62,7 @@ public class DevilsHeart extends AdminArmor implements CustomEnchantments, Vanil
 
     @Override
     public int getArmorOrbLevel() {
-        return 10;
+        return 0;
     }
 
     @Override
@@ -76,6 +75,6 @@ public class DevilsHeart extends AdminArmor implements CustomEnchantments, Vanil
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminArmorAPI.getArmorSetFromID("pirate");
+        return AdminArmorAPI.getArmorSetFromID("wraith");
     }
 }

@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor.cadia;
+package net.crankedpvp.adminarmor.adminarmor;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,29 +14,30 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class AbyssWalkingSabatons extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+public class CaptainsDreadHelm extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+
     @Override
     public String getName() {
-        return "Abyss Walking Sabatons";
+        return "Captains Dread Helm";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_BOOTS;
+        return Material.DIAMOND_HELMET;
     }
 
     @Override
     public String getDisplayName() {
-        return "&d&kii&r &f&lAbyss Walking Sabatons &d&kii&r";
+        return "&4&kii&r &c&lCaptains Dread Helm &4&kii&r";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
                 "",
-                "&fShoes that allow the wearer to walk",
-                "&fon the ocean floor and summon creatures",
-                "&ffrom the deep to do their bidding."
+                "&cA helmet made from the timbers of a cursed",
+                "&cship, granting the wearer the power to",
+                "&ccommand the winds and waves."
         );
     }
 
@@ -45,7 +46,9 @@ public class AbyssWalkingSabatons extends AdminArmor implements CustomEnchantmen
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("abyss"), 4);
+            put(enchantRegister.getEnchantmentFromID("drunk"), 4);
+            put(enchantRegister.getEnchantmentFromID("enlighted"), 3);
+            put(enchantRegister.getEnchantmentFromID("implants"), 3);
         }};
     }
 
@@ -56,7 +59,7 @@ public class AbyssWalkingSabatons extends AdminArmor implements CustomEnchantmen
 
     @Override
     public boolean isHolyWhitescrolled() {
-        return true;
+        return false;
     }
 
     @Override
@@ -74,6 +77,7 @@ public class AbyssWalkingSabatons extends AdminArmor implements CustomEnchantmen
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminArmorAPI.getArmorSetFromID("rover");
+        //return AdminArmorAPI.getArmorSetFromID("pirate");
+        return AdminArmorAPI.getArmorSetFromID("phantom");
     }
 }

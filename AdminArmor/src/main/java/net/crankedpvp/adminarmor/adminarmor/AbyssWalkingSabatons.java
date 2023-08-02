@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor.cadia;
+package net.crankedpvp.adminarmor.adminarmor;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,30 +14,29 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class CaptainsDreadHelm extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
-
+public class AbyssWalkingSabatons extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
     @Override
     public String getName() {
-        return "Captains Dread Helm";
+        return "Abyss Walking Sabatons";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_HELMET;
+        return Material.DIAMOND_BOOTS;
     }
 
     @Override
     public String getDisplayName() {
-        return "&4&kii&r &c&lCaptains Dread Helm &4&kii&r";
+        return "&d&kii&r &f&lAbyss Walking Sabatons &d&kii&r";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
                 "",
-                "&cA helmet made from the timbers of a cursed",
-                "&cship, granting the wearer the power to",
-                "&ccommand the winds and waves."
+                "&fShoes that allow the wearer to walk",
+                "&fon the ocean floor and summon creatures",
+                "&ffrom the deep to do their bidding."
         );
     }
 
@@ -46,7 +45,7 @@ public class CaptainsDreadHelm extends AdminArmor implements CustomEnchantments,
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("cursedmark"), 6);
+            put(enchantRegister.getEnchantmentFromID("abyss"), 4);
         }};
     }
 
@@ -75,6 +74,7 @@ public class CaptainsDreadHelm extends AdminArmor implements CustomEnchantments,
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminArmorAPI.getArmorSetFromID("pirate");
+        //return AdminArmorAPI.getArmorSetFromID("rover");
+        return AdminArmorAPI.getArmorSetFromID("yijki");
     }
 }

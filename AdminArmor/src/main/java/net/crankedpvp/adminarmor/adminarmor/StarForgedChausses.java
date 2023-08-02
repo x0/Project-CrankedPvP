@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor.cadia;
+package net.crankedpvp.adminarmor.adminarmor;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,31 +14,29 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class HoodOfDarkSouls extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
-
+public class StarForgedChausses extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
     @Override
     public String getName() {
-        return "Hood Of Dark Souls";
+        return "Star Forged Chausses";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_HELMET;
+        return Material.DIAMOND_LEGGINGS;
     }
 
     @Override
     public String getDisplayName() {
-        return "&f&kii&r &4&l&oHood&r &c&lof &4&l&nDark Souls&r &f&kii&r";
+        return "&6&kii&r &e&lStar Forged Chausses &6&kii&r";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
                 "",
-                "&4You start to feel dizzy as Dark Souls",
-                "&4play tricks on your mind...,",
-                "&4You were told this wouldn't be easy,",
-                "&4and now you &l&nSUFFER&r &4the consequences."
+                "&eLeg armor forged from the hearts of dying stars",
+                "&ethat grant the wearer the power to manipulate",
+                "&egravity and shoot beams of intense &b&l&nENERGY."
         );
     }
 
@@ -47,7 +45,9 @@ public class HoodOfDarkSouls extends AdminArmor implements CustomEnchantments, V
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("spectral"), 7);
+            put(enchantRegister.getEnchantmentFromID("lucky"), 10);
+            put(enchantRegister.getEnchantmentFromID("obsidianshield"), 1);
+            put(enchantRegister.getEnchantmentFromID("anticactus"), 1);
         }};
     }
 
@@ -63,7 +63,7 @@ public class HoodOfDarkSouls extends AdminArmor implements CustomEnchantments, V
 
     @Override
     public int getArmorOrbLevel() {
-        return 11;
+        return 0;
     }
 
     @Override
@@ -76,6 +76,7 @@ public class HoodOfDarkSouls extends AdminArmor implements CustomEnchantments, V
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminArmorAPI.getArmorSetFromID("diablo");
+        //return AdminArmorAPI.getArmorSetFromID("fortune");
+        return AdminArmorAPI.getArmorSetFromID("dragon");
     }
 }

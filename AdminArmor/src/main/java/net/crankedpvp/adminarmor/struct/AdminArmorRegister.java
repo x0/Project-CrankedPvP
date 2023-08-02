@@ -3,8 +3,7 @@ package net.crankedpvp.adminarmor.struct;
 import com.google.common.collect.Maps;
 import lombok.Getter;
 import net.crankedpvp.adminarmor.AdminArmorPlugin;
-import net.crankedpvp.adminarmor.adminarmor.Tarnhelm;
-import net.crankedpvp.adminarmor.adminarmor.TasteTheRainbow;
+import net.crankedpvp.adminarmor.adminarmor.*;
 import net.crankedpvp.adminarmor.adminarmor.old.CloakOfInvisibility;
 import net.crankedpvp.adminarmor.adminarmor.old.MrCrux;
 import net.crankedpvp.adminarmor.adminarmor.old.ReaperWings;
@@ -31,6 +30,8 @@ public class AdminArmorRegister {
 
     public void initialize() {
         this.registerAll(new TasteTheRainbow(), new Tarnhelm(), new TuxedoClad(), new ReaperWings(), new MrCrux(), new CloakOfInvisibility());
+        this.registerAll(new AbyssWalkingSabatons(), new CaptainsDreadHelm(), new DevilsHeart(), new EternityBoundCrown(), new HoodOfDarkSouls(),
+                new NemesisAndTheFallen(), new StarForgedChausses());
         /*
         old cranked
         this.registerAll(

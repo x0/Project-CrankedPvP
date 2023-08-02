@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor.cadia;
+package net.crankedpvp.adminarmor.adminarmor;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,10 +14,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class EternityBoundCrown extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+public class HoodOfDarkSouls extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+
     @Override
     public String getName() {
-        return "Eternity Bound Crown";
+        return "Hood Of Dark Souls";
     }
 
     @Override
@@ -27,16 +28,17 @@ public class EternityBoundCrown extends AdminArmor implements CustomEnchantments
 
     @Override
     public String getDisplayName() {
-        return "&5&kii&r &d&lEternity Bound Crown &5&kii&r";
+        return "&f&kii&r &4&l&oHood&r &c&lof &4&l&nDark Souls&r &f&kii&r";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
                 "",
-                "&dA headgear bound with ancient magic that",
-                "&dgrants the wearer eternal life and",
-                "&dprotection against death."
+                "&4You start to feel dizzy as Dark Souls",
+                "&4play tricks on your mind...,",
+                "&4You were told this wouldn't be easy,",
+                "&4and now you &l&nSUFFER&r &4the consequences."
         );
     }
 
@@ -45,7 +47,19 @@ public class EternityBoundCrown extends AdminArmor implements CustomEnchantments
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("cursedmark"), 6);
+            put(enchantRegister.getEnchantmentFromID("antilife"), 10);
+            put(enchantRegister.getEnchantmentFromID("divineenlighted"), 1);
+
+            put(enchantRegister.getEnchantmentFromID("drunk"), 4);
+            put(enchantRegister.getEnchantmentFromID("deathgod"), 3);
+            put(enchantRegister.getEnchantmentFromID("armored"), 4);
+
+            put(enchantRegister.getEnchantmentFromID("tank"), 4);
+            put(enchantRegister.getEnchantmentFromID("valor"), 5);
+            put(enchantRegister.getEnchantmentFromID("angelic"), 5);
+            put(enchantRegister.getEnchantmentFromID("implants"), 3);
+
+            put(enchantRegister.getEnchantmentFromID("endershift"), 3);
         }};
     }
 
@@ -61,7 +75,7 @@ public class EternityBoundCrown extends AdminArmor implements CustomEnchantments
 
     @Override
     public int getArmorOrbLevel() {
-        return 0;
+        return 11;
     }
 
     @Override
@@ -74,6 +88,7 @@ public class EternityBoundCrown extends AdminArmor implements CustomEnchantments
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminArmorAPI.getArmorSetFromID("wraith");
+        return AdminArmorAPI.getArmorSetFromID("reaper");
+        //return AdminArmorAPI.getArmorSetFromID("diablo");
     }
 }
