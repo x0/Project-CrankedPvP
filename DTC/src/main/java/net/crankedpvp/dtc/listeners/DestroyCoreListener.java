@@ -92,11 +92,11 @@ public class DestroyCoreListener implements Listener {
 
     private String getHealth(int health) {
         return
-                health > 55 ? ("&a" + health + " ♥") :
-                health > 40 ? ("&e" + health + " ♥") :
-                health > 25 ? ("&6" + health + " ♥") :
-                health > 9 ? ("&c" + health + " ♥") :
-                ("&4" + health + " ♥");
+                health > 55 ? ("&a" + health + " ❤") :
+                health > 40 ? ("&e" + health + " ❤") :
+                health > 25 ? ("&6" + health + " ❤") :
+                health > 9 ? ("&c" + health + " ❤") :
+                ("&4" + health + " ❤");
     }
 
     private boolean locationEquals(Location location1, Location location2) {

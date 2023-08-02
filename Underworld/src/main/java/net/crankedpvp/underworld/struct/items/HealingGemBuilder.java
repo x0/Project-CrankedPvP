@@ -6,7 +6,6 @@ import lombok.Getter;
 import net.crankedpvp.crankedenchants.struct.items.CustomItem;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
-import net.crankedpvp.underworld.struct.levels.UnderworldLevel;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.inventory.ItemStack;
 
@@ -21,16 +20,24 @@ public class HealingGemBuilder extends CustomItem {
         int healAmount = 5 + level;
 
         ItemStack itemStack = new ItemBuilder(this.getHealGemTier(level).getSkull())
-                .setName("&a&lHealing Gem")
+                .setName("&c&lDraculas Lifesteal")
                 .addLore(
                         "&7An ancient gem made by combining",
                         "&7a demons heart and a diamond.",
-                        "&7Right-Click it to heal yourself.",
+                        "",
+                        "&c&lRight Click",
+                        " &fHeal yourself substantially to continue",
+                        " &ffighting underworld mobs with more health",
+                        "",
+                        "&c&lLeft Click",
+                        " &fAttack any underworld mob with draculas",
+                        " &flifesteal heart to slightly heal yourself",
+                        " &fand damage the mob for half of its health!",
                         "&f",
-                        "&a&lStats",
-                        "&7Level: &f" + level,
-                        "&7Cooldown: &f" + cooldown + "s",
-                        "&7Heal Amount: &f" + healAmount
+                        "&c&lHeart Stats",
+                        " &c• &fLevel: &c" + level,
+                        " &c• &fCooldown: &c" + cooldown + "s",
+                        " &c• &fHeal Amount: &c" + healAmount + " ❤"
                 )
                 .colorize()
                 .build();

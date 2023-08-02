@@ -1,36 +1,33 @@
 package net.crankedpvp.underworld.listeners;
 
+import net.crankedpvp.bosses.BossPlugin;
+import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
-import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.config.ConfigManager;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
 import net.crankedpvp.underworld.struct.items.HealingGemBuilder;
+import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.player.HealingGemCooldown;
-import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
-import net.crankedpvp.underworld.struct.player.UnderworldPlayerGear;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
-import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import net.crankedpvp.underworld.utils.UnderworldUtils;
-import org.bukkit.Bukkit;
 import org.bukkit.Sound;
-import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.inventory.InventoryInteractEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.*;
-import org.bukkit.inventory.PlayerInventory;
 import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 
@@ -66,13 +63,46 @@ public class UnderworldPlayerListeners implements Listener {
         event.setCancelled(true);
 
         if (CooldownUtils.isCooldownActive(player, HealingGemCooldown.COOLDOWN_NAME)) {
-            player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7The Healing gem is on cooldown for another &c" + CooldownUtils.getFormattedCooldown(player, HealingGemCooldown.COOLDOWN_NAME) + "&7."));
+            player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7Your &cDraculas Lifesteal &7is on cooldown for another &c" + CooldownUtils.getFormattedCooldown(player, HealingGemCooldown.COOLDOWN_NAME) + "&7."));
             return;
         }
 
         HealingGemBuilder healingGemBuilder = new HealingGemBuilder(player.getItemInHand());
         CrankedUtils.getInstance().getDamageHandler().healEntity(player, healingGemBuilder.getHealAmount(), "HealingGem");
         player.getWorld().playSound(player.getLocation(), Sound.CHICKEN_EGG_POP, 1.0f, 1.0f);
+        player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7Your &cDraculas Lifesteal &7has &chealed &7you by &c" + healingGemBuilder.getHealAmount() + " ❤"));
+
+        new ParticleBuilder(ParticleEffect.HEART, player.getLocation().add(0, 1.5, 0))
+                .setAmount(200)
+                .setSpeed(0.1f)
+                .display(player);
+
+        CooldownUtils.registerCooldown(player, new HealingGemCooldown(healingGemBuilder.getCooldown()));
+    }
+
+    @EventHandler
+    public void onPlayerAttackMobWithHealingGem(EntityDamageByEntityEvent event) {
+        if(event.getEntity() instanceof Player && !(event.getEntity() instanceof LivingEntity)) return;
+        if(!(event.getDamager() instanceof Player)) return;
+        Player player = ((Player) event.getDamager());
+        if (!player.getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) return;
+        Boss boss = BossPlugin.getInstance().getBossManager().getBoss(event.getEntity());
+        if (!(boss instanceof UnderworldBoss)) return;
+
+        if (!UnderworldUtils.isHealingGem(player.getItemInHand())) return;
+
+        if (CooldownUtils.isCooldownActive(player, HealingGemCooldown.COOLDOWN_NAME)) {
+            player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7Your &cDraculas Lifesteal &7is on cooldown for another &c" + CooldownUtils.getFormattedCooldown(player, HealingGemCooldown.COOLDOWN_NAME) + "&7."));
+            return;
+        }
+
+        HealingGemBuilder healingGemBuilder = new HealingGemBuilder(player.getItemInHand());
+        CrankedUtils.getInstance().getDamageHandler().healEntity(player, healingGemBuilder.getHealAmount() >> 1, "HealingGem");
+        LivingEntity bossEntity = (LivingEntity) event.getEntity();
+        CrankedUtils.getInstance().getDamageHandler().damage(bossEntity, boss.getMaxHealth() / 2, "DraculaLifesteal");
+        if(!bossEntity.isDead()) boss.updateBossDisplayNameAndHealthDisplay(bossEntity);
+        player.getWorld().playSound(player.getLocation(), Sound.CHICKEN_EGG_POP, 1.0f, 1.0f);
+        player.sendMessage(CC.translate("&c&lUnderworld &8➥ &7Your &cDraculas Lifesteal &7has sucked &chalf &7of your opponents health and healed you slightly"));
 
         new ParticleBuilder(ParticleEffect.HEART, player.getLocation().add(0, 1.5, 0))
                 .setAmount(200)

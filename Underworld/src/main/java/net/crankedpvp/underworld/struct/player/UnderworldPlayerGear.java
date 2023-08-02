@@ -52,22 +52,35 @@ public class UnderworldPlayerGear {
     public EnchantedItemBuilder getItem(WaveSpawnerTier waveSpawnerTier, GearType gearType, Material material) {
         Enchantment enchantment = gearType == GearType.SWORD ? Enchantment.DAMAGE_ALL : Enchantment.PROTECTION_ENVIRONMENTAL;
 
+        String enchantLore = gearType == GearType.SWORD ? "Sharpness V" : "Protection IV";
+
         ItemBuilder itemBuilder = new ItemBuilder(material).setName("&c&lUnderworld " + gearType.getFormatedName())
                 .addLore(
+                    "&7" + enchantLore,
+                    "&7Unbreaking III",
                     "",
-                    "&7This &emythical gear&7 was used by",
-                    "&7ancient travellers exploring the &cunderworld&7.",
-                    "&7It can be imbued with magical &nenchantments",
-                    "&7to help kill these corrupted creatures."
+                    "&7&oMythical gear that was discovered by",
+                    "&7&oancient travellers exploring the &7&ounderworld.",
+                    "&7&oIt can be imbued with magical enchantments",
+                    "&7&oto help kill these corrupted creatures.",
+                    "",
+                    "&c&lUnderworld Effects",
+                    " &c• &fDeal +15% damage to underworld mobs",
+                    " &c• &fUnderworld mobs deal 10% less damage to you",
+                    " &c• &f-10% Draculas Lifesteal Cooldown"
+
                 )
                 .setUnbreakable(true)
                 .addItemFlag(ItemFlag.HIDE_UNBREAKABLE)
                 .addItemFlag(ItemFlag.HIDE_PLACED_ON)
+                .addItemFlag(ItemFlag.HIDE_ATTRIBUTES)
+                .addItemFlag(ItemFlag.HIDE_DESTROYS)
+                .addItemFlag(ItemFlag.HIDE_ENCHANTS)
                 .addEnchantment(enchantment, 5)
                 .colorize();
 
         if (gearType != GearType.SWORD) {
-            itemBuilder.setLeatherArmorColor(gearColor.get(waveSpawnerTier)).addItemFlag(ItemFlag.HIDE_ATTRIBUTES);
+            itemBuilder.setLeatherArmorColor(gearColor.get(waveSpawnerTier));
         }
 
         return new EnchantedItemBuilder(itemBuilder.build()).addEnchantments(getEnchantsAndLevels(gearType).getEnchantsAndLevelsMap());
