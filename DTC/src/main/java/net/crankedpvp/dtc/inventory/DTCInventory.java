@@ -3,7 +3,6 @@ package net.crankedpvp.dtc.inventory;
 import dev.triumphteam.gui.components.GuiType;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
-import net.crankedpvp.crankedutils.utils.GuiUtil;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
@@ -19,8 +18,6 @@ public class DTCInventory {
     public DTCInventory() {
         this.dtcInventory = new Gui(GuiType.HOPPER, "Destroy The Core");
         this.dtcInventory.setDefaultClickAction(event -> event.setCancelled(true));
-        this.dtcInventory.getFiller().fillBottom(new GuiItem(GuiUtil.createFillerItem()));
-        this.dtcInventory.getFiller().fillTop(new GuiItem(GuiUtil.createFillerItem()));
         ItemStack info = new ItemBuilder(Material.BOOK_AND_QUILL, "&6Destroy The Core Info",
                 "&7The &eDestroy The Core &7event (DTC) is",
                 "&7a small scale event whereby players",
