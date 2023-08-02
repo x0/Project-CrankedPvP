@@ -15,7 +15,7 @@ import org.bukkit.inventory.ItemStack;
 
 public class ChristmasInventory {
     @Getter
-    private Gui gui;
+    private final Gui gui;
     public ChristmasInventory() {
         this.gui = new Gui(1, "Santa Daily Reward");
         this.gui.setDefaultClickAction(event -> event.setCancelled(true));
@@ -44,7 +44,7 @@ public class ChristmasInventory {
     }
 
     private GuiItem getInformationBook() {
-        ItemStack item = new ItemBuilder(Material.COOKIE).setName(CC.DarkGreenB + "Christmas Daily Present").addLore(CC.translate((String)"&7This is a place where you you can"), CC.translate((String)"&7claim your daily reward from"), CC.translate((String)"&7Santa Claus. He will give you each item"), CC.translate((String)"&7only once and if you miss it, that"), CC.translate((String)"&7is your own fault, Santa Claus"), CC.translate((String)"&7has got a busy schedule...")).build();
+        ItemStack item = new ItemBuilder(Material.COOKIE).setName(CC.DarkGreenB + "Christmas Daily Present").addLore(CC.translate("&7This is a place where you you can"), CC.translate("&7claim your daily reward from"), CC.translate("&7Santa Claus. He will give you each item"), CC.translate("&7only once and if you miss it, that"), CC.translate("&7is your own fault, Santa Claus"), CC.translate("&7has got a busy schedule...")).build();
         return new GuiItem(item){};
     }
 }

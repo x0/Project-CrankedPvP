@@ -1,4 +1,4 @@
-package net.crankedpvp.adminweapons.adminweapons.old;
+package net.crankedpvp.adminweapons.adminweapons;
 
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
 import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
