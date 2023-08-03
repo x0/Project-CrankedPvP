@@ -188,7 +188,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
         lore.add(CC.translate("&d&lWraith Effects:"));
-        lore.add(CC.translate("&d • &fDeal an extra 5% damage."));
+        lore.add(CC.translate("&d • &fDeal an extra 10% damage."));
         return lore;
     }
 
@@ -201,7 +201,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     @Override
     public void onWeaponAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
-            super.getDamageHandler().increaseDamage(5, event, "WraithWeapon");
+            super.getDamageHandler().increaseDamage(10, event, "WraithWeapon");
         }
     }
 }
