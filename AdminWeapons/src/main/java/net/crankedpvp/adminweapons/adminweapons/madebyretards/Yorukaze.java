@@ -7,6 +7,9 @@ import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import org.bukkit.Material;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -39,7 +42,7 @@ public class Yorukaze extends AdminWeapon implements IVanillaEnchantments, ICust
                 "&7&oto silence your foes for eternity.",
                 "",
                 "&3Abilites:",
-                " &3• &f+15% Outgoing Damage.",
+                " &3• &fDeal +15% more damage to enemies",
                 " &3• &f+15% Silence Proc Chance",
                 " &3• &f+25% Silence Duration",
                 "",
@@ -47,6 +50,14 @@ public class Yorukaze extends AdminWeapon implements IVanillaEnchantments, ICust
                 "&3nightly wind that sweeps all foes ahead of it.."
 
         );
+    }
+
+    @Override
+    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
+        if (victim instanceof Player) {
+            Player vic = (Player) victim;
+            super.getDamageHandler().increaseDamage(15, event, this.getName());
+        }
     }
 
     @Override
