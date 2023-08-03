@@ -29,6 +29,7 @@ public class RottenFlesh extends MageEffect {
     public void runEffectWhenClicked(Player player) {
         CooldownUtils.registerCooldown(player, new MageEffectCooldown(this.getCooldown()));
         for(Player nearbyPlayer : PlayerUtils.getNearbyPlayers(player, 10)) {
+            if(!WorldGuardUtils.canPvPInRegion(nearbyPlayer)) continue;
             if(FactionUtils.inSameFaction(player, nearbyPlayer)) continue;
             PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.HUNGER, POTION_LEVEL, "MageClickedHunger", getClickedDuration());
             new ActionBarUtils(CC.translate("&2Mage&8: &eHunger " + RomanNumeral.convertToRoman(POTION_LEVEL) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(nearbyPlayer);
