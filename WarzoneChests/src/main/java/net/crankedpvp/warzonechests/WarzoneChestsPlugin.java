@@ -4,6 +4,7 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.warzonechests.commands.AdminCommand;
 import net.crankedpvp.warzonechests.listener.WarzoneChestListeners;
+import net.crankedpvp.warzonechests.listener.WarzoneChestSummonerListeners;
 import net.crankedpvp.warzonechests.struct.WarzoneChestManager;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.PluginManager;
@@ -34,5 +35,6 @@ public class WarzoneChestsPlugin extends JavaPlugin {
     private void registerListeners() {
         PluginManager pm = Bukkit.getPluginManager();
         pm.registerEvents(new WarzoneChestListeners(this), this);
+        pm.registerEvents(new WarzoneChestSummonerListeners(this), this);
     }
 }

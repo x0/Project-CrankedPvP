@@ -4,12 +4,19 @@ import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerD
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.struct.NewSaveLoadManager;
 import org.bukkit.Location;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class WarzoneChestManager extends NewSaveLoadManager<Location, WarzoneChest> {
 
     public WarzoneChestManager(JavaPlugin plugin) {
         super(plugin, StorageUtils.getInstance().getGson(), "chests/", WarzoneChest.class);
+    }
+
+    public void resetWarzoneChestsForPlayer(Player player) {
+        for (WarzoneChest warzoneChests : this.getCacheValues()) {
+            warzoneChests.getPlayerChestLoot().invalidate(player.getUniqueId());
+        }
     }
 
     public void placeWarzoneChest(Location location) {
