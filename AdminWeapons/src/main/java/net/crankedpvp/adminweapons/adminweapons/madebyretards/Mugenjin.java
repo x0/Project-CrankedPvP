@@ -7,6 +7,8 @@ import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -75,15 +77,16 @@ public class Mugenjin extends AdminWeapon implements IVanillaEnchantments, ICust
     @Override
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
         if (victim instanceof Player) {
-            super.getDamageHandler().increaseDamage(5, event, this.getName());
-
             if(CooldownUtils.isCooldownActive(attacker, "mugenjin")) return;
-            if(Math.random() > 0.01) return;
-            CooldownUtils.registerCooldown(attacker, new AbilityCooldown("mugenjin", 30));
+            if(Math.random() > 0.02) return;
+            CooldownUtils.registerCooldown(attacker, new AbilityCooldown("mugenjin", 60));
             super.getDamageHandler().increaseDamage(15, event, this.getName() + " Abyss Slash");
+
+            Location location = victim.getLocation();
+            victim.getWorld().strikeLightning(location);
+            this.getAdminWeaponsPlugin().getServer().getScheduler().runTaskLater(this.getAdminWeaponsPlugin(), () -> PVPUtils.strikeLightningCircle(location), 30L);
         }
     }
-
 
     @Override
     public boolean equipWhiteScroll() {

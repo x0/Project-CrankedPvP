@@ -1,10 +1,14 @@
 package net.crankedpvp.crankedarmor.armorsets.current;
 
+import net.crankedpvp.crankedarmor.cooldowns.YijkiLightningCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Color;
 import org.bukkit.Material;
@@ -21,6 +25,11 @@ import java.util.List;
 public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, Heroic {
 
     private final double damagePercentDecreaseFromPlayers = 25;
+
+    @ConfigValue
+    private double abilityChance = 3;
+    @ConfigValue
+    private int abilityCooldown = 60;
 
 
     @Override
@@ -110,6 +119,12 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
 
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "YijkiSet");
+
+        if(CooldownUtils.isCooldownActive(attacked, "YijkiLightning")) return;
+        if(Math.random() > abilityChance / 100) return;
+        super.getDamageHandler().reduceDamage(50, event, "YijkiAbility");
+        CooldownUtils.registerCooldown(attacked, new YijkiLightningCooldown("YijkiLightning", this.abilityCooldown));
+        PVPUtils.strikeLightningCircle(attacked.getLocation());
 
     }
 
