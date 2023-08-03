@@ -25,10 +25,10 @@ public class MageEffectsCommand extends CommandBase {
     private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###");
 
     private final static ItemStack SEEDS_ITEMSTACK = new ItemBuilder(Material.SEEDS, "&b&lNausea II").setAmount(64).colorize().build();
-    private final static ItemStack COAL_ITEMSTACK = new ItemBuilder(Material.SEEDS, "&b&lWeakness II").setAmount(64).colorize().build();
-    private final static ItemStack GOLD_NUGGET_ITEMSTACK = new ItemBuilder(Material.SEEDS, "&b&lSlowness II").setAmount(64).colorize().build();
-    private final static ItemStack ROTTEN_FLESH_ITEMSTACK = new ItemBuilder(Material.SEEDS, "&b&lHunger II").setAmount(64).colorize().build();
-    private final static ItemStack INK_SACK_ITEMSTACK = new ItemBuilder(Material.SEEDS, "&b&lPoison I").setDurability(DyeColor.GREEN.getDyeData()).setAmount(64).colorize().build();
+    private final static ItemStack COAL_ITEMSTACK = new ItemBuilder(Material.COAL, "&b&lWeakness II").setAmount(64).colorize().build();
+    private final static ItemStack GOLD_NUGGET_ITEMSTACK = new ItemBuilder(Material.GOLD_NUGGET, "&b&lSlowness II").setAmount(64).colorize().build();
+    private final static ItemStack ROTTEN_FLESH_ITEMSTACK = new ItemBuilder(Material.ROTTEN_FLESH, "&b&lHunger II").setAmount(64).colorize().build();
+    private final static ItemStack INK_SACK_ITEMSTACK = new ItemBuilder(Material.INK_SACK, "&b&lPoison I").setDurability(DyeColor.GREEN.getDyeData()).setAmount(64).colorize().build();
     private final static ItemStack SPIDER_EYE_ITEMSTACK = new ItemBuilder(Material.SPIDER_EYE, "&b&lWither II").setAmount(64).colorize().build();
 
     @Default
