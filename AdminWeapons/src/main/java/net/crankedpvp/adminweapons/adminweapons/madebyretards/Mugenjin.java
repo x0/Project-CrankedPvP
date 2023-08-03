@@ -1,10 +1,9 @@
 package net.crankedpvp.adminweapons.adminweapons.madebyretards;
 
 import net.crankedpvp.adminweapons.cooldowns.AbilityCooldown;
-import net.crankedpvp.adminweapons.struct.AdminWeapon;
-import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
-import net.crankedpvp.adminweapons.struct.ICustomItems;
-import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
+import net.crankedpvp.adminweapons.struct.*;
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
@@ -18,7 +17,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Mugenjin extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems {
+public class Mugenjin extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet {
 
     @Override
     public String getName() {
@@ -38,9 +37,6 @@ public class Mugenjin extends AdminWeapon implements IVanillaEnchantments, ICust
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                "",
-                "&d&lWraith Effects:",
-                " &d• &fDeal 5% more damage to enemies",
                 " &d• &fAbyss slashing ability.",
                 "",
                 "&dMugenjin, also known as \"the call from the abyss\"",
@@ -102,5 +98,10 @@ public class Mugenjin extends AdminWeapon implements IVanillaEnchantments, ICust
     @Override
     public int equipWeaponOrb() {
         return 10;
+    }
+
+    @Override
+    public ArmorSet getArmorSet() {
+        return ArmorSetRegister.getInstance().getArmorSetFromID("wraith");
     }
 }
