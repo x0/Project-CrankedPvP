@@ -85,4 +85,20 @@ public final class PVPUtils {
         }
         return nearbyPlayers;
     }
+
+    public static void strikeLightningCircle(Location location) {
+        int circleRadius = 7; // Set the radius of the circle here
+        int numStrikes = 10; // Number of lightning strikes around the player
+
+        double increment = 360.0 / numStrikes;
+
+        // Strike lightning in a circle around the player
+        for (int i = 0; i < numStrikes; i++) {
+            double angle = i * increment;
+            double x = location.getX() + circleRadius * Math.cos(Math.toRadians(angle));
+            double z = location.getZ() + circleRadius * Math.sin(Math.toRadians(angle));
+            Location strikeLocation = new Location(location.getWorld(), x, location.getY(), z);
+            location.getWorld().strikeLightning(strikeLocation);
+        }
+    }
 }
