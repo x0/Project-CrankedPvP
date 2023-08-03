@@ -4,15 +4,12 @@ import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
 import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.CrankedUtils;
-import net.crankedpvp.crankedutils.modifiers.AttributeModifier;
-import net.crankedpvp.crankedutils.modifiers.ModifierType;
-import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
 import net.crankedpvp.crankedutils.utils.HookUtils;
-import net.crankedpvp.crankedutils.utils.Pair;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.holywhitescrolls.HolyWhitescrollAPI;
 import org.bukkit.Material;
@@ -23,9 +20,6 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 
-import javax.swing.plaf.TableHeaderUI;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
@@ -110,7 +104,14 @@ public abstract class AdminWeapon implements Listener {
             NBTCompound cosmicDataForArmorSet = nbtItemForArmorSet.getOrCreateCompound("cosmicData");
             cosmicDataForArmorSet.setString("weaponType", ((IArmorSet) this).getArmorSet().getID());
             nbtItemForArmorSet.setString("weaponType", ((IArmorSet) this).getArmorSet().getID());
-            return nbtItemForArmorSet.getItem();
+            itemStack = nbtItemForArmorSet.getItem();
+        }
+        if(this instanceof IHeroic) {
+            if(this instanceof IHook) {
+                itemStack = CrankedArmorAPI.heroifyHook(itemStack);
+            } else {
+                itemStack = CrankedArmorAPI.heroifyWeapon(itemStack);
+            }
         }
         return itemStack;
     }

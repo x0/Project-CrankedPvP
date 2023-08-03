@@ -209,7 +209,14 @@ public class CrankedArmorAPI {
     }
 
     public static ItemStack heroifyWeapon(ItemStack itemStack, ArmorSet armorSet) {
-        if(!(armorSet instanceof Heroic)) return itemStack;
+        return heroifyWeapon(itemStack);
+    }
+
+    public static ItemStack heroifyHook(ItemStack itemStack, ArmorSet armorSet) {
+        return heroifyHook(itemStack);
+    }
+
+    public static ItemStack heroifyWeapon(ItemStack itemStack) {
         ItemBuilder itemBuilder = new ItemBuilder(itemStack);
         itemBuilder.setUnbreakable(true);
         itemBuilder.addItemFlag(ItemFlag.HIDE_ATTRIBUTES);
@@ -222,8 +229,7 @@ public class CrankedArmorAPI {
         return AttributeModifier.applyModifications(finalItem, Collections.singletonList(modifierTypePair)).clone();
     }
 
-    public static ItemStack heroifyHook(ItemStack itemStack, ArmorSet armorSet) {
-        if(!(armorSet instanceof Heroic)) return itemStack;
+    public static ItemStack heroifyHook(ItemStack itemStack) {
         ItemBuilder itemBuilder = new ItemBuilder(itemStack);
         itemBuilder.setName(itemBuilder.getItemMeta().getDisplayName().replace("Diamond", "Golden"));
         itemBuilder.setUnbreakable(true);
