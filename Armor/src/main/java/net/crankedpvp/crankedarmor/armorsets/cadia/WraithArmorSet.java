@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedarmor.armorsets.cadia;
 
-import net.crankedpvp.arcade.ArcadeAPI;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.cadia.WraithAbilityCooldown;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
@@ -149,7 +148,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
             super.getDamageHandler().reduceDamage(this.hiddenDamagePercentDecreaseFromPlayers, event, this.getName() + " Set (Hidden)");
         }
 
-        if (attacked.getWorld().getName().equals(ArcadeAPI.WORLD_NAME)) return;
+        //if (attacked.getWorld().getName().equals(ArcadeAPI.WORLD_NAME)) return;
         if(CooldownUtils.isCooldownActive(attacked, "WraithAbilityCooldown")) return;
         if (Math.random() < wraithAbilityChance / 100) {
             CooldownUtils.registerCooldown(attacked, new WraithAbilityCooldown(this.abilityCooldown));
