@@ -5,6 +5,7 @@ import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
 import net.crankedpvp.adminweapons.struct.ICustomItems;
 import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
+import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -38,7 +39,7 @@ public class Seppuku extends AdminWeapon implements IVanillaEnchantments, ICusto
                 "",
                 "&4Abilities:",
                 " &f• +7.5% Outgoing damage to players wielding swords",
-                " &f• +5% Chance to get a critical hit",
+                " &f• +15% Critical Strike Damage",
                 "",
                 "&4Samurai's who held their pride in war",
                 "&4committed the act known as \"Seppuku\", will you",
@@ -78,6 +79,7 @@ public class Seppuku extends AdminWeapon implements IVanillaEnchantments, ICusto
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
         if (victim instanceof Player) {
             Player vic = (Player) victim;
+            if(PVPUtils.isCritical(attacker))super.getDamageHandler().increaseDamage(15, event, this.getName() + " Critical");
             if(vic.getItemInHand() == null) return;
             if(vic.getItemInHand().getType() == Material.AIR) return;
             if(!vic.getItemInHand().getType().name().endsWith("_SWORD")) return;

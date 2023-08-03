@@ -4,6 +4,7 @@ import com.google.common.collect.Maps;
 import lombok.Getter;
 import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
 import net.crankedpvp.adminweapons.adminweapons.*;
+import net.crankedpvp.adminweapons.adminweapons.madebyretards.Kazeshini;
 import net.crankedpvp.adminweapons.adminweapons.madebyretards.Mugenjin;
 import net.crankedpvp.adminweapons.adminweapons.madebyretards.Seppuku;
 import org.apache.commons.lang.Validate;
@@ -29,7 +30,7 @@ public class AdminWeaponRegister {
     public void initialize() {
         this.registerAll(new Kaladanda(), new BlackMirror(), new Kusangi());
         this.registerAll(new Shigenjo(), new Purifier(), new Trixary(), new Deathraze(), new Hellforge());
-        this.registerAll(new Seppuku(), new Mugenjin());
+        this.registerAll(new Seppuku(), new Mugenjin(), new Kazeshini());
         /*
         old
         this.registerAll(new ChristmasHook(), new DiamondHook(), new ShuangGou());

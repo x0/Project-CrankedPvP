@@ -40,8 +40,8 @@ public class Mugenjin extends AdminWeapon implements IVanillaEnchantments, ICust
         return Arrays.asList(
                 "",
                 "&d&lWraith Effects:",
-                "&d• &fDeal 5% more damage to enemies",
-                "&d• &fAbyss slashing ability.",
+                " &d• &fDeal 5% more damage to enemies",
+                " &d• &fAbyss slashing ability.",
                 "",
                 "&dMugenjin, also known as \"the call from the abyss\"",
                 "&dopens a rift in the abyss dealing major damage. "
