@@ -1,5 +1,7 @@
 package net.crankedpvp.warzonechests.listener;
 
+import net.crankedpvp.crankedutils.utils.Arrow;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.warzonechests.WarzoneChestsPlugin;
 import net.crankedpvp.warzonechests.struct.WarzoneChestManager;
@@ -21,5 +23,6 @@ public class WarzoneChestSummonerListeners implements Listener {
         if (!WarzoneChestSummoner.isWarzoneChestPlace(event.getItem())) return;
         event.getPlayer().setItemInHand(ItemUtils.decreaseItemStackAmountByOne(event.getItem()));
         this.warzoneChestManager.resetWarzoneChestsForPlayer(event.getPlayer());
+        event.getPlayer().sendMessage(CC.translate("&e&lWarzone Chests &8" + Arrow.arrow() + " &7All your Warzone Chests have been reset, you can now go loot them again"));
     }
 }

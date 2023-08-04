@@ -7,6 +7,7 @@ import me.mattstudios.mf.annotations.SubCommand;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.warzonechests.struct.items.WarzoneChestPlacerItem;
+import net.crankedpvp.warzonechests.struct.items.WarzoneChestSummoner;
 import org.bukkit.entity.Player;
 
 @Command("cwc")
@@ -25,5 +26,15 @@ public class AdminCommand extends CommandBase {
        }
 
        sender.getInventory().addItem(WarzoneChestPlacerItem.getItem());
+    }
+
+    @SubCommand("summoner")
+    public void giveSummoner(Player sender, @Optional Player player) {
+        if (player != null) {
+            player.getInventory().addItem(WarzoneChestSummoner.getItem());
+            return;
+        }
+
+        sender.getInventory().addItem(WarzoneChestSummoner.getItem());
     }
 }
