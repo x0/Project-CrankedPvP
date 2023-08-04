@@ -21,7 +21,7 @@ public class CrankedPotionPlayer {
     }
 
     public boolean hasPotionEffect(PotionEffectType type) {
-        for (PotionCache potionCache :  potionCacheMap.values()) {
+        for (PotionCache potionCache : potionCacheMap.values()) {
             if (potionCache.getType() == type) {
                 return true;
             }
@@ -32,7 +32,8 @@ public class CrankedPotionPlayer {
 
     public int getHighestLevel(PotionEffectType type) {
         int highest = -1;
-        for (PotionCache potionCache :  potionCacheMap.values()) {
+
+        for (PotionCache potionCache : potionCacheMap.values()) {
             if (potionCache.getType() == type) {
                 if (highest < potionCache.getLevel()) {
                     highest = potionCache.getLevel();
@@ -42,9 +43,16 @@ public class CrankedPotionPlayer {
         return highest;
     }
 
+    public boolean isInCache(PotionEffectType potionEffectType) {
+        for(PotionCache value : potionCacheMap.values()) {
+            if(value.getType().equals(potionEffectType)) return true;
+        }
+        return false;
+    }
+
     public PotionCache getPotionCacheOfHighestLevel(PotionEffectType type) {
         PotionCache highest = null;
-        for (PotionCache potionCache :  potionCacheMap.values()) {
+        for (PotionCache potionCache : potionCacheMap.values()) {
             if (potionCache.getType() == type) {
                 if (highest == null) {
                     highest = potionCache;
@@ -57,13 +65,11 @@ public class CrankedPotionPlayer {
         return highest;
     }
 
-
-
+    /*
+    BRYS METHOD
     public void addPotionEffect(PotionEffectType type, int level, int duration, String id) {
-        //if(id.equals("LeviathanExtraHealth") && potionCacheMap.containsKey(id)) return;
         potionCacheMap.put(id, new PotionCache(level, duration, type, id));
-        //if (getHighestLevel(type) >= level) {
-        if (getHighestLevel(type) < level) {
+        if (getHighestLevel(type) >= level) {
             if(isPlayerOnline()) {
                 Player player = Bukkit.getPlayer(uuid);
                 player.removePotionEffect(type);
@@ -72,17 +78,34 @@ public class CrankedPotionPlayer {
         }
     }
 
-    public void addPotionEffect(PotionEffectType type, int level, String id) {
-        potionCacheMap.put(id, new PotionCache(level, Integer.MAX_VALUE, type, id));
+     */
+
+
+
+    public void addPotionEffect(PotionEffectType type, int level, int duration, String id) {
+        //if(id.equals("LeviathanExtraHealth") && potionCacheMap.containsKey(id)) return;
         //if (getHighestLevel(type) >= level) {
         if (getHighestLevel(type) < level) {
+            if(isPlayerOnline()) {
+                Player player = Bukkit.getPlayer(uuid);
+                player.removePotionEffect(type);
+                player.addPotionEffect(new PotionEffect(type, duration, level-1));
+            }
+        }
 
+        potionCacheMap.put(id, new PotionCache(level, duration, type, id));
+    }
+
+    public void addPotionEffect(PotionEffectType type, int level, String id) {
+        //if (getHighestLevel(type) >= level) {
+        if (getHighestLevel(type) < level) {
             if(isPlayerOnline()) {
                 Player player = Bukkit.getPlayer(uuid);
                 player.removePotionEffect(type);
                 player.addPotionEffect(new PotionEffect(type, Integer.MAX_VALUE, level-1));
             }
         }
+        potionCacheMap.put(id, new PotionCache(level, Integer.MAX_VALUE, type, id));
     }
 
     //This means, if player already has enchant x, it will add y to the level
