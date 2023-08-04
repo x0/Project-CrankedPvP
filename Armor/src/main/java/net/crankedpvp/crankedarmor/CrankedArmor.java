@@ -4,13 +4,14 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedarmor.bard.BardEffectRegister;
-import net.crankedpvp.crankedarmor.commands.*;
+import net.crankedpvp.crankedarmor.commands.AdminArmorSetCommand;
+import net.crankedpvp.crankedarmor.commands.BardEffectsCommand;
+import net.crankedpvp.crankedarmor.commands.DebugArmorSetCommand;
+import net.crankedpvp.crankedarmor.commands.HeroicArmorSetCommand;
 import net.crankedpvp.crankedarmor.language.LanguageHandler;
 import net.crankedpvp.crankedarmor.listeners.*;
 import net.crankedpvp.crankedarmor.listeners.bard.BardChangeHeldSlotListener;
 import net.crankedpvp.crankedarmor.listeners.bard.BardClickSlotListener;
-import net.crankedpvp.crankedarmor.listeners.mage.MageClickSlotListener;
-import net.crankedpvp.crankedarmor.mage.MageEffectRegister;
 import net.crankedpvp.crankedarmor.managers.HeadlessAbilityManager;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
@@ -27,7 +28,7 @@ public class CrankedArmor extends JavaPlugin {
     private static CrankedArmor instance;
 
     private BardEffectRegister bardEffectRegister;
-    private MageEffectRegister mageEffectRegister;
+    //private MageEffectRegister mageEffectRegister;
     private CommandManager commandManager;
     private ArmorSetRegister armorSetRegister;
     private LanguageHandler languageHandler;
@@ -49,8 +50,8 @@ public class CrankedArmor extends JavaPlugin {
         this.bardEffectRegister = new BardEffectRegister();
         this.bardEffectRegister.initialize();
 
-        this.mageEffectRegister = new MageEffectRegister();
-        this.mageEffectRegister.initialize();
+        //this.mageEffectRegister = new MageEffectRegister();
+        //this.mageEffectRegister.initialize();
 
         this.armorConfigManager = new ArmorConfigManager(this);
         this.armorConfigManager.setupFiles();
@@ -62,7 +63,7 @@ public class CrankedArmor extends JavaPlugin {
         this.commandManager.register(new DebugArmorSetCommand());
         this.commandManager.register(new HeroicArmorSetCommand(this));
         this.commandManager.register(new BardEffectsCommand());
-        this.commandManager.register(new MageEffectsCommand());
+        //this.commandManager.register(new MageEffectsCommand());
         //this.pirateFireEffectTask = new PirateFireEffectTask();
         //this.infernoBleedTask = new InfernoBleedTask();
         //this.roverLanternTask = new RoverLanternTask();
@@ -85,7 +86,7 @@ public class CrankedArmor extends JavaPlugin {
         this.getServer().getPluginManager().registerEvents(new AntiHarvesterListener(), this);
         this.getServer().getPluginManager().registerEvents(new BardChangeHeldSlotListener(), this);
         this.getServer().getPluginManager().registerEvents(new BardClickSlotListener(), this);
-        this.getServer().getPluginManager().registerEvents(new MageClickSlotListener(), this);
+        //this.getServer().getPluginManager().registerEvents(new MageClickSlotListener(), this);
         this.getServer().getPluginManager().registerEvents(this.headlessAbilityManager, this);
 
     }
