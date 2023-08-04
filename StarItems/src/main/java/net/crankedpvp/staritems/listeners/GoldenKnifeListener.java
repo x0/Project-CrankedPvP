@@ -36,7 +36,7 @@ public class GoldenKnifeListener implements Listener {
             event.setCancelled(true);
             return;
         }
-        if(!FactionUtils.inSameFaction(attacker, victim)) {
+        if(FactionUtils.inSameFaction(attacker, victim)) {
             event.setCancelled(true);
             return;
         }
