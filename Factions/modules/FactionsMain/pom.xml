@@ -45,6 +45,7 @@
                     <artifactSet>
                         <excludes>
                             <exclude>com.mojang:brigadier</exclude>
+                            <exclude>net.crankedpvp:Toggles</exclude>
                         </excludes>
                     </artifactSet>
                     <relocations>
