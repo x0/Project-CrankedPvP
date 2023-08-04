@@ -25,11 +25,11 @@ public class BardEffectsCommand extends CommandBase {
     private final static double FEATHER_PRICE = 5 * 64;
     private final static double GHAST_TEAR_PRICE = 97.5 * 64;
 
-    private final static ItemStack IRON_INGOT_ITEMSTACK = new ItemBuilder(Material.IRON_INGOT, "&7&lResistance III").setAmount(64).colorize().build();
-    private final static ItemStack BLAZE_POWDER_ITEMSTACK = new ItemBuilder(Material.BLAZE_POWDER, "&c&lStrength V").setAmount(64).colorize().build();
-    private final static ItemStack FEATHER_ITEMSTACK = new ItemBuilder(Material.FEATHER, "&b&lJump Boost III").setAmount(64).colorize().build();
-    private final static ItemStack SUGAR_ITEMSTACK = new ItemBuilder(Material.SUGAR, "&a&lSpeed V").setAmount(64).colorize().build();
-    private final static ItemStack GHAST_TEAR_ITEMSTACK = new ItemBuilder(Material.GHAST_TEAR, "&d&lRegeneration III").setAmount(64).colorize().build();
+    private final static ItemStack IRON_INGOT_ITEMSTACK = new ItemBuilder(Material.IRON_INGOT, "&7&lResistance").setAmount(64).colorize().build();
+    private final static ItemStack BLAZE_POWDER_ITEMSTACK = new ItemBuilder(Material.BLAZE_POWDER, "&c&lStrength").setAmount(64).colorize().build();
+    private final static ItemStack FEATHER_ITEMSTACK = new ItemBuilder(Material.FEATHER, "&b&lJump Boost").setAmount(64).colorize().build();
+    private final static ItemStack SUGAR_ITEMSTACK = new ItemBuilder(Material.SUGAR, "&a&lSpeed").setAmount(64).colorize().build();
+    private final static ItemStack GHAST_TEAR_ITEMSTACK = new ItemBuilder(Material.GHAST_TEAR, "&d&lRegeneration").setAmount(64).colorize().build();
 
     private static  final DecimalFormat moneyFormat = new DecimalFormat("#,###");
 
