@@ -10,6 +10,8 @@ import java.util.List;
 
 public class IronIngot extends BardEffect {
 
+    private final static int EFFECT_LEVEL = 3;
+
     @Override
     public String getName() {
         return "IRON_INGOT";
@@ -49,11 +51,11 @@ public class IronIngot extends BardEffect {
         CooldownUtils.registerCooldown(player, new BardEffectCooldown(this.getCooldown()));
         for(Player nearbyPlayer : PlayerUtils.getNearbyPlayers(player, 10)) {
             if(!FactionUtils.inSameFaction(player, nearbyPlayer)) continue;
-            PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.DAMAGE_RESISTANCE, 2, "BardClickedResistance", getClickedDuration());
-            new ActionBarUtils(CC.translate("&6Bard&8: &7Resistance " + RomanNumeral.convertToRoman(2) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(nearbyPlayer);
+            PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.DAMAGE_RESISTANCE, EFFECT_LEVEL, "BardClickedResistance", getClickedDuration());
+            new ActionBarUtils(CC.translate("&6Bard&8: &7Resistance " + RomanNumeral.convertToRoman(EFFECT_LEVEL) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(nearbyPlayer);
         }
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.DAMAGE_RESISTANCE, 2, "BardClickedResistance", getClickedDuration());
-        new ActionBarUtils(CC.translate("&6Bard&8: &7Resistance " + RomanNumeral.convertToRoman(2) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(player);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.DAMAGE_RESISTANCE, EFFECT_LEVEL, "BardClickedResistance", getClickedDuration());
+        new ActionBarUtils(CC.translate("&6Bard&8: &7Resistance " + RomanNumeral.convertToRoman(EFFECT_LEVEL) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(player);
 
     }
 

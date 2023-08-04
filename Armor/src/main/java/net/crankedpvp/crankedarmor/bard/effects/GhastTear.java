@@ -10,6 +10,8 @@ import java.util.List;
 
 public class GhastTear extends BardEffect {
 
+    private final static int EFFECT_LEVEL = 4;
+
     @Override
     public String getName() {
         return "GHAST_TEAR";
@@ -40,7 +42,7 @@ public class GhastTear extends BardEffect {
     public void runEffectWhenHeld(List<Player> players) {
         for(Player nearbyPlayer : players) {
             if(PotionEffectUtils.hasPotionEffect(nearbyPlayer, "BardClickedRegeneration")) continue;
-            PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.REGENERATION, 1, "BardHeldRegeneration", getHeldDuration());
+            PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.REGENERATION, 2, "BardHeldRegeneration", getHeldDuration());
         }
     }
 
@@ -49,11 +51,11 @@ public class GhastTear extends BardEffect {
         CooldownUtils.registerCooldown(player, new BardEffectCooldown(this.getCooldown()));
         for(Player nearbyPlayer : PlayerUtils.getNearbyPlayers(player, 10)) {
             if(!FactionUtils.inSameFaction(player, nearbyPlayer)) continue;
-            PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.REGENERATION, 3, "BardClickedRegeneration", getClickedDuration());
-            new ActionBarUtils(CC.translate("&6Bard&8: &dRegeneration " + RomanNumeral.convertToRoman(3) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(nearbyPlayer);
+            PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.REGENERATION, EFFECT_LEVEL, "BardClickedRegeneration", getClickedDuration());
+            new ActionBarUtils(CC.translate("&6Bard&8: &dRegeneration " + RomanNumeral.convertToRoman(EFFECT_LEVEL) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(nearbyPlayer);
         }
-        PotionEffectUtils.addPotionEffect(player, PotionEffectType.REGENERATION, 3, "BardClickedRegeneration", getClickedDuration());
-        new ActionBarUtils(CC.translate("&6Bard&8: &dRegeneration " + RomanNumeral.convertToRoman(3) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(player);
+        PotionEffectUtils.addPotionEffect(player, PotionEffectType.REGENERATION, EFFECT_LEVEL, "BardClickedRegeneration", getClickedDuration());
+        new ActionBarUtils(CC.translate("&6Bard&8: &dRegeneration " + RomanNumeral.convertToRoman(EFFECT_LEVEL) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(player);
 
     }
 
