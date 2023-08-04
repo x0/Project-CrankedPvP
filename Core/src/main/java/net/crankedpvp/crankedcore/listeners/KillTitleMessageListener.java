@@ -59,7 +59,7 @@ public class KillTitleMessageListener implements Listener {
             AnimationUtils.sendDeathEffect(died);
             AnimationUtils.sendLightning(killer, died.getLocation());
             if (CrankedCore.getInstance().getCrankedUserManager().getCrankedUser(killer.getUniqueId()).isKillTitleEnabled()) {
-                TitleUtils.sendTitle(killer, "",CC.translate("&c&lKILLED &f") + died.getName(), 20, 50, 20);
+                TitleUtils.sendTitle(killer, CC.translate("&a&l+1 KILL"), died.getDisplayName(), 20, 50, 20);
             }
         }
     }
