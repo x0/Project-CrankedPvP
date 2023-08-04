@@ -18,7 +18,7 @@ public class AntiLife extends ArmorPlayerDamageEventEnchant {
 
     @Override
     public void runOnDamage(EntityDamageEvent event, Player player, EnchantInfo enchantInfo) {
-        if (event.getCause() == EntityDamageEvent.DamageCause.POISON || event.getCause() == EntityDamageEvent.DamageCause.WITHER && Math.random() < procChance*enchantInfo.getLevel()) {
+        if ((event.getCause() == EntityDamageEvent.DamageCause.POISON || event.getCause() == EntityDamageEvent.DamageCause.WITHER) && Math.random() < procChance*enchantInfo.getLevel()) {
             event.setCancelled(true);
             super.getDamageHandler().healEntity(player, Math.max(1, enchantInfo.getLevel()/2), "Anti Life");
         }

@@ -35,7 +35,7 @@ public class AntiGank extends WeaponDamageEventEnchant {
         }
 
         if (antiGankCache.getAmountOfPlayers() >= 6 - level) {
-            super.getDamageHandler().increaseDamage(damageAddition, event, this.getName());
+            super.getDamageHandler().increaseDamage(damageAddition * antiGankCache.getAmountOfPlayers(), event, this.getName());
         }
     }
 }
