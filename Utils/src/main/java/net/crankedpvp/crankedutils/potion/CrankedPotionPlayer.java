@@ -62,7 +62,8 @@ public class CrankedPotionPlayer {
     public void addPotionEffect(PotionEffectType type, int level, int duration, String id) {
         //if(id.equals("LeviathanExtraHealth") && potionCacheMap.containsKey(id)) return;
         potionCacheMap.put(id, new PotionCache(level, duration, type, id));
-        if (getHighestLevel(type) >= level) {
+        //if (getHighestLevel(type) >= level) {
+        if (getHighestLevel(type) < level) {
             if(isPlayerOnline()) {
                 Player player = Bukkit.getPlayer(uuid);
                 player.removePotionEffect(type);
@@ -73,7 +74,8 @@ public class CrankedPotionPlayer {
 
     public void addPotionEffect(PotionEffectType type, int level, String id) {
         potionCacheMap.put(id, new PotionCache(level, Integer.MAX_VALUE, type, id));
-        if (getHighestLevel(type) >= level) {
+        //if (getHighestLevel(type) >= level) {
+        if (getHighestLevel(type) < level) {
 
             if(isPlayerOnline()) {
                 Player player = Bukkit.getPlayer(uuid);
