@@ -38,8 +38,8 @@ public class LuckpermsRankFixListener implements Listener {
         if (ranks.contains("kraken+") && !event.getPlayer().hasPermission("crankedcore.staffchat")) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set satan");
         }
-        if (ranks.contains("media") && !event.getPlayer().hasPermission("crankedcore.staffchat")) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set youtube");
+        if (ranks.contains("youtube") && !event.getPlayer().hasPermission("crankedcore.staffchat")) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + user.getUniqueId() + " parent set media");
         }
 
     }
