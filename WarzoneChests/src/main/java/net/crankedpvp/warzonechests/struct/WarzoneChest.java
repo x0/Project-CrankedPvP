@@ -63,6 +63,10 @@ public class WarzoneChest implements NewKeyToSave<Location> {
         }
     }
 
+    public void resetCache() {
+        this.playerChestLoot.invalidateAll();
+    }
+
     @Override
     public Location getKey() {
         return this.location;
@@ -74,7 +78,7 @@ public class WarzoneChest implements NewKeyToSave<Location> {
     }
 
     private LoadingCache<UUID, LootGUI> initCache() {
-        return  Caffeine.newBuilder()
+        return Caffeine.newBuilder()
                 .expireAfterWrite(TIME_UNTIL_CHEST_REFILL_IN_SECONDS, TimeUnit.SECONDS)
                 .build(key -> new LootGUI());
     }

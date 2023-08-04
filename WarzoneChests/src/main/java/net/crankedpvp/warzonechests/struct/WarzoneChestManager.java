@@ -19,6 +19,12 @@ public class WarzoneChestManager extends NewSaveLoadManager<Location, WarzoneChe
         }
     }
 
+    public void resetWarzoneChests() {
+        for (WarzoneChest warzoneChest : this.getCacheValues()) {
+            warzoneChest.resetCache();
+        }
+    }
+
     public void placeWarzoneChest(Location location) {
         this.addToCache(new WarzoneChest(location));
     }

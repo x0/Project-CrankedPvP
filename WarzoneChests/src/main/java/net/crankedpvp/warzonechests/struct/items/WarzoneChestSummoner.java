@@ -15,7 +15,8 @@ public class WarzoneChestSummoner {
         ItemStack item = new ItemBuilder(WARZONE_CHEST_SUMMONER_MATERIAL)
             .setName("&c&lWarzone Chest Summoner")
             .setLore(
-                    ""
+                "&7Right-Click this summoner to",
+                "&7forcefully reset all your warzone chests"
             )
             .colorize()
             .build();
