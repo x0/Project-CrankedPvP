@@ -13,5 +13,6 @@ commands:
     permission-message: Permission denied
   removecollector:
     aliases: [removechunkcollector]
-  creload:
+  collectorreload:
     permission: cranked.admin
+    permission-message: Permission denied
