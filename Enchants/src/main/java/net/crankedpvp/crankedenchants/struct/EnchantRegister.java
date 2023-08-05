@@ -53,7 +53,7 @@ public class EnchantRegister {
                 new Commander(), new Tray(), new Detonate(), new Teleblock(), new Paradox(), new NaturesWrath(), new DeathGod(), new Barbarian(),
                 new Inversion(), new Devour(), new Cleave(), new SpiritLink(), new Leadership(), new Disintegrate(), new Protection(), new Blacksmith(), new EnderWalker(),
                 new Assassin(), new Destruction(), new PlagueCarrier(), new SelfDestruct(), new UndeadRuse(), new Heavy(), new ArrowDeflect(), new Block(), new SmokeBomb(),
-                new Enrage(), new AntiCactus(), new Immortal(), new AntiGank(), new Headless(), new Lucky(), new Abyss(), new AntiLife(), new Fat(), new Judgement()
+                new Enrage(), new AntiCactus(), new Immortal(), new AntiGank(), new Headless(), new Lucky(), new Abyss(), new Fat(), new Judgement()
         );
 
         //register heroic enchantments
