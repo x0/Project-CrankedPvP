@@ -31,7 +31,7 @@ public class AdminArmorRegister {
     public void initialize() {
         this.registerAll(new TasteTheRainbow(), new Tarnhelm(), new TuxedoClad(), new ReaperWings(), new MrCrux(), new CloakOfInvisibility());
         this.registerAll(new AbyssWalkingSabatons(), new CaptainsDreadHelm(), new DevilsHeart(), new EternityBoundCrown(), new HoodOfDarkSouls(),
-                new NemesisAndTheFallen(), new StarForgedChausses());
+                new NemesisAndTheFallen(), new StarForgedChausses(), new SnowflakeSlippers());
         /*
         old cranked
         this.registerAll(

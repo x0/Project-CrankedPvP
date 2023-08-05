@@ -1,7 +1,6 @@
 package net.crankedpvp.crankedarmor.armorsets.current;
 
 import de.tr7zw.nbtapi.NBTItem;
-import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
@@ -117,7 +116,7 @@ public class BardArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
         lore.add(CC.translate("&6&lBard Effects"));
-        lore.add(CC.translate("&6 • &f+10% Outgoing Damage"));
+        lore.add(CC.translate("&6 • &fDeal +10% damage to enemies"));
         return lore;
     }
 

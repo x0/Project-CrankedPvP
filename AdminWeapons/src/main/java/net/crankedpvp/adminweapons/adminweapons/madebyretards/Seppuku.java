@@ -38,7 +38,7 @@ public class Seppuku extends AdminWeapon implements IVanillaEnchantments, ICusto
         return Arrays.asList(
                 "",
                 "&4Abilities:",
-                " &f• +7.5% Outgoing damage to players wielding swords",
+                " &f• Deal +7.5% damage to enemies wielding swords",
                 " &f• +15% Critical Strike Damage",
                 "",
                 "&4Samurai's who held their pride in war",

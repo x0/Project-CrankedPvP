@@ -42,7 +42,7 @@ public class Yorukaze extends AdminWeapon implements IVanillaEnchantments, ICust
                 "&7&oto silence your foes for eternity.",
                 "",
                 "&3Abilites:",
-                " &3• &fDeal +15% more damage to enemies",
+                " &3• &fDeal +15% damage to enemies",
                 " &3• &f+15% Silence Proc Chance",
                 " &3• &f+25% Silence Duration",
                 "",

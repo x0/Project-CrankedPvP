@@ -287,7 +287,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
         lore.add(CC.translate("&7&oby living well and living fully."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&4&lReaper Effects"));
-        lore.add(CC.translate("&4 • &f+15% Outgoing Damage"));
+        lore.add(CC.translate("&4 • &fDeal +15% damage to enemies"));
         //lore.add(CC.translate("&7(&oRequires all 4 reaper set items.&7)"));
         return lore;
     }

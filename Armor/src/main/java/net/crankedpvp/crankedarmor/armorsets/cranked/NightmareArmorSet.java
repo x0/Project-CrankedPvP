@@ -1,7 +1,6 @@
 package net.crankedpvp.crankedarmor.armorsets.cranked;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
-import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.managers.HeadlessAbilityManager;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
@@ -23,7 +22,6 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
@@ -180,7 +178,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
         lore.add(CC.translate("&7the leader has a big dream and a bad team."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&8&lNightmare Effects"));
-        lore.add(CC.translate("&8 • &f+10% Outgoing Damage"));
+        lore.add(CC.translate("&8 • &fDeal +10% damage to enemies"));
         //lore.add(CC.translate("&7(&oRequires all 4 nightmare set items.&7)"));
         return lore;
     }

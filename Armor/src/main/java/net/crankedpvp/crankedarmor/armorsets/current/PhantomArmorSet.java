@@ -126,7 +126,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
         lore.add(CC.translate("&7cut through the enemies."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lPhantom Effects"));
-        lore.add(CC.translate("&c • &fDeal +10% damage to all enemies."));
+        lore.add(CC.translate("&c • &fDeal +10% damage to enemies"));
         //lore.add(CC.translate("&7(&oRequires all 4 phantom set items.&7)"));
         return lore;
     }

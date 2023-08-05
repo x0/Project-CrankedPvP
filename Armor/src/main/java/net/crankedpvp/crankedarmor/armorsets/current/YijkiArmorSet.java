@@ -147,7 +147,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
         lore.add(CC.translate("&7highly destructive dark magic."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&f&lYijki Effects"));
-        lore.add(CC.translate("&f • &fDeal +10% damage to all enemies."));
+        lore.add(CC.translate("&f • &fDeal +10% damage to enemies."));
         lore.add(CC.translate("&f • &f+25% Revenge of Yijki Ability."));
         //lore.add(CC.translate("&7(&oRequires all 4 yijki set items.&7)"));
         return lore;

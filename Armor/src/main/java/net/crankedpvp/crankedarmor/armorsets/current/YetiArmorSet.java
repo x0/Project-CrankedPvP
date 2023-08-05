@@ -130,7 +130,7 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
         lore.add(CC.translate("&7A penetrating axe used by a Yeti"));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&b&lYeti Effects"));
-        lore.add(CC.translate("&b • &fDeal +7.5% damage to all enemies."));
+        lore.add(CC.translate("&b • &fDeal +7.5% damage to enemies."));
         //lore.add(CC.translate("&7(&oRequires all 4 yeti set items.&7)"));
         return lore;
     }

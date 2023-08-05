@@ -34,7 +34,7 @@ public class Shigenjo extends AdminWeapon implements ICustomEnchantments, IVanil
         return Arrays.asList(
                 "",
                 "&bAbilities:",
-                " &f• +15% Outgoing damage while behind your enemy",
+                " &f• Deal +15% damage while behind your enemy",
                 " &f• +15% Chance to negate enemy holy white scrolls",
                 "",
                 "&bA hasty spy once wielded this weapon..",

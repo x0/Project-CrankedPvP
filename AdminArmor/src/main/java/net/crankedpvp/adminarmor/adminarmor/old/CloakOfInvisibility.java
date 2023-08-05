@@ -41,7 +41,7 @@ public class CloakOfInvisibility extends AdminArmor implements CustomEnchantment
         return new HashMap<Enchantment, Integer>() {{
             put(enchantRegister.getEnchantmentFromID("tank"), 4);
             put(enchantRegister.getEnchantmentFromID("deathbringer"), 3);
-            put(enchantRegister.getEnchantmentFromID("godlyoverload"), 1);
+            put(enchantRegister.getEnchantmentFromID("overload"), 3);
             put(enchantRegister.getEnchantmentFromID("armored"), 4);
             put(enchantRegister.getEnchantmentFromID("angelic"), 5);
             put(enchantRegister.getEnchantmentFromID("valor"), 5);

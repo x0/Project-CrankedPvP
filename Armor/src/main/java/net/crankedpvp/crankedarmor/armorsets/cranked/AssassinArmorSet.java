@@ -140,8 +140,8 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Swor
         lore.add(CC.translate("&7&ofor a fresh start."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&3&lAssassin Effects"));
-        lore.add(CC.translate("&3 • &f+5% Outgoing Damage"));
-        lore.add(CC.translate("&3 • &f+10% Outgoing Damage from behind"));
+        lore.add(CC.translate("&3 • &fDeal +5% damage to enemies"));
+        lore.add(CC.translate("&3 • &fDea; +10% damage to enemies from behind"));
         //lore.add(CC.translate("&7(&oRequires all 4 assassin set items.&7)"));
         return lore;
     }

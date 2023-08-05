@@ -214,7 +214,7 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
         lore.add(CC.translate("&7&oyou want to be and that's so hard."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lDraco Effects"));
-        lore.add(CC.translate("&c • &f+15% Outgoing Damage"));
+        lore.add(CC.translate("&c • &fDeal +15% damage to enemies"));
         //lore.add(CC.translate("&7(&oRequires all 4 draco set items.&7)"));
         return lore;
     }

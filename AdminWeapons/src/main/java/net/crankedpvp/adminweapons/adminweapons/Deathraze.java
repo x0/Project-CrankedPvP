@@ -41,7 +41,7 @@ public class Deathraze extends AdminWeapon implements IVanillaEnchantments, ICus
         return Arrays.asList(
                 "",
                 "&3Abilities:",
-                " &f• +10% Outgoing damage to players wielding swords",
+                " &f• Deal +10% damage to enemies wielding swords",
                 " &f• +7.5% Holy white scroll negation",
                 //" &f• Thunderous Striking Ability",
                 "",

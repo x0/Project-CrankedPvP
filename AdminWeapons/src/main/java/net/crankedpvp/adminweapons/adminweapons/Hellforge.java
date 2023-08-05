@@ -37,7 +37,7 @@ public class Hellforge extends AdminWeapon implements IVanillaEnchantments, ICus
         return Arrays.asList(
                 "",
                 "&4Abilities:",
-                " &f• +10% Outgoing damage while submerged in lava",
+                " &f• Deal +10% damage while submerged in lava",
                 " &f• +15% Chance to negate enemy holy white scrolls",
                 "",
                 "&4The power of this axe deteriorates all",

@@ -46,7 +46,6 @@ public class EternityBoundCrown extends AdminArmor implements CustomEnchantments
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
             //put(enchantRegister.getEnchantmentFromID("cursedmark"), 6);
-            put(enchantRegister.getEnchantmentFromID("antilife"), 10);
         }};
     }
 

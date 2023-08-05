@@ -30,7 +30,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     @ConfigValue
     private double damagePercentIncreaseToPlayers = 20;
     @ConfigValue
-    private double damagePercentDecreaseFromPlayers = 15;
+    private double damagePercentDecreaseFromPlayers = 20;
     @ConfigValue
     private double wraithAbilityChance = 3;
 
@@ -38,9 +38,6 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     private int abilityDuration = 5;
     @ConfigValue
     private int abilityCooldown = 60;
-
-    @ConfigValue
-    private double hiddenDamagePercentDecreaseFromPlayers = 10;
 
     private List<UUID> wraithDamage = new ArrayList<>();
 
@@ -95,7 +92,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
         lore.add(CC.translate("&d • &fPermanent Speed IV effect."));
         lore.add(CC.translate("&d • &fDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to enemies."));
         lore.add(CC.translate("&d • &fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you"));
-        lore.add(CC.translate("&d • &fDimensional Rift Ability."));
+        lore.add(CC.translate("&d • &fDimensional Rift Ability &7(1.75x dmg)"));
         /*
         lore.add(CC.translate(""));
         lore.add(CC.translate("&d&lAbility:"));
@@ -110,7 +107,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "WraithSet");
             if (wraithDamage.contains(attacker.getUniqueId())) {
-                super.getDamageHandler().increaseDamage(100, event, "WraithAbility");
+                super.getDamageHandler().increaseDamage(75, event, "WraithAbility");
             }
         }
     }
@@ -123,7 +120,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
         message.add(CC.translate("&d • &fPermanent Speed IV effect."));
         message.add(CC.translate("&d • &fDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to enemies."));
         message.add(CC.translate("&d • &fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you"));
-        message.add(CC.translate("&d • &fDimensional Rift Ability."));
+        message.add(CC.translate("&d • &fDimensional Rift Ability &7(1.75x dmg)"));
         /*
         message.add(CC.translate(""));
         message.add(CC.translate("&d&lAbility:"));
@@ -145,7 +142,6 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
         if (attacker instanceof Player) {
             super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "WraithSet");
-            super.getDamageHandler().reduceDamage(this.hiddenDamagePercentDecreaseFromPlayers, event, this.getName() + " Set (Hidden)");
         }
 
         //if (attacked.getWorld().getName().equals(ArcadeAPI.WORLD_NAME)) return;

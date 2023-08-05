@@ -38,8 +38,8 @@ public class Trixary extends AdminWeapon implements ICustomEnchantments, IVanill
         return Arrays.asList(
                 "",
                 "&5Abilities:",
-                " &f• +10% Outgoing damage while submerged in water",
-                " &f• +5% Outgoing Damage to players wielding swords",
+                " &f• Deal +10% damage while submerged in water",
+                " &f• Deal +5% damage to players wielding swords",
                 "",
                 "&5The trixary has &nsurfaced&r &5again..",
                 "&5It's power runs deep through your blood",

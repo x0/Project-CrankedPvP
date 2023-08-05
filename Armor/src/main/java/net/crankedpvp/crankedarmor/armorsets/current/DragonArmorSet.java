@@ -18,7 +18,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PotionEffectAddEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionEffectType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -118,7 +117,7 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
         lore.add(CC.translate("&e&lDragon Effects"));
-        lore.add(CC.translate("&e • &f+10% Outgoing Damage"));
+        lore.add(CC.translate("&e • &fDeal +10% damage to enemies"));
         //lore.add(CC.translate("&7(&oRequires all 4 dragon set items.&7)"));
         return lore;
     }

@@ -117,7 +117,7 @@ public class MageArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(""));
         lore.add(CC.translate("&2&lMage Effects"));
-        lore.add(CC.translate("&2 • &f+10% Outgoing Damage"));
+        lore.add(CC.translate("&2 • &fDeal +10% damage to enemies"));
         return lore;
     }
 

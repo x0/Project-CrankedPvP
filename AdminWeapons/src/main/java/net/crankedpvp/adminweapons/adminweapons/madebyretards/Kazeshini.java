@@ -32,7 +32,7 @@ public class Kazeshini extends AdminWeapon implements IVanillaEnchantments, ICus
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                " &4• &fDeal +2.5% damage to all enemies",
+                " &4• &fDeal +2.5% damage to enemies",
                 " &4• &f+12.5% Reaper Hell Trap Chance",
                 "",
                 "&4Kazeshini&c, also meaning &4\"wind of death\"",
