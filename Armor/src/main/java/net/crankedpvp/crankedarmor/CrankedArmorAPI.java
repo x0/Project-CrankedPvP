@@ -195,6 +195,7 @@ public class CrankedArmorAPI {
     public static ItemStack heroifyArmor(ItemStack oldItemStack, ArmorSet armorSet) {
         ItemStack itemStack = oldItemStack.clone();
         if(!(armorSet instanceof Heroic)) return itemStack;
+        itemStack.setDurability((short) 0);
         Material material = itemStack.getType();
         itemStack.setType(Material.getMaterial("LEATHER_" + itemStack.getType().name().split("_")[1]));
         LeatherArmorMeta leatherArmorMeta = (LeatherArmorMeta) itemStack.getItemMeta().clone();
@@ -217,6 +218,7 @@ public class CrankedArmorAPI {
     }
 
     public static ItemStack heroifyWeapon(ItemStack itemStack) {
+        itemStack.setDurability((short) 0);
         ItemBuilder itemBuilder = new ItemBuilder(itemStack);
         itemBuilder.setUnbreakable(true);
         itemBuilder.addItemFlag(ItemFlag.HIDE_ATTRIBUTES);
@@ -230,6 +232,7 @@ public class CrankedArmorAPI {
     }
 
     public static ItemStack heroifyHook(ItemStack itemStack) {
+        itemStack.setDurability((short) 0);
         ItemBuilder itemBuilder = new ItemBuilder(itemStack);
         itemBuilder.setName(itemBuilder.getItemMeta().getDisplayName().replace("Diamond", "Golden"));
         itemBuilder.setUnbreakable(true);
