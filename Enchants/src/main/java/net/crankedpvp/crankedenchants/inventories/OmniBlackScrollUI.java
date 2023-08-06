@@ -34,7 +34,7 @@ public class OmniBlackScrollUI {
     }
 
     private GuiItem getBookItem(Enchantment enchantment, int level, InventoryClickEvent event) {
-        return new GuiItem(new BookBuilder(enchantment, level).build(), inventoryClickEvent -> {
+        return new GuiItem(new BookBuilder(enchantment, level).setSuccessRate(100).setDestroyRate(0).build(), inventoryClickEvent -> {
             inventoryClickEvent.setCancelled(true);
             ItemStack currentItem = event.getCurrentItem();
             EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(currentItem);
