@@ -7,6 +7,7 @@ import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -22,7 +23,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MageArmorSet extends ArmorSet implements Listener, Weapon, Sword, Heroic {
+public class MageArmorSet extends ArmorSet implements Listener, Weapon, Sword, Heroic, Weighable {
 
     @ConfigValue
     private double damagePercentIncreaseFromPlayers = 25;
@@ -149,4 +150,8 @@ public class MageArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
         return nbtItem.getItem();
     }
 
+    @Override
+    public int getWeight() {
+        return 98;
+    }
 }

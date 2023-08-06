@@ -1,9 +1,13 @@
 package net.crankedpvp.adminweapons.adminweapons;
 
 import net.crankedpvp.adminweapons.cooldowns.AbilityCooldown;
-import net.crankedpvp.adminweapons.struct.*;
+import net.crankedpvp.adminweapons.struct.AdminWeapon;
+import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
+import net.crankedpvp.adminweapons.struct.ICustomItems;
+import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
+import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import org.bukkit.Material;

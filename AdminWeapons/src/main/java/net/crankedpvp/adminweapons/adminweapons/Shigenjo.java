@@ -3,9 +3,9 @@ package net.crankedpvp.adminweapons.adminweapons;
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
 import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
 import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
-import net.crankedpvp.adminweapons.struct.Weighable;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
+import net.crankedpvp.crankedutils.interfaces.Weighable;
 import org.bukkit.Material;
 
 import java.util.Arrays;

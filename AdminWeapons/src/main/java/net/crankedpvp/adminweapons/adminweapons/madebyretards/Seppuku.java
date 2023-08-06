@@ -1,7 +1,11 @@
 package net.crankedpvp.adminweapons.adminweapons.madebyretards;
 
-import net.crankedpvp.adminweapons.struct.*;
+import net.crankedpvp.adminweapons.struct.AdminWeapon;
+import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
+import net.crankedpvp.adminweapons.struct.ICustomItems;
+import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
+import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;

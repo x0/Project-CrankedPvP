@@ -4,6 +4,7 @@ import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -20,7 +21,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Sword, Heroic {
+public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Sword, Heroic, Weighable {
 
     private final double damagePercentIncreaseToPlayersBehind = 30;
     private final double damagePercentIncreaseToPlayers = 20;
@@ -174,5 +175,10 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Swor
     @Override
     public String getSwordName() {
         return "&3&lAssassin Scythe";
+    }
+
+    @Override
+    public int getWeight() {
+        return 4;
     }
 }

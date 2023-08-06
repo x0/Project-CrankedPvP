@@ -6,6 +6,7 @@ import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -23,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword, Heroic {
+public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword, Heroic, Weighable {
 
     private final double damagePercentIncreaseToPlayers = 30;
 
@@ -151,5 +152,10 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
             if (PotionEffectUtils.getDebuffsList().contains(event.getEffect().getType()))
                 event.setCancelled(true);
         }
+    }
+
+    @Override
+    public int getWeight() {
+        return 6;
     }
 }

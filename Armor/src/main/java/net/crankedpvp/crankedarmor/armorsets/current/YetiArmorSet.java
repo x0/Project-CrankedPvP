@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedarmor.armorsets.current;
 
 import net.crankedpvp.crankedarmor.struct.*;
+import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Color;
@@ -15,7 +16,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Heroic {
+public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Heroic, Weighable {
 
     private final double damagePercentIncreaseToPlayers = 8;
     private final double damagePercentDecreaseFromPlayers = 8;
@@ -163,5 +164,10 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
     @Override
     public String getAxeName() {
         return "&b&lYeti Maul";
+    }
+
+    @Override
+    public int getWeight() {
+        return 1;
     }
 }

@@ -2,7 +2,7 @@ package net.crankedpvp.crankedarmor.armorsets.current;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
-import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -15,7 +15,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GoblinArmorSet extends ArmorSet implements Heroic {
+public class GoblinArmorSet extends ArmorSet implements Heroic, Weighable {
     @Override
     public String getName() {
         return "GOBLIN";
@@ -147,5 +147,10 @@ public class GoblinArmorSet extends ArmorSet implements Heroic {
     @Override
     public org.bukkit.Color getColor() {
         return org.bukkit.Color.fromRGB(255, 136, 18);
+    }
+
+    @Override
+    public int getWeight() {
+        return 100;
     }
 }

@@ -4,12 +4,16 @@ import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
+import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
+import java.util.List;
 
 public class ArmorSetsInventory {
     private final Gui armorSetsInventory;
@@ -24,7 +28,13 @@ public class ArmorSetsInventory {
         this.armorSetsInventory = new Gui(2, "Armor Sets");
         this.armorSetsInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
-        for(ArmorSet armorSet : armorSets) {
+        List<ArmorSet> armorSetList = new ArrayList<>(armorSets);
+        armorSetList.sort(Comparator.comparing(armorSet -> {
+            if(!(armorSet instanceof Weighable)) return 0;
+            return ((Weighable) armorSet).getWeight();
+        }));
+
+        for(ArmorSet armorSet : armorSetList) {
             this.armorSetsInventory.addItem(new GuiItem(armorSet.getDisplayItem(), event -> {
                 player.closeInventory();
                 ArmorSetSubCategory armorSetSubCategory = new ArmorSetSubCategory(player, armorSet.getID());
@@ -34,13 +44,13 @@ public class ArmorSetsInventory {
         }
 
         if(player.hasPermission("cranked.admin")) {
-            addRegularSetLootboxSubCategoryButton(player);
-            addEnchantedMaxSetLootboxSubCategoryButton(player);
-            addEnchantedRandomSetLootboxSubCategoryButton(player);
+            addBundleButton(player);
+            addPremadeBundleButton(player);
+            //addEnchantedRandomSetLootboxSubCategoryButton(player);
         }
     }
 
-    private void addRegularSetLootboxSubCategoryButton(Player player) {
+    private void addBundleButton(Player player) {
         ItemBuilder itemBuilder = new ItemBuilder(Material.CHEST, "&f&lPlain Set Lootboxes", "&7Click to view the plain set", "&7lootboxes");
         this.armorSetsInventory.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
             ArmorItemsSubCategory armorItemsSubCategory = new ArmorItemsSubCategory(player, SubCategoryType.PLAIN);
@@ -57,7 +67,7 @@ public class ArmorSetsInventory {
         }));
     }
 
-    private void addEnchantedMaxSetLootboxSubCategoryButton(Player player) {
+    private void addPremadeBundleButton(Player player) {
         ItemBuilder itemBuilder = new ItemBuilder(Material.ENDER_CHEST, "&d&lEnchanted Max Set Lootboxes", "&7Click to view the enchanted max", "&7set lootboxes");
         this.armorSetsInventory.addItem(new GuiItem(itemBuilder.colorize().build(), event -> {
             ArmorItemsSubCategory armorItemsSubCategory = new ArmorItemsSubCategory(player, SubCategoryType.ENCHANTED_MAX);

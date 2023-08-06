@@ -4,6 +4,7 @@ import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Color;
@@ -18,7 +19,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener, Heroic {
+public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener, Heroic, Weighable {
 
     private final double damagePercentIncreaseToPlayers = 15;
 
@@ -157,5 +158,10 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
     @Override
     public String getSwordName() {
         return "&c&lPhantom Scythe";
+    }
+
+    @Override
+    public int getWeight() {
+        return 2;
     }
 }

@@ -7,6 +7,7 @@ import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -25,7 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
+public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword, Weighable {
 
     @ConfigValue
     private double damagePercentIncreaseToPlayers = 20;
@@ -198,5 +199,10 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword {
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(10, event, "WraithWeapon");
         }
+    }
+
+    @Override
+    public int getWeight() {
+        return 7;
     }
 }

@@ -9,6 +9,7 @@ import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
+import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -24,7 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
-public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
+public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic, Weighable {
 
     private final double damagePercentIncreaseToPlayers = 15;
 
@@ -209,5 +210,10 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
     @Override
     public org.bukkit.Color getColor() {
         return org.bukkit.Color.fromRGB(43, 43, 43);
+    }
+
+    @Override
+    public int getWeight() {
+        return 5;
     }
 }

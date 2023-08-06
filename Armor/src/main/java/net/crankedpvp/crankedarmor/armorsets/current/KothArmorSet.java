@@ -6,6 +6,7 @@ import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -24,7 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class KothArmorSet extends ArmorSet implements Listener, Weapon, Sword, Heroic {
+public class KothArmorSet extends ArmorSet implements Listener, Weapon, Sword, Heroic, Weighable {
 
     @ConfigValue
     private double damagePercentIncreaseToPlayers = 20;
@@ -172,5 +173,10 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
     @Override
     public String getSwordName() {
         return "&f&l&k;&r &c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&l&k;&r &f&l&nScalpel&r &8✧";
+    }
+
+    @Override
+    public int getWeight() {
+        return 101;
     }
 }

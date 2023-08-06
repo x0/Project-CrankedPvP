@@ -8,6 +8,7 @@ import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
@@ -28,7 +29,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
+public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic, Weighable {
 
     private final double damagePercentIncreaseToPlayers = 25;
     private final double damagePercentDecreaseFromPlayers = 20;
@@ -244,5 +245,10 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic {
     @Override
     public String getSwordName() {
         return "&c&lDraco Cutlass";
+    }
+
+    @Override
+    public int getWeight() {
+        return 9;
     }
 }

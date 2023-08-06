@@ -4,6 +4,7 @@ import net.crankedpvp.adminweapons.struct.*;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
+import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -17,7 +18,7 @@ public class SavageHook extends AdminWeapon implements IVanillaEnchantments, ICu
 
     @Override
     public String getName() {
-        return "Igniscale";
+        return "SavageHook";
     }
 
     @Override

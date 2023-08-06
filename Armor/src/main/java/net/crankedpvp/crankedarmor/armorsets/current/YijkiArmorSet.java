@@ -6,6 +6,7 @@ import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
@@ -22,7 +23,7 @@ import org.bukkit.inventory.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 
-public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, Heroic {
+public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, Heroic, Weighable {
 
     private final double damagePercentDecreaseFromPlayers = 25;
 
@@ -178,5 +179,10 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
     @Override
     public String getSwordName() {
         return "&f&lYijki Dagger";
+    }
+
+    @Override
+    public int getWeight() {
+        return 3;
     }
 }
