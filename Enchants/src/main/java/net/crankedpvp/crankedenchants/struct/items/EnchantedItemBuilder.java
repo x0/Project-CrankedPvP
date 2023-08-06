@@ -46,6 +46,7 @@ public class EnchantedItemBuilder {
         this.enchantsCompound.getKeys().forEach(key -> {
             int level = this.enchantsCompound.getInteger(key);
             Enchantment enchantment = EnchantRegister.getInstance().getEnchantmentFromID(key);
+            if (enchantment == null) return;
             enchants.put(enchantment, level);
         });
 

@@ -166,6 +166,8 @@ public class ItemListener implements Listener {
             return;
         }
 
+
+
         if(enchantedItemBuilder.getEnchantments().keySet().stream().noneMatch(enchantment -> enchantment.getTier() != EnchantTier.HEROIC)) {
             Language.ONLY_HAS_HEROIC_ENCHANTMENTS.send(player);
             return;

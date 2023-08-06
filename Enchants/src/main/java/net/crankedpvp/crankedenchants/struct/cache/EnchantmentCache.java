@@ -20,6 +20,7 @@ public class EnchantmentCache extends Cache {
 
 
     public boolean hasEnchantment(Enchantment enchantment) {
+        if (enchantment == null) return false;
         return this.playerEnchantments.containsKey(enchantment.getID());
     }
 
@@ -36,6 +37,7 @@ public class EnchantmentCache extends Cache {
     }
 
     public void removeEnchantment(Enchantment enchantment, int level) {
+        if (enchantment == null) return;
         if (!this.hasEnchantment(enchantment)) return;
 
         if (this.getEnchantInfo(enchantment).getAmount() > 1) {
@@ -48,6 +50,7 @@ public class EnchantmentCache extends Cache {
     }
 
     public void addEnchantment(Enchantment enchantment, int level) {
+        if (enchantment == null) return;
         if (this.hasEnchantment(enchantment) && enchantment.isStackable()) {
             this.getEnchantInfo(enchantment).incrementAmount();
             this.getEnchantInfo(enchantment).addToCurrentLevel(level);
