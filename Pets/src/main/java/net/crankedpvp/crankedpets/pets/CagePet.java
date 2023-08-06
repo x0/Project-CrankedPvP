@@ -2,7 +2,6 @@ package net.crankedpvp.crankedpets.pets;
 
 import com.avaje.ebean.validation.NotNull;
 import net.crankedpvp.crankedpets.CrankedPets;
-import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.PetType;
@@ -32,7 +31,7 @@ public class CagePet extends Pet {
     private final int cageDuration = 7;
 
     @ConfigValue
-    private final int cooldown = 900;
+    private final int cooldown = 150;
 
 
     @Override
