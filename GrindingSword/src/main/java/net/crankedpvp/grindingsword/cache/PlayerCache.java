@@ -96,7 +96,7 @@ public class PlayerCache {
         //player.sendMessage(CC.translate("&8 ➥ &7Money: &2$&a" + NumberUtils.formatMoney(moneyEarned)));
         player.sendMessage(CC.translate("&8 ➥ &bShards: " + NumberUtils.formatMoney(shards) + "♦"));
         player.sendMessage(CC.translate("&8 ➥ &7Mobs Killed: &c" + NumberUtils.formatMoney(mobsKilled)));
-        player.sendMessage(CC.translate("&7&o(( Every &f10s&7&o you will receive your grinding rewards from the last 10s. ))"));
+        player.sendMessage(CC.translate("&7&o(( Every &f10s&7&o you will receive your grinding rewards from the last 15s. ))"));
         player.sendMessage(CC.translate(""));
 
 

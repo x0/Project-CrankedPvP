@@ -37,7 +37,7 @@ public class GrindingSwordPlugin extends JavaPlugin {
         this.registerListeners();
 
         GrindingRewardsTask grindingRewardsTask = new GrindingRewardsTask();
-        grindingRewardsTask.runTaskTimer(this, 40L, 10 * 20L);
+        grindingRewardsTask.runTaskTimer(this, 40L, 15 * 20L);
     }
 
     private void registerListeners() {

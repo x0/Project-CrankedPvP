@@ -16,7 +16,18 @@ public class KeyGrind extends Enchant {
     @Override
     public void runStackedMobDeathEvent(StackedMobDeathEvent event, int level) {
         Player player = (Player) event.getDamager();
-        CacheStorage.getCacheStorage().getPlayerCache(player).addKey(CrateKeyType.COMMON_KEY);
+
+        if(Math.random() > ((double) (level / 100))) return;
+        if(level < 8) CacheStorage.getCacheStorage().getPlayerCache(player).addKey(CrateKeyType.COMMON_KEY);
+
+        if(level < 4) return;
+        if(Math.random() > ((double) (level / 500))) return;
+        CacheStorage.getCacheStorage().getPlayerCache(player).addKey(CrateKeyType.RARE_KEY);
+
+
+        if(Math.random() > ((double) (level / 1500))) return;
+        if(level < 8) return;
+        CacheStorage.getCacheStorage().getPlayerCache(player).addKey(CrateKeyType.LEGENDARY_KEY);
     }
 
 }

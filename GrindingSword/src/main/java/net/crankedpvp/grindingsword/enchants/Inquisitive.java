@@ -16,6 +16,6 @@ public class Inquisitive extends Enchant {
     public void runStackedMobDeathEvent(StackedMobDeathEvent event, int level) {
         double expDropped = event.getExp(event.getEntity().getType());
         Player player = (Player) event.getDamager();
-        CacheStorage.getCacheStorage().getPlayerCache(player).addExp((int) (expDropped * (0.1 * level)));
+        CacheStorage.getCacheStorage().getPlayerCache(player).addExp( (int) (((expDropped * (0.1 * level)) * (1 + Math.random()))) );
     }
 }
