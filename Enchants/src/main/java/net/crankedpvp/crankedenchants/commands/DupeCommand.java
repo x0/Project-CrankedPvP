@@ -8,6 +8,7 @@ import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
+import net.crankedpvp.crankedenchants.struct.items.BookBuilder;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -37,14 +38,23 @@ public class DupeCommand extends CommandBase {
             return;
         }
 
-        EnchantTier enchantTier = CrankedEnchantsAPI.getRandomEnchantBookTier(itemStack);
-        if(blockedTiers.contains(enchantTier)) {
+        EnchantTier enchantTier = null;
+
+        if (CrankedEnchantsAPI.isRandomEnchantBook(itemStack)) {
+            enchantTier = CrankedEnchantsAPI.getRandomEnchantBookTier(itemStack);
+        }
+
+        if (CrankedEnchantsAPI.isEnchantBook(itemStack)) {
+            enchantTier = new BookBuilder(itemStack).getBookEnchantment().getTier();
+        }
+
+        if (blockedTiers.contains(enchantTier)) {
             Language.CANNOT_DUPE_TIER.send(player);
             player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0f, 2.0f);
             return;
         }
 
-        if(itemStack.getAmount() >= 64) {
+        if (itemStack.getAmount() >= 64) {
             Language.CANNOT_DUPE_MORE.send(player);
             player.playSound(player.getLocation(), Sound.ANVIL_LAND, 2.0f, 2.0f);
             return;
