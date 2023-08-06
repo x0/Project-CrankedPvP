@@ -126,6 +126,12 @@ public class CrankedEnchantsAPI {
         return nbtItem.getString(NbtTags.DATA_STRING).equals(NbtTags.HEROIC_BLACK_SCROLL_DATA_STRING);
     }
 
+    public static boolean isOmniBlackScroll(ItemStack itemStack) {
+        if (itemStack == null) return false;
+        if (itemStack.getType() != Material.INK_SACK) return false;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        return nbtItem.getString(NbtTags.DATA_STRING).equals(NbtTags.OMNI_BLACK_SCROLL_DATA_STRING);
+    }
     public static boolean isWhiteScroll(ItemStack itemStack) {
         if (itemStack == null) return false;
         if (itemStack.getType() != Material.EMPTY_MAP) return false;

@@ -7,6 +7,7 @@ public class NbtTags {
     public static final String WEAPON_ENCHANTMENT_CACHE_ID = "weaponEnchantments";
     public static final String WEAK_SHOT_CACHE_ID = "weak_shot";
     public static final String BLACK_SCROLL_DATA_STRING = "blackScroll";
+    public static final String OMNI_BLACK_SCROLL_DATA_STRING = "omniBlackScroll";
     public static final String HEROIC_BLACK_SCROLL_DATA_STRING = "heroicBlackScroll";
     public static final String ENCHANT_BOOK_DATA_STRING = "enchantBook";
     public static final String SUCCESS_RATE_STRING = "successRate";

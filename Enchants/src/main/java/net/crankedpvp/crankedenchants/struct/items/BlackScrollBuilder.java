@@ -25,7 +25,6 @@ public class BlackScrollBuilder extends CustomItem {
                 .build();
 
         NBTItem nbtItem = new NBTItem(itemStack);
-        //nbtItem.setString("randomUUID", String.valueOf(UUID.randomUUID()));
         nbtItem.setInteger("scroll-percent", percent);
         super.nbtItem = nbtItem;
         super.applyID();

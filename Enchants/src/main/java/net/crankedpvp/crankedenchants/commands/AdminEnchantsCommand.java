@@ -125,6 +125,23 @@ public class AdminEnchantsCommand extends CommandBase {
         }
     }
 
+    @SubCommand("omniblackscroll")
+    @Alias("obscroll")
+    @WrongUsage("&cUsage: /ce omniblackscroll <percent> [player]")
+    @Permission("cranked.admin")
+    public void omniBlackScrollCommand(CommandSender sender, @Completion("#range:1-100") Integer percent, @Completion("#players") @Optional Player player) {
+        ItemStack itemStack = new OmniBlackScrollBuilder(percent).build();
+
+        if (player != null) {
+            player.getInventory().addItem(itemStack);
+            return;
+        }
+
+        if (sender instanceof Player) {
+            InventoryUtils.giveItemToPlayer(((Player) sender), itemStack);
+        }
+    }
+
     @SubCommand("blackscroll")
     @Alias("bscroll")
     @WrongUsage("&cUsage: /ce blackscroll <percent> [player]")

@@ -2,6 +2,7 @@ package net.crankedpvp.crankedenchants.listeners;
 
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
+import net.crankedpvp.crankedenchants.inventories.OmniBlackScrollUI;
 import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.cache.SoulModeCache;
 import net.crankedpvp.crankedenchants.struct.cache.SoulTrackerCache;
@@ -140,6 +141,34 @@ public class ItemListener implements Listener {
         player.getInventory().addItem(bookBuilder.setSuccessRate(blackScrollBuilder.getPercent()).setDestroyRate(100 - blackScrollBuilder.getPercent()).build());
 
         event.setCurrentItem(enchantedItemBuilder.build());
+        event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
+    }
+
+    @EventHandler
+    public void onOmniBlackScrollApply(InventoryClickEvent event) {
+        if (event.getCurrentItem() == null || event.getCursor() == null) return;
+        Player player = (Player) event.getWhoClicked();
+        if (player.getGameMode() != GameMode.SURVIVAL) return;
+
+        if (!CrankedEnchantsAPI.isOmniBlackScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
+            return;
+
+        event.setCancelled(true);
+
+        if (!InventoryUtils.hasAvailableSlot(player)) {
+            Language.FULL_INVENTORY.send(player);
+            return;
+        }
+
+        EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(event.getCurrentItem());
+
+        if (!enchantedItemBuilder.hasEnchantments()) {
+            Language.DOESNT_HAVE_ANY_ENCHANTMENTS.send(player);
+            return;
+        }
+
+        OmniBlackScrollUI omniBlackScrollUI = new OmniBlackScrollUI(enchantedItemBuilder.getEnchantments(), event);
+        omniBlackScrollUI.getGui().open(event.getWhoClicked());
         event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
     }
 
