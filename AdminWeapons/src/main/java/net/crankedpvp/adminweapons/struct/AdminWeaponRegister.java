@@ -30,6 +30,7 @@ public class AdminWeaponRegister {
         this.registerAll(new Shigenjo(), new Purifier(), new Trixary(), new Deathraze(), new Hellforge());
         this.registerAll(new Seppuku(), new Mugenjin(), new Kazeshini(), new Yorukaze(), new Nagamaki());
         this.registerAll(new Igniscale(), new Duskbane());
+        this.register(new SavageHook());
         /*
         old
         this.registerAll(new ChristmasHook(), new DiamondHook(), new ShuangGou());

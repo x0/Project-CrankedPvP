@@ -73,7 +73,7 @@ public class EnchanterUI {
             this.enchantersUI.setItem(specificTierSection.getInt("slot"), guiItem);
         }
 
-        this.enchantersUI.setItem(2, 1, new GuiItem(getWhiteScrollItem(), event -> {
+        this.enchantersUI.setItem(1, 1, new GuiItem(getWhiteScrollItem(), event -> {
             Player player = (Player) event.getWhoClicked();
             int price = 500;
             if (XPUtils.hasEnoughExperience(player, price)) {
@@ -87,7 +87,7 @@ public class EnchanterUI {
             }
         }));
 
-        this.enchantersUI.setItem(2, 9, new GuiItem(getTransmogItem(), event -> {
+        this.enchantersUI.setItem(1, 9, new GuiItem(getTransmogItem(), event -> {
             Player player = (Player) event.getWhoClicked();
             int price = 500;
             if (XPUtils.hasEnoughExperience(player, price)) {
