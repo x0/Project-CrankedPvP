@@ -44,7 +44,7 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
 
     private final VoyagePlugin plugin;
     private final String name;
-    private final RoomID id;
+    private final Room id;
     private final Map<UUID, T> voyagePlayers;
     private final RoomOptions roomOptions;
 
@@ -52,7 +52,7 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
 
     private final int durationOfRoomInSeconds;
 
-    public VoyageRoom(final Location spawnLocation, final String name, final RoomID id, final int durationOfRoomInSeconds, final RoomOptions roomOptions, final String description) {
+    public VoyageRoom(final Location spawnLocation, final String name, final Room id, final int durationOfRoomInSeconds, final RoomOptions roomOptions, final String description) {
         this.spawnLocation = spawnLocation;
         this.description = description;
         this.plugin = VoyagePlugin.getInstance();
@@ -258,7 +258,7 @@ public abstract class VoyageRoom<T extends VoyagePlayer> implements Listener {
             event.setCancelled(true);
     }
 
-    public RoomID getID() {
+    public Room getID() {
         return this.id;
     }
 }

@@ -3,7 +3,7 @@ package net.crankedpvp.voyages.rooms;
 import net.crankedpvp.crankedutils.utils.RandomUtils;
 import net.crankedpvp.voyages.struct.annotations.ConfigValue;
 import net.crankedpvp.voyages.struct.player.TriviaPlayer;
-import net.crankedpvp.voyages.struct.room.RoomID;
+import net.crankedpvp.voyages.struct.room.Room;
 import net.crankedpvp.voyages.struct.room.RoomOptions;
 import net.crankedpvp.voyages.struct.room.VoyageRoom;
 import org.bukkit.Bukkit;
@@ -26,7 +26,7 @@ public class TriviaRoom extends VoyageRoom<TriviaPlayer> {
     }};
 
     public TriviaRoom(final Location spawnLocation) {
-        super(spawnLocation, "Trivia", RoomID.TRIVIA, 300, RoomOptions.builder().build(), "");
+        super(spawnLocation, "Trivia", Room.TRIVIA, 300, RoomOptions.builder().build(), "");
     }
 
     @Override

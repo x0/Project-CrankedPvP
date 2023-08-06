@@ -14,8 +14,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
-import java.util.stream.Collectors;
 
 public class Voyage {
 
@@ -24,15 +22,12 @@ public class Voyage {
     @Getter
     private final Portal portal;
     private final List<Player> participants;
-    private final List<VoyageRoom<?>> availableRoms;
     private int amountOfRoomsFinished;
 
     public Voyage(Location portalLocation) {
         this.portal = new Portal(portalLocation);
         this.participants = new ArrayList<>(MAX_AMOUNT_OF_PARTICIPANTS);
-        this.availableRoms = new ArrayList<>();
         this.amountOfRoomsFinished = 0;
-        this.populateAvailableRoomsList();
     }
 
     public void endVoyage() {
@@ -72,12 +67,7 @@ public class Voyage {
     public void startVoyageRoom() {
         VoyageRoom<?> voyageRoom = this.getRandomRoom();
 
-        if (voyageRoom == null) {
-            System.out.println("room is null");
-            //TODO: somehow handle when there are no available rooms (should never happen but u never know I guess)
-            return;
-        }
-
+        assert voyageRoom != null;
         voyageRoom.setVoyage(this);
         voyageRoom.addPlayersToVoyageParticipants(this.participants);
         voyageRoom.startCountdown();
@@ -92,41 +82,36 @@ public class Voyage {
 
     @Nullable
     private VoyageRoom<?> getRandomRoom() {
-        if (this.availableRoms.isEmpty()) {
-            this.populateAvailableRoomsList();
-        }
+//        if (this.availableRoms.isEmpty()) {
+//            //this.populateAvailableRoomsList();
+//        }
+//
+//        List<VoyageRoom<?>> rooms = new ArrayList<>(this.availableRoms);
+//
+//        System.out.println("all rooms: " + rooms);
+//
+//
+//        rooms = rooms.stream()
+//                .filter(VoyageRoom::isAvailable)
+//                .collect(Collectors.toList());
+//
+//        System.out.println("available rooms: " + rooms);
+//
+//        if (rooms.isEmpty()) {
+//            System.out.println("no rooms");
+//            return null;
+//        }
+//
+//        Random rand = new Random();
+//        VoyageRoom<?> voyageRoom = rooms.get(rand.nextInt(rooms.size()));
+//        this.availableRoms.remove(voyageRoom);
+//
+//        System.out.println("room: " + voyageRoom.getName());
 
-        List<VoyageRoom<?>> rooms = new ArrayList<>(this.availableRoms);
-
-        System.out.println("all rooms: " + rooms);
-
-
-        rooms = rooms.stream()
-                .filter(VoyageRoom::isAvailable)
-                .collect(Collectors.toList());
-
-        System.out.println("available rooms: " + rooms);
-
-        if (rooms.isEmpty()) {
-            System.out.println("no rooms");
-            return null;
-        }
-
-        Random rand = new Random();
-        VoyageRoom<?> voyageRoom = rooms.get(rand.nextInt(rooms.size()));
-        this.availableRoms.remove(voyageRoom);
-
-        System.out.println("room: " + voyageRoom.getName());
-
-        return voyageRoom;
+        return null;
     }
 
     public void incrementAmountOfRoomsCompleted() {
         this.amountOfRoomsFinished++;
-    }
-
-    private void populateAvailableRoomsList() {
-        this.availableRoms.clear();
-        this.availableRoms.addAll(VoyagePlugin.getInstance().getVoyageRoomRegister().getVoyageRooms());
     }
 }

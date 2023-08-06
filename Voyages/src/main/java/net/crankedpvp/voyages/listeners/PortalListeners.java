@@ -1,6 +1,5 @@
 package net.crankedpvp.voyages.listeners;
 
-import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
 import net.crankedpvp.voyages.VoyagePlugin;
 import net.crankedpvp.voyages.struct.config.ConfigManager;
 import net.crankedpvp.voyages.struct.voyage.Voyage;

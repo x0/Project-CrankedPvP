@@ -8,7 +8,7 @@ import org.bukkit.Location;
 
 import java.util.function.Function;
 
-public enum RoomID {
+public enum Room {
 
     MAZE(MazeRoom::new),
     DROPPER(DropperRoom::new),
@@ -18,7 +18,7 @@ public enum RoomID {
 
     public final Function<Location, VoyageRoom<?>> createNewRoom;
 
-    RoomID(Function<Location, VoyageRoom<?>> createNewRoom) {
+    Room(Function<Location, VoyageRoom<?>> createNewRoom) {
         this.createNewRoom = createNewRoom;
     }
 }

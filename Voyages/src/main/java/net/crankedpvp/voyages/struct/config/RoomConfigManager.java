@@ -3,8 +3,7 @@ package net.crankedpvp.voyages.struct.config;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
 import net.crankedpvp.voyages.VoyagePlugin;
-import net.crankedpvp.voyages.struct.VoyageRoomRegister;
-import net.crankedpvp.voyages.struct.room.RoomID;
+import net.crankedpvp.voyages.struct.room.Room;
 import net.crankedpvp.voyages.struct.room.VoyageRoom;
 import org.bukkit.configuration.file.FileConfiguration;
 
@@ -41,7 +40,7 @@ public class RoomConfigManager {
                 for (File roomFile : roomFiles) {
                     System.out.println(roomFile.getName());
                     String locationAsString = roomFile.getName().substring(0, roomFile.getName().length() - 4);
-                    VoyageRoom<?> room = RoomID.valueOf(child.getName().toUpperCase()).createNewRoom.apply(LocationSerializerDeserializer.deserialize(locationAsString));
+                    VoyageRoom<?> room = Room.valueOf(child.getName().toUpperCase()).createNewRoom.apply(LocationSerializerDeserializer.deserialize(locationAsString));
                     this.voyageRoomRegister.register(room);
                     this.addRoom(room);
                 }

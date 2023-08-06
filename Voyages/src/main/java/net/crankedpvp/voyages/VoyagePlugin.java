@@ -7,10 +7,9 @@ import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import net.crankedpvp.voyages.commands.VoyageCommand;
 import net.crankedpvp.voyages.listeners.PortalListeners;
-import net.crankedpvp.voyages.struct.VoyageRoomRegister;
 import net.crankedpvp.voyages.struct.config.ConfigManager;
 import net.crankedpvp.voyages.struct.config.RoomConfigManager;
-import net.crankedpvp.voyages.struct.room.RoomID;
+import net.crankedpvp.voyages.struct.room.Room;
 import net.crankedpvp.voyages.struct.voyage.Voyage;
 import net.crankedpvp.voyages.struct.voyage.VoyageLootManager;
 import net.crankedpvp.voyages.struct.voyage.VoyageManager;
@@ -28,7 +27,6 @@ public class VoyagePlugin extends JavaPlugin {
 
     @Getter(AccessLevel.PRIVATE)
     private CommandManager commandManager;
-    private VoyageRoomRegister voyageRoomRegister;
     private VoyageManager voyageManager;
     private RoomConfigManager roomConfigManager;
     private ConfigManager configManager;
@@ -37,8 +35,6 @@ public class VoyagePlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         instance = this;
-
-        this.voyageRoomRegister = new VoyageRoomRegister(this);
 
         this.voyageManager = new VoyageManager(this);
 
@@ -66,14 +62,14 @@ public class VoyagePlugin extends JavaPlugin {
     }
 
     private void registerCommandParameters() {
-        this.commandManager.getParameterHandler().register(RoomID.class, argument -> {
-            RoomID roomID = RoomID.valueOf(String.valueOf(argument));
-            return new TypeResult(roomID, argument);
+        this.commandManager.getParameterHandler().register(Room.class, argument -> {
+            Room room = Room.valueOf(String.valueOf(argument));
+            return new TypeResult(room, argument);
         });
     }
 
     private void registerCommandCompletion() {
-        this.commandManager.getCompletionHandler().register("#rooms", input -> Arrays.stream(RoomID.values()).map(Enum::name).collect(Collectors.toList()));
+        this.commandManager.getCompletionHandler().register("#rooms", input -> Arrays.stream(Room.values()).map(Enum::name).collect(Collectors.toList()));
         this.commandManager.getCompletionHandler().register("#boolean", input -> Arrays.asList("true", "false"));
     }
 }

@@ -2,7 +2,7 @@ package net.crankedpvp.voyages.rooms;
 
 import net.crankedpvp.voyages.struct.annotations.ConfigValue;
 import net.crankedpvp.voyages.struct.player.DropperPlayer;
-import net.crankedpvp.voyages.struct.room.RoomID;
+import net.crankedpvp.voyages.struct.room.Room;
 import net.crankedpvp.voyages.struct.room.RoomOptions;
 import net.crankedpvp.voyages.struct.room.VoyageRoom;
 import org.bukkit.Bukkit;
@@ -23,7 +23,7 @@ public class DropperRoom extends VoyageRoom<DropperPlayer> {
     private Location spawnPointLocation = this.spawnPoints.get(new Random().nextInt(spawnPoints.size()));
 
     public DropperRoom(final Location spawnLocation) {
-        super(spawnLocation, "Dropper", RoomID.DROPPER,300, RoomOptions.builder().fallDamage(true).build(), "Reach the bottom of the dropper");
+        super(spawnLocation, "Dropper", Room.DROPPER,300, RoomOptions.builder().fallDamage(true).build(), "Reach the bottom of the dropper");
     }
 
     @Override

@@ -3,7 +3,7 @@ package net.crankedpvp.voyages.rooms;
 import net.crankedpvp.crankedutils.utils.RandomUtils;
 import net.crankedpvp.voyages.struct.annotations.ConfigValue;
 import net.crankedpvp.voyages.struct.player.RiddlerPlayer;
-import net.crankedpvp.voyages.struct.room.RoomID;
+import net.crankedpvp.voyages.struct.room.Room;
 import net.crankedpvp.voyages.struct.room.RoomOptions;
 import net.crankedpvp.voyages.struct.room.VoyageRoom;
 import org.bukkit.Bukkit;
@@ -27,7 +27,7 @@ public class RiddlerRoom extends VoyageRoom<RiddlerPlayer> {
     }};
 
     public RiddlerRoom(final Location spawnLocation) {
-        super(spawnLocation, "Riddler", RoomID.RIDDLER,20, RoomOptions.builder().build(), "");
+        super(spawnLocation, "Riddler", Room.RIDDLER,20, RoomOptions.builder().build(), "");
     }
 
     @Override
