@@ -115,7 +115,7 @@ public class WaveSpawner implements NewKeyToSave<Location> {
         if (this.spawnerStatus == null) return;
         switch (this.spawnerStatus) {
             case COUNTDOWN:
-                if (this.timeUntilNextWave == 0) {
+                if (this.timeUntilNextWave == 1) {
                     if (PVPUtils.getNearbyPlayers(location, 20).isEmpty()) {
                         this.resetCountdownTime();
                         return;
@@ -164,7 +164,7 @@ public class WaveSpawner implements NewKeyToSave<Location> {
     }
 
     private void decrementTimeLeft() {
-        if (this.timeUntilNextWave <= 0) {
+        if (this.timeUntilNextWave <= 1) {
             this.resetCountdownTime();
             return;
         }
