@@ -87,6 +87,7 @@ public class UnderworldPlayerListeners implements Listener {
         Player player = ((Player) event.getDamager());
         if (!player.getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) return;
         Boss boss = BossPlugin.getInstance().getBossManager().getBoss(event.getEntity());
+        if(boss == null) return;
         if (!(boss instanceof UnderworldBoss)) return;
 
         if (!UnderworldUtils.isHealingGem(player.getItemInHand())) return;
