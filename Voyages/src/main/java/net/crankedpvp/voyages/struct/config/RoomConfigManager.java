@@ -16,11 +16,9 @@ public class RoomConfigManager {
     @Getter
     private final Map<VoyageRoom<?>, RoomConfig> configs = new HashMap<>();
     private final VoyagePlugin plugin;
-    private final VoyageRoomRegister voyageRoomRegister;
 
     public RoomConfigManager(VoyagePlugin plugin) {
         this.plugin = plugin;
-        this.voyageRoomRegister = plugin.getVoyageRoomRegister();
     }
 
     public void addRoom(VoyageRoom<?> room) {
@@ -41,7 +39,6 @@ public class RoomConfigManager {
                     System.out.println(roomFile.getName());
                     String locationAsString = roomFile.getName().substring(0, roomFile.getName().length() - 4);
                     VoyageRoom<?> room = Room.valueOf(child.getName().toUpperCase()).createNewRoom.apply(LocationSerializerDeserializer.deserialize(locationAsString));
-                    this.voyageRoomRegister.register(room);
                     this.addRoom(room);
                 }
             }
