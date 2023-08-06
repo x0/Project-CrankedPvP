@@ -40,7 +40,7 @@ public class OmniBlackScrollUI {
             EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(currentItem);
             enchantedItemBuilder.removeEnchantment(enchantment);
             event.setCurrentItem(enchantedItemBuilder.build());
-            BookBuilder bookBuilder = new BookBuilder(enchantment, level);
+            BookBuilder bookBuilder = new BookBuilder(enchantment, level).setSuccessRate(100).setDestroyRate(0);
             Player player = ((Player) event.getWhoClicked());
             player.getInventory().addItem(bookBuilder.build());
             player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2f, 2f);
