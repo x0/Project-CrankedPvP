@@ -16,7 +16,7 @@ public class OmniBlackScrollBuilder extends CustomItem {
         ItemStack itemStack = new ItemBuilder(Material.INK_SACK)
                 .setName("&3&lOmni &f&lBlack Scroll")
                 .addLore(
-                        "&7Removes a random enchantment",
+                        "&7Removes an enchantment of choice",
                         "&7from an item and converts",
                         "&7it into a &f" + percent + "%&7 success book.",
                         "&fPlace scroll onto an item to extract."
