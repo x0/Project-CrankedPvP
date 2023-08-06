@@ -19,7 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Mugenjin extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet {
+public class Mugenjin extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet, Weighable {
 
     @Override
     public String getName() {
@@ -106,5 +106,10 @@ public class Mugenjin extends AdminWeapon implements IVanillaEnchantments, ICust
     @Override
     public ArmorSet getArmorSet() {
         return ArmorSetRegister.getInstance().getArmorSetFromID("wraith");
+    }
+
+    @Override
+    public int getWeight() {
+        return 11;
     }
 }

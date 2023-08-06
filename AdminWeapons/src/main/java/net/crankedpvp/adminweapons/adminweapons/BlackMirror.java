@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class BlackMirror extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet {
+public class BlackMirror extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet, Weighable {
 
     @Override
     public String getName() {
@@ -80,5 +80,10 @@ public class BlackMirror extends AdminWeapon implements IVanillaEnchantments, IC
     @Override
     public ArmorSet getArmorSet() {
         return ArmorSetRegister.getInstance().getArmorSetFromID("nightmare");
+    }
+
+    @Override
+    public int getWeight() {
+        return 10;
     }
 }

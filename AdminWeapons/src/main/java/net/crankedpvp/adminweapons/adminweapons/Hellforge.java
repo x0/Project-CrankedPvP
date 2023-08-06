@@ -3,6 +3,7 @@ package net.crankedpvp.adminweapons.adminweapons;
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
 import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
 import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
+import net.crankedpvp.adminweapons.struct.Weighable;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import org.bukkit.Material;
@@ -15,7 +16,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Hellforge extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments {
+public class Hellforge extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, Weighable {
 
     @Override
     public String getName() {
@@ -58,13 +59,7 @@ public class Hellforge extends AdminWeapon implements IVanillaEnchantments, ICus
     public Map<Enchantment, Integer> getCustomEnchantments() {
         return new HashMap<Enchantment, Integer>() {{
                 put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 7);
-                put(EnchantRegister.getInstance().getEnchantmentFromID("antigank"), 4);
-                put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
-                put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
-                put(EnchantRegister.getInstance().getEnchantmentFromID("barbarian"), 4);
                 put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 4);
-                put(EnchantRegister.getInstance().getEnchantmentFromID("bleed"), 6);
-                put(EnchantRegister.getInstance().getEnchantmentFromID("cleave"), 7);
                 put(EnchantRegister.getInstance().getEnchantmentFromID("solitude"), 3);
             }};
     }
@@ -75,5 +70,10 @@ public class Hellforge extends AdminWeapon implements IVanillaEnchantments, ICus
             put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 6);
             put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
         }};
+    }
+
+    @Override
+    public int getWeight() {
+        return 7;
     }
 }

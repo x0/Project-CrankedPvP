@@ -13,7 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Igniscale extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet {
+public class Igniscale extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet, Weighable {
 
     @Override
     public String getName() {
@@ -80,5 +80,10 @@ public class Igniscale extends AdminWeapon implements IVanillaEnchantments, ICus
     @Override
     public ArmorSet getArmorSet() {
         return ArmorSetRegister.getInstance().getArmorSetFromID("dragon");
+    }
+
+    @Override
+    public int getWeight() {
+        return 14;
     }
 }

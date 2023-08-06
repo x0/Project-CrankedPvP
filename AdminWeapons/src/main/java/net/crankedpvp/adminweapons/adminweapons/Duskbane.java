@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Duskbane extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet {
+public class Duskbane extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet, Weighable {
 
     @Override
     public String getName() {
@@ -82,5 +82,10 @@ public class Duskbane extends AdminWeapon implements IVanillaEnchantments, ICust
     @Override
     public ArmorSet getArmorSet() {
         return ArmorSetRegister.getInstance().getArmorSetFromID("assassin");
+    }
+
+    @Override
+    public int getWeight() {
+        return 12;
     }
 }

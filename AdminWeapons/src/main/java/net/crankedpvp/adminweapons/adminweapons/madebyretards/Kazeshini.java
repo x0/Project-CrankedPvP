@@ -1,18 +1,27 @@
 package net.crankedpvp.adminweapons.adminweapons.madebyretards;
 
+import net.crankedpvp.adminweapons.cooldowns.AbilityCooldown;
 import net.crankedpvp.adminweapons.struct.*;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
+import net.crankedpvp.crankedutils.utils.Arrow;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
 import org.bukkit.Material;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Kazeshini extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet, IHeroic {
+public class Kazeshini extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet, IHeroic, Weighable {
 
     @Override
     public String getName() {
@@ -32,13 +41,27 @@ public class Kazeshini extends AdminWeapon implements IVanillaEnchantments, ICus
     @Override
     public List<String> getLore() {
         return Arrays.asList(
-                " &4• &fDeal +2.5% damage to enemies",
+                " &4• &f+12.5% Silence Duration",
                 " &4• &f+12.5% Reaper Hell Trap Chance",
+                " &4• &f3% Reaper's Hellrage Ability",
                 "",
-                "&4Kazeshini&c, also meaning &4\"wind of death\"",
-                "&cIt sounds as &4deadly &cas it is..."
+                "&7&oWhat was once known as the &c\'wind of death\'",
+                "&7&oIs returning with a &f&onew name. &77oWill it be as",
+                "&c&opowerful &7&oas it was before? Who knows, but &c&oimmortals",
+                "&7&osay that it sounds as &4deadly &cas it is..."
 
         );
+    }
+
+    @Override
+    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
+        if(victim instanceof Player) {
+            if(Math.random() > 0.03) return;
+            if(CooldownUtils.isCooldownActive(attacker, "hellrageability")) return;
+            CooldownUtils.registerCooldown(attacker, new AbilityCooldown("hellrageability", 90));
+            PotionEffectUtils.addPotionEffect(attacker, PotionEffectType.INCREASE_DAMAGE, 4, "HellrageAbility", 5);
+            attacker.sendMessage(CC.translate("&4&lHellrage &8" + Arrow.arrow() + " &eYour &4hellrage &eability has given you &cStrength IV"));
+        }
     }
 
     @Override
@@ -47,8 +70,6 @@ public class Kazeshini extends AdminWeapon implements IVanillaEnchantments, ICus
             put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("divineimmolation"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("trap"), 3);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("iceaspect"), 3);
         }};
     }
 
@@ -78,5 +99,10 @@ public class Kazeshini extends AdminWeapon implements IVanillaEnchantments, ICus
     @Override
     public ArmorSet getArmorSet() {
         return ArmorSetRegister.getInstance().getArmorSetFromID("reaper");
+    }
+
+    @Override
+    public int getWeight() {
+        return 25;
     }
 }

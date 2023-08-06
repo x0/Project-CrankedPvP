@@ -3,6 +3,7 @@ package net.crankedpvp.adminweapons.adminweapons;
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
 import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
 import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
+import net.crankedpvp.adminweapons.struct.Weighable;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import org.bukkit.Material;
@@ -16,7 +17,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Purifier extends AdminWeapon implements ICustomEnchantments, IVanillaEnchantments {
+public class Purifier extends AdminWeapon implements ICustomEnchantments, IVanillaEnchantments, Weighable {
 
     @Override
     public String getName() {
@@ -82,5 +83,10 @@ public class Purifier extends AdminWeapon implements ICustomEnchantments, IVanil
             put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
             put(org.bukkit.enchantments.Enchantment.FIRE_ASPECT, 3);
         }};
+    }
+
+    @Override
+    public int getWeight() {
+        return 6;
     }
 }

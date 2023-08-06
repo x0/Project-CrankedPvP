@@ -1,10 +1,7 @@
 package net.crankedpvp.adminweapons.adminweapons;
 
 import net.crankedpvp.adminweapons.cooldowns.AbilityCooldown;
-import net.crankedpvp.adminweapons.struct.AdminWeapon;
-import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
-import net.crankedpvp.adminweapons.struct.ICustomItems;
-import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
+import net.crankedpvp.adminweapons.struct.*;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -19,7 +16,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Deathraze extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems {
+public class Deathraze extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, Weighable {
 
     @Override
     public String getName() {
@@ -94,7 +91,7 @@ public class Deathraze extends AdminWeapon implements IVanillaEnchantments, ICus
     @Override
     public Map<org.bukkit.enchantments.Enchantment, Integer> getVanillaEnchantments() {
         return new HashMap<org.bukkit.enchantments.Enchantment, Integer>() {{
-            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 6);
+            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 5);
             put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
         }};
     }
@@ -112,5 +109,10 @@ public class Deathraze extends AdminWeapon implements IVanillaEnchantments, ICus
     @Override
     public int equipWeaponOrb() {
         return 10;
+    }
+
+    @Override
+    public int getWeight() {
+        return 5;
     }
 }

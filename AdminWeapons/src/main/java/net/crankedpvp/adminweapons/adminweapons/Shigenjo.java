@@ -3,6 +3,7 @@ package net.crankedpvp.adminweapons.adminweapons;
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
 import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
 import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
+import net.crankedpvp.adminweapons.struct.Weighable;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import org.bukkit.Material;
@@ -12,7 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Shigenjo extends AdminWeapon implements ICustomEnchantments, IVanillaEnchantments {
+public class Shigenjo extends AdminWeapon implements ICustomEnchantments, IVanillaEnchantments, Weighable {
 
     @Override
     public String getName() {
@@ -64,5 +65,10 @@ public class Shigenjo extends AdminWeapon implements ICustomEnchantments, IVanil
             put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 6);
             put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
         }};
+    }
+
+    @Override
+    public int getWeight() {
+        return 9;
     }
 }

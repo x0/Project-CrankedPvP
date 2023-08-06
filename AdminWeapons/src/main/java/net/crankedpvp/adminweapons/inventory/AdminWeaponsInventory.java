@@ -4,6 +4,7 @@ import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import net.crankedpvp.adminweapons.AdminWeaponsPlugin;
 import net.crankedpvp.adminweapons.struct.AdminWeapon;
+import net.crankedpvp.adminweapons.struct.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.DyeColor;
@@ -11,7 +12,10 @@ import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
+import java.util.List;
 
 public class AdminWeaponsInventory {
     private final Gui adminWeaponsInventory;
@@ -29,7 +33,14 @@ public class AdminWeaponsInventory {
         this.adminWeaponsInventory.updateItem(6, 5, new GuiItem(createExitItem(), event -> event.getWhoClicked().closeInventory()));
         this.adminWeaponsInventory.updateItem(1, 5, new GuiItem(createInformationItem()));
 
-        for(AdminWeapon adminWeapon : this.adminWeapons) {
+        List<AdminWeapon> adminWeaponList = new ArrayList<>(this.adminWeapons);
+        adminWeaponList.sort(Comparator.comparing(adminWeapon -> {
+            if(!(adminWeapon instanceof Weighable)) return 0;
+            return ((Weighable) adminWeapon).getWeight();
+        }));
+
+        for(AdminWeapon adminWeapon : adminWeaponList) {
+            if(!(adminWeapon instanceof Weighable)) continue;
             this.adminWeaponsInventory.addItem(new GuiItem(adminWeapon.buildItem(), event -> {
                 if(event.getWhoClicked().hasPermission("cranked.admin")) event.getWhoClicked().getInventory().addItem(adminWeapon.buildItem());
             }));

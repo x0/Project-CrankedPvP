@@ -1,9 +1,6 @@
 package net.crankedpvp.adminweapons.adminweapons.madebyretards;
 
-import net.crankedpvp.adminweapons.struct.AdminWeapon;
-import net.crankedpvp.adminweapons.struct.ICustomEnchantments;
-import net.crankedpvp.adminweapons.struct.ICustomItems;
-import net.crankedpvp.adminweapons.struct.IVanillaEnchantments;
+import net.crankedpvp.adminweapons.struct.*;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import org.bukkit.Material;
@@ -13,7 +10,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Nagamaki extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems {
+public class Nagamaki extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, Weighable {
 
     @Override
     public String getName() {
@@ -84,5 +81,10 @@ public class Nagamaki extends AdminWeapon implements IVanillaEnchantments, ICust
     @Override
     public int equipWeaponOrb() {
         return 9;
+    }
+
+    @Override
+    public int getWeight() {
+        return 3;
     }
 }

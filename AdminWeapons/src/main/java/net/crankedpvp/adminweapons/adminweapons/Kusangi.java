@@ -4,7 +4,6 @@ import net.crankedpvp.adminweapons.struct.*;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedenchants.struct.EnchantRegister;
-import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 
@@ -13,7 +12,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Kusangi extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet {
+public class Kusangi extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet, Weighable {
 
     @Override
     public String getName() {
@@ -83,5 +82,10 @@ public class Kusangi extends AdminWeapon implements IVanillaEnchantments, ICusto
     @Override
     public ArmorSet getArmorSet() {
         return ArmorSetRegister.getInstance().getArmorSetFromID("yijki");
+    }
+
+    @Override
+    public int getWeight() {
+        return 4;
     }
 }
