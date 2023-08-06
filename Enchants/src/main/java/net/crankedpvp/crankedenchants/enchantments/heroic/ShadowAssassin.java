@@ -16,7 +16,7 @@ public class ShadowAssassin extends WeaponDamageEventEnchant implements HeroicEn
     private Assassin baseEnchantment;
 
     public ShadowAssassin() {
-        super("Deep Bleed", EnchantTier.HEROIC, 5, GearType.SWORD, "The closer you are to your enemy,", "the more damage you deal (up to 1.5x).", "However, if you are more than 2 blocks away,", "you will deal LESS damage than normal.");
+        super("Shadow Assassin", EnchantTier.HEROIC, 5, GearType.SWORD, "The closer you are to your enemy,", "the more damage you deal (up to 1.5x).", "However, if you are more than 2 blocks away,", "you will deal LESS damage than normal.");
         Enchantment enchantment = CrankedEnchants.getInstance().getEnchantRegister().getEnchantmentFromID(this.getBaseEnchantment());
         if(enchantment instanceof Assassin) this.baseEnchantment = (Assassin) enchantment;
     }
