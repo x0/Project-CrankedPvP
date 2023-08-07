@@ -17,7 +17,7 @@ public class CoyoteMask extends Mask {
 
     @Override
     public String getDisplayName() {
-        return CC.translate("&6&lCoyote");
+        return CC.translate("&6&lCoyote Mask");
     }
 
     @Override
