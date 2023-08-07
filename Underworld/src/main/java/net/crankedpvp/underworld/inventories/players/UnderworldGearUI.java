@@ -7,12 +7,10 @@ import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.GuiUtil;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
-import net.crankedpvp.crankedutils.utils.RomanNumeral;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.items.HealingGemBuilder;
-import net.crankedpvp.underworld.struct.player.EnchantsAndLevels;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -76,24 +74,24 @@ public class UnderworldGearUI {
         String priceLine = healingGem.getUpgradePrice() == -1 ? "N/A" :  healingGem.getUpgradePrice() + "☯";
 
         return new GuiItem(new ItemBuilder(HealingGemBuilder.HealGemTier.TIER_I.getSkull())
-                .setName("&a&lHealing Gem Upgrade")
+                .setName("&c&lDraculas Heart Upgrade")
                 .setLore(
                 "&7An ancient gem made by combining",
                 "&7a demons heart and a diamond.",
-                "&7Right-Click it to heal yourself.",
                 "",
-                "&7Current Gem Level: &a" + this.underworldPlayer.getHealingGemLevel(),
-                "&7Required Underworld Tier: &a" + healingGem.getRequiredTier().getFormatedName(),
-                "&7Gem Upgrade Price: &a" + priceLine,
+                "&c&lInformation",
+                " &c• &fCurrent Gem Level: &c" + this.underworldPlayer.getHealingGemLevel(),
+                " &c• &fRequired Underworld Tier: &c" + healingGem.getRequiredTier().getFormatedName(),
+                " &c• &fGem Upgrade Price: &c" + priceLine,
                 "",
-                "&7Click &nhere&r &7to upgrade your healing gem."
+                "&7Click &nhere&r &7to upgrade your draculas heart"
                 )
                 .colorize()
                 .build(),
                 event -> {
                     if (healingGem.getLevel() == 15) {
                         event.setCancelled(true);
-                        this.player.sendMessage(CC.translate("&4&lUnderworld &8➥ &7You have reached the max level for this gem."));
+                        this.player.sendMessage(CC.translate("&4&lUnderworld &8➥ &7You have reached the max level for this heart."));
                         return;
                     }
 
