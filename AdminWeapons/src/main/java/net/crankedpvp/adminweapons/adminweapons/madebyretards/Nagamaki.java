@@ -40,8 +40,8 @@ public class Nagamaki extends AdminWeapon implements IVanillaEnchantments, ICust
                 "&7&othe name refers to the length of the handle wrapping...",
                 "",
                 "&6Abilites:",
-                "&6• &f+10% Outgoing Damage to players wielding swords.",
-                "&6• &f-5% Incoming Damage from swords",
+                "&6• &fDeal +10% damage to enemies",
+                "&6• &fEnemies deal 5% less damage to you",
                 "",
                 "&6the &e&lNagamaki &6was used as an infantry weapon, frequently used against cavalry",
                 "&6use this sword to sweep the battlefield and emerge as the &e&lvictor&6..."
