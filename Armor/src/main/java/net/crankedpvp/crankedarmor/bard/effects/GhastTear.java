@@ -1,12 +1,16 @@
 package net.crankedpvp.crankedarmor.bard.effects;
 
+import com.lunarclient.bukkitapi.LunarClientAPI;
+import com.lunarclient.bukkitapi.nethandler.client.LCPacketCooldown;
 import net.crankedpvp.crankedarmor.bard.BardEffect;
 import net.crankedpvp.crankedarmor.bard.BardEffectCooldown;
 import net.crankedpvp.crankedutils.utils.*;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 public class GhastTear extends BardEffect {
 
@@ -48,6 +52,7 @@ public class GhastTear extends BardEffect {
 
     @Override
     public void runEffectWhenClicked(Player player) {
+        LunarClientAPI.getInstance().sendPacket(player, new LCPacketCooldown("bard", TimeUnit.SECONDS.toMillis(this.getCooldown()), Material.GOLD_CHESTPLATE.getId()));
         CooldownUtils.registerCooldown(player, new BardEffectCooldown(this.getCooldown()));
         for(Player nearbyPlayer : PlayerUtils.getNearbyPlayers(player, 10)) {
             if(!FactionUtils.inSameFaction(player, nearbyPlayer)) continue;

@@ -341,6 +341,11 @@
                 <version>1.0</version>
             </dependency>
             <dependency>
+                <artifactId>LunarAPI</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
                 <artifactId>StarItems</artifactId>
                 <groupId>net.crankedpvp</groupId>
                 <version>1.0</version>
