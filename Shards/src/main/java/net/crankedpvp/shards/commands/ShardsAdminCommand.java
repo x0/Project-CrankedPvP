@@ -1,9 +1,6 @@
 package net.crankedpvp.shards.commands;
 
-import me.mattstudios.mf.annotations.Alias;
-import me.mattstudios.mf.annotations.Command;
-import me.mattstudios.mf.annotations.Permission;
-import me.mattstudios.mf.annotations.SubCommand;
+import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
@@ -50,14 +47,43 @@ public class ShardsAdminCommand extends CommandBase {
 
     @SubCommand("give")
     @Permission("cranked.admin")
-    public void onGiveShards(CommandSender sender, Player toPlayer, Double amount) {
-        Player player = ((Player)sender);
+    @WrongUsage("&c/ashards give <player> <amount>")
+    public void onGiveShards(CommandSender sender, Player toPlayer, Long amount) {
         ShardsPlugin.getInstance().getShardsManager().getShardsUser(toPlayer.getUniqueId()).addShards(amount);
         toPlayer.sendMessage(CC.translate(Language.SHARDS_ADDED.getMessage().replace("%amount%", NumberUtils.formatMoney(amount))));
-        String giving = Language.SHARDS_GIVING.getMessage().replace("%amount%", NumberUtils.formatMoney(amount));
-        giving = giving.replace("%player%", toPlayer.getName());
-        player.sendMessage(CC.translate(giving));
+        sender.sendMessage(Language.SHARDS_GIVING.getMessage().replace("%amount%", NumberUtils.formatMoney(amount)).replace("%player%", toPlayer.getName()));
     }
+
+    @SubCommand("set")
+    @Permission("cranked.admin")
+    @WrongUsage("&c/ashards set <player> <amount>")
+    public void onSetShards(CommandSender sender, Player toPlayer, Long amount) {
+        ShardsPlugin.getInstance().getShardsManager().getShardsUser(toPlayer.getUniqueId()).setBalance(amount);
+        toPlayer.sendMessage(CC.translate(Language.SHARDS_SET.getMessage().replace("%amount%", NumberUtils.formatMoney(amount))));
+        sender.sendMessage(Language.SHARDS_SETTING.getMessage().replace("%amount%", NumberUtils.formatMoney(amount)).replace("%player%", toPlayer.getName()));
+    }
+
+    @SubCommand("remove")
+    @Permission("cranked.admin")
+    @WrongUsage("&c/ashards remove <player> <amount>")
+    public void onRemoveShards(CommandSender sender, Player toPlayer, Long amount) {
+        ShardsPlugin.getInstance().getShardsManager().getShardsUser(toPlayer.getUniqueId()).removeShards(amount);
+        toPlayer.sendMessage(CC.translate(Language.SHARDS_REMOVED.getMessage().replace("%amount%", NumberUtils.formatMoney(amount))));
+        sender.sendMessage(Language.SHARDS_REMOVING.getMessage().replace("%amount%", NumberUtils.formatMoney(amount)).replace("%player%", toPlayer.getName()));
+    }
+
+
+    @SubCommand("reset")
+    @Permission("cranked.admin")
+    @WrongUsage("&c/ashards reset <player>")
+    public void onResetShards(CommandSender sender, Player toPlayer) {
+        ShardsPlugin.getInstance().getShardsManager().getShardsUser(toPlayer.getUniqueId()).resetShards();
+        toPlayer.sendMessage(CC.translate(Language.SHARDS_RESET.getMessage()));
+        sender.sendMessage(Language.SHARDS_RESETTING.getMessage().replace("%player%", toPlayer.getName()));
+    }
+
+
+
 
     @SubCommand("removeitem")
     @Permission("cranked.admin")
