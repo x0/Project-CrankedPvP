@@ -14,7 +14,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 @Getter @AllArgsConstructor
@@ -38,7 +37,8 @@ public class MonthlyCrate {
                 Stream<Reward> rewardStream = this.rewards.stream().filter(reward -> reward.getLootType() == lootType);
                 rewardStream.forEach(reward -> {
                     ItemStack itemStack = reward.getItemStack();
-                    String amount = itemStack.getAmount() <= 1 ? "&f&l* " : "&f&l* " + itemStack.getAmount() + "x &r";
+                    //String amount = itemStack.getAmount() <= 1 ? "&f&l* " : "&f&l* " + itemStack.getAmount() + "x &r";
+                    String amount = "&f&l* " + itemStack.getAmount() + "x &r";
                     amount = CC.translate(amount);
                     if(reward.getGetSpecialName() == null || reward.getGetSpecialName().equals("null")) {
                         newLore.add(amount + reward.getItemStack().getItemMeta().getDisplayName());
