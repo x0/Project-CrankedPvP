@@ -5,6 +5,7 @@ import com.google.common.collect.Maps;
 import de.tr7zw.nbtapi.NBTItem;
 import lombok.Getter;
 import net.crankedpvp.monthlycrates.MonthlyCratesPlugin;
+import net.crankedpvp.monthlycrates.inventory.MonthlyCrateInventory;
 import net.crankedpvp.monthlycrates.struct.LootType;
 import net.crankedpvp.monthlycrates.struct.MonthlyCrate;
 import net.crankedpvp.monthlycrates.struct.Reward;
@@ -26,10 +27,14 @@ public class MonthlyCrateManager {
     public MonthlyCrateManager(MonthlyCratesPlugin plugin) {
         this.plugin = plugin;
         this.monthlyCrates = Maps.newConcurrentMap();
+        this.monthlyCrateBeingOpened = Maps.newConcurrentMap();
     }
 
     @Getter
     private final Map<String, MonthlyCrate> monthlyCrates;
+
+    @Getter
+    private final Map<UUID, MonthlyCrateInventory> monthlyCrateBeingOpened;
 
     public void initializeAll() {
         File[] files = (new File(this.plugin.getDataFolder(), "MonthlyCrates")).listFiles();

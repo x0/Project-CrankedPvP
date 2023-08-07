@@ -1,17 +1,22 @@
 package net.crankedpvp.monthlycrates.listeners;
 
 import de.tr7zw.nbtapi.NBTItem;
+import net.crankedpvp.crankedutils.utils.Clickable;
 import net.crankedpvp.monthlycrates.MonthlyCratesPlugin;
 import net.crankedpvp.monthlycrates.inventory.MonthlyCrateInventory;
 import net.crankedpvp.monthlycrates.managers.MonthlyCrateManager;
 import net.crankedpvp.monthlycrates.struct.MonthlyCrate;
 import net.crankedpvp.monthlycrates.utils.Utils;
+import org.bukkit.Bukkit;
 import org.bukkit.Sound;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
+
+import java.util.UUID;
 
 public class MonthlyCrateListener implements Listener {
 
@@ -49,6 +54,16 @@ public class MonthlyCrateListener implements Listener {
 
         MonthlyCrateInventory monthlyCrateInventory = new MonthlyCrateInventory(event.getPlayer(), monthlyCrate);
         monthlyCrateInventory.getUI().open(event.getPlayer());
+
+        UUID uuid = UUID.randomUUID();
+        this.plugin.getMonthlyCrateManager().getMonthlyCrateBeingOpened().put(uuid, monthlyCrateInventory);
+
+        Clickable clickable = new Clickable("&eClick to watch &6" + event.getPlayer().getName() + " &eopen a " + monthlyCrate.getDisplayName(), "&eClick to view &6" + event.getPlayer().getName() + "'s &emonthlycrate", "/viewcrateopen " + uuid);
+        for(Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+            onlinePlayer.sendMessage("");
+            clickable.sendToPlayer(onlinePlayer);
+            onlinePlayer.sendMessage("");
+        }
     }
 
 

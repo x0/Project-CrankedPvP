@@ -10,6 +10,7 @@ import net.crankedpvp.monthlycrates.utils.Utils;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -21,6 +22,9 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class MonthlyCrateInventory {
+
+    @Getter
+    private boolean active = true;
 
     private final MonthlyCratesPlugin plugin = MonthlyCratesPlugin.getInstance();
 
@@ -49,12 +53,19 @@ public class MonthlyCrateInventory {
         this.adminInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
         this.adminInventory.setCloseGuiAction(inventoryCloseEvent -> {
+            if(inventoryCloseEvent.getPlayer() != player) return;
+            this.active = false;
             player.getInventory().addItem(preDefinedBonusReward);
             Arrays.stream(preDefinedRewards).forEach(reward -> player.getInventory().addItem(reward));
+
+            for(HumanEntity viewer : this.adminInventory.getInventory().getViewers()) {
+                this.adminInventory.close(viewer);
+            }
         });
         this.adminInventory.getFiller().fillBorder(new GuiItem(createFillerItem()));
         this.adminInventory.getFiller().fillBetweenPoints(5, 1, 5, 9, new GuiItem(createFillerItem()));
         this.adminInventory.getFiller().fill(new GuiItem(createMysteryItem(), event -> {
+            if(event.getWhoClicked() != player) return;
             if(spinningItems >= 9) return;
             updateItemTask(event.getSlot(), monthlyCrate, spinningItems, player);
             spinningItems++;
@@ -69,6 +80,7 @@ public class MonthlyCrateInventory {
         for(int i = 48; i < 51; i++) {
             int finalI = i;
             this.adminInventory.updateItem(i, new GuiItem(createMysteryBonusItem(), event -> {
+                if(event.getWhoClicked() != player) return;
                 if(!openedMystery) {
                     this.adminInventory.updateItem(finalI, new GuiItem(this.preDefinedBonusReward));
                     player.playSound(player.getLocation(), Sound.FIREWORK_LARGE_BLAST, 2.0F, 2.0F);
@@ -84,6 +96,7 @@ public class MonthlyCrateInventory {
                     }, 40L);
                 }
                 openedMystery = true;
+                this.active = false;
             }));
         }
     }
