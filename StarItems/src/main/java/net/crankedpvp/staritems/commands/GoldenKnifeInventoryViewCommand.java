@@ -1,6 +1,5 @@
 package net.crankedpvp.staritems.commands;
 
-import com.comphenix.protocol.PacketType;
 import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.base.CommandBase;

@@ -8,6 +8,7 @@ import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.crankedutils.utils.StringUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.grindingsword.GrindingSwordPlugin;
+import net.crankedpvp.grindingsword.cache.CacheStorage;
 import net.crankedpvp.grindingsword.struct.Enchant;
 import net.crankedpvp.grindingsword.struct.EnchantRegister;
 import net.crankedpvp.grindingsword.struct.GrindingSword;
@@ -73,6 +74,9 @@ public class GrindingSwordInventory {
             this.addEnchantToInventory(enchant);
             player.setItemInHand(this.grindingSword.buildNewSword());
             //this.grindingSwordInventory.update();
+
+            CacheStorage cacheStorage = CacheStorage.getCacheStorage();
+            cacheStorage.putPlayerInCache(player, this.grindingSword);
         }));
     }
 
