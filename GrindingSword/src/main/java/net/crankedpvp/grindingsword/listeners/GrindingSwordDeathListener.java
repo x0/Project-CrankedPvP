@@ -25,12 +25,13 @@ public class GrindingSwordDeathListener implements Listener {
             CacheStorage cacheStorage = CacheStorage.getCacheStorage();
             if(cacheStorage.isCached(player)) {
                 PlayerCache playerCache = cacheStorage.getPlayerCache(player);
+                playerCache.setLastKilledInMs(System.currentTimeMillis());
                 playerCache.addMobsKilled(1);
                 GrindingSword grindingSword = playerCache.getGrindingSword();
                 grindingSword.getEnchantLevelsMap().forEach(((enchant, integer) -> {
                     if(grindingSword.getEnchantLevel(enchant) > 0) enchant.runStackedMobDeathEvent(event, integer);
                 }));
-                if(playerCache.hasBeenAmountOfTimeInSeconds(10)) cacheStorage.removePlayerFromCache(player);
+                if(playerCache.hasBeenAmountOfTimeInSeconds(15)) cacheStorage.removePlayerFromCache(player);
                 return;
             }
 

@@ -16,8 +16,10 @@ public class ShardGrind extends Enchant {
     public void runStackedMobDeathEvent(StackedMobDeathEvent event, int level) {
         Player player = (Player) event.getDamager();
 
-        if(Math.random() < ((double) level / 100))
-        CacheStorage.getCacheStorage().getPlayerCache(player).addShards(level);
+        if((Math.random() * 1000) > (2 * ((level+1) * 30))) return;
+        CacheStorage.getCacheStorage().getPlayerCache(player).addShards(1);
     }
+
+    // * 2 FOR BETA
 
 }
