@@ -1,5 +1,7 @@
 package net.crankedpvp.underworld.listeners;
 
+import com.lunarclient.bukkitapi.LunarClientAPI;
+import com.lunarclient.bukkitapi.nethandler.client.LCPacketCooldown;
 import net.crankedpvp.bosses.BossPlugin;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.crankedutils.CrankedUtils;
@@ -15,6 +17,7 @@ import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.player.HealingGemCooldown;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
 import net.crankedpvp.underworld.utils.UnderworldUtils;
+import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -32,6 +35,7 @@ import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import static net.crankedpvp.underworld.utils.WaveSpawnerUtils.getTierFromLevel;
 
@@ -78,6 +82,7 @@ public class UnderworldPlayerListeners implements Listener {
                 .display(player);
 
         CooldownUtils.registerCooldown(player, new HealingGemCooldown(healingGemBuilder.getCooldown()));
+        LunarClientAPI.getInstance().sendPacket(player, new LCPacketCooldown("draculaslifesteal", TimeUnit.SECONDS.toMillis(healingGemBuilder.getCooldown()), Material.SKULL_ITEM.getId()));
     }
 
     @EventHandler
@@ -111,6 +116,7 @@ public class UnderworldPlayerListeners implements Listener {
                 .display(player);
 
         CooldownUtils.registerCooldown(player, new HealingGemCooldown(healingGemBuilder.getCooldown()));
+        LunarClientAPI.getInstance().sendPacket(player, new LCPacketCooldown("draculaslifesteal", TimeUnit.SECONDS.toMillis(healingGemBuilder.getCooldown()), Material.SKULL_ITEM.getId()));
     }
 
     @EventHandler
