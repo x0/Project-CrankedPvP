@@ -8,6 +8,7 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Silenceabl
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
+import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import org.bukkit.Effect;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -27,6 +28,7 @@ public class Cactus extends ArmorIncomingPVPDamageEventEnchant implements Silenc
         Player attackerPlayer = ((Player) attacker);
 
         if (CrankedEnchantsAPI.hasEnchantment(attackerPlayer, "anticactus")) return;
+        if (CrankedMasksAPI.hasMaskEquipped(attackerPlayer, "coyote")) return;
 
         Location particleSpawnLocation = victim.getLocation();
         particleSpawnLocation.setY(particleSpawnLocation.getY() + 1);
