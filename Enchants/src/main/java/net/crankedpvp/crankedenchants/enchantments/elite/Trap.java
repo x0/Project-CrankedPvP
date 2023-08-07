@@ -6,7 +6,6 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnch
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.SlownessEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
-import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -20,6 +19,8 @@ public class Trap extends WeaponDamageEventEnchant implements SlownessEnchant {
     private double procChance = 0.003;
     @ConfigValue
     private int slownessAmplifier = 1;
+    @ConfigValue
+    private int slownessTime = 4;
 
     public Trap() {
         super("Trap", EnchantTier.ELITE, 3, GearType.SWORD, "A chance of causing the slowness", "effect to your enemy.");
@@ -33,7 +34,7 @@ public class Trap extends WeaponDamageEventEnchant implements SlownessEnchant {
 
             if (event.isCancelled()) return;
 
-            victim.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 60, slownessAmplifier, true));
+            victim.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, this.slownessTime, this.slownessAmplifier, true));
         }
     }
 }
