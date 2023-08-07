@@ -138,7 +138,10 @@ public class MaskListener implements Listener {
 
         if (masks == null) return;
 
-        for(Mask mask : masks) mask.onAttacked(victim, attacker, event);
+        for(Mask mask : masks) {
+            if (mask == null) continue;
+            mask.onAttacked(victim, attacker, event);
+        }
     }
 
     @EventHandler

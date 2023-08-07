@@ -6,9 +6,9 @@ import com.massivecraft.factions.perms.Relation;
 import net.crankedpvp.crankedenchants.events.SlownessEnchantProcEvent;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
+import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.SlownessEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
-import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
@@ -18,7 +18,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
-public class Pummel extends WeaponDamageEventEnchant {
+public class Pummel extends WeaponDamageEventEnchant implements SlownessEnchant {
 
     @ConfigValue
     private double procChance = 0.08;
