@@ -70,12 +70,14 @@ public class Silence extends WeaponDamageEventEnchant {
                 }
             }
 
-            /*
-            if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "shuanggou")) {
-                silenceTime*=0.75;
+
+            if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "kazeshini")) {
+                silenceTime*=1.125;
+            }
+            if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "yorukazu")) {
+                silenceTime*=1.25;
             }
 
-             */
 
             if(CrankedMasksAPI.hasMaskEquipped(victimPlayer, "antisilence")) {
                 silenceTime--;
