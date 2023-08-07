@@ -55,7 +55,7 @@ public class GrindingSword {
         itemBuilder.addEnchantment(Enchantment.DAMAGE_ALL, 5);
         itemBuilder.setUnbreakable(true);
 
-        this.enchantLevelsMap.forEach((enchant, level) -> itemBuilder.addLoreLine(" &f* &c" + StringUtils.fixName(enchant.getId()) + " " + RomanNumeral.convertToRoman(level)));
+        this.enchantLevelsMap.forEach((enchant, level) -> itemBuilder.addLoreLine(" &f• &c" + StringUtils.fixName(enchant.getId()) + " " + RomanNumeral.convertToRoman(level)));
         itemBuilder.addLoreLine("");
         itemBuilder.addLoreLine("&7&nShift Right-Click&r &7to &fupgrade &7this weapon");
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
