@@ -19,6 +19,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class LuckpermUtils {
@@ -32,6 +33,19 @@ public class LuckpermUtils {
 
     public static User getLpUser(Player player) {
         return lpUserManager.getUser(player.getUniqueId());
+    }
+
+
+    public static String getDisplayName(Player player) {
+        return CC.translate(Objects.requireNonNull(lpUserManager.getUser(player.getUniqueId())).getCachedData().getMetaData().getPrefix() + " " +  player.getName());
+    }
+
+    public static String getRankPrefix(Player player) {
+        return Objects.requireNonNull(lpUserManager.getUser(player.getUniqueId())).getCachedData().getMetaData().getPrefix();
+    }
+
+    public static String getDisplayName(Group group) {
+        return group.getDisplayName();
     }
 
     public static boolean hasPermissions(Player player, String ...permissions) {
