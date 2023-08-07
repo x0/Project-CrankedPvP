@@ -124,21 +124,20 @@ public class WaveSpawnerListeners implements Listener {
             if (waveSpawner.getLootTableType() != null) {
                 Location waveSpawnerLocation = waveSpawner.getLocation().clone();
                 waveSpawnerLocation.add(0.5, 0.6, 0.5);
-                for(int i = 0; i < ThreadLocalRandom.current().nextInt(1, (int) UnderworldPlugin.getInstance().getEventManager().getMultiplier(EventType.CHEST_LOOT) * 4); i++) {
+                for (int i = 0; i < ThreadLocalRandom.current().nextInt(1, (int) UnderworldPlugin.getInstance().getEventManager().getMultiplier(EventType.CHEST_LOOT) * 4); i++) {
                     ItemStack randomLootItem = LootTableAPI.getRandomLootItem(waveSpawner.getLootTableType());
-                    if(randomLootItem == null) continue;
+                    if (randomLootItem == null) continue;
                     PlayerUtils.dropProtectedItem(event.getPlayer(), waveSpawnerLocation, randomLootItem, 10);
                 }
-                if(Math.random() <= 0.01) {
-                    PlayerUtils.dropProtectedItem(event.getPlayer(), waveSpawnerLocation, new TreasureItemBuilder(waveSpawner.getWaveSpawnerTier().ordinal()+1).build(), 10);
+                if (Math.random() <= 0.01) {
+                    PlayerUtils.dropProtectedItem(event.getPlayer(), waveSpawnerLocation, new TreasureItemBuilder(waveSpawner.getWaveSpawnerTier().ordinal() + 1).build(), 10);
                 }
-
+                int amountOfEssenceGiven = underworldPlayer.giveRandomAmountOfEssence();
+                LeaderboardsAPI.getPlayerStats(player.getUniqueId()).addUnderworldEssenceGained(amountOfEssenceGiven);
+                player.sendMessage(CC.translate("&4&lUnderworld &8➥ &7Collected &c" + amountOfEssenceGiven + " essence&7 from the chest, the next wave will start shortly"));
                 UnderworldWaveSpawnerGetLootEvent underworldWaveSpawnerGetLootEvent = new UnderworldWaveSpawnerGetLootEvent(underworldPlayer, waveSpawner);
                 Bukkit.getServer().getPluginManager().callEvent(underworldWaveSpawnerGetLootEvent);
             }
-            int amountOfEssenceGiven = underworldPlayer.giveRandomAmountOfEssence();
-            LeaderboardsAPI.getPlayerStats(player.getUniqueId()).addUnderworldEssenceGained(amountOfEssenceGiven);
-            player.sendMessage(CC.translate("&4&lUnderworld &8➥ &7Collected &c" + amountOfEssenceGiven + " essence&7 from the chest, the next wave will start shortly"));
             player.getWorld().playSound(player.getLocation(), Sound.ITEM_PICKUP, 1, 1);
             location.add(0.5, 0.6, 0.5);
             new ParticleBuilder(ParticleEffect.FIREWORKS_SPARK, location).setAmount(100).setSpeed(0.2f).setLocation(location).display(player);

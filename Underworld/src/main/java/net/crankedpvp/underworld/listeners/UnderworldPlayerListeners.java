@@ -5,6 +5,7 @@ import com.lunarclient.bukkitapi.nethandler.client.LCPacketCooldown;
 import net.crankedpvp.bosses.BossPlugin;
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.crankedutils.CrankedUtils;
+import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -17,6 +18,7 @@ import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import net.crankedpvp.underworld.struct.player.HealingGemCooldown;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
 import net.crankedpvp.underworld.utils.UnderworldUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
@@ -218,6 +220,19 @@ public class UnderworldPlayerListeners implements Listener {
     public void onPlayerLevelUp(UnderworldPlayerLevelUpEvent event) {
         event.getUnderworldPlayer().setWaveSpawnerTier(getTierFromLevel(event.getUnderworldPlayer().getLevel()));
         if (!event.getUnderworldPlayer().isInUnderworld()) return;
+        Player player = event.getUnderworldPlayer().getPlayer();
         event.getUnderworldPlayer().giveGear();
+        PotionEffectUtils.bless(player);
+        player.sendMessage(CC.translate("&4&lUnderworld &8" + Arrow.arrow() + "&7 You have leveled up! You are now &clevel " + event.getUnderworldPlayer().getLevel()));
+        player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2f, 2f);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onJoinBless(PlayerJoinEvent event) {
+        Bukkit.getScheduler().runTaskLater(UnderworldPlugin.getInstance(), () -> {
+            if (event.getPlayer().getWorld().getName().equals(UnderworldPlugin.UNDERWORLD_WORLD_NAME)) {
+                PotionEffectUtils.bless(event.getPlayer());
+            }
+        }, 1L);
     }
 }

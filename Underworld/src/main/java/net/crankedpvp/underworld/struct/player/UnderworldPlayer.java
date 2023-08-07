@@ -220,6 +220,7 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
                 }
         );
         CrankedEnchantsAPI.reprocEnchants(this.getPlayer());
+        Bukkit.getScheduler().runTaskLater(UnderworldPlugin.getInstance(), () -> PotionEffectUtils.bless(getPlayer()), 1L);
     }
 
     public boolean isInUnderworld() {

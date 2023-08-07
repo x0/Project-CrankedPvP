@@ -107,6 +107,7 @@ public final class PotionEffectUtils implements Listener {
 
 
     public static void clearPlayerEffects(Player player) {
+        potionManager.getCrankedPotionPlayer(player.getUniqueId()).clearEffects();
         player.getActivePotionEffects().forEach(potionEffect -> player.removePotionEffect(potionEffect.getType()));
     }
 
