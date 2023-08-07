@@ -30,7 +30,7 @@ public class OmniBlackScrollUI {
     }
 
     private int getAmountOfRows(double amountOfEnchants) {
-        return (int) Math.round(amountOfEnchants / 9);
+        return (int) Math.ceil(amountOfEnchants / 9);
     }
 
     private GuiItem getBookItem(Enchantment enchantment, int level, InventoryClickEvent event) {
