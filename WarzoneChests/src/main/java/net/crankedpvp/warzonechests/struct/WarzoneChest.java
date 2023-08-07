@@ -47,7 +47,6 @@ public class WarzoneChest implements NewKeyToSave<Location> {
 
         assert lootGUI != null;
         String time = TimeUtils.formatSeconds((lootGUI.getTimeOfCreation() + TIME_UNTIL_CHEST_REFILL_IN_SECONDS * 1000 - System.currentTimeMillis()) / 1000);
-        player.sendMessage(CC.translate("&e&lWarzone Chests &8" + Arrow.arrow() + " &7You have &e" + time + " left&7 until this chest resets."));
         player.playSound(player.getLocation(), Sound.CHEST_OPEN, 1F, 0.1F);
         player.openInventory(lootGUI.getGui());
 
@@ -60,6 +59,8 @@ public class WarzoneChest implements NewKeyToSave<Location> {
             firework.setFireworkMeta(fireworkMeta);
             fireworkMeta.setPower(5);
             lootGUI.setFirstOpen(false);
+        } else {
+            player.sendMessage(CC.translate("&e&lWarzone Chests &8" + Arrow.arrow() + " &7You have &e" + time + " left&7 until this chest resets."));
         }
     }
 
