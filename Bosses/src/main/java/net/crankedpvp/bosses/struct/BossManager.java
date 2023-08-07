@@ -4,6 +4,7 @@ import net.crankedpvp.bosses.interfaces.Incrementable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -46,7 +47,11 @@ public class BossManager {
         return this.aliveBosses.containsKey(entity.getUniqueId());
     }
 
+    @Nullable
     public Boss getBoss(Entity entity) {
+        if (!this.aliveBosses.containsKey(entity.getUniqueId())) {
+            return null;
+        }
         return this.aliveBosses.get(entity.getUniqueId()).getBoss();
     }
 
