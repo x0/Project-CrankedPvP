@@ -78,6 +78,7 @@ public class PlayerCache {
     }
 
     public void reset() {
+        this.mobsKilled = 0;
         this.exp = 0;
         this.shards = 0;
         this.keys.clear();

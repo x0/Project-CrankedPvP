@@ -4,7 +4,6 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
-import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedmasks.CrankedMasks;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import org.bukkit.entity.LivingEntity;
@@ -33,6 +32,7 @@ public class Lifesteal extends WeaponDamageEventEnchant {
         }
         if (Math.random() < this.procChance * level) {
             super.getDamageHandler().healEntity(attacker, this.healAmount, this.getName());
+            super.getDamageHandler().removeHealth(attacker, this.healAmount, this.getName());
             super.registerCooldown(attacker, this.cooldown);
         }
     }
