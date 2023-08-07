@@ -80,7 +80,7 @@ public class Silence extends WeaponDamageEventEnchant {
 
 
             if(CrankedMasksAPI.hasMaskEquipped(victimPlayer, "antisilence")) {
-                silenceTime--;
+                silenceTime*=0.85;
             }
 
             Bukkit.getScheduler().runTaskLater(CrankedEnchants.getInstance(), () -> silenceCache.setSilenced(false), silenceTime * 20L);

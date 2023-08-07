@@ -28,7 +28,7 @@ public class AntiSilenceMask extends Mask {
         return Arrays.asList(
                 "&fAbilities:",
                 "&8 ● &f+10% Chance to block incoming silence",
-                "&8 ● &f+20% Outgoing silence duration"
+                "&8 ● &f-15% Incoming silence duration"
         );
     }
 
