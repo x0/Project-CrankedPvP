@@ -4,10 +4,7 @@ import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedutils.HoverText;
-import net.crankedpvp.crankedutils.utils.AnimationUtils;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.JSONMessage;
-import net.crankedpvp.crankedutils.utils.TitleUtils;
+import net.crankedpvp.crankedutils.utils.*;
 import org.apache.commons.lang.StringUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -59,7 +56,7 @@ public class KillTitleMessageListener implements Listener {
             AnimationUtils.sendDeathEffect(died);
             AnimationUtils.sendLightning(killer, died.getLocation());
             if (CrankedCore.getInstance().getCrankedUserManager().getCrankedUser(killer.getUniqueId()).isKillTitleEnabled()) {
-                TitleUtils.sendTitle(killer, CC.translate("&a&l+1 KILL"), died.getDisplayName(), 20, 50, 20);
+                TitleUtils.sendTitle(killer, CC.translate("&a&l+1 KILL"), LuckpermUtils.getLpUser(died.getPlayer()).getUsername(), 20, 50, 20);
             }
         }
     }
