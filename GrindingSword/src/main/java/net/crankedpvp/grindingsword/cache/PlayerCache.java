@@ -66,8 +66,15 @@ public class PlayerCache {
     }
 
     public void addExp(double amount) {
-        System.out.println("ADD XP?!?!");
         this.exp = this.exp + amount;
+    }
+
+    public int getAmountOfKeys() {
+        int finalVal = 0;
+        for(Integer value : this.keys.values()) {
+            finalVal+=value;
+        }
+        return finalVal;
     }
 
     public void reset() {
@@ -92,14 +99,15 @@ public class PlayerCache {
 
         player.sendMessage(CC.translate(""));
         player.sendMessage(CC.translate("&c&lGrinding Rewards"));
-        player.sendMessage(CC.translate("&8 ➥ &7EXP: &d" + NumberUtils.formatMoney(exp)));
-        //player.sendMessage(CC.translate("&8 ➥ &7Money: &2$&a" + NumberUtils.formatMoney(moneyEarned)));
-        player.sendMessage(CC.translate("&8 ➥ &bShards: " + NumberUtils.formatMoney(shards) + "♦"));
+        player.sendMessage(CC.translate("&8 ➥ &7EXP: &e" + NumberUtils.formatMoney(exp)));
+        player.sendMessage(CC.translate("&8 ➥ &7Shards: &b" + NumberUtils.formatMoney(shards) + "♦"));
+        player.sendMessage(CC.translate("&8 ➥ &7Keys Gathered: &d" + NumberUtils.formatMoney(getAmountOfKeys())));
         player.sendMessage(CC.translate("&8 ➥ &7Mobs Killed: &c" + NumberUtils.formatMoney(mobsKilled)));
         player.sendMessage(CC.translate("&7&o(( Every &f10s&7&o you will receive your grinding rewards from the last 15s. ))"));
         player.sendMessage(CC.translate(""));
 
 
+        //player.sendMessage(CC.translate("&8 ➥ &7Money: &2$&a" + NumberUtils.formatMoney(moneyEarned)));
         this.reset();
     }
 }
