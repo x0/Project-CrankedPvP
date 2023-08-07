@@ -1,9 +1,9 @@
 package net.crankedpvp.crankedenchants.enchantments.heroic;
 
 import net.crankedpvp.crankedenchants.CrankedEnchants;
-import net.crankedpvp.crankedenchants.cooldowns.DoubleDamageCooldown;
 import net.crankedpvp.crankedenchants.enchantments.legendary.Deathbringer;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
+import net.crankedpvp.crankedenchants.struct.cache.cooldowns.DoubleDamageCooldown;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorOutgoingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.HeroicEnchantment;

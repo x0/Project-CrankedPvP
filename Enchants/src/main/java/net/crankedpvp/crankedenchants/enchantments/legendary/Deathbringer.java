@@ -1,8 +1,8 @@
 package net.crankedpvp.crankedenchants.enchantments.legendary;
 
-import net.crankedpvp.crankedenchants.cooldowns.DoubleDamageCooldown;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.EnchantInfo;
+import net.crankedpvp.crankedenchants.struct.cache.cooldowns.DoubleDamageCooldown;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorOutgoingPVPDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
