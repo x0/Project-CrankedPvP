@@ -39,6 +39,9 @@ import net.crankedpvp.underworld.tasks.UnderworldPlayersSaveTask;
 import net.crankedpvp.underworld.tasks.WaveSpawnerHologramUpdateTask;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.entity.Animals;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Monster;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -123,6 +126,8 @@ public class UnderworldPlugin extends JavaPlugin {
 
         EventBroadcastTask eventBroadcastTask = new EventBroadcastTask(this);
         eventBroadcastTask.runTaskTimer(this, 30 * 20L, 60 * 15 * 20L); // 15mins
+
+        Bukkit.getScheduler().runTaskLater(this, this::removeInvalidEntities, 1L);
     }
 
     @Override
@@ -134,6 +139,7 @@ public class UnderworldPlugin extends JavaPlugin {
         this.underworldPlayerManager.saveAll();
         this.underworldLevelManager.saveAll();
 
+        this.removeInvalidEntities();
     }
 
     private void registerCommandParameters() {
@@ -149,5 +155,14 @@ public class UnderworldPlugin extends JavaPlugin {
                 .getStringList("warps");
 
         UNDERWORLD_SPAWN_LOCATIONS = LocationSerializerDeserializer.deserializeArray(underworldWarpsLocationsAsString);
+    }
+
+    private void removeInvalidEntities() {
+        // removes all glitched entities on reboot
+        for (Entity entity : Bukkit.getWorld(UNDERWORLD_WORLD_NAME).getEntities()) {
+            if (entity instanceof Monster || entity instanceof Animals) {
+                entity.remove();
+            }
+        }
     }
 }
