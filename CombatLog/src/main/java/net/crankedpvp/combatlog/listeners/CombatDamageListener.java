@@ -1,5 +1,6 @@
 package net.crankedpvp.combatlog.listeners;
 
+import com.lunarclient.bukkitapi.cooldown.LunarClientAPICooldown;
 import net.crankedpvp.combatlog.language.Language;
 import net.crankedpvp.combatlog.tasks.CombatTimer;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -64,6 +65,7 @@ public class CombatDamageListener implements Listener {
     @EventHandler
     public void onPlayerDeath(PlayerDeathEvent event) {
         if (event.getEntity() == null) return;
+        LunarClientAPICooldown.clearCooldown(event.getEntity(), "CombatTag");
         CombatTimer.playersInCombat.remove(event.getEntity());
     }
 
@@ -106,6 +108,7 @@ public class CombatDamageListener implements Listener {
 
         }
 
+        LunarClientAPICooldown.sendCooldown(combatPlayer, "CombatTag");
         CombatTimer.playersInCombat.put(combatPlayer, 0);
     }
 
