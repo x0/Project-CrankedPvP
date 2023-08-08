@@ -1,17 +1,16 @@
 package net.crankedpvp.combatlog;
 
 import lombok.Getter;
-import me.mattstudios.mf.base.CommandHandler;
 import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.combatlog.commands.AdminCombatCommand;
 import net.crankedpvp.combatlog.commands.ToggleBarCommand;
 import net.crankedpvp.combatlog.language.LanguageHandler;
 import net.crankedpvp.combatlog.listeners.CombatDamageListener;
 import net.crankedpvp.combatlog.listeners.CombatWhitelistedCommand;
+import net.crankedpvp.combatlog.listeners.LunarClientCooldownListener;
 import net.crankedpvp.combatlog.tasks.CombatTimer;
 import net.crankedpvp.crankedutils.utils.PluginUtils;
 import org.bukkit.Bukkit;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
 @Getter
@@ -24,7 +23,7 @@ public class CombatlogPlugin extends JavaPlugin {
         instance = this;
         this.languageHandler = new LanguageHandler(this);
         this.languageHandler.load();
-        PluginUtils.registerListeners(this, new CombatDamageListener(), new CombatWhitelistedCommand());
+        PluginUtils.registerListeners(this, new CombatDamageListener(), new CombatWhitelistedCommand(), new LunarClientCooldownListener(this));
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, new CombatTimer(), 20L, 20L);
         this.commandManager = new CommandManager(this);
         commandManager.register(new AdminCombatCommand());
