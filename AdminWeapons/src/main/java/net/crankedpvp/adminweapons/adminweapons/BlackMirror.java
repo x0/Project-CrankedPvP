@@ -59,6 +59,8 @@ public class BlackMirror extends AdminWeapon implements IVanillaEnchantments, IC
             put(EnchantRegister.getInstance().getEnchantmentFromID("bleed"), 6);
             put(EnchantRegister.getInstance().getEnchantmentFromID("cleave"), 7);
             put(EnchantRegister.getInstance().getEnchantmentFromID("divineimmolation"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("solitude"), 3);
         }};
     }
 
