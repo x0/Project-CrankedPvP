@@ -60,7 +60,10 @@ public class NetherPvPQueueManager {
     public void endMatch(Player winner, Player loser) {
         this.playersInPvpArena.clear();
         FileConfiguration config = this.configManager.getConfig(ConfigManager.ConfigFile.SETTINGS);
-        Location winnerTpLocation = LocationSerializerDeserializer.deserialize(config.getString("nether-pvp.winner-pvp-location"));
+        ConfigurationSection configurationSection = config.getConfigurationSection("nether-pvp");
+        Location winnerTpLocation = LocationSerializerDeserializer.deserialize(configurationSection.getString("winner-tp-location"));
+        System.out.println(winnerTpLocation.toString());
+        System.out.println(winner.getName());
         winner.teleport(winnerTpLocation);
     }
 

@@ -43,9 +43,12 @@ public class NetherPvpListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onDeathInNetherPvp(PlayerDeathEvent event) {
+        System.out.println(1);
         if (event.getEntity() == null) return;
+        System.out.println(2);
         if (!this.netherPvPQueueManager.isPlayerInArena(event.getEntity())) return;
-
-        this.netherPvPQueueManager.endMatch(event.getEntity(), event.getEntity().getKiller());
+        System.out.println(3);
+        if (event.getEntity().getKiller() == null) return;
+        this.netherPvPQueueManager.endMatch(event.getEntity().getKiller(), event.getEntity());
     }
 }
