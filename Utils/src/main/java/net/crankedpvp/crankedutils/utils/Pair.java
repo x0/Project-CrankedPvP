@@ -13,7 +13,12 @@ public class Pair<L, R> {
     private R right;
 
     public boolean contains(L value) {
-        return left.equals(value) || right.equals(value);
+        if (left == null && right == null) return false;
+        return (left != null && left.equals(value)) || (right != null && right.equals(value));
+    }
+
+    public boolean isEmpty() {
+        return left == null && right == null;
     }
 
     public void clear() {

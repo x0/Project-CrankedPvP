@@ -42,6 +42,7 @@ public class ConfigManager {
     public enum ConfigFile {
 
         BLOCKED_COMMANDS("blockedCommands.yml"),
+        SETTINGS("settings.yml"),
         ;
 
         private final String fileName;

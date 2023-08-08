@@ -28,6 +28,7 @@ import net.crankedpvp.crankedcore.managers.StaffChatManager;
 import net.crankedpvp.crankedcore.struct.crystals.EnchantEnum;
 import net.crankedpvp.crankedcore.struct.gifts.Gift;
 import net.crankedpvp.crankedcore.struct.kits.KitManager;
+import net.crankedpvp.crankedcore.struct.netherpvp.NetherPvPQueueManager;
 import net.crankedpvp.crankedcore.struct.reboot.Reboot;
 import net.crankedpvp.crankedcore.struct.typeadapters.GiftAdapterSerializer;
 import net.crankedpvp.crankedcore.struct.typeadapters.GiftsListAdapterSerializer;
@@ -66,6 +67,7 @@ public class CrankedCore extends JavaPlugin {
     private KitManager kitManager;
     private HelmetSkinManager helmetSkinManager;
     private GiveAwayManager giveAwayManager;
+    private NetherPvPQueueManager netherPvPQueueManager;
     @Setter
     private ProxyPatchTask proxyPatchTask;
 
@@ -101,6 +103,7 @@ public class CrankedCore extends JavaPlugin {
         this.configManager.setupFiles();
         this.commandBlockerManager.loadCommands(this);
         this.giveAwayManager = new GiveAwayManager(this);
+        this.netherPvPQueueManager = new NetherPvPQueueManager(this);
 
         this.setupEconomy();
         this.registerCommands();
@@ -131,6 +134,7 @@ public class CrankedCore extends JavaPlugin {
 
     private void registerListeners() {
         PluginUtils.registerListeners(this,
+                new NetherPvpListener(this),
                 new ChatListener(this),
                 new AntiBoatListener(),
                 new AntiMinecartListener(),
@@ -148,7 +152,7 @@ public class CrankedCore extends JavaPlugin {
                 new AutoFlyListener(),
                 new ExpBottleListener(),
                 new MoneyNoteListener(),
-                new EnderpearlStackListener(),
+//                new EnderpearlStackListener(),
                 new MOTDListener(),
                 new WarzoneClaimListener(),
                 new KillTitleMessageListener(),
@@ -180,6 +184,7 @@ public class CrankedCore extends JavaPlugin {
             return new TypeResult(enchantEnum, argument);
         });
 
+        this.commandManager.register(new NetherPvPCommand(this));
         this.commandManager.register(new BlessCommand(this));
         this.commandManager.register(new InvseeCommand(this));
         this.commandManager.register(new StaffChatCommand(this));
