@@ -32,6 +32,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, Weighable {
 
@@ -123,7 +124,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, W
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "ReaperSet");
 
-            if (Math.random() < hellTrapAbilityChance/100) {
+            if (ThreadLocalRandom.current().nextInt(101) < hellTrapAbilityChance) {
                 if (!PVPUtils.canPVP(attacker, (LivingEntity) attacked)) return;
 
                 if (CooldownUtils.isCooldownActive(attacker, "reaperAbility")) {
