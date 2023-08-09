@@ -31,8 +31,7 @@ public class CagePet extends Pet {
     private final int cageDuration = 7;
 
     @ConfigValue
-    private final int cooldown = 150;
-
+    private int cooldown = 150;
 
     @Override
     public String getName() {
