@@ -1,5 +1,6 @@
 package net.crankedpvp.leaderboards;
 
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.RandomUtils;
 import net.crankedpvp.crankedutils.utils.SortUtils;
 import net.crankedpvp.leaderboards.struct.Leaderboard;
@@ -35,6 +36,22 @@ public class LeaderboardsAPI {
         }
         list.add("&8&m------------------");
         leaderboardListMap.put(leaderboard, list);
+    }
+
+    public static List<String> getTopThreeAsStrings(Leaderboard leaderboard) {
+        List<String> list = new ArrayList<>();
+        Map<UUID, Double> map = SortUtils.sort(getUpdatedLeaderboardRankings(leaderboard));
+        int index = 1;
+        list.add(CC.translate(leaderboard.getSecondaryColor() + "Top 3 '" + leaderboard.getName() + "' Leaderboard"));
+        //list.add("&8&m------------------");
+        for(Map.Entry<UUID, Double> playerDoubleEntry : map.entrySet()) {
+            String value = playerDoubleEntry.getValue() % 1 == 0 ? format.format(playerDoubleEntry.getValue().intValue()) : decimalFormat.format(playerDoubleEntry.getValue());
+            list.add(" &7" + index + ". " + leaderboard.getPrimaryColor() + Bukkit.getOfflinePlayer(playerDoubleEntry.getKey()).getName() +
+                    " &7[" + leaderboard.getSecondaryColor() + value + "&7]");
+            if(index++==3) break;
+        }
+        //list.add("&8&m------------------");
+        return list;
     }
 
     public static void updateLeaderboard(String leaderboard) {

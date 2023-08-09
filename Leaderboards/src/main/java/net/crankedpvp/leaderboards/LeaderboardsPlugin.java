@@ -56,6 +56,7 @@ public class LeaderboardsPlugin extends JavaPlugin {
 
         this.registerListeners();
         new HologramUpdateTask().runTaskTimer(this, 60L, 10 * 20L);
+        //new BroadcastRandomLeaderboardTask().runTaskTimer(this, 10 * 20L, 10 * 60 * 20L);
     }
 
     private void registerListeners() {
