@@ -1,6 +1,7 @@
 package net.crankedpvp.combatlog.listeners;
 
 import com.lunarclient.bukkitapi.cooldown.LunarClientAPICooldown;
+import net.crankedpvp.combatlog.CombatTagAPI;
 import net.crankedpvp.combatlog.language.Language;
 import net.crankedpvp.combatlog.tasks.CombatTimer;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -98,6 +99,8 @@ public class CombatDamageListener implements Listener {
     }
 
     private void handleTagActions(Player combatPlayer) {
+        CombatTagAPI.putPlayerInCombat(combatPlayer);
+        /*
         if (combatPlayer == null) return;
 
         if (combatPlayer.getAllowFlight()) {
@@ -110,6 +113,8 @@ public class CombatDamageListener implements Listener {
 
         LunarClientAPICooldown.sendCooldown(combatPlayer, "CombatTag");
         CombatTimer.playersInCombat.put(combatPlayer, 0);
+
+         */
     }
 
 

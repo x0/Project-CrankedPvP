@@ -23,10 +23,10 @@ public class CombatlogPlugin extends JavaPlugin {
     private LanguageHandler languageHandler;
     private CommandManager commandManager;
     public void onEnable() {
-        LunarClientAPICooldown.registerCooldown(new LCCooldown("CombatTag", Long.parseLong(Language.COMBAT_DURATION.getValue()), Material.DIAMOND_SWORD));
         instance = this;
         this.languageHandler = new LanguageHandler(this);
         this.languageHandler.load();
+        LunarClientAPICooldown.registerCooldown(new LCCooldown("CombatTag", Long.parseLong(Language.COMBAT_DURATION.getValue()), Material.DIAMOND_SWORD));
         PluginUtils.registerListeners(this, new CombatDamageListener(), new CombatWhitelistedCommand());
         Bukkit.getScheduler().scheduleSyncRepeatingTask(this, new CombatTimer(), 20L, 20L);
         this.commandManager = new CommandManager(this);

@@ -1,5 +1,6 @@
 package net.crankedpvp.combatlog;
 
+import com.lunarclient.bukkitapi.cooldown.LunarClientAPICooldown;
 import net.crankedpvp.combatlog.language.Language;
 import net.crankedpvp.combatlog.tasks.CombatTimer;
 import net.crankedpvp.crankedutils.utils.CC;
@@ -16,11 +17,13 @@ public class CombatTagAPI {
             player.setFlying(false);
         }
 
+        LunarClientAPICooldown.sendCooldown(player, "CombatTag");
         CombatTimer.playersInCombat.put(player, 0);
         player.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
     }
 
     public static void removePlayerFromCombat(Player player) {
+        LunarClientAPICooldown.clearCooldown(player, "CombatTag");
         CombatTimer.playersInCombat.remove(player);
         player.sendMessage(CC.translate(Language.LEFT_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
     }
