@@ -26,7 +26,7 @@ public class Sugar extends BardEffect {
 
     @Override
     public int getHeldDuration() {
-        return 5;
+        return 7;
     }
 
     @Override

@@ -28,7 +28,7 @@ public class GhastTear extends BardEffect {
 
     @Override
     public int getHeldDuration() {
-        return 3;
+        return 5;
     }
 
     @Override

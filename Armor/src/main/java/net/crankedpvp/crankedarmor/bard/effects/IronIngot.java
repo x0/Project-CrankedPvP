@@ -28,7 +28,7 @@ public class IronIngot extends BardEffect {
 
     @Override
     public int getHeldDuration() {
-        return 3;
+        return 5;
     }
 
     @Override
