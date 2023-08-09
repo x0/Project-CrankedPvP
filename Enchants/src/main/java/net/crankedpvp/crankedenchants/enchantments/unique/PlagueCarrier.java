@@ -34,9 +34,9 @@ public class PlagueCarrier extends ArmorIncomingPVPDamageEventEnchant {
         double dmg = event.getFinalDamage();
         if (victim.getHealth() - dmg <= 0.0) {
             int radius = Math.round((float) enchantInfo.getLevel() * 1.5f);
-            ArrayList<LivingEntity> victims = new ArrayList<LivingEntity>();
+            ArrayList<LivingEntity> victims = new ArrayList<>();
             FPlayer fp = FPlayers.getInstance().getByPlayer(victim);
-            for (Entity ent : victim.getNearbyEntities((double) radius, (double) radius, (double) radius)) {
+            for (Entity ent : victim.getNearbyEntities(radius, radius, radius)) {
                 if (!(ent instanceof LivingEntity) || ent instanceof Player && FPlayers.getInstance().getByPlayer((Player) ent).getRelationTo(fp).isAtLeast(Relation.TRUCE))
                     continue;
                 victims.add((LivingEntity) ent);
@@ -46,7 +46,7 @@ public class PlagueCarrier extends ArmorIncomingPVPDamageEventEnchant {
             for (LivingEntity livingEntity : victims) {
                 if (!(livingEntity instanceof Player)) continue;
                 livingEntity.getWorld().playSound(livingEntity.getLocation(), Sound.CREEPER_HISS, 1.6f, 0.75f);
-                PotionEffectUtils.addPotionEffect((Player) livingEntity, PotionEffectType.POISON, enchantInfo.getLevel() >= 7 ? 1 : 0, "plague_carrier_poison_death", (2 + enchantInfo.getLevel()) * 20);
+                PotionEffectUtils.addPotionEffect((Player) livingEntity, PotionEffectType.POISON, enchantInfo.getLevel() >= 7 ? 1 : 0, "plague_carrier_poison_death", (2 + enchantInfo.getLevel()));
                 //livingEntity.addPotionEffect(new PotionEffect(PotionEffectType.POISON, (2 + enchantInfo.getLevel()) * 20, enchantInfo.getLevel() >= 7 ? 1 : 0));
             }
             for (int plagueCarriers = radius / 2; plagueCarriers > 0; --plagueCarriers) {
@@ -69,18 +69,18 @@ public class PlagueCarrier extends ArmorIncomingPVPDamageEventEnchant {
                 LivingEntity le = (LivingEntity)ent;
                 if(!(le instanceof Player))continue;
                 Player nearbyPlayer = (Player)le;
-                PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.POISON, level == 8 ? 2 : (level >= 4 ? 1 : 0), "plague_carrier_poison", level * 2 * 20);
+                PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.POISON, level == 8 ? 2 : (level >= 4 ? 1 : 0), "plague_carrier_poison", level * 2);
                 //le.addPotionEffect(new PotionEffect(PotionEffectType.POISON, level * 2 * 20, level == 8 ? 2 : (level >= 4 ? 1 : 0)));
                 if (level >= 3) {
-                    PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.BLINDNESS, level == 8 ? 2 : (level >= 4 ? 1 : 0), "plague_carrier_blindness", level * 2 * 20);
+                    PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.BLINDNESS, level == 8 ? 2 : (level >= 4 ? 1 : 0), "plague_carrier_blindness", level * 2);
                     //le.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, level * 2 * 20, level == 8 ? 2 : (level >= 4 ? 1 : 0)));
                 }
                 if (level >= 6) {
-                    PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.WEAKNESS, level == 8 ? 2 : 1, "plague_carrier_weakness", level * 2 * 20);
+                    PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.WEAKNESS, level == 8 ? 2 : 1, "plague_carrier_weakness", level * 2);
                     //le.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, level * 2 * 20, level == 8 ? 2 : 1));
                 }
                 if (level != 8) continue;
-                PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.SLOW, 2, "plague_carrier_slow", level * 2 * 20);
+                PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.SLOW, 2, "plague_carrier_slow", level * 2);
                 //le.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, level * 2 * 20, 2));
             }
             event.getEntity().remove();
