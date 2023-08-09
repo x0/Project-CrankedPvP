@@ -17,7 +17,7 @@ public class Inquisitive extends Enchant {
     public void runStackedMobDeathEvent(StackedMobDeathEvent event, int level) {
         double expDropped = event.getExp(event.getEntity().getType());
         Player player = (Player) event.getDamager();
-        double multiplier = LuckpermUtils.getRanks(player).contains("satan") ? 1.5 : 1.0;
+        double multiplier = LuckpermUtils.playerHasRank(player, "satan") ? 1.5 : 1.0;
         CacheStorage.getCacheStorage().getPlayerCache(player).addExp(multiplier * (int) (((expDropped * (1+(0.1 * level))) * (1 + Math.random()))) );
     }
 }
