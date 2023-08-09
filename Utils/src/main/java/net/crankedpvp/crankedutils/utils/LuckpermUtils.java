@@ -30,6 +30,11 @@ public class LuckpermUtils {
 
 
 
+    public static boolean playerHasRank(Player player, String rank) {
+        List<String> ranks = LuckpermUtils.getRanks(player);
+        if(ranks.isEmpty()) return false;
+        return ranks.contains(rank);
+    }
 
     public static User getLpUser(Player player) {
         return lpUserManager.getUser(player.getUniqueId());
