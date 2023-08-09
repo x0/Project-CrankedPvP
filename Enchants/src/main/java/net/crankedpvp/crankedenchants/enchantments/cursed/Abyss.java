@@ -7,6 +7,8 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.ArmorIncomingPVPDamag
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
+import net.crankedpvp.crankedutils.utils.Arrow;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -34,9 +36,10 @@ public class Abyss extends ArmorIncomingPVPDamageEventEnchant {
             for (Player enemy : PVPUtils.getNearbyEnemyPlayersExceptPlayer(victim, 6)) {
                 AbyssCache abyssCache = CacheUtils.getAbyssCache(enemy);
                 abyssCache.applyAbyssEffect(enemy, enchantInfo.getLevel());
+                enemy.sendMessage(CC.translate("&4&lAbyss &8" + Arrow.arrow() + " &7You have been frozen by &4" + victim.getName() + "'s &7abyss enchantment"));
 
             }
-            super.registerCooldown(victim, 30);
+            super.registerCooldown(victim, 45);
         }
     }
 
