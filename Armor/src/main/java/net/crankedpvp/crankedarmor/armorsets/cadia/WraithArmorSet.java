@@ -8,9 +8,7 @@ import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
 import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.interfaces.Weighable;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.CooldownUtils;
-import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
@@ -148,6 +146,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword, W
         //if (attacked.getWorld().getName().equals(ArcadeAPI.WORLD_NAME)) return;
         if(CooldownUtils.isCooldownActive(attacked, "WraithAbilityCooldown")) return;
         if (Math.random() < wraithAbilityChance / 100) {
+            TitleUtils.sendTitle(attacked, CC.translate("&d&lDimensional Rift"), CC.translate("&7&o(( 1.75x DMG for " + this.abilityDuration + " ))"), 0, 2, 1);
             CooldownUtils.registerCooldown(attacked, new WraithAbilityCooldown(this.abilityCooldown));
             for (Player other : Bukkit.getOnlinePlayers()) {
                 if (other.getUniqueId() == attacked.getUniqueId()) continue;
