@@ -45,7 +45,11 @@ public class Silence extends WeaponDamageEventEnchant {
 
         Player victimPlayer = (Player) victimEntity;
 
-        if (Math.random() < this.procChance * level) {
+        double extraProcChance = 0;
+        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "yorukazu")) {
+            extraProcChance+=15;
+        }
+        if (Math.random() < (this.procChance * level) * (1+(extraProcChance/100))) {
             SilenceCache silenceCache = CacheUtils.getSilenceCache(victimPlayer);
             if (silenceCache.isSilenced()) return;
 
