@@ -4,7 +4,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.event.server.ServerCommandEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -46,6 +45,10 @@ public class ProxyPatchTask extends BukkitRunnable {
                 "revclts",
                 "xeyshh",
                 "_Caramelii",
+                "ASUSRTX2080Ti",
+                "SussyShare",
+                "TxFo",
+                "Mzhy",
                 "CosmiKazie",
                 "Aloriie",
                 "Hurrache",
@@ -58,6 +61,10 @@ public class ProxyPatchTask extends BukkitRunnable {
                 "intercaetera",
                 "babiw",
                 "WhyYouReadThis",
+                "Coucher",
+                "TheWatcherr",
+                "Relohd",
+                "tomarto",
                 "Blocklist",
                 "dumme0504",
                 "Aestheitc",
