@@ -172,7 +172,7 @@ public class CrashTask {
         plugin.getServer().getScheduler().runTaskLater(plugin, this::initializeGame, 20 * 6L); // 6 seconds
         addLast100XToGui();
         setupCrashGame();
-        ifFinalCrashOver(10);
+        //ifFinalCrashOver(10);
 
         crashManager.getRecentCrashes().add(crashManager.getFinalCrashX());
         if(crashManager.getRecentCrashes().size() >= 12) crashManager.getRecentCrashes().remove(0);

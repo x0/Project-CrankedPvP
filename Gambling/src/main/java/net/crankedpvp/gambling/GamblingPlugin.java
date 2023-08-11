@@ -18,7 +18,6 @@ import net.crankedpvp.gambling.dice.commands.DiceCommand;
 import net.crankedpvp.gambling.jackpot.commands.CommandJackpot;
 import net.crankedpvp.gambling.jackpot.listeners.JackpotListener;
 import net.crankedpvp.gambling.jackpot.struct.JackpotManager;
-import net.crankedpvp.gambling.mines.commands.MinesCommand;
 import net.crankedpvp.gambling.tower.commands.TowerCommand;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
