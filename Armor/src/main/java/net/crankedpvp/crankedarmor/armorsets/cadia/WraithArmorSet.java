@@ -146,7 +146,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword, W
         //if (attacked.getWorld().getName().equals(ArcadeAPI.WORLD_NAME)) return;
         if(CooldownUtils.isCooldownActive(attacked, "WraithAbilityCooldown")) return;
         if (Math.random() < wraithAbilityChance / 100) {
-            TitleUtils.sendTitle(attacked, CC.translate("&d&lDimensional Rift"), CC.translate("&7&o(( 1.75x DMG for " + this.abilityDuration + " ))"), 0, 2, 1);
+            TitleUtils.sendTitle(attacked, CC.translate("&d&lDimensional Rift"), CC.translate("&7&o(( 1.75x DMG for " + this.abilityDuration + "s ))"), 0, 2, 1);
             CooldownUtils.registerCooldown(attacked, new WraithAbilityCooldown(this.abilityCooldown));
             for (Player other : Bukkit.getOnlinePlayers()) {
                 if (other.getUniqueId() == attacked.getUniqueId()) continue;
