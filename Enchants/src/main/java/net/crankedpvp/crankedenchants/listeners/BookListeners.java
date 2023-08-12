@@ -65,6 +65,11 @@ public class BookListeners implements Listener {
         if (enchantment == null) return;
 
         BookBuilder bookBuilder = new BookBuilder(enchantment);
+
+        if (bookBuilder.getBookLevel() > enchantment.getMax()) {
+            event.getPlayer().sendMessage(CC.translate("&d&lEnchantments&8 " + Arrow.arrow() + " &7You cannot apply books above the max level."));
+        }
+
         ItemStack book = bookBuilder.build();
         EnchantTier tier = bookBuilder.getBookEnchantment().getTier();
         player.getInventory().addItem(book);

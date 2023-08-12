@@ -25,6 +25,7 @@ public class OmniBlackScrollUI {
                 .rows(this.getAmountOfRows(enchants.size()))
                 .create();
         enchants.forEach((enchantment, level) -> {
+            if (level > enchantment.getMax()) return;
             this.gui.addItem(this.getBookItem(enchantment, level, event));
         });
     }
