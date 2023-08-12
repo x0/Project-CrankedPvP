@@ -60,7 +60,7 @@ public class FactionLogsGUI {
                             break;
                         case PLAYER_JOIN:
                             PlayerJoin playerJoin = (PlayerJoin) log;
-                            if (playerJoin.getPlayerJoinReason() == null) return;
+                            if (playerJoin.getPlayerJoinReason() == null) break;
                             item.addLoreLine(CC.translate(prefix + Bukkit.getOfflinePlayer(UUID.fromString(playerJoin.getUuid())).getName() + " &7join the faction due to &e" + playerJoin.getPlayerJoinReason().name().toLowerCase() + "&7. &8(&7" + TimeDateUtils.splitToComponentTimes((System.currentTimeMillis() - log.getTime()) / 1000) + "ago&8)"));
                             break;
                         case PLAYER_LEAVE:

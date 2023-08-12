@@ -55,4 +55,9 @@ public class FactionListeners implements Listener {
         if (event.isCancelled()) return;
         FactionsLogsAPI.log(event.getFaction().getId(), new FactionRename(event.getPlayer().getUniqueId(), event.getOldFactionTag(), event.getFactionTag()));
     }
+
+    @EventHandler
+    public void onFactionCreate(FactionCreateEvent event) {
+        FactionsLogsAPI.getFactionLogs(event.getFaction()).clear();
+    }
 }
