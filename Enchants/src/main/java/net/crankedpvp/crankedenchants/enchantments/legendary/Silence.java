@@ -1,10 +1,13 @@
 package net.crankedpvp.crankedenchants.enchantments.legendary;
 
 import net.crankedpvp.adminweapons.AdminWeaponsAPI;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.events.EnchantProcOnEntityEvent;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
+import net.crankedpvp.crankedenchants.struct.cache.cooldowns.DragonReflectSilenceCooldown;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.SilenceCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Silenceable;
@@ -13,6 +16,7 @@ import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedmasks.CrankedMasksAPI;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.StarItemsPlugin;
 import org.bukkit.Bukkit;
@@ -21,6 +25,8 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+
+import java.util.concurrent.ThreadLocalRandom;
 
 public class Silence extends WeaponDamageEventEnchant {
 
@@ -32,6 +38,15 @@ public class Silence extends WeaponDamageEventEnchant {
     private String messageAttacker = "&5&l* SILENCE &7[{duration}s]&5&l *";
     @ConfigValue
     private String messageVictim = "&5&l* SILENCED &7[{duration}s]&5&l *";
+
+    @ConfigValue
+    private int dragonSetReflectSilenceCooldown = 15;
+
+    @ConfigValue
+    private int dragonSetReflectSilenceChance = 20;
+
+    @ConfigValue
+    private String dragonSetReflectSilenceMessage = "&d&lDragon &8➥ &7You have reflected your opponents &6silence &7enchant";
 
     public Silence() {
         super("Silence", EnchantTier.LEGENDARY, 4, GearType.SWORD, "Chance to stop activation of your enemies enchants.");
@@ -50,8 +65,20 @@ public class Silence extends WeaponDamageEventEnchant {
             extraProcChance+=15;
         }
         if (Math.random() < (this.procChance * level) * (1+(extraProcChance/100))) {
+
+
             SilenceCache silenceCache = CacheUtils.getSilenceCache(victimPlayer);
             if (silenceCache.isSilenced()) return;
+
+
+            ArmorSet armorSet = CrankedArmorAPI.getCurrentArmorSet(victimPlayer);
+            if(armorSet!= null && armorSet.getID().equals("dragon") && ThreadLocalRandom.current().nextInt(101) < (this.dragonSetReflectSilenceChance)) {
+                if(!CooldownUtils.isCooldownActive(victimPlayer, "dragonreflectsilence")) {
+                    CooldownUtils.registerCooldown(victimPlayer, new DragonReflectSilenceCooldown("dragonreflectsilence", this.dragonSetReflectSilenceCooldown));
+                    this.runEntityDamageByEntityEvent(event, attacker, victimPlayer, level);
+                    victimPlayer.sendMessage(CC.translate(this.dragonSetReflectSilenceMessage));
+                }
+            }
 
             if(CrankedMasksAPI.hasMaskEquipped(victimPlayer, "antisilence") && Math.random() <= 0.1) {
                 victimPlayer.sendMessage(CC.translate("&f&l* ANTI SILENCE &7[BLOCKED SILENCE]&f&l *"));

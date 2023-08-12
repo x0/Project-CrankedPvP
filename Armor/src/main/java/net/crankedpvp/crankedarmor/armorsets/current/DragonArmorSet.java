@@ -26,7 +26,7 @@ import java.util.Objects;
 
 public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword, Heroic, Weighable {
 
-    private final double damagePercentIncreaseToPlayers = 30;
+    private final double damagePercentIncreaseToPlayers = 15;
 
 
     private final double damagePercentDecreaseFromPlayers = 20;
