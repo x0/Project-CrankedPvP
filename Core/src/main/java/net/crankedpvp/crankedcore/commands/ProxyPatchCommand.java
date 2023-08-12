@@ -7,6 +7,7 @@ import me.mattstudios.mf.annotations.SubCommand;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.tasks.ProxyPatchTask;
+import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.command.CommandSender;
 
 @Command("proxypatch")
@@ -29,6 +30,7 @@ public class ProxyPatchCommand extends CommandBase {
     public void startCommand(final CommandSender commandSender) {
         this.plugin.setProxyPatchTask(new ProxyPatchTask());
         this.plugin.getProxyPatchTask().runTaskTimer(this.plugin, 60L, 20L);
+        commandSender.sendMessage(CC.translate("&aAttempting to fix proxy for: &f" + this.plugin.getProxyPatchTask().getPlayerNames().size() + " players"));
     }
 
     @SubCommand("restart")
@@ -37,6 +39,7 @@ public class ProxyPatchCommand extends CommandBase {
         this.plugin.getProxyPatchTask().end();
         this.plugin.setProxyPatchTask(new ProxyPatchTask());
         this.plugin.getProxyPatchTask().runTaskTimer(this.plugin, 60L, 20L);
+        commandSender.sendMessage(CC.translate("&aAttempting to fix proxy for: &f" + this.plugin.getProxyPatchTask().getPlayerNames().size() + " players"));
     }
 
     @SubCommand("stop")

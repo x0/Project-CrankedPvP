@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedcore.tasks;
 
+import lombok.Getter;
 import org.bukkit.Bukkit;
 import org.bukkit.event.server.ServerCommandEvent;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -12,6 +13,7 @@ public class ProxyPatchTask extends BukkitRunnable {
 
     private int count = 0;
 
+    @Getter
     private List<String> playerNames;
 
     public ProxyPatchTask() {
@@ -28,6 +30,7 @@ public class ProxyPatchTask extends BukkitRunnable {
                 "Hushpuppyzac",
                 "niaT_T",
                 "Keybinded",
+                "RIPMONARCHY",
                 "Encapsulated",
                 "Fuddruckers",
                 "huric4ne",
@@ -42,6 +45,27 @@ public class ProxyPatchTask extends BukkitRunnable {
                 "waiferthin",
                 "DarthVaderJonah",
                 "poisonz",
+                "aretist",
+                "bracken",
+                "brackert",
+                "dogtamer",
+                "balader",
+                "koining",
+                "plezz",
+                "doglover1",
+                "apesh1t",
+                "sistertoucher",
+                "ravagedpvp",
+                "slennn",
+                "qrack",
+                "tantra",
+                "juicyass",
+                "mwkd",
+                "meong",
+                "fatest",
+                "fpsproblems",
+                "thebetterpvper",
+                "ohzesmypet",
                 "revclts",
                 "xeyshh",
                 "_Caramelii",
