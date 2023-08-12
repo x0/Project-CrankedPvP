@@ -6,6 +6,8 @@ import net.coreprotect.CoreProtect;
 import net.coreprotect.CoreProtectAPI;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EntityUtils;
+import net.crankedpvp.factionlogs.struct.impl.SpawnerPlace;
+import net.crankedpvp.factionlogs.utils.FactionsLogsAPI;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.data.spawners.SpawnerData;
 import net.crankedpvp.spawners.events.SpawnerPlaceEvent;
@@ -128,9 +130,9 @@ public class MobSpawnerListener implements Listener {
         this.coreProtectAPI.logPlacement(event.getPlayer().getName(), event.getBlockPlaced().getLocation(), event.getBlockPlaced().getType(), event.getBlockPlaced().getData());
 
         FPlayer fPlayer = FPlayers.getInstance().getByPlayer(event.getPlayer());
-/*        if (!fPlayer.getFaction().isWilderness()) {
+        if (!fPlayer.getFaction().isWilderness()) {
             FactionsLogsAPI.log(fPlayer.getFaction().getId(), new SpawnerPlace(amount, location, type, fPlayer.getPlayer().getUniqueId()));
-        }*/
+        }
         event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.NOTE_PLING, 10f, 10f);
 
     }
