@@ -42,6 +42,7 @@ public class DestroyCoreListener implements Listener {
 
         if(this.manager.getHealth() <= 0) {
             LeaderboardsAPI.getPlayerStats(player.getUniqueId()).incrementCoresBroken();
+            this.sendFirework();
             this.manager.endEvent();
             int max = ThreadLocalRandom.current().nextInt(3, 14);
             Bukkit.broadcastMessage("");
@@ -49,7 +50,6 @@ public class DestroyCoreListener implements Listener {
             Bukkit.broadcastMessage(CC.translate(" &6• &eBroken By: &f" + player.getDisplayName()));
             Bukkit.broadcastMessage(CC.translate(" &6• &eRewards: &f" + max + " Items"));
             Bukkit.broadcastMessage("");
-            this.sendFirework();
             int current = 0;
             while (current != max) {
                 if(current >= max-2) {

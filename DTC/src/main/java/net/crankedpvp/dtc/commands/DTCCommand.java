@@ -6,6 +6,7 @@ import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.dtc.DTCPlugin;
 import net.crankedpvp.dtc.struct.DTCManager;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -61,7 +62,9 @@ public class DTCCommand extends CommandBase {
     @Alias({"forcestart", "begin"})
     @Permission("cranked.admin")
     public void startCommand(final CommandSender commandSender) {
-        commandSender.sendMessage(CC.translate(DTCManager.prefix + "&7Successfully started a DTC event at: " + LocationUtils.locationToFancy(this.plugin.getDtcManager().startEvent())));
+        Location location = this.plugin.getDtcManager().startEvent();
+        if(location == null) return;
+        commandSender.sendMessage(CC.translate(DTCManager.prefix + "&7Successfully started a DTC event at: " + LocationUtils.locationToFancy(location)));
         SoundUtils.tryPlaySuccessSound(commandSender);
     }
 
