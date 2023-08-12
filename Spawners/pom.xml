@@ -67,6 +67,11 @@
             <groupId>net.crankedpvp</groupId>
         </dependency>
         <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>FactionLogs</artifactId>
+            <version>1.0</version>
+        </dependency>
+        <dependency>
             <artifactId>Enchants</artifactId>
             <groupId>net.crankedpvp</groupId>
         </dependency>

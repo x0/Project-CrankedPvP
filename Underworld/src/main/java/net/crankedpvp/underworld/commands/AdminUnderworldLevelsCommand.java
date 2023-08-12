@@ -11,7 +11,6 @@ import net.crankedpvp.underworld.inventories.players.UnderworldLevelsUI;
 import net.crankedpvp.underworld.struct.config.ConfigManager;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
 import net.crankedpvp.underworld.struct.items.UnderworldLevelSkip;
-import net.crankedpvp.underworld.struct.items.WaveSpawnerItem;
 import net.crankedpvp.underworld.struct.levels.UnderworldLevelManager;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayerManager;
@@ -60,7 +59,7 @@ public class AdminUnderworldLevelsCommand extends CommandBase {
 
     @SubCommand("levelskip")
     @Permission("cranked.admin")
-    @WrongUsage("&c/uwlevel additem <amount> [player]")
+    @WrongUsage("&c/uwlevel levelskip <amount> [player]")
     public void onLevelSkipItemCommand(final CommandSender sender, final Integer amount, @Optional Player player) {
         if (player != null) {
             PlayerUtils.giveOrDropProtectedItem(player, UnderworldLevelSkip.getItem(amount), 10);

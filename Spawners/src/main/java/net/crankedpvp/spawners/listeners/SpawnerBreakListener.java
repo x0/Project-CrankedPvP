@@ -9,6 +9,8 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EntityUtils;
 import net.crankedpvp.customexplosions.listeners.CreeperListener;
 import net.crankedpvp.customexplosions.struct.CreeperTypes;
+import net.crankedpvp.factionlogs.struct.impl.SpawnerBreak;
+import net.crankedpvp.factionlogs.utils.FactionsLogsAPI;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.data.spawners.SpawnerData;
 import net.crankedpvp.spawners.events.SpawnerBreakEvent;
@@ -39,7 +41,6 @@ public class SpawnerBreakListener implements Listener {
     }
 
 
-    //TODO: fix this (Class cast exception)
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onExplode(EntityExplodeEvent event) {
         double chance = event.getEntity() instanceof TNTPrimed ? 0.20 : event.getEntity() instanceof Creeper ? 0.30 : 0;
@@ -126,9 +127,9 @@ public class SpawnerBreakListener implements Listener {
                     collector.scanSpawners(collector.getLocation());
                 }*/
                 FPlayer fPlayer = FPlayers.getInstance().getByPlayer(event.getPlayer());
-/*                if (!fPlayer.getFaction().isWilderness()) {
+                if (!fPlayer.getFaction().isWilderness()) {
                     FactionsLogsAPI.log(fPlayer.getFaction().getId(), new SpawnerBreak(amount, event.getBlock().getLocation(), type, fPlayer.getPlayer().getUniqueId()));
-                }*/
+                }
             }
         }
     }

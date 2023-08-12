@@ -152,7 +152,7 @@ public class CrankedCore extends JavaPlugin {
                 new AutoFlyListener(),
                 new ExpBottleListener(),
                 new MoneyNoteListener(),
-//                new EnderpearlStackListener(),
+                new EnderpearlStackListener(),
                 new MOTDListener(),
                 new WarzoneClaimListener(),
                 new KillTitleMessageListener(),
