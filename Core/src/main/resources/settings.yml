@@ -1,3 +1,4 @@
+nether-increase-amount-percent: 30
 nether-pvp:
   corner1: 'world_nether:26.5:33:-50.5:-45:0'
   corner2: 'world_nether:3.5:33:-73.5:-45:0'

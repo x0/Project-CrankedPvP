@@ -167,6 +167,7 @@ public class CrankedCore extends JavaPlugin {
                 new CrystalListener(),
                 new AntiDoorHitListener(),
                 new SandWandItem(this),
+                new NetherDamageListener(),
                 new IceWandItem(),
                 new MagicalLavaBucketItem(this),
                 new MagicalWaterBucketItem(),
