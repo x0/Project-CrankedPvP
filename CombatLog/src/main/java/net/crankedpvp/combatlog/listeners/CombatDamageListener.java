@@ -29,6 +29,7 @@ public class CombatDamageListener implements Listener {
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         //if (event.getEntity().getWorld().getName().equals("world_arenas")) return;
 
+        if(event.getDamage() <= 0) return;
         Player victim = null;
         Player attacker = null;
 
