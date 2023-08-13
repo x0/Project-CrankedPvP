@@ -25,6 +25,7 @@ public class ApplyStarItemExtractorListener implements Listener {
         if(event.getCurrentItem() == null || event.getCurrentItem().getType() == Material.AIR) return;
         if(event.getCursor() == null || event.getCursor().getType() == Material.AIR) return;
 
+        if(event.isCancelled()) return;
         ItemStack cursor = event.getCursor();
         if(!StarItemsAPI.isStarItemExtractor(event.getCursor())) return;
         StarItem starItem = StarItemsAPI.getEquippedStarItem(event.getCurrentItem());

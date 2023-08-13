@@ -152,7 +152,7 @@ public class SoulListener implements Listener {
         if (!CrankedEnchantsAPI.isSoulGem(event.getItem())) return;
         Player player = event.getPlayer();
         int slot = player.getInventory().getHeldItemSlot();
-
+        if(event.isCancelled()) return;
         SoulGemBuilder soulGemBuilder = new SoulGemBuilder(event.getItem());
 
         if (!this.soulManager.isInSoulMode(player) && soulGemBuilder.getSouls() <= 0) {

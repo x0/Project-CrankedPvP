@@ -30,6 +30,7 @@ public class TinkererListeners implements Listener {
         if (event.getCurrentItem() == null) return;
         if (!event.getInventory().getName().equals(" You | Tinkerer")) return;
         if (!(event.getClickedInventory() instanceof PlayerInventory) && !event.getClickedInventory().getName().equals(" You | Tinkerer")) return;
+        if(event.isCancelled()) return;
         event.setCancelled(true);
 
         if (event.getCurrentItem() == null) return;

@@ -114,6 +114,7 @@ public class ItemListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
+        if(event.isCancelled()) return;
         if (!CrankedEnchantsAPI.isHeroicBlackScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
             return;
 
@@ -150,6 +151,7 @@ public class ItemListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
+        if(event.isCancelled()) return;
         if (!CrankedEnchantsAPI.isOmniBlackScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
             return;
 
@@ -178,6 +180,7 @@ public class ItemListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
+        if(event.isCancelled()) return;
         if (!CrankedEnchantsAPI.isBlackScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
             return;
 
@@ -228,6 +231,7 @@ public class ItemListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
+        if(event.isCancelled()) return;
         if (!CrankedEnchantsAPI.isEnchantmentOrb(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
             return;
 
@@ -264,6 +268,7 @@ public class ItemListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
+        if(event.isCancelled()) return;
         if (!CrankedEnchantsAPI.isWhiteScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
             return;
 
@@ -286,6 +291,7 @@ public class ItemListener implements Listener {
         if (event.getItem() == null || event.getItem().getType() == Material.AIR) return;
         if (!CrankedEnchantsAPI.isWhiteScroll(event.getItem())) return;
 
+        if(event.isCancelled()) return;
         event.setCancelled(true);
         event.getPlayer().updateInventory();
     }
@@ -296,6 +302,7 @@ public class ItemListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
+        if(event.isCancelled()) return;
         if (!CrankedEnchantsAPI.isTransmogScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
             return;
 
@@ -318,8 +325,10 @@ public class ItemListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
+        if(event.isCancelled()) return;
         if (!CrankedEnchantsAPI.isRandomizationScroll(event.getCursor()) || !CrankedEnchantsAPI.isEnchantBook(event.getCurrentItem()))
             return;
+
 
         BookBuilder bookBuilder = new BookBuilder(event.getCurrentItem());
         RandomizationScrollBuilder randomizationScrollBuilder = new RandomizationScrollBuilder(event.getCursor());
@@ -339,6 +348,7 @@ public class ItemListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
+        if(event.isCancelled()) return;
         if (!CrankedEnchantsAPI.isSoulTracker(event.getCursor()) || !ItemUtils.isWeapon(event.getCurrentItem()))
             return;
 
