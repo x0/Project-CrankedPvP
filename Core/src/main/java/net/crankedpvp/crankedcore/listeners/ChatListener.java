@@ -141,7 +141,7 @@ public class ChatListener  implements Listener {
                     "&4&lUser: &f" + player.getName() + " \n" +
                             "&8 • &cNick: &f" + player.getDisplayName() + " \n" +
                             "&8 • &cFaction: &f" +faction.getTag() + " \n" +
-                            "&8 • &cLunar Client: &f" + (LunarClientAPI.getInstance().isRunningLunarClient(player) ? ChatColor.GREEN.toString() + ChatColor.BOLD + "✓" : ChatColor.RED.toString() + ChatColor.BOLD + "✗") + " \n\n" +
+                            "&8 • &cLunar Client: &f" + (LunarClientAPI.getInstance().isRunningLunarClient(player) ? ChatColor.GREEN.toString() + ChatColor.BOLD + "✓" : ChatColor.RED.toString() + ChatColor.BOLD + "✗") + " \n" +
                             "&8 • &cBalance: &a$" + NumberUtils.formatMoney(EconomyUtils.getBalance(player)) + " \n" +
                             "&8 • &cLogged in: &f" + DateUtil.formatDateDiff(EssentialsUtils.getEssentials().getUser(player).getLastLogin()) + " ago" + " \n" + " \n" +
                             "&7&oClick to see when the player logged online",

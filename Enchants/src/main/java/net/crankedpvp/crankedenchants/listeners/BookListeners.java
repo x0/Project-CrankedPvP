@@ -49,7 +49,7 @@ public class BookListeners implements Listener {
         if (!CrankedEnchantsAPI.isRandomEnchantBook(event.getItem())) return;
 
         Player player = event.getPlayer();
-        if(event.isCancelled()) return;
+        //if(event.isCancelled()) return;
         if (!InventoryUtils.hasAvailableSlot(player)) {
             Language.FULL_INVENTORY.send(player);
             player.playSound(player.getLocation(), Sound.VILLAGER_NO, 0.7f, 1.4f);
@@ -102,7 +102,8 @@ public class BookListeners implements Listener {
         if (event.getCurrentItem() == null || event.getCursor() == null) return;
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
-        if(event.isCancelled()) return;
+        //if(event.isCancelled()) return;
+        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
         if (!CrankedEnchantsAPI.isEnchantBook(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem())) return;
         if (player.getWorld().getName().contains("underworld")) return;
 

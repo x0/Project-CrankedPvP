@@ -28,7 +28,10 @@
             <artifactId>Utils</artifactId>
             <groupId>net.crankedpvp</groupId>
         </dependency>
-
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>LunarAPI</artifactId>
+        </dependency>
         <dependency>
             <artifactId>ChatTitles</artifactId>
             <groupId>net.crankedpvp</groupId>

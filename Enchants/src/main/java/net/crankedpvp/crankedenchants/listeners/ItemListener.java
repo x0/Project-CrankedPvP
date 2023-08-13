@@ -114,7 +114,9 @@ public class ItemListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
-        if(event.isCancelled()) return;
+        //if(event.isCancelled()) return;
+        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+
         if (!CrankedEnchantsAPI.isHeroicBlackScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
             return;
 
@@ -151,7 +153,9 @@ public class ItemListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
-        if(event.isCancelled()) return;
+        //if(event.isCancelled()) return;
+        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+
         if (!CrankedEnchantsAPI.isOmniBlackScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
             return;
 
@@ -180,7 +184,9 @@ public class ItemListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
-        if(event.isCancelled()) return;
+        //if(event.isCancelled()) return;
+        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+
         if (!CrankedEnchantsAPI.isBlackScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
             return;
 
@@ -231,7 +237,9 @@ public class ItemListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
-        if(event.isCancelled()) return;
+        //if(event.isCancelled()) return;
+        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+
         if (!CrankedEnchantsAPI.isEnchantmentOrb(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
             return;
 
@@ -268,7 +276,9 @@ public class ItemListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
-        if(event.isCancelled()) return;
+        //if(event.isCancelled()) return;
+        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+
         if (!CrankedEnchantsAPI.isWhiteScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
             return;
 
@@ -302,7 +312,9 @@ public class ItemListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
-        if(event.isCancelled()) return;
+        //if(event.isCancelled()) return;
+        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+
         if (!CrankedEnchantsAPI.isTransmogScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
             return;
 
@@ -325,7 +337,9 @@ public class ItemListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
-        if(event.isCancelled()) return;
+        //if(event.isCancelled()) return;
+        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+
         if (!CrankedEnchantsAPI.isRandomizationScroll(event.getCursor()) || !CrankedEnchantsAPI.isEnchantBook(event.getCurrentItem()))
             return;
 
@@ -348,7 +362,9 @@ public class ItemListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
-        if(event.isCancelled()) return;
+        //if(event.isCancelled()) return;
+        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+
         if (!CrankedEnchantsAPI.isSoulTracker(event.getCursor()) || !ItemUtils.isWeapon(event.getCurrentItem()))
             return;
 

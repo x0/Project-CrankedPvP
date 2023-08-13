@@ -11,8 +11,9 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 
 public class CombineSpawnersInventoryListener implements Listener {
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onClick(InventoryClickEvent event) {
+        if (event.isCancelled()) return;
         if (event.getCurrentItem() != null && event.getCursor() != null) {
             if (event.getCurrentItem().getType() != Material.MOB_SPAWNER
                     || event.getCursor().getType() != Material.MOB_SPAWNER) {

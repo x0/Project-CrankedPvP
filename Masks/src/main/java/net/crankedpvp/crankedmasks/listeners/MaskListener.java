@@ -72,7 +72,9 @@ public class MaskListener implements Listener {
     public void onRemoveMask(InventoryClickEvent event) {
         if (!ItemUtils.isHelmet(event.getCurrentItem())) return;
         ItemStack clicked = event.getCurrentItem();
-        if(event.isCancelled()) return;
+        //if(event.isCancelled()) return;
+        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+
         if (event.getClick() != ClickType.RIGHT) return;
         if (!ItemUtils.isAirOrNull(event.getCursor())) return;
         if (CooldownUtils.isCooldownActive((Player) event.getWhoClicked(),"maskClickCooldown")) return;
@@ -169,7 +171,9 @@ public class MaskListener implements Listener {
     public void onMaskApply(InventoryClickEvent event) {
         ItemStack cursor = event.getCursor();
         ItemStack clicked = event.getCurrentItem();
-        if(event.isCancelled()) return;
+        //if(event.isCancelled()) return;
+        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+
         if (ItemUtils.isAirOrNull(cursor)) return;
         if (!ItemUtils.isHelmet(clicked)) return;
         if (CrankedMasksAPI.itemHasMaskEquipped(clicked)) return;
