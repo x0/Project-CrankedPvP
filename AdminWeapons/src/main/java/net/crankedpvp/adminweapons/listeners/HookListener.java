@@ -20,7 +20,7 @@ public class HookListener implements Listener {
         this.configManager = plugin.getConfigManager();
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void hookDamageListener(EntityDamageByEntityEvent event) {
         if(event.getEntity() == null || !(event.getEntity() instanceof Player)) return;
         if(event.getDamager() == null || !(event.getDamager() instanceof Player)) return;
