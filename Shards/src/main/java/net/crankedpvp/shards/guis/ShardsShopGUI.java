@@ -19,6 +19,9 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 
 @Getter
@@ -44,7 +47,9 @@ public class ShardsShopGUI {
         }));
             this.shardsGUI.updateItem(6, 5, new GuiItem(createUserInfoItem(shardsUser)));
 
-        for (Map.Entry<ItemStack, Double> entry : ShardsPlugin.getInstance().getShardsShopManager().getShopItems().entrySet()) {
+        List<Map.Entry<ItemStack, Double>> entries =  new ArrayList<>(ShardsPlugin.getInstance().getShardsShopManager().getShopItems().entrySet());
+        entries.sort(Comparator.comparing((itemStackIntegerEntry -> itemStackIntegerEntry.getKey().getType().name())));
+        for (Map.Entry<ItemStack, Double> entry : entries) {
             double price = entry.getValue();
             ItemStack item = entry.getKey();
             this.shardsGUI.addItem(new GuiItem(createXpShopItem(item.clone(), price), event -> {

@@ -4,6 +4,7 @@ import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -21,7 +22,8 @@ import java.util.List;
 
 public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener, Heroic, Weighable {
 
-    private final double damagePercentIncreaseToPlayers = 15;
+    @ConfigValue
+    private double damagePercentIncreaseToPlayers = 18;
 
 
     @Override

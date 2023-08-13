@@ -1,6 +1,7 @@
 package net.crankedpvp.crankedarmor.armorsets.current;
 
 import net.crankedpvp.crankedarmor.struct.*;
+import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -18,8 +19,10 @@ import java.util.List;
 
 public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Heroic, Weighable {
 
-    private final double damagePercentIncreaseToPlayers = 8;
-    private final double damagePercentDecreaseFromPlayers = 8;
+    @ConfigValue
+    private double damagePercentIncreaseToPlayers = 8;
+    @ConfigValue
+    private double damagePercentDecreaseFromPlayers = 8;
 
 
     @Override

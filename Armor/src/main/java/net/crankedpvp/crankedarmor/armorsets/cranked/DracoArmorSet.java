@@ -31,8 +31,10 @@ import java.util.List;
 
 public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic, Weighable {
 
-    private final double damagePercentIncreaseToPlayers = 25;
-    private final double damagePercentDecreaseFromPlayers = 20;
+    @ConfigValue
+    private double damagePercentIncreaseToPlayers = 25;
+    @ConfigValue
+    private double damagePercentDecreaseFromPlayers = 20;
 
     @ConfigValue
     private double abilityDamageMinHP = 4;
@@ -93,8 +95,8 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic, We
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&c&lDraco Effects"));
-        message.add(CC.translate("&c • &fDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to enemies"));
-        message.add(CC.translate("&c • &fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you."));
+        message.add(CC.translate("&c • &fDeal +25% damage to enemies"));
+        message.add(CC.translate("&c • &fEnemies deal 20% less damage to you."));
         message.add(CC.translate("&c • &f+25% Critical Damage Modifier"));
         message.add(CC.translate("&c • &fDraco's Web Stickler"));
         message.add(CC.translate("&c • &fBlock phoenix ability"));
@@ -110,8 +112,8 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic, We
         lore.add(CC.translate("&7&oyou want to be and that's so hard."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lDraco Effects"));
-        lore.add(CC.translate("&c • &fDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to enemies"));
-        lore.add(CC.translate("&c • &fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you."));
+        lore.add(CC.translate("&c • &fDeal +25% damage to enemies"));
+        lore.add(CC.translate("&c • &fEnemies deal 20% less damage to you."));
         lore.add(CC.translate("&c • &f+25% Critical Damage Modifier"));
         lore.add(CC.translate("&c • &fDraco's Web Stickler"));
         lore.add(CC.translate("&c • &fBlock phoenix ability"));

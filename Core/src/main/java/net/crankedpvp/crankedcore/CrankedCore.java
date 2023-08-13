@@ -15,6 +15,7 @@ import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedarmor.struct.ArmorSetRegister;
 import net.crankedpvp.crankedcore.commands.*;
 import net.crankedpvp.crankedcore.data.CrankedUserManager;
+import net.crankedpvp.crankedcore.hotfix.CitizensReload;
 import net.crankedpvp.crankedcore.items.IceWandItem;
 import net.crankedpvp.crankedcore.items.MagicalLavaBucketItem;
 import net.crankedpvp.crankedcore.items.MagicalWaterBucketItem;
@@ -114,8 +115,10 @@ public class CrankedCore extends JavaPlugin {
         this.autoBroadcastTask.runTaskTimerAsynchronously(this, 2, 90*20);
 
         this.proxyPatchTask = new ProxyPatchTask();
-        //this.proxyPatchTask.runTaskTimer(this, 80L, 20L);
+        this.proxyPatchTask.runTaskTimer(this, 80L, 20L);
         this.protocolFix();
+
+        this.getServer().getScheduler().runTaskLater(this, CitizensReload::reloadCitizens, 8 * 20L);
 
         this.helmetSkinManager = new HelmetSkinManager();
         this.helmetSkinManager.load(this);

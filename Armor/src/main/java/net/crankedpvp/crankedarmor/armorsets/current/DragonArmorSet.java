@@ -6,6 +6,7 @@ import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
 import net.crankedpvp.crankedarmor.struct.Sword;
 import net.crankedpvp.crankedarmor.struct.Weapon;
+import net.crankedpvp.crankedarmor.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.interfaces.Weighable;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
@@ -26,10 +27,11 @@ import java.util.Objects;
 
 public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword, Heroic, Weighable {
 
-    private final double damagePercentIncreaseToPlayers = 15;
+    @ConfigValue
+    private double damagePercentIncreaseToPlayers = 15;
 
-
-    private final double damagePercentDecreaseFromPlayers = 20;
+    @ConfigValue
+    private double damagePercentDecreaseFromPlayers = 20;
 
 
     @Override

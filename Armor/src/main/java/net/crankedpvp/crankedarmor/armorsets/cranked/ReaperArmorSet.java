@@ -36,8 +36,10 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, Weighable {
 
-    private final double damagePercentIncreaseToPlayers = 25;
-    private final double damagePercentDecreaseFromPlayers = 20;
+    @ConfigValue
+    private double damagePercentIncreaseToPlayers = 25;
+    @ConfigValue
+    private double damagePercentDecreaseFromPlayers = 20;
 
 
     @ConfigValue
@@ -94,8 +96,8 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, W
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&4&lReaper Effects"));
-        message.add(CC.translate("&4 • &fDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to enemies"));
-        message.add(CC.translate("&4 • &fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you"));
+        message.add(CC.translate("&4 • &fDeal +25% damage to enemies"));
+        message.add(CC.translate("&4 • &fEnemies deal 20% less damage to you"));
         message.add(CC.translate("&4 • &fReaper Hell Trap Ability."));
         message.add(CC.translate("&4 • &fChance to bypass armored"));
         message.add(CC.translate("&4 • &fExtra hearts from iron golem pet"));
@@ -111,8 +113,8 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, W
         lore.add(CC.translate("&7&oby living well and living fully."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&4&lReaper Effects"));
-        lore.add(CC.translate("&4 • &fDeal +" + (int) this.damagePercentIncreaseToPlayers + "% damage to enemies"));
-        lore.add(CC.translate("&4 • &fEnemies deal " + (int) this.damagePercentDecreaseFromPlayers + "% less damage to you"));
+        lore.add(CC.translate("&4 • &fDeal +25% damage to enemies"));
+        lore.add(CC.translate("&4 • &fEnemies deal 20% less damage to you"));
         lore.add(CC.translate("&4 • &fReaper Hell Trap Ability."));
         lore.add(CC.translate("&4 • &fChance to bypass armored"));
         lore.add(CC.translate("&4 • &fExtra hearts from iron golem pet"));

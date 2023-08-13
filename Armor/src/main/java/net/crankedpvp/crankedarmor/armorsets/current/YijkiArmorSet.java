@@ -25,7 +25,8 @@ import java.util.List;
 
 public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, Heroic, Weighable {
 
-    private final double damagePercentDecreaseFromPlayers = 25;
+    @ConfigValue
+    private double damagePercentDecreaseFromPlayers = 25;
 
     @ConfigValue
     private double abilityChance = 3;
