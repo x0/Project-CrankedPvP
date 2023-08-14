@@ -1,5 +1,6 @@
 package net.crankedpvp.spawners.listeners;
 
+import net.crankedpvp.crankedutils.utils.InventoryClickUtils;
 import net.crankedpvp.spawners.items.ItemSpawner;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -13,12 +14,15 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 public class CombineSpawnersInventoryListener implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onClick(InventoryClickEvent event) {
-        if (event.isCancelled()) return;
+
         if (event.getCurrentItem() != null && event.getCursor() != null) {
             if (event.getCurrentItem().getType() != Material.MOB_SPAWNER
                     || event.getCursor().getType() != Material.MOB_SPAWNER) {
                 return;
             }
+            if(event.isCancelled()) return;
+           // if (event.getClickedInventory() != event.getWhoClicked().getOpenInventory().getBottomInventory()) return;
+            if(!InventoryClickUtils.canClickItem(event)) return;
             int amount = ItemSpawner.getSpawnerAmount(event.getCursor());
             int other = ItemSpawner.getSpawnerAmount(event.getCurrentItem());
             EntityType type = ItemSpawner.getEntityTypeFromItem(event.getCursor());

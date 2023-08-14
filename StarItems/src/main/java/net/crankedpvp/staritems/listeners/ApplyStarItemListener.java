@@ -1,6 +1,7 @@
 package net.crankedpvp.staritems.listeners;
 
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.InventoryClickUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import net.crankedpvp.staritems.StarItemsAPI;
@@ -27,10 +28,12 @@ public class ApplyStarItemListener implements Listener {
         if(event.getCursor() == null || event.getCursor().getType() == Material.AIR) return;
 
         //if(event.isCancelled()) return;
-        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+        //if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
 
         ItemStack cursor = event.getCursor();
         if(!StarItemsAPI.isStarItem(cursor)) return;
+        //if (event.getClickedInventory() != event.getWhoClicked().getOpenInventory().getBottomInventory()) return;
+        if(!InventoryClickUtils.canClickItem(event)) return;
         StarItem starItem = StarItemsAPI.getStarItemFromItemStack(cursor);
 
         Player player = (Player) event.getWhoClicked();

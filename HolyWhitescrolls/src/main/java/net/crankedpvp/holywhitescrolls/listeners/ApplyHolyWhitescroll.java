@@ -1,6 +1,7 @@
 package net.crankedpvp.holywhitescrolls.listeners;
 
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.InventoryClickUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.holywhitescrolls.HolyWhitescrollAPI;
 import org.bukkit.Material;
@@ -19,6 +20,8 @@ public class ApplyHolyWhitescroll implements Listener {
         Player player = (Player) event.getWhoClicked();
 
         if(!HolyWhitescrollAPI.isHolyWhitescroll(event.getCursor())) return;
+        //if (event.getClickedInventory() != event.getWhoClicked().getOpenInventory().getBottomInventory()) return;
+        if(!InventoryClickUtils.canClickItem(event)) return;
         event.setCancelled(true);
         if(!ItemUtils.isWeapon(event.getCurrentItem()) && !ItemUtils.isArmor(event.getCurrentItem())) {
             player.sendMessage(CC.translate("&c&l(!) &cYou cannot apply a holy white scroll to this item"));

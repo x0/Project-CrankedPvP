@@ -11,10 +11,7 @@ import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.items.*;
 import net.crankedpvp.crankedenchants.struct.souls.SoulManager;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.InventoryUtils;
-import net.crankedpvp.crankedutils.utils.StringUtils;
-import net.crankedpvp.crankedutils.utils.TimeUtils;
+import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.GameMode;
@@ -115,11 +112,13 @@ public class ItemListener implements Listener {
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
         //if(event.isCancelled()) return;
-        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+        //if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
 
-        if (!CrankedEnchantsAPI.isHeroicBlackScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
+        if (!CrankedEnchantsAPI.isHeroicBlackScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem())) {
             return;
-
+        }
+        //if (event.getClickedInventory() != event.getWhoClicked().getOpenInventory().getBottomInventory()) return;
+        if(!InventoryClickUtils.canClickItem(event)) return;
         event.setCancelled(true);
 
         if (!InventoryUtils.hasAvailableSlot(player)) {
@@ -154,11 +153,13 @@ public class ItemListener implements Listener {
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
         //if(event.isCancelled()) return;
-        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+        //if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
 
-        if (!CrankedEnchantsAPI.isOmniBlackScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
+        if (!CrankedEnchantsAPI.isOmniBlackScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem())) {
             return;
-
+        }
+        //if (event.getClickedInventory() != event.getWhoClicked().getOpenInventory().getBottomInventory()) return;
+        if(!InventoryClickUtils.canClickItem(event)) return;
         event.setCancelled(true);
 
         if (!InventoryUtils.hasAvailableSlot(player)) {
@@ -185,11 +186,13 @@ public class ItemListener implements Listener {
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
         //if(event.isCancelled()) return;
-        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+        //if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
 
-        if (!CrankedEnchantsAPI.isBlackScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
+        if (!CrankedEnchantsAPI.isBlackScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem())) {
             return;
-
+        }
+        //if (event.getClickedInventory() != event.getWhoClicked().getOpenInventory().getBottomInventory()) return;
+        if(!InventoryClickUtils.canClickItem(event)) return;
         event.setCancelled(true);
 
         if (!InventoryUtils.hasAvailableSlot(player)) {
@@ -238,11 +241,13 @@ public class ItemListener implements Listener {
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
         //if(event.isCancelled()) return;
-        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+        //if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
 
-        if (!CrankedEnchantsAPI.isEnchantmentOrb(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
+        if (!CrankedEnchantsAPI.isEnchantmentOrb(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem())) {
             return;
-
+        }
+        //if (event.getClickedInventory() != event.getWhoClicked().getOpenInventory().getBottomInventory()) return;
+        if(!InventoryClickUtils.canClickItem(event)) return;
         EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(event.getCurrentItem());
         OrbBuilder orbBuilder = new OrbBuilder(event.getCursor());
         int slots = orbBuilder.getSlots();
@@ -277,11 +282,13 @@ public class ItemListener implements Listener {
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
         //if(event.isCancelled()) return;
-        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+        //if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
 
-        if (!CrankedEnchantsAPI.isWhiteScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
+        if (!CrankedEnchantsAPI.isWhiteScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem())) {
             return;
-
+        }
+        //if (event.getClickedInventory() != event.getWhoClicked().getOpenInventory().getBottomInventory()) return;
+        if(!InventoryClickUtils.canClickItem(event)) return;
         EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(event.getCurrentItem());
 
         event.setCancelled(true);
@@ -313,11 +320,13 @@ public class ItemListener implements Listener {
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
         //if(event.isCancelled()) return;
-        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+       // if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
 
-        if (!CrankedEnchantsAPI.isTransmogScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem()))
+        if (!CrankedEnchantsAPI.isTransmogScroll(event.getCursor()) || !ItemUtils.isEnchantable(event.getCurrentItem())) {
             return;
-
+        }
+        //if (event.getClickedInventory() != event.getWhoClicked().getOpenInventory().getBottomInventory()) return;
+        if(!InventoryClickUtils.canClickItem(event)) return;
         EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(event.getCurrentItem());
 
         event.setCancelled(true);
@@ -338,11 +347,13 @@ public class ItemListener implements Listener {
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
         //if(event.isCancelled()) return;
-        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+        //if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
 
-        if (!CrankedEnchantsAPI.isRandomizationScroll(event.getCursor()) || !CrankedEnchantsAPI.isEnchantBook(event.getCurrentItem()))
+        if (!CrankedEnchantsAPI.isRandomizationScroll(event.getCursor()) || !CrankedEnchantsAPI.isEnchantBook(event.getCurrentItem())) {
             return;
-
+        }
+        //if (event.getClickedInventory() != event.getWhoClicked().getOpenInventory().getBottomInventory()) return;
+        if(!InventoryClickUtils.canClickItem(event)) return;
 
         BookBuilder bookBuilder = new BookBuilder(event.getCurrentItem());
         RandomizationScrollBuilder randomizationScrollBuilder = new RandomizationScrollBuilder(event.getCursor());
@@ -363,11 +374,13 @@ public class ItemListener implements Listener {
         if (player.getGameMode() != GameMode.SURVIVAL) return;
 
         //if(event.isCancelled()) return;
-        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+        //if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
 
-        if (!CrankedEnchantsAPI.isSoulTracker(event.getCursor()) || !ItemUtils.isWeapon(event.getCurrentItem()))
+        if (!CrankedEnchantsAPI.isSoulTracker(event.getCursor()) || !ItemUtils.isWeapon(event.getCurrentItem())) {
             return;
-
+        }
+       // if (event.getClickedInventory() != event.getWhoClicked().getOpenInventory().getBottomInventory()) return;
+        if(!InventoryClickUtils.canClickItem(event)) return;
         EnchantedItemBuilder enchantedItemBuilder = new EnchantedItemBuilder(event.getCurrentItem());
         SoulTrackerBuilder soulTrackerBuilder = new SoulTrackerBuilder(event.getCursor());
 

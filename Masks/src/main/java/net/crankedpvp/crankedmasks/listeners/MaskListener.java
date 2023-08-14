@@ -6,6 +6,7 @@ import net.crankedpvp.crankedmasks.events.MaskedItemEquipEvent;
 import net.crankedpvp.crankedmasks.struct.Mask;
 import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.InventoryClickUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -172,7 +173,8 @@ public class MaskListener implements Listener {
         ItemStack cursor = event.getCursor();
         ItemStack clicked = event.getCurrentItem();
         //if(event.isCancelled()) return;
-        if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+        //if (event.getClickedInventory() != event.getWhoClicked().getInventory()) return;
+        if(!InventoryClickUtils.canClickItem(event)) return;
 
         if (ItemUtils.isAirOrNull(cursor)) return;
         if (!ItemUtils.isHelmet(clicked)) return;
