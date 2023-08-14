@@ -18,7 +18,7 @@ public class Aegis extends ArmorIncomingPVPDamageEventEnchant {
     }
 
     @ConfigValue
-    private final double damageReduction = 2;
+    private double damageReduction = 2;
 
 
 

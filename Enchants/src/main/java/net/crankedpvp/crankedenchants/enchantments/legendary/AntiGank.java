@@ -17,7 +17,7 @@ public class AntiGank extends WeaponDamageEventEnchant {
     }
 
     @ConfigValue
-    private final double damageAddition = 5;
+    private double damageAddition = 5;
 
     @Override
     public void runEntityDamageByEntityEvent(EntityDamageByEntityEvent event, LivingEntity victim, Player attacker, int level) {
