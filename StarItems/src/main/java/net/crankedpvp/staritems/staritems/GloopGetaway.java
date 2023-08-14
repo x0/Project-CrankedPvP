@@ -84,6 +84,7 @@ public class GloopGetaway extends StarItem implements Listener {
     @Override
     public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
         if(!(attacker instanceof Player)) return;
+        if (event.isCancelled()) return;
         if (CooldownUtils.isCooldownActive(victim, "gloopGetawayAbility")) return;
         if(victim.getHealth() > victim.getMaxHealth() / 4) return;
         if(Math.random() > 0.05) return;

@@ -66,6 +66,7 @@ public class GalacticVisor extends StarItem {
     @Override
     public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
         if(attacker instanceof Player) {
+            if (event.isCancelled()) return;
             if(victim.getHealth() < 5) {
                 if(Math.random() > 0.2) return;
                 Player attackingPlayer = (Player) attacker;

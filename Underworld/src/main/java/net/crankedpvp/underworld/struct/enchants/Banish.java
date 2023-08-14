@@ -19,7 +19,7 @@ public class Banish extends ArmorOutgoingPVPDamageEventEnchant {
     private double damageIncreasePercent = 5;
 
     public Banish() {
-        super("Banish", EnchantTier.UNDERWORLD, true, 8, GearType.ARMOR, "Deal more damage to underworld mobs");
+        super("Banish", EnchantTier.UNDERWORLD, true, 10, GearType.ARMOR, "Deal more damage to underworld mobs");
         this.bossManager = BossPlugin.getInstance().getBossManager();
     }
 

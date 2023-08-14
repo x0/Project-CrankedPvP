@@ -70,6 +70,7 @@ public class Frostbite extends StarItem {
     @Override
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
         if(!(victim instanceof Player)) return;
+        if (event.isCancelled()) return;
         if(Math.random() > ABILITY_CHANCE) return;
         Player victimPlayer = (Player)victim;
         super.getStarItemsPlugin().getIceTrapAbility().procAbility(attacker, victimPlayer);

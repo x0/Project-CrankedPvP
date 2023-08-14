@@ -30,7 +30,7 @@ public class LeaderboardRegister {
                 new Leaderboard("Kills", "&2", "&a", Material.DIAMOND_SWORD),
                 new Leaderboard("KDR", "&3", "&b", Material.IRON_SWORD),
                 new Leaderboard("Deaths", "&4", "&c", Material.REDSTONE),
-                //new Leaderboard("Envoys Opened", "&6", "&e", Material.CHEST),
+                new Leaderboard("Envoys Opened", "&6", "&e", Material.CHEST),
                 new Leaderboard("Boss Kills", "&4", "&c", Material.DRAGON_EGG),
                 new Leaderboard("Mob Kills", "&1", "&3", Material.BLAZE_POWDER),
                 new Leaderboard("EXP Gained", "&6", "&e", Material.EXP_BOTTLE),

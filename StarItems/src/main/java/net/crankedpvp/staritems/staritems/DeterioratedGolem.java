@@ -78,7 +78,7 @@ public class DeterioratedGolem extends StarItem {
     public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
         if(attacker instanceof Player) {
             super.getDamageHandler().reduceDamage(10, event, this.getName());
-
+            if (event.isCancelled()) return;
             if(Math.random() > ABILITY_CHANCE) return;
             if (CooldownUtils.isCooldownActive(victim, "shackleAbility")) return;
             CooldownUtils.registerCooldown(victim, new ShackleAbilityCooldown("shackleAbility", ABILITY_COOLDOWN));

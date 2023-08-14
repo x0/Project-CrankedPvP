@@ -1,5 +1,6 @@
 package net.crankedpvp.spawners.listeners;
 
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.InventoryClickUtils;
 import net.crankedpvp.spawners.items.ItemSpawner;
 import org.bukkit.Material;
@@ -18,6 +19,11 @@ public class CombineSpawnersInventoryListener implements Listener {
         if (event.getCurrentItem() != null && event.getCursor() != null) {
             if (event.getCurrentItem().getType() != Material.MOB_SPAWNER
                     || event.getCursor().getType() != Material.MOB_SPAWNER) {
+                return;
+            }
+            if (event.getCurrentItem().getAmount() > 1 || event.getCursor().getAmount() > 1) {
+                event.getWhoClicked().sendMessage(CC.translate("&c&l(!)&c You cannot stack stacked spawners, type /stackspawners"));
+                ((Player) event.getWhoClicked()).playSound(event.getWhoClicked().getLocation(), Sound.ANVIL_LAND, 0.75F, 2F);
                 return;
             }
             if(event.isCancelled()) return;
