@@ -32,7 +32,7 @@ public class Valor extends ArmorIncomingPVPDamageEventEnchant implements Silence
     private double particleSpeed = 0.05;
 
     public Valor() {
-        super("Valor", EnchantTier.ULTIMATE, true, 5, GearType.ARMOR, "Reduces incoming damage while wilding", "a sword up to 22.5%");
+        super("Valor", EnchantTier.ULTIMATE, true, 5, GearType.ARMOR, "Reduces incoming damage from enemies that", "are wielding a sword by up to 22.5%");
         this.reloadValues();
     }
 
