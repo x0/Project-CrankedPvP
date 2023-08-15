@@ -33,9 +33,9 @@ public class ChangeMaterialInventory {
         for(Material material : materials) {
             this.selectPVInventory.addItem(new GuiItem(new ItemStack(material), event -> {
                 event.getWhoClicked().closeInventory();
+                playerVaultsPlayer.getPlayerVaultItemMap().put(vault, new PlayerVaultItem(event.getCurrentItem().getType()));
                 SelectPlayerVaultInventory selectPlayerVaultInventory = new SelectPlayerVaultInventory(playerVaultsPlayer);
                 selectPlayerVaultInventory.getSelectPVInventory().open(event.getWhoClicked());
-                playerVaultsPlayer.getPlayerVaultItemMap().put(vault, new PlayerVaultItem(event.getCurrentItem().getType()));
             }));
         }
 
