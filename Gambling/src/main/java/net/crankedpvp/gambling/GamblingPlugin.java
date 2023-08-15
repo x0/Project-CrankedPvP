@@ -73,17 +73,17 @@ public class GamblingPlugin extends JavaPlugin {
         //this.commandManager.register(new RouletteCommand(this));
         this.gambleManager = new GambleManager(this);
         this.coinFlipManager = new CoinFlipManager();
-        this.jackpotManager = new JackpotManager();
+        //this.jackpotManager = new JackpotManager();
         this.crashManager = new CrashManager(this);
         this.crashManager.setupLastBigCrashes();
-        jackpotManager.startNewJackpot();
+        //jackpotManager.startNewJackpot();
         gambleManager.loadAll();
         PluginUtils.registerListeners(this, new InventoryListener(), new PlayerListener(), new JackpotListener());
         getCommand("coinflip").setExecutor(new CommandCoinFlip());
-        getCommand("jackpot").setExecutor(new CommandJackpot());
+        //getCommand("jackpot").setExecutor(new CommandJackpot());
 
         getServer().getPluginManager().registerEvents(new CrashListener(this), this);
-        this.getServer().getScheduler().scheduleAsyncRepeatingTask(this, () -> this.jackpotManager.onJackpotTick(), 20L, 20L);
+        //this.getServer().getScheduler().scheduleAsyncRepeatingTask(this, () -> this.jackpotManager.onJackpotTick(), 20L, 20L);
 
         this.crashManager.randomizeFinalCrashX();
         this.getServer().getScheduler().runTaskLater(this, () -> new CrashTask(this).initializeGame(), 60L);
