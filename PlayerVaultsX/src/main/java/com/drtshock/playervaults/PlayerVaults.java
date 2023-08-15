@@ -22,6 +22,7 @@ import com.drtshock.playervaults.commands.*;
 import com.drtshock.playervaults.config.Loader;
 import com.drtshock.playervaults.config.file.Config;
 import com.drtshock.playervaults.config.file.Translation;
+import com.drtshock.playervaults.data.PlayerVaultsManager;
 import com.drtshock.playervaults.listeners.Listeners;
 import com.drtshock.playervaults.listeners.SignListener;
 import com.drtshock.playervaults.listeners.VaultPreloadListener;
@@ -29,6 +30,7 @@ import com.drtshock.playervaults.tasks.Cleanup;
 import com.drtshock.playervaults.vaultmanagement.EconomyOperations;
 import com.drtshock.playervaults.vaultmanagement.VaultManager;
 import com.drtshock.playervaults.vaultmanagement.VaultViewInfo;
+import lombok.Getter;
 import net.kyori.adventure.platform.bukkit.BukkitAudiences;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -54,12 +56,7 @@ import java.nio.file.Files;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Supplier;
@@ -90,6 +87,8 @@ public class PlayerVaults extends JavaPlugin {
     private BukkitAudiences platform;
     private final Translation translation = new Translation(this);
     private final List<String> exceptions = new CopyOnWriteArrayList<>();
+    @Getter
+    private PlayerVaultsManager playerVaultsManager;
 
     public static PlayerVaults getInstance() {
         return instance;
@@ -247,6 +246,9 @@ public class PlayerVaults extends JavaPlugin {
             // Don't worry about it.
         }
 
+        this.playerVaultsManager = new PlayerVaultsManager();
+        this.playerVaultsManager.loadAll();
+
         this.getLogger().info("Loaded! Took " + (System.currentTimeMillis() - start) + "ms");
     }
 
@@ -298,6 +300,8 @@ public class PlayerVaults extends JavaPlugin {
         }
 
         VaultManager.getInstance().getVaultCache().shutdown();
+
+        this.playerVaultsManager.saveAll();
     }
 
     @Override

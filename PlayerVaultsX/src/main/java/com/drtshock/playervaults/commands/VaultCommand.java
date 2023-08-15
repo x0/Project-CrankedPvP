@@ -19,6 +19,9 @@
 package com.drtshock.playervaults.commands;
 
 import com.drtshock.playervaults.PlayerVaults;
+import com.drtshock.playervaults.data.PlayerVaultsManager;
+import com.drtshock.playervaults.data.PlayerVaultsPlayer;
+import com.drtshock.playervaults.guis.SelectPlayerVaultInventory;
 import com.drtshock.playervaults.vaultmanagement.VaultManager;
 import com.drtshock.playervaults.vaultmanagement.VaultOperations;
 import com.drtshock.playervaults.vaultmanagement.VaultViewInfo;
@@ -109,7 +112,14 @@ public class VaultCommand implements CommandExecutor {
                     }
                     break;
                 default:
-                    this.plugin.getTL().help().title().send(sender);
+                    PlayerVaultsManager playerVaultsManager = this.plugin.getPlayerVaultsManager();
+                    if(playerVaultsManager.containsKey(player.getUniqueId())) {
+                        SelectPlayerVaultInventory selectPlayerVaultInventory = new SelectPlayerVaultInventory(playerVaultsManager.getFromCache(player.getUniqueId()));
+                        selectPlayerVaultInventory.getSelectPVInventory().open(player);
+                        return true;
+                    }
+                    playerVaultsManager.addToCache(new PlayerVaultsPlayer(player.getUniqueId()));
+                    //this.plugin.getTL().help().title().send(sender);
             }
         } else {
             this.plugin.getTL().playerOnly().title().send(sender);
