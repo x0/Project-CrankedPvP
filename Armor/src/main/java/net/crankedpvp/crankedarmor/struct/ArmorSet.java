@@ -233,7 +233,7 @@ public abstract class ArmorSet implements Listener {
         Weapon weapon = (Weapon) this;
 
         ItemBuilder itemBuilder = new ItemBuilder(Material.DIAMOND_HOE, "&8» " + this.getColorAsString() + "&lThe Diamond Hook &8«", weapon.getWeaponLore());
-        itemBuilder.addEnchantment(Enchantment.DAMAGE_ALL, 5);
+        itemBuilder.addEnchantment(Enchantment.DAMAGE_ALL, 6);
         itemBuilder.addEnchantment(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
         NBTItem nbtItem = new NBTItem(itemBuilder.colorize().build());
         NBTCompound cosmicData = nbtItem.getOrCreateCompound("cosmicData");
