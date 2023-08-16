@@ -72,7 +72,7 @@ public class ShardsManager extends SaveLoadManager<ShardsUser> {
         }
 
         if (shardsUser.canAfford(price)) {
-            ShardTransaction shardTransaction = new ShardTransaction(shardsUser.getUuid(),price, System.currentTimeMillis(), item);
+            ShardTransaction shardTransaction = new ShardTransaction(shardsUser.getUuid(),price, System.currentTimeMillis(), item.getItemMeta().getDisplayName() == null ? item.getType().name() : item.getItemMeta().getDisplayName());
             shardsUser.addTransation(shardTransaction);
             shardsUser.removeShards(price);
             LeaderboardsAPI.getPlayerStats(uuid).addShardsSpent(price);
