@@ -51,26 +51,19 @@ public class Mugenjin extends AdminWeapon implements IVanillaEnchantments, ICust
     @Override
     public Map<Enchantment, Integer> getCustomEnchantments() {
         return new HashMap<Enchantment, Integer>() {{
+            put(EnchantRegister.getInstance().getEnchantmentFromID("deepbleed"), 1);
             put(EnchantRegister.getInstance().getEnchantmentFromID("divineimmolation"), 4);
 
             put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("lifesteal"), 5);
             put(EnchantRegister.getInstance().getEnchantmentFromID("doublestrike"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("inversion"), 4);
 
-            put(EnchantRegister.getInstance().getEnchantmentFromID("enrage"), 3);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("execute"), 7);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("solitude"), 3);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("paralyze"), 4);
-
-            put(EnchantRegister.getInstance().getEnchantmentFromID("insomnia"), 7);
         }};
     }
 
     @Override
     public Map<org.bukkit.enchantments.Enchantment, Integer> getVanillaEnchantments() {
         return new HashMap<org.bukkit.enchantments.Enchantment, Integer>() {{
-            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 5);
+            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 6);
             put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
         }};
     }
@@ -111,6 +104,6 @@ public class Mugenjin extends AdminWeapon implements IVanillaEnchantments, ICust
 
     @Override
     public int getWeight() {
-        return 11;
+        return 15;
     }
 }

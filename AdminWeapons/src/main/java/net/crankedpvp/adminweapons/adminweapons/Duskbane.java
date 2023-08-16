@@ -88,6 +88,6 @@ public class Duskbane extends AdminWeapon implements IVanillaEnchantments, ICust
 
     @Override
     public int getWeight() {
-        return 12;
+        return 11;
     }
 }
