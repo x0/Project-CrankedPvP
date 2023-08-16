@@ -3,6 +3,7 @@ package net.crankedpvp.wildpvp.listeners;
 import net.crankedpvp.wildpvp.CagePvPPlugin;
 import net.crankedpvp.wildpvp.wildpvp.CageMatchManager;
 import org.bukkit.ChatColor;
+import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
@@ -45,10 +46,12 @@ public class BlockListeners implements Listener {
       CageMatchManager cageMatchManager = this.instance.getWildPvPManager();
       FileConfiguration configLoad = this.instance.getConfig();
       if (cageMatchManager.hasWildPvP(player)) {
+         if(event.getBlock().getType() == Material.DOUBLE_PLANT) return;
          event.setCancelled(true);
          player.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Block.Break.Match.Message")));
          player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1.0F, 1.0F);
       } else if (cageMatchManager.hasWildPvP(event.getBlock().getChunk())) {
+         if(event.getBlock().getType() == Material.DOUBLE_PLANT) return;
          event.setCancelled(true);
          player.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Listeners.Block.Break.Chunk.Message")));
          player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1.0F, 1.0F);
