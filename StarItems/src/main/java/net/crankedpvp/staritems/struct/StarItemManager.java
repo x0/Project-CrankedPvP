@@ -29,8 +29,9 @@ public class StarItemManager {
                 new IgnitedHolograph()
 
         );
+        this.register(new Olympus());
 
-        //this.registerAll(new Olympus(), new PortableBard(), new DeterioratedGolem(), new AngelBoots(), new Frostbite());
+        //this.registerAll(new PortableBard(), new DeterioratedGolem(), new AngelBoots(), new Frostbite());
     }
 
     public void removeFromCacheCompletely(Player player) {
