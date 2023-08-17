@@ -1,5 +1,7 @@
 package net.crankedpvp.collectors.inventories;
 
+import com.golfing8.kore.FactionsKore;
+import com.golfing8.kore.feature.OutpostFeature;
 import com.massivecraft.factions.Board;
 import com.massivecraft.factions.FLocation;
 import com.massivecraft.factions.Faction;
@@ -12,6 +14,7 @@ import net.crankedpvp.collectors.collector.Collector;
 import net.crankedpvp.collectors.collector.CollectorManager;
 import net.crankedpvp.collectors.collector.CollectorSellLog;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.FactionUtils;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
 import org.bukkit.Bukkit;
@@ -135,17 +138,10 @@ public class CollectorsUI {
     private List<String> getSpawnersLore() {
         List<String> lore = new ArrayList<>();
         double totalPerHour = 0;
-        boolean hasFrozenStronghold = false;
-        boolean hasPlutoOutpost = false;
 
-/*        if (HCFOutpostAPI.isControllingOutpost(FactionUtils.getFactionAt(collector.getLocation()), OutpostType.THE_GREAT_HALL)) {
-            hasFrozenStronghold = true;
-        }
+        boolean hasDemonicStronghold = FactionsKore.get().getFeature(OutpostFeature.class).getOutpost("demonic").getControllingID().equals(FactionUtils.getFactionAt(collector.getLocation()).getId());
 
-        if (OutpostUtil.hasPlutoOutpost(FactionUtils.getFactionAt(collector.getLocation()))) {
-            hasPlutoOutpost = true;
-        }*/
-            lore.add(CC.translate("&e&lSpawners:"));
+        lore.add(CC.translate("&e&lSpawners:"));
         for (Map.Entry<EntityType, Integer> entry : collector.getSpawnersInChunk().entrySet()) {
             EntityType type = entry.getKey();
             int amount = entry.getValue();
@@ -155,11 +151,8 @@ public class CollectorsUI {
 
             } else {
                 double value = CollectorsPlugin.INSTANCE.getSpawnerUtil().getMoneyPerMinute(type);
-                if (hasFrozenStronghold) {
-                    value *= 1.25;
-                }
-                if (hasPlutoOutpost) {
-                    value *= 1.25;
+                if (hasDemonicStronghold) {
+                    value *= 1.5;
                 }
                 lore.add(CC.translate("&e&l * &f" + amount + "x " + getEntityName(type) + " Spawners &8➥ &a$" + NumberUtils.formatMoney(value * 60 * amount) + "/hour"));
                 totalPerHour += value * amount * 60;
@@ -167,12 +160,18 @@ public class CollectorsUI {
         }
         lore.add("");
         lore.add(CC.translate("&e&lMultipliers:"));
+        if(hasDemonicStronghold) {
+            lore.add(CC.translate("&e&l * &fDemonic Stronghold&7 (1.5x Multiplier)"));
+        }
+        /*
         if (hasFrozenStronghold) {
             lore.add(CC.translate("&e&l * &fFrozen Stronghold&7 (1.25x Multiplier)"));
         }
         if (hasPlutoOutpost) {
             lore.add(CC.translate("&e&l * &fPluto Outpost&7 (1.25x Multiplier)"));
         }
+
+         */
         lore.add("");
         lore.add(CC.translate("&e&lTotal: &a$" + NumberUtils.formatMoney(totalPerHour) + "/hour"));
         lore.add("");

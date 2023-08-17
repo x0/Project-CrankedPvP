@@ -48,10 +48,7 @@ public class CollectorsPlugin extends JavaPlugin {
                 collector.scanSpawners(Objects.requireNonNull(collector.getLocation()));
             }
         }, 140L);
-        Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, () -> {
-            CollectorManager.DELEGATE.saveToFile(collectorsFile);
-
-        },60L, 60*20);
+        Bukkit.getScheduler().scheduleAsyncRepeatingTask(this, () -> CollectorManager.DELEGATE.saveToFile(collectorsFile),60L, 60*20);
 
     }
 
@@ -77,6 +74,6 @@ public class CollectorsPlugin extends JavaPlugin {
     private void registerCommands() {
         getCommand("c").setExecutor(new CollectorGiveCommand());
         getCommand("removecollector").setExecutor(new RemoveCollectorCommand());
-        getCommand("creload").setExecutor(new ReloadCommand());
+        getCommand("collectorreload").setExecutor(new ReloadCommand());
     }
 }

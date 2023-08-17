@@ -6,6 +6,8 @@ website: https://crankedpvp.net/
 depend:
   - CrankedUtils
   - CrankedSpawners
+  - Factions
+  - FactionsKore
 commands:
   c:
     aliases: [collector]

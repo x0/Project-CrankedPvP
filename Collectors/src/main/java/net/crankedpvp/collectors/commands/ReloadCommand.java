@@ -8,7 +8,9 @@ import org.bukkit.command.CommandSender;
 
 public class ReloadCommand implements CommandExecutor {
 
+    @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if(!sender.hasPermission("*")) return true;
         CollectorsPlugin.INSTANCE.getConfigManager().reloadFiles();
         CollectorsPlugin.INSTANCE.getSpawnerUtil().reloadTntIncomeValue();
         CollectorsPlugin.INSTANCE.getSpawnerUtil().reloadMobIncomeMap();
