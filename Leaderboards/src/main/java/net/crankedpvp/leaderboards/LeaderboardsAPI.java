@@ -62,12 +62,12 @@ public class LeaderboardsAPI {
         return RandomUtils.getRandomCollectionElement(LeaderboardsPlugin.getInstance().getLeaderboardRegister().getLeaderboards());
     }
 
-    private static Map<UUID, Double> getUpdatedLeaderboardRankings(Leaderboard Leaderboard) {
+    private static Map<UUID, Double> getUpdatedLeaderboardRankings(Leaderboard leaderboard) {
         Map<UUID, Double> map = new HashMap<>();
 
         for(PlayerStats playerStats : LeaderboardsPlugin.getInstance().getPlayerStatsManager().getCacheValues()) {
             TournamentPlayer tournamentPlayer = CrankedTournaments.getInstance().getTournamentManager().getFromCache(playerStats.getUuid().toString());
-            switch(Leaderboard.getID().toLowerCase(Locale.ROOT)) {
+            switch(leaderboard.getID().toLowerCase(Locale.ROOT)) {
                 case "kills":
                     map.put(playerStats.getUuid(), (double) playerStats.getKills());
                     break;
