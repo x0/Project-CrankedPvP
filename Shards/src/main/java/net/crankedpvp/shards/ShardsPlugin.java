@@ -47,7 +47,7 @@ public class ShardsPlugin extends JavaPlugin {
 
         Bukkit.getScheduler().runTaskTimer(this, ()-> {
             shardsManager.saveAll();
-        }, 60L, 5*20*60);
+        }, 60L, 15*20*60);
     }
 
     @Override
