@@ -87,7 +87,11 @@ public class GrappleHook extends AdminItem implements Interactable {
         if (CrankedAdminItemsAPI.getAdminItemFromItem(shooter.getItemInHand()) != this) {
             return;
         }
-
+        if(shooter.getWorld().getName().equals("world_nether")) {
+            e.setCancelled(true);
+            Language.GRAPPLED_CANNOT_USE_IN_WORLD.send(shooter);
+            return;
+        }
         this.grapple.put(shooter, e.getEntity().getVelocity());
     }
 
@@ -97,6 +101,12 @@ public class GrappleHook extends AdminItem implements Interactable {
         if (!CrankedAdminItemsAPI.isAdminItem(item)) return;
 
         if (!CrankedAdminItemsAPI.canUseAdminItem(e.getPlayer(), item, getCooldownID(), this)) {
+            return;
+        }
+
+        if(e.getPlayer().getWorld().getName().equals("world_nether")) {
+            e.setCancelled(true);
+            Language.GRAPPLED_CANNOT_USE_IN_WORLD.send(e.getPlayer());
             return;
         }
 

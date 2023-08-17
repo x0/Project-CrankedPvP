@@ -25,6 +25,7 @@ TIME_TRAVEL_ENDED: "&5&lTIME TRAVELER:&5 You have been teleported back to your p
 GRAPPLED_ENEMY: "&b&lGRAPPLING HOOK:&b You have grappled &7%enemy% &btowards you!"
 GRAPPLED_BY_PLAYER: "&b&lGRAPPLING HOOK:&b You have been grappled towards %player%&b!"
 GRAPPLED: "&b&lGRAPPLING HOOK: &bYou have grappled away!"
+GRAPPLED_CANNOT_USE_IN_WORLD: "&b&lGRAPPLING HOOK: &bYou cannot use grappling hooks in this world"
 
 SWITCHERED: "&d&lSWITCHER BALL: &dYou have switched positions with &7%shot%!"
 SWITCHERED_BY_PLAYER: "&d&lSWITCHER BALL: &dYou have been hit with a switcher ball by &7%player%&d!"
