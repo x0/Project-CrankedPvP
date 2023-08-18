@@ -4,9 +4,11 @@ import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedutils.utils.cache.Cache;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.HashMap;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -14,23 +16,24 @@ public class ArmorSetCache extends Cache {
 
     private final HashMap<ArmorSet, Integer> armorSets;
     private ArmorSet currentArmorSet;
-    private final Player player;
+    private final UUID uuid;
 
     public ArmorSetCache(Player player) {
         super("armor_set");
-        this.player = player;
+        this.uuid = player.getUniqueId();
         this.armorSets = new HashMap<>();
         this.currentArmorSet = null;
     }
 
     public void addArmorSet(ArmorSet type) {
+        Player player = Bukkit.getPlayer(uuid);
         if (!this.armorSets.containsKey(type)) {
             this.armorSets.put(type, 1);
 
             if (this.armorSets.get(type) == 4) {
                 this.currentArmorSet = type;
                 for (String s : type.getEquipMessage()) {
-                    this.player.sendMessage(s);
+                    player.sendMessage(s);
                 }
                 type.onEquip(player);
             }
@@ -40,7 +43,7 @@ public class ArmorSetCache extends Cache {
                 this.currentArmorSet = type;
 
                 for (String s : type.getEquipMessage()) {
-                    this.player.sendMessage(s);
+                    player.sendMessage(s);
                 }
                 type.onEquip(player);
             }
@@ -50,12 +53,14 @@ public class ArmorSetCache extends Cache {
 
     public void removeArmorSet(ArmorSet type) {
         if (this.armorSets.containsKey(type)) {
+            Player player = Bukkit.getPlayer(uuid);
             int amount = this.armorSets.get(type);
             if (amount - 1 == 0) {
                 this.armorSets.remove(type);
             } else {
                 this.armorSets.put(type, this.armorSets.get(type) - 1);
             }
+
 
             if (this.currentArmorSet != null) {
                 this.currentArmorSet.onUnequip(player);

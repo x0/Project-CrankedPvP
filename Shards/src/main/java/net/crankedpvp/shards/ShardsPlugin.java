@@ -25,7 +25,7 @@ public class ShardsPlugin extends JavaPlugin {
     private ShardsAPI shardsAPI;
 
 
-
+acht
     @Override
     public void onEnable() {
         instance = this;
