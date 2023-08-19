@@ -16,6 +16,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 public class CrankedRevivePlugin extends JavaPlugin {
     @Getter
     public static CrankedRevivePlugin instance;
+    @Getter
     private ReviveManager reviveManager;
     private AdminLogManager adminLogManager;
     private CommandManager commandManager;
@@ -25,7 +26,7 @@ public class CrankedRevivePlugin extends JavaPlugin {
         this.reviveManager = new ReviveManager();
         this.adminLogManager = new AdminLogManager(this);
         this.adminLogManager.load();
-        this.reviveManager.loadAll();
+        //this.reviveManager.loadAll();
         this.commandManager = new CommandManager(this, true);
         registerCommandParameters();
         commandManager.register(new ReviveCommand(this));

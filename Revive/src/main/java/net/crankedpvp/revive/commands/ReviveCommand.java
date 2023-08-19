@@ -2,6 +2,7 @@ package net.crankedpvp.revive.commands;
 
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
+import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.revive.CrankedRevivePlugin;
 import net.crankedpvp.revive.data.ReviveUser;
@@ -24,9 +25,12 @@ public class ReviveCommand extends CommandBase {
     @Permission({"revive.command", "cranked.admin"})
     public void onReviveCommand(CommandSender sender, @Completion("#players") OfflinePlayer player) {
         Player pSender = (Player)sender;
-        ReviveUser reviveUser = CrankedRevivePlugin.getInstance().getReviveManager().getReviveUser(player.getUniqueId());
-            ReviveGUI reviveGUI = new ReviveGUI(reviveUser);
-            reviveGUI.getReviveGUI().open(pSender);
+        pSender.sendMessage(CC.translate("&d&lRevive &8" + Arrow.arrow() + " &7Revive data for &d" + player.getName() + " &7is being loaded..."));
+        ReviveUser reviveUser = this.plugin.getReviveManager().getReviveUser(player.getUniqueId());
+        long started = System.currentTimeMillis();
+        pSender.sendMessage(CC.translate("&d&lRevive &8" + Arrow.arrow() + " &7Revive data for &d" + player.getName() + " &7was loaded in &d" + (System.currentTimeMillis() - started) + "ms"));
+        ReviveGUI reviveGUI = new ReviveGUI(reviveUser);
+        reviveGUI.getReviveGUI().open(pSender);
     }
 
     @SubCommand("logs")
