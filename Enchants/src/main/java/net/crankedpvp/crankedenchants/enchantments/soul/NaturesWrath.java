@@ -97,7 +97,8 @@ public class NaturesWrath extends ArmorIncomingPVPDamageEventEnchant implements 
             super.sendMessage(victim, this.procMessage, str -> str.replace("{souls-left}", String.valueOf(soulModeCache.getSouls())));
 
             int level = enchantInfo.getLevel();
-            int radius = 8 + level * 5;
+            //int radius = 8 + level * 5;
+            int radius = level * 3;
 
             FPlayer fPlayer = FPlayers.getInstance().getByPlayer(victim);
             List<Player> affectedPlayers = new ArrayList<>();
