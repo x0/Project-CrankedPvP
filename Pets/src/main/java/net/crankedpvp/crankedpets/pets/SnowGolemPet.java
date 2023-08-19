@@ -1,9 +1,6 @@
 package net.crankedpvp.crankedpets.pets;
 
-import net.crankedpvp.crankedarmor.CrankedArmor;
-import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedpets.CrankedPets;
-import net.crankedpvp.crankedpets.CrankedPetsAPI;
 import net.crankedpvp.crankedpets.cooldowns.PetCooldown;
 import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.PetType;
@@ -12,12 +9,11 @@ import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
-import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import net.crankedpvp.staritems.StarItemsAPI;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.potion.PotionEffectType;
 
 import java.util.*;
 
@@ -86,8 +82,12 @@ public class SnowGolemPet extends Pet implements Listener {
             Player entity = (Player) event.getEntity();
 
             if(this.proced.contains(damager.getUniqueId()) || this.proced.contains(entity.getUniqueId())) {
-                CrankedUtils.getInstance().getDamageHandler().cancelDamage(event, "Snowgolem");
-                damager.sendMessage(CC.translate("&c&lSnow Golem &8" + Arrow.arrow() + " &eNo damage was dealt due to the Snow Golem Pet"));
+                if(!StarItemsAPI.playerHasStarItem(damager, "void")) {
+                    CrankedUtils.getInstance().getDamageHandler().cancelDamage(event, "Snowgolem");
+                    damager.sendMessage(CC.translate("&c&lSnow Golem &8" + Arrow.arrow() + " &eNo damage was dealt due to the Snow Golem Pet"));
+                    return;
+                }
+                damager.sendMessage(CC.translate("&d&lVoid &8" + Arrow.arrow() + " &eYou bypassed the &c&lSnow Golem &epet damage cancellation"));
             }
         }
     }
