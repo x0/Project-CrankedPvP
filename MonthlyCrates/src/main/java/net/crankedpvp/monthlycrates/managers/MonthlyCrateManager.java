@@ -64,8 +64,9 @@ public class MonthlyCrateManager {
         Material material = Material.valueOf(yamlConfiguration.getString("Item.Material").toUpperCase());
         boolean glowing = yamlConfiguration.getBoolean("Item.Glowing");
         List<Reward> rewards = getRewards(yamlConfiguration);
-        MonthlyCrate monthlyCrate = new MonthlyCrate(name, displayName, displayLore, material, glowing, rewards);
-        register(monthlyCrate);
+        int amountOfRewards = yamlConfiguration.contains("Reward.Amount") ? yamlConfiguration.getInt("Reward.Amount") : 0;
+        MonthlyCrate monthlyCrate = new MonthlyCrate(name, displayName, displayLore, material, glowing, amountOfRewards, rewards);
+        this.register(monthlyCrate);
         System.out.println("[MonthlyCrates] Registered monthlycrate: " + name);
     }
 
@@ -113,6 +114,7 @@ public class MonthlyCrateManager {
                 "%bonus-rewards% %color-&d&l%"));
         yamlConfiguration.set("Item.Material", Material.ENDER_CHEST.name());
         yamlConfiguration.set("Item.Glowing", true);
+        yamlConfiguration.set("Reward.Amount", 9);
         try {
             yamlConfiguration.save(file);
         } catch (IOException e) {

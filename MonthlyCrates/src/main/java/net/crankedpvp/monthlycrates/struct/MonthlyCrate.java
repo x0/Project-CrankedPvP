@@ -1,7 +1,6 @@
 package net.crankedpvp.monthlycrates.struct;
 
 import de.tr7zw.nbtapi.NBTItem;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.RandomUtils;
@@ -16,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
-@Getter @AllArgsConstructor
+@Getter
 public class MonthlyCrate {
 
     private final String id;
@@ -25,14 +24,35 @@ public class MonthlyCrate {
     private final Material material;
     private final boolean glowing;
 
+    private final int amountOfRewards;
+
     private final List<Reward> rewards;
+
+    public MonthlyCrate(String id, String displayName, List<String> lore, Material material, boolean glowing, int amountOfRewards, List<Reward> rewards) {
+        this.id = id;
+        this.displayName = displayName;
+        this.lore = lore;
+        this.material = material;
+        this.glowing = glowing;
+        this.amountOfRewards = amountOfRewards;
+        this.rewards = rewards;
+    }
+
+    public MonthlyCrate(String id, String displayName, List<String> lore, Material material, boolean glowing, List<Reward> rewards) {
+        this.id = id;
+        this.displayName = displayName;
+        this.lore = lore;
+        this.material = material;
+        this.glowing = glowing;
+        this.amountOfRewards = 9;
+        this.rewards = rewards;
+    }
 
 
     public List<String> getLore(String playerName) {
         List<String> newLore = new ArrayList<>();
         for(String line : lore) {
             if(line.contains("rewards%")) {
-                String color = line.split("color-")[1].replace("%", "");
                 LootType lootType = LootType.valueOf(line.split("-")[0].toUpperCase().replace("%", ""));
                 Stream<Reward> rewardStream = this.rewards.stream().filter(reward -> reward.getLootType() == lootType);
                 rewardStream.forEach(reward -> {
@@ -47,7 +67,7 @@ public class MonthlyCrate {
                     }
                 });
             } else {
-                newLore.add(line.replace("%player%", playerName));
+                newLore.add(line.replace("%player%", playerName).replace("%amount%", String.valueOf(this.amountOfRewards)));
             }
         }
         return newLore;

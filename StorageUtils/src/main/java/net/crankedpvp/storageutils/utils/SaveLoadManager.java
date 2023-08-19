@@ -54,7 +54,7 @@ public abstract class SaveLoadManager<T extends KeyToSave> {
 
     }
 
-    private void load(File file) {
+    public void load(File file) {
         String fileName = file.getName();
         int fileNameLength = fileName.length();
         String key = fileName.substring(0,fileNameLength-5);

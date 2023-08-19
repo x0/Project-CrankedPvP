@@ -66,7 +66,7 @@ public abstract class NewSaveLoadManager<K, V extends NewKeyToSave<K>> {
         }
     }
 
-    private void load(File file) {
+    public void load(File file) {
         String fileName = file.getName();
         int fileNameLength = fileName.length();
         String key = fileName.substring(0,fileNameLength-5);

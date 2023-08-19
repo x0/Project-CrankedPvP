@@ -23,6 +23,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class MonthlyCrateInventory {
 
+    private final int amountOfRewards;
+
     @Getter
     private boolean active = true;
 
@@ -42,11 +44,13 @@ public class MonthlyCrateInventory {
 
     private boolean openedMystery = false;
 
-    private final ItemStack[] preDefinedRewards = new ItemStack[9];
+    private final ItemStack[] preDefinedRewards;
     private final ItemStack preDefinedBonusReward;
 
     public MonthlyCrateInventory(Player player, MonthlyCrate monthlyCrate) {
-        for(int i = 0; i < 9; i++)
+        this.amountOfRewards = monthlyCrate.getAmountOfRewards();
+        this.preDefinedRewards = new ItemStack[monthlyCrate.getAmountOfRewards()];
+        for(int i = 0; i < this.amountOfRewards; i++)
             this.preDefinedRewards[i] = (monthlyCrate.getRandomItemWithBlacklist(Collections.singletonList(LootType.BONUS)));
         this.preDefinedBonusReward = monthlyCrate.getRandomItemWithWhitelist(Collections.singletonList(LootType.BONUS));
         this.adminInventory = new Gui(6, "Monthly Crate: " + monthlyCrate.getId());
@@ -66,7 +70,7 @@ public class MonthlyCrateInventory {
         this.adminInventory.getFiller().fillBetweenPoints(5, 1, 5, 9, new GuiItem(createFillerItem()));
         this.adminInventory.getFiller().fill(new GuiItem(createMysteryItem(), event -> {
             if(event.getWhoClicked() != player) return;
-            if(spinningItems >= 9) return;
+            if(spinningItems >= this.amountOfRewards) return;
             updateItemTask(event.getSlot(), monthlyCrate, spinningItems, player);
             spinningItems++;
         }));
@@ -120,7 +124,7 @@ public class MonthlyCrateInventory {
                 plugin.getServer().getScheduler().cancelTask(this.taskBySlot.get(slot));
                 this.plugin.getServer().getScheduler().runTaskLater(plugin, () -> this.adminInventory.updateItem(slot, new GuiItem(this.preDefinedRewards[index])), 5L);
                 spunItems++;
-                if(spunItems == 9) {
+                if(spunItems == this.amountOfRewards) {
                     player.playSound(player.getLocation(), Sound.FIREWORK_LAUNCH, 2.0F, 2.0F);
                     this.plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
                         allowOpeningOfBonusItems(monthlyCrate, player);
@@ -135,7 +139,7 @@ public class MonthlyCrateInventory {
         ItemStack item = new ItemStack(Material.BARRIER);
         ItemMeta meta = item.getItemMeta();
         meta.setDisplayName(Utils.fixColor("&c&lWAIT"));
-        meta.setLore(Collections.singletonList(Utils.fixColor("&7Open " + (9-spinningItems) + " mystery items first")));
+        meta.setLore(Collections.singletonList(Utils.fixColor("&7Open " + (this.amountOfRewards-spinningItems) + " mystery items first")));
         item.setItemMeta(meta);
         return item;
     }
