@@ -1,17 +1,12 @@
 package net.crankedpvp.staritems.staritems;
 
-import com.google.common.util.concurrent.ListenableFuture;
 import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
-import net.crankedpvp.staritems.StarItemsAPI;
 import net.crankedpvp.staritems.struct.ArmorType;
 import net.crankedpvp.staritems.struct.StarItem;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.PotionEffectAddEvent;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
@@ -55,7 +50,7 @@ public class AngelBoots extends StarItem {
 
     @Override
     public List<String> getAbilities() {
-        return Arrays.asList("Permanent Speed IV Effect", "Auto Bless", "-5% Incoming Damage");
+        return Arrays.asList("Permanent Speed IV Effect", "Auto Bless", "-3% Incoming Damage");
     }
 
     @Override
@@ -75,7 +70,7 @@ public class AngelBoots extends StarItem {
     @Override
     public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
         if(attacker instanceof Player) {
-            super.getDamageHandler().reduceDamage(5, event, "Angel Boots");
+            super.getDamageHandler().reduceDamage(3, event, "Angel Boots");
         }
     }
 

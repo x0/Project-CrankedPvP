@@ -4,6 +4,7 @@ import com.google.common.collect.Maps;
 import lombok.Getter;
 import net.crankedpvp.staritems.StarItemsPlugin;
 import net.crankedpvp.staritems.staritems.*;
+import net.crankedpvp.staritems.staritems.Void;
 import org.apache.commons.lang.Validate;
 import org.bukkit.entity.Player;
 
@@ -30,6 +31,7 @@ public class StarItemManager {
 
         );
         this.register(new Olympus());
+        this.registerAll(new Void(), new AngelBoots());
 
         //this.registerAll(new PortableBard(), new DeterioratedGolem(), new AngelBoots(), new Frostbite());
     }
