@@ -76,6 +76,10 @@
         </dependency>
         <dependency>
             <groupId>net.crankedpvp</groupId>
+            <artifactId>LootFilter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
             <artifactId>LunarAPI</artifactId>
         </dependency>
     </dependencies>

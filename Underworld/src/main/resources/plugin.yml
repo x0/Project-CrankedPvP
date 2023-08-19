@@ -6,5 +6,6 @@ website: https://crankedpvp.net/
 depend:
   - CrankedUtils
   - CrankedEnchants
+  - CrankedLootFilter
   - StorageUtil
   - HolographicDisplays

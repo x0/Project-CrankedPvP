@@ -1,8 +1,8 @@
 package net.crankedpvp.underworld.listeners;
 
 import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.leaderboards.LeaderboardsAPI;
+import net.crankedpvp.lootfilter.LootFilterAPI;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.UnderworldPlugin;
@@ -127,10 +127,12 @@ public class WaveSpawnerListeners implements Listener {
                 for (int i = 0; i < (int) ((ThreadLocalRandom.current().nextInt(2, 4)) * UnderworldPlugin.getInstance().getEventManager().getMultiplier(EventType.CHEST_LOOT)); i++) {
                     ItemStack randomLootItem = LootTableAPI.getRandomLootItem(waveSpawner.getLootTableType());
                     if (randomLootItem == null) continue;
-                    PlayerUtils.dropProtectedItem(event.getPlayer(), waveSpawnerLocation, randomLootItem, 10);
+                    LootFilterAPI.giveLootTableItem(event.getPlayer(), waveSpawner.getLootTableType(), randomLootItem);
+                    //PlayerUtils.dropProtectedItem(event.getPlayer(), waveSpawnerLocation, randomLootItem, 10);
                 }
-                if (Math.random() <= 0.01) {
-                    PlayerUtils.dropProtectedItem(event.getPlayer(), waveSpawnerLocation, new TreasureItemBuilder(waveSpawner.getWaveSpawnerTier().ordinal() + 1).build(), 10);
+                if (Math.random() <= 0.05) {
+                    LootFilterAPI.giveLootTableItem(event.getPlayer(), waveSpawner.getLootTableType(), new TreasureItemBuilder(waveSpawner.getWaveSpawnerTier().ordinal() + 1).build());
+                    //PlayerUtils.dropProtectedItem(event.getPlayer(), waveSpawnerLocation, new TreasureItemBuilder(waveSpawner.getWaveSpawnerTier().ordinal() + 1).build(), 10);
                 }
                 int amountOfEssenceGiven = underworldPlayer.giveRandomAmountOfEssence();
                 LeaderboardsAPI.getPlayerStats(player.getUniqueId()).addUnderworldEssenceGained(amountOfEssenceGiven);
