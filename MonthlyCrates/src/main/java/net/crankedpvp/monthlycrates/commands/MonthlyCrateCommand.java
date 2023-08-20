@@ -100,7 +100,7 @@ public class MonthlyCrateCommand extends CommandBase {
     @Alias({"additem", "addloot"})
     @Permission("cranked.admin")
     @WrongUsage("/monthlycrate additem [monthlycrate] [chance] [loot-type]")
-    public void addItemCommand(CommandSender commandSender, @Completion("#monthlycrates") final String name, final Integer chance, @Completion("#enum") final LootType lootType) throws IOException {
+    public void addItemCommand(CommandSender commandSender, @Completion("#monthlycrates") final String name, final Double chance, @Completion("#enum") final LootType lootType) throws IOException {
 
         Player player = (Player)commandSender;
         File file = new File(this.plugin.getDataFolder() + "/MonthlyCrates/" + name + ".yml");
