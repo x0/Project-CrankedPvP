@@ -1,7 +1,6 @@
 package net.crankedpvp.crankedutils.utils;
 
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.inventory.InventoryType;
 
 public class InventoryClickUtils {
 
@@ -11,6 +10,7 @@ public class InventoryClickUtils {
         //return event.getClickedInventory().getType() == InventoryType.PLAYER;
         //if (event.getClickedInventory() != event.getWhoClicked().getOpenInventory().getBottomInventory()) return false;
         //return event.getWhoClicked().getOpenInventory().getTopInventory() == null;
-        return event.getClickedInventory() == event.getView().getBottomInventory();
+        //return (event.getClickedInventory() == event.getView().getBottomInventory()) || (event.getView().getTopInventory() instanceof CraftingInventory && event.getWhoClicked().getOpenInventory().getTopInventory() == null);
+        return (event.getClickedInventory() == event.getView().getBottomInventory());
     }
 }
