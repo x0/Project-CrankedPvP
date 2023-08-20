@@ -25,14 +25,13 @@ public class CombatDamageListener implements Listener {
         if (CombatTimer.playersInCombat.containsKey(player)) player.setHealth(0.0);
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @EventHandler
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         //if (event.getEntity().getWorld().getName().equals("world_arenas")) return;
 
-        if(event.getDamage() <= 0) return;
+        if(event.getFinalDamage() <= 0) return;
         Player victim = null;
         Player attacker = null;
-
         // Handle projectile hits on players and bosses
         if (event.getDamager() instanceof Projectile) {
             if (!(event.getEntity() instanceof Player)) return;

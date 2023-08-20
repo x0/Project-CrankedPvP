@@ -18,8 +18,10 @@ public class CombatTagAPI {
         }
 
         LunarClientAPICooldown.sendCooldown(player, "CombatTag");
+        if(!CombatTimer.playersInCombat.containsKey(player)) {
+            player.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
+        }
         CombatTimer.playersInCombat.put(player, 0);
-        player.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
     }
 
     public static void removePlayerFromCombat(Player player) {
