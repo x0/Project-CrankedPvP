@@ -47,7 +47,7 @@ public class Olympus extends StarItem {
     @Override
     public List<String> getAbilities() {
         return Arrays.asList(
-                "-5.5% Outgoing Damage",
+                "-5.5% Incoming Damage",
                 "+4% Outgoing Damage",
                 "Immune to titan pet",
                 "66% Holy White Scroll Negation"
