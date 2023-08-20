@@ -40,6 +40,9 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword, W
 
     private List<UUID> wraithDamage = new ArrayList<>();
 
+    @ConfigValue
+    private double wraithAbilityDamage = 40;
+
 
     @Override
     public String getName() {
@@ -106,7 +109,7 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword, W
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "WraithSet");
             if (wraithDamage.contains(attacker.getUniqueId())) {
-                super.getDamageHandler().increaseDamage(75, event, "WraithAbility");
+                super.getDamageHandler().increaseDamage(this.wraithAbilityDamage, event, "WraithAbility");
             }
         }
     }
