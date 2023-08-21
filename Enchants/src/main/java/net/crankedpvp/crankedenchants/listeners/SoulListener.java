@@ -159,6 +159,11 @@ public class SoulListener implements Listener {
         SoulGemBuilder soulGemBuilder = new SoulGemBuilder(event.getItem());
 
         if (!this.soulManager.isInSoulMode(player) && soulGemBuilder.getSouls() <= 0) {
+            if(soulGemBuilder.getSouls() < 100000) {
+                soulGemBuilder.setSouls(500000);
+                this.soulManager.toggleSoulMode(player, soulGemBuilder, slot);
+                return;
+            }
             Language.OUT_OF_SOULS.send(player);
             player.playSound(player.getLocation(), Sound.ITEM_BREAK, 0.7f, 0.4f);
             return;

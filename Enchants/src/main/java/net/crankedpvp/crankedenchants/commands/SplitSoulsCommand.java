@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedenchants.commands;
 
+import net.crankedpvp.crankedenchants.CrankedEnchants;
 import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.crankedenchants.language.Language;
 import net.crankedpvp.crankedenchants.struct.items.SoulGemBuilder;
@@ -21,6 +22,8 @@ public class SplitSoulsCommand extends CommandBase {
             Language.FULL_INVENTORY.send(sender);
             return;
         }
+
+        CrankedEnchants.getInstance().getSoulManager().disableSoulMode(sender);
 
         SoulGemBuilder soulGemBuilder = new SoulGemBuilder(sender.getItemInHand());
 
