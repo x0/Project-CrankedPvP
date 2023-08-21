@@ -2,9 +2,7 @@ package net.crankedpvp.combatlog.listeners;
 
 import com.lunarclient.bukkitapi.cooldown.LunarClientAPICooldown;
 import net.crankedpvp.combatlog.CombatTagAPI;
-import net.crankedpvp.combatlog.language.Language;
 import net.crankedpvp.combatlog.tasks.CombatTimer;
-import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.GameMode;
 import org.bukkit.entity.EnderPearl;
 import org.bukkit.entity.Player;
@@ -25,13 +23,14 @@ public class CombatDamageListener implements Listener {
         if (CombatTimer.playersInCombat.containsKey(player)) player.setHealth(0.0);
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         //if (event.getEntity().getWorld().getName().equals("world_arenas")) return;
 
-        if(event.getFinalDamage() <= 0) return;
+        if(event.getDamage() <= 0) return;
         Player victim = null;
         Player attacker = null;
+
         // Handle projectile hits on players and bosses
         if (event.getDamager() instanceof Projectile) {
             if (!(event.getEntity() instanceof Player)) return;
@@ -74,12 +73,16 @@ public class CombatDamageListener implements Listener {
 
         if (attacker != null) {
             if (victim.getUniqueId().equals(attacker.getUniqueId())) {
+                /*
                 if (!CombatTimer.playersInCombat.containsKey(attacker)) {
                     attacker.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
                 }
+
+                 */
                 this.handleTagActions(attacker);
                 return;
             }
+            /*
             if (!CombatTimer.playersInCombat.containsKey(victim)) {
                 victim.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
             }
@@ -87,12 +90,18 @@ public class CombatDamageListener implements Listener {
 
                 attacker.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
             }
+
+             */
             this.handleTagActions(attacker);
+
         } else {
+            /*
             if (!CombatTimer.playersInCombat.containsKey(victim)) {
 
                 victim.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
             }
+
+             */
         }
 
         this.handleTagActions(victim);

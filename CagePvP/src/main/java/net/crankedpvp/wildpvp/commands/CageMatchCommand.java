@@ -44,7 +44,7 @@ public class CageMatchCommand extends CommandBase {
          player.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Commands.WildPvP.Leave.Match.Message")));
          player.playSound(player.getLocation(), Sound.ANVIL_LAND, 1.0F, 1.0F);
       } else {
-         if (combatTagManager.isTagged(player)) {
+         if (combatTagManager.isTagged(player) && cageMatchManager.getWildPvP(player).hasStarted()) {
             player.sendMessage(ChatColor.translateAlternateColorCodes('&', configLoad.getString("Commands.WildPvP.Leave.CombatTag.Message")));
             player.playSound(player.getLocation(), Sound.ANVIL_LAND, 1.0F, 1.0F);
          } else {
