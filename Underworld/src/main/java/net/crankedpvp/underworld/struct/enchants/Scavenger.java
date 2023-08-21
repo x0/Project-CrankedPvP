@@ -6,13 +6,14 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
-import net.crankedpvp.crankedutils.utils.PlayerUtils;
+import net.crankedpvp.lootfilter.LootFilterAPI;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.struct.events.UnderworldWaveSpawnerGetLootEvent;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.inventory.ItemStack;
 import xyz.xenondevs.particle.ParticleBuilder;
 import xyz.xenondevs.particle.ParticleEffect;
 
@@ -44,7 +45,10 @@ public class Scavenger extends Enchantment implements Reloadable {
         Location location = event.getWaveSpawner().getLocation().clone().add(0.5, 1, 0.5);
 
         for (int i = 0; i < ThreadLocalRandom.current().nextInt(1, level + 1); i++) {
-            location.getWorld().dropItem(location, LootTableAPI.getRandomLootItem(lootTableType));
+            //location.getWorld().dropItem(location, LootTableAPI.getRandomLootItem(lootTableType));
+            ItemStack randomLootItem = LootTableAPI.getRandomLootItem(lootTableType);
+            if (randomLootItem == null) continue;
+            LootFilterAPI.giveLootTableItem(player, lootTableType, randomLootItem);
             this.particle.setLocation(location).display(player);
         }
     }
