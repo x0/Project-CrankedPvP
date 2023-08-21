@@ -66,6 +66,7 @@ public class ProtectLootListener implements Listener {
     @EventHandler
     public void onPickup(PlayerPickupItemEvent event) {
         if (!protectedLoot.containsKey(event.getItem())) return;
+        if(event.isCancelled()) return;
 
         Pair<UUID, Long> itemUuidAndTimeLeft = protectedLoot.get(event.getItem());
 
