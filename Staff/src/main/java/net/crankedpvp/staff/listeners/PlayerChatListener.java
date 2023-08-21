@@ -1,5 +1,6 @@
 package net.crankedpvp.staff.listeners;
 
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.staff.StaffPlugin;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -19,9 +20,8 @@ public class PlayerChatListener implements Listener {
             event.setCancelled(true);
             for(Player onlinePlayer : this.plugin.getServer().getOnlinePlayers()) {
                 if(!onlinePlayer.hasPermission("ghostmute.see")) continue;
-                onlinePlayer.sendMessage("&d&l[GM] &fThe player &5" + event.getPlayer() + " &ftried to say: " + event.getMessage());
+                onlinePlayer.sendMessage(CC.translate("&d&l[GM] &fThe player &5" + event.getPlayer() + " &ftried to say: " + event.getMessage()));
             }
-            return;
         }
     }
 }
