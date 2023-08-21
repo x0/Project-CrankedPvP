@@ -39,6 +39,10 @@
         </dependency>
         <dependency>
             <groupId>net.crankedpvp</groupId>
+            <artifactId>CagePvP</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
             <artifactId>Masks</artifactId>
         </dependency>
         <dependency>

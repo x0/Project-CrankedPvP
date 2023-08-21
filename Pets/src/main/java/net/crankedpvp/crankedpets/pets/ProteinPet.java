@@ -8,6 +8,7 @@ import net.crankedpvp.crankedpets.struct.Pet;
 import net.crankedpvp.crankedpets.struct.PetType;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.*;
+import net.crankedpvp.wildpvp.CagePvPPlugin;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 
@@ -66,6 +67,7 @@ public class ProteinPet extends Pet {
         PlayerUtils.getNearbyPlayers(player, 8)
                 .stream()
                 .filter(loopPlayer -> !FactionUtils.cantPvPFaction(loopPlayer, player))
+                .filter(loopPlayer -> !CagePvPPlugin.getInstance().getWildPvPManager().hasWildPvP(loopPlayer))
                 .forEach(loopPlayer -> PotionEffectUtils.addPotionEffect(loopPlayer, PotionEffectType.INCREASE_DAMAGE, this.potionLevel, this.getName(), this.duration));
         PotionEffectUtils.addPotionEffect(player, PotionEffectType.INCREASE_DAMAGE, this.potionLevel, this.getName(), this.duration);
     }

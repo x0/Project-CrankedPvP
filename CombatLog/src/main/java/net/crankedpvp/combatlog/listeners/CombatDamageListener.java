@@ -3,6 +3,7 @@ package net.crankedpvp.combatlog.listeners;
 import com.lunarclient.bukkitapi.cooldown.LunarClientAPICooldown;
 import net.crankedpvp.combatlog.CombatTagAPI;
 import net.crankedpvp.combatlog.tasks.CombatTimer;
+import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import org.bukkit.GameMode;
 import org.bukkit.entity.EnderPearl;
 import org.bukkit.entity.Player;
@@ -11,6 +12,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -20,6 +22,14 @@ public class CombatDamageListener implements Listener {
     @EventHandler
     public void onPlayerLeave(PlayerQuitEvent event) {
         Player player = event.getPlayer();
+        if (!WorldGuardUtils.canPvPInRegion(player)) return;
+        if (CombatTimer.playersInCombat.containsKey(player)) player.setHealth(0.0);
+    }
+
+    @EventHandler
+    public void onPlayerKick(PlayerKickEvent event) {
+        Player player = event.getPlayer();
+        if (!WorldGuardUtils.canPvPInRegion(player)) return;
         if (CombatTimer.playersInCombat.containsKey(player)) player.setHealth(0.0);
     }
 
