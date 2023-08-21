@@ -3,7 +3,6 @@ package net.crankedpvp.staff.listeners;
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.staff.StaffPlugin;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -14,9 +13,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
@@ -159,10 +156,13 @@ public class RandomTeleportListener implements Listener {
 
     );
 
+    private final Map<Player, List<Player>> playerListMap;
+
 
     private final StaffPlugin plugin;
     public RandomTeleportListener(StaffPlugin plugin) {
         this.plugin = plugin;
+        this.playerListMap = new HashMap<>();
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -176,13 +176,14 @@ public class RandomTeleportListener implements Listener {
         if(!this.plugin.getStaffManager().isPlayerInStaffMode(player)) return;
         event.setCancelled(true);
 
-        List<Player> possibleSelectedPlayers = Bukkit.getOnlinePlayers()
+        List<Player> possibleSelectedPlayers = player.getWorld().getPlayers()
                 .stream()
                 .filter(Objects::nonNull)
                 .filter(Player::isOnline)
-                .filter(possiblePlayer -> !PLAYERS.contains(possiblePlayer.getName()))
+                //.filter(possiblePlayer -> !PLAYERS.contains(possiblePlayer.getName()))
                 //.filter(loopPlayer -> WorldGuardUtils.canPvPInRegion(player))
                 .collect(Collectors.toList());
+        possibleSelectedPlayers.removeIf(checkPlayer -> PLAYERS.contains(checkPlayer.getName()));
         Player selectedPlayer = possibleSelectedPlayers.get(ThreadLocalRandom.current().nextInt(possibleSelectedPlayers.size()));
         player.teleport(selectedPlayer, PlayerTeleportEvent.TeleportCause.UNKNOWN);
         player.sendMessage(CC.translate(StaffPlugin.prefix + "&eYou have been teleported to &6" + selectedPlayer.getName()));
