@@ -4,6 +4,7 @@ import java.util.List;
 
 import net.crankedpvp.combatlog.language.Language;
 import net.crankedpvp.combatlog.tasks.CombatTimer;
+import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import org.apache.commons.codec.language.bm.Lang;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -23,6 +24,8 @@ public class CombatWhitelistedCommand implements Listener {
             Language.BYPASSING_COMMAND_BLACKLIST.send(player);
             return;
         }
+
+        if (!WorldGuardUtils.canPvPInRegion(player)) return;
 
         String command = event.getMessage().replace("/", "");
         List<String> whitelistedCommands = Language.COMBAT_WHITELISTED_COMMANDS.getValuesAsList();

@@ -38,6 +38,11 @@ public abstract class NewSaveLoadManager<K, V extends NewKeyToSave<K>> {
         }
 
         for (File file : validKitFiles) {
+
+
+
+
+
             this.load(file);
         }
     }

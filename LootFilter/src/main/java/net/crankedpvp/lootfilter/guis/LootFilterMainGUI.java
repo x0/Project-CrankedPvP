@@ -15,7 +15,7 @@ public class LootFilterMainGUI {
     private final PaginatedGui lootFilterMainGUI;
 
     public LootFilterMainGUI(UUID uuid) {
-        this.lootFilterMainGUI = new PaginatedGui(3, 9, "Loot Filter Menu");
+        this.lootFilterMainGUI = new PaginatedGui(3, 27, "Loot Filter Menu");
         this.lootFilterMainGUI.setDefaultClickAction(event -> event.setCancelled(true));
         for (LootTableType lootTable : LootTableType.values()) {
             lootFilterMainGUI.addItem(new GuiItem(new ItemBuilder(lootTable.getMaterial(), lootTable.getColor() + "&l" + lootTable.getFancy() + " Filter")

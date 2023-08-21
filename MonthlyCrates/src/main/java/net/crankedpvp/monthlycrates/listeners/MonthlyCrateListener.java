@@ -1,6 +1,7 @@
 package net.crankedpvp.monthlycrates.listeners;
 
 import de.tr7zw.nbtapi.NBTItem;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.Clickable;
 import net.crankedpvp.monthlycrates.MonthlyCratesPlugin;
 import net.crankedpvp.monthlycrates.inventory.MonthlyCrateInventory;
@@ -58,7 +59,8 @@ public class MonthlyCrateListener implements Listener {
         UUID uuid = UUID.randomUUID();
         this.plugin.getMonthlyCrateManager().getMonthlyCrateBeingOpened().put(uuid, monthlyCrateInventory);
 
-        Clickable clickable = new Clickable("&eClick to watch &6" + event.getPlayer().getName() + " &eopen a " + monthlyCrate.getDisplayName(), "&eClick to view &6" + event.getPlayer().getName() + "'s &emonthlycrate", "/viewcrateopen " + uuid);
+        Clickable clickable = new Clickable("&f✧ &eClick to watch &6" + event.getPlayer().getName() + " &eopen a " + monthlyCrate.getDisplayName(), "&eClick to view &6" + event.getPlayer().getName() + "'s &emonthlycrate &f✧", "/viewcrateopen " + uuid);
+        clickable.add(CC.translate("&eYou can purchase this monthlycrate at &fbuy.crankedpvp.org&e!"));
         for(Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             onlinePlayer.sendMessage("");
             clickable.sendToPlayer(onlinePlayer);

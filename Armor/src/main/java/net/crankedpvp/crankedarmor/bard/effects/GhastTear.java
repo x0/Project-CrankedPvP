@@ -5,6 +5,7 @@ import com.lunarclient.bukkitapi.nethandler.client.LCPacketCooldown;
 import net.crankedpvp.crankedarmor.bard.BardEffect;
 import net.crankedpvp.crankedarmor.bard.BardEffectCooldown;
 import net.crankedpvp.crankedutils.utils.*;
+import net.crankedpvp.wildpvp.CagePvPPlugin;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
@@ -46,6 +47,7 @@ public class GhastTear extends BardEffect {
     public void runEffectWhenHeld(List<Player> players) {
         for(Player nearbyPlayer : players) {
             if(PotionEffectUtils.hasPotionEffect(nearbyPlayer, "BardClickedRegeneration")) continue;
+            if (CagePvPPlugin.getInstance().getWildPvPManager().hasWildPvP(nearbyPlayer)) continue;
             PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.REGENERATION, 2, "BardHeldRegeneration", getHeldDuration());
         }
     }
@@ -56,6 +58,7 @@ public class GhastTear extends BardEffect {
         CooldownUtils.registerCooldown(player, new BardEffectCooldown(this.getCooldown()));
         for(Player nearbyPlayer : PlayerUtils.getNearbyPlayers(player, 10)) {
             if(!FactionUtils.inSameFaction(player, nearbyPlayer)) continue;
+            if (CagePvPPlugin.getInstance().getWildPvPManager().hasWildPvP(nearbyPlayer)) continue;
             PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.REGENERATION, EFFECT_LEVEL, "BardClickedRegeneration", getClickedDuration());
             new ActionBarUtils(CC.translate("&6Bard&8: &dRegeneration " + RomanNumeral.convertToRoman(EFFECT_LEVEL) + " &7(" + getClickedDuration() + "s) &8" + Arrow.arrow() + " &7From: &f" + player.getName())).sendToPlayer(nearbyPlayer);
         }

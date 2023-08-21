@@ -8,8 +8,10 @@ import net.crankedpvp.crankedpets.struct.PetType;
 import net.crankedpvp.crankedpets.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedutils.utils.BlockUtil;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.EssentialsUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import net.crankedpvp.staritems.StarItemsAPI;
+import net.crankedpvp.wildpvp.CagePvPPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -79,6 +81,8 @@ public class SpiderPet extends Pet {
         CooldownUtils.registerCooldown(player, new PetCooldown(getID(), getCooldownInSeconds()));
         for(Player target : PVPUtils.getNearbyEnemyPlayersExceptPlayer(player, radius)) {
             if(StarItemsAPI.playerHasStarItem(target, "ignitedholograph")) continue;
+            if (CagePvPPlugin.getInstance().getWildPvPManager().hasWildPvP(target) && !CagePvPPlugin.getInstance().getWildPvPManager().hasWildPvP(player) || !CagePvPPlugin.getInstance().getWildPvPManager().hasWildPvP(target) && CagePvPPlugin.getInstance().getWildPvPManager().hasWildPvP(player)) continue;
+            if (EssentialsUtils.isVanished(target)) continue;
             Location location = target.getLocation();
 
             Block underBlock = location.clone().getBlock();
