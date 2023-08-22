@@ -5,6 +5,7 @@ import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.leaderboards.LeaderboardsAPI;
+import net.crankedpvp.lootfilter.LootFilterAPI;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.config.ConfigManager;
@@ -89,7 +90,8 @@ public class UnderworldItemListener implements Listener {
         for(int i = 0; i < rewardAmount; i++) {
             ItemStack randomLootItem = LootTableAPI.getRandomLootItem(treasureItemBuilder.getLootTableType());
             if(randomLootItem == null) continue;
-            PlayerUtils.giveOrDropProtectedItem(event.getPlayer(), randomLootItem, 10);
+            LootFilterAPI.giveLootTableItem(event.getPlayer(), treasureItemBuilder.getLootTableType(), randomLootItem);
+            //PlayerUtils.giveOrDropProtectedItem(event.getPlayer(), randomLootItem, 10);
         }
     }
 }

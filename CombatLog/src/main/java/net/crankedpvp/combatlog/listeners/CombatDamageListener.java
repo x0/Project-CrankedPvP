@@ -9,6 +9,7 @@ import org.bukkit.entity.EnderPearl;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
@@ -33,10 +34,10 @@ public class CombatDamageListener implements Listener {
         if (CombatTimer.playersInCombat.containsKey(player)) player.setHealth(0.0);
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.MONITOR)
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         //if (event.getEntity().getWorld().getName().equals("world_arenas")) return;
-
+        if (event.isCancelled()) return;
         if(event.getDamage() <= 0) return;
         Player victim = null;
         Player attacker = null;
@@ -80,60 +81,18 @@ public class CombatDamageListener implements Listener {
     }
 
     private void handleCombatTag(@NotNull Player victim, @Nullable Player attacker) {
-
         if (attacker != null) {
             if (victim.getUniqueId().equals(attacker.getUniqueId())) {
-                /*
-                if (!CombatTimer.playersInCombat.containsKey(attacker)) {
-                    attacker.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
-                }
-
-                 */
                 this.handleTagActions(attacker);
                 return;
             }
-            /*
-            if (!CombatTimer.playersInCombat.containsKey(victim)) {
-                victim.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
-            }
-            if (!CombatTimer.playersInCombat.containsKey(attacker)) {
-
-                attacker.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
-            }
-
-             */
             this.handleTagActions(attacker);
-
-        } else {
-            /*
-            if (!CombatTimer.playersInCombat.containsKey(victim)) {
-
-                victim.sendMessage(CC.translate(Language.ENTER_COMBAT.getMessage().replace("%duration%", Language.COMBAT_DURATION.getValue())));
-            }
-
-             */
         }
-
         this.handleTagActions(victim);
     }
 
     private void handleTagActions(Player combatPlayer) {
         CombatTagAPI.putPlayerInCombat(combatPlayer);
-        /*
-        if (combatPlayer == null) return;
-
-        if (combatPlayer.getAllowFlight()) {
-            combatPlayer.setAllowFlight(false);
-        }
-        if (combatPlayer.isFlying()) {
-            combatPlayer.setFlying(false);
-
-        }
-
-        LunarClientAPICooldown.sendCooldown(combatPlayer, "CombatTag");
-        CombatTimer.playersInCombat.put(combatPlayer, 0);
-
-         */
     }
 
 
