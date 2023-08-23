@@ -101,7 +101,7 @@ public class Discharge extends StarItem implements Listener {
     @Override
     public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
         if(attacker instanceof Player) {
-            if (event.isCancelled()) return;
+            if(event.isCancelled() || event.getFinalDamage() <= 0) return;
             tryProcDirtyBombAbility(victim);
             tryProcHotPotatoAbility(victim);
         }
