@@ -2,7 +2,7 @@ package net.crankedpvp.killcounters.listeners;
 
 import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.killcounters.KillCounterAPI;
-import net.crankedpvp.killcounters.KillCounterPlugin;
+import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -13,11 +13,6 @@ import org.bukkit.inventory.ItemStack;
 
 public class DeathEventListener implements Listener {
 
-    private final KillCounterPlugin plugin;
-    public DeathEventListener(KillCounterPlugin plugin) {
-        this.plugin = plugin;
-    }
-
     @EventHandler
     public void killCounterIncrement(EntityDeathEvent event) {
         if(event.getEntity() == null) return;
@@ -27,7 +22,7 @@ public class DeathEventListener implements Listener {
 
         ItemStack itemStack = event.getEntity().getKiller().getItemInHand();
 
-        if(itemStack == null) return;
+        if(itemStack == null || itemStack.getType() == Material.AIR) return;
         NBTItem nbtItem = new NBTItem(itemStack);
         if(!nbtItem.getBoolean("killCounterApplied")) return;
         if(!nbtItem.hasKey("killCount")) return;
