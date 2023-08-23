@@ -101,6 +101,7 @@ public class TitanPet extends Pet implements Listener {
         Player player = (Player)event.getDamager();
         if(!this.titanAbility.contains(player)) return;
         if(event.getEntity() instanceof Player && StarItemsAPI.playerHasStarItem((Player) event.getEntity(), "olympus")) return;
+        if(event.getEntity() instanceof Player && StarItemsAPI.playerHasStarItem((Player) event.getEntity(), "combo")) return;
         super.getDamageHandler().increaseDamage(this.damageIncreasePercent, event, "TitanPet");
         if(PVPUtils.isCritical(player)) {
             super.getDamageHandler().increaseDamage(this.damageIncreasePercentCritical, event, "TitanPetCritical");

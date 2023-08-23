@@ -1,6 +1,5 @@
 package net.crankedpvp.crankedenchants.enchantments.legendary;
 
-import net.crankedpvp.adminweapons.AdminWeaponsAPI;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.cache.enchantscache.RageStacksCache;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
@@ -9,6 +8,7 @@ import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
+import net.crankedpvp.staritems.StarItemsAPI;
 import net.objecthunter.exp4j.Expression;
 import net.objecthunter.exp4j.ExpressionBuilder;
 import org.bukkit.Material;
@@ -57,8 +57,9 @@ public class Rage extends WeaponDamageEventEnchant implements Reloadable {
                 .setVariable("level", level)
                 .setVariable("rageStack", rageStacksCache.getRageStack())
                 .evaluate();
-        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "nanoblackreaper")) rageDamage *= 1.075;
-        if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "elementalexcalibur")) rageDamage *= 1.035;
+        //if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "nanoblackreaper")) rageDamage *= 1.075;
+        //if(AdminWeaponsAPI.hasAdminWeaponEquipped(attacker, "elementalexcalibur")) rageDamage *= 1.035;
+        if(StarItemsAPI.playerHasStarItem(attacker, "combo")) rageDamage*=1.25;
         super.getDamageHandler().increaseDamage(rageDamage, event, this.getName());
 
         if (rageStacksCache.getRageStack() > 1) {
