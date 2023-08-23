@@ -108,6 +108,7 @@ public abstract class AdminWeapon implements Listener {
         }
         if(this instanceof IHeroic) {
             if(this instanceof IHook) {
+                assert itemStack != null;
                 itemStack = CrankedArmorAPI.heroifyHook(itemStack);
             } else {
                 itemStack = CrankedArmorAPI.heroifyWeapon(itemStack);
