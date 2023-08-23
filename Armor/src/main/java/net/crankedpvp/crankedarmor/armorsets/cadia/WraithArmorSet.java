@@ -146,6 +146,8 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword, W
             super.getDamageHandler().reduceDamage(this.damagePercentDecreaseFromPlayers, event, "WraithSet");
         }
 
+        if(event.isCancelled() || event.getFinalDamage() <= 0) return;
+
         //if (attacked.getWorld().getName().equals(ArcadeAPI.WORLD_NAME)) return;
         if(CooldownUtils.isCooldownActive(attacked, "WraithAbilityCooldown")) return;
         if (Math.random() < wraithAbilityChance / 100) {
