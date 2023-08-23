@@ -48,10 +48,12 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, W
     private double hellTrapAbilityDurationInSeconds = 7;
     @ConfigValue
     private double hellTrapAbilityChance = 2.5;
+    @ConfigValue
+    private String hellTrapDamageMessage = "&4&l[HELL TRAP] +25% DAMAGE";
 
     @ConfigValue
-    private int hellTrapCooldown = 60;
-    private List<HellTrapAbility> trapList = Lists.newArrayList();
+    private final int hellTrapCooldown = 60;
+    private final List<HellTrapAbility> trapList = Lists.newArrayList();
 
 
     @Override
@@ -126,6 +128,13 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, W
         if (attacked instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "ReaperSet");
 
+            Player victim = (Player) attacked;
+            for(HellTrapAbility hellTrapAbility : this.trapList) {
+                if(!checkDistance(victim, hellTrapAbility)) continue;
+                super.getDamageHandler().increaseDamage(this.hellTrapDamagePercentIncreaseToPlayers, event, "Reaper Helltrap Damage");
+                attacked.sendMessage(CC.translate(this.hellTrapDamageMessage));
+            }
+            if(event.isCancelled() || event.getFinalDamage() <= 0) return;
             if (ThreadLocalRandom.current().nextInt(101) < hellTrapAbilityChance) {
                 if (!PVPUtils.canPVP(attacker, (LivingEntity) attacked)) return;
 
@@ -164,8 +173,14 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, W
         return 8;
     }
 
+    private boolean checkDistance(Player player, HellTrapAbility hellTrapAbility) {
+        return !(player.getLocation().distance(hellTrapAbility.location) > 7);
+    }
+
 
     public class HellTrapAbility {
+
+        private final Location location;
         private final List<Material> hellBlockTypes = Lists.newArrayList(Material.NETHERRACK, Material.NETHER_BRICK);
         private Player player;
         private int minX;
@@ -178,6 +193,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, W
 
         public HellTrapAbility(Player player) {
             this.player = player;
+            this.location = player.getLocation();
             this.setBlocks();
             trapList.add(this);
         }
@@ -198,7 +214,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, W
             maxY = loc.getBlockY() + 1;
             maxZ = loc.getBlockZ() + 5;
 
-            List<Player> playerList = PVPUtils.getNearbyPlayers(player, 30);
+            List<Player> playerList = PVPUtils.getNearbyPlayers(player, 12);
             List<Block> blockList = Lists.newArrayList();
 
             for (int x = minX; x <= maxX; x++) {
@@ -216,6 +232,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, W
             for (Player player : playerList) {
                 if (isInTrap(player) && player != this.player) {
                     player.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, (int) (hellTrapAbilityDurationInSeconds * 20), 2, true));
+                    player.setWalkSpeed(0.0F);
                 }
                 blockList.forEach(block -> {
                     Material randMat = getRandomType();
@@ -236,6 +253,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, W
                     block.getState().update();
                     block.getRelative(BlockFace.UP).getState().update();
                 });
+                playerList.forEach(eachPlayer -> eachPlayer.setWalkSpeed(0.2F));
                 playerList.clear();
                 blockList.clear();
                 delete();
