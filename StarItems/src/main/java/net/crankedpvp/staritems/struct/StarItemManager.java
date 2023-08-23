@@ -32,6 +32,7 @@ public class StarItemManager {
         );
         this.register(new Olympus());
         this.registerAll(new Void(), new AngelBoots());
+        this.registerAll(new PortableBard(), new Combo());
 
         //this.registerAll(new PortableBard(), new DeterioratedGolem(), new AngelBoots(), new Frostbite());
     }

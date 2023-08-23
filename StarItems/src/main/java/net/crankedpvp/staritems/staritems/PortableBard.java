@@ -47,7 +47,7 @@ public class PortableBard extends StarItem {
 
     @Override
     public List<String> getAbilities() {
-        return Arrays.asList("Ability to use bard buffs", "+35% Incoming Damage");
+        return Arrays.asList("Ability to use bard buffs", "+25% Incoming Damage");
     }
 
     @Override
@@ -58,7 +58,7 @@ public class PortableBard extends StarItem {
     @Override
     public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
         if(attacker instanceof Player) {
-            super.getDamageHandler().increaseDamage(35, event, this.getName());
+            super.getDamageHandler().increaseDamage(25, event, this.getName());
         }
     }
 }
