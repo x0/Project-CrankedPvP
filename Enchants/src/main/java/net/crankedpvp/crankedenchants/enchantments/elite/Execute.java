@@ -5,7 +5,6 @@ import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnch
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.Reloadable;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
-import net.crankedpvp.crankedenchants.struct.items.EnchantedItemBuilder;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
 import org.bukkit.Effect;
 import org.bukkit.Material;
@@ -19,13 +18,13 @@ import xyz.xenondevs.particle.data.texture.BlockTexture;
 public class Execute extends WeaponDamageEventEnchant implements Reloadable {
 
     @ConfigValue
-    private double procChance = 0.05;
+    public double procChance = 0.05;
     @ConfigValue
-    private double damageBuff = 25;
+    public double damageBuff = 25;
     @ConfigValue
     private int requiredHealthForActivation = 14;
 
-    private ParticleBuilder particle;
+    public ParticleBuilder particle;
 
     @ConfigValue
     private int particleAmount = 50;
