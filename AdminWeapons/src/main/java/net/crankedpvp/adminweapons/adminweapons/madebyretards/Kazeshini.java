@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Kazeshini extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet, IHeroic, Weighable {
+public class Kazeshini extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, IHook, ICustomItems, IArmorSet, IHeroic, Weighable {
 
     @Override
     public String getName() {
@@ -31,7 +31,7 @@ public class Kazeshini extends AdminWeapon implements IVanillaEnchantments, ICus
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_SWORD;
+        return Material.DIAMOND_HOE;
     }
 
     @Override
@@ -68,9 +68,8 @@ public class Kazeshini extends AdminWeapon implements IVanillaEnchantments, ICus
     @Override
     public Map<Enchantment, Integer> getCustomEnchantments() {
         return new HashMap<Enchantment, Integer>() {{
-            put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("divineimmolation"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 9);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("barbarian"), 5);
         }};
     }
 
@@ -79,6 +78,7 @@ public class Kazeshini extends AdminWeapon implements IVanillaEnchantments, ICus
         return new HashMap<org.bukkit.enchantments.Enchantment, Integer>() {{
             put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 6);
             put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
+            put(org.bukkit.enchantments.Enchantment.FIRE_ASPECT, 2);
         }};
     }
 
@@ -94,7 +94,7 @@ public class Kazeshini extends AdminWeapon implements IVanillaEnchantments, ICus
 
     @Override
     public int equipWeaponOrb() {
-        return 11;
+        return 12;
     }
 
     @Override
