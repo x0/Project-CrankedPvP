@@ -250,6 +250,13 @@ public class WaveSpawner implements NewKeyToSave<Location> {
                 '}';
     }
 
+    public void resetSpawner() {
+        this.clearMobsFromWave();
+        this.setSpawnerStatus(WaveSpawner.SpawnerStatus.COUNTDOWN);
+        this.resetCountdownTime();
+        this.updateHologramTime();
+    }
+
     public enum SpawnerStatus {
         WAVE_IN_PROGRESS, REWARD_AVAILABLE, COUNTDOWN
     }

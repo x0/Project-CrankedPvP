@@ -2,6 +2,8 @@ package net.crankedpvp.underworld.commands;
 
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
+import net.crankedpvp.crankedutils.utils.Arrow;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.inventories.wavespawner.WaveSpawnerSettingsUI;
@@ -54,6 +56,18 @@ public class AdminWaveSpawnerCommand extends CommandBase {
         WaveSpawnerSettingsUI waveSpawnerSettingsUI = new WaveSpawnerSettingsUI(player, location, waveSpawner);
 
         waveSpawnerSettingsUI.getWaveSpawnerInventory().open(player);
+    }
+
+    @SubCommand("clearall")
+    @Permission("cranked.admin")
+    public void clearWaveSpawnerDataCommand(final Player player) {
+
+        for(WaveSpawner cacheValue : this.waveSpawnerManager.getCacheValues()) {
+            cacheValue.resetSpawner();
+        }
+
+        player.sendMessage(CC.translate("&c&lUnderworld &8" + Arrow.arrow() + " &7Successfully reset all wave spawners."));
+
     }
 
     @SubCommand("remove")
