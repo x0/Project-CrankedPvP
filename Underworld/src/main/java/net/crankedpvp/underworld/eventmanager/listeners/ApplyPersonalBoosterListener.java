@@ -8,6 +8,7 @@ import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.eventmanager.struct.EventType;
 import net.crankedpvp.underworld.eventmanager.struct.PlayerUnderworldEvent;
+import org.bukkit.Sound;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -33,6 +34,12 @@ public class ApplyPersonalBoosterListener implements Listener {
         long duration = nbtItem.getLong("duration");
         double multiplier = nbtItem.getDouble("multiplier");
         EventType eventType = EventType.valueOf(nbtItem.getString("event-type"));
+
+        if(this.plugin.getPlayerEventManager().isActive(event.getPlayer(), eventType)) {
+            event.getPlayer().sendMessage(CC.translate("&c&lBooster &8" + Arrow.arrow() + " &7You already have an active &c" + eventType.getName() + " &7booster."));
+            event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.ANVIL_LAND, 2.0f, 1.0f);
+            return;
+        }
 
         PlayerUnderworldEvent playerUnderworldEvent = new PlayerUnderworldEvent(event.getPlayer(), eventType, multiplier, duration);
         playerUnderworldEvent.start();
