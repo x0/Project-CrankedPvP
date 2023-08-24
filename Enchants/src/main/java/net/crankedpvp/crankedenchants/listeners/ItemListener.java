@@ -174,9 +174,9 @@ public class ItemListener implements Listener {
             return;
         }
 
+        event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
         OmniBlackScrollUI omniBlackScrollUI = new OmniBlackScrollUI(enchantedItemBuilder.getEnchantments(), event);
         omniBlackScrollUI.getGui().open(event.getWhoClicked());
-        event.setCursor(ItemUtils.decreaseItemStackAmountByOne(event.getCursor()));
     }
 
     @EventHandler

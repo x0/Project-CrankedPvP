@@ -24,6 +24,7 @@ public class OmniBlackScrollUI {
                 .title(Component.text("Omni Black Scroll"))
                 .rows(this.getAmountOfRows(enchants.size()))
                 .create();
+        this.gui.setDefaultClickAction(event1 -> event1.setCancelled(true));
         enchants.forEach((enchantment, level) -> {
             if (level > enchantment.getMax()) return;
             this.gui.addItem(this.getBookItem(enchantment, level, event));
