@@ -76,6 +76,7 @@ public abstract class StarItem implements Listener {
 
         NBTItem wrapper = new NBTItem(itemBuilder.colorize().build());
         wrapper.setString("cosmicType", "staritem");
+        wrapper.setString("starItemType", this.getID());
         NBTCompound cosmicData = wrapper.getOrCreateCompound("cosmicData");
         cosmicData.setString("starItemType", this.getID());
         return wrapper.getItem();
