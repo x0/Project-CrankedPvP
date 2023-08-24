@@ -18,7 +18,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 public class PermanentExecute extends WeaponDamageEventEnchant implements HeroicEnchantment {
 
     @ConfigValue
-    private double damageBuffPerLevel = 3;
+    private double damageBuffPerLevel = 5;
 
     private Execute baseEnchantment;
 
@@ -33,7 +33,7 @@ public class PermanentExecute extends WeaponDamageEventEnchant implements Heroic
         if (!(victim instanceof Player)) return;
         if (Math.random() < this.baseEnchantment.procChance * (7+(level*2))) {
             Player victimPlayer = (Player) victim;
-            super.getDamageHandler().increaseDamage(this.baseEnchantment.damageBuff + (this.damageBuffPerLevel * level), event, this.getName());
+            super.getDamageHandler().increaseDamage((this.damageBuffPerLevel * level), event, this.getName());
             victimPlayer.getWorld().playEffect(victimPlayer.getEyeLocation(), Effect.STEP_SOUND, Material.REDSTONE_WIRE);
             this.baseEnchantment.particle.setLocation(victimPlayer.getLocation()).display(PVPUtils.getNearbyPlayersExceptPlayer(victimPlayer, 20));
         }
