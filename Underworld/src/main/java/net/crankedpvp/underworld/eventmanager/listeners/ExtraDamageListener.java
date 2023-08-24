@@ -30,7 +30,8 @@ public class ExtraDamageListener implements Listener {
         if(!(boss instanceof UnderworldBoss)) return;
         if(!this.plugin.getGlobalEventManager().isActive(EventType.MOB_DAMAGE)) return;
         //CrankedUtils.getInstance().getDamageHandler().increaseDamage(getPercentageFromMultiplier(this.plugin.getGlobalEventManager().getMultiplier(EventType.MOB_DAMAGE)), event, "Mob Damage Event");
-        CrankedUtils.getInstance().getDamageHandler().increaseDamage(getPercentageFromMultiplier(EventCalculator.getInstance().getExtraDamageFor((Player) event.getDamager())), event, "Mob Damage Event");
+        Player player = (Player) event.getDamager();
+        CrankedUtils.getInstance().getDamageHandler().increaseDamage(getPercentageFromMultiplier(EventCalculator.getInstance().getExtraDamageFor(player)), event, "Mob Damage Event");
         boss.updateBossDisplayNameAndHealthDisplay(livingEntity);
     }
 

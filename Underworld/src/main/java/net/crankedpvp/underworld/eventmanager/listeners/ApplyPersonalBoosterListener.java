@@ -37,7 +37,7 @@ public class ApplyPersonalBoosterListener implements Listener {
         PlayerUnderworldEvent playerUnderworldEvent = new PlayerUnderworldEvent(event.getPlayer(), eventType, multiplier, duration);
         playerUnderworldEvent.start();
 
-        ItemUtils.decreaseItemStackAmountByOne(itemStack);
+        event.getPlayer().setItemInHand(ItemUtils.decreaseItemStackAmountByOne(event.getItem()));
         event.getPlayer().sendMessage(CC.translate("&c&lBooster &8" + Arrow.arrow() + " &7You have just started a &c" + eventType.getName() + " &7with a multiplier of &c" + multiplier + "x"));
     }
 }

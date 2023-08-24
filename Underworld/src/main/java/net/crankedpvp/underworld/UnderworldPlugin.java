@@ -18,6 +18,7 @@ import net.crankedpvp.underworld.commands.AdminUnderworldEssenceCommand;
 import net.crankedpvp.underworld.commands.AdminUnderworldLevelsCommand;
 import net.crankedpvp.underworld.commands.AdminWaveSpawnerCommand;
 import net.crankedpvp.underworld.commands.UnderworldCommand;
+import net.crankedpvp.underworld.eventmanager.calculator.EventCalculator;
 import net.crankedpvp.underworld.eventmanager.listeners.ApplyPersonalBoosterListener;
 import net.crankedpvp.underworld.eventmanager.listeners.ExtraDamageListener;
 import net.crankedpvp.underworld.eventmanager.manager.GlobalEventManager;
@@ -66,6 +67,8 @@ public class UnderworldPlugin extends JavaPlugin {
     private UnderworldGearManager underworldGearManager;
     private GlobalEventManager globalEventManager;
     private PlayerEventManager playerEventManager;
+
+    private EventCalculator eventCalculator;
 
     private Gson gson;
 
@@ -121,6 +124,8 @@ public class UnderworldPlugin extends JavaPlugin {
 
         this.globalEventManager = new GlobalEventManager();
         this.playerEventManager = new PlayerEventManager();
+
+        this.eventCalculator = new EventCalculator(this);
 
         GlobalEventStartTask globalEventStartTask = new GlobalEventStartTask(this);
         globalEventStartTask.runTaskTimer(this, 30 * 20L, 60 * 60 * 20L); // 1hour

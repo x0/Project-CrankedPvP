@@ -27,6 +27,7 @@ public class PlayerEventManager {
     }
 
     public boolean isActive(Player player, EventType eventType) {
+        if(!activeEvents.containsKey(player)) return false;
         for(PlayerUnderworldEvent underworldEvent : activeEvents.get(player)) {
             if(underworldEvent.getEventType().equals(eventType)) return true;
         }
