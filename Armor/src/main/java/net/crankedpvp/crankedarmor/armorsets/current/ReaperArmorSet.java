@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedarmor.armorsets.cranked;
+package net.crankedpvp.crankedarmor.armorsets.current;
 
 import com.google.common.collect.Lists;
 import net.crankedpvp.crankedarmor.CrankedArmor;

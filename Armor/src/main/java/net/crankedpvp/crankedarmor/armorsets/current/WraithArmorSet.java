@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedarmor.armorsets.cadia;
+package net.crankedpvp.crankedarmor.armorsets.current;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.cooldowns.cadia.WraithAbilityCooldown;

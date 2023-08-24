@@ -1,4 +1,4 @@
-package net.crankedpvp.crankedarmor.armorsets.cranked;
+package net.crankedpvp.crankedarmor.armorsets.current;
 
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedarmor.struct.Heroic;
