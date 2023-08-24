@@ -1,11 +1,10 @@
 package net.crankedpvp.underworld.eventmanager.struct;
 
 import lombok.Getter;
-import net.crankedpvp.underworld.UnderworldPlugin;
 
 @Getter
 public enum EventType {
-    MOB_DAMAGE("Extra Mob Damage", 2.5D),
+    MOB_DAMAGE("Extra Mob Damage", 2D),
     CHEST_LOOT("Extra Chest Loot", 1.75),
     ESSENCE("Essence Multiplier", 1.5),
     UNDERWORLD_EXP("Underworld EXP Multiplier", 1.5)

@@ -10,7 +10,7 @@ import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.storageutils.gson.annotations.JsonAdapter;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
 import net.crankedpvp.underworld.UnderworldPlugin;
-import net.crankedpvp.underworld.eventmanager.manager.EventManager;
+import net.crankedpvp.underworld.eventmanager.manager.GlobalEventManager;
 import net.crankedpvp.underworld.eventmanager.struct.EventType;
 import net.crankedpvp.underworld.struct.config.ConfigManager;
 import net.crankedpvp.underworld.struct.events.UnderworldPlayerLevelUpEvent;
@@ -84,7 +84,7 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
         if (this.getPlayer().hasPermission("underworld.admin")) {
             this.getPlayer().sendMessage(CC.translate("&c&lUnderworld &8➥ &7You were warped instantly because you have the \"cranked.admin\" permission."));
             this.getPlayer().teleport(location);
-            UnderworldPlugin.getInstance().getEventManager().sendAllEventsMessage(Collections.singletonList(this.getPlayer()));
+            UnderworldPlugin.getInstance().getGlobalEventManager().sendAllEventsMessage(Collections.singletonList(this.getPlayer()));
             this.giveGear();
             return;
         }
@@ -101,7 +101,7 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
     public int giveRandomAmountOfEssence() {
         int amount = this.getWaveSpawnerTier().ordinal() + 1;
         double random = ThreadLocalRandom.current().nextInt(amount * 5, amount * 8);
-        EventManager eventManager = UnderworldPlugin.getInstance().getEventManager();
+        GlobalEventManager eventManager = UnderworldPlugin.getInstance().getGlobalEventManager();
         if(eventManager.isActive(EventType.ESSENCE)) random = random * eventManager.getMultiplier(EventType.ESSENCE);
         int rounded = (int)random;
         this.addEssence(rounded);

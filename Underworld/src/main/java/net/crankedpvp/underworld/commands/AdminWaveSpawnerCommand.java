@@ -1,13 +1,10 @@
 package net.crankedpvp.underworld.commands;
 
-import com.comphenix.protocol.PacketType;
 import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
-import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.inventories.wavespawner.WaveSpawnerSettingsUI;
-import net.crankedpvp.underworld.struct.items.TreasureItemBuilder;
 import net.crankedpvp.underworld.struct.items.WaveSpawnerItem;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerManager;

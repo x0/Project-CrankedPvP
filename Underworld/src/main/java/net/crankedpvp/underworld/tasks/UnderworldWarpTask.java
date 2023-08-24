@@ -61,7 +61,7 @@ public class UnderworldWarpTask extends BukkitRunnable {
             this.player.setFlying(false);
             this.player.setAllowFlight(false);
             this.underworldPlayer.giveGear();
-            UnderworldPlugin.getInstance().getEventManager().sendAllEventsMessage(Collections.singletonList(this.player));
+            UnderworldPlugin.getInstance().getGlobalEventManager().sendAllEventsMessage(Collections.singletonList(this.player));
             this.cancel();
             return;
         }

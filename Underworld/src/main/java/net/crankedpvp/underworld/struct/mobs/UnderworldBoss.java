@@ -2,7 +2,7 @@ package net.crankedpvp.underworld.struct.mobs;
 
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.underworld.UnderworldPlugin;
-import net.crankedpvp.underworld.eventmanager.manager.EventManager;
+import net.crankedpvp.underworld.eventmanager.manager.GlobalEventManager;
 import net.crankedpvp.underworld.eventmanager.struct.EventType;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
@@ -45,7 +45,7 @@ public abstract class UnderworldBoss extends Boss {
 
     public double getRandomUnderworldEXPAmount() {
         double exp = ThreadLocalRandom.current().nextDouble(this.getMinExp(), this.getMaxExp());
-        EventManager eventManager = UnderworldPlugin.getInstance().getEventManager();
+        GlobalEventManager eventManager = UnderworldPlugin.getInstance().getGlobalEventManager();
         if(eventManager.isActive(EventType.UNDERWORLD_EXP)) exp = exp * eventManager.getMultiplier(EventType.UNDERWORLD_EXP);
         return exp;
     }

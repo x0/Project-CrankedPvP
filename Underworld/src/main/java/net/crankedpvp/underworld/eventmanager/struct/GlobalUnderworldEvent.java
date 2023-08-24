@@ -2,34 +2,33 @@ package net.crankedpvp.underworld.eventmanager.struct;
 
 import lombok.Getter;
 import net.crankedpvp.underworld.UnderworldPlugin;
-import net.crankedpvp.underworld.eventmanager.manager.EventManager;
 
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 
 @Getter
-public class UnderworldEvent {
+public class GlobalUnderworldEvent {
     private final UUID id;
     private final EventType eventType;
     private final double multiplier;
     private long timeLeftInMs;
 
-    public UnderworldEvent(EventType eventType, long timeLeftInMs) {
+    public GlobalUnderworldEvent(EventType eventType, long timeLeftInMs) {
         this.id = UUID.randomUUID();
         this.eventType = eventType;
         this.multiplier = this.generateMultiplier();
         this.timeLeftInMs = timeLeftInMs;
     }
 
-    public UnderworldEvent(EventType eventType, double multiplier) {
+    public GlobalUnderworldEvent(EventType eventType, double multiplier) {
         this.id = UUID.randomUUID();
         this.eventType = eventType;
         this.multiplier = multiplier;
         this.timeLeftInMs = TimeUnit.HOURS.toMillis(1);
     }
 
-    public UnderworldEvent() {
+    public GlobalUnderworldEvent() {
         this.id = UUID.randomUUID();
         this.eventType = EventType.values()[ThreadLocalRandom.current().nextInt(EventType.values().length)];
         this.multiplier = this.generateMultiplier();
@@ -38,6 +37,10 @@ public class UnderworldEvent {
 
     public void tickDown() {
         this.timeLeftInMs = this.timeLeftInMs - 1000;
+    }
+
+    public void tickDown(int seconds) {
+        this.timeLeftInMs = this.timeLeftInMs - (1000L * seconds);
     }
 
     public boolean doesBroadcast() {
@@ -63,6 +66,6 @@ public class UnderworldEvent {
     }
 
     public void start() {
-        UnderworldPlugin.getInstance().getEventManager().addEvent(this);
+        UnderworldPlugin.getInstance().getGlobalEventManager().addEvent(this);
     }
 }

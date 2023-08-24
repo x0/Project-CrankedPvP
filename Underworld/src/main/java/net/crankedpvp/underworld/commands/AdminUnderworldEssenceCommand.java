@@ -10,7 +10,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 @Command("cue")
-@Alias({"essence", "cessence", "aessence"})
+@Alias({"essence", "cessence", "aessence", "uwe"})
 public class AdminUnderworldEssenceCommand extends CommandBase {
 
     private final UnderworldLevelManager underworldLevelManager;

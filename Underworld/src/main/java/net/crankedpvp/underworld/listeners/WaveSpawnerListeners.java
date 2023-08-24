@@ -124,7 +124,7 @@ public class WaveSpawnerListeners implements Listener {
             if (waveSpawner.getLootTableType() != null) {
                 Location waveSpawnerLocation = waveSpawner.getLocation().clone();
                 waveSpawnerLocation.add(0.5, 0.6, 0.5);
-                for (int i = 0; i < (int) ((ThreadLocalRandom.current().nextInt(2, 4)) * UnderworldPlugin.getInstance().getEventManager().getMultiplier(EventType.CHEST_LOOT)); i++) {
+                for (int i = 0; i < (int) ((ThreadLocalRandom.current().nextInt(2, 4)) * UnderworldPlugin.getInstance().getGlobalEventManager().getMultiplier(EventType.CHEST_LOOT)); i++) {
                     ItemStack randomLootItem = LootTableAPI.getRandomLootItem(waveSpawner.getLootTableType());
                     if (randomLootItem == null) continue;
                     LootFilterAPI.giveLootTableItem(event.getPlayer(), waveSpawner.getLootTableType(), randomLootItem);

@@ -4,8 +4,9 @@ import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.eventmanager.item.PersonalBoosterBuilder;
 import net.crankedpvp.underworld.eventmanager.struct.EventType;
-import net.crankedpvp.underworld.eventmanager.struct.UnderworldEvent;
+import net.crankedpvp.underworld.eventmanager.struct.GlobalUnderworldEvent;
 import net.crankedpvp.underworld.inventories.players.UnderworldUI;
 import net.crankedpvp.underworld.struct.items.TreasureItemBuilder;
 import org.bukkit.Bukkit;
@@ -60,29 +61,74 @@ public class UnderworldCommand extends CommandBase {
     @Permission("cranked.admin")
     public void eventCommand(final CommandSender commandSender, @Completion("#enum") final EventType eventType, @Optional Double multiplier) {
         if(multiplier == null) multiplier = 1.01;
-        UnderworldEvent underworldEvent = new UnderworldEvent(eventType, multiplier);
+        GlobalUnderworldEvent underworldEvent = new GlobalUnderworldEvent(eventType, multiplier);
         underworldEvent.start();
-        this.plugin.getEventManager().sendNewEventMessage(underworldEvent, new ArrayList<>(Bukkit.getOnlinePlayers()), commandSender.getName());
+        this.plugin.getGlobalEventManager().sendNewEventMessage(underworldEvent, new ArrayList<>(Bukkit.getOnlinePlayers()), commandSender.getName());
+    }
+
+    @SubCommand("booster")
+    @Permission("cranked.admin")
+    @WrongUsage("&c/uw booster <player> <event> <multiplier> [duration]")
+    public void boosterCommand(final CommandSender commandSender, @Completion("#players") final Player player, @Completion("#enum") final EventType eventType, final Double multiplier, @Optional String duration) {
+        if(duration == null) duration = "1h";
+        int secondsOfDuration = this.convertToSeconds(duration);
+        PersonalBoosterBuilder personalBoosterBuilder = new PersonalBoosterBuilder(eventType, multiplier, secondsOfDuration);
+        player.getInventory().addItem(personalBoosterBuilder.build());
     }
 
     @SubCommand("deleteevent")
     @Permission("cranked.admin")
     public void deleteEventCommand(final CommandSender commandSender, @Completion("#enum") final EventType eventType) {
-        List<UnderworldEvent> eventsToRemove = new ArrayList<>();
-        for(UnderworldEvent activeEvent : this.plugin.getEventManager().getActiveEvents()) {
+        List<GlobalUnderworldEvent> eventsToRemove = new ArrayList<>();
+        for(GlobalUnderworldEvent activeEvent : this.plugin.getGlobalEventManager().getActiveEvents()) {
             if(activeEvent.getEventType() == eventType) eventsToRemove.add(activeEvent);
         }
-        for(UnderworldEvent underworldEvent : eventsToRemove) {
-            this.plugin.getEventManager().removeEvent(underworldEvent);
+        for(GlobalUnderworldEvent underworldEvent : eventsToRemove) {
+            this.plugin.getGlobalEventManager().removeEvent(underworldEvent);
         }
     }
 
     @SubCommand("events")
     public void eventsCommand(final CommandSender commandSender) {
         if(commandSender instanceof Player) {
-            this.plugin.getEventManager().sendAllEventsMessage(Collections.singletonList((Player) commandSender));
+            this.plugin.getGlobalEventManager().sendAllEventsMessage(Collections.singletonList((Player) commandSender));
             return;
         }
-        this.plugin.getEventManager().sendAllEventsMessage(new ArrayList<>(Bukkit.getOnlinePlayers()));
+
+        List<Player> players = new ArrayList<>(Bukkit.getOnlinePlayers());
+        this.plugin.getGlobalEventManager().sendAllEventsMessage(players);
+
+        for(Player player : players) {
+            if(this.plugin.getPlayerEventManager().getActiveEvents().containsKey(player)) {
+                this.plugin.getPlayerEventManager().remindActiveEvents(player);
+            }
+        }
+    }
+
+
+    private int convertToSeconds(String duration) {
+        int seconds = 0;
+
+        int value = Integer.parseInt(duration.substring(0, duration.length() - 1)); // Extract numeric value
+        char unit = duration.charAt(duration.length() - 1); // Extract unit character
+
+        switch (unit) {
+            case 's':
+                seconds = value;
+                break;
+            case 'm':
+                seconds = value * 60;
+                break;
+            case 'h':
+                seconds = value * 3600;
+                break;
+            case 'd':
+                seconds = value * 86400;
+                break;
+            default:
+                System.out.println("Invalid unit.");
+        }
+
+        return seconds;
     }
 }

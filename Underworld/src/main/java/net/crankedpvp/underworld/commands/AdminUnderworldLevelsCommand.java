@@ -19,7 +19,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 @Command("cul")
-@Alias({"uwl", "uwlevels", "uwlevel"})
+@Alias({"uwl", "uwlevels", "uwlevel", "uwl"})
 public class AdminUnderworldLevelsCommand extends CommandBase {
 
     private final UnderworldLevelManager underworldLevelManager;

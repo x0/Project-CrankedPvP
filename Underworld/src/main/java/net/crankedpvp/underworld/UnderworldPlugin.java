@@ -18,11 +18,13 @@ import net.crankedpvp.underworld.commands.AdminUnderworldEssenceCommand;
 import net.crankedpvp.underworld.commands.AdminUnderworldLevelsCommand;
 import net.crankedpvp.underworld.commands.AdminWaveSpawnerCommand;
 import net.crankedpvp.underworld.commands.UnderworldCommand;
+import net.crankedpvp.underworld.eventmanager.listeners.ApplyPersonalBoosterListener;
 import net.crankedpvp.underworld.eventmanager.listeners.ExtraDamageListener;
-import net.crankedpvp.underworld.eventmanager.manager.EventManager;
+import net.crankedpvp.underworld.eventmanager.manager.GlobalEventManager;
+import net.crankedpvp.underworld.eventmanager.manager.PlayerEventManager;
 import net.crankedpvp.underworld.eventmanager.struct.EventType;
-import net.crankedpvp.underworld.eventmanager.tasks.EventBroadcastTask;
-import net.crankedpvp.underworld.eventmanager.tasks.EventStartTask;
+import net.crankedpvp.underworld.eventmanager.tasks.GlobalEventBroadcastTask;
+import net.crankedpvp.underworld.eventmanager.tasks.GlobalEventStartTask;
 import net.crankedpvp.underworld.eventmanager.tasks.EventTimerTickTask;
 import net.crankedpvp.underworld.listeners.*;
 import net.crankedpvp.underworld.struct.config.ConfigManager;
@@ -62,7 +64,8 @@ public class UnderworldPlugin extends JavaPlugin {
     private CommandManager commandManager;
     private ConfigManager configManager;
     private UnderworldGearManager underworldGearManager;
-    private EventManager eventManager;
+    private GlobalEventManager globalEventManager;
+    private PlayerEventManager playerEventManager;
 
     private Gson gson;
 
@@ -110,22 +113,23 @@ public class UnderworldPlugin extends JavaPlugin {
 
         PluginUtils.registerListeners(this,
                 new WaveSpawnerListeners(this), new UnderworldPlayerListeners(this), new UnderworldMobListener(this),
-                new UnderworldEnchantsListener(), new UnderworldItemListener(this), new ExtraDamageListener(this)
+                new UnderworldEnchantsListener(), new UnderworldItemListener(this), new ExtraDamageListener(this), new ApplyPersonalBoosterListener(this)
         );
 
         Bukkit.getScheduler().runTaskTimer(this, new WaveSpawnerHologramUpdateTask(this), 20L, 20L);
         Bukkit.getScheduler().runTaskTimerAsynchronously(this, new UnderworldPlayersSaveTask(this), 6000L, 6000L);
 
-        this.eventManager = new EventManager();
+        this.globalEventManager = new GlobalEventManager();
+        this.playerEventManager = new PlayerEventManager();
 
-        EventStartTask eventStartTask = new EventStartTask(this);
-        eventStartTask.runTaskTimer(this, 30 * 20L, 60 * 60 * 20L); // 1hour
+        GlobalEventStartTask globalEventStartTask = new GlobalEventStartTask(this);
+        globalEventStartTask.runTaskTimer(this, 30 * 20L, 60 * 60 * 20L); // 1hour
 
         EventTimerTickTask eventTimerTickTask = new EventTimerTickTask(this);
-        eventTimerTickTask.runTaskTimer(this, 30 * 20L, 20L); // 1second
+        eventTimerTickTask.runTaskTimer(this, 30 * 20L, 20L * 5); // 5 seconds
 
-        EventBroadcastTask eventBroadcastTask = new EventBroadcastTask(this);
-        eventBroadcastTask.runTaskTimer(this, 30 * 20L, 60 * 15 * 20L); // 15mins
+        GlobalEventBroadcastTask globalEventBroadcastTask = new GlobalEventBroadcastTask(this);
+        globalEventBroadcastTask.runTaskTimer(this, 30 * 20L, 60 * 15 * 20L); // 15mins
 
         Bukkit.getScheduler().runTaskLater(this, this::removeInvalidEntities, 1L);
     }
