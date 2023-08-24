@@ -4,6 +4,9 @@ import lombok.Getter;
 import me.mattstudios.mf.base.CommandManager;
 import me.mattstudios.mf.base.components.TypeResult;
 import net.crankedpvp.crankedarmor.bard.BardEffectRegister;
+import net.crankedpvp.crankedarmor.bard.cache.BardResistanceCache;
+import net.crankedpvp.crankedarmor.bard.cache.BardStrengthCache;
+import net.crankedpvp.crankedarmor.bard.tasks.CheckCachesTask;
 import net.crankedpvp.crankedarmor.commands.AdminArmorSetCommand;
 import net.crankedpvp.crankedarmor.commands.BardEffectsCommand;
 import net.crankedpvp.crankedarmor.commands.DebugArmorSetCommand;
@@ -38,6 +41,9 @@ public class CrankedArmor extends JavaPlugin {
     //private RoverLanternTask roverLanternTask;
     private HeadlessAbilityManager headlessAbilityManager;
 
+    private BardStrengthCache bardStrengthCache;
+    private BardResistanceCache bardResistanceCache;
+
     @Override
     public void onEnable() {
         instance = this;
@@ -63,12 +69,18 @@ public class CrankedArmor extends JavaPlugin {
         this.commandManager.register(new DebugArmorSetCommand());
         this.commandManager.register(new HeroicArmorSetCommand(this));
         this.commandManager.register(new BardEffectsCommand());
+
+        this.bardStrengthCache = new BardStrengthCache();
+        this.bardResistanceCache = new BardResistanceCache();
         //this.commandManager.register(new MageEffectsCommand());
         //this.pirateFireEffectTask = new PirateFireEffectTask();
         //this.infernoBleedTask = new InfernoBleedTask();
         //this.roverLanternTask = new RoverLanternTask();
 
         //this.registerTasks();
+
+        CheckCachesTask checkCachesTask = new CheckCachesTask(this);
+        checkCachesTask.runTaskTimer(this, 5 * 20L, 20L);
         this.registerListeners();
     }
 
@@ -86,6 +98,7 @@ public class CrankedArmor extends JavaPlugin {
         this.getServer().getPluginManager().registerEvents(new AntiHarvesterListener(), this);
         this.getServer().getPluginManager().registerEvents(new BardChangeHeldSlotListener(), this);
         this.getServer().getPluginManager().registerEvents(new BardClickSlotListener(), this);
+        this.getServer().getPluginManager().registerEvents(new net.crankedpvp.crankedarmor.bard.listeners.PlayerListener(this), this);
         //this.getServer().getPluginManager().registerEvents(new MageClickSlotListener(), this);
         this.getServer().getPluginManager().registerEvents(this.headlessAbilityManager, this);
 

@@ -2,6 +2,7 @@ package net.crankedpvp.crankedarmor.bard.effects;
 
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.nethandler.client.LCPacketCooldown;
+import net.crankedpvp.crankedarmor.CrankedArmor;
 import net.crankedpvp.crankedarmor.bard.BardEffect;
 import net.crankedpvp.crankedarmor.bard.BardEffectCooldown;
 import net.crankedpvp.crankedutils.utils.*;
@@ -48,7 +49,8 @@ public class BlazePowder extends BardEffect {
         for(Player nearbyPlayer : players) {
             if(PotionEffectUtils.hasPotionEffect(nearbyPlayer, "BardClickedStrength")) continue;
             if (CagePvPPlugin.getInstance().getWildPvPManager().hasWildPvP(nearbyPlayer)) continue;
-            PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.INCREASE_DAMAGE, 3, "BardHeldStrength", getHeldDuration());
+            CrankedArmor.getInstance().getBardStrengthCache().addPlayerToCache(nearbyPlayer, this.getHeldDuration() * 1000L);
+            //PotionEffectUtils.addPotionEffect(nearbyPlayer, PotionEffectType.INCREASE_DAMAGE, 3, "BardHeldStrength", getHeldDuration());
         }
     }
 

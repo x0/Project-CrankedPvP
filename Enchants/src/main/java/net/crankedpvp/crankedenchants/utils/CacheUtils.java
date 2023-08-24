@@ -106,4 +106,5 @@ public final class CacheUtils {
 
         return (SoulTrackerCache) CacheManager.getInstance().getCachedPlayer(player).getCache("soul-tracker");
     }
+
 }
