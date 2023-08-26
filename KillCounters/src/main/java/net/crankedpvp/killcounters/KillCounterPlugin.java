@@ -48,7 +48,7 @@ public class KillCounterPlugin extends JavaPlugin {
     private void registerListeners() {
         PluginManager pluginManager = this.getServer().getPluginManager();
         pluginManager.registerEvents(new CounterApplyListener(this), this);
-        pluginManager.registerEvents(new DeathEventListener(this), this);
+        pluginManager.registerEvents(new DeathEventListener(), this);
     }
 
     public ItemStack getKillCounterOrbItemStack() {
