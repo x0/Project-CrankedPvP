@@ -39,8 +39,6 @@ public class PermanentExecute extends WeaponDamageEventEnchant implements Heroic
         }
     }
 
-
-
     @Override
     public String getBaseEnchantment() {
         return "execute";
