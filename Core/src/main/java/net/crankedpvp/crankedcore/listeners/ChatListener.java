@@ -16,6 +16,7 @@ import net.crankedpvp.crankedcore.managers.StaffChatManager;
 import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.staff.StaffPlugin;
+import net.crankedpvp.staff.managers.GhostMuteManager;
 import net.luckperms.api.LuckPermsProvider;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -39,12 +40,29 @@ public class ChatListener  implements Listener {
     private final Pattern webpattern = Pattern.compile("[-a-zA-Z0-9@:%_\\+.~#?&//=]{2,256}\\.[a-z]{2,4}\\b(\\/[-a-zA-Z0-9@:%_\\+.~#?&//=]*)?");
     private final ShieldFeature shieldFeature;
     private final StaffChatManager staffChatManager;
+    private final GhostMuteManager ghostMuteManager;
     private final CrankedUserManager crankedUserManager;
 
     public ChatListener(CrankedCore plugin) {
         this.shieldFeature = FactionsKore.get().getFeature(ShieldFeature.class);
         this.staffChatManager = plugin.getStaffChatManager();
+        this.ghostMuteManager = StaffPlugin.getInstance().getGhostMuteManager();
         this.crankedUserManager = plugin.getCrankedUserManager();
+    }
+
+    private Set<Player> getRecepients(AsyncPlayerChatEvent event) {
+        Set<Player> recipients = new HashSet<>();
+        if(StaffPlugin.getInstance().getGhostMuteManager().isPlayerInGhostMute(event.getPlayer())) {
+            recipients.add(event.getPlayer());
+            for(Player recipient : event.getRecipients()) {
+                if(recipient.hasPermission("ghostmute.see")) {
+                    recipients.add(recipient);
+                }
+            }
+            return recipients;
+        }
+        return event.getRecipients();
+
     }
 
     // Chat Filter
@@ -54,7 +72,7 @@ public class ChatListener  implements Listener {
 
         event.setCancelled(true);
 
-        Set<Player> recipients = StaffPlugin.getInstance().getGhostMuteManager().isPlayerInGhostMute(event.getPlayer()) ? new HashSet<Player>() {{ add(event.getPlayer()); }} : event.getRecipients();
+        Set<Player> recipients = getRecepients(event);
         Player player = event.getPlayer();
         FPlayer fPlayer = FPlayers.getInstance().getByPlayer(player);
 
@@ -103,6 +121,8 @@ public class ChatListener  implements Listener {
         }
 
         String message = event.getMessage();
+        if(!player.isOp()) message = ChatColor.stripColor(message);
+        if(ghostMuteManager.isPlayerInGhostMute(player)) message = "&b&l[GM] " + message;
 
         for (Player recipient : recipients) {
             message = event.getMessage();
