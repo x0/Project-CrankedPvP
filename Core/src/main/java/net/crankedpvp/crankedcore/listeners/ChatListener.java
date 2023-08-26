@@ -122,7 +122,7 @@ public class ChatListener  implements Listener {
 
         String message = event.getMessage();
         if(!player.isOp()) message = ChatColor.stripColor(message);
-        if(ghostMuteManager.isPlayerInGhostMute(player)) message = "&b&l[GM] " + message;
+        if(ghostMuteManager != null && ghostMuteManager.isPlayerInGhostMute(player)) message = "&b&l[GM] " + message;
 
         for (Player recipient : recipients) {
             message = event.getMessage();
