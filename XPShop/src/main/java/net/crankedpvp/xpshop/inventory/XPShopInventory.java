@@ -3,6 +3,7 @@ package net.crankedpvp.xpshop.inventory;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.GuiUtil;
 import net.crankedpvp.crankedutils.utils.LuckpermUtils;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.XPUtils;
@@ -33,12 +34,20 @@ public class XPShopInventory {
 
     public XPShopInventory(Player player) {
         this.player = player;
-        this.xpShopGui = new PaginatedGui(6, 54, "XP Shop Menu");
+        this.xpShopGui = new PaginatedGui(6, 28, "XP Shop Menu");
         this.xpShopGui.setDefaultClickAction(event -> event.setCancelled(true));
         this.xpShopGui.getFiller().fillBorder(new GuiItem(createFillerItem()));
         this.xpShopGui.setItem(6, 5, new GuiItem(createUserInfoItem()));
 
         this.xpShopGui.updateItem(6, 5, new GuiItem(createUserInfoItem()));
+
+        this.xpShopGui.setItem(6, 1, new GuiItem(GuiUtil.createPreviousItem(), event -> {
+            this.xpShopGui.previous();
+        }));
+        this.xpShopGui.setItem(6, 9, new GuiItem(GuiUtil.createNextItem(), event -> {
+            this.xpShopGui.next();
+        }));
+
 
 
         List<Map.Entry<ItemStack, Integer>> entries =  new ArrayList<>(xpShopManager.getShopItems().entrySet());
