@@ -227,6 +227,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new CrankedStatsCommand());
         this.commandManager.register(new RainbowifyCommand());
         this.commandManager.register(new ProxyPatchCommand(this));
+        this.commandManager.register(new FixCommand(this));
 
 
     }
