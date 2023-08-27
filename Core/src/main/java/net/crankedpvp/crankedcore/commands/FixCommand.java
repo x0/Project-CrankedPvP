@@ -45,6 +45,7 @@ public class FixCommand extends CommandBase {
         items.addAll(Arrays.asList(player.getInventory().getArmorContents()));
 
         for(ItemStack item : items) {
+            if(ItemUtils.isAirOrNull(item)) continue;
             if(!isDamageable(item.getType())) continue;
             item.setDurability((short) 0);
         }
