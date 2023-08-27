@@ -128,18 +128,6 @@ public class CrankedCore extends JavaPlugin {
         StarItemsAPI.addItemToStarItemsUI(ArmorSetRegister.getInstance().getArmorSetFromID("spectre").buildHeroicWeaponUpgrade(100));
         StarItemsAPI.addItemToStarItemsUI(ArmorSetRegister.getInstance().getArmorSetFromID("spectre").buildHeroicHookUpgrade(100));
 
-        ProtocolLibrary.getProtocolManager().addPacketListener(
-                new PacketAdapter(this, ListenerPriority.NORMAL, PacketType.Play.Server.NAMED_SOUND_EFFECT) {
-                    @Override
-                    public void onPacketSending(PacketEvent event) {
-                        if (event.getPacketType() == PacketType.Play.Server.NAMED_SOUND_EFFECT) {
-                            Sound sound = event.getPacket().getSoundEffects().read(0);
-                            if(sound == Sound.ANVIL_LAND || sound == Sound.ANVIL_USE || sound == Sound.ANVIL_BREAK) {
-                                event.setCancelled(true);
-                            }
-                        }
-                    }
-                });
     }
 
     public void onDisable() {
