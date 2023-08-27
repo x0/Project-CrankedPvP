@@ -132,7 +132,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, W
             for(HellTrapAbility hellTrapAbility : this.trapList) {
                 if(!checkDistance(victim, hellTrapAbility)) continue;
                 super.getDamageHandler().increaseDamage(this.hellTrapDamagePercentIncreaseToPlayers, event, "Reaper Helltrap Damage");
-                attacked.sendMessage(CC.translate(this.hellTrapDamageMessage));
+                attacker.sendMessage(CC.translate(this.hellTrapDamageMessage));
             }
             if(event.isCancelled() || event.getFinalDamage() <= 0) return;
             if (ThreadLocalRandom.current().nextInt(101) < hellTrapAbilityChance) {
