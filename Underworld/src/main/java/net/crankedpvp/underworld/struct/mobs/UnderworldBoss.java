@@ -2,12 +2,14 @@ package net.crankedpvp.underworld.struct.mobs;
 
 import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.eventmanager.calculator.EventCalculator;
 import net.crankedpvp.underworld.eventmanager.manager.GlobalEventManager;
 import net.crankedpvp.underworld.eventmanager.struct.EventType;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawner;
 import net.crankedpvp.underworld.struct.wavespawner.WaveSpawnerTier;
 import org.bukkit.Location;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -47,6 +49,12 @@ public abstract class UnderworldBoss extends Boss {
         double exp = ThreadLocalRandom.current().nextDouble(this.getMinExp(), this.getMaxExp());
         GlobalEventManager eventManager = UnderworldPlugin.getInstance().getGlobalEventManager();
         if(eventManager.isActive(EventType.UNDERWORLD_EXP)) exp = exp * eventManager.getMultiplier(EventType.UNDERWORLD_EXP);
+        return exp;
+    }
+
+    public double getRandomUnderworldEXPAmount(Player player) {
+        double exp = ThreadLocalRandom.current().nextDouble(this.getMinExp(), this.getMaxExp());
+        exp = exp * EventCalculator.getInstance().getExtraEXPFor(player);
         return exp;
     }
 }

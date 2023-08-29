@@ -5,7 +5,6 @@ import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.eventmanager.calculator.EventCalculator;
-import net.crankedpvp.underworld.eventmanager.struct.EventType;
 import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -28,7 +27,7 @@ public class ExtraDamageListener implements Listener {
         LivingEntity livingEntity = ((LivingEntity) event.getEntity());
         Boss boss = BossPlugin.getInstance().getBossManager().getBoss(livingEntity);
         if(!(boss instanceof UnderworldBoss)) return;
-        if(!this.plugin.getGlobalEventManager().isActive(EventType.MOB_DAMAGE)) return;
+        //if(!this.plugin.getGlobalEventManager().isActive(EventType.MOB_DAMAGE)) return;
         //CrankedUtils.getInstance().getDamageHandler().increaseDamage(getPercentageFromMultiplier(this.plugin.getGlobalEventManager().getMultiplier(EventType.MOB_DAMAGE)), event, "Mob Damage Event");
         Player player = (Player) event.getDamager();
         CrankedUtils.getInstance().getDamageHandler().increaseDamage(getPercentageFromMultiplier(EventCalculator.getInstance().getExtraDamageFor(player)), event, "Mob Damage Event");

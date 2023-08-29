@@ -6,7 +6,7 @@ import net.crankedpvp.lootfilter.LootFilterAPI;
 import net.crankedpvp.loottable.LootTableAPI;
 import net.crankedpvp.loottable.struct.LootTableType;
 import net.crankedpvp.underworld.UnderworldPlugin;
-import net.crankedpvp.underworld.eventmanager.struct.EventType;
+import net.crankedpvp.underworld.eventmanager.calculator.EventCalculator;
 import net.crankedpvp.underworld.inventories.wavespawner.WaveSpawnerSettingsUI;
 import net.crankedpvp.underworld.struct.events.UnderworldWaveSpawnerGetLootEvent;
 import net.crankedpvp.underworld.struct.items.TreasureItemBuilder;
@@ -124,7 +124,7 @@ public class WaveSpawnerListeners implements Listener {
             if (waveSpawner.getLootTableType() != null) {
                 Location waveSpawnerLocation = waveSpawner.getLocation().clone();
                 waveSpawnerLocation.add(0.5, 0.6, 0.5);
-                for (int i = 0; i < (int) ((ThreadLocalRandom.current().nextInt(2, 4)) * UnderworldPlugin.getInstance().getGlobalEventManager().getMultiplier(EventType.CHEST_LOOT)); i++) {
+                for (int i = 0; i < (int) ((ThreadLocalRandom.current().nextInt(2, 4)) * EventCalculator.getInstance().getExtraChestLootFor(player)); i++) {
                     ItemStack randomLootItem = LootTableAPI.getRandomLootItem(waveSpawner.getLootTableType());
                     if (randomLootItem == null) continue;
                     LootFilterAPI.giveLootTableItem(event.getPlayer(), waveSpawner.getLootTableType(), randomLootItem);
@@ -134,7 +134,7 @@ public class WaveSpawnerListeners implements Listener {
                     LootFilterAPI.giveLootTableItem(event.getPlayer(), waveSpawner.getLootTableType(), new TreasureItemBuilder(waveSpawner.getWaveSpawnerTier().ordinal() + 1).build());
                     //PlayerUtils.dropProtectedItem(event.getPlayer(), waveSpawnerLocation, new TreasureItemBuilder(waveSpawner.getWaveSpawnerTier().ordinal() + 1).build(), 10);
                 }
-                int amountOfEssenceGiven = underworldPlayer.giveRandomAmountOfEssence();
+                int amountOfEssenceGiven = underworldPlayer.giveRandomAmountOfEssence(player);
                 LeaderboardsAPI.getPlayerStats(player.getUniqueId()).addUnderworldEssenceGained(amountOfEssenceGiven);
                 player.sendMessage(CC.translate("&4&lUnderworld &8➥ &7Collected &c" + amountOfEssenceGiven + " essence&7 from the chest, the next wave will start shortly"));
                 UnderworldWaveSpawnerGetLootEvent underworldWaveSpawnerGetLootEvent = new UnderworldWaveSpawnerGetLootEvent(underworldPlayer, waveSpawner);

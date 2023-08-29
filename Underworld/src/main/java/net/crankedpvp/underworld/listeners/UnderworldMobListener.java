@@ -60,7 +60,7 @@ public class UnderworldMobListener implements Listener {
 
         if (event.getKiller() == null) return;
 
-        double exp = underworldBoss.getRandomUnderworldEXPAmount();
+        double exp = underworldBoss.getRandomUnderworldEXPAmount(highestDmgPlayer);
         List<Player> topPlayerDamage = this.bossManager.getBossInfo(event.getEntity()).getTop3HighestDamage();
 
         for (Player player : topPlayerDamage) {

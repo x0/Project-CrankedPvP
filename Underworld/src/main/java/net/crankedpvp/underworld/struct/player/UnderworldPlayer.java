@@ -10,6 +10,7 @@ import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.storageutils.gson.annotations.JsonAdapter;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.eventmanager.calculator.EventCalculator;
 import net.crankedpvp.underworld.eventmanager.manager.GlobalEventManager;
 import net.crankedpvp.underworld.eventmanager.struct.EventType;
 import net.crankedpvp.underworld.struct.config.ConfigManager;
@@ -103,6 +104,15 @@ public class UnderworldPlayer implements NewKeyToSave<UUID> {
         double random = ThreadLocalRandom.current().nextInt(amount * 5, amount * 8);
         GlobalEventManager eventManager = UnderworldPlugin.getInstance().getGlobalEventManager();
         if(eventManager.isActive(EventType.ESSENCE)) random = random * eventManager.getMultiplier(EventType.ESSENCE);
+        int rounded = (int)random;
+        this.addEssence(rounded);
+        return rounded;
+    }
+
+    public int giveRandomAmountOfEssence(Player player) {
+        int amount = this.getWaveSpawnerTier().ordinal() + 1;
+        double random = ThreadLocalRandom.current().nextInt(amount * 5, amount * 8);
+        random = random * EventCalculator.getInstance().getExtraEssenceFor(player);
         int rounded = (int)random;
         this.addEssence(rounded);
         return rounded;

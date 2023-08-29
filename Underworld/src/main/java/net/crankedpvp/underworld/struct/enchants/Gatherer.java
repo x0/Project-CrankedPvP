@@ -6,7 +6,6 @@ import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponBossDeathEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
-import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.leaderboards.LeaderboardsAPI;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.mobs.UnderworldBoss;
@@ -34,7 +33,7 @@ public class Gatherer extends WeaponBossDeathEventEnchant {
             UnderworldPlayer underworldPlayer = UnderworldPlugin.getInstance().getUnderworldPlayerManager().getOrCreate(killer);
             Player player = underworldPlayer.getPlayer();
 
-            int amountOfEssenceGiven = underworldPlayer.giveRandomAmountOfEssence();
+            int amountOfEssenceGiven = underworldPlayer.giveRandomAmountOfEssence(killer);
             LeaderboardsAPI.getPlayerStats(player.getUniqueId()).addUnderworldEssenceGained(amountOfEssenceGiven);
             super.sendMessage(player, message.replace("{essence}", String.valueOf(amountOfEssenceGiven)));
         }

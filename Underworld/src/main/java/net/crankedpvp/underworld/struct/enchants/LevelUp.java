@@ -37,7 +37,7 @@ public class LevelUp extends WeaponBossDeathEventEnchant {
             UnderworldLevel underworldLevel = underworldLevelManager.getFromCache(underworldPlayer.getNextLevel());
 
             UnderworldBoss underworldBoss = (UnderworldBoss) boss;
-            double randomUnderworldEXPAmount = underworldBoss.getRandomUnderworldEXPAmount() / 2;
+            double randomUnderworldEXPAmount = underworldBoss.getRandomUnderworldEXPAmount(player) / 2;
 
             if (player.isOnline() && underworldPlayer.isInUnderworld()) {
                 DamageIndicatorsUtil.showToPlayer(event.getEntity(), player, CC.translate("&3&l+" + NumberUtils.formatMoney(randomUnderworldEXPAmount) + " EXP &7(Bonus)"));
