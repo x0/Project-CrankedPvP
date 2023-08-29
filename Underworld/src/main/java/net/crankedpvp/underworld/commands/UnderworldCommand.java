@@ -4,6 +4,7 @@ import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.underworld.UnderworldPlugin;
+import net.crankedpvp.underworld.eventmanager.item.GlobalBoosterBuilder;
 import net.crankedpvp.underworld.eventmanager.item.PersonalBoosterBuilder;
 import net.crankedpvp.underworld.eventmanager.struct.EventType;
 import net.crankedpvp.underworld.eventmanager.struct.GlobalUnderworldEvent;
@@ -66,13 +67,23 @@ public class UnderworldCommand extends CommandBase {
         this.plugin.getGlobalEventManager().sendNewEventMessage(underworldEvent, new ArrayList<>(Bukkit.getOnlinePlayers()), commandSender.getName());
     }
 
-    @SubCommand("booster")
+    @SubCommand("gbooster")
     @Permission("cranked.admin")
-    @WrongUsage("&c/uw booster <player> <event> <multiplier> [duration]")
-    public void boosterCommand(final CommandSender commandSender, @Completion("#players") final Player player, @Completion("#enum") final EventType eventType, final Double multiplier, @Optional String duration) {
+    @WrongUsage("&c/uw gbooster <player> <event> <multiplier> [duration]")
+    public void gboosterCommand(final CommandSender commandSender, @Completion("#players") final Player player, @Completion("#enum") final EventType eventType, final Double multiplier, @Optional String duration) {
         if(duration == null) duration = "1h";
         int secondsOfDuration = this.convertToSeconds(duration);
-        PersonalBoosterBuilder personalBoosterBuilder = new PersonalBoosterBuilder(eventType, multiplier, secondsOfDuration);
+        GlobalBoosterBuilder globalBoosterBuilder = new GlobalBoosterBuilder(player, eventType, multiplier, secondsOfDuration);
+        player.getInventory().addItem(globalBoosterBuilder.build());
+    }
+
+    @SubCommand("pbooster")
+    @Permission("cranked.admin")
+    @WrongUsage("&c/uw pbooster <player> <event> <multiplier> [duration]")
+    public void pboosterCommand(final CommandSender commandSender, @Completion("#players") final Player player, @Completion("#enum") final EventType eventType, final Double multiplier, @Optional String duration) {
+        if(duration == null) duration = "1h";
+        int secondsOfDuration = this.convertToSeconds(duration);
+        PersonalBoosterBuilder personalBoosterBuilder = new PersonalBoosterBuilder(player, eventType, multiplier, secondsOfDuration);
         player.getInventory().addItem(personalBoosterBuilder.build());
     }
 
@@ -99,7 +110,7 @@ public class UnderworldCommand extends CommandBase {
         this.plugin.getGlobalEventManager().sendAllEventsMessage(players);
 
         for(Player player : players) {
-            if(this.plugin.getPlayerEventManager().getActiveEvents().containsKey(player)) {
+            if(this.plugin.getPlayerEventManager().hasAnyEventActive(player)) {
                 this.plugin.getPlayerEventManager().remindActiveEvents(player);
             }
         }

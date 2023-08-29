@@ -2,10 +2,10 @@ package net.crankedpvp.underworld.eventmanager.tasks;
 
 import net.crankedpvp.underworld.UnderworldPlugin;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.text.DecimalFormat;
+import java.util.UUID;
 
 public class GlobalEventBroadcastTask extends BukkitRunnable {
 
@@ -23,9 +23,10 @@ public class GlobalEventBroadcastTask extends BukkitRunnable {
             this.plugin.getGlobalEventManager().sendAllEventsMessage(Bukkit.getWorld(UnderworldPlugin.UNDERWORLD_WORLD_NAME).getPlayers());
         }
 
-        for(Player player : this.plugin.getPlayerEventManager().getActiveEvents().keySet()) {
-            if(this.plugin.getPlayerEventManager().getActiveEvents().get(player).size() <= 0) continue;
-            this.plugin.getPlayerEventManager().remindActiveEvents(player);
+        for(UUID uuid : this.plugin.getPlayerEventManager().getActiveEvents().keySet()) {
+            if(this.plugin.getPlayerEventManager().getActiveEvents().get(uuid).size() <= 0) continue;
+            if(Bukkit.getPlayer(uuid) == null) continue;
+            this.plugin.getPlayerEventManager().remindActiveEvents(Bukkit.getPlayer(uuid));
         }
     }
 }

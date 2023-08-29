@@ -14,6 +14,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Set;
+import java.util.UUID;
 
 public class EventTimerTickTask extends BukkitRunnable {
 
@@ -32,11 +33,13 @@ public class EventTimerTickTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        for(Player player : this.playerEventManager.getActiveEvents().keySet()) {
-            Set<PlayerUnderworldEvent> events = this.playerEventManager.getActiveEvents().get(player);
+        for(UUID uuid : this.playerEventManager.getActiveEvents().keySet()) {
+            Set<PlayerUnderworldEvent> events = this.playerEventManager.getActiveEvents().get(uuid);
             for(PlayerUnderworldEvent playerUnderworldEvent : events) {
                 playerUnderworldEvent.tickDown(5);
                 if(playerUnderworldEvent.getTimeLeftInMs() <= 0) {
+                    if(Bukkit.getPlayer(uuid) == null) continue;
+                    Player player = Bukkit.getPlayer(uuid);
                     player.sendMessage(CC.translate("&c&lBooster &8" + Arrow.arrow() + "&7Your underworld booster for &c" + playerUnderworldEvent.getEventType().getName() + " &7has just ended."));
                     this.playerEventManager.removeEvent(playerUnderworldEvent);
                 }

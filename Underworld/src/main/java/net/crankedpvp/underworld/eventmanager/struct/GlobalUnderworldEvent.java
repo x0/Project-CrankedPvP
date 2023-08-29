@@ -21,6 +21,13 @@ public class GlobalUnderworldEvent {
         this.timeLeftInMs = timeLeftInMs;
     }
 
+    public GlobalUnderworldEvent(EventType eventType, double multiplier, long timeLeftInMs) {
+        this.id = UUID.randomUUID();
+        this.eventType = eventType;
+        this.multiplier = multiplier;
+        this.timeLeftInMs = timeLeftInMs;
+    }
+
     public GlobalUnderworldEvent(EventType eventType, double multiplier) {
         this.id = UUID.randomUUID();
         this.eventType = eventType;

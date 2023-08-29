@@ -22,4 +22,9 @@ public class TimeUtils {
         String diff = sb.toString();
         return diff.isEmpty() ? "Now" : diff.trim();
     }
+
+    public static String formatMilliseconds(long milliseconds) {
+        long seconds = milliseconds / 1000;
+        return formatSeconds(seconds);
+    }
 }

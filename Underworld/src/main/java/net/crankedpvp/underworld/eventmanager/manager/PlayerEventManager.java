@@ -14,11 +14,15 @@ import java.util.*;
 
 public class PlayerEventManager {
 
+    private Map<UUID, Set<PlayerUnderworldEvent>> activeEvents;
+    public PlayerEventManager() {
+        this.activeEvents = new HashMap<>();
+    }
+
     private static final DecimalFormat format = new DecimalFormat("##.00");
 
-    private final Map<Player, Set<PlayerUnderworldEvent>> activeEvents = new HashMap<>();
 
-    public Map<Player, Set<PlayerUnderworldEvent>> getActiveEvents() {
+    public Map<UUID, Set<PlayerUnderworldEvent>> getActiveEvents() {
         return Collections.unmodifiableMap(activeEvents);
     }
 
@@ -26,9 +30,13 @@ public class PlayerEventManager {
         return new PlayerUnderworldEvent(player);
     }
 
+    public boolean hasAnyEventActive(Player player) {
+        return activeEvents.containsKey(player.getUniqueId());
+    }
+
     public boolean isActive(Player player, EventType eventType) {
-        if(!activeEvents.containsKey(player)) return false;
-        for(PlayerUnderworldEvent underworldEvent : activeEvents.get(player)) {
+        if(!activeEvents.containsKey(player.getUniqueId())) return false;
+        for(PlayerUnderworldEvent underworldEvent : activeEvents.get(player.getUniqueId())) {
             if(underworldEvent.getEventType().equals(eventType)) return true;
         }
         return false;
@@ -36,7 +44,7 @@ public class PlayerEventManager {
 
     public double getMultiplier(Player player, EventType eventType) {
         if(!isActive(player, eventType)) return 1D;
-        for(PlayerUnderworldEvent underworldEvent : activeEvents.get(player)) {
+        for(PlayerUnderworldEvent underworldEvent : activeEvents.get(player.getUniqueId())) {
             if(underworldEvent.getEventType().equals(eventType)) return underworldEvent.getMultiplier();
         }
         return 1D;
@@ -58,7 +66,7 @@ public class PlayerEventManager {
 
     public void remindActiveEvents(Player player) {
         player.sendMessage(StringUtils.getCenteredMessage("&c&lPersonal Underworld Boosters"));
-        for(PlayerUnderworldEvent activeEvent : activeEvents.get(player)) {
+        for(PlayerUnderworldEvent activeEvent : activeEvents.get(player.getUniqueId())) {
             player.sendMessage(StringUtils.getCenteredMessage("&f • " + activeEvent.getEventType().getName() + " Event &8" +
                     Arrow.arrow() + " &7[&a" + format.format(activeEvent.getMultiplier()) + "x&7] &8" +
                     Arrow.arrow() + " &7" + TimeUtils.formatSeconds(activeEvent.getTimeLeftInSeconds())));
@@ -68,29 +76,29 @@ public class PlayerEventManager {
 
     public void addEvent(PlayerUnderworldEvent underworldEvent) {
         Player player = Bukkit.getPlayer(underworldEvent.getPlayerUUID());
-        if(this.activeEvents.containsKey(player)) {
+        if(this.activeEvents.containsKey(player.getUniqueId())) {
 
-            Set<PlayerUnderworldEvent> events = this.activeEvents.get(player);
-            for(PlayerUnderworldEvent activeEvent : this.activeEvents.get(player)) {
-                if(underworldEvent.getEventType() == activeEvent.getEventType()) return;
+            Set<PlayerUnderworldEvent> events = this.activeEvents.get(player.getUniqueId());
+            for(PlayerUnderworldEvent activeEvent : this.activeEvents.get(player.getUniqueId())) {
+                if(underworldEvent.getEventType() == activeEvent.getEventType()) continue;
                 events.add(underworldEvent);
             }
 
-            this.activeEvents.put(player, events);
+            this.activeEvents.put(player.getUniqueId(), events);
             return;
         }
 
         Set<PlayerUnderworldEvent> events = new HashSet<>();
         events.add(underworldEvent);
-        this.activeEvents.put(player, events);
+        this.activeEvents.put(player.getUniqueId(), events);
     }
 
     public void removeEvent(PlayerUnderworldEvent underworldEvent) {
         Player player = Bukkit.getPlayer(underworldEvent.getPlayerUUID());
-        this.activeEvents.get(player).remove(underworldEvent);
+        this.activeEvents.get(player.getUniqueId()).remove(underworldEvent);
 
-        if(this.activeEvents.get(player).size() <= 0) {
-            this.activeEvents.remove(player);
+        if(this.activeEvents.get(player.getUniqueId()).size() <= 0) {
+            this.activeEvents.remove(player.getUniqueId());
         }
     }
 

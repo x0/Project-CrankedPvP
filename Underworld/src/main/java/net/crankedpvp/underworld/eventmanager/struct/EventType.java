@@ -4,6 +4,7 @@ import lombok.Getter;
 
 @Getter
 public enum EventType {
+
     MOB_DAMAGE("Extra Mob Damage", 2D),
     CHEST_LOOT("Extra Chest Loot", 1.75),
     ESSENCE("Essence Multiplier", 1.5),
@@ -12,6 +13,7 @@ public enum EventType {
 
     private final String name;
     private final double maxMultiplier;
+
     EventType(String name, double maxMultiplier) {
         this.name = name;
         this.maxMultiplier = maxMultiplier;

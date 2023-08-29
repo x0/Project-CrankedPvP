@@ -19,6 +19,7 @@ import net.crankedpvp.underworld.commands.AdminUnderworldLevelsCommand;
 import net.crankedpvp.underworld.commands.AdminWaveSpawnerCommand;
 import net.crankedpvp.underworld.commands.UnderworldCommand;
 import net.crankedpvp.underworld.eventmanager.calculator.EventCalculator;
+import net.crankedpvp.underworld.eventmanager.listeners.ApplyGlobalBoosterListener;
 import net.crankedpvp.underworld.eventmanager.listeners.ApplyPersonalBoosterListener;
 import net.crankedpvp.underworld.eventmanager.listeners.ExtraDamageListener;
 import net.crankedpvp.underworld.eventmanager.manager.GlobalEventManager;
@@ -116,7 +117,7 @@ public class UnderworldPlugin extends JavaPlugin {
 
         PluginUtils.registerListeners(this,
                 new WaveSpawnerListeners(this), new UnderworldPlayerListeners(this), new UnderworldMobListener(this),
-                new UnderworldEnchantsListener(), new UnderworldItemListener(this), new ExtraDamageListener(this), new ApplyPersonalBoosterListener(this)
+                new UnderworldEnchantsListener(), new UnderworldItemListener(this), new ExtraDamageListener(this), new ApplyPersonalBoosterListener(this), new ApplyGlobalBoosterListener(this)
         );
 
         Bukkit.getScheduler().runTaskTimer(this, new WaveSpawnerHologramUpdateTask(this), 20L, 20L);

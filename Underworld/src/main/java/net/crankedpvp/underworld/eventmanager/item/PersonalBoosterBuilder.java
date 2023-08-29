@@ -6,6 +6,7 @@ import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.underworld.eventmanager.struct.EventType;
 import org.bukkit.Material;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.UUID;
@@ -13,7 +14,7 @@ import java.util.concurrent.TimeUnit;
 
 public class PersonalBoosterBuilder extends CustomItem {
 
-    public PersonalBoosterBuilder(EventType eventType, double multiplier, int durationInSeconds) {
+    public PersonalBoosterBuilder(Player player, EventType eventType, double multiplier, int durationInSeconds) {
         super("personal_underworld_booster");
 
         ItemStack itemStack = new ItemBuilder(Material.EMERALD)
@@ -28,6 +29,7 @@ public class PersonalBoosterBuilder extends CustomItem {
                         " &c• &fEvent: &c" + eventType.getName(),
                         " &c• &fMultiplier: &c" + multiplier + "x",
                         " &c• &fDuration: &c" + TimeUtils.formatSeconds(durationInSeconds),
+                        " &c• &fOwner: &c" + player.getName(),
                         "",
                         "&c&lWARNING &fDo not use this item before",
                         "&fa reboot as it will not be refunded."
