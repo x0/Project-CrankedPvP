@@ -122,15 +122,16 @@ public class ChatListener  implements Listener {
 
         String message = event.getMessage();
         if(!player.isOp()) message = ChatColor.stripColor(message);
-        if(ghostMuteManager != null && ghostMuteManager.isPlayerInGhostMute(player)) message = "&b&l[GM] " + message;
 
         for (Player recipient : recipients) {
-            message = event.getMessage();
 
             FPlayer fRecipient = FPlayers.getInstance().getByPlayer(recipient);
             Faction recipientFaction = fRecipient.getFaction();
 
             Clickable clickable = new Clickable("");
+            if(ghostMuteManager != null && ghostMuteManager.isPlayerInGhostMute(player) && player.getUniqueId().equals(recipient.getUniqueId())) {
+                clickable.add("&b&l[GM] ");
+            }
             String nitroLeader = getNitroLeader(player);
 
             clickable.add(nitroLeader);
