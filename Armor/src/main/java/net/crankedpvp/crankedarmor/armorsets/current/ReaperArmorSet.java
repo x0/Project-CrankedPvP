@@ -47,6 +47,8 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, W
     @ConfigValue
     private double hellTrapAbilityDurationInSeconds = 7;
     @ConfigValue
+    private double hellTrapFreezeDurationInSeconds = 3;
+    @ConfigValue
     private double hellTrapAbilityChance = 2.5;
     @ConfigValue
     private String hellTrapDamageMessage = "&4&l[HELL TRAP] +25% DAMAGE";
@@ -248,12 +250,13 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, W
                 player.sendMessage("");
             }
 
+            Bukkit.getScheduler().runTaskLater(CrankedArmor.getInstance(), () -> playerList.forEach(eachPlayer -> eachPlayer.setWalkSpeed(0.2F)), (long) hellTrapFreezeDurationInSeconds * 20L);
+
             Bukkit.getScheduler().runTaskLater(CrankedArmor.getInstance(), ()-> {
                 blockList.forEach(block -> {
                     block.getState().update();
                     block.getRelative(BlockFace.UP).getState().update();
                 });
-                playerList.forEach(eachPlayer -> eachPlayer.setWalkSpeed(0.2F));
                 playerList.clear();
                 blockList.clear();
                 delete();
