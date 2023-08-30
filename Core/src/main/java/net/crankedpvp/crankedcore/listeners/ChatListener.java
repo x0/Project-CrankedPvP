@@ -120,16 +120,18 @@ public class ChatListener  implements Listener {
             return;
         }
 
+
         String message = event.getMessage();
-        if(!player.isOp()) message = ChatColor.stripColor(message);
 
         for (Player recipient : recipients) {
+
+            message = event.getMessage();
 
             FPlayer fRecipient = FPlayers.getInstance().getByPlayer(recipient);
             Faction recipientFaction = fRecipient.getFaction();
 
             Clickable clickable = new Clickable("");
-            if(ghostMuteManager != null && ghostMuteManager.isPlayerInGhostMute(player) && player.getUniqueId().equals(recipient.getUniqueId())) {
+            if(ghostMuteManager != null && ghostMuteManager.isPlayerInGhostMute(player) && !player.getUniqueId().equals(recipient.getUniqueId())) {
                 clickable.add("&b&l[GM] ");
             }
             String nitroLeader = getNitroLeader(player);
@@ -169,8 +171,9 @@ public class ChatListener  implements Listener {
                     "/stats " + player.getName()
             );
 
-            if(ChatTitlesAPI.playerHasTitleEquipped(player))
+            if(ChatTitlesAPI.playerHasTitleEquipped(player)) {
                 clickable.add(" &8[" + ChatTitlesAPI.getEquippedTitle(player) + "&r&8]");
+            }
 
 
 
@@ -200,7 +203,7 @@ public class ChatListener  implements Listener {
             }
 
 
-            clickable.add(chatcolor +  message);
+            clickable.add(chatcolor + message);
             clickable.sendToPlayer(recipient);
         }
         Bukkit.getServer().getConsoleSender().sendMessage(CC.translate("&8[&a" + fPlayer.getChatTag() + "&8]&r " + Objects.requireNonNull(LuckPermsProvider.get().getUserManager().getUser(player.getUniqueId())).getCachedData().getMetaData().getPrefix() + " " +  player.getName() + " " + message));
