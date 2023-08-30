@@ -102,7 +102,11 @@ public class UnderworldCommand extends CommandBase {
     @SubCommand("events")
     public void eventsCommand(final CommandSender commandSender) {
         if(commandSender instanceof Player) {
-            this.plugin.getGlobalEventManager().sendAllEventsMessage(Collections.singletonList((Player) commandSender));
+            Player sender = (Player)commandSender;
+            this.plugin.getGlobalEventManager().sendAllEventsMessage(Collections.singletonList(sender));
+            if(this.plugin.getPlayerEventManager().hasAnyEventActive(sender)) {
+                this.plugin.getPlayerEventManager().remindActiveEvents(sender);
+            }
             return;
         }
 
