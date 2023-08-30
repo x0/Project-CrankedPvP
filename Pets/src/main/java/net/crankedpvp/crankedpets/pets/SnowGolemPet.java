@@ -81,13 +81,18 @@ public class SnowGolemPet extends Pet implements Listener {
             Player damager = (Player) event.getDamager();
             Player entity = (Player) event.getEntity();
 
-            if(this.proced.contains(damager.getUniqueId()) || this.proced.contains(entity.getUniqueId())) {
+            if(this.proced.contains(entity.getUniqueId())) {
                 if(!StarItemsAPI.playerHasStarItem(damager, "void")) {
                     CrankedUtils.getInstance().getDamageHandler().cancelDamage(event, "Snowgolem");
                     damager.sendMessage(CC.translate("&c&lSnow Golem &8" + Arrow.arrow() + " &eNo damage was dealt due to the Snow Golem Pet"));
                     return;
                 }
                 damager.sendMessage(CC.translate("&d&lVoid &8" + Arrow.arrow() + " &eYou bypassed the &c&lSnow Golem &epet damage cancellation"));
+            }
+
+            if(this.proced.contains(damager.getUniqueId())) {
+                CrankedUtils.getInstance().getDamageHandler().cancelDamage(event, "Snowgolem");
+                damager.sendMessage(CC.translate("&c&lSnow Golem &8" + Arrow.arrow() + " &eNo damage was dealt due to the Snow Golem Pet"));
             }
         }
     }
