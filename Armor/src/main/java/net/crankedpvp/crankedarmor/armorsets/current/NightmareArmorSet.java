@@ -82,8 +82,8 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&8&lNightmare Effects"));
-        message.add(CC.translate("&8 • &fDeal +15% damage to enemies."));
-        message.add(CC.translate("&8 • &fEnemies deal 15% less damage to you"));
+        message.add(CC.translate("&8 • &fDeal +25% damage to enemies."));
+        message.add(CC.translate("&8 • &fEnemies deal 25% less damage to you"));
         message.add(CC.translate("&8 • &fHeadless Ability."));
         message.add(CC.translate("&8 • &fImmune to ignited holograph damage"));
         message.add("");
@@ -98,8 +98,8 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
         lore.add(CC.translate("&7&othe leader has a big dream and a bad team."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&8&lNightmare Effects"));
-        lore.add(CC.translate("&8 • &fDeal +15% damage to enemies."));
-        lore.add(CC.translate("&8 • &fEnemies deal 15% less damage to you"));
+        lore.add(CC.translate("&8 • &fDeal +25% damage to enemies."));
+        lore.add(CC.translate("&8 • &fEnemies deal 25% less damage to you"));
         lore.add(CC.translate("&8 • &fHeadless Ability."));
         lore.add(CC.translate("&8 • &fImmune to ignited holograph damage"));
         //lore.add(CC.translate("&7(&oRequires all 4 nightmare set items.&7)"));
@@ -216,6 +216,6 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
 
     @Override
     public int getWeight() {
-        return 5;
+        return 7;
     }
 }

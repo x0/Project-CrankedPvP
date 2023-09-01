@@ -95,11 +95,10 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic, We
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&c&lDraco Effects"));
-        message.add(CC.translate("&c • &fDeal +25% damage to enemies"));
+        message.add(CC.translate("&c • &fDeal +20% damage to enemies"));
         message.add(CC.translate("&c • &fEnemies deal 20% less damage to you."));
         message.add(CC.translate("&c • &f+25% Critical Damage Modifier"));
-        message.add(CC.translate("&c • &fDraco's Web Stickler"));
-        message.add(CC.translate("&c • &fBlock phoenix ability"));
+        message.add(CC.translate("&c • &fWeb Stickler Ability"));
         message.add("");
         return message;
     }
@@ -112,11 +111,10 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic, We
         lore.add(CC.translate("&7&oyou want to be and that's so hard."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lDraco Effects"));
-        lore.add(CC.translate("&c • &fDeal +25% damage to enemies"));
+        lore.add(CC.translate("&c • &fDeal +20% damage to enemies"));
         lore.add(CC.translate("&c • &fEnemies deal 20% less damage to you."));
         lore.add(CC.translate("&c • &f+25% Critical Damage Modifier"));
-        lore.add(CC.translate("&c • &fDraco's Web Stickler"));
-        lore.add(CC.translate("&c • &fBlock phoenix ability"));
+        lore.add(CC.translate("&c • &fWeb Stickler Ability"));
         //lore.add(CC.translate("&7(&oRequires all 4 draco set items.&7)"));
         return lore;
     }
@@ -251,6 +249,6 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic, We
 
     @Override
     public int getWeight() {
-        return 9;
+        return 6;
     }
 }

@@ -84,7 +84,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&c&lPhantom Effects"));
-        message.add(CC.translate("&c • &fDeal +25% damage to enemies."));
+        message.add(CC.translate("&c • &fDeal +5% damage to enemies."));
         message.add("");
         return message;
     }
@@ -96,7 +96,7 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
         lore.add(CC.translate("&7&oyour presence is necessary.."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lPhantom Effects"));
-        lore.add(CC.translate("&c • &fDeal +25% damage to enemies."));
+        lore.add(CC.translate("&c • &fDeal +5% damage to enemies."));
         //lore.add(CC.translate("&7&o(Requires all 4 phantom items.)"));
         return lore;
     }

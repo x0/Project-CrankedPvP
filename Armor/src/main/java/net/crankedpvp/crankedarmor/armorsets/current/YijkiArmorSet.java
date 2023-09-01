@@ -96,7 +96,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&f&lYijki Effects"));
-        message.add(CC.translate("&f • &fEnemies deal 30% less damage to you."));
+        message.add(CC.translate("&f • &fEnemies deal 7.5% less damage to you."));
         message.add(CC.translate("&f • &fRevenge of Yijki Passive Ability."));
         message.add("");
         return message;
@@ -109,7 +109,7 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
         lore.add(CC.translate("&7&othat awaits you round the corner."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&f&lYijki Effects"));
-        lore.add(CC.translate("&f • &fEnemies deal 30% less damage to you."));
+        lore.add(CC.translate("&f • &fEnemies deal 7.5% less damage to you."));
         lore.add(CC.translate("&f • &fRevenge of Yijki Passive Ability."));
         //lore.add(CC.translate("&7&o(Requires all 4 yijki items.)"));
         return lore;

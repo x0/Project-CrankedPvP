@@ -87,8 +87,8 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&b&lYeti Effects"));
-        message.add(CC.translate("&b • &fDeal +10% damage to enemies."));
-        message.add(CC.translate("&b • &fEnemies deal 10% less damage to you."));
+        message.add(CC.translate("&b • &fDeal +2.5% damage to enemies."));
+        message.add(CC.translate("&b • &fEnemies deal 2.5% less damage to you."));
         message.add("");
         return message;
     }
@@ -100,8 +100,8 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
         lore.add(CC.translate("&7&oof the antarctic mountains.."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&b&lYeti Effects"));
-        lore.add(CC.translate("&b • &fDeal +10% damage to enemies."));
-        lore.add(CC.translate("&b • &fEnemies deal 10% less damage to you."));
+        lore.add(CC.translate("&b • &fDeal +2.5% damage to enemies."));
+        lore.add(CC.translate("&b • &fEnemies deal 2.5% less damage to you."));
         //lore.add(CC.translate("&7&o(Requires all 4 yeti items.)"));
         return lore;
     }
