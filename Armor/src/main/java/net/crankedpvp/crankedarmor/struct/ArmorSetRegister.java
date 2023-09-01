@@ -23,9 +23,9 @@ public class ArmorSetRegister {
     public void initialize() {
 
         this.registerAll(
-                new KothArmorSet(), new GoblinArmorSet(), new PhantomArmorSet(), new YijkiArmorSet(), new YetiArmorSet(), new AssassinArmorSet(), new NightmareArmorSet(), new WraithArmorSet(), new DracoArmorSet(), new ReaperArmorSet()
+                new KothArmorSet(), new GoblinArmorSet(), new DragonArmorSet(), new PhantomArmorSet(), new YijkiArmorSet(), new AssassinArmorSet(), new NightmareArmorSet(), new WraithArmorSet(), new DracoArmorSet(), new ReaperArmorSet()
         );
-        this.registerAll(new BardArmorSet(), new DragonArmorSet());
+        this.registerAll(new BardArmorSet());
         //this.register(new MageArmorSet());
 
 
