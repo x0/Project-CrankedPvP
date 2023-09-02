@@ -7,6 +7,7 @@ import net.crankedpvp.conquests.commands.ConquestCommand;
 import net.crankedpvp.conquests.inventory.ConquestInventory;
 import net.crankedpvp.conquests.listeners.DestroyConquestListener;
 import net.crankedpvp.conquests.listeners.PlaceConquestItemListener;
+import net.crankedpvp.conquests.listeners.PlayerListener;
 import net.crankedpvp.conquests.manager.ConquestManager;
 import net.crankedpvp.conquests.tasks.UpdateNextConquestTimerTask;
 import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
@@ -21,6 +22,8 @@ import java.util.List;
 import java.util.TimeZone;
 
 public class ConquestsPlugin extends JavaPlugin {
+
+    public static String WORLD = "";
 
     public final static String PREFIX = "&d&lConquests &8➥ &7";
 
@@ -55,6 +58,8 @@ public class ConquestsPlugin extends JavaPlugin {
         new UpdateNextConquestTimerTask(this).runTaskTimer(this, 40L, 20L);
         this.registerLocationsFromConfig();
 
+        WORLD = this.getConfig().getString("CONQUEST_WORLD");
+
         this.conquestManager.setLastFactionWon((this.getConfig().getString("LAST_CAPTURED_ID").equals("0") || this.getConfig().getString("LAST_CAPTURED_ID") == null) ? null : Factions.getInstance().getFactionById(this.getConfig().getString("LAST_CAPTURED_ID")));
     }
 
@@ -71,6 +76,7 @@ public class ConquestsPlugin extends JavaPlugin {
         PluginManager pluginManager = this.getServer().getPluginManager();
         pluginManager.registerEvents(new DestroyConquestListener(this), this);
         pluginManager.registerEvents(new PlaceConquestItemListener(this), this);
+        pluginManager.registerEvents(new PlayerListener(this), this);
     }
 
     private void setupCalendar() {
