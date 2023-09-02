@@ -35,7 +35,7 @@ public class PvPTopPlugin extends JavaPlugin {
         this.pvpTopManager.loadAll();
 
         this.updateLeaderboardTask = new UpdateLeaderboardTask(this);
-        this.updateLeaderboardTask.runTaskTimer(this, 3 * 20L, 300 * 20L);
+        this.updateLeaderboardTask.runTaskTimer(this, 6 * 20L, 10 * 60 * 20L);
 
         this.commandManager = new CommandManager(this);
         this.commandManager.register(new PvPTopCommand(this));
