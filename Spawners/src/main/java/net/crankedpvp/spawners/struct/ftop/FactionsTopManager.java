@@ -84,6 +84,13 @@ public class FactionsTopManager {
         return place;
     }
 
+    public FactionData getFactionData(Faction faction) {
+        for(FactionData value : FactionCache.getData().values()) {
+            if(faction.equals(value.getFaction())) return value;
+        }
+        return null;
+    }
+
     public long getValueOfSpawner(EntityType type) {
         return this.spawnerWorth.getOrDefault(type, 0);
     }
