@@ -64,7 +64,7 @@ public class PvPTopInventory {
         Faction faction = Factions.getInstance().getFactionById(value.getKey());
         net.crankedpvp.spawners.data.ftop.FactionData factionData = SpawnerPlugin.getInstance().getFactionsTopManager().getFactionData(faction);
         ItemBuilder itemBuilder = new ItemBuilder(getSkull(faction.getLeader().getName()))
-                .setName("&f" + faction.getTag() + " &7(Points #" + count + ")")
+                .setName("&3" + faction.getTag() + " &7(Points #" + count + ")")
                 .setLore(
                         "",
                         "&b&lInformation",
