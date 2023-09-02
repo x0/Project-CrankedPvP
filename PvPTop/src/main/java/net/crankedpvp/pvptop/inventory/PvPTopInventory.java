@@ -9,6 +9,7 @@ import net.crankedpvp.crankedutils.utils.GuiUtil;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.pvptop.PvPTopPlugin;
 import net.crankedpvp.pvptop.data.FactionData;
+import net.crankedpvp.spawners.SpawnerPlugin;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
@@ -34,7 +35,8 @@ public class PvPTopInventory {
 
 
         ItemStack info = new ItemBuilder(Material.BOOK, "&b&lTop Point Factions",
-                ""
+                "&fThe top factions amongst Cranked are",
+                "&flisted below, sorted by &bFaction Points"
         ).colorize().build();
 
         ItemStack facPoints = new ItemBuilder(Material.SIGN, "&b&lFaction Points",
@@ -60,16 +62,21 @@ public class PvPTopInventory {
 
     private ItemStack buildItemOfFactionData(FactionData value, int count) {
         Faction faction = Factions.getInstance().getFactionById(value.getKey());
+        net.crankedpvp.spawners.data.ftop.FactionData factionData = SpawnerPlugin.getInstance().getFactionsTopManager().getFactionData(faction);
         ItemBuilder itemBuilder = new ItemBuilder(getSkull(faction.getLeader().getName()))
                 .setName("&f" + faction.getTag() + " &7(Points #" + count + ")")
                 .setLore(
-                    "",
-                    "&6&lLeader",
-                    " &f" + faction.getLeader().getName(),
-                    "",
-                    "&6&lStatistics",
-                    " &bFaction Points: " + moneyFormat.format(value.getPoints())
+                        "",
+                        "&b&lInformation",
+                        " &f• Leader: &3" + faction.getLeader().getName(),
+                        " &f• Richest Member: &3" + factionData.getRichestPlayer(),
+                        "",
+                        "&b&lStatistics",
+                        " &f• Faction Points: &3" + moneyFormat.format(value.getPoints()),
+                        " &f• Spawner Value: &3$" + moneyFormat.format(factionData.getSpawnerValue()),
+                        " &f• Spawner Count: &3" + moneyFormat.format(factionData.getSpawnerCount())
                 );
+
         return itemBuilder.colorize().build();
     }
 

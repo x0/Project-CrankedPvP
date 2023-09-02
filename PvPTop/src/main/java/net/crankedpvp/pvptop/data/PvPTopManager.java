@@ -21,6 +21,21 @@ public class PvPTopManager extends NewSaveLoadManager<String, FactionData> {
         return string;
     }
 
+    public FactionData getOrCreate(Faction faction, int points) {
+
+        if(super.containsKey(faction.getId())) {
+            return super.getFromCache(faction.getId());
+        }
+
+        FactionData factionData = new FactionData(faction.getId(), points);
+        super.addToCache(factionData);
+        return factionData;
+    }
+
+    public FactionData getOrCreate(Faction faction) {
+        return this.getOrCreate(faction, 0);
+    }
+
     public void addOrCreate(Faction faction, int points) {
 
         if(super.containsKey(faction.getId())) {
