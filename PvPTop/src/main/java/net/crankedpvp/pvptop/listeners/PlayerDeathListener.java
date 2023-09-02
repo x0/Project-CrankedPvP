@@ -22,7 +22,7 @@ public class PlayerDeathListener implements Listener {
         Player attacker = event.getEntity().getKiller();
         Player victim = event.getEntity();
 
-        this.plugin.getPvpTopManager().removeOrCreate(FactionUtils.getFaction(victim), 1);
-        this.plugin.getPvpTopManager().addOrCreate(FactionUtils.getFaction(attacker), 1);
+        this.plugin.getPvpTopManager().getOrCreate(FactionUtils.getFaction(victim)).removePoints(1);
+        this.plugin.getPvpTopManager().getOrCreate(FactionUtils.getFaction(attacker)).addPoints(1);
     }
 }
