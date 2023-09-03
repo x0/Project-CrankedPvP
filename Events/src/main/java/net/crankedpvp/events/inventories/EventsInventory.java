@@ -33,6 +33,15 @@ public class EventsInventory {
             DeadmansChestPlugin.getInstance().getDeadmansChestInventory().getUI().open(event.getWhoClicked());
         })), 20L, 20L);
 
+        this.newEventsUI.setItem(1, 7, new GuiItem(EventsPlugin.getInstance().getCitadelInventory().getCitadelItemStack(), event -> {
+            event.getWhoClicked().closeInventory();
+            EventsPlugin.getInstance().getCitadelInventory().getUI().open(event.getWhoClicked());
+        }));
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> this.newEventsUI.updateItem(1, 7, new GuiItem(EventsPlugin.getInstance().getCitadelInventory().getCitadelItemStack(), event -> {
+            event.getWhoClicked().closeInventory();
+            EventsPlugin.getInstance().getCitadelInventory().getUI().open(event.getWhoClicked());
+        })), 20L, 20L);
+
         this.newEventsUI.setItem(1, 6, new GuiItem(this.buildKothItemStack(), event -> {
             event.getWhoClicked().closeInventory();
             if(event.getWhoClicked() instanceof Player) {

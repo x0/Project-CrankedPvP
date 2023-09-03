@@ -1,22 +1,25 @@
 package net.crankedpvp.events;
 
+import com.massivecraft.factions.Factions;
 import lombok.Getter;
 import me.mattstudios.mf.base.CommandBase;
 import me.mattstudios.mf.base.CommandManager;
-import net.crankedpvp.events.commands.AdminEventsCommand;
-import net.crankedpvp.events.commands.EventsCommand;
-import net.crankedpvp.events.commands.ParkourEventCommand;
-import net.crankedpvp.events.commands.SumoEventCommand;
+import net.crankedpvp.events.commands.*;
 import net.crankedpvp.events.game.MiniGameManager;
 import net.crankedpvp.events.game.MiniGameRegister;
+import net.crankedpvp.events.inventories.CitadelInventory;
 import net.crankedpvp.events.inventories.EventsInventory;
 import net.crankedpvp.events.listeners.KothStateChangeListener;
+import net.crankedpvp.events.managers.CitadelManager;
+import net.crankedpvp.events.tasks.UpdateNextCitadelTimerTask;
 import net.crankedpvp.events.utils.configuration.ConfigManager;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
+import java.util.Calendar;
 import java.util.List;
+import java.util.TimeZone;
 
 @Getter
 public class EventsPlugin extends JavaPlugin {
@@ -32,9 +35,14 @@ public class EventsPlugin extends JavaPlugin {
 
     private EventsInventory eventsInventory;
 
+    private CitadelManager citadelManager;
+    private CitadelInventory citadelInventory;
+
     @Override
     public void onEnable() {
         instance = this;
+
+        saveDefaultConfig();
 
         this.configManager = new ConfigManager(this);
         this.configManager.setupFiles();
@@ -47,10 +55,15 @@ public class EventsPlugin extends JavaPlugin {
         this.miniGameManager = new MiniGameManager(this);
 //        this.miniGameManager.startAutoMiniGameTask();
 
-        this.registerCommands();
-
+        this.citadelManager = new CitadelManager(this);
+        this.citadelInventory = new CitadelInventory(this);
+        this.citadelManager.setLastFactionCaptured(Factions.getInstance().getFactionById(this.getConfig().getString("CITADEL_LAST_WON")));
         this.eventsInventory = new EventsInventory(this);
 
+
+        new UpdateNextCitadelTimerTask(this).runTaskTimer(this, 40L, 20L);
+
+        this.registerCommands();
         this.registerListeners();
     }
 
@@ -58,6 +71,9 @@ public class EventsPlugin extends JavaPlugin {
     public void onDisable() {
         instance = null;
         this.getMiniGameRegister().unregisterAll();
+
+        this.getConfig().set("CITADEL_LAST_WON", this.citadelManager.getLastFactionCaptured().getId());
+        this.saveConfig();
     }
 
     private void registerCommands() {
@@ -70,12 +86,34 @@ public class EventsPlugin extends JavaPlugin {
                 new AdminEventsCommand(this),
                 new ParkourEventCommand(this),
                 new SumoEventCommand(this),
-                new EventsCommand(this)
+                new EventsCommand(this),
+                new CitadelCommand(this)
         );
     }
 
     private void registerListeners() {
         PluginManager pluginManager = this.getServer().getPluginManager();
         pluginManager.registerEvents(new KothStateChangeListener(this), this);
+    }
+
+
+    public long getTimeUntilNextCitadel() {
+        return getNextCitadel() - System.currentTimeMillis();
+    }
+
+    private long getNextCitadel() {
+        Calendar nextCitadel = Calendar.getInstance(TimeZone.getTimeZone("America/New_York"));
+        nextCitadel.set(Calendar.DAY_OF_WEEK, Calendar.SATURDAY);
+        nextCitadel.set(Calendar.HOUR_OF_DAY, 16);
+        nextCitadel.set(Calendar.MINUTE, 0);
+        nextCitadel.set(Calendar.SECOND, 0);
+
+        Calendar current = Calendar.getInstance(TimeZone.getTimeZone("America/New_York"));
+        /*
+        if(current.get(Calendar.DAY_OF_WEEK) == Calendar.SATURDAY && Calendar.HOUR_OF_DAY > 16) {
+            return nextCitadel.getTimeInMillis() + (604800 * 1000);
+        }
+         */
+        return nextCitadel.getTimeInMillis();
     }
 }
