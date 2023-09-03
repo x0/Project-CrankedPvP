@@ -14,6 +14,7 @@ import org.bukkit.entity.Player;
 public class FactionData implements NewKeyToSave<String> {
 
     public final static transient int KOTH_CAPTURE_POINTS = 50;
+    public final static transient int WARP_KOTH_CAPTURE_POINTS = 75;
     public final static transient int KILL_POINTS = 1;
     public final static transient int DEATH_POINTS = 1;
     public final static transient int STRONGHOLD_HOLD_POINTS = 15;
@@ -24,6 +25,7 @@ public class FactionData implements NewKeyToSave<String> {
     private int kills;
     private int deaths;
     private int kothsCaptured;
+    private int warpKothsCaptured;
     private int strongholdHeld;
     private int deadmansChestCaptured;
     private int citadelsCaptured;
@@ -36,6 +38,16 @@ public class FactionData implements NewKeyToSave<String> {
             onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
         }
         this.kothsCaptured += KOTH_CAPTURE_POINTS;
+    }
+
+    public void addWarpKothCapture() {
+        Faction faction = Factions.getInstance().getFactionById(this.factionId);
+        String plural = WARP_KOTH_CAPTURE_POINTS > 1 ? "points" : "point";
+        for(Player onlinePlayer : faction.getOnlinePlayers()) {
+            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + WARP_KOTH_CAPTURE_POINTS + " &7faction " + plural + " due to " + "&6&lWarp Koth Capture"));
+            onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
+        }
+        this.kothsCaptured += WARP_KOTH_CAPTURE_POINTS;
     }
 
     public void addCitadelCapture() {

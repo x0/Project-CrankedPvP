@@ -24,6 +24,15 @@ public class EventsInventory {
         this.newEventsUI = new Gui(1, "Cranked Events");
         this.newEventsUI.setDefaultClickAction(event -> event.setCancelled(true));
 
+        this.newEventsUI.setItem(1, 2, new GuiItem(EventsPlugin.getInstance().getWarpKothInventory().getWarpKothItemstack(), event -> {
+            event.getWhoClicked().closeInventory();
+            EventsPlugin.getInstance().getWarpKothInventory().getUI().open(event.getWhoClicked());
+        }));
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> this.newEventsUI.updateItem(1, 2, new GuiItem(EventsPlugin.getInstance().getWarpKothInventory().getWarpKothItemstack(), event -> {
+            event.getWhoClicked().closeInventory();
+            EventsPlugin.getInstance().getWarpKothInventory().getUI().open(event.getWhoClicked());
+        })), 20L, 20L);
+
         this.newEventsUI.setItem(1, 4, new GuiItem(DeadmansChestPlugin.getInstance().getDeadmansChestInventory().getDeadMansChestItemStack(), event -> {
             event.getWhoClicked().closeInventory();
             DeadmansChestPlugin.getInstance().getDeadmansChestInventory().getUI().open(event.getWhoClicked());
@@ -33,16 +42,16 @@ public class EventsInventory {
             DeadmansChestPlugin.getInstance().getDeadmansChestInventory().getUI().open(event.getWhoClicked());
         })), 20L, 20L);
 
-        this.newEventsUI.setItem(1, 7, new GuiItem(EventsPlugin.getInstance().getCitadelInventory().getCitadelItemStack(), event -> {
+        this.newEventsUI.setItem(1, 6, new GuiItem(EventsPlugin.getInstance().getCitadelInventory().getCitadelItemStack(), event -> {
             event.getWhoClicked().closeInventory();
             EventsPlugin.getInstance().getCitadelInventory().getUI().open(event.getWhoClicked());
         }));
-        Bukkit.getScheduler().runTaskTimer(plugin, () -> this.newEventsUI.updateItem(1, 7, new GuiItem(EventsPlugin.getInstance().getCitadelInventory().getCitadelItemStack(), event -> {
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> this.newEventsUI.updateItem(1, 6, new GuiItem(EventsPlugin.getInstance().getCitadelInventory().getCitadelItemStack(), event -> {
             event.getWhoClicked().closeInventory();
             EventsPlugin.getInstance().getCitadelInventory().getUI().open(event.getWhoClicked());
         })), 20L, 20L);
 
-        this.newEventsUI.setItem(1, 6, new GuiItem(this.buildKothItemStack(), event -> {
+        this.newEventsUI.setItem(1, 8, new GuiItem(this.buildKothItemStack(), event -> {
             event.getWhoClicked().closeInventory();
             if(event.getWhoClicked() instanceof Player) {
                 ((Player)event.getWhoClicked()).performCommand("koth gui");
@@ -62,6 +71,10 @@ public class EventsInventory {
                 " &f• Capper leaving the Zone resets progress",
                 " &f• Multiple KOTH locations.",
                 "",
+                "&5Rewards:",
+                " &f• 1x KOTH Lootbag",
+                " &f• 1x Random KOTH Piece",
+                "",
                 "&5Koth Event",
                 " &f• Status: " + getKothIsActive(),
                 " &f• Koth Schedule: &5Every 2 Hours"
@@ -76,7 +89,7 @@ public class EventsInventory {
     }
 
     public void updateKothItem() {
-        this.newEventsUI.updateItem(1, 6, new GuiItem(this.buildKothItemStack(), event -> {
+        this.newEventsUI.updateItem(1, 8, new GuiItem(this.buildKothItemStack(), event -> {
             event.getWhoClicked().closeInventory();
             if(event.getWhoClicked() instanceof Player) {
                 ((Player)event.getWhoClicked()).performCommand("koth gui");

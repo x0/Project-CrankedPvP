@@ -9,9 +9,12 @@ import net.crankedpvp.events.game.MiniGameManager;
 import net.crankedpvp.events.game.MiniGameRegister;
 import net.crankedpvp.events.inventories.CitadelInventory;
 import net.crankedpvp.events.inventories.EventsInventory;
+import net.crankedpvp.events.inventories.WarpKothInventory;
 import net.crankedpvp.events.listeners.KothStateChangeListener;
 import net.crankedpvp.events.managers.CitadelManager;
+import net.crankedpvp.events.managers.WarpKothManager;
 import net.crankedpvp.events.tasks.UpdateNextCitadelTimerTask;
+import net.crankedpvp.events.tasks.UpdateNextWarpKothTimerTask;
 import net.crankedpvp.events.utils.configuration.ConfigManager;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -36,7 +39,9 @@ public class EventsPlugin extends JavaPlugin {
     private EventsInventory eventsInventory;
 
     private CitadelManager citadelManager;
+    private WarpKothInventory warpKothInventory;
     private CitadelInventory citadelInventory;
+    private WarpKothManager warpKothManager;
 
     @Override
     public void onEnable() {
@@ -56,12 +61,16 @@ public class EventsPlugin extends JavaPlugin {
 //        this.miniGameManager.startAutoMiniGameTask();
 
         this.citadelManager = new CitadelManager(this);
+        this.warpKothManager = new WarpKothManager(this);
         this.citadelInventory = new CitadelInventory(this);
+        this.warpKothInventory = new WarpKothInventory(this);
         this.citadelManager.setLastFactionCaptured(Factions.getInstance().getFactionById(this.getConfig().getString("CITADEL_LAST_WON")));
+        this.warpKothManager.setLastFactionCaptured(Factions.getInstance().getFactionById(this.getConfig().getString("WARP_KOTH_LAST_WON")));
         this.eventsInventory = new EventsInventory(this);
 
 
         new UpdateNextCitadelTimerTask(this).runTaskTimer(this, 40L, 20L);
+        new UpdateNextWarpKothTimerTask(this).runTaskTimer(this, 40L, 20L);
 
         this.registerCommands();
         this.registerListeners();
@@ -73,6 +82,7 @@ public class EventsPlugin extends JavaPlugin {
         this.getMiniGameRegister().unregisterAll();
 
         this.getConfig().set("CITADEL_LAST_WON", this.citadelManager.getLastFactionCaptured().getId());
+        this.getConfig().set("WARP_KOTH_LAST_WON", this.citadelManager.getLastFactionCaptured().getId());
         this.saveConfig();
     }
 
@@ -108,7 +118,35 @@ public class EventsPlugin extends JavaPlugin {
         nextCitadel.set(Calendar.MINUTE, 0);
         nextCitadel.set(Calendar.SECOND, 0);
 
+        //Calendar current = Calendar.getInstance(TimeZone.getTimeZone("America/New_York"));
+        /*
+        if(current.get(Calendar.DAY_OF_WEEK) == Calendar.SATURDAY && Calendar.HOUR_OF_DAY > 16) {
+            return nextCitadel.getTimeInMillis() + (604800 * 1000);
+        }
+         */
+        return nextCitadel.getTimeInMillis();
+    }
+
+
+    public long getTimeUntilNextWarpKoth() {
+        return getNextWarpKoth() - System.currentTimeMillis();
+    }
+
+    private long getNextWarpKoth() {
+        Calendar nextCitadel = Calendar.getInstance(TimeZone.getTimeZone("America/New_York"));
+        nextCitadel.set(Calendar.MINUTE, 0);
+        nextCitadel.set(Calendar.SECOND, 0);
+
         Calendar current = Calendar.getInstance(TimeZone.getTimeZone("America/New_York"));
+        if(current.get(Calendar.HOUR_OF_DAY) < 6) {
+            nextCitadel.set(Calendar.HOUR_OF_DAY, 6);
+        } else if(current.get(Calendar.HOUR_OF_DAY) < 12) {
+            nextCitadel.set(Calendar.HOUR_OF_DAY, 12);
+        } else if(current.get(Calendar.HOUR_OF_DAY) < 18) {
+            nextCitadel.set(Calendar.HOUR_OF_DAY, 18);
+        } else {
+            nextCitadel.set(Calendar.HOUR_OF_DAY, 0);
+        }
         /*
         if(current.get(Calendar.DAY_OF_WEEK) == Calendar.SATURDAY && Calendar.HOUR_OF_DAY > 16) {
             return nextCitadel.getTimeInMillis() + (604800 * 1000);
