@@ -1,0 +1,77 @@
+package net.crankedpvp.events.inventories;
+
+import com.golfing8.kore.FactionsKore;
+import com.golfing8.kore.feature.KothFeature;
+import com.golfing8.kore.object.Koth;
+import dev.triumphteam.gui.guis.Gui;
+import dev.triumphteam.gui.guis.GuiItem;
+import lombok.Getter;
+import net.crankedpvp.deadmanschest.DeadmansChestPlugin;
+import net.crankedpvp.events.EventsPlugin;
+import net.crankedpvp.events.utils.item.ItemBuilder;
+import org.bukkit.Bukkit;
+import org.bukkit.DyeColor;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+public class EventsInventory {
+
+    @Getter
+    private final Gui newEventsUI;
+
+    public EventsInventory(EventsPlugin plugin) {
+        this.newEventsUI = new Gui(1, "Cranked Events");
+        this.newEventsUI.setDefaultClickAction(event -> event.setCancelled(true));
+
+        this.newEventsUI.setItem(1, 4, new GuiItem(DeadmansChestPlugin.getInstance().getDeadmansChestInventory().getDeadMansChestItemStack(), event -> {
+            event.getWhoClicked().closeInventory();
+            DeadmansChestPlugin.getInstance().getDeadmansChestInventory().getUI().open(event.getWhoClicked());
+        }));
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> this.newEventsUI.updateItem(1, 4, new GuiItem(DeadmansChestPlugin.getInstance().getDeadmansChestInventory().getDeadMansChestItemStack(), event -> {
+            event.getWhoClicked().closeInventory();
+            DeadmansChestPlugin.getInstance().getDeadmansChestInventory().getUI().open(event.getWhoClicked());
+        })), 20L, 20L);
+
+        this.newEventsUI.setItem(1, 6, new GuiItem(this.buildKothItemStack(), event -> {
+            event.getWhoClicked().closeInventory();
+            if(event.getWhoClicked() instanceof Player) {
+                ((Player)event.getWhoClicked()).performCommand("koth gui");
+            }
+        }));
+
+    }
+
+    private ItemStack buildKothItemStack() {
+        return new ItemBuilder(Material.WOOL, 1, DyeColor.RED.getWoolData(), "&5&lKing of the Hill",
+                "&fCapture a zone for a certain amount of",
+                "&ftime without leaving the zone to become",
+                "&fthe King of the Hill with your team.",
+                "",
+                "&5Information:",
+                " &f• First player on the Zone is the Capper",
+                " &f• Capper leaving the Zone resets progress",
+                " &f• Multiple KOTH locations.",
+                "",
+                "&5Koth Event",
+                " &f• Status: " + getKothIsActive(),
+                " &f• Koth Schedule: &5Every 2 Hours"
+        ).colorize().build();
+    }
+
+    private String getKothIsActive() {
+        for(Koth koth : FactionsKore.get().getFeature(KothFeature.class).getKoths()) {
+            if(koth.isActive()) return "&a&lACTIVE &7(" + koth.getName() + "&7)";
+        }
+        return "&c&lINACTIVE";
+    }
+
+    public void updateKothItem() {
+        this.newEventsUI.updateItem(1, 6, new GuiItem(this.buildKothItemStack(), event -> {
+            event.getWhoClicked().closeInventory();
+            if(event.getWhoClicked() instanceof Player) {
+                ((Player)event.getWhoClicked()).performCommand("koth gui");
+            }
+        }));
+    }
+}

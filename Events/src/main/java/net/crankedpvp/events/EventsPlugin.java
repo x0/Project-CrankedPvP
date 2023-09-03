@@ -9,7 +9,10 @@ import net.crankedpvp.events.commands.ParkourEventCommand;
 import net.crankedpvp.events.commands.SumoEventCommand;
 import net.crankedpvp.events.game.MiniGameManager;
 import net.crankedpvp.events.game.MiniGameRegister;
+import net.crankedpvp.events.inventories.EventsInventory;
+import net.crankedpvp.events.listeners.KothStateChangeListener;
 import net.crankedpvp.events.utils.configuration.ConfigManager;
+import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
@@ -27,6 +30,8 @@ public class EventsPlugin extends JavaPlugin {
     private CommandManager commandManager;
     private List<CommandBase> commands;
 
+    private EventsInventory eventsInventory;
+
     @Override
     public void onEnable() {
         instance = this;
@@ -43,6 +48,10 @@ public class EventsPlugin extends JavaPlugin {
 //        this.miniGameManager.startAutoMiniGameTask();
 
         this.registerCommands();
+
+        this.eventsInventory = new EventsInventory(this);
+
+        this.registerListeners();
     }
 
     @Override
@@ -63,5 +72,10 @@ public class EventsPlugin extends JavaPlugin {
                 new SumoEventCommand(this),
                 new EventsCommand(this)
         );
+    }
+
+    private void registerListeners() {
+        PluginManager pluginManager = this.getServer().getPluginManager();
+        pluginManager.registerEvents(new KothStateChangeListener(this), this);
     }
 }

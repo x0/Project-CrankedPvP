@@ -36,9 +36,19 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
+            <groupId>net.astropvp</groupId>
+            <artifactId>FactionsKore</artifactId>
+            <version>0.1</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/../.lib/factionskore-main-0.4-SNAPSHOT.jar</systemPath>
+        </dependency>
+        <dependency>
             <groupId>net.crankedpvp</groupId>
             <artifactId>Utils</artifactId>
         </dependency>
-
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>DeadMansChest</artifactId>
+        </dependency>
     </dependencies>
 </project>
