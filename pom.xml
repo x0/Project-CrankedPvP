@@ -328,6 +328,16 @@
                 <version>1.0</version>
             </dependency>
             <dependency>
+                <artifactId>DeadMansChest</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
+                <artifactId>DTC</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
                 <artifactId>Core</artifactId>
                 <groupId>net.crankedpvp</groupId>
                 <version>1.0</version>
