@@ -15,7 +15,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 @Command("deadmanschest")
-@Alias({"dmc", "deadmans", "deadchest"})
+@Alias({"dmc", "deadman", "deadmans", "deadchest"})
 public class DeadmansChestCommand extends CommandBase {
 
     private final DeadmansChestPlugin plugin;
