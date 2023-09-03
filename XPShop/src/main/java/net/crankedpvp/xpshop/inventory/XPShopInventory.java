@@ -4,7 +4,6 @@ import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.GuiUtil;
-import net.crankedpvp.crankedutils.utils.LuckpermUtils;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.crankedutils.utils.XPUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
@@ -66,7 +65,7 @@ public class XPShopInventory {
     public ItemStack createXpShopItem(ItemStack itemStack, double price) {
         double discountedPrice;
 
-        if (LuckpermUtils.getRanks(this.player).contains("satan")) {
+        if (player.hasPermission("satan.discount")) {
             int discountPercent = this.configManager.getAbstractConfig(ConfigManager.ConfigFile.SETTINGS).getConfig().getInt("satan-discount");
             discountedPrice = price - (price * discountPercent / 100);
         } else {

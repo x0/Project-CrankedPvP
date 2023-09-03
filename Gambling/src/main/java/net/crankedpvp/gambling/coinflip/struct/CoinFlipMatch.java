@@ -1,9 +1,12 @@
 package net.crankedpvp.gambling.coinflip.struct;
 
 
+import com.golfing8.kore.FactionsKore;
+import com.golfing8.kore.feature.OutpostFeature;
 import com.google.common.collect.Lists;
 import lombok.Getter;
 import lombok.Setter;
+import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
 import net.crankedpvp.crankedutils.utils.FactionUtils;
@@ -45,6 +48,7 @@ public class CoinFlipMatch {
     private static final Map<UUID, ItemStack> defaultHeadStacks = new HashMap<UUID, ItemStack>();
     private CoinColor previousColor;
     private final DecimalFormat format = new DecimalFormat("#,###");
+    private final OutpostFeature outpostFeature;
 
     public CoinFlipMatch(Player starter, double wager, CoinColor firstColor) {
         this.wager = wager;
@@ -53,6 +57,7 @@ public class CoinFlipMatch {
         this.playerUUID = starter.getUniqueId();
         this.playerName = starter.getDisplayName();
         this.firstColor = firstColor;
+        this.outpostFeature = FactionsKore.get().getFeature(OutpostFeature.class);
         EconomyUtils.withdrawBalance(starter, this.wager);
         starter.sendMessage(ChatColor.RED.toString() + ChatColor.BOLD + "- $" + ChatColor.RED + this.format.format(this.wager));
     }
@@ -209,6 +214,12 @@ public class CoinFlipMatch {
         double totalWines = this.wager * 2.0;
         double taxRate = TAX;
         double win;
+
+
+        if (this.outpostFeature.hasOutpost("demonic", FactionUtils.getFactionId(player))) {
+            player.sendMessage(CC.translate("&6&lStrongholds &8" + Arrow.arrow() + "&7 The coinflip tax was not applied as you control the stronghold"));
+            taxRate = 0;
+        }
 
         //Here tax is recuced from the win
         win = totalWines * (1.0 - taxRate);
