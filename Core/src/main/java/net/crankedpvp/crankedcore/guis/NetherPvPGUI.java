@@ -30,6 +30,7 @@ public class NetherPvPGUI {
                 .rows(4)
                 .create();
 
+        this.gui.setDefaultClickAction(event -> event.setCancelled(true));
         this.gui.setItem(4, 5, this.getJoinQueueItem());
         for (Player player : this.netherPvPQueueManager.getPlayersFromPvpQueue()) {
             this.gui.addItem(this.getPlayerItem(player));
