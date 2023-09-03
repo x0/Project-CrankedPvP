@@ -50,6 +50,7 @@ public class PvPTopInventory {
                 " &f• Capturing KOTHs",
                 " &f• Holding control of /stronghold",
                 " &f• Capturing Dead Mans Chests",
+                " &f• Capturing Citadel",
                 "",
                 "&7&oClick to view all methods of obtaining points"
         ).colorize().build();
