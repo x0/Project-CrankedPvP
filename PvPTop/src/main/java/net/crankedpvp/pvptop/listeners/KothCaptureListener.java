@@ -22,6 +22,16 @@ public class KothCaptureListener implements Listener {
 
         Faction faction = Factions.getInstance().getByTag(event.getFactionCapper());
         FactionData factionData = this.plugin.getPvpTopManager().getOrCreate(faction);
-        //TODO if citadel give citadelpoints otherwise give koth points (waiting for golfing)
+        if(event.getKoth().getName().equals("Citadel")) {
+            factionData.addCitadelCapture();
+            return;
+        }
+
+        if(event.getKoth().getName().equals("Volcanic")) {
+            factionData.addWarpKothCapture();
+            return;
+        }
+
+        factionData.addKothCapture();
     }
 }
