@@ -98,7 +98,7 @@ public class CitadelInventory {
                 "",
                 "&eRewards &7(Upon capture)",
                 " &f• 5x Citadel Lootbags",
-                " &f• Gain &e+" + FactionData.CITADEL_CAPTURE_POINTS + " &fFaction Points",
+                " &f• Gain &e+" + FactionData.Points.CITADEL_CAPTURE + " &fFaction Points",
                 "",
                 "&eRewards &7(Until next capture)",
                 " &f• Grinding EXP Multiplier &7(2.25x)",

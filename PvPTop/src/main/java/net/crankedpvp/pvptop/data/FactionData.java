@@ -13,6 +13,25 @@ import org.bukkit.entity.Player;
 @Getter @Setter
 public class FactionData implements NewKeyToSave<String> {
 
+    public enum Points {
+        KOTH_CAPTURE(50),
+        WARP_KOTH_CAPTURE(75),
+        KILL(1),
+        DEATH(1),
+        STRONHOLD_CONTROL(15),
+        DEADMANS_CHEST(100),
+        CERBERUS_KILLED(150),
+        CITADEL_CAPTURE(1000),
+        ;
+
+        @Getter
+        private final int points;
+        Points(int points) {
+            this.points = points;
+        }
+    }
+
+    /*
     public final static transient int KOTH_CAPTURE_POINTS = 50;
     public final static transient int WARP_KOTH_CAPTURE_POINTS = 75;
     public final static transient int KILL_POINTS = 1;
@@ -22,6 +41,8 @@ public class FactionData implements NewKeyToSave<String> {
     public final static transient int CITADEL_CAPTURE_POINTS = 1000;
     public final static transient int CERBERUS_KILLED = 150;
 
+
+     */
     private String factionId;
     private int kills;
     private int deaths;
@@ -34,86 +55,86 @@ public class FactionData implements NewKeyToSave<String> {
 
     public void addCerberusKilled() {
         Faction faction = Factions.getInstance().getFactionById(this.factionId);
-        String plural = CERBERUS_KILLED > 1 ? "points" : "point";
+        String plural = Points.CERBERUS_KILLED.getPoints() > 1 ? "points" : "point";
         for(Player onlinePlayer : faction.getOnlinePlayers()) {
-            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + CERBERUS_KILLED + " &7faction " + plural + " due to " + "&9&lCerberus Killed"));
+            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + Points.CERBERUS_KILLED.getPoints() + " &7faction " + plural + " due to " + "&9&lCerberus Killed"));
             onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
         }
-        this.cerberusKilled += CERBERUS_KILLED;
+        this.cerberusKilled += 1;
     }
 
     public void addKothCapture() {
         Faction faction = Factions.getInstance().getFactionById(this.factionId);
-        String plural = KOTH_CAPTURE_POINTS > 1 ? "points" : "point";
+        String plural = Points.KOTH_CAPTURE.getPoints() > 1 ? "points" : "point";
         for(Player onlinePlayer : faction.getOnlinePlayers()) {
-            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + KOTH_CAPTURE_POINTS + " &7faction " + plural + " due to " + "&d&lKoth Capture"));
+            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + Points.KOTH_CAPTURE.getPoints() + " &7faction " + plural + " due to " + "&d&lKoth Capture"));
             onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
         }
-        this.kothsCaptured += KOTH_CAPTURE_POINTS;
+        this.kothsCaptured += 1;
     }
 
     public void addWarpKothCapture() {
         Faction faction = Factions.getInstance().getFactionById(this.factionId);
-        String plural = WARP_KOTH_CAPTURE_POINTS > 1 ? "points" : "point";
+        String plural = Points.WARP_KOTH_CAPTURE.getPoints() > 1 ? "points" : "point";
         for(Player onlinePlayer : faction.getOnlinePlayers()) {
-            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + WARP_KOTH_CAPTURE_POINTS + " &7faction " + plural + " due to " + "&6&lWarp Koth Capture"));
+            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + Points.WARP_KOTH_CAPTURE.getPoints() + " &7faction " + plural + " due to " + "&6&lWarp Koth Capture"));
             onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
         }
-        this.warpKothsCaptured += WARP_KOTH_CAPTURE_POINTS;
+        this.warpKothsCaptured += 1;
     }
 
     public void addCitadelCapture() {
         Faction faction = Factions.getInstance().getFactionById(this.factionId);
-        String plural = CITADEL_CAPTURE_POINTS > 1 ? "points" : "point";
+        String plural = Points.CITADEL_CAPTURE.getPoints() > 1 ? "points" : "point";
         for(Player onlinePlayer : faction.getOnlinePlayers()) {
-            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + CITADEL_CAPTURE_POINTS + " &7faction " + plural + " due to " + "&e&lCitadel Capture"));
+            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + Points.CITADEL_CAPTURE.getPoints() + " &7faction " + plural + " due to " + "&e&lCitadel Capture"));
             onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
         }
-        this.citadelsCaptured += CITADEL_CAPTURE_POINTS;
+        this.citadelsCaptured += 1;
     }
 
     public void addStrongholdHold() {
         Faction faction = Factions.getInstance().getFactionById(this.factionId);
-        String plural = STRONGHOLD_HOLD_POINTS > 1 ? "points" : "point";
+        String plural = Points.STRONHOLD_CONTROL.getPoints() > 1 ? "points" : "point";
         for(Player onlinePlayer : faction.getOnlinePlayers()) {
-            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + STRONGHOLD_HOLD_POINTS + " &7faction " + plural + " due to " + "&4&lStronghold Hold"));
+            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + Points.STRONHOLD_CONTROL.getPoints() + " &7faction " + plural + " due to " + "&4&lStronghold Hold"));
             onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
         }
-        this.strongholdHeld += STRONGHOLD_HOLD_POINTS;
+        this.strongholdHeld += 1;
     }
 
     public void addPlayerKill() {
         Faction faction = Factions.getInstance().getFactionById(this.factionId);
-        String plural = KILL_POINTS > 1 ? "points" : "point";
+        String plural = Points.KILL.getPoints() > 1 ? "points" : "point";
         for(Player onlinePlayer : faction.getOnlinePlayers()) {
-            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + KILL_POINTS + " &7faction " + plural + " due to " + "&a&lEnemy Kill"));
+            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + Points.KILL.getPoints() + " &7faction " + plural + " due to " + "&a&lEnemy Kill"));
             onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
         }
-        this.kills += KILL_POINTS;
+        this.kills += 1;
     }
 
     public void addPlayerDeath() {
         Faction faction = Factions.getInstance().getFactionById(this.factionId);
-        String plural = DEATH_POINTS > 1 ? "points" : "point";
+        String plural = Points.DEATH.getPoints() > 1 ? "points" : "point";
         for(Player onlinePlayer : faction.getOnlinePlayers()) {
-            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has lost &c" + DEATH_POINTS + " &7faction " + plural + " due to " + "&c&lMember Death"));
+            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has lost &c" + Points.DEATH.getPoints() + " &7faction " + plural + " due to " + "&c&lMember Death"));
             onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LAVA_POP, 1.0f, 1.0f);
         }
-        this.deaths += DEATH_POINTS;
+        this.deaths += 1;
     }
 
     public void addDeadMansChestCapture() {
         Faction faction = Factions.getInstance().getFactionById(this.factionId);
-        String plural = DEADMANS_CHEST_POINTS > 1 ? "points" : "point";
+        String plural = Points.DEADMANS_CHEST.getPoints() > 1 ? "points" : "point";
         for(Player onlinePlayer : faction.getOnlinePlayers()) {
-            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + DEADMANS_CHEST_POINTS + " &7faction " + plural + " due to " + "&d&lDead Mans Chest Capture"));
+            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + Points.DEADMANS_CHEST.getPoints() + " &7faction " + plural + " due to " + "&d&lDead Mans Chest Capture"));
             onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
         }
-        this.deadmansChestCaptured += DEADMANS_CHEST_POINTS;
+        this.deadmansChestCaptured += 1;
     }
 
     public int calculateAllPoints() {
-        return (kills + kothsCaptured + strongholdHeld + deadmansChestCaptured) - deaths;
+        return (kills + kothsCaptured + strongholdHeld + deadmansChestCaptured + warpKothsCaptured + cerberusKilled + citadelsCaptured) - deaths;
     }
 
     public FactionData(String factionId) {

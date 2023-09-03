@@ -61,73 +61,73 @@ public class FactionPointsBreakdownInventory {
 
     private ItemStack buildKillsItemStack() {
         return new ItemBuilder(Material.GOLD_SWORD, "&aPlayer Kills",
-                "&f+" + FactionData.KILL_POINTS + " &bFaction Point",
+                "&f+" + FactionData.Points.KILL.getPoints() + " &bFaction Point",
                 "",
                 " &f• Total: &e" + this.factionData.getKills(),
-                " &f• Points Gained: &8(&a+" + (this.factionData.getKills() * FactionData.KILL_POINTS) + "&8)"
+                " &f• Points Gained: &8(&a+" + (this.factionData.getKills() * FactionData.Points.KILL.getPoints()) + "&8)"
         ).colorize().build();
     }
 
     private ItemStack buildKothsCapturedItemStack() {
         return new ItemBuilder(Material.WOOL, 1, DyeColor.RED.getWoolData(), "&aKOTH Capture",
-                "&f+" + FactionData.KOTH_CAPTURE_POINTS + " &bFaction Points",
+                "&f+" + FactionData.Points.KOTH_CAPTURE.getPoints() + " &bFaction Points",
                 "",
                 " &f• Total: &e" + this.factionData.getKothsCaptured(),
-                " &f• Points Gained: &8(&a+" + (this.factionData.getKothsCaptured() * FactionData.KOTH_CAPTURE_POINTS) + "&8)"
+                " &f• Points Gained: &8(&a+" + (this.factionData.getKothsCaptured() * FactionData.Points.KOTH_CAPTURE.getPoints()) + "&8)"
         ).colorize().build();
     }
 
     private ItemStack buildWarpKothsCapturedItemStack() {
         return new ItemBuilder(Material.ENDER_PORTAL_FRAME, "&aWarp KOTH Capture",
-                "&f+" + FactionData.WARP_KOTH_CAPTURE_POINTS + " &bFaction Points",
+                "&f+" + FactionData.Points.WARP_KOTH_CAPTURE.getPoints() + " &bFaction Points",
                 "",
                 " &f• Total: &e" + this.factionData.getWarpKothsCaptured(),
-                " &f• Points Gained: &8(&a+" + (this.factionData.getWarpKothsCaptured() * FactionData.WARP_KOTH_CAPTURE_POINTS) + "&8)"
+                " &f• Points Gained: &8(&a+" + (this.factionData.getWarpKothsCaptured() * FactionData.Points.WARP_KOTH_CAPTURE.getPoints()) + "&8)"
         ).colorize().build();
     }
 
     private ItemStack buildCitadelsCapturedItemStack() {
         return new ItemBuilder(Material.BEACON, "&aCitadel Capture",
-                "&f+" + FactionData.CITADEL_CAPTURE_POINTS + " &bFaction Points",
+                "&f+" + FactionData.Points.CITADEL_CAPTURE.getPoints() + " &bFaction Points",
                 "",
                 " &f• Total: &e" + this.factionData.getCitadelsCaptured(),
-                " &f• Points Gained: &8(&a+" + (this.factionData.getCitadelsCaptured() * FactionData.CITADEL_CAPTURE_POINTS) + "&8)"
+                " &f• Points Gained: &8(&a+" + (this.factionData.getCitadelsCaptured() * FactionData.Points.CITADEL_CAPTURE.getPoints()) + "&8)"
         ).colorize().build();
     }
 
     private ItemStack buildDeadmansChestCapturedItemStack() {
         return new ItemBuilder(Material.ENDER_CHEST, "&aDead Mans Chest Capture",
-                "&f+" + FactionData.DEADMANS_CHEST_POINTS + " &bFaction Points",
+                "&f+" + FactionData.Points.DEADMANS_CHEST.getPoints() + " &bFaction Points",
                 "",
                 " &f• Total: &e" + this.factionData.getDeadmansChestCaptured(),
-                " &f• Points Gained: &8(&a+" + (this.factionData.getDeadmansChestCaptured() * FactionData.DEADMANS_CHEST_POINTS) + "&8)"
+                " &f• Points Gained: &8(&a+" + (this.factionData.getDeadmansChestCaptured() * FactionData.Points.DEADMANS_CHEST.getPoints()) + "&8)"
         ).colorize().build();
     }
 
     private ItemStack buildDeathsItemStack() {
         return new ItemBuilder(Material.INK_SACK, 1, DyeColor.RED.getDyeData(), "&cPlayer Deaths",
-                "&f-" + FactionData.DEATH_POINTS + " &bFaction Point",
+                "&f-" + FactionData.Points.DEATH.getPoints() + " &bFaction Point",
                 "",
                 " &f• Total: &e" + this.factionData.getDeaths(),
-                " &f• Points Gained: &8(&c-" + (this.factionData.getDeaths() * FactionData.DEATH_POINTS) + "&8)"
+                " &f• Points Gained: &8(&c-" + (this.factionData.getDeaths() * FactionData.Points.DEATH.getPoints()) + "&8)"
         ).colorize().build();
     }
 
     private ItemStack buildStrongholdControlledItemStack() {
         return new ItemBuilder(Material.BLAZE_POWDER, "&aStronghold Controlled &7(15 Minutes)",
-                "&f+" + FactionData.STRONGHOLD_HOLD_POINTS + " &bFaction Points",
+                "&f+" + FactionData.Points.STRONHOLD_CONTROL.getPoints() + " &bFaction Points",
                 "",
                 " &f• Total: &e" + this.factionData.getStrongholdHeld(),
-                " &f• Points Gained: &8(&c-" + (this.factionData.getStrongholdHeld() * FactionData.STRONGHOLD_HOLD_POINTS) + "&8)"
+                " &f• Points Gained: &8(&c-" + (this.factionData.getStrongholdHeld() * FactionData.Points.STRONHOLD_CONTROL.getPoints()) + "&8)"
         ).colorize().build();
     }
 
     private ItemStack buildCerberusKillItemStack() {
         return new ItemBuilder(Material.MONSTER_EGG, "&aCerberus Kills",
-                "&f+" + FactionData.CERBERUS_KILLED + " &bFaction Points",
+                "&f+" + FactionData.Points.CERBERUS_KILLED.getPoints() + " &bFaction Points",
                 "",
                 " &f• Total: &e" + this.factionData.getCerberusKilled(),
-                " &f• Points Gained: &8(&c-" + (this.factionData.getCerberusKilled() * FactionData.CERBERUS_KILLED) + "&8)"
+                " &f• Points Gained: &8(&c-" + (this.factionData.getCerberusKilled() * FactionData.Points.CERBERUS_KILLED.getPoints()) + "&8)"
         ).colorize().build();
     }
 }

@@ -1,11 +1,9 @@
 package net.crankedpvp.pvptop.inventory;
 
-import com.massivecraft.factions.Faction;
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import net.crankedpvp.crankedutils.utils.GuiUtil;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
-import net.crankedpvp.pvptop.PvPTopPlugin;
 import net.crankedpvp.pvptop.data.FactionData;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
@@ -42,48 +40,48 @@ public class ObtainPointsMethodsInventory {
 
     private ItemStack buildKillsItemStack() {
         return new ItemBuilder(Material.GOLD_SWORD, "&aPlayer Kills",
-                "&f+" + FactionData.KILL_POINTS + " &bFaction Point"
+                "&f+" + FactionData.Points.KILL.getPoints() + " &bFaction Point"
         ).colorize().build();
     }
 
     private ItemStack buildKothsCapturedItemStack() {
         return new ItemBuilder(Material.WOOL, 1, DyeColor.RED.getWoolData(), "&aKOTH Capture",
-                "&f+" + FactionData.KOTH_CAPTURE_POINTS + " &bFaction Points"
+                "&f+" + FactionData.Points.KOTH_CAPTURE.getPoints() + " &bFaction Points"
         ).colorize().build();
     }
 
     private ItemStack buildDeadmansChestCapturedItemStack() {
         return new ItemBuilder(Material.ENDER_CHEST, "&aDead Mans Chest Capture",
-                "&f+" + FactionData.DEADMANS_CHEST_POINTS + " &bFaction Points").colorize().build();
+                "&f+" + FactionData.Points.DEADMANS_CHEST.getPoints() + " &bFaction Points").colorize().build();
     }
 
     private ItemStack buildDeathsItemStack() {
         return new ItemBuilder(Material.INK_SACK, 1, DyeColor.RED.getDyeData(), "&cPlayer Deaths",
-                "&f-" + FactionData.DEATH_POINTS + " &bFaction Point"
+                "&f-" + FactionData.Points.DEATH.getPoints() + " &bFaction Point"
         ).colorize().build();
     }
 
     private ItemStack buildWarpKothsCapturedItemStack() {
         return new ItemBuilder(Material.ENDER_PORTAL_FRAME, "&aWarp KOTH Capture",
-                "&f+" + FactionData.WARP_KOTH_CAPTURE_POINTS + " &bFaction Points"
+                "&f+" + FactionData.Points.WARP_KOTH_CAPTURE.getPoints() + " &bFaction Points"
         ).colorize().build();
     }
 
     private ItemStack buildCitadelsCapturedItemStack() {
         return new ItemBuilder(Material.BEACON, "&aCitadel Capture",
-                "&f+" + FactionData.CITADEL_CAPTURE_POINTS + " &bFaction Points"
+                "&f+" + FactionData.Points.CITADEL_CAPTURE.getPoints() + " &bFaction Points"
         ).colorize().build();
     }
 
     private ItemStack buildStrongholdControlledItemStack() {
         return new ItemBuilder(Material.BLAZE_POWDER, "&aStronghold Controlled &7(15 Minutes)",
-                "&f+" + FactionData.STRONGHOLD_HOLD_POINTS + " &bFaction Points"
+                "&f+" + FactionData.Points.STRONHOLD_CONTROL.getPoints() + " &bFaction Points"
         ).colorize().build();
     }
 
     private ItemStack buildCerberusKillItemStack() {
         return new ItemBuilder(Material.MONSTER_EGG, "&aCerberus Kills",
-                "&f+" + FactionData.CERBERUS_KILLED + " &bFaction Points"
+                "&f+" + FactionData.Points.CERBERUS_KILLED.getPoints() + " &bFaction Points"
         ).colorize().build();
     }
 }

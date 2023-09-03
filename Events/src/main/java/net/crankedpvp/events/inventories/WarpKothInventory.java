@@ -90,7 +90,7 @@ public class WarpKothInventory {
                 "",
                 "&cRewards &7(Upon capture)",
                 " &f• 3x Koth Lootbags",
-                " &f• Gain &c+" + FactionData.WARP_KOTH_CAPTURE_POINTS + " &fFaction Points",
+                " &f• Gain &c+" + FactionData.Points.WARP_KOTH_CAPTURE + " &fFaction Points",
                 "",
                 "&cWarp Koth:",
                 " &f• Event Status: " + this.getActiveString(),
