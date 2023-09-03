@@ -41,6 +41,12 @@ public class CmdRally extends FCommand {
         if(!(commandSender instanceof Player)) return;
         Player player = (Player)commandSender;
 
+        if(!context.faction.isNormal()) {
+            commandSender.sendMessage(CC.translate("&cYou must be in a faction to use /f rally."));
+            player.playSound(player.getLocation(), "ANVIL_LAND", 2.0f, 2.0f);
+            return;
+        }
+
         /*
         if(!LunarClientAPI.getInstance().isRunningLunarClient(player)) {
             player.sendMessage(CC.translate("&cYou must be running lunar client to use f rally!"));
