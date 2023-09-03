@@ -40,6 +40,11 @@ public class ObsidianDestroyer extends Enchantment {
             Faction faction = fPlayer.getFaction();
 
             if (faction.equals(Board.getInstance().getFactionAt(breakLoc)) || Board.getInstance().getFactionAt(breakLoc).isWilderness()) {
+                if (faction.doesLocationHaveOwnersSet(breakLoc)) {
+                    if (!faction.isPlayerInOwnerList(fPlayer, breakLoc)) {
+                        return;
+                    }
+                }
                 this.coreProtectAPI.logRemoval(event.getPlayer().getName(), event.getClickedBlock().getLocation(), event.getClickedBlock().getType(), event.getClickedBlock().getData());
                 event.getClickedBlock().setTypeIdAndData(0, (byte) 0, true);
                 event.getPlayer().getWorld().dropItem(event.getClickedBlock().getLocation(), new ItemStack(Material.OBSIDIAN));
