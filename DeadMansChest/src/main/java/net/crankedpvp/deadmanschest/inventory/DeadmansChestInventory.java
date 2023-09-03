@@ -6,6 +6,7 @@ import lombok.Getter;
 import net.crankedpvp.deadmanschest.DeadmansChestPlugin;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
+import net.crankedpvp.pvptop.data.FactionData;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -88,7 +89,7 @@ public class DeadmansChestInventory {
                 "",
                 "&dRewards &7(Upon capture)",
                 " &f• 3x Dead Mans Chest Lootbags",
-                " &f• Gain &d+50 &fFaction Points",
+                " &f• Gain &d+" + FactionData.DEADMANS_CHEST_POINTS + " &fFaction Points",
                 "",
                 "&dDead Mans Chest:",
                 " &f• Event Status: " + this.getActiveString(),
