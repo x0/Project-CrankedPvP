@@ -41,6 +41,10 @@ public class FactionListeners implements Listener {
     @EventHandler
     public void onPlayerLeaveFaction(FPlayerLeaveEvent event) {
         if (event.isCancelled()) return;
+        if (event.getfPlayer() == null) return;
+        if (event.getfPlayer().getPlayer() == null) return;
+        if (event.getfPlayer().getPlayer().getUniqueId() == null) return;
+        if (event.getReason() == null) return;
         FactionsLogsAPI.log(event.getFaction().getId(), new PlayerLeave(event.getfPlayer().getPlayer().getUniqueId(), event.getReason()));
     }
 
