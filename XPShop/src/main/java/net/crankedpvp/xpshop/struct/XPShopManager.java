@@ -87,7 +87,7 @@ public class XPShopManager {
 
     public void purchaseItem(Player player, ItemStack item, float price) {
 
-        if (LuckpermUtils.getRanks(player).contains("satan")) {
+        if (player.hasPermission("satan.discount")) {
             int discountPercent = this.configManager.getAbstractConfig(ConfigManager.ConfigFile.SETTINGS).getConfig().getInt("satan-discount");
             price = price - (price * discountPercent / 100);
         }
