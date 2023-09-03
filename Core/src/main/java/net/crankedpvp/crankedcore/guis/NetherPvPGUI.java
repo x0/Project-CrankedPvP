@@ -6,6 +6,9 @@ import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.struct.netherpvp.NetherPvPQueueManager;
+import net.crankedpvp.crankedutils.utils.Arrow;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.kyori.adventure.text.Component;
@@ -34,14 +37,53 @@ public class NetherPvPGUI {
     }
 
     private GuiItem getJoinQueueItem() {
-        return new GuiItem(new ItemBuilder(Material.FIREBALL).setName("&cNether PvP").colorize().build(), event -> {
-            this.netherPvPQueueManager.addPlayerToPvpQueue(((Player) event.getWhoClicked()));
+        return new GuiItem(new ItemBuilder(Material.FIREBALL)
+                .setName("&4&lNether PvP")
+                .setLore(
+                        "&fFight to the death in a 1v1 match at the",
+                        "&fNether Warp Arena",
+                        "",
+                        "&cInformation:",
+                        "&f• Located at &c/warp nether",
+                        "&f• Holy White Scrolls are &cdisabled",
+                        "",
+                        "&cClick to &4&lCREATE&c a match!"
+                )
+                .colorize()
+                .build(), event -> {
+            Player player = (Player) event.getWhoClicked();
+            if (this.netherPvPQueueManager.isPlayerInPvPQueue(player)) return;
+            this.netherPvPQueueManager.addPlayerToPvpQueue(player);
+            player.closeInventory();
+            SoundUtils.playSuccessSound(player);
         });
     }
 
     private GuiItem getPlayerItem(Player player) {
-        return new GuiItem(new ItemBuilder(SkullUtils.getSkullFromPlayer(player)).build(), event -> {
-            this.netherPvPQueueManager.acceptMatch(player, ((Player) event.getWhoClicked()));
+        return new GuiItem(new ItemBuilder(SkullUtils.getSkullFromPlayer(player))
+                .setName(CC.Red + player.getName())
+                .setLore(
+                        "",
+                        "&aLeft-Click&7 to accept match",
+                        "&cRight-Click&7 to view inventory"
+                )
+                .colorize()
+                .build(), event -> {
+            Player playerWhoClicked = (Player) event.getWhoClicked();
+            if (player == playerWhoClicked) {
+                SoundUtils.playErrorSound(playerWhoClicked);
+                playerWhoClicked.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 You cannot accept your own match"));
+                return;
+            }
+            if (event.getClick().isLeftClick()) {
+                boolean matchStarted = this.netherPvPQueueManager.acceptMatch(player, playerWhoClicked);
+                if (matchStarted) {
+                    this.netherPvPQueueManager.removePlayerFromPvpQueue(player);
+                }
+            } else if (event.getClick().isRightClick()) {
+                playerWhoClicked.closeInventory();
+                playerWhoClicked.performCommand("invsee " + player.getName());
+            }
         });
     }
 }
