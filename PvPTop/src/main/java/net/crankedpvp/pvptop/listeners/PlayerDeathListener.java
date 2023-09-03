@@ -1,5 +1,7 @@
 package net.crankedpvp.pvptop.listeners;
 
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
+import net.crankedpvp.crankedenchants.CrankedEnchantsAPI;
 import net.crankedpvp.pvptop.PvPTopAPI;
 import net.crankedpvp.pvptop.PvPTopPlugin;
 import org.bukkit.entity.Player;
@@ -23,6 +25,8 @@ public class PlayerDeathListener implements Listener {
         Player victim = event.getEntity();
 
         PvPTopAPI.getFactionData(victim).addPlayerDeath();
+        if(CrankedArmorAPI.getCurrentArmorSet(victim) == null) return;
+        if(CrankedEnchantsAPI.getEnchantments(victim).size() < 16) return;
         PvPTopAPI.getFactionData(attacker).addPlayerKill();
     }
 }
