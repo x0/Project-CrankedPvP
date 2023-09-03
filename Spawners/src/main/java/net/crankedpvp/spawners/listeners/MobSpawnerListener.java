@@ -225,9 +225,10 @@ public class MobSpawnerListener implements Listener {
                                             collector.scanSpawners(collector.getLocation());
                                         }*/
                         FPlayer fPlayer = FPlayers.getInstance().getByPlayer(event.getPlayer());
-/*                                        if (!fPlayer.getFaction().isWilderness()) {
-                                            FactionsLogsAPI.log(fPlayer.getFaction().getId(), new SpawnerPlace(amount, event.getBlockAgainst().getLocation(), type, fPlayer.getPlayer().getUniqueId()));
-                                        }*/
+                        if (!fPlayer.getFaction().isWilderness()) {
+                            FactionsLogsAPI.log(fPlayer.getFaction().getId(), new SpawnerPlace(amount, event.getBlockAgainst().getLocation(), type, fPlayer.getPlayer().getUniqueId()));
+                        }
+
                         player.setItemInHand(
                                 spawnersLeft <= 0 ? null : ItemSpawner.getItem(type, spawnersLeft));
                     } else {
