@@ -8,6 +8,10 @@ public class PvPTopAPI {
         PvPTopPlugin.getInstance().getPvpTopManager().addOrCreate(faction, amount);
     }
 
+    public static void removePoints(Faction faction, int amount) {
+        PvPTopPlugin.getInstance().getPvpTopManager().removeOrCreate(faction, amount);
+    }
+
     /*
     public static void addPoints(Faction faction) {
         UpdateFactionPointsEvent updateFactionPointsEvent = new UpdateFactionPointsEvent(faction, 1, 1);
