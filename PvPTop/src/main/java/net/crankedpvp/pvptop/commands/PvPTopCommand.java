@@ -21,12 +21,7 @@ public class PvPTopCommand extends CommandBase {
     @Default
     public void defaultCommand(final Player player) {
         this.plugin.getPvPTopInventory().getUI().open(player);
-    }
-
-    @SubCommand("addpoints")
-    public void addPointsCommand(final CommandSender commandSender, String factionTag, Integer amount) {
-        this.plugin.getPvpTopManager().addOrCreate(FactionUtils.getFactionByTag(factionTag), amount);
-        commandSender.sendMessage(CC.translate("added " + amount + " points to " + factionTag));
+        player.updateInventory();
     }
 
     @SubCommand("force")

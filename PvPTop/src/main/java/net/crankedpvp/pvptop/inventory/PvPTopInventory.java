@@ -25,7 +25,7 @@ public class PvPTopInventory {
         return this.pvpTopInventory;
     }
 
-    public PvPTopInventory(PvPTopPlugin plugin) {
+    public PvPTopInventory(PvPTopPlugin plugin, boolean firstLoad) {
         this.pvpTopInventory = new Gui(6, "PvP Top");
         this.pvpTopInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
@@ -39,22 +39,41 @@ public class PvPTopInventory {
                 "&flisted below, sorted by &bFaction Points"
         ).colorize().build();
 
-        ItemStack facPoints = new ItemBuilder(Material.SIGN, "&b&lFaction Points",
-                "&bFaction Points &fdetermine the best",
-                "&fpvp factions on Cranked"
+        ItemStack facPoints = new ItemBuilder(Material.SIGN, "&3&lObtaining Points",
+                "&fThere are numerous ways to obtain",
+                "&ffaction points, and you need these",
+                "&fpoints to show up on the leaderboard",
+                "&fand to compete for the /pvptop payouts.",
+                "",
+                "&3Obtaining Point Methods:",
+                " &f• Player Kills",
+                " &f• Capturing KOTHs",
+                " &f• Holding control of /stronghold",
+                " &f• Capturing Dead Mans Chests",
+                "",
+                "&7&oClick to view all methods of obtaining points"
         ).colorize().build();
 
-        ItemStack questionMark = new ItemBuilder(Material.SKULL_ITEM, "&f&l???"
+        ItemStack questionMark = new ItemBuilder(Material.SKULL_ITEM, "&f&l???", "&7Click me to make player skulls visible"
         ).colorize().build();
 
         this.pvpTopInventory.setItem(1, 5, new GuiItem(info));
-        this.pvpTopInventory.setItem(6, 4, new GuiItem(facPoints));
+        this.pvpTopInventory.setItem(6, 4, new GuiItem(facPoints, event -> {
+            event.getWhoClicked().closeInventory();
+            PvPTopPlugin.getInstance().getObtainPointsMethodsInventory().getUI().open(event.getWhoClicked());
+        }));
         this.pvpTopInventory.setItem(6, 6, new GuiItem(questionMark));
 
-
+        if(firstLoad) return;
         int count = 1;
         for(FactionData value : plugin.getUpdateLeaderboardTask().getSortedFactionData()) {
-            this.pvpTopInventory.addItem(new GuiItem(this.buildItemOfFactionData(value, count)));
+            ItemStack itemToAddToInventory = this.buildItemOfFactionData(value, count);
+            if(itemToAddToInventory == null) continue;
+            this.pvpTopInventory.addItem(new GuiItem(itemToAddToInventory, event -> {
+                event.getWhoClicked().closeInventory();
+                FactionPointsBreakdownInventory factionPointsBreakdownInventory = new FactionPointsBreakdownInventory(Factions.getInstance().getFactionById(value.getFactionId()));
+                factionPointsBreakdownInventory.getUI().open(event.getWhoClicked());
+            }));
             count++;
             if(count == 15) return;
         }
@@ -64,10 +83,14 @@ public class PvPTopInventory {
         Faction faction = Factions.getInstance().getFactionById(value.getKey());
         if(faction == null) {
             PvPTopPlugin.getInstance().getPvpTopManager().removeFromCache(value);
-            return new ItemStack(Material.SKULL_ITEM);
+            PvPTopPlugin.getInstance().getUpdateLeaderboardTask().update();
+            return null;
         }
         net.crankedpvp.spawners.data.ftop.FactionData factionData = SpawnerPlugin.getInstance().getFactionsTopManager().getFactionData(faction);
-        if(factionData == null) return new ItemBuilder(getSkull(faction.getLeader().getName())).setName("&3" + faction.getTag() + " &7(Points #" + count + ")").colorize().build();
+        if(factionData == null) {
+            PvPTopPlugin.getInstance().getUpdateLeaderboardTask().update();
+            return null;
+        }
         ItemBuilder itemBuilder = new ItemBuilder(getSkull(faction.getLeader().getName()))
                 .setName("&3" + faction.getTag() + " &7(Points #" + count + ")")
                 .setLore(
@@ -77,7 +100,7 @@ public class PvPTopInventory {
                         " &f• Richest Member: &3" + factionData.getRichestPlayer(),
                         "",
                         "&b&lStatistics",
-                        " &f• Faction Points: &3" + moneyFormat.format(value.getPoints()),
+                        " &f• Faction Points: &3" + moneyFormat.format(value.calculateAllPoints()),
                         " &f• Spawner Value: &3$" + moneyFormat.format(factionData.getSpawnerValue()),
                         " &f• Spawner Count: &3" + moneyFormat.format(factionData.getSpawnerCount())
                 );

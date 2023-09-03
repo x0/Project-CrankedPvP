@@ -21,7 +21,7 @@ public class PvPTopManager extends NewSaveLoadManager<String, FactionData> {
         return string;
     }
 
-    public FactionData getOrCreate(Faction faction, int points) {
+    public FactionData getOrCreate(Faction faction) {
 
         if(!faction.isNormal()) return null;
 
@@ -29,40 +29,10 @@ public class PvPTopManager extends NewSaveLoadManager<String, FactionData> {
             return super.getFromCache(faction.getId());
         }
 
-        FactionData factionData = new FactionData(faction.getId(), points);
+        FactionData factionData = new FactionData(faction.getId());
         super.addToCache(factionData);
         return factionData;
     }
 
-    public FactionData getOrCreate(Faction faction) {
-        return this.getOrCreate(faction, 0);
-    }
 
-    public void addOrCreate(Faction faction, int points) {
-
-        if(!faction.isNormal()) return;
-
-        if(super.containsKey(faction.getId())) {
-            FactionData factionData = super.getFromCache(faction.getId());
-            factionData.setPoints(factionData.getPoints() + points);
-            return;
-        }
-
-        super.addToCache(new FactionData(faction.getId(), points));
-    }
-
-    public void removeOrCreate(Faction faction, int points) {
-
-        if(!faction.isNormal()) return;
-
-        if(super.containsKey(faction.getId())) {
-            FactionData factionData = super.getFromCache(faction.getId());
-            factionData.setPoints(factionData.getPoints() - points);
-            return;
-        }
-
-        FactionData factionData = new FactionData(faction.getId(), 0);
-        factionData.removePoints(points);
-        super.addToCache(factionData);
-    }
 }
