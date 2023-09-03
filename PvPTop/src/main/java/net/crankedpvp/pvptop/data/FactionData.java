@@ -20,6 +20,7 @@ public class FactionData implements NewKeyToSave<String> {
     public final static transient int STRONGHOLD_HOLD_POINTS = 15;
     public final static transient int DEADMANS_CHEST_POINTS = 100;
     public final static transient int CITADEL_CAPTURE_POINTS = 1000;
+    public final static transient int CERBERUS_KILLED = 150;
 
     private String factionId;
     private int kills;
@@ -29,6 +30,17 @@ public class FactionData implements NewKeyToSave<String> {
     private int strongholdHeld;
     private int deadmansChestCaptured;
     private int citadelsCaptured;
+    private int cerberusKilled;
+
+    public void addCerberusKilled() {
+        Faction faction = Factions.getInstance().getFactionById(this.factionId);
+        String plural = CERBERUS_KILLED > 1 ? "points" : "point";
+        for(Player onlinePlayer : faction.getOnlinePlayers()) {
+            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + CERBERUS_KILLED + " &7faction " + plural + " due to " + "&9&lCerberus Killed"));
+            onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
+        }
+        this.cerberusKilled += CERBERUS_KILLED;
+    }
 
     public void addKothCapture() {
         Faction faction = Factions.getInstance().getFactionById(this.factionId);
@@ -47,7 +59,7 @@ public class FactionData implements NewKeyToSave<String> {
             onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + WARP_KOTH_CAPTURE_POINTS + " &7faction " + plural + " due to " + "&6&lWarp Koth Capture"));
             onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
         }
-        this.kothsCaptured += WARP_KOTH_CAPTURE_POINTS;
+        this.warpKothsCaptured += WARP_KOTH_CAPTURE_POINTS;
     }
 
     public void addCitadelCapture() {
@@ -57,7 +69,7 @@ public class FactionData implements NewKeyToSave<String> {
             onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + CITADEL_CAPTURE_POINTS + " &7faction " + plural + " due to " + "&e&lCitadel Capture"));
             onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
         }
-        this.kothsCaptured += CITADEL_CAPTURE_POINTS;
+        this.citadelsCaptured += CITADEL_CAPTURE_POINTS;
     }
 
     public void addStrongholdHold() {
@@ -110,7 +122,9 @@ public class FactionData implements NewKeyToSave<String> {
         this.kills = 0;
         this.deaths = 0;
         this.deadmansChestCaptured = 0;
-        this.strongholdHeld = 0;
+        this.warpKothsCaptured = 0;
+        this.cerberusKilled = 0;
+        this.citadelsCaptured = 0;
     }
 
     @Override

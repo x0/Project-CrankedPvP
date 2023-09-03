@@ -30,7 +30,7 @@ public class FactionPointsBreakdownInventory {
     public FactionPointsBreakdownInventory(Faction faction) {
         this.faction = faction;
         this.factionData = PvPTopPlugin.getInstance().getPvpTopManager().getOrCreate(faction);
-        this.pointsBreakdownInventory = new Gui(3, faction.getTag() + " Points Breakdown");
+        this.pointsBreakdownInventory = new Gui(4, faction.getTag() + " Points Breakdown");
         this.pointsBreakdownInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
         this.pointsBreakdownInventory.getFiller().fillBorder(GuiUtil.createFillerGuiItem());
@@ -52,6 +52,10 @@ public class FactionPointsBreakdownInventory {
         this.pointsBreakdownInventory.addItem(new GuiItem(this.buildDeathsItemStack()));
         this.pointsBreakdownInventory.addItem(new GuiItem(this.buildDeadmansChestCapturedItemStack()));
         this.pointsBreakdownInventory.addItem(new GuiItem(this.buildKothsCapturedItemStack()));
+        this.pointsBreakdownInventory.addItem(new GuiItem(this.buildWarpKothsCapturedItemStack()));
+        this.pointsBreakdownInventory.addItem(new GuiItem(this.buildCitadelsCapturedItemStack()));
+        this.pointsBreakdownInventory.addItem(new GuiItem(this.buildCerberusKillItemStack()));
+        this.pointsBreakdownInventory.addItem(new GuiItem(this.buildStrongholdControlledItemStack()));
     }
 
 
@@ -73,6 +77,24 @@ public class FactionPointsBreakdownInventory {
         ).colorize().build();
     }
 
+    private ItemStack buildWarpKothsCapturedItemStack() {
+        return new ItemBuilder(Material.ENDER_PORTAL_FRAME, "&aWarp KOTH Capture",
+                "&f+" + FactionData.WARP_KOTH_CAPTURE_POINTS + " &bFaction Points",
+                "",
+                " &f• Total: &e" + this.factionData.getWarpKothsCaptured(),
+                " &f• Points Gained: &8(&a+" + (this.factionData.getWarpKothsCaptured() * FactionData.WARP_KOTH_CAPTURE_POINTS) + "&8)"
+        ).colorize().build();
+    }
+
+    private ItemStack buildCitadelsCapturedItemStack() {
+        return new ItemBuilder(Material.BEACON, "&aCitadel Capture",
+                "&f+" + FactionData.CITADEL_CAPTURE_POINTS + " &bFaction Points",
+                "",
+                " &f• Total: &e" + this.factionData.getCitadelsCaptured(),
+                " &f• Points Gained: &8(&a+" + (this.factionData.getCitadelsCaptured() * FactionData.CITADEL_CAPTURE_POINTS) + "&8)"
+        ).colorize().build();
+    }
+
     private ItemStack buildDeadmansChestCapturedItemStack() {
         return new ItemBuilder(Material.ENDER_CHEST, "&aDead Mans Chest Capture",
                 "&f+" + FactionData.DEADMANS_CHEST_POINTS + " &bFaction Points",
@@ -88,6 +110,24 @@ public class FactionPointsBreakdownInventory {
                 "",
                 " &f• Total: &e" + this.factionData.getDeaths(),
                 " &f• Points Gained: &8(&c-" + (this.factionData.getDeaths() * FactionData.DEATH_POINTS) + "&8)"
+        ).colorize().build();
+    }
+
+    private ItemStack buildStrongholdControlledItemStack() {
+        return new ItemBuilder(Material.BLAZE_POWDER, "&aStronghold Controlled &7(15 Minutes)",
+                "&f+" + FactionData.STRONGHOLD_HOLD_POINTS + " &bFaction Points",
+                "",
+                " &f• Total: &e" + this.factionData.getStrongholdHeld(),
+                " &f• Points Gained: &8(&c-" + (this.factionData.getStrongholdHeld() * FactionData.STRONGHOLD_HOLD_POINTS) + "&8)"
+        ).colorize().build();
+    }
+
+    private ItemStack buildCerberusKillItemStack() {
+        return new ItemBuilder(Material.MONSTER_EGG, "&aCerberus Kills",
+                "&f+" + FactionData.CERBERUS_KILLED + " &bFaction Points",
+                "",
+                " &f• Total: &e" + this.factionData.getCerberusKilled(),
+                " &f• Points Gained: &8(&c-" + (this.factionData.getCerberusKilled() * FactionData.CERBERUS_KILLED) + "&8)"
         ).colorize().build();
     }
 }

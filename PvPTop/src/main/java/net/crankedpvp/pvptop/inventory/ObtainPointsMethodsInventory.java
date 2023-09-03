@@ -24,7 +24,7 @@ public class ObtainPointsMethodsInventory {
     }
 
     public ObtainPointsMethodsInventory() {
-        this.obtainPointsMethodInventory = new Gui(3, "Obtain Points Methods");
+        this.obtainPointsMethodInventory = new Gui(4, "Obtain Points Methods");
         this.obtainPointsMethodInventory.setDefaultClickAction(event -> event.setCancelled(true));
 
         this.obtainPointsMethodInventory.getFiller().fillBorder(GuiUtil.createFillerGuiItem());
@@ -33,6 +33,10 @@ public class ObtainPointsMethodsInventory {
         this.obtainPointsMethodInventory.addItem(new GuiItem(this.buildDeathsItemStack()));
         this.obtainPointsMethodInventory.addItem(new GuiItem(this.buildDeadmansChestCapturedItemStack()));
         this.obtainPointsMethodInventory.addItem(new GuiItem(this.buildKothsCapturedItemStack()));
+        this.obtainPointsMethodInventory.addItem(new GuiItem(this.buildWarpKothsCapturedItemStack()));
+        this.obtainPointsMethodInventory.addItem(new GuiItem(this.buildCitadelsCapturedItemStack()));
+        this.obtainPointsMethodInventory.addItem(new GuiItem(this.buildCerberusKillItemStack()));
+        this.obtainPointsMethodInventory.addItem(new GuiItem(this.buildStrongholdControlledItemStack()));
     }
 
 
@@ -56,6 +60,30 @@ public class ObtainPointsMethodsInventory {
     private ItemStack buildDeathsItemStack() {
         return new ItemBuilder(Material.INK_SACK, 1, DyeColor.RED.getDyeData(), "&cPlayer Deaths",
                 "&f-" + FactionData.DEATH_POINTS + " &bFaction Point"
+        ).colorize().build();
+    }
+
+    private ItemStack buildWarpKothsCapturedItemStack() {
+        return new ItemBuilder(Material.ENDER_PORTAL_FRAME, "&aWarp KOTH Capture",
+                "&f+" + FactionData.WARP_KOTH_CAPTURE_POINTS + " &bFaction Points"
+        ).colorize().build();
+    }
+
+    private ItemStack buildCitadelsCapturedItemStack() {
+        return new ItemBuilder(Material.BEACON, "&aCitadel Capture",
+                "&f+" + FactionData.CITADEL_CAPTURE_POINTS + " &bFaction Points"
+        ).colorize().build();
+    }
+
+    private ItemStack buildStrongholdControlledItemStack() {
+        return new ItemBuilder(Material.BLAZE_POWDER, "&aStronghold Controlled &7(15 Minutes)",
+                "&f+" + FactionData.STRONGHOLD_HOLD_POINTS + " &bFaction Points"
+        ).colorize().build();
+    }
+
+    private ItemStack buildCerberusKillItemStack() {
+        return new ItemBuilder(Material.MONSTER_EGG, "&aCerberus Kills",
+                "&f+" + FactionData.CERBERUS_KILLED + " &bFaction Points"
         ).colorize().build();
     }
 }
