@@ -88,11 +88,22 @@ public class CitadelInventory {
                 "&eInformation:",
                 " &f• Located at &e/warp citadel",
                 " &f• Capture Time is &e10 Minutes",
-                " &f• Enchants are disabled in this world",
+                " &f• Ender Pearls are &cdisabled &fat this event",
+                " &f• Enchants are &cdisabled &fat this event",
+                " &f• Masks are &cdisabled &fat this event",
+                " &f• Pets are &cdisabled &fat this event",
+                " &f• Star Items are &cdisabled &fat this event",
+                " &f• Armor Sets are &cdisabled &fat this event",
+                " &f• Bard Sets are &aenabled &fat this event",
                 "",
                 "&eRewards &7(Upon capture)",
                 " &f• 5x Citadel Lootbags",
                 " &f• Gain &e+" + FactionData.CITADEL_CAPTURE_POINTS + " &fFaction Points",
+                "",
+                "&eRewards &7(Until next capture)",
+                " &f• Grinding EXP Multiplier &7(2.25x)",
+                " &f• Underworld EXP Multiplier &7(1.25x)",
+                " &f• Underworld Chest Loot Multiplier &7(1.25x)",
                 "",
                 "&eCitadel:",
                 " &f• Event Status: " + this.getActiveString(),
@@ -102,7 +113,7 @@ public class CitadelInventory {
     }
 
     private String getLastFactionWon() {
-        return this.plugin.getCitadelManager().getLastFactionCaptured() == null ? "None" : this.plugin.getCitadelManager().getLastFactionCaptured().getTag();
+        return (this.plugin.getCitadelManager().getLastFactionCaptured() == null || !this.plugin.getCitadelManager().getLastFactionCaptured().isNormal()) ? "None" : this.plugin.getCitadelManager().getLastFactionCaptured().getTag();
     }
 
 }
