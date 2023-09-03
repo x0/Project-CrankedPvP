@@ -5,7 +5,6 @@ import com.earth2me.essentials.User;
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
 import com.massivecraft.factions.perms.Relation;
-import net.crankedpvp.adminweapons.AdminWeaponsAPI;
 import net.crankedpvp.crankedenchants.struct.annotations.ConfigValue;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.WeaponDamageEventEnchant;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.interfaces.DrainSoulEnchant;
@@ -15,6 +14,7 @@ import net.crankedpvp.crankedenchants.struct.enums.GearType;
 import net.crankedpvp.crankedenchants.utils.CacheUtils;
 import net.crankedpvp.crankedutils.utils.EssentialsUtils;
 import net.crankedpvp.crankedutils.utils.PVPUtils;
+import net.crankedpvp.staff.StaffPlugin;
 import net.crankedpvp.staritems.StarItemsAPI;
 import net.objecthunter.exp4j.Expression;
 import net.objecthunter.exp4j.ExpressionBuilder;
@@ -67,6 +67,7 @@ public class DivineImmolation extends WeaponDamageEventEnchant implements DrainS
             if (user.isGodModeEnabled() || user.isVanished()) continue;
             if (nearbyPlayer.getGameMode() != GameMode.SURVIVAL) continue;
             if (!PVPUtils.canPvPInRegion(nearbyPlayer)) continue;
+            if (StaffPlugin.getInstance().getFreezeManager().getFrozenPlayers().containsKey(nearbyPlayer)) continue;
             if (StarItemsAPI.playerHasStarItemInCache(nearbyPlayer) && StarItemsAPI.playerHasStarItem(nearbyPlayer, "frostbite"))
                 continue;
 
