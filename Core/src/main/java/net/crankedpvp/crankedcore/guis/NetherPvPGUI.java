@@ -57,6 +57,7 @@ public class NetherPvPGUI {
             this.netherPvPQueueManager.addPlayerToPvpQueue(player);
             player.closeInventory();
             SoundUtils.playSuccessSound(player);
+            player.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 You have successfully create a NetherPvP match, make sure you stay in safezone for the match to start"));
         });
     }
 
@@ -71,17 +72,23 @@ public class NetherPvPGUI {
                 .colorize()
                 .build(), event -> {
             Player playerWhoClicked = (Player) event.getWhoClicked();
-            if (player == playerWhoClicked) {
-                SoundUtils.playErrorSound(playerWhoClicked);
-                playerWhoClicked.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 You cannot accept your own match"));
-                return;
-            }
+
             if (event.getClick().isLeftClick()) {
+                if (player == playerWhoClicked) {
+                    SoundUtils.playErrorSound(playerWhoClicked);
+                    playerWhoClicked.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 You cannot accept your own match"));
+                    return;
+                }
                 boolean matchStarted = this.netherPvPQueueManager.acceptMatch(player, playerWhoClicked);
                 if (matchStarted) {
                     this.netherPvPQueueManager.removePlayerFromPvpQueue(player);
                 }
             } else if (event.getClick().isRightClick()) {
+                if (player == playerWhoClicked) {
+                    SoundUtils.playErrorSound(playerWhoClicked);
+                    playerWhoClicked.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 You cannot invsee yourself"));
+                    return;
+                }
                 playerWhoClicked.closeInventory();
                 playerWhoClicked.performCommand("invsee " + player.getName());
             }

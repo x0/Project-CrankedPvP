@@ -144,6 +144,11 @@ public class NetherPvPQueueManager {
         this.netherPvPEndTask.runTaskTimer(this.plugin, 0L, 20L);
         matchCreator.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 This NetherPvP match has now started, it will automatically end in 5 mins"));
         matchAccepter.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 This NetherPvP match has now started, it will automatically end in 5 mins"));
+        
+        if (this.isPlayerInPvPQueue(matchAccepter)) {
+            this.pvpQueue.remove(matchAccepter);
+        }
+
         return true;
     }
 }
