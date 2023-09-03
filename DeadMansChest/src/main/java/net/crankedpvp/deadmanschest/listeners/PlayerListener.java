@@ -1,6 +1,6 @@
-package net.crankedpvp.conquests.listeners;
+package net.crankedpvp.deadmanschest.listeners;
 
-import net.crankedpvp.conquests.ConquestsPlugin;
+import net.crankedpvp.deadmanschest.DeadmansChestPlugin;
 import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.Sound;
 import org.bukkit.entity.EntityType;
@@ -12,8 +12,8 @@ import org.bukkit.event.entity.ProjectileLaunchEvent;
 
 public class PlayerListener implements Listener {
 
-    private final ConquestsPlugin plugin;
-    public PlayerListener(ConquestsPlugin plugin) {
+    private final DeadmansChestPlugin plugin;
+    public PlayerListener(DeadmansChestPlugin plugin) {
         this.plugin = plugin;
     }
 
@@ -24,10 +24,10 @@ public class PlayerListener implements Listener {
 
         if(!event.getEntity().getType().equals(EntityType.ENDER_PEARL)) return;
         Player shooter = (Player) event.getEntity().getShooter();
-        if(shooter.getWorld().getName().equals(ConquestsPlugin.WORLD)) {
+        if(shooter.getWorld().getName().equals(DeadmansChestPlugin.WORLD)) {
             event.setCancelled(true);
             shooter.playSound(shooter.getLocation(), Sound.ENDERMAN_TELEPORT, 1.0f, 1.0f);
-            shooter.sendMessage(CC.translate(ConquestsPlugin.PREFIX + "You cannot use ender pearls at conquest"));
+            shooter.sendMessage(CC.translate(DeadmansChestPlugin.PREFIX + "You cannot use ender pearls at dead mans chest"));
         }
     }
 }

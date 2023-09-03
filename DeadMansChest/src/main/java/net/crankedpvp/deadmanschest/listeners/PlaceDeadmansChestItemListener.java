@@ -1,6 +1,6 @@
-package net.crankedpvp.conquests.listeners;
+package net.crankedpvp.deadmanschest.listeners;
 
-import net.crankedpvp.conquests.ConquestsPlugin;
+import net.crankedpvp.deadmanschest.DeadmansChestPlugin;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CustomItemUtils;
 import net.crankedpvp.crankedutils.utils.LocationUtils;
@@ -12,10 +12,10 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.inventory.ItemStack;
 
-public class PlaceConquestItemListener implements Listener {
+public class PlaceDeadmansChestItemListener implements Listener {
 
-    private final ConquestsPlugin plugin;
-    public PlaceConquestItemListener(ConquestsPlugin plugin) {
+    private final DeadmansChestPlugin plugin;
+    public PlaceDeadmansChestItemListener(DeadmansChestPlugin plugin) {
         this.plugin = plugin;
     }
 
@@ -27,12 +27,12 @@ public class PlaceConquestItemListener implements Listener {
         final Player player = event.getPlayer();
         final ItemStack itemStack = event.getItemInHand();
         if(!CustomItemUtils.isCrankedCustomItem(itemStack)) return;
-        if(!CustomItemUtils.getCrankedCustomItem(itemStack).equals("conquestLocationSetter")) return;
+        if(!CustomItemUtils.getCrankedCustomItem(itemStack).equals("deadmansChestLocationSetter")) return;
 
         event.setCancelled(true);
         final Location location = event.getBlockPlaced().getLocation();
-        player.sendMessage(CC.translate(ConquestsPlugin.PREFIX + "&aSuccessfully placed a conquest location at: " + LocationUtils.locationToFancy(location)));
-        this.plugin.getConquestManager().getLocationList().add(location);
+        player.sendMessage(CC.translate(DeadmansChestPlugin.PREFIX + "&aSuccessfully placed a dead mans chest location at: " + LocationUtils.locationToFancy(location)));
+        this.plugin.getDeadmansChestManager().getLocationList().add(location);
         player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
     }
 }

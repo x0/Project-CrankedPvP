@@ -1,5 +1,5 @@
-name: CrankedConquests
-main: net.crankedpvp.conquests.ConquestsPlugin
+name: CrankedDeadMansChest
+main: net.crankedpvp.deadmanschest.DeadmansChestPlugin
 version: ${git.total.commit.count}.0
 description: "§fCommit ID: §a${git.commit.id.abbrev}"
 website: https://crankedpvp.net/

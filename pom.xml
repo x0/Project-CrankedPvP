@@ -78,7 +78,7 @@
         <module>KillCounters</module>
         <module>LunarAPI</module>
         <module>FactionLogs</module>
-        <module>Conquests</module>
+        <module>DeadMansChest</module>
         <module>PvPTop</module>
     </modules>
 
@@ -245,6 +245,11 @@
             <dependency>
                 <groupId>net.crankedpvp</groupId>
                 <artifactId>Underworld</artifactId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
+                <groupId>net.crankedpvp</groupId>
+                <artifactId>PvPTop</artifactId>
                 <version>1.0</version>
             </dependency>
             <dependency>

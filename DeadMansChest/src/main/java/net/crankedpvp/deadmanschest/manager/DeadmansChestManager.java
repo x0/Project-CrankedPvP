@@ -1,9 +1,9 @@
-package net.crankedpvp.conquests.manager;
+package net.crankedpvp.deadmanschest.manager;
 
 import com.massivecraft.factions.Faction;
 import lombok.Getter;
 import lombok.Setter;
-import net.crankedpvp.conquests.ConquestsPlugin;
+import net.crankedpvp.deadmanschest.DeadmansChestPlugin;
 import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.Color;
 import org.bukkit.FireworkEffect;
@@ -12,16 +12,13 @@ import org.bukkit.Material;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.meta.FireworkMeta;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
-public class ConquestManager {
+public class DeadmansChestManager {
 
-    private final ConquestsPlugin plugin;
-    public ConquestManager(ConquestsPlugin plugin) {
+    private final DeadmansChestPlugin plugin;
+    public DeadmansChestManager(DeadmansChestPlugin plugin) {
         this.plugin = plugin;
         this.locationList = new ArrayList<>();
         this.hitsPerFaction = new HashMap<>();
@@ -30,14 +27,17 @@ public class ConquestManager {
 
     public final static int HEALTH = 50;
 
-    @Getter
-    private List<Player> cooldownToHit;
+    @Getter @Setter
+    private long nextDeadMansChest = 999999999999L;
 
     @Getter
-    private List<Location> locationList;
+    private final List<Player> cooldownToHit;
 
     @Getter
-    private Map<Faction, Integer> hitsPerFaction;
+    private final List<Location> locationList;
+
+    @Getter
+    private final Map<Faction, Integer> hitsPerFaction;
 
     @Getter @Setter
     private Faction lastFactionWon;
@@ -48,36 +48,39 @@ public class ConquestManager {
     @Getter
     private boolean active;
 
+    @Getter
+    private long startTime = 0L;
+
     public void start() {
-        this.plugin.setupCalendar();
         if(this.isActive()) return;
-        this.spawnConquestBeacon();
+        this.startTime = System.currentTimeMillis();
+        this.spawnDeadmansChest();
         this.hitsPerFaction.clear();
         this.cooldownToHit.clear();
         this.active = true;
     }
 
-    private void spawnConquestBeacon() {
+    private void spawnDeadmansChest() {
         final List<Location> locationList = new ArrayList<>(this.locationList);
         final Location location = locationList.get(ThreadLocalRandom.current().nextInt(locationList.size()));
 
         if(location.getBlock().getType() == Material.AIR) {
 
-            this.plugin.getConquestManager().setCurrentLocation(location);
+            this.plugin.getDeadmansChestManager().setCurrentLocation(location);
 
             this.active = true;
-            location.getBlock().setType(Material.BEACON);
+            location.getBlock().setType(Material.ENDER_CHEST);
 
             this.spawnFirework(location);
             this.addHologram(location);
         } else {
-            System.out.println("[-] Theres a block in the way for the conquest, buddy.");
+            System.out.println("[-] Theres a block in the way for the dead mans chest, buddy.");
         }
     }
 
     private void addHologram(Location location) {
         ArmorStand armorStand = (ArmorStand)location.getWorld().spawnEntity(location.clone().add(0.5D, 0.1D, 0.5D), EntityType.ARMOR_STAND);
-        armorStand.setCustomName(CC.translate("&d&lConquest Beacon"));
+        armorStand.setCustomName(CC.translate("&d&lDead Mans Chest"));
         armorStand.setCustomNameVisible(true);
         armorStand.setGravity(false);
         armorStand.setVisible(false);
@@ -94,7 +97,6 @@ public class ConquestManager {
     }
 
     public void stop() {
-        this.plugin.setupCalendar();
         if(!this.isActive()) return;
 
         Location location = this.getCurrentLocation();
@@ -103,7 +105,7 @@ public class ConquestManager {
                 continue;
             entity.remove();
         }
-        if(location.getBlock().getType() == Material.BEACON)
+        if(location.getBlock().getType() == Material.ENDER_CHEST)
             location.getBlock().setType(Material.AIR);
 
         this.setCurrentLocation(null);
@@ -113,7 +115,7 @@ public class ConquestManager {
     }
 
 
-    public void debugAndRemoveConquestChests() {
+    public void debugAndRemoveDeadMansChests() {
         for(Location location : this.getLocationList()) {
             for (Entity entity : location.getWorld().getNearbyEntities(location, 0.3D, 0.6D, 0.3D)) {
                 if (!(entity instanceof ArmorStand))

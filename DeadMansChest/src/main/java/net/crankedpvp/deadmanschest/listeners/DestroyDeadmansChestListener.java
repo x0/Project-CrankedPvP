@@ -1,11 +1,13 @@
-package net.crankedpvp.conquests.listeners;
+package net.crankedpvp.deadmanschest.listeners;
 
 import com.massivecraft.factions.Faction;
-import net.crankedpvp.conquests.ConquestsPlugin;
-import net.crankedpvp.conquests.manager.ConquestManager;
+import net.crankedpvp.deadmanschest.DeadmansChestPlugin;
+import net.crankedpvp.deadmanschest.manager.DeadmansChestManager;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.FactionUtils;
+import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
+import net.crankedpvp.pvptop.PvPTopAPI;
 import org.bukkit.*;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Firework;
@@ -15,17 +17,17 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.meta.FireworkMeta;
 
-public class DestroyConquestListener implements Listener {
+public class DestroyDeadmansChestListener implements Listener {
 
-    private final ConquestsPlugin plugin;
-    private final ConquestManager manager;
-    public DestroyConquestListener(ConquestsPlugin plugin) {
+    private final DeadmansChestPlugin plugin;
+    private final DeadmansChestManager manager;
+    public DestroyDeadmansChestListener(DeadmansChestPlugin plugin) {
         this.plugin = plugin;
-        this.manager = plugin.getConquestManager();
+        this.manager = plugin.getDeadmansChestManager();
     }
 
     @EventHandler
-    public void attemptToAttackConquest(PlayerInteractEvent event) {
+    public void attemptToAttackChest(PlayerInteractEvent event) {
         if(event.getPlayer() == null) return;
         if(event.getClickedBlock() == null) return;
         final Location location = event.getClickedBlock().getLocation();
@@ -48,7 +50,7 @@ public class DestroyConquestListener implements Listener {
             Faction nearbyPlayersFaction = FactionUtils.getFaction(nearbyPlayer);
             if(nearbyPlayersFaction != faction) {
                 this.manager.getCooldownToHit().add(player);
-                player.sendMessage(CC.translate(ConquestsPlugin.PREFIX + "You cannot attack the conquest while another faction is in the capture zone"));
+                player.sendMessage(CC.translate(DeadmansChestPlugin.PREFIX + "You cannot attack the chest while another faction is in the capture zone"));
                 player.playSound(player.getLocation(), Sound.FIZZ, 2.0f, 1.0f);
                 this.resetCooldownForPlayer(player);
                 return;
@@ -56,6 +58,7 @@ public class DestroyConquestListener implements Listener {
         }
 
         if(this.incrementHitsFor(faction)) {
+            PvPTopAPI.addPoints(faction, 50, "&d&lDead Mans Chest Capture");
             this.sendFirework();
             this.manager.stop();
             this.sendMessage(faction);
@@ -66,7 +69,7 @@ public class DestroyConquestListener implements Listener {
 
         int hitsForFaction = this.manager.getHitsPerFaction().get(faction);
         for(Player onlinePlayer : faction.getOnlinePlayers()) {
-            onlinePlayer.sendMessage(CC.translate(ConquestsPlugin.PREFIX + "&fYour faction member &d" + player.getName() + " &fis attacking the conquest &d(&7" + hitsForFaction + "/" + ConquestManager.HEALTH + "&d)"));
+            onlinePlayer.sendMessage(CC.translate(DeadmansChestPlugin.PREFIX + "&fYour faction member &d" + player.getName() + " &fis attacking the chest &d(&7" + hitsForFaction + "/" + DeadmansChestManager.HEALTH + "&d)"));
         }
 
         this.manager.getCooldownToHit().add(player);
@@ -78,16 +81,16 @@ public class DestroyConquestListener implements Listener {
     }
 
     private boolean isPlayerInRequiredRegion(Player player) {
-        System.out.println(WorldGuardUtils.getRegionName(player.getLocation()));
         return WorldGuardUtils.getRegionName(player.getLocation()).equals(this.plugin.getConfig().get("CAPTURE_ZONE"));
     }
 
     private void sendMessage(Faction faction) {
         for(Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             onlinePlayer.sendMessage("");
-            onlinePlayer.sendMessage(CC.translate("&d&lCranked Conquest Finished"));
-            onlinePlayer.sendMessage(CC.translate(" &5• &dWon By: &f" + faction.getTag()));
-            onlinePlayer.sendMessage(CC.translate(" &5• &dRewards: &f$100 Store Voucher + Lootbags"));
+            onlinePlayer.sendMessage(CC.translate("&d&lDead Mans Chest Captured"));
+            onlinePlayer.sendMessage(CC.translate(" &5• &dCaptured By: &f" + faction.getTag()));
+            onlinePlayer.sendMessage(CC.translate(" &5• &dRewards: &f$100 Store Voucher + 5x Lootbags"));
+            onlinePlayer.sendMessage(CC.translate(" &5• &dRuntime: &f" + TimeUtils.formatMilliseconds(System.currentTimeMillis() - this.manager.getStartTime())));
             onlinePlayer.sendMessage("");
         }
     }
@@ -96,14 +99,14 @@ public class DestroyConquestListener implements Listener {
         if(this.manager.getHitsPerFaction().containsKey(faction)) {
             int amount = this.manager.getHitsPerFaction().get(faction) + 1;
             this.manager.getHitsPerFaction().put(faction, amount);
-            return amount >= ConquestManager.HEALTH;
+            return amount >= DeadmansChestManager.HEALTH;
         }
         this.manager.getHitsPerFaction().put(faction, 1);
         return false;
     }
 
     private void sendFirework() {
-        Location location = this.plugin.getConquestManager().getCurrentLocation();
+        Location location = this.plugin.getDeadmansChestManager().getCurrentLocation();
         Firework firework = location.getWorld().spawn(location.clone().add(0.5D, 0.0D, 0.5D), Firework.class);
         FireworkMeta fireworkMeta = firework.getFireworkMeta();
         fireworkMeta.addEffect(FireworkEffect.builder().withColor(Color.YELLOW).withFade(Color.ORANGE)
