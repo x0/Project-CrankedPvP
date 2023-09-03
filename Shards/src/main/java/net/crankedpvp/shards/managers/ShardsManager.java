@@ -66,7 +66,7 @@ public class ShardsManager extends SaveLoadManager<ShardsUser> {
         final UUID uuid = player.getUniqueId();
         ShardsUser shardsUser = getShardsUser(uuid);
 
-        if (player.hasPermission("gold-discount")) {
+        if (player.hasPermission("satan.discount")) {
             int discountPercent = this.configManager.getAbstractConfig(ConfigManager.ConfigFile.SETTINGS).getConfig().getInt("satan-discount");
             price = price - (price * discountPercent / 100);
         }
