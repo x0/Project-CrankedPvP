@@ -4,6 +4,7 @@ import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
 import dev.triumphteam.gui.guis.PaginatedGui;
 import lombok.Getter;
+import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.staff.StaffPlugin;
@@ -17,7 +18,6 @@ import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 
 import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeFormatterBuilder;
 
 public class ReportsGUI {
 
@@ -45,8 +45,13 @@ public class ReportsGUI {
             event.getWhoClicked().closeInventory();
         }));
 
+        this.populateGui();
+
         this.reportsInventory.getFiller().fillBottom(new GuiItem(new ItemBuilder(Material.STAINED_GLASS_PANE).setName("&7").colorize().setDurability((short) 7).build()));
 
+    }
+
+    private void populateGui() {
         for (Report report : StaffPlugin.getInstance().getReportManager().getCacheValues()) {
             OfflinePlayer reported = Bukkit.getOfflinePlayer(report.getReported());
             OfflinePlayer reporter = Bukkit.getOfflinePlayer(report.getReporter());
@@ -71,7 +76,10 @@ public class ReportsGUI {
                     event -> {
                         if (event.getClick() == ClickType.RIGHT) {
                             StaffPlugin.getInstance().getReportManager().removeFromCache(report);
-                            event.getWhoClicked().closeInventory();
+                            this.reportsInventory.clearPageItems();
+                            this.populateGui();
+                            this.reportsInventory.update();
+                            SoundUtils.playSuccessSound(((Player) event.getWhoClicked()));
                         } else if (event.getClick() == ClickType.LEFT) {
                             if (reported.isOnline()) {
                                 event.getWhoClicked().teleport((Player) reported);
