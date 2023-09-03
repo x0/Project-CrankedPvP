@@ -18,6 +18,7 @@ public class FactionData implements NewKeyToSave<String> {
     public final static transient int DEATH_POINTS = 1;
     public final static transient int STRONGHOLD_HOLD_POINTS = 15;
     public final static transient int DEADMANS_CHEST_POINTS = 100;
+    public final static transient int CITADEL_CAPTURE_POINTS = 1000;
 
     private String factionId;
     private int kills;
@@ -25,6 +26,7 @@ public class FactionData implements NewKeyToSave<String> {
     private int kothsCaptured;
     private int strongholdHeld;
     private int deadmansChestCaptured;
+    private int citadelsCaptured;
 
     public void addKothCapture() {
         Faction faction = Factions.getInstance().getFactionById(this.factionId);
@@ -34,6 +36,16 @@ public class FactionData implements NewKeyToSave<String> {
             onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
         }
         this.kothsCaptured += KOTH_CAPTURE_POINTS;
+    }
+
+    public void addCitadelCapture() {
+        Faction faction = Factions.getInstance().getFactionById(this.factionId);
+        String plural = CITADEL_CAPTURE_POINTS > 1 ? "points" : "point";
+        for(Player onlinePlayer : faction.getOnlinePlayers()) {
+            onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + CITADEL_CAPTURE_POINTS + " &7faction " + plural + " due to " + "&e&lCitadel Capture"));
+            onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
+        }
+        this.kothsCaptured += CITADEL_CAPTURE_POINTS;
     }
 
     public void addStrongholdHold() {
