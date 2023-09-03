@@ -33,12 +33,6 @@ public class DeadmansChestCommand extends CommandBase {
     public void startCommand(final CommandSender commandSender) {
         this.plugin.getDeadmansChestManager().start();
         commandSender.sendMessage(CC.translate(DeadmansChestPlugin.PREFIX + "You have forcefully started a dead mans chest event"));
-
-        for(Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-            onlinePlayer.sendMessage("");
-            onlinePlayer.sendMessage(CC.translate("&d&lDead Mans Chest"));
-            onlinePlayer.sendMessage(CC.translate("&fNow Active"));
-        }
     }
 
     @SubCommand("edit")

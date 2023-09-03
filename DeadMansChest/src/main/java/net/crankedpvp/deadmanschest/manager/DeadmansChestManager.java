@@ -52,6 +52,15 @@ public class DeadmansChestManager {
         this.hitsPerFaction.clear();
         this.cooldownToHit.clear();
         this.active = true;
+
+        for(Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+            onlinePlayer.sendMessage("");
+            onlinePlayer.sendMessage(CC.translate("&d&lDead Mans Chest"));
+            onlinePlayer.sendMessage(CC.translate(" &f• Status: &a&lACTIVE"));
+            onlinePlayer.sendMessage(CC.translate(" &f• Located: &d/warp nether &7(West)"));
+            onlinePlayer.sendMessage(CC.translate(" &f• Information: &d/deadmanschest"));
+            onlinePlayer.sendMessage("");
+        }
     }
 
     private void spawnDeadmansChest() {
