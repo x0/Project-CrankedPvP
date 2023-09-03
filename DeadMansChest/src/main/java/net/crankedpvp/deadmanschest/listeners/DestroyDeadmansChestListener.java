@@ -62,7 +62,7 @@ public class DestroyDeadmansChestListener implements Listener {
         }
 
         if(this.incrementHitsFor(faction)) {
-            PvPTopAPI.addPoints(faction, 50, "&d&lDead Mans Chest Capture");
+            PvPTopAPI.getFactionData(faction).addDeadMansChestCapture();
             this.sendFirework();
             this.manager.stop();
             this.sendMessage(faction, player);
