@@ -6,4 +6,5 @@ website: https://crankedpvp.net/
 depend:
   - CrankedUtils
   - WorldGuard
+  - CrankedPvPTop
 
