@@ -37,5 +37,11 @@
             <scope>system</scope>
             <systemPath>${project.basedir}/../StorageUtils/target/StorageUtils-1.0-shaded.jar</systemPath>
         </dependency>
+        <dependency>
+            <groupId>com.massivecraft</groupId>
+            <artifactId>FactionsMain</artifactId>
+            <version>1.6.9.5-U0.5.18</version>
+            <scope>compile</scope>
+        </dependency>
     </dependencies>
 </project>
