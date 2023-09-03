@@ -49,6 +49,7 @@ public class ConquestManager {
     private boolean active;
 
     public void start() {
+        this.plugin.setupCalendar();
         if(this.isActive()) return;
         this.spawnConquestBeacon();
         this.hitsPerFaction.clear();
@@ -93,6 +94,7 @@ public class ConquestManager {
     }
 
     public void stop() {
+        this.plugin.setupCalendar();
         if(!this.isActive()) return;
 
         Location location = this.getCurrentLocation();

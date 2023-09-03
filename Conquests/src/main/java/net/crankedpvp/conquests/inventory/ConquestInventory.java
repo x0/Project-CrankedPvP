@@ -34,14 +34,22 @@ public class ConquestInventory {
                 "&fhowever you can &c&lONLY &fbreak the",
                 "&fcore if your faction is the only faction",
                 "&finside of the capture zone which surrounds",
-                "&fthe core."
+                "&fthe core.",
+                "",
+                "&fYour faction must work together to clear",
+                "&fenemy players from the capture zone before",
+                "&fyou can attempt to break the core."
         ).colorize().build();
         this.conquestInventory.setItem(2, 4, new GuiItem(getNewInfoItemStack()));
         this.conquestInventory.setItem(2, 6, new GuiItem(howToPlay));
     }
 
     private String getNextConquestTimeString() {
-        return this.plugin.getConquestManager().isActive() ? "Now" : TimeUtils.formatMillisecondsInFull(this.plugin.getCalendar().getTimeInMillis() - System.currentTimeMillis());
+        long millis = this.plugin.getCalendar().getTimeInMillis();
+        if(this.plugin.getCalendar().getTimeInMillis() - System.currentTimeMillis() < 0) {
+            millis = millis + (604800 * 1000);
+        }
+        return this.plugin.getConquestManager().isActive() ? "Now" : TimeUtils.formatMillisecondsInFull(millis - System.currentTimeMillis());
     }
 
     private String getActiveString() {
@@ -64,15 +72,15 @@ public class ConquestInventory {
                 " &f• Lose points upon death &7(/pvp top)",
                 " &f• Located at &d/warp conquest",
                 "",
-                "&dRewards &7(Until next capture)",
-                " &f• 2.25x Grinding EXP Multiplier",
-                " &f• 1.25x Underworld EXP Multiplier",
-                "",
                 "&dRewards &7(Upon capture)",
                 " &f• 5x Conquest Lootbags",
                 " &f• $100 USD Store Giftcard",
                 "",
-                "&fConquest:",
+                "&dRewards &7(Until next capture)",
+                " &f• 2.25x Grinding EXP Multiplier",
+                " &f• 1.25x Underworld EXP Multiplier",
+                "",
+                "&dConquest:",
                 " &f• Event Status: " + this.getActiveString(),
                 " &f• Next Event: &a" + this.getNextConquestTimeString(),
                 " &f• Captured Last: &d" + this.getLastFactionWon()

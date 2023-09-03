@@ -79,7 +79,7 @@ public class ConquestsPlugin extends JavaPlugin {
         pluginManager.registerEvents(new PlayerListener(this), this);
     }
 
-    private void setupCalendar() {
+    public void setupCalendar() {
         TimeZone estTimeZone = TimeZone.getTimeZone("America/New_York");
         this.calendar = Calendar.getInstance(estTimeZone);
         this.calendar.set(Calendar.DAY_OF_WEEK, Calendar.SATURDAY);
