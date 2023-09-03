@@ -5,6 +5,7 @@ import me.mattstudios.mf.base.CommandManager;
 import net.crankedpvp.pvptop.commands.PvPTopCommand;
 import net.crankedpvp.pvptop.data.PvPTopManager;
 import net.crankedpvp.pvptop.inventory.PvPTopInventory;
+import net.crankedpvp.pvptop.listeners.FactionDisbandCheck;
 import net.crankedpvp.pvptop.listeners.PlayerDeathListener;
 import net.crankedpvp.pvptop.tasks.UpdateLeaderboardTask;
 import org.bukkit.plugin.PluginManager;
@@ -48,6 +49,7 @@ public class PvPTopPlugin extends JavaPlugin {
     private void registerListeners() {
         PluginManager pluginManager = this.getServer().getPluginManager();
         pluginManager.registerEvents(new PlayerDeathListener(this), this);
+        pluginManager.registerEvents(new FactionDisbandCheck(), this);
     }
 
     @Override

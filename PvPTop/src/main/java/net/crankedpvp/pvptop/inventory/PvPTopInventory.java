@@ -62,6 +62,10 @@ public class PvPTopInventory {
 
     private ItemStack buildItemOfFactionData(FactionData value, int count) {
         Faction faction = Factions.getInstance().getFactionById(value.getKey());
+        if(faction == null) {
+            PvPTopPlugin.getInstance().getPvpTopManager().removeFromCache(value);
+            return new ItemStack(Material.SKULL_ITEM);
+        }
         net.crankedpvp.spawners.data.ftop.FactionData factionData = SpawnerPlugin.getInstance().getFactionsTopManager().getFactionData(faction);
         ItemBuilder itemBuilder = new ItemBuilder(getSkull(faction.getLeader().getName()))
                 .setName("&3" + faction.getTag() + " &7(Points #" + count + ")")

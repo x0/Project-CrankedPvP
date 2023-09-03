@@ -23,6 +23,8 @@ public class PvPTopManager extends NewSaveLoadManager<String, FactionData> {
 
     public FactionData getOrCreate(Faction faction, int points) {
 
+        if(!faction.isNormal()) return null;
+
         if(super.containsKey(faction.getId())) {
             return super.getFromCache(faction.getId());
         }
@@ -38,6 +40,8 @@ public class PvPTopManager extends NewSaveLoadManager<String, FactionData> {
 
     public void addOrCreate(Faction faction, int points) {
 
+        if(!faction.isNormal()) return;
+
         if(super.containsKey(faction.getId())) {
             FactionData factionData = super.getFromCache(faction.getId());
             factionData.setPoints(factionData.getPoints() + points);
@@ -48,6 +52,8 @@ public class PvPTopManager extends NewSaveLoadManager<String, FactionData> {
     }
 
     public void removeOrCreate(Faction faction, int points) {
+
+        if(!faction.isNormal()) return;
 
         if(super.containsKey(faction.getId())) {
             FactionData factionData = super.getFromCache(faction.getId());
