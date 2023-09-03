@@ -51,7 +51,8 @@ public class DeadmansChestInventory {
             millis = millis + (604800 * 1000);
         }
          */
-        return this.plugin.getDeadmansChestManager().isActive() ? "Now" : TimeUtils.formatMillisecondsInFull(millis - System.currentTimeMillis());
+        //return this.plugin.getDeadmansChestManager().isActive() ? "Now" : TimeUtils.formatMillisecondsInFull(millis - System.currentTimeMillis());
+        return this.plugin.getDeadmansChestManager().isActive() ? "Now" : TimeUtils.formatMillisecondsInFull(this.plugin.getTimeUntilNextChest());
     }
 
     private String getActiveString() {
@@ -69,8 +70,10 @@ public class DeadmansChestInventory {
                 "&fall enemies and destroy the chest",
                 "",
                 "&dInformation:",
-                " &f• Lose points upon death &7(/pvp top)",
                 " &f• Located at &d/warp nether",
+                " &f• Chest has 150 Health Points",
+                " &f• Chest health is unique per faction",
+                " &f• Gain +50 Faction Points &7(Capture)",
                 "",
                 "&dRewards &7(Upon capture)",
                 " &f• 3x Dead Mans Chest Lootbags",

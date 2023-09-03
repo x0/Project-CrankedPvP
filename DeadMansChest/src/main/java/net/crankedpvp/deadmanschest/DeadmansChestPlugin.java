@@ -45,7 +45,6 @@ public class DeadmansChestPlugin extends JavaPlugin {
         instance = this;
 
         this.saveDefaultConfig();
-        //this.setupCalendar();
 
         this.commandManager = new CommandManager(this);
         this.commandManager.register(new DeadmansChestCommand(this));
@@ -68,6 +67,7 @@ public class DeadmansChestPlugin extends JavaPlugin {
         this.deadmansChestManager.stop();
         this.saveLocationsToConfig();
         this.getConfig().set("LAST_CAPTURED_ID", this.getDeadmansChestManager().getLastFactionWon() == null ? "0" : this.getDeadmansChestManager().getLastFactionWon().getId());
+        this.saveConfig();
         instance = null;
     }
 
@@ -77,16 +77,6 @@ public class DeadmansChestPlugin extends JavaPlugin {
         pluginManager.registerEvents(new PlaceDeadmansChestItemListener(this), this);
         //pluginManager.registerEvents(new PlayerListener(this), this);
     }
-
-    public void setupCalendar() {
-        TimeZone estTimeZone = TimeZone.getTimeZone("America/New_York");
-        this.calendar = Calendar.getInstance(estTimeZone);
-        //this.calendar.set(Calendar.DAY_OF_WEEK, Calendar.SATURDAY);
-        this.calendar.set(Calendar.HOUR_OF_DAY, 16);
-        this.calendar.set(Calendar.MINUTE, 0);
-        this.calendar.set(Calendar.SECOND, 0);
-    }
-
 
     public void saveLocationsToConfig() {
         final FileConfiguration yamlConfiguration = this.getConfig();
@@ -106,4 +96,27 @@ public class DeadmansChestPlugin extends JavaPlugin {
             }
         }
     }
+
+    public long getTimeUntilNextChest() {
+        Calendar now = Calendar.getInstance(TimeZone.getTimeZone("America/New_York"));
+        int currentHour = now.get(Calendar.HOUR_OF_DAY);
+        if (currentHour < 6) {
+            now.set(Calendar.HOUR_OF_DAY, 6);
+            now.set(Calendar.MINUTE, 0);
+            now.set(Calendar.SECOND, 0);
+            return now.getTimeInMillis() - System.currentTimeMillis();
+        } else if (currentHour < 18) {
+            now.set(Calendar.HOUR_OF_DAY, 18);
+            now.set(Calendar.MINUTE, 0);
+            now.set(Calendar.SECOND, 0);
+            return now.getTimeInMillis() - System.currentTimeMillis();
+        } else {
+            now.add(Calendar.DAY_OF_MONTH, 1);
+            now.set(Calendar.HOUR_OF_DAY, 6);
+            now.set(Calendar.MINUTE, 0);
+            now.set(Calendar.SECOND, 0);
+            return now.getTimeInMillis() - System.currentTimeMillis();
+        }
+    }
+
 }

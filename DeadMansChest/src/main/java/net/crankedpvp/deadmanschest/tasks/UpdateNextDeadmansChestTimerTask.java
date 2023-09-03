@@ -16,16 +16,25 @@ public class UpdateNextDeadmansChestTimerTask extends BukkitRunnable {
 
     @Override
     public void run() {
+        /*
 
         if(this.plugin.getDeadmansChestManager().getNextDeadMansChest() == System.currentTimeMillis()) {
             this.plugin.getDeadmansChestManager().start();
         }
+
+         */
         /*
         if((this.plugin.getCalendar().getTimeInMillis() / 1000) == System.currentTimeMillis() / 1000) {
             this.plugin.getDeadmansChestManager().start();
         }
 
          */
+
+
+        System.out.println(this.plugin.getTimeUntilNextChest());
+        if(this.plugin.getTimeUntilNextChest() == 0L) {
+            this.plugin.getDeadmansChestManager().start();
+        }
         deadmansChestInventory.updateInformationItem();
     }
 

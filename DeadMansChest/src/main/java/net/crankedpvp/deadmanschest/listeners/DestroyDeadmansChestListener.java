@@ -61,8 +61,8 @@ public class DestroyDeadmansChestListener implements Listener {
             PvPTopAPI.addPoints(faction, 50, "&d&lDead Mans Chest Capture");
             this.sendFirework();
             this.manager.stop();
-            this.sendMessage(faction);
-            this.manager.getCooldownToHit().remove(player);
+            this.sendMessage(faction, player);
+            this.manager.getCooldownToHit().clear();
             this.manager.setLastFactionWon(faction);
             return;
         }
@@ -84,11 +84,12 @@ public class DestroyDeadmansChestListener implements Listener {
         return WorldGuardUtils.getRegionName(player.getLocation()).equals(this.plugin.getConfig().get("CAPTURE_ZONE"));
     }
 
-    private void sendMessage(Faction faction) {
+    private void sendMessage(Faction faction, Player player) {
         for(Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             onlinePlayer.sendMessage("");
             onlinePlayer.sendMessage(CC.translate("&d&lDead Mans Chest Captured"));
-            onlinePlayer.sendMessage(CC.translate(" &5• &dCaptured By: &f" + faction.getTag()));
+            onlinePlayer.sendMessage(CC.translate(" &5• &dCapturing Faction: &f" + faction.getTag()));
+            onlinePlayer.sendMessage(CC.translate(" &5• &dCapturing Player: &f" + player.getName()));
             onlinePlayer.sendMessage(CC.translate(" &5• &dRewards: &f$100 Store Voucher + 5x Lootbags"));
             onlinePlayer.sendMessage(CC.translate(" &5• &dRuntime: &f" + TimeUtils.formatMilliseconds(System.currentTimeMillis() - this.manager.getStartTime())));
             onlinePlayer.sendMessage("");
