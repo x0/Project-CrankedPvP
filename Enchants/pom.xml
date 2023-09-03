@@ -50,6 +50,17 @@
             <artifactId>AdminWeapons</artifactId>
         </dependency>
         <dependency>
+            <groupId>coreprotect</groupId>
+            <artifactId>coreprotect</artifactId>
+            <version>1.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/../.lib/CoreProtect_2.12.0.jar</systemPath>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>Staff</artifactId>
+        </dependency>
+        <dependency>
             <groupId>com.earth2me.essentials</groupId>
             <artifactId>EssentialsX</artifactId>
             <version>1.0</version>

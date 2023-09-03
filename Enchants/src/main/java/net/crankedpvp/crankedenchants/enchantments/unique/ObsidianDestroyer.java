@@ -1,6 +1,8 @@
 package net.crankedpvp.crankedenchants.enchantments.unique;
 
 import com.massivecraft.factions.*;
+import net.coreprotect.CoreProtect;
+import net.coreprotect.CoreProtectAPI;
 import net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment;
 import net.crankedpvp.crankedenchants.struct.enums.EnchantTier;
 import net.crankedpvp.crankedenchants.struct.enums.GearType;
@@ -13,8 +15,11 @@ import org.bukkit.inventory.ItemStack;
 
 public class ObsidianDestroyer extends Enchantment {
 
+    private final CoreProtectAPI coreProtectAPI;
+
     public ObsidianDestroyer() {
         super("Obsidian Destroyer", EnchantTier.UNIQUE, false, 5, GearType.PICKAXE, "Chance to automatically break obsidian", "on swing.");
+        this.coreProtectAPI = CoreProtect.getInstance().getAPI();
     }
 
     @EventHandler
@@ -35,6 +40,7 @@ public class ObsidianDestroyer extends Enchantment {
             Faction faction = fPlayer.getFaction();
 
             if (faction.equals(Board.getInstance().getFactionAt(breakLoc)) || Board.getInstance().getFactionAt(breakLoc).isWilderness()) {
+                this.coreProtectAPI.logRemoval(event.getPlayer().getName(), event.getClickedBlock().getLocation(), event.getClickedBlock().getType(), event.getClickedBlock().getData());
                 event.getClickedBlock().setTypeIdAndData(0, (byte) 0, true);
                 event.getPlayer().getWorld().dropItem(event.getClickedBlock().getLocation(), new ItemStack(Material.OBSIDIAN));
             }
