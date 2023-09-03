@@ -39,8 +39,12 @@ public class DestroyDeadmansChestListener implements Listener {
 
         if(!isPlayerInRequiredRegion(player)) return;
         Faction faction = FactionUtils.getFaction(player);
-        if(!faction.isNormal()) return;
-        player.playSound(player.getLocation(), Sound.GLASS, 4.0F, 2.0F);
+        if(!faction.isNormal()) {
+            player.sendMessage(CC.translate(DeadmansChestPlugin.PREFIX + "You must be in a faction to attack the dead mans chest"));
+            player.playSound(player.getLocation(), Sound.ANVIL_LAND, 1.0f, 1.0f);
+            return;
+        }
+        player.playSound(player.getLocation(), Sound.ZOMBIE_WOODBREAK, 4.0F, 2.0F);
 
         for(Entity nearbyEntity : player.getNearbyEntities(20, 20, 20)) {
             if(!(nearbyEntity instanceof Player)) continue;
@@ -90,7 +94,7 @@ public class DestroyDeadmansChestListener implements Listener {
             onlinePlayer.sendMessage(CC.translate("&d&lDead Mans Chest Captured"));
             onlinePlayer.sendMessage(CC.translate(" &5• &dCapturing Faction: &f" + faction.getTag()));
             onlinePlayer.sendMessage(CC.translate(" &5• &dCapturing Player: &f" + player.getName()));
-            onlinePlayer.sendMessage(CC.translate(" &5• &dRewards: &f$100 Store Voucher + 5x Lootbags"));
+            onlinePlayer.sendMessage(CC.translate(" &5• &dRewards: &f$100 Store Voucher + 3x Lootbags"));
             onlinePlayer.sendMessage(CC.translate(" &5• &dRuntime: &f" + TimeUtils.formatMilliseconds(System.currentTimeMillis() - this.manager.getStartTime())));
             onlinePlayer.sendMessage("");
         }

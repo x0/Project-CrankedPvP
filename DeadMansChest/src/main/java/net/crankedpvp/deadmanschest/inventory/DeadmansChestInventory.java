@@ -7,9 +7,13 @@ import net.crankedpvp.deadmanschest.DeadmansChestPlugin;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import org.bukkit.Material;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 public class DeadmansChestInventory {
+
+    @Getter
+    private ItemStack deadMansChestItemStack;
 
     @Getter
     private final DeadmansChestPlugin plugin;
@@ -24,6 +28,8 @@ public class DeadmansChestInventory {
         this.plugin = plugin;
         this.deadMansChestInventory = new Gui(3, "Dead Mans Chest");
         this.deadMansChestInventory.setDefaultClickAction(event -> event.setCancelled(true));
+
+        this.buildDeadmansChestItem();
 
         ItemStack howToPlay = new ItemBuilder(Material.SIGN, "&b&lHow to Play?",
                 "&fThis is a competitive event which will",
@@ -40,18 +46,23 @@ public class DeadmansChestInventory {
                 "&fenemy players from the capture zone before",
                 "&fyou can attempt to break the chest."
         ).colorize().build();
-        this.deadMansChestInventory.setItem(2, 4, new GuiItem(getNewInfoItemStack()));
-        this.deadMansChestInventory.setItem(2, 6, new GuiItem(howToPlay));
+
+
+        ItemStack viewAllEvents = new ItemBuilder(Material.ARROW, "&d&lAll Events",
+                "&fClick here to view all of the",
+                "&fevents currently active on Cranked"
+        ).colorize().build();
+        this.deadMansChestInventory.setItem(2, 5, new GuiItem(this.getDeadMansChestItemStack()));
+        this.deadMansChestInventory.setItem(2, 3, new GuiItem(howToPlay));
+        this.deadMansChestInventory.setItem(2, 7, new GuiItem(viewAllEvents, event -> {
+            event.getWhoClicked().closeInventory();
+            if(event.getWhoClicked() instanceof Player) {
+                ((Player)event.getWhoClicked()).performCommand("events");
+            }
+        }));
     }
 
     private String getNextChestTimeString() {
-        long millis = this.plugin.getDeadmansChestManager().getNextDeadMansChest();
-        /*
-        if(this.plugin.getCalendar().getTimeInMillis() - System.currentTimeMillis() < 0) {
-            millis = millis + (604800 * 1000);
-        }
-         */
-        //return this.plugin.getDeadmansChestManager().isActive() ? "Now" : TimeUtils.formatMillisecondsInFull(millis - System.currentTimeMillis());
         return this.plugin.getDeadmansChestManager().isActive() ? "Now" : TimeUtils.formatMillisecondsInFull(this.plugin.getTimeUntilNextChest());
     }
 
@@ -61,23 +72,23 @@ public class DeadmansChestInventory {
 
 
     public void updateInformationItem() {
-        this.deadMansChestInventory.updateItem(2, 4, new GuiItem(getNewInfoItemStack()));
+        this.buildDeadmansChestItem();
+        this.deadMansChestInventory.updateItem(2, 5, new GuiItem(this.getDeadMansChestItemStack()));
     }
 
-    public ItemStack getNewInfoItemStack() {
-        return new ItemBuilder(Material.ENDER_CHEST, "&d&lDead Mans Chest &7(Information)",
+    public void buildDeadmansChestItem() {
+        this.deadMansChestItemStack = new ItemBuilder(Material.ENDER_CHEST, "&d&lDead Mans Chest &7(Information)",
                 "&fA competitive event on Cranked. Conquer",
                 "&fall enemies and destroy the chest",
                 "",
                 "&dInformation:",
                 " &f• Located at &d/warp nether",
-                " &f• Chest has 150 Health Points",
-                " &f• Chest health is unique per faction",
-                " &f• Gain +50 Faction Points &7(Capture)",
+                " &f• Chest has &d150 &fHealth Points",
+                " &f• Chest health is &dunique &fper faction",
                 "",
                 "&dRewards &7(Upon capture)",
                 " &f• 3x Dead Mans Chest Lootbags",
-                " &f• $25 USD Store Giftcard",
+                " &f• Gain &d+50 &fFaction Points",
                 "",
                 "&dDead Mans Chest:",
                 " &f• Event Status: " + this.getActiveString(),

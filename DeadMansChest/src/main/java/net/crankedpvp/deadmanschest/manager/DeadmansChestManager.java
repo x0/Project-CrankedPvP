@@ -5,10 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.deadmanschest.DeadmansChestPlugin;
 import net.crankedpvp.crankedutils.utils.CC;
-import org.bukkit.Color;
-import org.bukkit.FireworkEffect;
-import org.bukkit.Location;
-import org.bukkit.Material;
+import org.bukkit.*;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.meta.FireworkMeta;
 
@@ -25,10 +22,7 @@ public class DeadmansChestManager {
         this.cooldownToHit = new ArrayList<>();
     }
 
-    public final static int HEALTH = 50;
-
-    @Getter @Setter
-    private long nextDeadMansChest = 999999999999L;
+    public final static int HEALTH = 150;
 
     @Getter
     private final List<Player> cooldownToHit;
@@ -79,7 +73,7 @@ public class DeadmansChestManager {
     }
 
     private void addHologram(Location location) {
-        ArmorStand armorStand = (ArmorStand)location.getWorld().spawnEntity(location.clone().add(0.5D, 0.1D, 0.5D), EntityType.ARMOR_STAND);
+        ArmorStand armorStand = (ArmorStand)location.getWorld().spawnEntity(location.clone().add(0.5D, 0.9D, 0.5D), EntityType.ARMOR_STAND);
         armorStand.setCustomName(CC.translate("&d&lDead Mans Chest"));
         armorStand.setCustomNameVisible(true);
         armorStand.setGravity(false);
@@ -91,7 +85,7 @@ public class DeadmansChestManager {
         Firework firework = location.getWorld().spawn(location.clone().add(0.5D, 0.0D, 0.5D), Firework.class);
         FireworkMeta fireworkMeta = firework.getFireworkMeta();
         fireworkMeta.setPower(0);
-        fireworkMeta.addEffect(FireworkEffect.builder().withColor(Color.PURPLE).withFade(Color.AQUA)
+        fireworkMeta.addEffect(FireworkEffect.builder().withColor(Color.AQUA).withFade(Color.PURPLE)
                 .with(FireworkEffect.Type.STAR).trail(true).flicker(true).build());
         firework.setFireworkMeta(fireworkMeta);
     }
@@ -100,7 +94,9 @@ public class DeadmansChestManager {
         if(!this.isActive()) return;
 
         Location location = this.getCurrentLocation();
-        for (Entity entity : location.getWorld().getNearbyEntities(location, 0.3D, 0.6D, 0.3D)) {
+        Location hologramloc = location.clone();
+        hologramloc.setY(location.getY() + 0.9);
+        for (Entity entity : location.getWorld().getNearbyEntities(hologramloc, 0.3D, 0.6D, 0.3D)) {
             if (!(entity instanceof ArmorStand))
                 continue;
             entity.remove();
@@ -117,13 +113,17 @@ public class DeadmansChestManager {
 
     public void debugAndRemoveDeadMansChests() {
         for(Location location : this.getLocationList()) {
-            for (Entity entity : location.getWorld().getNearbyEntities(location, 0.3D, 0.6D, 0.3D)) {
+            Location newLoc = location.clone();
+            newLoc.setY(newLoc.getY() + 0.9);
+            for (Entity entity : location.getWorld().getNearbyEntities(newLoc, 0.3D, 0.6D, 0.3D)) {
                 if (!(entity instanceof ArmorStand))
                     continue;
                 entity.remove();
             }
-            if(location.getBlock().getType() == Material.BEACON)
+            if(location.getBlock().getType() == Material.ENDER_CHEST) {
                 location.getBlock().setType(Material.AIR);
+            }
+
         }
     }
 }
