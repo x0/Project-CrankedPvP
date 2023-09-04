@@ -89,7 +89,7 @@ public class DeadmansChestInventory {
                 "",
                 "&dRewards &7(Upon capture)",
                 " &f• 3x Dead Mans Chest Lootbags",
-                " &f• Gain &d+" + FactionData.Points.DEADMANS_CHEST + " &fFaction Points",
+                " &f• Gain &d+" + FactionData.Points.DEADMANS_CHEST.getPoints() + " &fFaction Points",
                 "",
                 "&dDead Mans Chest:",
                 " &f• Event Status: " + this.getActiveString(),

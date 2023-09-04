@@ -33,19 +33,19 @@ public class WarpKothInventory {
         this.buildWarpKothItem();
 
         ItemStack howToPlay = new ItemBuilder(Material.SIGN, "&b&lHow to Play?",
-                "&fThis is a competitive event which will",
-                "&fstart twice per day, where factions compete",
-                "&fto control, and destroy the chest",
+                "&fThis is a competitive event where",
+                "&fplayers all meet at &c/warp koth &fin",
+                "&fattempt to control the point.",
                 "",
-                "&fThe objective is to destroy the chest,",
-                "&fhowever you can &c&lONLY &fbreak the",
-                "&fchest if your faction is the only faction",
-                "&finside of the capture zone which surrounds",
-                "&fthe dead mans chest.",
+                "&fThe objective is to take control of",
+                "&fthe capture zone for the required amount",
+                "&fof time. However, there are extra rules",
+                "&fat the /warp koth.",
                 "",
-                "&fYour faction must work together to clear",
-                "&fenemy players from the capture zone before",
-                "&fyou can attempt to break the chest."
+                "&fFor example, you will only get one life.",
+                "&fIf you die at /warp koth, you cannot return",
+                "&fto the warp until the next /warp koth starts.",
+                "&fHowever, if you die, you will not lose any items."
         ).colorize().build();
 
 
@@ -79,9 +79,9 @@ public class WarpKothInventory {
 
     public void buildWarpKothItem() {
         this.warpKothItemstack = new ItemBuilder(Material.ENDER_PORTAL_FRAME, "&c&lWarp Koth &7(Information)",
-                "&fCapture a zone for a certain amount of",
-                "&ftime without leaving the zone to become",
-                "&fthe King of the Hill with your team.",
+                "&fThis is a KOTH that runs in an alternate",
+                "&fworld. Keep inventory is enabled, but if",
+                "&fyou die, you cannot return until the next koth",
                 "",
                 "&cInformation:",
                 " &f• Located at &c/warp koth",
@@ -90,7 +90,7 @@ public class WarpKothInventory {
                 "",
                 "&cRewards &7(Upon capture)",
                 " &f• 3x Koth Lootbags",
-                " &f• Gain &c+" + FactionData.Points.WARP_KOTH_CAPTURE + " &fFaction Points",
+                " &f• Gain &c+" + FactionData.Points.WARP_KOTH_CAPTURE.getPoints() + " &fFaction Points",
                 "",
                 "&cWarp Koth:",
                 " &f• Event Status: " + this.getActiveString(),
