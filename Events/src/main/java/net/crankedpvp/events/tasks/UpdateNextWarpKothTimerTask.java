@@ -19,7 +19,7 @@ public class UpdateNextWarpKothTimerTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        System.out.println(this.plugin.getTimeUntilNextCitadel());
+        System.out.println(this.plugin.getTimeUntilNextWarpKoth());
         if(this.plugin.getTimeUntilNextCitadel() == 0L) {
             KothFeature kothFeature = FactionsKore.get().getFeature(KothFeature.class);
             kothFeature.startKoth(kothFeature.getKoth("Volcanic"));
