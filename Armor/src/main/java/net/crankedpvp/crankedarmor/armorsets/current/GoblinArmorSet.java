@@ -151,6 +151,6 @@ public class GoblinArmorSet extends ArmorSet implements Heroic, Weighable {
 
     @Override
     public int getWeight() {
-        return 100;
+        return 0;
     }
 }

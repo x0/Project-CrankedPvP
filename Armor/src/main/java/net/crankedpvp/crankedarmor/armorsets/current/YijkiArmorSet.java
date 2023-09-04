@@ -184,6 +184,6 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
 
     @Override
     public int getWeight() {
-        return 3;
+        return 0;
     }
 }

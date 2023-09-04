@@ -151,6 +151,6 @@ public class BardArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
 
     @Override
     public int getWeight() {
-        return 99;
+        return 0;
     }
 }

@@ -164,6 +164,6 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
 
     @Override
     public int getWeight() {
-        return 2;
+        return 0;
     }
 }
