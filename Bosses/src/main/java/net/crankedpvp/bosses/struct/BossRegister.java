@@ -40,7 +40,8 @@ public class BossRegister {
                 new Warlord(),
                 new CrazedWerewolf(),
                 new FireLord(),
-                new Slimicle()
+                new Slimicle(),
+                new Cerberus()
         );
     }
 
