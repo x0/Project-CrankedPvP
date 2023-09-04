@@ -8,6 +8,7 @@ import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.struct.netherpvp.NetherPvPQueueManager;
 import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.GuiUtil;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
@@ -31,6 +32,9 @@ public class NetherPvPGUI {
                 .create();
 
         this.gui.setDefaultClickAction(event -> event.setCancelled(true));
+        this.gui.getFiller().fillBottom(GuiUtil.createFillerGuiItem());
+        this.gui.setItem(4, 1, new GuiItem(GuiUtil.createPreviousItem(), event -> this.gui.previous()));
+        this.gui.setItem(4, 9, new GuiItem(GuiUtil.createNextItem(), event -> this.gui.next()));
         this.gui.setItem(4, 5, this.getJoinQueueItem());
         for (Player player : this.netherPvPQueueManager.getPlayersFromPvpQueue()) {
             this.gui.addItem(this.getPlayerItem(player));
