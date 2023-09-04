@@ -19,8 +19,7 @@ public class UpdateNextCitadelTimerTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        System.out.println(this.plugin.getTimeUntilNextCitadel());
-        if(this.plugin.getTimeUntilNextCitadel() == 0L) {
+        if(this.plugin.getTimeUntilNextCitadel() <= 0L) {
             KothFeature kothFeature = FactionsKore.get().getFeature(KothFeature.class);
             kothFeature.startKoth(kothFeature.getKoth("Citadel"));
             Bukkit.broadcastMessage("CITADEL STARTED WEEWOO");

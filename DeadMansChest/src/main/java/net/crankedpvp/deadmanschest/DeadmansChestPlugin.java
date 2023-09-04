@@ -27,9 +27,6 @@ public class DeadmansChestPlugin extends JavaPlugin {
     public final static String PREFIX = "&d&lDead Mans Chest &8➥ &7";
 
     @Getter
-    private Calendar calendar;
-
-    @Getter
     private static DeadmansChestPlugin instance;
 
     @Getter
@@ -98,24 +95,20 @@ public class DeadmansChestPlugin extends JavaPlugin {
     }
 
     public long getTimeUntilNextChest() {
-        Calendar now = Calendar.getInstance(TimeZone.getTimeZone("America/New_York"));
-        int currentHour = now.get(Calendar.HOUR_OF_DAY);
-        if (currentHour < 6) {
-            now.set(Calendar.HOUR_OF_DAY, 6);
-            now.set(Calendar.MINUTE, 0);
-            now.set(Calendar.SECOND, 0);
-            return now.getTimeInMillis() - System.currentTimeMillis();
-        } else if (currentHour < 18) {
-            now.set(Calendar.HOUR_OF_DAY, 18);
-            now.set(Calendar.MINUTE, 0);
-            now.set(Calendar.SECOND, 0);
-            return now.getTimeInMillis() - System.currentTimeMillis();
+        Calendar nextDeadMansChest = Calendar.getInstance(TimeZone.getTimeZone("America/New_York"));
+        nextDeadMansChest.set(Calendar.MINUTE, 0);
+        nextDeadMansChest.set(Calendar.SECOND, 0);
+        int currentHour = nextDeadMansChest.get(Calendar.HOUR_OF_DAY);
+        if (currentHour < 5) {
+            nextDeadMansChest.set(Calendar.HOUR_OF_DAY, 5);
+            return nextDeadMansChest.getTimeInMillis() - System.currentTimeMillis();
+        } else if (currentHour < 17) {
+            nextDeadMansChest.set(Calendar.HOUR_OF_DAY, 17);
+            return nextDeadMansChest.getTimeInMillis() - System.currentTimeMillis();
         } else {
-            now.add(Calendar.DAY_OF_MONTH, 1);
-            now.set(Calendar.HOUR_OF_DAY, 6);
-            now.set(Calendar.MINUTE, 0);
-            now.set(Calendar.SECOND, 0);
-            return now.getTimeInMillis() - System.currentTimeMillis();
+            nextDeadMansChest.add(Calendar.DAY_OF_MONTH, 1);
+            nextDeadMansChest.set(Calendar.HOUR_OF_DAY, 5);
+            return nextDeadMansChest.getTimeInMillis() - System.currentTimeMillis();
         }
     }
 
