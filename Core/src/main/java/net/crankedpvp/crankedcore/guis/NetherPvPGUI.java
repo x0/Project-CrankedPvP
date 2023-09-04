@@ -43,10 +43,10 @@ public class NetherPvPGUI {
 
     private GuiItem getJoinQueueItem() {
         return new GuiItem(new ItemBuilder(Material.FIREBALL)
-                .setName("&4&lNether PvP")
+                .setName("&4&lNether Arena 1v1")
                 .setLore(
-                        "&fFight to the death in a 1v1 match at the",
-                        "&fNether Warp Arena",
+                        "&fFight to the death in a 1v1 match",
+                        "&fat the Nether Warp Arena",
                         "",
                         "&cInformation:",
                         "&f• Located at &c/warp nether",
