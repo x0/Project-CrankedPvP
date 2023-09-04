@@ -4,7 +4,6 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
 import de.tr7zw.nbtapi.NBTCompound;
 import de.tr7zw.nbtapi.NBTItem;
-import net.crankedpvp.crankedutils.utils.SortUtils;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -78,6 +77,8 @@ public class SkullUtils {
         if (skullTexture == null) throw new IllegalStateException("Skull Texture cannot be null!");
         return getSkull(DEFAULT_SKULL, skullTexture);
     }
+
+
 
     public static ItemStack getSkullFromPlayer(OfflinePlayer player) {
         ItemStack item = new ItemStack(Material.SKULL_ITEM, 1, (short) 3);

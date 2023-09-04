@@ -61,7 +61,7 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
         message.add("");
         message.add(CC.translate("&e&lDragon Effects"));
         message.add(CC.translate("&e • &fDeal +15% damage to enemies"));
-        message.add(CC.translate("&e • &fEnemies deal 20% less damage to you"));
+        message.add(CC.translate("&e • &fEnemies deal 15% less damage to you"));
         message.add(CC.translate("&e • &fImmune to slowness."));
         message.add(CC.translate("&e • &fChance to reflect silence"));
         message.add("");
@@ -77,7 +77,7 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
         lore.add(CC.translate(""));
         lore.add(CC.translate("&e&lDragon Effects"));
         lore.add(CC.translate("&e • &fDeal +15% damage to enemies"));
-        lore.add(CC.translate("&e • &fEnemies deal 20% less damage to you"));
+        lore.add(CC.translate("&e • &fEnemies deal 15% less damage to you"));
         lore.add(CC.translate("&e • &fImmune to slowness."));
         lore.add(CC.translate("&e • &fChance to reflect silence"));
         //lore.add(CC.translate("&7(&oRequires all 4 dragon set items.&7)"));
@@ -158,6 +158,6 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
 
     @Override
     public int getWeight() {
-        return 2;
+        return 5;
     }
 }

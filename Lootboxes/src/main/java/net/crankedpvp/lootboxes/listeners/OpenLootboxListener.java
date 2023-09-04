@@ -4,6 +4,7 @@ import de.tr7zw.nbtapi.NBTItem;
 import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.crankedutils.utils.RandomUtils;
 import net.crankedpvp.lootboxes.CrankedLootboxes;
+import net.crankedpvp.lootboxes.inventory.HypeboxAnimationInventory;
 import net.crankedpvp.lootboxes.inventory.LuckyBlockAnimationInventory;
 import net.crankedpvp.lootboxes.language.Language;
 import net.crankedpvp.lootboxes.struct.Lootbox;
@@ -54,6 +55,11 @@ public class OpenLootboxListener implements Listener {
             //event.getPlayer().sendMessage(Language.PREFIX.getMessage() + Language.LOOTBOX_OPENED.getMessage().replace("%lootbox%", StringUtils.toNiceString(lootbox.getId())));
             event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.SUCCESSFUL_HIT, 0.5F, 0.5F);
 
+            if(lootbox.getRewardType() == RewardType.HYPEBOX) {
+                HypeboxAnimationInventory hypeboxAnimationInventory = new HypeboxAnimationInventory(event.getPlayer(), lootbox);
+                hypeboxAnimationInventory.getUI().open(event.getPlayer());
+                return;
+            }
             if(lootbox.getRewardType() == RewardType.LUCKY_BLOCK) {
                 LuckyBlockAnimationInventory luckyBlockAnimationInventory = new LuckyBlockAnimationInventory(event.getPlayer(), lootbox);
                 luckyBlockAnimationInventory.getUI().open(event.getPlayer());

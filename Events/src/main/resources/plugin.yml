@@ -6,3 +6,7 @@ website: https://crankedpvp.net/
 depend:
   - CrankedUtils
   - HolographicDisplays
+  - FactionsKore
+  - CrankedDeadMansChest
+  - CrankedPvPTop
+  - CrankedBosses

@@ -78,6 +78,8 @@
         <module>KillCounters</module>
         <module>LunarAPI</module>
         <module>FactionLogs</module>
+        <module>DeadMansChest</module>
+        <module>PvPTop</module>
     </modules>
 
     <properties>
@@ -247,6 +249,11 @@
             </dependency>
             <dependency>
                 <groupId>net.crankedpvp</groupId>
+                <artifactId>PvPTop</artifactId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
+                <groupId>net.crankedpvp</groupId>
                 <artifactId>Staff</artifactId>
                 <version>1.0</version>
             </dependency>
@@ -317,6 +324,16 @@
             </dependency>
             <dependency>
                 <artifactId>Utils</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
+                <artifactId>DeadMansChest</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
+                <artifactId>DTC</artifactId>
                 <groupId>net.crankedpvp</groupId>
                 <version>1.0</version>
             </dependency>

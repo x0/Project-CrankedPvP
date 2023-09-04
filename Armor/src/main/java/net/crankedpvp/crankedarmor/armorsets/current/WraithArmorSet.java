@@ -91,9 +91,9 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword, W
         lore.add(CC.translate("&7&oadvantage."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&d&lWraith Effects"));
+        lore.add(CC.translate("&d • &fDeal +30% damage to enemies."));
+        lore.add(CC.translate("&d • &fEnemies deal 30% less damage to you"));
         lore.add(CC.translate("&d • &fPermanent Speed IV effect."));
-        lore.add(CC.translate("&d • &fDeal +20% damage to enemies."));
-        lore.add(CC.translate("&d • &fEnemies deal 20% less damage to you"));
         lore.add(CC.translate("&d • &fDimensional Rift Ability &7(1.75x dmg)"));
         /*
         lore.add(CC.translate(""));
@@ -119,9 +119,9 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword, W
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&d&lWraith Effects"));
+        message.add(CC.translate("&d • &fDeal +30% damage to enemies."));
+        message.add(CC.translate("&d • &fEnemies deal 30% less damage to you"));
         message.add(CC.translate("&d • &fPermanent Speed IV effect."));
-        message.add(CC.translate("&d • &fDeal +20% damage to enemies."));
-        message.add(CC.translate("&d • &fEnemies deal 20% less damage to you"));
         message.add(CC.translate("&d • &fDimensional Rift Ability &7(1.75x dmg)"));
         /*
         message.add(CC.translate(""));
@@ -207,6 +207,6 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword, W
 
     @Override
     public int getWeight() {
-        return 6;
+        return 8;
     }
 }

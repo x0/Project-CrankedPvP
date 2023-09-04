@@ -20,8 +20,12 @@ public class EventsCommand extends CommandBase {
 
     @Default
     public void baseCommand(Player sender) {
+        this.plugin.getEventsInventory().getNewEventsUI().open(sender);
+        /*
         MainEventsUI mainEventsUI = new MainEventsUI(plugin, sender);
         mainEventsUI.getEventsUI().open(sender);
+
+         */
     }
 
 }

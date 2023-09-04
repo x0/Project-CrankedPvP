@@ -94,10 +94,10 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Swor
         List<String> message = new ArrayList<>();
         message.add("");
         message.add(CC.translate("&3&lAssassin Effects"));
-        message.add(CC.translate("&3 • &fDeal +20% damage to enemies"));
+        message.add(CC.translate("&3 • &fDeal +10% damage to enemies"));
         message.add(CC.translate("&3 • &fDeal +30% damage to enemies from behind"));
         message.add(CC.translate("&3 • &fEnemies deal 10% less damage to you"));
-        message.add(CC.translate("&3 • &fPermanent Speed IV."));
+        message.add(CC.translate("&3 • &fPermanent Speed IV effect."));
         message.add("");
         return message;
     }
@@ -110,10 +110,10 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Swor
         lore.add(CC.translate("&7&ofor a fresh start."));
         lore.add(CC.translate(""));
         lore.add(CC.translate("&3&lAssassin Effects"));
-        lore.add(CC.translate("&3 • &fDeal +20% damage to enemies"));
+        lore.add(CC.translate("&3 • &fDeal +10% damage to enemies"));
         lore.add(CC.translate("&3 • &fDeal +30% damage to enemies from behind"));
         lore.add(CC.translate("&3 • &fEnemies deal 10% less damage to you"));
-        lore.add(CC.translate("&3 • &fPermanent Speed IV."));
+        lore.add(CC.translate("&3 • &fPermanent Speed IV effect."));
         //lore.add(CC.translate("&7(&oRequires all 4 assassin set items.&7)"));
         return lore;
     }
