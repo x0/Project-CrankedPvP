@@ -118,7 +118,7 @@ public class FactionPointsBreakdownInventory {
                 "&f+" + FactionData.Points.STRONHOLD_CONTROL.getPoints() + " &bFaction Points",
                 "",
                 " &f• Total: &e" + this.factionData.getStrongholdHeld(),
-                " &f• Points Gained: &8(&c-" + (this.factionData.getStrongholdHeld() * FactionData.Points.STRONHOLD_CONTROL.getPoints()) + "&8)"
+                " &f• Points Gained: &8(&a+" + (this.factionData.getStrongholdHeld() * FactionData.Points.STRONHOLD_CONTROL.getPoints()) + "&8)"
         ).colorize().build();
     }
 
@@ -127,7 +127,7 @@ public class FactionPointsBreakdownInventory {
                 "&f+" + FactionData.Points.CERBERUS_KILLED.getPoints() + " &bFaction Points",
                 "",
                 " &f• Total: &e" + this.factionData.getCerberusKilled(),
-                " &f• Points Gained: &8(&c-" + (this.factionData.getCerberusKilled() * FactionData.Points.CERBERUS_KILLED.getPoints()) + "&8)"
+                " &f• Points Gained: &8(&a+" + (this.factionData.getCerberusKilled() * FactionData.Points.CERBERUS_KILLED.getPoints()) + "&8)"
         ).colorize().build();
     }
 }
