@@ -99,24 +99,24 @@ public class EventsInventory {
     }
 
     private ItemStack buildKothItemStack() {
-        return new ItemBuilder(Material.WOOL, 1, DyeColor.RED.getWoolData(), "&5&lKing of the Hill",
+        return new ItemBuilder(Material.WOOL, 1, DyeColor.RED.getWoolData(), "&c&lKing of the Hill",
                 "&fCapture a zone for a certain amount of",
                 "&ftime without leaving the zone to become",
                 "&fthe King of the Hill with your team.",
                 "",
-                "&5Information:",
-                " &f• First player on the Zone is the Capper",
-                " &f• Capper leaving the Zone resets progress",
-                " &f• Multiple KOTH locations.",
+                "&cInformation:",
+                " &f• First player on the &cZone &fis the Capper",
+                " &f• Capper leaving the Zone &cresets &fprogress",
+                " &f• Multiple &cKOTH &flocations.",
                 "",
-                "&5Rewards:",
+                "&cRewards:",
                 " &f• 1x KOTH Lootbag",
                 " &f• 1x Random KOTH Piece",
-                " &f• 1x Gain &5+" + FactionData.Points.KOTH_CAPTURE.getPoints() + " &fFaction Points",
+                " &f• 1x Gain &c+" + FactionData.Points.KOTH_CAPTURE.getPoints() + " &fFaction Points",
                 "",
-                "&5Koth Event",
+                "&cKoth Event",
                 " &f• Status: " + getKothIsActive(),
-                " &f• Koth Schedule: &5Every 2 Hours"
+                " &f• Koth Schedule: &cEvery 2 Hours"
         ).colorize().build();
     }
 
