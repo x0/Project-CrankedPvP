@@ -27,12 +27,15 @@ public class ArcadeGUI {
         this.arcadeGui.setDefaultClickAction(event -> event.setCancelled(true));
 
         this.arcadeGui.setItem(4, new GuiItem(getArcadeItem(color), event -> {
+            event.getWhoClicked().closeInventory();
+
             ((Player) event.getWhoClicked()).chat("/warp arcade");
         }));
         Bukkit.getScheduler().scheduleSyncRepeatingTask(ArcadePlugin.getInstance(), () -> {
             color = DyeColor.values()[(color.ordinal() + 1) % DyeColor.values().length];
 
             this.arcadeGui.updateItem(4, new GuiItem(getArcadeItem(color), event -> {
+                event.getWhoClicked().closeInventory();
                 ((Player) event.getWhoClicked()).chat("/warp arcade");
 
             }));

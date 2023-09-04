@@ -158,6 +158,6 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
 
     @Override
     public int getWeight() {
-        return 5;
+        return 3;
     }
 }

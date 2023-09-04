@@ -216,6 +216,6 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
 
     @Override
     public int getWeight() {
-        return 7;
+        return 4;
     }
 }

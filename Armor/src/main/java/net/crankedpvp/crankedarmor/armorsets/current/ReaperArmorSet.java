@@ -172,7 +172,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, W
 
     @Override
     public int getWeight() {
-        return 9;
+        return 6;
     }
 
     private boolean checkDistance(Player player, HellTrapAbility hellTrapAbility) {
