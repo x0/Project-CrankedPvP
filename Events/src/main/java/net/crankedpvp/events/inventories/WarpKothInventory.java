@@ -78,24 +78,24 @@ public class WarpKothInventory {
     }
 
     public void buildWarpKothItem() {
-        this.warpKothItemstack = new ItemBuilder(Material.ENDER_PORTAL_FRAME, "&c&lWarp Koth &7(Information)",
+        this.warpKothItemstack = new ItemBuilder(Material.ENDER_PORTAL_FRAME, "&5&lWarp Koth &7(Information)",
                 "&fThis is a KOTH that runs in an alternate",
                 "&fworld. Keep inventory is enabled, but if",
                 "&fyou die, you cannot return until the next koth",
                 "",
-                "&cInformation:",
-                " &f• Located at &c/warp koth",
-                " &f• Limited to &c1 Life",
+                "&5Information:",
+                " &f• Located at &5/warp koth",
+                " &f• Limited to &51 Life",
                 " &f• Keep Inventory Enabled",
                 "",
-                "&cRewards &7(Upon capture)",
+                "&5Rewards &7(Upon capture)",
                 " &f• 3x Koth Lootbags",
-                " &f• Gain &c+" + FactionData.Points.WARP_KOTH_CAPTURE.getPoints() + " &fFaction Points",
+                " &f• Gain &5+" + FactionData.Points.WARP_KOTH_CAPTURE.getPoints() + " &fFaction Points",
                 "",
-                "&cWarp Koth:",
+                "&5Warp Koth:",
                 " &f• Event Status: " + this.getActiveString(),
                 " &f• Next Event: &a" + this.getNextWarpKothString(),
-                " &f• Captured Last: &c" + this.getLastFactionWon()
+                " &f• Captured Last: &5" + this.getLastFactionWon()
         ).colorize().build();
     }
 
