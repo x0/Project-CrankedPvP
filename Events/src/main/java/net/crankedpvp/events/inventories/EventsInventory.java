@@ -9,6 +9,7 @@ import lombok.Getter;
 import net.crankedpvp.deadmanschest.DeadmansChestPlugin;
 import net.crankedpvp.events.EventsPlugin;
 import net.crankedpvp.events.utils.item.ItemBuilder;
+import net.crankedpvp.pvptop.data.FactionData;
 import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
@@ -17,47 +18,84 @@ import org.bukkit.inventory.ItemStack;
 
 public class EventsInventory {
 
+    private EventsPlugin plugin;
+
     @Getter
     private final Gui newEventsUI;
 
     public EventsInventory(EventsPlugin plugin) {
+        this.plugin = plugin;
         this.newEventsUI = new Gui(1, "Cranked Events");
         this.newEventsUI.setDefaultClickAction(event -> event.setCancelled(true));
 
-        this.newEventsUI.setItem(1, 2, new GuiItem(EventsPlugin.getInstance().getWarpKothInventory().getWarpKothItemstack(), event -> {
-            event.getWhoClicked().closeInventory();
-            EventsPlugin.getInstance().getWarpKothInventory().getUI().open(event.getWhoClicked());
-        }));
-        Bukkit.getScheduler().runTaskTimer(plugin, () -> this.newEventsUI.updateItem(1, 2, new GuiItem(EventsPlugin.getInstance().getWarpKothInventory().getWarpKothItemstack(), event -> {
-            event.getWhoClicked().closeInventory();
-            EventsPlugin.getInstance().getWarpKothInventory().getUI().open(event.getWhoClicked());
-        })), 20L, 20L);
+        this.addAndScheduleCerberusItemStack();
+        this.addAndScheduleWarpKothItemStack();
+        this.addAndScheduleCitadelItemStack();
+        this.addAndScheduleDeadMansChestItemStack();
+        this.addKothItemStack();
 
-        this.newEventsUI.setItem(1, 4, new GuiItem(DeadmansChestPlugin.getInstance().getDeadmansChestInventory().getDeadMansChestItemStack(), event -> {
+    }
+
+    private void addAndScheduleDeadMansChestItemStack() {
+        this.newEventsUI.setItem(1, 3, new GuiItem(DeadmansChestPlugin.getInstance().getDeadmansChestInventory().getDeadMansChestItemStack(), event -> {
             event.getWhoClicked().closeInventory();
             DeadmansChestPlugin.getInstance().getDeadmansChestInventory().getUI().open(event.getWhoClicked());
         }));
-        Bukkit.getScheduler().runTaskTimer(plugin, () -> this.newEventsUI.updateItem(1, 4, new GuiItem(DeadmansChestPlugin.getInstance().getDeadmansChestInventory().getDeadMansChestItemStack(), event -> {
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> this.newEventsUI.updateItem(1, 3, new GuiItem(DeadmansChestPlugin.getInstance().getDeadmansChestInventory().getDeadMansChestItemStack(), event -> {
             event.getWhoClicked().closeInventory();
             DeadmansChestPlugin.getInstance().getDeadmansChestInventory().getUI().open(event.getWhoClicked());
         })), 20L, 20L);
+    }
 
-        this.newEventsUI.setItem(1, 6, new GuiItem(EventsPlugin.getInstance().getCitadelInventory().getCitadelItemStack(), event -> {
+    private void addAndScheduleCitadelItemStack() {
+        this.newEventsUI.setItem(1, 5, new GuiItem(EventsPlugin.getInstance().getCitadelInventory().getCitadelItemStack(), event -> {
             event.getWhoClicked().closeInventory();
             EventsPlugin.getInstance().getCitadelInventory().getUI().open(event.getWhoClicked());
         }));
-        Bukkit.getScheduler().runTaskTimer(plugin, () -> this.newEventsUI.updateItem(1, 6, new GuiItem(EventsPlugin.getInstance().getCitadelInventory().getCitadelItemStack(), event -> {
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> this.newEventsUI.updateItem(1, 5, new GuiItem(EventsPlugin.getInstance().getCitadelInventory().getCitadelItemStack(), event -> {
             event.getWhoClicked().closeInventory();
             EventsPlugin.getInstance().getCitadelInventory().getUI().open(event.getWhoClicked());
         })), 20L, 20L);
+    }
 
-        this.newEventsUI.setItem(1, 8, new GuiItem(this.buildKothItemStack(), event -> {
+    private void addAndScheduleWarpKothItemStack() {
+        this.newEventsUI.setItem(1, 1, new GuiItem(EventsPlugin.getInstance().getWarpKothInventory().getWarpKothItemstack(), event -> {
+            event.getWhoClicked().closeInventory();
+            EventsPlugin.getInstance().getWarpKothInventory().getUI().open(event.getWhoClicked());
+        }));
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> this.newEventsUI.updateItem(1, 1, new GuiItem(EventsPlugin.getInstance().getWarpKothInventory().getWarpKothItemstack(), event -> {
+            event.getWhoClicked().closeInventory();
+            EventsPlugin.getInstance().getWarpKothInventory().getUI().open(event.getWhoClicked());
+        })), 20L, 20L);
+    }
+
+    private void addAndScheduleCerberusItemStack() {
+        this.newEventsUI.setItem(1, 7, new GuiItem(EventsPlugin.getInstance().getCerberusInventory().getCerberusItemStack(), event -> {
+            event.getWhoClicked().closeInventory();
+            EventsPlugin.getInstance().getCerberusInventory().getUI().open(event.getWhoClicked());
+        }));
+        Bukkit.getScheduler().runTaskTimer(plugin, () -> this.newEventsUI.updateItem(1, 7, new GuiItem(EventsPlugin.getInstance().getCerberusInventory().getCerberusItemStack(), event -> {
+            event.getWhoClicked().closeInventory();
+            EventsPlugin.getInstance().getCerberusInventory().getUI().open(event.getWhoClicked());
+        })), 20L, 20L);
+    }
+
+    private void addKothItemStack() {
+        this.newEventsUI.setItem(1, 9, new GuiItem(this.buildKothItemStack(), event -> {
             event.getWhoClicked().closeInventory();
             if(event.getWhoClicked() instanceof Player) {
                 ((Player)event.getWhoClicked()).performCommand("koth gui");
             }
         }));
+    }
 
+    public void updateKothItem() {
+        this.newEventsUI.updateItem(1, 9, new GuiItem(this.buildKothItemStack(), event -> {
+            event.getWhoClicked().closeInventory();
+            if(event.getWhoClicked() instanceof Player) {
+                ((Player)event.getWhoClicked()).performCommand("koth gui");
+            }
+        }));
     }
 
     private ItemStack buildKothItemStack() {
@@ -74,6 +112,7 @@ public class EventsInventory {
                 "&5Rewards:",
                 " &f• 1x KOTH Lootbag",
                 " &f• 1x Random KOTH Piece",
+                " &f• 1x Gain &5+" + FactionData.Points.KOTH_CAPTURE.getPoints() + " &fFaction Points",
                 "",
                 "&5Koth Event",
                 " &f• Status: " + getKothIsActive(),
@@ -88,12 +127,4 @@ public class EventsInventory {
         return "&c&lINACTIVE";
     }
 
-    public void updateKothItem() {
-        this.newEventsUI.updateItem(1, 8, new GuiItem(this.buildKothItemStack(), event -> {
-            event.getWhoClicked().closeInventory();
-            if(event.getWhoClicked() instanceof Player) {
-                ((Player)event.getWhoClicked()).performCommand("koth gui");
-            }
-        }));
-    }
 }
