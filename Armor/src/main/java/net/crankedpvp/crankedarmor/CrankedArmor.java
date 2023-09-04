@@ -101,6 +101,8 @@ public class CrankedArmor extends JavaPlugin {
         this.getServer().getPluginManager().registerEvents(new net.crankedpvp.crankedarmor.bard.listeners.PlayerListener(this), this);
         //this.getServer().getPluginManager().registerEvents(new MageClickSlotListener(), this);
         this.getServer().getPluginManager().registerEvents(this.headlessAbilityManager, this);
+        this.getServer().getPluginManager().registerEvents(new WeightedPvPListener(), this);
+
 
     }
 

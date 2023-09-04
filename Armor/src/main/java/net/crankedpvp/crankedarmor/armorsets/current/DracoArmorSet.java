@@ -251,6 +251,6 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic, We
 
     @Override
     public int getWeight() {
-        return 9;
+        return 3;
     }
 }

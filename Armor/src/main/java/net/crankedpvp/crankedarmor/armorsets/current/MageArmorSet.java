@@ -152,6 +152,6 @@ public class MageArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
 
     @Override
     public int getWeight() {
-        return 98;
+        return 0;
     }
 }

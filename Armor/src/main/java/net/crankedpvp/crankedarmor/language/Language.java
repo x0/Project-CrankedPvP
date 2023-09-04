@@ -21,6 +21,8 @@ public enum Language {
     ADMIN_RELOADED,
     PER_PIECE_HEROIC_REDUCTION,
     HEROIC_WEAPON_DAMAGE_INCREASE,
+    WEIGHTED_PVP_GO_BELOW_0,
+    WEIGHTED_PVP_DAMAGE_MULTIPLIER
     ;
 
     private String value;
