@@ -72,8 +72,8 @@ public class FactionPointsBreakdownInventory {
         return new ItemBuilder(Material.WOOL, 1, DyeColor.RED.getWoolData(), "&aKOTH Capture",
                 "&f+" + FactionData.Points.KOTH_CAPTURE.getPoints() + " &bFaction Points",
                 "",
-                " &f• Total: &e" + this.factionData.getKothsCaptured(),
-                " &f• Points Gained: &8(&a+" + (this.factionData.getKothsCaptured() * FactionData.Points.KOTH_CAPTURE.getPoints()) + "&8)"
+                " &f• Total: &e" + this.factionData.getKothCaptured(),
+                " &f• Points Gained: &8(&a+" + (this.factionData.getKothCaptured() * FactionData.Points.KOTH_CAPTURE.getPoints()) + "&8)"
         ).colorize().build();
     }
 
@@ -81,8 +81,8 @@ public class FactionPointsBreakdownInventory {
         return new ItemBuilder(Material.ENDER_PORTAL_FRAME, "&aWarp KOTH Capture",
                 "&f+" + FactionData.Points.WARP_KOTH_CAPTURE.getPoints() + " &bFaction Points",
                 "",
-                " &f• Total: &e" + this.factionData.getWarpKothsCaptured(),
-                " &f• Points Gained: &8(&a+" + (this.factionData.getWarpKothsCaptured() * FactionData.Points.WARP_KOTH_CAPTURE.getPoints()) + "&8)"
+                " &f• Total: &e" + this.factionData.getWarpKothCaptured(),
+                " &f• Points Gained: &8(&a+" + (this.factionData.getWarpKothCaptured() * FactionData.Points.WARP_KOTH_CAPTURE.getPoints()) + "&8)"
         ).colorize().build();
     }
 
@@ -90,8 +90,8 @@ public class FactionPointsBreakdownInventory {
         return new ItemBuilder(Material.BEACON, "&aCitadel Capture",
                 "&f+" + FactionData.Points.CITADEL_CAPTURE.getPoints() + " &bFaction Points",
                 "",
-                " &f• Total: &e" + this.factionData.getCitadelsCaptured(),
-                " &f• Points Gained: &8(&a+" + (this.factionData.getCitadelsCaptured() * FactionData.Points.CITADEL_CAPTURE.getPoints()) + "&8)"
+                " &f• Total: &e" + this.factionData.getCitadelCaptured(),
+                " &f• Points Gained: &8(&a+" + (this.factionData.getCitadelCaptured() * FactionData.Points.CITADEL_CAPTURE.getPoints()) + "&8)"
         ).colorize().build();
     }
 
@@ -99,8 +99,8 @@ public class FactionPointsBreakdownInventory {
         return new ItemBuilder(Material.ENDER_CHEST, "&aDead Mans Chest Capture",
                 "&f+" + FactionData.Points.DEADMANS_CHEST.getPoints() + " &bFaction Points",
                 "",
-                " &f• Total: &e" + this.factionData.getDeadmansChestCaptured(),
-                " &f• Points Gained: &8(&a+" + (this.factionData.getDeadmansChestCaptured() * FactionData.Points.DEADMANS_CHEST.getPoints()) + "&8)"
+                " &f• Total: &e" + this.factionData.getDeadmansChestCaptures(),
+                " &f• Points Gained: &8(&a+" + (this.factionData.getDeadmansChestCaptures() * FactionData.Points.DEADMANS_CHEST.getPoints()) + "&8)"
         ).colorize().build();
     }
 
@@ -117,8 +117,8 @@ public class FactionPointsBreakdownInventory {
         return new ItemBuilder(Material.BLAZE_POWDER, "&aStronghold Controlled &7(15 Minutes)",
                 "&f+" + FactionData.Points.STRONHOLD_CONTROL.getPoints() + " &bFaction Points",
                 "",
-                " &f• Total: &e" + this.factionData.getStrongholdHeld(),
-                " &f• Points Gained: &8(&a+" + (this.factionData.getStrongholdHeld() * FactionData.Points.STRONHOLD_CONTROL.getPoints()) + "&8)"
+                " &f• Total: &e" + this.factionData.getStrongholdControlled(),
+                " &f• Points Gained: &8(&a+" + (this.factionData.getStrongholdControlled() * FactionData.Points.STRONHOLD_CONTROL.getPoints()) + "&8)"
         ).colorize().build();
     }
 
@@ -126,8 +126,8 @@ public class FactionPointsBreakdownInventory {
         return new ItemBuilder(Material.MONSTER_EGG, "&aCerberus Kills",
                 "&f+" + FactionData.Points.CERBERUS_KILLED.getPoints() + " &bFaction Points",
                 "",
-                " &f• Total: &e" + this.factionData.getCerberusKilled(),
-                " &f• Points Gained: &8(&a+" + (this.factionData.getCerberusKilled() * FactionData.Points.CERBERUS_KILLED.getPoints()) + "&8)"
+                " &f• Total: &e" + this.factionData.getCerberusKills(),
+                " &f• Points Gained: &8(&a+" + (this.factionData.getCerberusKills() * FactionData.Points.CERBERUS_KILLED.getPoints()) + "&8)"
         ).colorize().build();
     }
 }
