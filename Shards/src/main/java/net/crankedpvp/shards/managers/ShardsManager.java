@@ -20,6 +20,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
+import java.io.File;
 import java.util.List;
 import java.util.Queue;
 import java.util.UUID;
@@ -43,6 +44,21 @@ public class ShardsManager extends SaveLoadManager<ShardsUser> {
         this.shardsShopManager = ShardsPlugin.getInstance().getShardsShopManager();
     }
 
+    public ShardsUser getShardsUser(UUID key) {
+        if (containsKey(key.toString())) {
+
+            File file = new File(ShardsPlugin.getInstance().getDataFolder() + "data/", key + ".json");
+            if(!file.exists()) super.load(new File(ShardsPlugin.getInstance().getDataFolder() + "data/", key + ".json"));
+
+            if (containsKey(key.toString())) {
+                addToCache(new ShardsUser(key));
+            }
+        }
+
+        return getFromCache(key.toString());
+    }
+
+    /*
     public ShardsUser getShardsUser(UUID uuid) {
         if (!containsKey(uuid.toString())) {
             ShardsUser shardsUser = new ShardsUser(uuid);
@@ -50,6 +66,8 @@ public class ShardsManager extends SaveLoadManager<ShardsUser> {
         }
         return getFromCache(uuid.toString());
     }
+
+     */
 
     public void onEnable() {
         loadAll();
