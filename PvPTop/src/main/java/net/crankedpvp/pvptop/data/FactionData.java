@@ -1,37 +1,127 @@
 package net.crankedpvp.pvptop.data;
 
 import com.massivecraft.factions.Faction;
-import com.massivecraft.factions.Factions;
 import lombok.Getter;
 import lombok.Setter;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.pvptop.PvPTopAPI;
+import net.crankedpvp.pvptop.PvPTopPlugin;
 import net.crankedpvp.storageutils.struct.NewKeyToSave;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @Getter @Setter
 public class FactionData implements NewKeyToSave<String> {
 
+    private String factionId;
+    private Map<Points, Integer> points;
+
+    public void addPoint(Points points) {
+        if(this.points.containsKey(points)) {
+            int amount = this.points.get(points);
+            amount += 1;
+            this.points.put(points, amount);
+            return;
+        }
+        this.points.put(points, 1);
+    }
+
+    public int calculateAllPoints() {
+        int amount = 0;
+        for(Points points : this.points.keySet()) {
+            if(points == Points.DEATH) {
+                amount -= this.points.get(points);
+                continue;
+            }
+            amount += this.points.get(points) * points.getPoints();
+        }
+        return amount;
+    }
+
+    public FactionData(String factionId) {
+        this.factionId = factionId;
+        this.points = new HashMap<>();
+    }
+
+
+    public int getKills() {
+        return this.points.getOrDefault(Points.KILL, 0);
+    }
+
+    public int getDeaths() {
+        return this.points.getOrDefault(Points.DEATH, 0);
+    }
+
+    public int getStrongholdControlled() {
+        return this.points.getOrDefault(Points.STRONHOLD_CONTROL, 0);
+    }
+
+    public int getCitadelCaptured() {
+        return this.points.getOrDefault(Points.CITADEL_CAPTURE, 0);
+    }
+
+    public int getDeadmansChestCaptures() {
+        return this.points.getOrDefault(Points.DEADMANS_CHEST, 0);
+    }
+
+    public int getWarpKothCaptured() {
+        return this.points.getOrDefault(Points.WARP_KOTH_CAPTURE, 0);
+    }
+
+    public int getKothCaptured() {
+        return this.points.getOrDefault(Points.KOTH_CAPTURE, 0);
+    }
+
+    public int getCerberusKills() {
+        return this.points.getOrDefault(Points.CERBERUS_KILLED, 0);
+    }
+
+    @Override
+    public String getKey() {
+        return this.factionId;
+    }
+
+    @Override
+    public void setKey(String string) {
+        this.factionId = string;
+    }
+
     public enum Points {
-        KOTH_CAPTURE(50),
-        WARP_KOTH_CAPTURE(75),
-        KILL(1),
-        DEATH(1),
-        STRONHOLD_CONTROL(15),
-        DEADMANS_CHEST(100),
-        CERBERUS_KILLED(150),
-        CITADEL_CAPTURE(1000),
+        KOTH_CAPTURE(50, "&d&lKoth Capture"),
+        WARP_KOTH_CAPTURE(75, "&5&lWarp Koth Capture"),
+        KILL(1, "&a&lPlayer Kill"),
+        DEATH(1, "&c&lMember Death"),
+        STRONHOLD_CONTROL(15, "&4&lStronghold Control"),
+        DEADMANS_CHEST(100, "&d&lDead Mans Chest Capture"),
+        CERBERUS_KILLED(150, "&6&lCerberus Slain"),
+        CITADEL_CAPTURE(1000, "&e&lCitadel Capture"),
         ;
 
         @Getter
         private final int points;
-        Points(int points) {
+        @Getter
+        private final  String due;
+        Points(int points, String due) {
             this.points = points;
+            this.due = due;
+        }
+
+        public void add(Faction faction) {
+            FactionData factionData = PvPTopPlugin.getInstance().getPvpTopManager().getOrCreate(faction);
+            String plural = this.getPoints() > 1 ? "points" : "point";
+            for(Player onlinePlayer : faction.getOnlinePlayers()) {
+                onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has gained &a" + this.getPoints() + " &7faction " + plural + " due to " + this.getDue()));
+                onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
+            }
+            factionData.addPoint(this);
         }
     }
 
-    /*
+
+        /*
     public final static transient int KOTH_CAPTURE_POINTS = 50;
     public final static transient int WARP_KOTH_CAPTURE_POINTS = 75;
     public final static transient int KILL_POINTS = 1;
@@ -43,16 +133,8 @@ public class FactionData implements NewKeyToSave<String> {
 
 
      */
-    private String factionId;
-    private int kills;
-    private int deaths;
-    private int kothsCaptured;
-    private int warpKothsCaptured;
-    private int strongholdHeld;
-    private int deadmansChestCaptured;
-    private int citadelsCaptured;
-    private int cerberusKilled;
 
+    /*
     public void addCerberusKilled() {
         Faction faction = Factions.getInstance().getFactionById(this.factionId);
         String plural = Points.CERBERUS_KILLED.getPoints() > 1 ? "points" : "point";
@@ -133,28 +215,5 @@ public class FactionData implements NewKeyToSave<String> {
         this.deadmansChestCaptured += 1;
     }
 
-    public int calculateAllPoints() {
-        return (kills + kothsCaptured + strongholdHeld + deadmansChestCaptured + warpKothsCaptured + cerberusKilled + citadelsCaptured) - deaths;
-    }
-
-    public FactionData(String factionId) {
-        this.factionId = factionId;
-        this.kothsCaptured = 0;
-        this.kills = 0;
-        this.deaths = 0;
-        this.deadmansChestCaptured = 0;
-        this.warpKothsCaptured = 0;
-        this.cerberusKilled = 0;
-        this.citadelsCaptured = 0;
-    }
-
-    @Override
-    public String getKey() {
-        return this.factionId;
-    }
-
-    @Override
-    public void setKey(String string) {
-        this.factionId = string;
-    }
+     */
 }
