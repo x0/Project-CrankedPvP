@@ -89,8 +89,17 @@ public class PvPTopInventory {
         }
         net.crankedpvp.spawners.data.ftop.FactionData factionData = SpawnerPlugin.getInstance().getFactionsTopManager().getFactionData(faction);
         if(factionData == null) {
-            PvPTopPlugin.getInstance().getUpdateLeaderboardTask().update();
-            return null;
+            ItemBuilder itemBuilder = new ItemBuilder(getSkull(faction.getLeader().getName()))
+                    .setName("&3" + faction.getTag() + " &7(Points #" + count + ")")
+                    .setLore(
+                            "",
+                            "&b&lInformation",
+                            " &f• Leader: &3" + faction.getLeader().getName(),
+                            "",
+                            "&b&lStatistics",
+                            " &f• Faction Points: &3" + moneyFormat.format(value.calculateAllPoints())
+                    );
+            return itemBuilder.colorize().build();
         }
         ItemBuilder itemBuilder = new ItemBuilder(getSkull(faction.getLeader().getName()))
                 .setName("&3" + faction.getTag() + " &7(Points #" + count + ")")
