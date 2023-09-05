@@ -8,6 +8,7 @@ import net.crankedpvp.crankedutils.utils.FactionUtils;
 import net.crankedpvp.crankedutils.utils.TimeUtils;
 import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import net.crankedpvp.pvptop.PvPTopAPI;
+import net.crankedpvp.pvptop.data.FactionData;
 import org.bukkit.*;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Firework;
@@ -62,7 +63,7 @@ public class DestroyDeadmansChestListener implements Listener {
         }
 
         if(this.incrementHitsFor(faction)) {
-            PvPTopAPI.getFactionData(faction).addDeadMansChestCapture();
+            PvPTopAPI.getFactionData(faction).addPoint(FactionData.Points.DEADMANS_CHEST);
             this.sendFirework();
             this.manager.stop();
             this.sendMessage(faction, player);
