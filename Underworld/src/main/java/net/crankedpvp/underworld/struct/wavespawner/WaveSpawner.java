@@ -116,7 +116,7 @@ public class WaveSpawner implements NewKeyToSave<Location> {
         switch (this.spawnerStatus) {
             case COUNTDOWN:
                 if (this.timeUntilNextWave == 1) {
-                    if (PVPUtils.getNearbyPlayers(location, 20).isEmpty()) {
+                    if (!location.isChunkLoaded() || PVPUtils.getNearbyPlayers(location, 20).isEmpty()) {
                         this.resetCountdownTime();
                         return;
                     }
