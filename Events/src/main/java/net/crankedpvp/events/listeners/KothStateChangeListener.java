@@ -22,6 +22,10 @@ public class KothStateChangeListener implements Listener {
             this.plugin.getCitadelManager().setActive(true);
             return;
         }
+        if(event.getKoth().getName().equals("Volcanic")) {
+            this.plugin.getWarpKothManager().setActive(true);
+            return;
+        }
         this.plugin.getServer().getScheduler().runTaskLater(this.plugin, () -> this.plugin.getEventsInventory().updateKothItem(), 5L);
     }
 
@@ -30,6 +34,10 @@ public class KothStateChangeListener implements Listener {
         if(event.getKoth() == null) return;
         if(event.getKoth().getName().equals("Citadel")) {
             this.plugin.getCitadelManager().setActive(false);
+            return;
+        }
+        if(event.getKoth().getName().equals("Volcanic")) {
+            this.plugin.getWarpKothManager().setActive(false);
             return;
         }
         this.plugin.getServer().getScheduler().runTaskLater(this.plugin, () -> this.plugin.getEventsInventory().updateKothItem(), 5L);
