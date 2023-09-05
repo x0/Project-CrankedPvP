@@ -70,10 +70,13 @@ public class ShardsManager extends SaveLoadManager<ShardsUser> {
      */
 
     public void onEnable() {
+        /*
         loadAll();
         for (ShardsUser shardsUser : this.getCacheValues()) {
             totalShards += shardsUser.getBalance();
         }
+         */
+        this.totalShards = 0;
     }
 
     public void purchaseItem(UUID uuid, ItemStack item, double price) {
