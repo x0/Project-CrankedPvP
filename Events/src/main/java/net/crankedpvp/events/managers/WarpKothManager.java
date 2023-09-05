@@ -8,6 +8,7 @@ import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class WarpKothManager {
 
@@ -16,24 +17,27 @@ public class WarpKothManager {
         this.plugin = plugin;
         this.active = false;
         this.blockedIPs = new ArrayList<>();
+        this.blockedPlayers = new ArrayList<>();
     }
 
     @Getter
     private final List<Player> recentlyDied = new ArrayList<>();
 
-    @Getter
     private final List<String> blockedIPs;
+    private final List<UUID> blockedPlayers;
 
-    public void addPlayerToBlockedIps(Player player) {
-        this.plugin.getWarpKothManager().getBlockedIPs().add(player.getAddress().getAddress().getHostAddress());
+    public void banPlayerFromWarpKoth(Player player) {
+        this.blockedIPs.add(player.getAddress().getAddress().getHostAddress());
+        this.blockedPlayers.add(player.getUniqueId());
     }
 
-    public void removePlayerFromBlockedIps(Player player) {
-        this.plugin.getWarpKothManager().getBlockedIPs().remove(player.getAddress().getAddress().getHostAddress());
+    public void unbanPlayerFromWarpKoth(Player player) {
+        this.blockedIPs.remove(player.getAddress().getAddress().getHostAddress());
+        this.blockedPlayers.remove(player.getUniqueId());
     }
 
-    public boolean canPlayerGoToWarp(Player player) {
-        return blockedIPs.contains(player.getAddress().getAddress().getHostAddress());
+    public boolean isPlayerBannedFromWarpKoth(Player player) {
+        return blockedIPs.contains(player.getAddress().getAddress().getHostAddress()) || blockedPlayers.contains(player.getUniqueId());
     }
 
     @Getter @Setter
