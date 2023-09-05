@@ -28,7 +28,7 @@ public class UpdateLeaderboardTask extends BukkitRunnable {
 
     public void update() {
         this.sortedFactionData = new ArrayList<>(this.plugin.getPvpTopManager().getCacheValues());
-        this.sortedFactionData.sort(Comparator.comparingInt(FactionData::getKills));
+        this.sortedFactionData.sort(Comparator.comparingInt(FactionData::calculateAllPoints));
         Collections.reverse(this.sortedFactionData);
         PvPTopPlugin.getInstance().updateInventory();
     }
