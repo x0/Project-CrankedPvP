@@ -19,7 +19,18 @@ public class WarpKothManager {
     }
 
     @Getter
+    private final List<Player> recentlyDied = new ArrayList<>();
+
+    @Getter
     private final List<String> blockedIPs;
+
+    public void addPlayerToBlockedIps(Player player) {
+        this.plugin.getWarpKothManager().getBlockedIPs().add(player.getAddress().getAddress().getHostAddress());
+    }
+
+    public void removePlayerFromBlockedIps(Player player) {
+        this.plugin.getWarpKothManager().getBlockedIPs().remove(player.getAddress().getAddress().getHostAddress());
+    }
 
     public boolean canPlayerGoToWarp(Player player) {
         return blockedIPs.contains(player.getAddress().getAddress().getHostAddress());

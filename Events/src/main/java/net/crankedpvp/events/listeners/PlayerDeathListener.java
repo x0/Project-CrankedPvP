@@ -19,7 +19,8 @@ public class PlayerDeathListener implements Listener {
     public void playerDeath(PlayerDeathEvent event) {
         if(event.getEntity() == null) return;
         if(!event.getEntity().getWorld().equals(Bukkit.getWorld("world_koth"))) return;
-        this.plugin.getWarpKothManager().getBlockedIPs().add(event.getEntity().getAddress().getAddress().getHostAddress());
         event.getEntity().sendMessage(CC.translate("&5&lWarp Koth &8" + Arrow.arrow() + " &cYou have been death banned from /warp koth until the next event"));
+        this.plugin.getWarpKothManager().getRecentlyDied().add(event.getEntity());
+        this.plugin.getServer().getScheduler().runTaskLater(this.plugin, () -> this.plugin.getWarpKothManager().getRecentlyDied().remove(event.getEntity()), 3 * 20L);
     }
 }

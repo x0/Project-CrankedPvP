@@ -13,6 +13,7 @@ import net.crankedpvp.events.inventories.EventsInventory;
 import net.crankedpvp.events.inventories.WarpKothInventory;
 import net.crankedpvp.events.listeners.KothStateChangeListener;
 import net.crankedpvp.events.listeners.PlayerDeathListener;
+import net.crankedpvp.events.listeners.PlayerTeleportListener;
 import net.crankedpvp.events.managers.CerberusManager;
 import net.crankedpvp.events.managers.CitadelManager;
 import net.crankedpvp.events.managers.WarpKothManager;
@@ -127,6 +128,7 @@ public class EventsPlugin extends JavaPlugin {
         PluginManager pluginManager = this.getServer().getPluginManager();
         pluginManager.registerEvents(new KothStateChangeListener(this), this);
         pluginManager.registerEvents(new PlayerDeathListener(this), this);
+        pluginManager.registerEvents(new PlayerTeleportListener(this), this);
     }
 
 
