@@ -24,7 +24,7 @@ public class PlayerTeleportListener implements Listener {
         World kothWorld = Bukkit.getWorld("world_koth");
 
         if(!event.getFrom().getWorld().equals(kothWorld) && event.getTo().getWorld().equals(kothWorld)) {
-            if(!this.plugin.getWarpKothManager().isPlayerBannedFromWarpKoth(event.getPlayer())) {
+            if(this.plugin.getWarpKothManager().isPlayerBannedFromWarpKoth(event.getPlayer())) {
                 event.getPlayer().sendMessage(CC.translate("&5&lWarp Koth &8" + Arrow.arrow() + " &cYou are currently death banned from this warp!"));
                 event.getPlayer().playSound(event.getPlayer().getLocation(), Sound.ANVIL_LAND, 1.0f, 1.0f);
                 return;
