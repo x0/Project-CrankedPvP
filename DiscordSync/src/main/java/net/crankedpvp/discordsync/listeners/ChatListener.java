@@ -78,7 +78,7 @@ public class ChatListener implements Listener {
                 Bukkit.getScheduler().runTask(this.plugin, () -> nitroBoosterList.addAll(toAddBoosters));
                 Bukkit.getScheduler().runTask(this.plugin, () -> youtuberList.addAll(toAddYoutubers));
                 Bukkit.getScheduler().runTask(this.plugin, () -> famousList.addAll(toAddFamous));
-                Bukkit.getScheduler().runTaskLaterAsynchronously(this.plugin, () -> {
+                Bukkit.getScheduler().runTaskLater(this.plugin, () -> {
                     for (Player player : Bukkit.getOnlinePlayers()) {
                         checkPermissions(player);
                     }
