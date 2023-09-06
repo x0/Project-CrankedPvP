@@ -38,6 +38,7 @@ public class LootPreviewGUI {
 
         for(ItemStack itemStack : LootTableAPI.getAllLootFromLootTable(LootTableType.valueOf(type.name()))) {
             this.cratePreviewInventory.addItem(new GuiItem(itemStack, event -> {
+                event.getWhoClicked().sendMessage(CC.Gray + "All items in this crate have a same chance to be pulled.");
                 if(event.getWhoClicked().isOp()) event.getWhoClicked().getInventory().addItem(itemStack);
             }));
         }
