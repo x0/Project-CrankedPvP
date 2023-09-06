@@ -147,10 +147,10 @@ public class QueueListener implements Listener
             return;
         }
         if (!fPlayer.getFaction().isWilderness()) {
-            Bukkit.broadcastMessage(BryUtil.color("&c&lWildPvP &7- &f" + player.getName() + "&7 (&a&n" + FactionUtils.getFaction(player).getOnlinePlayers().size() + "&f Online&7) has created a &n/pvp match&7. &cDefeat them!"));
+            Bukkit.broadcastMessage(BryUtil.color("&a&lWildPvP &8➥ &f" + player.getName() + "&7 (&a&n" + FactionUtils.getFaction(player).getOnlinePlayers().size() + "&f Online&7) has created a &n/pvp match&7. &cDefeat them!"));
         }
         else {
-            Bukkit.broadcastMessage(BryUtil.color("&c&lWildPvP &7- &f" + player.getName() + " has created a &n/pvp match&7. &cDefeat them!"));
+            Bukkit.broadcastMessage(BryUtil.color("&a&lWildPvP &8➥ &f" + player.getName() + " &7has created a &n/pvp match&7. &cDefeat them!"));
         }
     }
 
@@ -170,7 +170,6 @@ public class QueueListener implements Listener
         }
 
         if (item != null && item.hasItemMeta() && item.getItemMeta().getDisplayName() != null && item.getItemMeta().getDisplayName().equalsIgnoreCase(CC.translate("&6&l1v1 Cage Match"))) {
-            //player.openInventory(new MatchSettingsMenu(player, this.plugin).getInventory());
             player.closeInventory();
             player.chat("/1v1");
             return;

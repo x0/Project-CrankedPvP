@@ -1,5 +1,5 @@
 name: CrankedWildPvP
-main: com.astropvp.wildpvp.AstroWildPvP
+main: com.cosmicpvp.cosmicwildpvp.WildPvPPlugin
 version: 1.0-DEV
 commands:
   wildpvp:

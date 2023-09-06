@@ -84,6 +84,7 @@ public class QueueManager
         }
         if (!FactionUtils.getFactionAt(host.getLocation()).isWilderness()) {
             host.sendMessage(CC.translate("&c&l(!)&c You cannot create a pvp match here."));
+            return;
         }
         final SingleWildQueue queue = new SingleWildQueue(host);
         queue.setTimeInitiated(System.currentTimeMillis());

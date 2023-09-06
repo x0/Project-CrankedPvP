@@ -1,6 +1,5 @@
 package com.cosmicpvp.cosmicwildpvp.util;
 
-import com.earth2me.essentials.Essentials;
 import com.google.common.collect.Lists;
 import org.bukkit.*;
 import org.bukkit.block.Block;
@@ -168,16 +167,7 @@ public class BryUtil
         return removeNulls(contents);
     }
 
-    public static ItemStack findEssItem(final String itemName) {
-        try {
-            final Essentials ess = (Essentials)Bukkit.getPluginManager().getPlugin("Essentials");
-            return ess.getItemDb().get(itemName);
-        }
-        catch (Exception e) {
-            System.out.println("could not find item: " + itemName);
-            return null;
-        }
-    }
+
 
     public static List getNearbyPlayers(Player player, int radius) {
         return player.getNearbyEntities((double)radius, (double)radius, (double)radius).stream().filter((entity) -> entity instanceof Player).map((entity) -> (Player)entity).collect(Collectors.toList());

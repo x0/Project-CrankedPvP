@@ -141,12 +141,7 @@ public class SingleWildQueue
         WildPvPPlugin.getInstance().getQueueManager().removeExisitingQueue(this);
     }
 
-    protected static int getSecondsLEftSinceTabbed(final Player pl) {
-        if (pl.hasMetadata("cl_combat") && pl.getMetadata("cl_combat").get(0) != null) {
-            return (int)(15000L - System.currentTimeMillis() - pl.getMetadata("cl_combat").get(0).asLong()) / 1000;
-        }
-        return 0;
-    }
+
 
     public Map<UUID, Location> getPreviousLocationMap() {
         return this.previousLocationMap;

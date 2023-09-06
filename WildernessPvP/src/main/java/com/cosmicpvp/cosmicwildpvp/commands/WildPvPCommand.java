@@ -30,20 +30,20 @@ public class WildPvPCommand implements CommandExecutor, Listener
         }
         final Player player = (Player)sender;
         if (args.length == 0) {
-            if (((Player)sender).hasMetadata("cl_combat")) {
-                final long time = ((Player)sender).getMetadata("cl_combat").get(0).asLong();
-                final long timeSince = System.currentTimeMillis() - time;
-                if (timeSince < TimeUnit.SECONDS.toMillis(22L)) {
-                    sender.sendMessage(CC.translate("&c&l(!)&c You must be out of combat for at least 7 seconds before entering the Wild PvP Queue!"));
-                    return true;
-                }
-            }
             this.plugin.getQueueManager().openQueueInventory(player);
             return true;
         }
+
+        if (args[0].equalsIgnoreCase("top")) {
+            ((Player)sender).chat("/pvptop");
+            return true;
+        }
+
         if (!args[0].equalsIgnoreCase("leave")) {
             return true;
         }
+
+
         final SingleWildQueue queue = this.plugin.getQueueManager().getQueueByHost(player);
         if (queue == null) {
             BryUtil.sendMessage((CommandSender)player, "&c&l(!)&c You are not in the &lWild PvP Queue&c.");
