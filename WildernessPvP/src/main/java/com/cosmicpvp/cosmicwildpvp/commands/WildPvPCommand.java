@@ -1,9 +1,9 @@
 package com.cosmicpvp.cosmicwildpvp.commands;
 
-import com.cosmicpvp.cosmicutils.utils.CC;
 import com.cosmicpvp.cosmicwildpvp.WildPvPPlugin;
 import com.cosmicpvp.cosmicwildpvp.queue.SingleWildQueue;
 import com.cosmicpvp.cosmicwildpvp.util.BryUtil;
+import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;

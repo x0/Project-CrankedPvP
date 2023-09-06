@@ -7,7 +7,6 @@ import com.cosmicpvp.cosmicwildpvp.queue.QueueManager;
 import com.cosmicpvp.cosmicwildpvp.settings.CagesSetting;
 import com.cosmicpvp.cosmicwildpvp.settings.MatchSetting;
 import com.google.common.collect.Lists;
-import org.arkhamnetwork.Arkkit.Arkkit;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.command.CommandExecutor;
@@ -26,12 +25,10 @@ public class WildPvPPlugin extends JavaPlugin
     private static WildPvPPlugin instance;
     private QueueManager queueManager;
     private List<MatchSetting> settingList;
-    private com.cosmicpvp.cosmicwildpvp.Cages cages;
 
     public void onEnable() {
         WildPvPPlugin.instance = this;
         this.queueManager = new QueueManager(this);
-        this.cages = new com.cosmicpvp.cosmicwildpvp.Cages(this);
         (this.settingList = Lists.newArrayList()).add(new CagesSetting());
         Bukkit.getPluginManager().registerEvents((Listener)new QueueListener(this), (Plugin)this);
         Bukkit.getPluginManager().registerEvents((Listener)new MenuListener(), (Plugin)this);
@@ -50,7 +47,6 @@ public class WildPvPPlugin extends JavaPlugin
     }
 
     public static void tpNow(final Player player, final Location loc) {
-        player.setMetadata("queuedTeleportPass", (MetadataValue)new FixedMetadataValue((Plugin)Arkkit.get(), (Object)true));
         player.teleport(loc, PlayerTeleportEvent.TeleportCause.UNKNOWN);
     }
 
@@ -62,9 +58,6 @@ public class WildPvPPlugin extends JavaPlugin
         return this.settingList;
     }
 
-    public com.cosmicpvp.cosmicwildpvp.Cages getCages() {
-        return this.cages;
-    }
 
     public static WildPvPPlugin getInstance() {
         return WildPvPPlugin.instance;

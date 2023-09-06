@@ -1,14 +1,16 @@
 package com.cosmicpvp.cosmicwildpvp.queue;
 
 
-import com.cosmicpvp.cosmicutils.utils.CC;
-import com.cosmicpvp.cosmicutils.utils.WorldGuardUtils;
+
 import com.cosmicpvp.cosmicwildpvp.WildPvPPlugin;
 import com.cosmicpvp.cosmicwildpvp.event.QueueCreateEvent;
 import com.cosmicpvp.cosmicwildpvp.event.QueueRemoveEvent;
 import com.cosmicpvp.cosmicwildpvp.util.BryUtil;
 import com.cosmicpvp.cosmicwildpvp.util.InventoryUpdateTask;
 import com.google.common.collect.Lists;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.FactionUtils;
+import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import org.bukkit.*;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -75,17 +77,13 @@ public class QueueManager
 
     public void createNewQueue(final Player host, final boolean cages) {
         for (final Player p : Bukkit.getOnlinePlayers()) {
-            if (host.getLocation().getChunk() == p.getLocation().getChunk() && p.getPlayer().getName() != host.getName()) {
+            if (host.getLocation().getChunk() == p.getLocation().getChunk() && !p.getPlayer().getName().equals(host.getName())) {
                 host.sendMessage(CC.translate("&c&l(!)&c You cannot create a pvp match when there is someone else standing in the same chunk as you."));
                 return;
             }
         }
-        if (WorldGuardUtils.inRegion(host.getLocation(), "__global__") && WorldGuardUtils.getRegionsIn(host.getPlayer().getLocation()).size() != 1) {
-            return;
-        }
-        if (!WorldGuardUtils.isPvPEnabled(host.getLocation())) {
-            host.sendMessage(CC.translate("&cYou cannot create a pvp here."));
-            return;
+        if (!FactionUtils.getFactionAt(host.getLocation()).isWilderness()) {
+            host.sendMessage(CC.translate("&c&l(!)&c You cannot create a pvp match here."));
         }
         final SingleWildQueue queue = new SingleWildQueue(host);
         queue.setTimeInitiated(System.currentTimeMillis());

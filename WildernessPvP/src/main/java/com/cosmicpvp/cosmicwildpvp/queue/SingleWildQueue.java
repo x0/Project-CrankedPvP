@@ -1,7 +1,5 @@
 package com.cosmicpvp.cosmicwildpvp.queue;
 
-import com.cosmicpvp.cosmicutils.utils.TimeUtils;
-import com.cosmicpvp.cosmicwildpvp.Cages;
 import com.cosmicpvp.cosmicwildpvp.WildPvPPlugin;
 import com.cosmicpvp.cosmicwildpvp.util.BryUtil;
 import com.cosmicpvp.cosmicwildpvp.util.InvincibilityTimer;
@@ -10,6 +8,7 @@ import com.google.common.collect.Maps;
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
 import com.massivecraft.factions.iface.RelationParticipator;
+import net.crankedpvp.crankedutils.utils.TimeUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -128,12 +127,9 @@ public class SingleWildQueue
     }
 
     public void showChunkBorder() {
-        if (this.cageMatch) {
-            WildPvPPlugin.getInstance().getCages().spawnCage(this.host.getLocation().getChunk(), this.host.getLocation().getBlockY());
-        }
-        else {
+
             BryUtil.getChunkBorderLocations(this.creationLocation, 3).forEach(loc -> this.host.sendBlockChange(loc, Material.STAINED_GLASS, (byte)14));
-        }
+
     }
 
     public int getUptime() {
@@ -142,7 +138,6 @@ public class SingleWildQueue
 
     public void endSuccesfully() {
         this.state = QueueState.END;
-        Cages.noClaimUntil.put(this.creationLocation.getChunk(), System.currentTimeMillis() + 90000L);
         WildPvPPlugin.getInstance().getQueueManager().removeExisitingQueue(this);
     }
 

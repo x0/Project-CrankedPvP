@@ -1,8 +1,6 @@
 package com.cosmicpvp.cosmicwildpvp.listeners;
 
-import com.cosmicpvp.cosmicutils.utils.CC;
-import com.cosmicpvp.cosmicutils.utils.FactionUtils;
-import com.cosmicpvp.cosmicwildpvp.Cages;
+import net.crankedpvp.crankedutils.utils.CC;
 import com.cosmicpvp.cosmicwildpvp.WildPvPPlugin;
 import com.cosmicpvp.cosmicwildpvp.event.QueueCreateEvent;
 import com.cosmicpvp.cosmicwildpvp.event.QueueRemoveEvent;
@@ -15,6 +13,7 @@ import com.massivecraft.factions.Board;
 import com.massivecraft.factions.FPlayer;
 import com.massivecraft.factions.FPlayers;
 import com.massivecraft.factions.event.LandClaimEvent;
+import net.crankedpvp.crankedutils.utils.FactionUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Chunk;
@@ -62,18 +61,6 @@ public class QueueListener implements Listener
         }
     }
 
-    @EventHandler
-    public void onPlayerJoin(final PlayerJoinEvent event) {
-        final Player player = event.getPlayer();
-        final Chunk chunk = player.getLocation().getChunk();
-        if (Cages.noClaimUntil.containsKey(chunk)) {
-            final long expire = Cages.noClaimUntil.get(chunk);
-            final long now = System.currentTimeMillis();
-            if (expire > now) {
-                WildPvPPlugin.tpNow(player, WildPvPPlugin.getInstance().getSpawnLocation());
-            }
-        }
-    }
 
     @EventHandler
     public void onPlayerCommand(final PlayerCommandPreprocessEvent event) {
@@ -100,80 +87,13 @@ public class QueueListener implements Listener
         if (this.plugin.getQueueManager().getQueueByChunk(chunk) != null) {
             BryUtil.sendMessage((CommandSender)fPlayer.getPlayer(), "&c&l(!)&c You cannot claim this land during a &lPvP Queue.");
             event.setCancelled(true);
-            return;
         }
-        if (Cages.noClaimUntil.containsKey(chunk)) {
-            final long expire = Cages.noClaimUntil.get(chunk);
-            final long now = System.currentTimeMillis();
-            if (expire > now) {
-                event.setCancelled(true);
-                BryUtil.sendMessage((CommandSender)fPlayer.getPlayer(), "&c&l(!)&c You cannot claim this land during a &lPvP Queue.");
-            }
-        }
+
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void onPlayerInteract(final PlayerInteractEvent event) {
-        final Player player = event.getPlayer();
-        final Chunk chunk = event.getPlayer().getLocation().getChunk();
-        if (event.hasItem() && (event.getItem().getType().name().contains("BANNER") || event.getItem().getType().name().contains("PICKAXE")) && (Cages.noClaimUntil.containsKey(chunk) || this.plugin.getQueueManager().getQueueByChunk(chunk) != null)) {
-            final long expire = Cages.noClaimUntil.get(chunk);
-            final long now = System.currentTimeMillis();
-            if (expire > now) {
-                event.setCancelled(true);
-            }
-        }
-    }
 
-    @EventHandler(priority = EventPriority.LOW)
-    public void onEntityExplode(final EntityExplodeEvent event) {
-        boolean shouldClear = false;
-        for (final Block block : event.blockList()) {
-            final Chunk chunk = block.getLocation().getChunk();
-            if (Cages.noClaimUntil.containsKey(chunk)) {
-                final long expire = Cages.noClaimUntil.get(chunk);
-                final long now = System.currentTimeMillis();
-                if (expire > now) {
-                    event.setYield(0.0f);
-                    event.setCancelled(true);
-                    shouldClear = true;
-                    break;
-                }
-                continue;
-            }
-        }
-        if (shouldClear) {
-            event.blockList().clear();
-        }
-    }
 
-    @EventHandler
-    public void onBlockPlace(final BlockPlaceEvent event) {
-        final Player player = event.getPlayer();
-        final Chunk chunk = event.getBlock().getChunk();
-        if (Cages.noClaimUntil.containsKey(chunk)) {
-            final long expire = Cages.noClaimUntil.get(chunk);
-            final long now = System.currentTimeMillis();
-            if (expire > now) {
-                BryUtil.sendMessage((CommandSender)player, "&c&l(!)&c You cannot build in this land during a &lPvP Match.");
-                event.setCancelled(true);
-            }
-        }
-    }
 
-    @EventHandler
-    public void onBlockBreak(final BlockBreakEvent event) {
-        final Player player = event.getPlayer();
-        final Chunk chunk = event.getBlock().getChunk();
-        if (Cages.noClaimUntil.containsKey(chunk)) {
-            final long expire = Cages.noClaimUntil.get(chunk);
-            final long now = System.currentTimeMillis();
-            if (expire > now) {
-                BryUtil.sendMessage((CommandSender)player, "&c&l(!)&c You cannot build in this land during a &lPvP Match.");
-                event.setCancelled(true);
-            }
-        }
-    }
 
     @EventHandler
     public void onEntityDamage(final EntityDamageEvent event) {
@@ -198,37 +118,8 @@ public class QueueListener implements Listener
         if (!queue.isCageMatch() || queue.getState() == QueueState.CANCELLED) {}
     }
 
-    @EventHandler(priority = EventPriority.LOW)
-    public void onFactionBanner(final PlayerInteractEvent event) {
-        final Player player = event.getPlayer();
-        final Chunk chunk = player.getLocation().getChunk();
-        if (Cages.noClaimUntil.containsKey(chunk) && event.hasItem() && (event.getItem().getType().name().contains("BANNER") || event.getItem().getType() == Material.DIAMOND_PICKAXE)) {
-            final long expire = Cages.noClaimUntil.get(chunk);
-            final long now = System.currentTimeMillis();
-            if (expire > now) {
-                event.setCancelled(true);
-            }
-        }
-    }
 
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void onPlayerTpIn(final PlayerTeleportEvent event) {
-        final Player player = event.getPlayer();
-        final Chunk chunk = event.getTo().getChunk();
-        final SingleWildQueue queue = this.plugin.getQueueManager().getQueueByChunk(chunk);
-        if (player.isOp() || player.hasPermission("factions.teleport.bypass")) {
-            return;
-        }
-        if (Cages.noClaimUntil.containsKey(chunk) && (queue == null || queue.getState() == QueueState.END)) {
-            final long expire = Cages.noClaimUntil.get(chunk);
-            final long now = System.currentTimeMillis();
-            if (expire > now) {
-                final String state = (event.getCause() == PlayerTeleportEvent.TeleportCause.ENDER_PEARL) ? "enderpearl" : "teleport";
-                BryUtil.sendMessage((CommandSender)player, "&c&l(!)&c You cannot " + state + " in this chunk while there is a cage match active.");
-                event.setCancelled(true);
-            }
-        }
-    }
+
 
     @EventHandler
     public void onPlayerQuit(final PlayerQuitEvent event) {

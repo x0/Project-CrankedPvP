@@ -1,10 +1,10 @@
 package com.cosmicpvp.cosmicwildpvp.menus;
 
-import com.cosmicpvp.cosmicutils.utils.CC;
 import com.cosmicpvp.cosmicwildpvp.WildPvPPlugin;
 import com.cosmicpvp.cosmicwildpvp.settings.CagesSetting;
 import com.cosmicpvp.cosmicwildpvp.util.Menu;
 import com.google.common.collect.Lists;
+import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
