@@ -120,7 +120,7 @@ public class CrankedCore extends JavaPlugin {
         this.proxyPatchTask.runTaskTimer(this, 80L, 20L);
         this.protocolFix();
 
-        this.getServer().getScheduler().runTaskLater(this, CitizensReload::reloadCitizens, 8 * 20L);
+        this.getServer().getScheduler().runTaskLater(this, CitizensReload::reloadCitizens, 10 * 20L);
 
         this.helmetSkinManager = new HelmetSkinManager();
         this.helmetSkinManager.load(this);
