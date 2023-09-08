@@ -128,6 +128,7 @@ public class TimeTraveler extends AdminItem implements Interactable {
         if (event.getPlayer() == null) return;
         if (event.getCause() == null) return;
         if (event.getCause() == PlayerTeleportEvent.TeleportCause.ENDER_PEARL) return;
+        if (!this.abilityManager.getTimeTravellers().containsKey(event.getPlayer().getUniqueId())) return;
         this.abilityManager.getTimeTravellers().remove(event.getPlayer().getUniqueId());
         Language.TIME_TRAVEL_CANCELED_BECAUSE_TELEPORT.send(event.getPlayer());
     }
