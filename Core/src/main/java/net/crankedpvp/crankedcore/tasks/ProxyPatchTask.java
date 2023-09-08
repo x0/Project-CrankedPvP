@@ -54,11 +54,16 @@ public class ProxyPatchTask extends BukkitRunnable {
                 "plezz",
                 "doglover1",
                 "apesh1t",
+
                 "sistertoucher",
                 "ravagedpvp",
                 "slennn",
                 "qrack",
                 "tantra",
+                "cloutexe",
+                "MWKD",
+                "Punco",
+                "NeeeGuh",
                 "juicyass",
                 "mwkd",
                 "meong",
@@ -66,6 +71,26 @@ public class ProxyPatchTask extends BukkitRunnable {
                 "fpsproblems",
                 "thebetterpvper",
                 "ohzesmypet",
+
+                "americol",
+                "brillo",
+                "isnipe",
+                "Spirtax",
+                "Got_Strafed",
+                "_OUO",
+                "FindMyDad",
+                "Heartality",
+                "OwenerkoSK",
+                "WhippingCream69",
+                "Poneyboy",
+                "jefferywest",
+                "rankcolors",
+                "xlukos",
+                "folkz",
+                "folkz_",
+                "josh_420",
+
+
                 "revclts",
                 "xeyshh",
                 "_Caramelii",
@@ -149,7 +174,11 @@ public class ProxyPatchTask extends BukkitRunnable {
                 "CraLey",
                 "1eyn",
                 "hwurt",
-                "Eniva"
+                "Eniva",
+                "Blezzed",
+                "doglover123",
+                "Slurrs",
+                ""
 
 
         );
