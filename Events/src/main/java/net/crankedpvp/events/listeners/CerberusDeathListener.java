@@ -1,0 +1,42 @@
+package net.crankedpvp.events.listeners;
+
+import com.massivecraft.factions.Faction;
+import net.crankedpvp.bosses.bosses.Cerberus;
+import net.crankedpvp.bosses.events.BossDeathEvent;
+import net.crankedpvp.bosses.struct.Boss;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.FactionUtils;
+import net.crankedpvp.events.EventsPlugin;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+
+public class CerberusDeathListener implements Listener {
+
+    private final EventsPlugin plugin;
+    public CerberusDeathListener(EventsPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    @EventHandler
+    public void onBossDeath(BossDeathEvent event) {
+        if(event.getEntity() == null) return;
+
+        Boss boss = event.getBoss();
+        if(!(boss instanceof Cerberus)) return;
+
+        if(event.getKiller() == null) {
+            event.setCancelled(true);
+            return;
+        }
+
+        Player killer = event.getKiller();
+        Faction killerFaction = FactionUtils.getFaction(killer);
+        this.plugin.getCerberusManager().setLastFactionCaptured(killerFaction);
+
+        Bukkit.broadcastMessage(CC.translate("&6&lCERBERUS HAS BEEN SLAIN"));
+
+
+    }
+}
