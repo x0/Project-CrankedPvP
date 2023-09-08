@@ -58,6 +58,14 @@ public class NetherPvPQueueManager {
         return null;
     }
 
+    public void resetQueue() {
+        this.pvpQueue.clear();
+    }
+
+    public void restArena() {
+        this.playersInPvpArena.clear();
+    }
+
     public boolean isArenaEmpty() {
         return this.playersInPvpArena.isEmpty();
     }

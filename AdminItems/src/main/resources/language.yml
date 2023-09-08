@@ -21,6 +21,7 @@ TIME_TRAVEL_DIED: "&5&lTIME TRAVELER:&5 Since you died you will no longer be tel
 TIME_TRAVEL_TIME: "&5&lTIME TRAVELER:&5 You will teleported back to your previous location in &7%time% seconds&5."
 TIME_TRAVEL_USED: "&5&lTIME TRAVELER:&5 You have used a time traveler, you will be teleported back in &7%time% seconds&5."
 TIME_TRAVEL_ENDED: "&5&lTIME TRAVELER:&5 You have been teleported back to your previous location!"
+TIME_TRAVEL_CANCELED_BECAUSE_TELEPORT: "&5&lTIME TRAVELER:&5 Your time traveler was canceled!"
 
 GRAPPLED_ENEMY: "&b&lGRAPPLING HOOK:&b You have grappled &7%enemy% &btowards you!"
 GRAPPLED_BY_PLAYER: "&b&lGRAPPLING HOOK:&b You have been grappled towards %player%&b!"

@@ -2,6 +2,7 @@ package net.crankedpvp.crankedcore.commands;
 
 import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
+import me.mattstudios.mf.annotations.Permission;
 import me.mattstudios.mf.annotations.SubCommand;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedcore.CrankedCore;
@@ -9,6 +10,7 @@ import net.crankedpvp.crankedcore.guis.NetherPvPGUI;
 import net.crankedpvp.crankedcore.struct.netherpvp.NetherPvPQueueManager;
 import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 @Command("netherpvp")
@@ -43,5 +45,23 @@ public class NetherPvPCommand extends CommandBase {
             }
             this.netherPvPQueueManager.endMatch(oposingPlayer, sender);
         }
+    }
+
+    @SubCommand("resetqueue")
+    @Permission("cranked.admin")
+    public void resetQueue(CommandSender sender) {
+       this.netherPvPQueueManager.resetQueue();
+    }
+
+    @SubCommand("resetqueue")
+    @Permission("cranked.admin")
+    public void resetArenaPlayers(CommandSender sender) {
+        this.netherPvPQueueManager.restArena();
+    }
+
+    @SubCommand("cancelMatch")
+    @Permission("cranked.admin")
+    public void cancelMatch(CommandSender sender) {
+        this.netherPvPQueueManager.cancelMatch();
     }
 }
