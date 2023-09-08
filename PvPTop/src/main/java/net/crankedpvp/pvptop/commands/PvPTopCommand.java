@@ -2,10 +2,7 @@ package net.crankedpvp.pvptop.commands;
 
 import com.massivecraft.factions.Faction;
 import com.massivecraft.factions.Factions;
-import me.mattstudios.mf.annotations.Command;
-import me.mattstudios.mf.annotations.Completion;
-import me.mattstudios.mf.annotations.Default;
-import me.mattstudios.mf.annotations.SubCommand;
+import me.mattstudios.mf.annotations.*;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.FactionUtils;
@@ -29,11 +26,14 @@ public class PvPTopCommand extends CommandBase {
     }
 
     @SubCommand("force")
+    @Alias("update")
+    @Permission("pvptop.admin")
     public void forceUpdateCommand(final CommandSender commandSender) {
         this.plugin.getUpdateLeaderboardTask().update();
     }
 
     @SubCommand("add")
+    @Permission("pvptop.admin")
     public void addPointsCommand(final CommandSender commandSender, @Completion("#factions") String factionTag, @Completion("#enum") final FactionData.Points points) {
         Faction faction = Factions.getInstance().getByTag(factionTag);
         if(faction == null) {
