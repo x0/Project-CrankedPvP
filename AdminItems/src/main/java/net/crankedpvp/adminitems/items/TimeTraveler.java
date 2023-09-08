@@ -18,6 +18,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerTeleportEvent;
 
 import java.util.Arrays;
 import java.util.List;
@@ -122,4 +123,12 @@ public class TimeTraveler extends AdminItem implements Interactable {
         }
     }
 
+    @EventHandler
+    public void onTeleportBeforeTimeTraveler(PlayerTeleportEvent event) {
+        if (event.getPlayer() == null) return;
+        if (event.getCause() == null) return;
+        if (event.getCause() == PlayerTeleportEvent.TeleportCause.ENDER_PEARL) return;
+        this.abilityManager.getTimeTravellers().remove(event.getPlayer().getUniqueId());
+        Language.TIME_TRAVEL_CANCELED_BECAUSE_TELEPORT.send(event.getPlayer());
+    }
 }
