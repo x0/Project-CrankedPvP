@@ -48,12 +48,13 @@ public class ShardsManager extends SaveLoadManager<ShardsUser> {
         if (!containsKey(key.toString())) {
 
             File file = new File(ShardsPlugin.getInstance().getDataFolder() + "/data/", key + ".json");
-            if(!file.exists()) {
-                Bukkit.getScheduler().runTaskAsynchronously(ShardsPlugin.getInstance(), () -> super.load(new File(ShardsPlugin.getInstance().getDataFolder() + "/data/", key + ".json")));
-            }
+            if(file.exists()) {
+                Bukkit.getScheduler().runTaskAsynchronously(ShardsPlugin.getInstance(), () -> super.load(file));
+            } else {
 
-            if (!containsKey(key.toString())) {
-                addToCache(new ShardsUser(key));
+                if (!containsKey(key.toString())) {
+                    addToCache(new ShardsUser(key));
+                }
             }
         }
 
