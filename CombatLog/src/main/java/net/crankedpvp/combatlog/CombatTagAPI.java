@@ -4,6 +4,7 @@ import com.lunarclient.bukkitapi.cooldown.LunarClientAPICooldown;
 import net.crankedpvp.combatlog.language.Language;
 import net.crankedpvp.combatlog.tasks.CombatTimer;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import org.bukkit.entity.Player;
 
 public class CombatTagAPI {
@@ -31,6 +32,6 @@ public class CombatTagAPI {
     }
 
     public static boolean isInCombat(Player player) {
-        return CombatTimer.playersInCombat.containsKey(player);
+        return CombatTimer.playersInCombat.containsKey(player) && WorldGuardUtils.canPvPInRegion(player);
     }
 }

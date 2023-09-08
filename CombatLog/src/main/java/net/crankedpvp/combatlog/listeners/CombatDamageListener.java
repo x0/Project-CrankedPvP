@@ -24,14 +24,16 @@ public class CombatDamageListener implements Listener {
     public void onPlayerLeave(PlayerQuitEvent event) {
         Player player = event.getPlayer();
         if (!WorldGuardUtils.canPvPInRegion(player)) return;
-        if (CombatTimer.playersInCombat.containsKey(player)) player.setHealth(0.0);
+        //if (CombatTimer.playersInCombat.containsKey(player)) player.setHealth(0.0);
+        if (CombatTagAPI.isInCombat(player)) player.setHealth(0.0);
     }
 
     @EventHandler
     public void onPlayerKick(PlayerKickEvent event) {
         Player player = event.getPlayer();
         if (!WorldGuardUtils.canPvPInRegion(player)) return;
-        if (CombatTimer.playersInCombat.containsKey(player)) player.setHealth(0.0);
+        //if (CombatTimer.playersInCombat.containsKey(player)) player.setHealth(0.0);
+        if (CombatTagAPI.isInCombat(player)) player.setHealth(0.0);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

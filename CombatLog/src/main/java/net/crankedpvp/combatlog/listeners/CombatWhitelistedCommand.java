@@ -2,6 +2,7 @@ package net.crankedpvp.combatlog.listeners;
 
 import java.util.List;
 
+import net.crankedpvp.combatlog.CombatTagAPI;
 import net.crankedpvp.combatlog.language.Language;
 import net.crankedpvp.combatlog.tasks.CombatTimer;
 import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
@@ -18,14 +19,16 @@ public class CombatWhitelistedCommand implements Listener {
     public void onCommandInCombat(PlayerCommandPreprocessEvent event) {
         Player player = event.getPlayer();
 
-        if (!CombatTimer.playersInCombat.containsKey(player)) return;
+        if(!CombatTagAPI.isInCombat(event.getPlayer())) return;
+
+        //if (!CombatTimer.playersInCombat.containsKey(player)) return;
 
         if (player.hasPermission("cranked.admin")) {
             Language.BYPASSING_COMMAND_BLACKLIST.send(player);
             return;
         }
 
-        if (!WorldGuardUtils.canPvPInRegion(player)) return;
+        //if (!WorldGuardUtils.canPvPInRegion(player)) return;
 
         String command = event.getMessage().replace("/", "");
         List<String> whitelistedCommands = Language.COMBAT_WHITELISTED_COMMANDS.getValuesAsList();
