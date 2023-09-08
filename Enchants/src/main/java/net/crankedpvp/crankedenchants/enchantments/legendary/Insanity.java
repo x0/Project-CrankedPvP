@@ -8,6 +8,7 @@ import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.inventory.ItemStack;
 
 public class Insanity extends WeaponDamageEventEnchant {
 
@@ -29,7 +30,12 @@ public class Insanity extends WeaponDamageEventEnchant {
         if (attacker.getItemInHand() == null) return;
         if (!GearType.SWORD.getItems().contains(playerVictim.getItemInHand().getType())) return;
 
-        double damageBuff = ItemUtils.isAxe(attacker.getItemInHand()) ? this.axeBuff : this.hookBuff;
+        double damageBuff = isActuallyAnAxe(attacker.getItemInHand()) ? this.axeBuff : this.hookBuff;
         super.getDamageHandler().increaseDamage(damageBuff * level, event, this.getName());
+    }
+
+    private boolean isActuallyAnAxe(ItemStack itemStack) {
+        return (!ItemUtils.isAirOrNull(itemStack) && itemStack
+                .getType().name().contains("_AXE"));
     }
 }
