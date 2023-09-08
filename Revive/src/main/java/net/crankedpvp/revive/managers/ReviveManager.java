@@ -4,11 +4,8 @@ import lombok.Getter;
 import net.crankedpvp.revive.CrankedRevivePlugin;
 import net.crankedpvp.revive.data.ReviveLog;
 import net.crankedpvp.revive.data.ReviveUser;
-import net.crankedpvp.shards.ShardsPlugin;
-import net.crankedpvp.shards.data.ShardsUser;
 import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.utils.SaveLoadManager;
-import org.bukkit.Bukkit;
 
 import java.io.File;
 import java.util.UUID;
