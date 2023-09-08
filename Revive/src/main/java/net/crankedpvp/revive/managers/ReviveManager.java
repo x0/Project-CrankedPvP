@@ -25,12 +25,12 @@ public class ReviveManager extends SaveLoadManager<ReviveUser> {
 
 
     public ReviveUser getReviveUser(UUID key) {
-        if (containsKey(key.toString())) {
+        if (!containsKey(key.toString())) {
 
             File file = new File(CrankedRevivePlugin.getInstance().getDataFolder() + dataFolder, key + ".json");
             if(!file.exists()) super.load(new File(CrankedRevivePlugin.getInstance().getDataFolder() + dataFolder, key + ".json"));
 
-            if (containsKey(key.toString())) {
+            if (!containsKey(key.toString())) {
                 addToCache(new ReviveUser(key));
             }
         }
