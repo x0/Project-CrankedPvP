@@ -27,7 +27,7 @@ public class KothCaptureListener implements Listener {
             return;
         }
 
-        if(event.getKoth().getName().equals("Volcanic")) {
+        if(event.getKoth().getName().equals("End")) {
             factionData.addPoint(FactionData.Points.WARP_KOTH_CAPTURE);
             return;
         }

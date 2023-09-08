@@ -89,7 +89,7 @@ public class WarpKothInventory {
                 " &f• Keep Inventory Enabled",
                 "",
                 "&5Rewards &7(Upon capture)",
-                " &f• 3x Koth Lootbags",
+                " &f• 1x Warp Koth Lootbag",
                 " &f• Gain &5+" + FactionData.Points.WARP_KOTH_CAPTURE.getPoints() + " &fFaction Points",
                 "",
                 "&5Warp Koth:",
