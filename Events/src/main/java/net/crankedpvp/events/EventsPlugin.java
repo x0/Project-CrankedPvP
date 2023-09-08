@@ -33,6 +33,8 @@ import java.util.TimeZone;
 @Getter
 public class EventsPlugin extends JavaPlugin {
 
+    public final static String WARP_KOTH_WORLD_NAME = "world_the_end";
+
     @Getter
     private static EventsPlugin instance;
 
