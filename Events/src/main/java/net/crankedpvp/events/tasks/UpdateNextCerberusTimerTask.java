@@ -9,7 +9,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 public class UpdateNextCerberusTimerTask extends BukkitRunnable {
 
-    private final static Location spawnLocation = new Location(Bukkit.getWorld("world"), 100, 200, 100);
+    private final static Location spawnLocation = new Location(Bukkit.getWorld("world_nether"), -8, 36, -124);
 
     private final CerberusInventory cerberusInventory;
     private final EventsPlugin plugin;
@@ -23,6 +23,7 @@ public class UpdateNextCerberusTimerTask extends BukkitRunnable {
     public void run() {
         if(this.plugin.getTimeUntilNextCerberus() <= 0L) {
             BossPlugin.getInstance().getBossRegister().getBossFromID("cerberus").spawnBoss(spawnLocation);
+            this.plugin.getCerberusManager().setActive(true);
         }
         cerberusInventory.updateInformationItem();
     }

@@ -101,15 +101,16 @@ public class DeadmansChestPlugin extends JavaPlugin {
         int currentHour = nextDeadMansChest.get(Calendar.HOUR_OF_DAY);
         if (currentHour < 5) {
             nextDeadMansChest.set(Calendar.HOUR_OF_DAY, 5);
-            return nextDeadMansChest.getTimeInMillis() - System.currentTimeMillis();
+            return (nextDeadMansChest.getTimeInMillis() - System.currentTimeMillis()) - 1000;
         } else if (currentHour < 17) {
             nextDeadMansChest.set(Calendar.HOUR_OF_DAY, 17);
-            return nextDeadMansChest.getTimeInMillis() - System.currentTimeMillis();
+            return (nextDeadMansChest.getTimeInMillis() - System.currentTimeMillis()) - 1000;
         } else {
             nextDeadMansChest.add(Calendar.DAY_OF_MONTH, 1);
             nextDeadMansChest.set(Calendar.HOUR_OF_DAY, 5);
-            return nextDeadMansChest.getTimeInMillis() - System.currentTimeMillis();
+            return (nextDeadMansChest.getTimeInMillis() - System.currentTimeMillis()) - 1000;
         }
     }
+
 
 }

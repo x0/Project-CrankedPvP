@@ -137,15 +137,15 @@ public class EventsPlugin extends JavaPlugin {
 
 
     public long getTimeUntilNextCitadel() {
-        return getNextCitadel() - System.currentTimeMillis();
+        return (getNextCitadel() - System.currentTimeMillis()) - 1000;
     }
 
     public long getTimeUntilNextWarpKoth() {
-        return getNextWarpKoth() - System.currentTimeMillis();
+        return (getNextWarpKoth() - System.currentTimeMillis()) - 1000;
     }
 
     public long getTimeUntilNextCerberus() {
-        return getNextCerberus() - System.currentTimeMillis();
+        return (getNextCerberus() - System.currentTimeMillis()) - 1000;
     }
 
     private long getNextCitadel() {
@@ -188,7 +188,7 @@ public class EventsPlugin extends JavaPlugin {
             nextCitadel.set(Calendar.HOUR_OF_DAY, 9);
         } else if(current.get(Calendar.HOUR_OF_DAY) < 15) {
             nextCitadel.set(Calendar.HOUR_OF_DAY, 15);
-        } else if(current.get(Calendar.HOUR_OF_DAY) < 21) {
+        } else if(current.get(Calendar.HOUR_OF_DAY) <= 21) {
             nextCitadel.set(Calendar.HOUR_OF_DAY, 21);
         } else {
             nextCitadel.add(Calendar.DAY_OF_MONTH, 1);
