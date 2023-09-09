@@ -28,7 +28,9 @@ public class DupePatch implements Listener {
         if(event.getMessage().startsWith("/")) {
             if(event.getPlayer().getOpenInventory().getTopInventory() instanceof CraftingInventory || event.getPlayer().getOpenInventory().getTopInventory() == null) return;
             event.setCancelled(true);
-            event.getPlayer().sendMessage(CC.translate("&cYou cannot execute commands while inside of a GUI"));
+            if (event.getPlayer().isOp()) {
+                event.getPlayer().sendMessage(CC.translate("&cYou cannot execute commands while inside of a GUI"));
+            }
         }
     }
 }

@@ -183,7 +183,8 @@ public class CrankedCore extends JavaPlugin {
                 new LastHitListener(),
                 new AntiSlowInVanishListener(),
                 new ResetSpeedOnJoinListener(),
-                new EnderPearlCooldownListener()
+                new EnderPearlCooldownListener(),
+                new NetherJoinListener()
         );
 
     }
