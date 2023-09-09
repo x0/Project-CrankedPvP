@@ -67,6 +67,18 @@ public class NetherPvpListener implements Listener {
     }
 
     @EventHandler
+    public void onPlayerLeaveWhileWaiting(PlayerQuitEvent event) {
+        if (!this.netherPvPQueueManager.isPlayerInPvPQueue(event.getPlayer())) return;
+        this.netherPvPQueueManager.removePlayerFromPvpQueue(event.getPlayer());
+    }
+
+    @EventHandler
+    public void onPlayerKickedWhileWaiting(PlayerKickEvent event) {
+        if (!this.netherPvPQueueManager.isPlayerInPvPQueue(event.getPlayer())) return;
+        this.netherPvPQueueManager.removePlayerFromPvpQueue(event.getPlayer());
+    }
+
+    @EventHandler
     public void onPlayerLeave(PlayerQuitEvent event) {
         if (!this.netherPvPQueueManager.isPlayerInArena(event.getPlayer())) return;
         event.getPlayer().setHealth(0);

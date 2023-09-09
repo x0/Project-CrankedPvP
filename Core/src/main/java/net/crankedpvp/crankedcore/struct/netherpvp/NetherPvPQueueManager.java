@@ -2,6 +2,7 @@ package net.crankedpvp.crankedcore.struct.netherpvp;
 
 import com.google.common.collect.ImmutableList;
 import net.crankedpvp.crankedcore.CrankedCore;
+import net.crankedpvp.crankedcore.commands.BlessCommand;
 import net.crankedpvp.crankedcore.tasks.NetherPvPEndTask;
 import net.crankedpvp.crankedcore.utils.ConfigManager;
 import net.crankedpvp.crankedutils.utils.*;
@@ -152,7 +153,8 @@ public class NetherPvPQueueManager {
         this.netherPvPEndTask.runTaskTimer(this.plugin, 0L, 20L);
         matchCreator.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 This NetherPvP match has now started, it will automatically end in 5 mins"));
         matchAccepter.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 This NetherPvP match has now started, it will automatically end in 5 mins"));
-        
+        PotionEffectUtils.bless(matchAccepter);
+        PotionEffectUtils.bless(matchCreator);
         if (this.isPlayerInPvPQueue(matchAccepter)) {
             this.pvpQueue.remove(matchAccepter);
         }
