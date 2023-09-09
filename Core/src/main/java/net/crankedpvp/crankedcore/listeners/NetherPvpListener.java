@@ -14,10 +14,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
-import org.bukkit.event.player.PlayerCommandPreprocessEvent;
-import org.bukkit.event.player.PlayerDropItemEvent;
-import org.bukkit.event.player.PlayerKickEvent;
-import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.*;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
@@ -40,7 +37,7 @@ public class NetherPvpListener implements Listener {
         FileConfiguration config = this.configManager.getAbstractConfig(ConfigManager.ConfigFile.SETTINGS).getConfig();
         ConfigurationSection netherpvpConfigurationSection = config.getConfigurationSection("nether-pvp");
         List<String> allowedCommands = netherpvpConfigurationSection.getStringList("allowed-commands");
-        String cmd = event.getMessage().toLowerCase();
+        String cmd = event.getMessage().toLowerCase().replace("/", "");
         Player player = event.getPlayer();
         if (!allowedCommands.contains(cmd)) {
             player.sendMessage(CC.translate("&cYou cannot execute this command in a nether pvp duel"));
@@ -50,6 +47,14 @@ public class NetherPvpListener implements Listener {
     @EventHandler
     public void onDropItemInNetherPvP(PlayerDropItemEvent event) {
         if (!this.netherPvPQueueManager.isPlayerInArena(event.getPlayer())) return;
+        event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onTeleport(PlayerTeleportEvent event) {
+        if (!this.netherPvPQueueManager.isPlayerInArena(event.getPlayer())) return;
+        if (event.getTo().getWorld().getName().equals("world_nether")) return;
+        event.getPlayer().sendMessage(CC.translate("&cYou cannot teleport during a pvp match"));
         event.setCancelled(true);
     }
 
