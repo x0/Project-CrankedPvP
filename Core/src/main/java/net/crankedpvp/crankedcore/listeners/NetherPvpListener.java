@@ -55,15 +55,15 @@ public class NetherPvpListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onDeathInNetherPvp(PlayerDeathEvent event) {
-        if (event.getEntity() == null) return;
         if (!this.netherPvPQueueManager.isPlayerInArena(event.getEntity())) return;
-        if (event.getEntity().getKiller() == null) return;
+        Player killer = this.netherPvPQueueManager.getOposingPlayer(event.getEntity());
+        if (killer == null) return;
         if (!event.getDrops().isEmpty()) {
-            CollectPlugin.getInstance().getCollectManager().getOrCreate(event.getEntity().getKiller().getUniqueId().toString())
+            CollectPlugin.getInstance().getCollectManager().getOrCreate(killer.getUniqueId().toString())
                     .add(new CollectCategory(CollectType.NETHER_PVP, event.getDrops().toArray(new ItemStack[event.getDrops().size() - 1]), CC.RedB + event.getEntity().getName() + "'s NetherPvP Items", System.currentTimeMillis()));
             event.getDrops().clear();
         }
-        this.netherPvPQueueManager.endMatch(event.getEntity().getKiller(), event.getEntity());
+        this.netherPvPQueueManager.endMatch(killer, event.getEntity());
     }
 
     @EventHandler

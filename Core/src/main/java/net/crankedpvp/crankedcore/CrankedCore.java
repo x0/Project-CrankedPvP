@@ -182,7 +182,8 @@ public class CrankedCore extends JavaPlugin {
                 new LuckpermsRankFixListener(),
                 new LastHitListener(),
                 new AntiSlowInVanishListener(),
-                new ResetSpeedOnJoinListener()
+                new ResetSpeedOnJoinListener(),
+                new EnderPearlCooldownListener()
         );
 
     }
