@@ -102,6 +102,11 @@ public class DeadmansChestManager {
     public void stop() {
         if(!this.isActive()) return;
 
+        this.setCurrentLocation(null);
+        this.hitsPerFaction.clear();
+        this.active = false;
+        this.cooldownToHit.clear();
+
         Location location = this.getCurrentLocation();
         Location hologramloc = location.clone();
         hologramloc.setY(location.getY() + 0.9);
@@ -112,11 +117,6 @@ public class DeadmansChestManager {
         }
         if(location.getBlock().getType() == Material.ENDER_CHEST)
             location.getBlock().setType(Material.AIR);
-
-        this.setCurrentLocation(null);
-        this.hitsPerFaction.clear();
-        this.active = false;
-        this.cooldownToHit.clear();
     }
 
 
