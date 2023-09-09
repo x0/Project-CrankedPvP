@@ -56,7 +56,12 @@ public class Igniscale extends AdminWeapon implements IVanillaEnchantments, ICus
     @Override
     public Map<net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment, Integer> getCustomEnchantments() {
         return new HashMap<net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment, Integer>() {{
-            put(EnchantRegister.getInstance().getEnchantmentFromID("deepbleed"), 1);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("barbarian"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("bleed"), 6);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("cleave"), 7);
             put(EnchantRegister.getInstance().getEnchantmentFromID("divineimmolation"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("solitude"), 3);
@@ -85,6 +90,6 @@ public class Igniscale extends AdminWeapon implements IVanillaEnchantments, ICus
 
     @Override
     public int getWeight() {
-        return 14;
+        return 10;
     }
 }

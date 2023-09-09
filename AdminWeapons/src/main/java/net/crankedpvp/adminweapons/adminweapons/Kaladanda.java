@@ -47,7 +47,7 @@ public class Kaladanda extends AdminWeapon implements IVanillaEnchantments, ICus
     @Override
     public Map<Enchantment, Integer> getVanillaEnchantments() {
         return new HashMap<Enchantment, Integer>() {{
-            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 6);
+            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 5);
         }};
     }
 
@@ -91,6 +91,6 @@ public class Kaladanda extends AdminWeapon implements IVanillaEnchantments, ICus
 
     @Override
     public int getWeight() {
-        return 8;
+        return 6;
     }
 }

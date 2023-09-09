@@ -87,6 +87,6 @@ public class Purifier extends AdminWeapon implements ICustomEnchantments, IVanil
 
     @Override
     public int getWeight() {
-        return 6;
+        return 7;
     }
 }
