@@ -2,7 +2,7 @@ package net.crankedpvp.pvptop.listeners;
 
 import com.golfing8.kore.event.KothCaptureEvent;
 import com.massivecraft.factions.Faction;
-import com.massivecraft.factions.Factions;
+import net.crankedpvp.crankedutils.utils.FactionUtils;
 import net.crankedpvp.pvptop.PvPTopPlugin;
 import net.crankedpvp.pvptop.data.FactionData;
 import org.bukkit.event.EventHandler;
@@ -20,7 +20,7 @@ public class KothCaptureListener implements Listener {
         if(event.getPlayerCapper() == null) return;
         if(event.getFactionCapper() == null) return;
 
-        Faction faction = Factions.getInstance().getByTag(event.getFactionCapper());
+        Faction faction = FactionUtils.getFaction(event.getPlayerCapper());
         FactionData factionData = this.plugin.getPvpTopManager().getOrCreate(faction);
         if(event.getKoth().getName().equals("Citadel")) {
             factionData.addPoint(FactionData.Points.CITADEL_CAPTURE);
