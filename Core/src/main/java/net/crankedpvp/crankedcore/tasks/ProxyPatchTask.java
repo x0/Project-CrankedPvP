@@ -91,6 +91,7 @@ public class ProxyPatchTask extends BukkitRunnable {
                 "josh_420",
 
 
+                /*
                 "revclts",
                 "xeyshh",
                 "_Caramelii",
@@ -145,6 +146,8 @@ public class ProxyPatchTask extends BukkitRunnable {
                 "revclts",
                 "breadmoists",
                 "IMakeSkins",
+
+                 */
                 "PhaserPaul",
                 "7kya",
                 "Kosted",
