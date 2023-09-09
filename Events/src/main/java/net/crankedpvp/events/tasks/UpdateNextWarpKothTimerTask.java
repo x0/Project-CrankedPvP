@@ -22,7 +22,8 @@ public class UpdateNextWarpKothTimerTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        if(this.plugin.getTimeUntilNextCitadel() <= 0L) {
+        if(this.plugin.getTimeUntilNextWarpKoth() <= 0L) {
+            if(this.plugin.getWarpKothManager().isActive()) return;
             KothFeature kothFeature = FactionsKore.get().getFeature(KothFeature.class);
             kothFeature.startKoth(kothFeature.getKoth("End"));
             this.plugin.getWarpKothManager().setActive(true);
