@@ -59,7 +59,7 @@ public class PvPTopPlugin extends JavaPlugin {
         this.registerListeners();
 
         this.updateLeaderboardTask = new UpdateLeaderboardTask(this);
-        this.updateLeaderboardTask.runTaskTimer(this, 10 * 20L, 3 * 60 * 20L);
+        this.updateLeaderboardTask.runTaskTimer(this, 10 * 20L, 30 * 20L);
     }
 
     private void registerCommandParameters() {
