@@ -43,4 +43,16 @@ public class PvPTopCommand extends CommandBase {
         this.plugin.getPvpTopManager().getOrCreate(faction).addPoint(points);
         commandSender.sendMessage(CC.translate("&aSuccessfully added " + points.getPoints() + " points to " + factionTag));
     }
+
+    @SubCommand("remove")
+    @Permission("pvptop.admin")
+    public void removePointsCommand(final CommandSender commandSender, @Completion("#factions") String factionTag, @Completion("#enum") final FactionData.Points points) {
+        Faction faction = Factions.getInstance().getByTag(factionTag);
+        if(faction == null) {
+            commandSender.sendMessage(CC.translate("&cThat is not a faction g"));
+            return;
+        }
+        this.plugin.getPvpTopManager().getOrCreate(faction).removePoint(points);
+        commandSender.sendMessage(CC.translate("&aSuccessfully removed " + points.getPoints() + " points from " + factionTag));
+    }
 }

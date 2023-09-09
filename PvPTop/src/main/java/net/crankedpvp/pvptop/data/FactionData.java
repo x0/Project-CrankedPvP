@@ -29,6 +29,16 @@ public class FactionData implements NewKeyToSave<String> {
         this.points.put(points, 1);
     }
 
+    public void removePoint(Points points) {
+        if(this.points.containsKey(points)) {
+            int amount = this.points.get(points);
+            amount -= 1;
+            this.points.put(points, amount);
+            return;
+        }
+        this.points.put(points, 0);
+    }
+
     public int calculateAllPoints() {
         int amount = 0;
         for(Points points : this.points.keySet()) {
@@ -117,6 +127,16 @@ public class FactionData implements NewKeyToSave<String> {
                 onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
             }
             factionData.addPoint(this);
+        }
+
+        public void remove(Faction faction) {
+            FactionData factionData = PvPTopPlugin.getInstance().getPvpTopManager().getOrCreate(faction);
+            String plural = this.getPoints() > 1 ? "points" : "point";
+            for(Player onlinePlayer : faction.getOnlinePlayers()) {
+                onlinePlayer.sendMessage(CC.translate(PvPTopAPI.PREFIX + "Your faction has lost &c" + this.getPoints() + " &7faction " + plural + " due to " + this.getDue()));
+                onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.LEVEL_UP, 1.0f, 1.0f);
+            }
+            factionData.removePoint(this);
         }
     }
 
