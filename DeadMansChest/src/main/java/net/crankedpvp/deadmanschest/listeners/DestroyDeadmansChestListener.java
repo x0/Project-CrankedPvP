@@ -64,8 +64,8 @@ public class DestroyDeadmansChestListener implements Listener {
             PvPTopAPI.getFactionData(faction).addPoint(FactionData.Points.DEADMANS_CHEST);
             this.giveRewards(player);
             this.sendFirework();
-            this.manager.stop();
             this.sendMessage(faction, player);
+            this.manager.stop();
             this.manager.getCooldownToHit().clear();
             this.manager.setLastFactionWon(faction);
             return;

@@ -102,7 +102,6 @@ public class DeadmansChestManager {
     public void stop() {
         if(!this.isActive()) return;
 
-        this.setCurrentLocation(null);
         this.hitsPerFaction.clear();
         this.active = false;
         this.cooldownToHit.clear();
@@ -117,6 +116,8 @@ public class DeadmansChestManager {
         }
         if(location.getBlock().getType() == Material.ENDER_CHEST)
             location.getBlock().setType(Material.AIR);
+
+        this.setCurrentLocation(null);
     }
 
 
