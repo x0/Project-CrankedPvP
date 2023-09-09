@@ -87,6 +87,8 @@ public class YijkiArmorSet extends ArmorSet implements Weapon, Sword, Listener, 
                 .addLoreLine(CC.translate("&7&oLight as feather, heavy as stone."))
 
                  */
+                .addEnchantment(Enchantment.DEPTH_STRIDER, 3)
+
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }

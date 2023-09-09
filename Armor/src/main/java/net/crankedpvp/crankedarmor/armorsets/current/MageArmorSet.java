@@ -47,7 +47,8 @@ public class MageArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
     }
 
     public ItemStack getBoots() {
-        return addDiamondArmorData((new ItemBuilder(Material.GOLD_BOOTS)).setName(CC.translate("&2&lMage Boots")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).setUnbreakable(true).build());
+        return addDiamondArmorData((new ItemBuilder(Material.GOLD_BOOTS)).setName(CC.translate("&2&lMage Boots"))                .addEnchantment(Enchantment.DEPTH_STRIDER, 3)
+                .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).setUnbreakable(true).build());
     }
 
     @Override

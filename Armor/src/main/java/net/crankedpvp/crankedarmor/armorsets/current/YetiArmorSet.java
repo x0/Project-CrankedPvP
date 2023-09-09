@@ -78,6 +78,8 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
                 .addLoreLine(CC.translate("&7&oBigfoot has nothing on these boots."))
 
                  */
+                .addEnchantment(Enchantment.DEPTH_STRIDER, 3)
+
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
