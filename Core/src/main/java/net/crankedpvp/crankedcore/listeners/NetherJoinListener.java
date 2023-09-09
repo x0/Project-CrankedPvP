@@ -11,9 +11,9 @@ import org.bukkit.event.player.PlayerTeleportEvent;
 public class NetherJoinListener implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
-        if (event.getPlayer().getWorld().getName().equals("world_nether") && WorldGuardUtils.canPvPInRegion(event.getPlayer()) && !event.getPlayer().isOp()) {
+        if (event.getPlayer().getWorld().getName().equals("world_nether") && WorldGuardUtils.canPvPInRegion(event.getPlayer()) && !event.getPlayer().hasPermission("cranked.staff")) {
             event.getPlayer().teleport(Bukkit.getWorld("world").getSpawnLocation(), PlayerTeleportEvent.TeleportCause.UNKNOWN);
-            event.getPlayer().sendMessage(CC.translate("&c&l(!) You have been force teleported to spawn due to logging out in the nether warzone."));
+            event.getPlayer().sendMessage(CC.translate("&c&l(!) &cYou have been force teleported to spawn due to logging out in the nether warzone."));
         }
     }
 }
