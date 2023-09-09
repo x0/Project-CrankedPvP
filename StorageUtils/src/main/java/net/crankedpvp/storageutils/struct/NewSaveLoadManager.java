@@ -68,8 +68,8 @@ public abstract class NewSaveLoadManager<K, V extends NewKeyToSave<K>> {
         }
     }
 
-    public void load(String key) {
-        this.load(new File(this.plugin.getDataFolder() + "/data/", key + ".json"));
+    public void load(String dataDirectory, String key) {
+        this.load(new File(this.plugin.getDataFolder() + dataDirectory, key + ".json"));
     }
 
     public void load(File file) {
