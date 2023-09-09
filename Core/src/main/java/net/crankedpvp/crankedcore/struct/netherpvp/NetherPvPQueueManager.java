@@ -62,7 +62,7 @@ public class NetherPvPQueueManager {
         this.pvpQueue.clear();
     }
 
-    public void restArena() {
+    public void resetArena() {
         this.playersInPvpArena.clear();
     }
 

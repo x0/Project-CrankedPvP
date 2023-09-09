@@ -53,10 +53,10 @@ public class NetherPvPCommand extends CommandBase {
        this.netherPvPQueueManager.resetQueue();
     }
 
-    @SubCommand("resetqueue")
+    @SubCommand("resetarena")
     @Permission("cranked.admin")
     public void resetArenaPlayers(CommandSender sender) {
-        this.netherPvPQueueManager.restArena();
+        this.netherPvPQueueManager.resetArena();
     }
 
     @SubCommand("cancelMatch")
