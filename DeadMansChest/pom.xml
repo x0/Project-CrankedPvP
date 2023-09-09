@@ -31,6 +31,10 @@
         </dependency>
         <dependency>
             <groupId>net.crankedpvp</groupId>
+            <artifactId>Lootboxes</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.crankedpvp</groupId>
             <artifactId>StorageUtilsShaded</artifactId>
             <version>1.0</version>
             <scope>system</scope>

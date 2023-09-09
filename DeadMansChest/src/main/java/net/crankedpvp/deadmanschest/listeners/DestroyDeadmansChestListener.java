@@ -1,12 +1,10 @@
 package net.crankedpvp.deadmanschest.listeners;
 
 import com.massivecraft.factions.Faction;
+import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.deadmanschest.DeadmansChestPlugin;
 import net.crankedpvp.deadmanschest.manager.DeadmansChestManager;
-import net.crankedpvp.crankedutils.utils.CC;
-import net.crankedpvp.crankedutils.utils.FactionUtils;
-import net.crankedpvp.crankedutils.utils.TimeUtils;
-import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
+import net.crankedpvp.lootboxes.CrankedLootboxes;
 import net.crankedpvp.pvptop.PvPTopAPI;
 import net.crankedpvp.pvptop.data.FactionData;
 import org.bukkit.*;
@@ -64,6 +62,7 @@ public class DestroyDeadmansChestListener implements Listener {
 
         if(this.incrementHitsFor(faction)) {
             PvPTopAPI.getFactionData(faction).addPoint(FactionData.Points.DEADMANS_CHEST);
+            this.giveRewards(player);
             this.sendFirework();
             this.manager.stop();
             this.sendMessage(faction, player);
@@ -79,6 +78,10 @@ public class DestroyDeadmansChestListener implements Listener {
 
         this.manager.getCooldownToHit().add(player);
         this.resetCooldownForPlayer(player);
+    }
+
+    private void giveRewards(Player player) {
+        PlayerUtils.giveOrDropProtectedItem(player, CrankedLootboxes.getInstance().getLootboxRegister().getLootbox("DeadMansChestLootbox").createLootbox(3), 30);
     }
 
     private void resetCooldownForPlayer(Player player) {
