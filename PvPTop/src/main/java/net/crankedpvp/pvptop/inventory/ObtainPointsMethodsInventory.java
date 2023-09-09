@@ -74,7 +74,7 @@ public class ObtainPointsMethodsInventory {
     }
 
     private ItemStack buildStrongholdControlledItemStack() {
-        return new ItemBuilder(Material.BLAZE_POWDER, "&aStronghold Controlled &7(15 Minutes)",
+        return new ItemBuilder(Material.BLAZE_POWDER, "&aStronghold Controlled &7(30 Minutes)",
                 "&f+" + FactionData.Points.STRONHOLD_CONTROL.getPoints() + " &bFaction Points"
         ).colorize().build();
     }

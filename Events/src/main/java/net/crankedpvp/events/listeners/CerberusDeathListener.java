@@ -10,6 +10,7 @@ import net.crankedpvp.events.EventsPlugin;
 import net.crankedpvp.pvptop.PvPTopAPI;
 import net.crankedpvp.pvptop.data.FactionData;
 import org.bukkit.Bukkit;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -37,7 +38,14 @@ public class CerberusDeathListener implements Listener {
         Faction killerFaction = FactionUtils.getFaction(killer);
         this.plugin.getCerberusManager().setLastFactionCaptured(killerFaction);
 
-        Bukkit.broadcastMessage(CC.translate("&6&lCERBERUS HAS BEEN SLAIN"));
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+            onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.ZOMBIE_DEATH, 3.0f, 2.0f);
+            onlinePlayer.sendMessage(CC.translate(""));
+            onlinePlayer.sendMessage(CC.translate("&6&lCerberus has been Slain"));
+            onlinePlayer.sendMessage(CC.translate(" &f• Slain By: " + killer.getName()));
+            onlinePlayer.sendMessage(CC.translate(" &f• Killers Faction: " + killerFaction.getTag()));
+            onlinePlayer.sendMessage(CC.translate(""));
+        }
         PvPTopAPI.getFactionData(killer).addPoint(FactionData.Points.CERBERUS_KILLED);
     }
 }

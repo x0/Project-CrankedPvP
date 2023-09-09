@@ -30,7 +30,7 @@ public class KothStateChangeListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.HIGH)
-    public void checkKothStart(KothEndEvent event) {
+    public void checkKothEnd(KothEndEvent event) {
         if(event.getKoth() == null) return;
         if(event.getKoth().getName().equals("Citadel")) {
             this.plugin.getCitadelManager().setActive(false);

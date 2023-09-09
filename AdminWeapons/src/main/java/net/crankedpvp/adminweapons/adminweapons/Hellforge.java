@@ -74,6 +74,6 @@ public class Hellforge extends AdminWeapon implements IVanillaEnchantments, ICus
 
     @Override
     public int getWeight() {
-        return 7;
+        return 8;
     }
 }

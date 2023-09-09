@@ -28,9 +28,9 @@ public class AdminWeaponRegister {
     public void initialize() {
         this.registerAll(new Kaladanda(), new BlackMirror(), new Kusangi());
         this.registerAll(new Shigenjo(), new Purifier(), new Trixary(), new Deathraze(), new Hellforge());
-        this.registerAll(new Seppuku(), new Mugenjin(), new Kazeshini(), new Yorukaze(), new Nagamaki());
+        this.registerAll(new Seppuku(), new Yorukaze(), new Nagamaki());
         this.registerAll(new Igniscale(), new Duskbane());
-        this.register(new Excalibur());
+        //this.register(new Excalibur(), new Mugenjin(), new Kazeshini());
         /*
         old
         this.registerAll(new ChristmasHook(), new DiamondHook(), new ShuangGou());
