@@ -39,8 +39,6 @@ public class TuxedoClad extends AdminArmor implements CustomEnchantments, Vanill
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("planetarydeathbringer"), 2);
-            put(enchantRegister.getEnchantmentFromID("godlyoverload"), 1);
             put(enchantRegister.getEnchantmentFromID("valor"), 5);
             put(enchantRegister.getEnchantmentFromID("angelic"), 5);
             put(enchantRegister.getEnchantmentFromID("armored"), 4);
@@ -60,7 +58,7 @@ public class TuxedoClad extends AdminArmor implements CustomEnchantments, Vanill
 
     @Override
     public int getArmorOrbLevel() {
-        return 12;
+        return 10;
     }
 
     @Override
