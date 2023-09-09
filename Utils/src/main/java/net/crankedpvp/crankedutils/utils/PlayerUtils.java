@@ -27,7 +27,7 @@ public class PlayerUtils {
     }
 
     public static int getSpoofedPing(Player player) {
-        int ping = ((CraftPlayer) player).getHandle().ping;
+        /*int ping = ((CraftPlayer) player).getHandle().ping;
         if (ping == 0) {
             ping = ThreadLocalRandom.current().nextInt(90, 150);
         } else if (ping > 80 && ping < 210) {
@@ -37,7 +37,9 @@ public class PlayerUtils {
         (ping > 210) {
             ping = ThreadLocalRandom.current().nextInt(100, 140);
         }
-        return ping;
+        return ping;*/
+        int ping = ((CraftPlayer) player).getHandle().ping;
+        return ping < 45 ? ping : ping - 30;
     }
 
     public static void dropProtectedItem(Player player, Location location, ItemStack itemStack, int protectionTimer) {

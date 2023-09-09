@@ -28,7 +28,9 @@ public final class PVPUtils {
     }
 
     public static boolean isCritical(Player p) {
-        return (p.getVelocity().getY() + 0.0784000015258789) <= 0;
+        boolean isCritical = p.getFallDistance() > 0.0F && !p.isOnGround() && p.getVehicle() == null;
+        //(p.getVelocity().getY() + 0.0784000015258789) <= 0
+        return isCritical;
     }
 
     public static boolean canPvPInRegion(Location location) {
@@ -42,6 +44,7 @@ public final class PVPUtils {
             if (nearbyEntity instanceof Player)
                 nearbyPlayers.add((Player) nearbyEntity);
         }
+
         return nearbyPlayers;
     }
 

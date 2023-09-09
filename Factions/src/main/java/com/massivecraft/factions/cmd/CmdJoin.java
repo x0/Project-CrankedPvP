@@ -9,7 +9,6 @@ import com.massivecraft.factions.perms.Role;
 import com.massivecraft.factions.struct.Permission;
 import com.massivecraft.factions.util.CC;
 import com.massivecraft.factions.util.TL;
-import com.massivecraft.factions.util.UpgradeType;
 import org.bukkit.Bukkit;
 
 public class CmdJoin extends FCommand {
@@ -67,7 +66,7 @@ public class CmdJoin extends FCommand {
             return;
         }
 
-        final int memberLimit = FactionsPlugin.getInstance().conf().upgrades().factionSize().getNumber(faction.getUpgrade(UpgradeType.FACTION_SIZE));
+        final int memberLimit = FactionsPlugin.getInstance().conf().factions().other().getFactionMemberLimit();
 
         if(!fplayer.isAdminBypassing()){
             if (faction.getSize() >= memberLimit) {

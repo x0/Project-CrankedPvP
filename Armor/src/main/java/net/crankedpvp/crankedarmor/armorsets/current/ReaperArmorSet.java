@@ -92,6 +92,8 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, W
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
                 .setName(CC.translate("&4&lReaper Dark Timbs"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
+                .addEnchantment(Enchantment.DEPTH_STRIDER, 3)
+
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 

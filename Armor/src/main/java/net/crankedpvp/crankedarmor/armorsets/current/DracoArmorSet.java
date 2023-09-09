@@ -85,6 +85,7 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic, We
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
                 .setName(CC.translate("&c&lDraco Flamey Boots"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
+                .addEnchantment(Enchantment.DEPTH_STRIDER, 3)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
@@ -171,6 +172,7 @@ public class DracoArmorSet extends ArmorSet implements Weapon, Sword, Heroic, We
     public void onAttack(Player attacker, Entity attacked, EntityDamageByEntityEvent event) {
         if (attacked instanceof Player) {
             if (PVPUtils.isCritical(attacker)) {
+                attacker.sendMessage(CC.translate("&c* CRITICAL HIT *"));
                 super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers * 1.25, event, "DracoSetCritical");
             } else {
                 super.getDamageHandler().increaseDamage(this.damagePercentIncreaseToPlayers, event, "DracoSet");

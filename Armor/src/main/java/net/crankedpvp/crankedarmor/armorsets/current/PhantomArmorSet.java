@@ -75,6 +75,8 @@ public class PhantomArmorSet extends ArmorSet implements Weapon, Sword, Listener
                 .addLoreLine("")
                 .addLoreLine(CC.translate("&7&oThe silent sandals of the Phantom."))
                  */
+                .addEnchantment(Enchantment.DEPTH_STRIDER, 3)
+
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }

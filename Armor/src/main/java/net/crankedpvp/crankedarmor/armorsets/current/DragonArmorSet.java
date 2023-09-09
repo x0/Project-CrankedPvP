@@ -52,7 +52,8 @@ public class DragonArmorSet extends ArmorSet implements Listener, Weapon, Sword,
     }
 
     public ItemStack getBoots() {
-        return (new ItemBuilder(Material.DIAMOND_BOOTS)).setName(CC.translate("&e&lDragon Slayer Battle Boots")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).build();
+        return (new ItemBuilder(Material.DIAMOND_BOOTS)).setName(CC.translate("&e&lDragon Slayer Battle Boots")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)                .addEnchantment(Enchantment.DEPTH_STRIDER, 3)
+                .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 
     @Override

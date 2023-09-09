@@ -65,6 +65,7 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Swor
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
                 .setName(CC.translate("&3&lAssassin Spiked Shoes"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
+                .addEnchantment(Enchantment.DEPTH_STRIDER, 3)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 

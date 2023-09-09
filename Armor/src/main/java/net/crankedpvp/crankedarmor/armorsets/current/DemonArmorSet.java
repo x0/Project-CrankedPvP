@@ -64,6 +64,7 @@ public class DemonArmorSet extends ArmorSet implements Weapon, Sword, Heroic, We
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
                 .setName(CC.translate("&2&lDemon Spikes"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
+                .addEnchantment(Enchantment.DEPTH_STRIDER, 3)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 

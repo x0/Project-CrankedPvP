@@ -48,7 +48,8 @@ public class BardArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
     }
 
     public ItemStack getBoots() {
-        return addDiamondArmorData((new ItemBuilder(Material.GOLD_BOOTS)).setName(CC.translate("&6&lBard Boots")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DURABILITY, 3).setUnbreakable(true).build());
+        return addDiamondArmorData((new ItemBuilder(Material.GOLD_BOOTS)).setName(CC.translate("&6&lBard Boots")).addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4).addEnchantment(Enchantment.DEPTH_STRIDER, 3)
+                .addEnchantment(Enchantment.DURABILITY, 3).setUnbreakable(true).build());
     }
 
     @Override
@@ -87,7 +88,7 @@ public class BardArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
 
     @Override
     public void onAttacked(Player attacked, Entity attacker, EntityDamageByEntityEvent event) {
-        if(attacker instanceof Player) {
+        if (attacker instanceof Player) {
             super.getDamageHandler().increaseDamage(this.damagePercentIncreaseFromPlayers, event, "BardSetIncrease");
         }
     }

@@ -78,6 +78,8 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword, W
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
                 .setName(CC.translate("&d&lAnkle Weighted Boots"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
+                .addEnchantment(Enchantment.DEPTH_STRIDER, 3)
+
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 

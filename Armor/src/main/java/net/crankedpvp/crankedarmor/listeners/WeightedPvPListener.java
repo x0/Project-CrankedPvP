@@ -42,7 +42,7 @@ public class WeightedPvPListener implements Listener {
 
                 int weightDifference = weightAttacker - weightAttacked;
                 double weightMultiplier = Double.parseDouble(Language.WEIGHTED_PVP_DAMAGE_MULTIPLIER.getValue());
-                if (weightDifference < 0 && !Boolean.getBoolean(Language.WEIGHTED_PVP_GO_BELOW_0.getValue())) {
+                if (weightDifference < 0 && !Boolean.parseBoolean(Language.WEIGHTED_PVP_GO_BELOW_0.getValue())) {
                     weightDifference = 0;
                 }
 

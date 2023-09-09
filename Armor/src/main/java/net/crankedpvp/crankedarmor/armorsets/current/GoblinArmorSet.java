@@ -50,6 +50,8 @@ public class GoblinArmorSet extends ArmorSet implements Heroic, Weighable {
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
                 .setName(CC.translate("&6&lGoblin Leather Boots"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
+                .addEnchantment(Enchantment.DEPTH_STRIDER, 3)
+
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 

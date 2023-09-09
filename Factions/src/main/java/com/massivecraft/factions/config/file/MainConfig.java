@@ -1828,6 +1828,9 @@ public class MainConfig {
             private boolean newFactionsDefaultOpen = false;
             private boolean newFactionsDefaultPeaceful = false;
 
+            @Comment("When faction membership hits this limit, players will no longer be able to join using /f join; default is 0, no limit")
+            private int factionMemberLimit = 0;
+
             private int maxAlts = 15;
 
             public int maxAlts(){
@@ -1933,6 +1936,9 @@ public class MainConfig {
                 return tagForceUpperCase;
             }
 
+            public int getFactionMemberLimit() {
+                return factionMemberLimit;
+            }
             public boolean isNewFactionsDefaultOpen() {
                 return newFactionsDefaultOpen;
             }
