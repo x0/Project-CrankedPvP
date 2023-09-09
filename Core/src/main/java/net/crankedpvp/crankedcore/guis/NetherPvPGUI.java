@@ -63,7 +63,7 @@ public class NetherPvPGUI {
             player.closeInventory();
             SoundUtils.playSuccessSound(player);
             //player.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 You have successfully create a NetherPvP match, make sure you stay in &aSafezone&7 for the match to start"));
-            Clickable clickable = new Clickable("&c&lNetherPvP &8" + Arrow.arrow() + "&7 You have successfully create a NetherPvP match, make sure you stay in &aSafezone&7 for the match to start!", "&7&oClick to leave the netherpvp queue", "/netherpvp leave");
+            Clickable clickable = new Clickable("&c&lNetherPvP &8" + Arrow.arrow() + "&7 You have successfully created a NetherPvP match, make sure you stay in &aSafezone&7 for the match to start! Type &c/netherpvp leave&7 to leave the match queue!", "&7&oClick to leave the netherpvp queue", "/netherpvp leave");
             clickable.sendToPlayer(player);
         });
     }
