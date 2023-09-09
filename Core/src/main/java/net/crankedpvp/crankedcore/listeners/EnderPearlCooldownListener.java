@@ -18,7 +18,6 @@ public class EnderPearlCooldownListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onEnderpearlThrow(PlayerInteractEvent event) {
-        if (event.isCancelled()) return;
         if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         if (ItemUtils.isAirOrNull(event.getItem())) return;
         if (event.getItem().getType() != Material.ENDER_PEARL) return;
@@ -27,16 +26,10 @@ public class EnderPearlCooldownListener implements Listener {
         EnderPearlThrowEvent enderPearlThrowEvent = new EnderPearlThrowEvent(player, 15);
         Bukkit.getPluginManager().callEvent(enderPearlThrowEvent);
 
-        if (event.isCancelled()) {
-            event.setCancelled(true);
-            player.setItemInHand(player.getItemInHand());
-            return;
-        }
-
         if (CooldownUtils.isCooldownActive(player, EnderPearlCooldown.ENDERPEARL_COOLDOWN_KEY)) {
             event.setCancelled(true);
             player.setItemInHand(player.getItemInHand());
-            player.sendMessage(CC.translate("&b&lPearls &8➥ &7You can''t use an enderpearl for another &f" + CooldownUtils.getFormattedCooldown(player, EnderPearlCooldown.ENDERPEARL_COOLDOWN_KEY) + "&7!"));
+            player.sendMessage(CC.translate("&b&lPearls &8➥ &7You can't use an enderpearl for another &f" + CooldownUtils.getFormattedCooldown(player, EnderPearlCooldown.ENDERPEARL_COOLDOWN_KEY) + "&7!"));
             return;
         }
 
