@@ -10,19 +10,14 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 
-import java.util.Arrays;
 import java.util.List;
 
 public class DetonateUtils {
 
-    public static List<Material> trenchBlackListedBlocks = Arrays.asList(Material.AIR, Material.BEDROCK, Material.MOB_SPAWNER, Material.WATER,
-            Material.LAVA, Material.STATIONARY_WATER,
-            Material.STATIONARY_LAVA, Material.SIGN, Material.GLOWSTONE, Material.LADDER, Material.WALL_SIGN, Material.SIGN_POST, Material.SPONGE, Material.CHEST, Material.ENDER_CHEST,
-            Material.TRAPPED_CHEST, Material.PISTON_BASE, Material.PISTON_EXTENSION, Material.PISTON_MOVING_PIECE, Material.PISTON_STICKY_BASE, Material.DISPENSER, Material.ENDER_PORTAL_FRAME,
-            Material.ENDER_PORTAL, Material.PORTAL, Material.SUGAR_CANE, Material.SUGAR_CANE_BLOCK, Material.JUKEBOX, Material.ENCHANTMENT_TABLE);
+
     private static final Board board = Board.getInstance();
     private static final FPlayers fPlayers = FPlayers.getInstance();
-    public static void trenchEffect(Block block, int r, Player p) {
+    public static void trenchEffect(Block block, int r, Player p, List<Material> trenchBlackListedBlocks) {
         int chunkX = block.getChunk().getX();
         int chunkZ = block.getChunk().getZ();
         Block target;

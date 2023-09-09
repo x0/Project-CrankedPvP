@@ -21,11 +21,11 @@ public class UpgradeGUI extends GUI<UpgradeType>{
 
         items.put(UpgradeType.TNT, FactionsPlugin.getInstance().conf().upgrades().tnt().item().getItem());
 
-        items.put(UpgradeType.CHEST, FactionsPlugin.getInstance().conf().upgrades().chest().item().getItem());
+        //items.put(UpgradeType.CHEST, FactionsPlugin.getInstance().conf().upgrades().chest().item().getItem());
 
         items.put(UpgradeType.WARP_AMOUNT, FactionsPlugin.getInstance().conf().upgrades().warpAmount().item().getItem());
 
-        items.put(UpgradeType.FACTION_SIZE, FactionsPlugin.getInstance().conf().upgrades().factionSize().item().getItem());
+        //items.put(UpgradeType.FACTION_SIZE, FactionsPlugin.getInstance().conf().upgrades().factionSize().item().getItem());
 
     }
 
@@ -53,7 +53,7 @@ public class UpgradeGUI extends GUI<UpgradeType>{
 
                 toReturn = toReturn.replace("{LEVEL}", user.getFaction().getUpgrade(upgradeType) + "");
                 break;
-            case CHEST:
+           /* case CHEST:
                 for(int z = 1; z <= FactionsPlugin.getInstance().conf().upgrades().chest().getLevels().size(); z++){
                     toReturn = toReturn.replace("{AMOUNT_" + z + "}", "" + FactionsPlugin.getInstance().conf().upgrades().chest().getNumber(z));
 
@@ -61,7 +61,7 @@ public class UpgradeGUI extends GUI<UpgradeType>{
                 }
 
                 toReturn = toReturn.replace("{LEVEL}", user.getFaction().getUpgrade(upgradeType) + "");
-                break;
+                break;*/
 /*            case SPAWNER_BOOST:
                 for(int z = 1; z <= FactionsPlugin.getInstance().conf().upgrades().spawnerBoost().getLevels().size(); z++){
                     toReturn = toReturn.replace("{AMOUNT_" + z + "}", "" + FactionsPlugin.getInstance().conf().upgrades().spawnerBoost().getNumber(z));
@@ -80,7 +80,7 @@ public class UpgradeGUI extends GUI<UpgradeType>{
 
                 toReturn = toReturn.replace("{LEVEL}", user.getFaction().getUpgrade(upgradeType) + "");
                 break;
-            case FACTION_SIZE:
+            /*case FACTION_SIZE:
                 for(int z = 1; z <= FactionsPlugin.getInstance().conf().upgrades().factionSize().getLevels().size(); z++){
                     toReturn = toReturn.replace("{AMOUNT_" + z + "}", "" + FactionsPlugin.getInstance().conf().upgrades().factionSize().getNumber(z));
 
@@ -88,7 +88,7 @@ public class UpgradeGUI extends GUI<UpgradeType>{
                 }
 
                 toReturn = toReturn.replace("{LEVEL}", user.getFaction().getUpgrade(upgradeType) + "");
-                break;
+                break;*/
         }
         return toReturn;
     }
@@ -112,9 +112,7 @@ public class UpgradeGUI extends GUI<UpgradeType>{
     protected Map<Integer, UpgradeType> createSlotMap() {
         Map<Integer, UpgradeType> map = new HashMap<>();
         map.put(FactionsPlugin.getInstance().conf().upgrades().tnt().item().getSlot(), UpgradeType.TNT);
-        map.put(FactionsPlugin.getInstance().conf().upgrades().chest().item().getSlot(), UpgradeType.CHEST);
         map.put(FactionsPlugin.getInstance().conf().upgrades().warpAmount().item().getSlot(), UpgradeType.WARP_AMOUNT);
-        map.put(FactionsPlugin.getInstance().conf().upgrades().factionSize().item().getSlot(), UpgradeType.FACTION_SIZE);
         return map;
     }
 
