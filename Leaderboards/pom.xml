@@ -37,7 +37,7 @@
             <artifactId>FactionsKore</artifactId>
             <version>0.1</version>
             <scope>system</scope>
-            <systemPath>${project.basedir}/../.lib/factionskore-main-0.4-SNAPSHOT.jar</systemPath>
+            <systemPath>${project.basedir}/../.lib/FactionsKore-1.3.30.1.jar</systemPath>
         </dependency>
     </dependencies>
 
