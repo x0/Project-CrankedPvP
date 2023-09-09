@@ -12,6 +12,7 @@ import net.crankedpvp.crankedutils.utils.GuiUtil;
 import net.crankedpvp.crankedutils.utils.SoundUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
+import net.crankedpvp.tournaments.utils.Clickable;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -61,7 +62,9 @@ public class NetherPvPGUI {
             this.netherPvPQueueManager.addPlayerToPvpQueue(player);
             player.closeInventory();
             SoundUtils.playSuccessSound(player);
-            player.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 You have successfully create a NetherPvP match, make sure you stay in safezone for the match to start"));
+            //player.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 You have successfully create a NetherPvP match, make sure you stay in &aSafezone&7 for the match to start"));
+            Clickable clickable = new Clickable("&c&lNetherPvP &8" + Arrow.arrow() + "&7 You have successfully create a NetherPvP match, make sure you stay in &aSafezone&7 for the match to start!", "&7&oClick to leave the netherpvp queue", "/netherpvp leave");
+            clickable.sendToPlayer(player);
         });
     }
 
