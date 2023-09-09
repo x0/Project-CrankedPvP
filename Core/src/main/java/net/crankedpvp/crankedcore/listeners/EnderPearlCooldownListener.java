@@ -1,8 +1,8 @@
 package net.crankedpvp.crankedcore.listeners;
 
-import com.massivecraft.factions.util.CC;
 import net.crankedpvp.crankedcore.cooldowns.EnderPearlCooldown;
 import net.crankedpvp.crankedutils.events.EnderPearlThrowEvent;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.CooldownUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
