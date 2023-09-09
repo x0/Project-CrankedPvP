@@ -7,6 +7,8 @@ import net.crankedpvp.bosses.struct.Boss;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.FactionUtils;
 import net.crankedpvp.events.EventsPlugin;
+import net.crankedpvp.pvptop.PvPTopAPI;
+import net.crankedpvp.pvptop.data.FactionData;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -36,7 +38,6 @@ public class CerberusDeathListener implements Listener {
         this.plugin.getCerberusManager().setLastFactionCaptured(killerFaction);
 
         Bukkit.broadcastMessage(CC.translate("&6&lCERBERUS HAS BEEN SLAIN"));
-
-
+        PvPTopAPI.getFactionData(killer).addPoint(FactionData.Points.CERBERUS_KILLED);
     }
 }
