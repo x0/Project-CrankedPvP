@@ -13,12 +13,14 @@ import java.util.*;
 public abstract class NewSaveLoadManager<K, V extends NewKeyToSave<K>> {
 
     private final File dataDirectory;
+    private final JavaPlugin plugin;
     private final Gson gson;
     private final Class<V> clazz;
     @Getter
     private final Map<K, V> cache;
 
     protected NewSaveLoadManager(JavaPlugin plugin, Gson gson, String dataDirectory, Class<V> clazz) {
+        this.plugin = plugin;
         this.gson = gson;
         this.clazz = clazz;
         this.dataDirectory = new File(plugin.getDataFolder(), dataDirectory);
@@ -64,6 +66,10 @@ public abstract class NewSaveLoadManager<K, V extends NewKeyToSave<K>> {
                 file.deleteOnExit();
             }
         }
+    }
+
+    public void load(String key) {
+        this.load(new File(this.plugin.getDataFolder() + "/data/", key + ".json"));
     }
 
     public void load(File file) {
