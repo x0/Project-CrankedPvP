@@ -1,9 +1,13 @@
 package net.crankedpvp.events.listeners;
 
+import com.golfing8.kore.event.KothCaptureEvent;
 import com.golfing8.kore.event.KothEndEvent;
 import com.golfing8.kore.event.KothStartEvent;
 import com.golfing8.kore.object.Koth;
+import com.massivecraft.factions.Faction;
+import net.crankedpvp.crankedutils.utils.FactionUtils;
 import net.crankedpvp.events.EventsPlugin;
+import net.crankedpvp.pvptop.data.FactionData;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -41,5 +45,17 @@ public class KothStateChangeListener implements Listener {
             return;
         }
         this.plugin.getServer().getScheduler().runTaskLater(this.plugin, () -> this.plugin.getEventsInventory().updateKothItem(), 5L);
+    }
+
+    @EventHandler
+    public void onKothCapture(KothCaptureEvent event) {
+        if(event.getPlayerCapper() == null) return;
+        if(event.getFactionCapper() == null) return;
+
+        Faction faction = FactionUtils.getFaction(event.getPlayerCapper());
+        if(event.getKoth().getName().equals("End")) {
+            this.plugin.getWarpKothManager().setLastFactionCaptured(faction);
+        }
+
     }
 }
