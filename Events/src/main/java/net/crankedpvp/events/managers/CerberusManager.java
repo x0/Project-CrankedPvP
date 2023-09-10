@@ -18,4 +18,5 @@ public class CerberusManager {
 
     @Getter @Setter
     private boolean active;
+
 }

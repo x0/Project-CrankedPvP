@@ -37,13 +37,15 @@ public class CerberusDeathListener implements Listener {
         Player killer = event.getKiller();
         Faction killerFaction = FactionUtils.getFaction(killer);
         this.plugin.getCerberusManager().setLastFactionCaptured(killerFaction);
+        this.plugin.getCerberusManager().setActive(false);
 
         for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
             onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.ZOMBIE_DEATH, 3.0f, 2.0f);
             onlinePlayer.sendMessage(CC.translate(""));
             onlinePlayer.sendMessage(CC.translate("&6&lCerberus has been Slain"));
-            onlinePlayer.sendMessage(CC.translate(" &f• Slain By: " + killer.getName()));
-            onlinePlayer.sendMessage(CC.translate(" &f• Killers Faction: " + killerFaction.getTag()));
+            onlinePlayer.sendMessage(CC.translate(" &f• Slain By: &6" + killer.getName()));
+            onlinePlayer.sendMessage(CC.translate(" &f• Killers Faction: &6" + killerFaction.getTag()));
+            onlinePlayer.sendMessage(CC.translate(" &f• Faction Points: &6" + FactionData.Points.CERBERUS_KILLED.getPoints() + " Gained"));
             onlinePlayer.sendMessage(CC.translate(""));
         }
         PvPTopAPI.getFactionData(killer).addPoint(FactionData.Points.CERBERUS_KILLED);
