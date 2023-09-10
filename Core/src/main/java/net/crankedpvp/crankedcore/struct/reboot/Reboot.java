@@ -1,7 +1,9 @@
 package net.crankedpvp.crankedcore.struct.reboot;
 
+import net.crankedpvp.combatlog.CombatTagAPI;
 import net.crankedpvp.crankedcore.language.Language;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.Arrays;
@@ -35,6 +37,9 @@ public class Reboot extends BukkitRunnable {
         }
 
         if (this.secondsUntilShutdown <= 0) {
+            for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+                CombatTagAPI.removePlayerFromCombat(onlinePlayer);
+            }
             Bukkit.getServer().shutdown();
             return;
         }
