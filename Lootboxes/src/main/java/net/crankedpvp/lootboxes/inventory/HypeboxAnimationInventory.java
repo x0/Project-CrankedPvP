@@ -52,8 +52,8 @@ public class HypeboxAnimationInventory {
             if(this.slowerAnimationTask != null) this.slowerAnimationTask.cancel();
             if(this.slowAnimationTask != null) this.slowAnimationTask.cancel();
             player.getInventory().addItem(receivingItem);
-            Bukkit.broadcastMessage(CC.translate("&d&lHype Boxes &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(player) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
-            Bukkit.broadcastMessage(CC.translate(" &f• " + receivingItem.getAmount() + "" + (receivingItem.hasItemMeta() ? receivingItem.getItemMeta().getDisplayName() : receivingItem.getType().name())));
+            if(lootbox.doesBroadcast())Bukkit.broadcastMessage(CC.translate("&d&lHype Boxes &8" + Arrow.arrow() + " &f" + LuckpermUtils.getDisplayName(player) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
+            if(lootbox.doesBroadcast())Bukkit.broadcastMessage(CC.translate(" &f• &l" + receivingItem.getAmount() + "x &r" + (receivingItem.hasItemMeta() ? receivingItem.getItemMeta().getDisplayName() : receivingItem.getType().name())));
 
         });
 

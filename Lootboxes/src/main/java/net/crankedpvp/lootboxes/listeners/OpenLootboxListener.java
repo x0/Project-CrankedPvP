@@ -67,17 +67,17 @@ public class OpenLootboxListener implements Listener {
                 return;
             }
             if(lootbox.getRewardType() == RewardType.BUNDLE) {
-                Bukkit.broadcastMessage(CC.translate("&d&lBundles &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(event.getPlayer()) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
+                if(lootbox.doesBroadcast()) Bukkit.broadcastMessage(CC.translate("&d&lBundles &8" + Arrow.arrow() + " &f" + LuckpermUtils.getDisplayName(event.getPlayer()) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
                 lootbox.getRewards().forEach(reward -> {
                     event.getPlayer().getInventory().addItem(reward.getItemStack());
-                    Bukkit.broadcastMessage(CC.translate(" &f• " + reward.getItemStack().getAmount() + "" + (reward.getItemStack().hasItemMeta() ? reward.getItemStack().getItemMeta().getDisplayName() : reward.getItemStack().getType().name())));
+                    if(lootbox.doesBroadcast()) Bukkit.broadcastMessage(CC.translate(" &f• &l" + reward.getItemStack().getAmount() + "x &r" + (reward.getItemStack().hasItemMeta() ? reward.getItemStack().getItemMeta().getDisplayName() : reward.getItemStack().getType().name())));
 
                 });
                 return;
             }
             if(lootbox.getRewardType() == RewardType.LOOTBOX) {
 
-                Bukkit.broadcastMessage(CC.translate("&d&lLootboxes &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(event.getPlayer()) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
+                if(lootbox.doesBroadcast()) Bukkit.broadcastMessage(CC.translate("&d&lLootboxes &8" + Arrow.arrow() + " &r" +  LuckpermUtils.getDisplayName(event.getPlayer()) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
                 final Map<ItemStack, Double> rewards = new HashMap<>();
                 lootbox.getRewards().stream()
                         .filter(Objects::nonNull)
@@ -86,7 +86,7 @@ public class OpenLootboxListener implements Listener {
                     ItemStack reward = RandomUtils.getRandomItem(rewards);
                     event.getPlayer().getInventory().addItem(reward);
                     assert reward != null;
-                    Bukkit.broadcastMessage(CC.translate(" &f• " + reward.getAmount() + "" + (reward.hasItemMeta() ? reward.getItemMeta().getDisplayName() : reward.getType().name())));
+                    if(lootbox.doesBroadcast()) Bukkit.broadcastMessage(CC.translate(" &f• &l" + reward.getAmount() + "x &r" + (reward.hasItemMeta() ? reward.getItemMeta().getDisplayName() : reward.getType().name())));
                 }
             }
         }

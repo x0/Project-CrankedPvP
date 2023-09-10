@@ -119,4 +119,8 @@ public class Lootbox {
                 .forEach(reward -> rewards.put(reward.getItemStack(), reward.getChance()));
         return RandomUtils.getRandomItem(rewards);
     }
+
+    public boolean doesBroadcast() {
+        return this.broadcastRewards;
+    }
 }

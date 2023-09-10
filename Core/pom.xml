@@ -119,6 +119,10 @@
             <artifactId>ProtocolLib</artifactId>
         </dependency>
         <dependency>
+            <groupId>net.crankedpvp</groupId>
+            <artifactId>CombatLog</artifactId>
+        </dependency>
+        <dependency>
             <groupId>net.astropvp</groupId>
             <artifactId>FactionsKore</artifactId>
             <version>0.1</version>

@@ -343,6 +343,11 @@
                 <version>1.0</version>
             </dependency>
             <dependency>
+                <artifactId>CombatLog</artifactId>
+                <groupId>net.crankedpvp</groupId>
+                <version>1.0</version>
+            </dependency>
+            <dependency>
                 <artifactId>LootFilter</artifactId>
                 <groupId>net.crankedpvp</groupId>
                 <version>1.0</version>

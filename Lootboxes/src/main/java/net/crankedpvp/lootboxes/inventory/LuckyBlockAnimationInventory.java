@@ -33,8 +33,8 @@ public class LuckyBlockAnimationInventory {
             if(!this.hasOpened) {
                 ItemStack itemStack = lootbox.pickRandomReward();
                 player.getInventory().addItem(itemStack);
-                Bukkit.broadcastMessage(CC.translate("&d&lLucky Blocks &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(player) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
-                Bukkit.broadcastMessage(CC.translate(" &f• " + itemStack.getAmount() + "" + (itemStack.hasItemMeta() ? itemStack.getItemMeta().getDisplayName() : itemStack.getType().name())));
+                if(lootbox.doesBroadcast())Bukkit.broadcastMessage(CC.translate("&d&lLucky Blocks &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(player) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
+                if(lootbox.doesBroadcast())Bukkit.broadcastMessage(CC.translate(" &f• &l" + itemStack.getAmount() + "x &r" + (itemStack.hasItemMeta() ? itemStack.getItemMeta().getDisplayName() : itemStack.getType().name())));
             }
         });
 
@@ -45,22 +45,22 @@ public class LuckyBlockAnimationInventory {
         this.luckyBlockInventory.updateItem(2, 3, new GuiItem(getLuckyBlock(lootbox.getSkullValue()), event -> {
             this.setItems(one, two, three);
             player.getInventory().addItem(one);
-            Bukkit.broadcastMessage(CC.translate("&d&lLucky Blocks &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(player) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
-            Bukkit.broadcastMessage(CC.translate(" &f• " + one.getAmount() + "" + (one.hasItemMeta() ? one.getItemMeta().getDisplayName() : one.getType().name())));
+            if(lootbox.doesBroadcast())Bukkit.broadcastMessage(CC.translate("&d&lLucky Blocks &8" + Arrow.arrow() + " &f" + LuckpermUtils.getDisplayName(player) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
+            if(lootbox.doesBroadcast())Bukkit.broadcastMessage(CC.translate(" &f• &l" + one.getAmount() + "x &r" + (one.hasItemMeta() ? one.getItemMeta().getDisplayName() : one.getType().name())));
         }));
 
         this.luckyBlockInventory.updateItem(2, 5, new GuiItem(getLuckyBlock(lootbox.getSkullValue()), event -> {
             this.setItems(one, two, three);
             player.getInventory().addItem(two);
-            Bukkit.broadcastMessage(CC.translate("&d&lLucky Blocks &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(player) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
-            Bukkit.broadcastMessage(CC.translate(" &f• " + two.getAmount() + "" + (two.hasItemMeta() ? two.getItemMeta().getDisplayName() : two.getType().name())));
+            if(lootbox.doesBroadcast())Bukkit.broadcastMessage(CC.translate("&d&lLucky Blocks &8" + Arrow.arrow() + " &f" + LuckpermUtils.getDisplayName(player) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
+            if(lootbox.doesBroadcast())Bukkit.broadcastMessage(CC.translate(" &f• &l" + two.getAmount() + "x &r" + (two.hasItemMeta() ? two.getItemMeta().getDisplayName() : two.getType().name())));
         }));
 
         this.luckyBlockInventory.updateItem(2, 7, new GuiItem(getLuckyBlock(lootbox.getSkullValue()), event -> {
             this.setItems(one, two, three);
             player.getInventory().addItem(three);
-            Bukkit.broadcastMessage(CC.translate("&d&lLucky Blocks &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(player) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
-            Bukkit.broadcastMessage(CC.translate(" &f• " + three.getAmount() + "" + (three.hasItemMeta() ? three.getItemMeta().getDisplayName() : three.getType().name())));
+            if(lootbox.doesBroadcast())Bukkit.broadcastMessage(CC.translate("&d&lLucky Blocks &8" + Arrow.arrow() + " &f" + LuckpermUtils.getDisplayName(player) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
+            if(lootbox.doesBroadcast())Bukkit.broadcastMessage(CC.translate(" &f• &l" + three.getAmount() + "x &r" + (three.hasItemMeta() ? three.getItemMeta().getDisplayName() : three.getType().name())));
         }));
     }
 
