@@ -60,7 +60,7 @@ public class NetherPvPGUI {
             player.closeInventory();
             SoundUtils.playSuccessSound(player);
             //player.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 You have successfully create a NetherPvP match, make sure you stay in &aSafezone&7 for the match to start"));
-            Bukkit.broadcastMessage((CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(player) +  "&7 has created a NetherPvP match, go defeate them (&f/netehrpvp&7)!")));
+            Bukkit.broadcastMessage((CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + " " + LuckpermUtils.getDisplayName(player) +  "&f has created a NetherPvP match, go defeat them (&c/netherpvp&f)!")));
             player.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 You have successfully created a NetherPvP match, make sure you stay in &aSafezone&7 for the match to start!"));
             Clickable clickable = new Clickable("&c[Click here to leave]", "&7&o/netherpvp leave", "/netherpvp leave");
             clickable.sendToPlayer(player);

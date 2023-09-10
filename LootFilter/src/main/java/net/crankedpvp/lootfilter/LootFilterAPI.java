@@ -2,9 +2,13 @@ package net.crankedpvp.lootfilter;
 
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.LuckpermUtils;
 import net.crankedpvp.crankedutils.utils.PlayerUtils;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
+import net.crankedpvp.lootboxes.struct.LootboxManager;
 import net.crankedpvp.lootfilter.data.LootFilterData;
 import net.crankedpvp.loottable.struct.LootTableType;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -20,6 +24,11 @@ public class LootFilterAPI {
         if (CrankedCore.getInstance().getCrankedUserManager().getCrankedUser(player.getUniqueId()).isLootTableMessageEnabled()) {
             player.sendMessage(CC.translate("&a&l(!)&a You have received " + item.getItemMeta().getDisplayName() + " &afrom the &l" + lootTable.getFancy() + "&a. Type &7\"/lootfilter\"&a to edit your &l" + lootTable.getFancy() + " Filter&a."));
         }
+
+        if(LootboxManager.doesLootboxBroadcast(item)) {
+            Bukkit.broadcastMessage(CC.translate(LuckpermUtils.getDisplayName(player) + "&f has received a " + ItemUtils.getDisplayName(item) + " &ffrom the " + lootTable.getColor() +  lootTable.getFancy() + "&f loottable!"));
+        }
+
         PlayerUtils.giveOrDropProtectedItem(player, item, 60);
     }
 
