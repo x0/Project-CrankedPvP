@@ -98,7 +98,8 @@ public class DestroyDeadmansChestListener implements Listener {
             onlinePlayer.sendMessage(CC.translate("&d&lDead Mans Chest Captured"));
             onlinePlayer.sendMessage(CC.translate(" &5• &dCapturing Faction: &f" + faction.getTag()));
             onlinePlayer.sendMessage(CC.translate(" &5• &dCapturing Player: &f" + player.getName()));
-            onlinePlayer.sendMessage(CC.translate(" &5• &dRewards: &f$100 Store Voucher + 3x Lootbags"));
+            onlinePlayer.sendMessage(CC.translate(" &5• &dRewards: &f3x Dead Mans Chest Lootbags"));
+            onlinePlayer.sendMessage(CC.translate(" &5• &dFaction Points: &f+" + FactionData.Points.DEADMANS_CHEST.getPoints() + " Gained"));
             onlinePlayer.sendMessage(CC.translate(" &5• &dRuntime: &f" + TimeUtils.formatMilliseconds(System.currentTimeMillis() - this.manager.getStartTime())));
             onlinePlayer.sendMessage("");
         }
