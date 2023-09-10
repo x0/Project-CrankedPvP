@@ -184,6 +184,6 @@ public class AssassinArmorSet extends ArmorSet implements Listener, Weapon, Swor
 
     @Override
     public int getWeight() {
-        return 1;
+        return 2;
     }
 }

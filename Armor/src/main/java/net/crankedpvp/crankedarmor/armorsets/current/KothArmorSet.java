@@ -178,6 +178,6 @@ public class KothArmorSet extends ArmorSet implements Listener, Weapon, Sword, H
 
     @Override
     public int getWeight() {
-        return 2;
+        return 5;
     }
 }

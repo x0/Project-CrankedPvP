@@ -209,6 +209,6 @@ public class WraithArmorSet extends ArmorSet implements Heroic, Weapon, Sword, W
 
     @Override
     public int getWeight() {
-        return 5;
+        return 7;
     }
 }

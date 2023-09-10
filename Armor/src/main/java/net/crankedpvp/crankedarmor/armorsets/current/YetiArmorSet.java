@@ -173,6 +173,6 @@ public class YetiArmorSet extends ArmorSet implements Weapon, Axe, Listener, Her
 
     @Override
     public int getWeight() {
-        return 0;
+        return 1;
     }
 }

@@ -130,7 +130,7 @@ public class DemonArmorSet extends ArmorSet implements Weapon, Sword, Heroic, We
 
     @Override
     public int getWeight() {
-        return 7;
+        return 9;
     }
 
 
