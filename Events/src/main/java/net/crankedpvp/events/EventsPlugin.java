@@ -152,6 +152,10 @@ public class EventsPlugin extends JavaPlugin {
         Calendar nextCitadel = Calendar.getInstance(TimeZone.getTimeZone("America/New_York"));
         nextCitadel.set(Calendar.DAY_OF_WEEK, Calendar.SATURDAY);
         nextCitadel.set(Calendar.HOUR_OF_DAY, 16);
+        Calendar now = Calendar.getInstance(TimeZone.getTimeZone("America/New_York"));
+        if((now.get(Calendar.DAY_OF_WEEK) == Calendar.SATURDAY && now.get(Calendar.HOUR_OF_DAY) > 16)) {
+            nextCitadel.add(Calendar.DAY_OF_WEEK, 7);
+        }
         nextCitadel.set(Calendar.MINUTE, 0);
         nextCitadel.set(Calendar.SECOND, 0);
         return nextCitadel.getTimeInMillis();
