@@ -10,6 +10,7 @@ import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.kyori.adventure.text.Component;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
@@ -59,6 +60,7 @@ public class NetherPvPGUI {
             player.closeInventory();
             SoundUtils.playSuccessSound(player);
             //player.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 You have successfully create a NetherPvP match, make sure you stay in &aSafezone&7 for the match to start"));
+            Bukkit.broadcastMessage((CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(player) +  "&7 has created a NetherPvP match, go defeate them (&f/netehrpvp&7)!")));
             player.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 You have successfully created a NetherPvP match, make sure you stay in &aSafezone&7 for the match to start!"));
             Clickable clickable = new Clickable("&c[Click here to leave]", "&7&o/netherpvp leave", "/netherpvp leave");
             clickable.sendToPlayer(player);

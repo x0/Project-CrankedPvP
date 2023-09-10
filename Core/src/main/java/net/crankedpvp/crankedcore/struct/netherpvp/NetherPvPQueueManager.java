@@ -7,6 +7,7 @@ import net.crankedpvp.crankedcore.tasks.NetherPvPEndTask;
 import net.crankedpvp.crankedcore.utils.ConfigManager;
 import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.crankedutils.utils.serializer.location.LocationSerializerDeserializer;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -83,6 +84,7 @@ public class NetherPvPQueueManager {
         if (loser.isOnline()) {
             loser.sendMessage(CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + "&7 You have lost a NetherPvP match against: &c" + winner.getName()));
         }
+        Bukkit.broadcastMessage((CC.translate("&c&lNetherPvP &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(winner) +  "&7 has defeated " + LuckpermUtils.getDisplayName(loser) + " &7in a NetherPvP Match, L in the chat!")));
         this.netherPvPEndTask.cancel();
     }
 
