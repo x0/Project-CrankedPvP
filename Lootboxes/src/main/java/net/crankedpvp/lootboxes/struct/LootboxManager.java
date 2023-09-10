@@ -50,6 +50,13 @@ public class LootboxManager {
         return nbtItem.hasKey("side");
     }
 
+    public static boolean doesLootboxBroadcast(ItemStack itemStack) {
+        if(!isLootbox(itemStack)) return false;
+        if (itemStack.getType() == Material.AIR) return false;
+        NBTItem nbtItem = new NBTItem(itemStack);
+        return nbtItem.getBoolean("broadcast");
+    }
+
     public void createDefaultConfig(String name) {
         createDefaultConfig(name, 3);
     }
@@ -79,6 +86,7 @@ public class LootboxManager {
         yamlConfiguration.set("Misc.Reward.Amount", amountOfRewards);
         yamlConfiguration.set("Misc.Reward.Type", "LOOTBOX");
         yamlConfiguration.set("Misc.View.Rewards", true);
+        yamlConfiguration.set("Misc.Broadcast.Rewards", false);
         try {
             yamlConfiguration.save(file);
         } catch (IOException e) {
@@ -143,11 +151,12 @@ public class LootboxManager {
         boolean glowing = yamlConfiguration.getBoolean("Item.Glowing");
         int rewardAmount = yamlConfiguration.getInt("Misc.Reward.Amount");
         boolean viewRewards = yamlConfiguration.getBoolean("Misc.View.Rewards");
+        boolean broadcastRewards = yamlConfiguration.contains("Misc.Broadcast.Rewards") && yamlConfiguration.getBoolean("Misc.Broadcast.Rewards");
         RewardType rewardType = RewardType.valueOf(yamlConfiguration.getString("Misc.Reward.Type").toUpperCase());
         List<Reward> rewards = getRewards(yamlConfiguration);
         if(rewardType == RewardType.BUNDLE) rewardAmount = rewards.size();
         if(rewardType == RewardType.LUCKY_BLOCK) rewardAmount = 1;
-        Lootbox lootbox = new Lootbox(file.getName().replace(".yml", ""), name, header, footer, rewardTitle, rewardLine, jackpotTitle, jackpotLine, material, glowing, viewRewards, rewardAmount, rewardType, skullValue, rewards);
+        Lootbox lootbox = new Lootbox(file.getName().replace(".yml", ""), name, header, footer, rewardTitle, rewardLine, jackpotTitle, jackpotLine, material, glowing, viewRewards, broadcastRewards, rewardAmount, rewardType, skullValue, rewards);
         this.plugin.getLootboxRegister().register(lootbox);
     }
 

@@ -2,7 +2,9 @@ package net.crankedpvp.lootboxes.inventory;
 
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
+import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.LuckpermUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.lootboxes.CrankedLootboxes;
 import net.crankedpvp.lootboxes.struct.Lootbox;
@@ -50,6 +52,9 @@ public class HypeboxAnimationInventory {
             if(this.slowerAnimationTask != null) this.slowerAnimationTask.cancel();
             if(this.slowAnimationTask != null) this.slowAnimationTask.cancel();
             player.getInventory().addItem(receivingItem);
+            Bukkit.broadcastMessage(CC.translate("&d&lHype Boxes &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(player) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
+            Bukkit.broadcastMessage(CC.translate(" &f• " + receivingItem.getAmount() + "" + (receivingItem.hasItemMeta() ? receivingItem.getItemMeta().getDisplayName() : receivingItem.getType().name())));
+
         });
 
         for(int i = 0; i < 9; i++) {

@@ -1,8 +1,7 @@
 package net.crankedpvp.lootboxes.listeners;
 
 import de.tr7zw.nbtapi.NBTItem;
-import net.crankedpvp.crankedutils.utils.InventoryUtils;
-import net.crankedpvp.crankedutils.utils.RandomUtils;
+import net.crankedpvp.crankedutils.utils.*;
 import net.crankedpvp.lootboxes.CrankedLootboxes;
 import net.crankedpvp.lootboxes.inventory.HypeboxAnimationInventory;
 import net.crankedpvp.lootboxes.inventory.LuckyBlockAnimationInventory;
@@ -10,6 +9,7 @@ import net.crankedpvp.lootboxes.language.Language;
 import net.crankedpvp.lootboxes.struct.Lootbox;
 import net.crankedpvp.lootboxes.struct.LootboxManager;
 import net.crankedpvp.lootboxes.struct.RewardType;
+import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -17,6 +17,7 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -66,16 +67,27 @@ public class OpenLootboxListener implements Listener {
                 return;
             }
             if(lootbox.getRewardType() == RewardType.BUNDLE) {
-                lootbox.getRewards().forEach(reward -> event.getPlayer().getInventory().addItem(reward.getItemStack()));
+                Bukkit.broadcastMessage(CC.translate("&d&lBundles &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(event.getPlayer()) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
+                lootbox.getRewards().forEach(reward -> {
+                    event.getPlayer().getInventory().addItem(reward.getItemStack());
+                    Bukkit.broadcastMessage(CC.translate(" &f• " + reward.getItemStack().getAmount() + "" + (reward.getItemStack().hasItemMeta() ? reward.getItemStack().getItemMeta().getDisplayName() : reward.getItemStack().getType().name())));
+
+                });
                 return;
             }
             if(lootbox.getRewardType() == RewardType.LOOTBOX) {
+
+                Bukkit.broadcastMessage(CC.translate("&d&lLootboxes &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(event.getPlayer()) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
                 final Map<ItemStack, Double> rewards = new HashMap<>();
                 lootbox.getRewards().stream()
                         .filter(Objects::nonNull)
                         .forEach(reward -> rewards.put(reward.getItemStack(), reward.getChance()));
-                for(int i = 0; i < lootbox.getAmountOfRewards(); i++)
-                    event.getPlayer().getInventory().addItem(RandomUtils.getRandomItem(rewards));
+                for(int i = 0; i < lootbox.getAmountOfRewards(); i++) {
+                    ItemStack reward = RandomUtils.getRandomItem(rewards);
+                    event.getPlayer().getInventory().addItem(reward);
+                    assert reward != null;
+                    Bukkit.broadcastMessage(CC.translate(" &f• " + reward.getAmount() + "" + (reward.hasItemMeta() ? reward.getItemMeta().getDisplayName() : reward.getType().name())));
+                }
             }
         }
     }

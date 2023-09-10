@@ -26,6 +26,7 @@ public class Lootbox {
     private final Material material;
     private final boolean glowing;
     private final boolean viewRewards;
+    private final boolean broadcastRewards;
     private final int amountOfRewards;
     private final RewardType rewardType;
     private final String skullValue;
@@ -72,6 +73,7 @@ public class Lootbox {
         itemBuilder.setLore(this.getLore()).colorize();
         if (glowing) itemBuilder.setGlowing();
         NBTItem nbtItem = new NBTItem(itemBuilder.build());
+        nbtItem.setBoolean("broadcast", this.broadcastRewards);
         nbtItem.getOrCreateCompound("cosmicData").setString("customItem", "lootbox");
         nbtItem.getCompound("cosmicData").setString("lootboxID", id);
         ItemStack itemStack = nbtItem.getItem();

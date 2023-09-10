@@ -2,10 +2,13 @@ package net.crankedpvp.lootboxes.inventory;
 
 import dev.triumphteam.gui.guis.Gui;
 import dev.triumphteam.gui.guis.GuiItem;
+import net.crankedpvp.crankedutils.utils.Arrow;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.LuckpermUtils;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.crankedutils.utils.items.SkullUtils;
 import net.crankedpvp.lootboxes.struct.Lootbox;
+import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -27,7 +30,12 @@ public class LuckyBlockAnimationInventory {
         this.luckyBlockInventory.setDefaultClickAction(event -> event.setCancelled(true));
         this.luckyBlockInventory.getFiller().fill(new GuiItem(createFillerItem()));
         this.luckyBlockInventory.setCloseGuiAction(inventoryCloseEvent -> {
-            if(!this.hasOpened) player.getInventory().addItem(lootbox.pickRandomReward());
+            if(!this.hasOpened) {
+                ItemStack itemStack = lootbox.pickRandomReward();
+                player.getInventory().addItem(itemStack);
+                Bukkit.broadcastMessage(CC.translate("&d&lLucky Blocks &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(player) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
+                Bukkit.broadcastMessage(CC.translate(" &f• " + itemStack.getAmount() + "" + (itemStack.hasItemMeta() ? itemStack.getItemMeta().getDisplayName() : itemStack.getType().name())));
+            }
         });
 
         ItemStack one = lootbox.pickRandomReward();
@@ -37,16 +45,22 @@ public class LuckyBlockAnimationInventory {
         this.luckyBlockInventory.updateItem(2, 3, new GuiItem(getLuckyBlock(lootbox.getSkullValue()), event -> {
             this.setItems(one, two, three);
             player.getInventory().addItem(one);
+            Bukkit.broadcastMessage(CC.translate("&d&lLucky Blocks &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(player) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
+            Bukkit.broadcastMessage(CC.translate(" &f• " + one.getAmount() + "" + (one.hasItemMeta() ? one.getItemMeta().getDisplayName() : one.getType().name())));
         }));
 
         this.luckyBlockInventory.updateItem(2, 5, new GuiItem(getLuckyBlock(lootbox.getSkullValue()), event -> {
             this.setItems(one, two, three);
             player.getInventory().addItem(two);
+            Bukkit.broadcastMessage(CC.translate("&d&lLucky Blocks &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(player) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
+            Bukkit.broadcastMessage(CC.translate(" &f• " + two.getAmount() + "" + (two.hasItemMeta() ? two.getItemMeta().getDisplayName() : two.getType().name())));
         }));
 
         this.luckyBlockInventory.updateItem(2, 7, new GuiItem(getLuckyBlock(lootbox.getSkullValue()), event -> {
             this.setItems(one, two, three);
             player.getInventory().addItem(three);
+            Bukkit.broadcastMessage(CC.translate("&d&lLucky Blocks &8" + Arrow.arrow() + LuckpermUtils.getDisplayName(player) + " &fhas just opened a " + lootbox.getDisplayName() + "&r &fand received:"));
+            Bukkit.broadcastMessage(CC.translate(" &f• " + three.getAmount() + "" + (three.hasItemMeta() ? three.getItemMeta().getDisplayName() : three.getType().name())));
         }));
     }
 
