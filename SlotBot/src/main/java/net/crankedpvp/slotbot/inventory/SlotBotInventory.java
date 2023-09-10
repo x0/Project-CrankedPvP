@@ -114,7 +114,7 @@ public class SlotBotInventory {
 
         for(int i = 0; i < rewards; i++) {
             ItemStack randomReward = this.slotBotType.getRandomItem();
-            this.player.getInventory().addItem(randomReward);
+            LootFilterAPI.giveLootTableItem(player, LootTableType.SLOTBOT, randomReward);
         }
     }
 
@@ -228,7 +228,7 @@ public class SlotBotInventory {
                 SlotBotPlugin.getInstance().getServer().getScheduler().cancelTask(this.taskID);
                 for(int i = 0; i < this.insertedTickets; i++) {
                     ItemStack randomReward = this.slotBotType.getRandomItem();
-                    this.player.getInventory().addItem(randomReward);
+                    LootFilterAPI.giveLootTableItem(player, LootTableType.SLOTBOT, randomReward);
                 }
                 this.given = true;
                 return;
