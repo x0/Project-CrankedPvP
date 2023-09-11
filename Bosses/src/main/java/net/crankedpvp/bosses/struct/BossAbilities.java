@@ -13,6 +13,7 @@ public enum BossAbilities {
     BROOD_MOTHER_MINION(new BroodMotherMinion()),
     TREASURE_GOBLIN_LOOT(new TreasureGoblinLootDrop()),
     TRAP(new Trap()),
+
     DAMAGE_TICK(new DamageTick()),
     HEAL(new Heal()),
     KNOCKBACK(new Knockback()),

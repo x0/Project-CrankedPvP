@@ -189,7 +189,7 @@ public class Cerberus extends Boss implements TrapAttributes, Incrementable {
 
     @Override
     public String getSubTitle() {
-        return "Your &csoul &7is mine... love, &4Cranker";
+        return "&fCome to the &6Cerberus &flittle one...";
     }
 
     @Override

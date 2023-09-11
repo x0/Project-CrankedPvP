@@ -10,7 +10,7 @@ import org.bukkit.Sound;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 
-public class Trap extends BossAbility{
+public class Trap extends BossAbility {
 
     private Boss boss;
     @Override
