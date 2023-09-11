@@ -16,6 +16,7 @@ public class UpdateNextDeadmansChestTimerTask extends BukkitRunnable {
 
     @Override
     public void run() {
+        if(this.plugin.getTimeUntilNextChest() <= 1000L)
         if(this.plugin.getTimeUntilNextChest() <= 0L) {
             this.plugin.getDeadmansChestManager().start();
         }

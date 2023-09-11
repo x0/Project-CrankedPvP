@@ -24,6 +24,7 @@ public class UpdateNextCerberusTimerTask extends BukkitRunnable {
 
     @Override
     public void run() {
+        if(this.plugin.getTimeUntilNextCerberus() < 1000L) return;
         if(this.plugin.getTimeUntilNextCerberus() <= 0L) {
             if(this.plugin.getCerberusManager().isActive()) return;
             BossPlugin.getInstance().getBossRegister().getBossFromID("cerberus").spawnBoss(spawnLocation);
