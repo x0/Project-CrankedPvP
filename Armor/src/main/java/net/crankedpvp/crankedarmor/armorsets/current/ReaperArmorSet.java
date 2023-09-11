@@ -159,7 +159,7 @@ public class ReaperArmorSet extends ArmorSet implements Weapon, Sword, Heroic, W
 
     @Override
     public Material getDisplayMaterial() {
-        return Material.BLAZE_POWDER;
+        return Material.MAGMA_CREAM;
     }
 
     @Override
