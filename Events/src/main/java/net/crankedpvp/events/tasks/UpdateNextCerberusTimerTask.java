@@ -12,8 +12,6 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 public class UpdateNextCerberusTimerTask extends BukkitRunnable {
 
-    private final static Location spawnLocation = new Location(Bukkit.getWorld("world_nether"), -8, 36, -124);
-
     private final CerberusInventory cerberusInventory;
     private final EventsPlugin plugin;
 
@@ -26,17 +24,7 @@ public class UpdateNextCerberusTimerTask extends BukkitRunnable {
     public void run() {
         if(this.plugin.getTimeUntilNextCerberus() < 1000L) return;
         if(this.plugin.getTimeUntilNextCerberus() <= 0L) {
-            if(this.plugin.getCerberusManager().isActive()) return;
-            BossPlugin.getInstance().getBossRegister().getBossFromID("cerberus").spawnBoss(spawnLocation);
-            this.plugin.getCerberusManager().setActive(true);
-            for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-                onlinePlayer.playSound(onlinePlayer.getLocation(), Sound.ENDERDRAGON_GROWL, 2.0f, 2.0f);
-                onlinePlayer.sendMessage(CC.translate(""));
-                onlinePlayer.sendMessage(CC.translate("&6&lCerberus Boss"));
-                onlinePlayer.sendMessage(CC.translate("&fThe &6Cerberus &fhas just spawned"));
-                onlinePlayer.sendMessage(CC.translate("&fin the &6Nether &fat &6x: -8, y: 36, z: -124"));
-                onlinePlayer.sendMessage(CC.translate(""));
-            }
+            this.plugin.getCerberusManager().startEvent();
         }
         cerberusInventory.updateInformationItem();
     }

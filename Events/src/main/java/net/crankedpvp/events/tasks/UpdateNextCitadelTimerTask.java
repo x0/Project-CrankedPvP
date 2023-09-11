@@ -21,9 +21,7 @@ public class UpdateNextCitadelTimerTask extends BukkitRunnable {
     public void run() {
         if(this.plugin.getTimeUntilNextCitadel() < 1000L) return;
         if(this.plugin.getTimeUntilNextCitadel() <= 0L) {
-            //KothFeature kothFeature = FactionsKore.get().getFeature(KothFeature.class);
-            //kothFeature.startKoth(kothFeature.getKoth("Citadel"));
-            //this.plugin.getCitadelManager().setActive(true);
+            this.plugin.getCitadelManager().startEvent();
         }
         citadelInventory.updateInformationItem();
     }
