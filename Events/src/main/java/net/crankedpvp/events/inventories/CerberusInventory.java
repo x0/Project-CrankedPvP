@@ -83,7 +83,7 @@ public class CerberusInventory {
                 "&6Cerberus:",
                 " &f• Event Status: " + this.getActiveString(),
                 " &f• Next Event: &a" + this.getNextCerberusString(),
-                " &f• Killed Last: &c" + this.getLastFactionWon()
+                " &f• Killed Last: &6" + this.getLastFactionWon()
         ).colorize().build();
     }
 

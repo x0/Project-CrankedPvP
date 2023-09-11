@@ -123,6 +123,7 @@ public class EventsPlugin extends JavaPlugin {
                 new SumoEventCommand(this),
                 new EventsCommand(this),
                 new CitadelCommand(this),
+                new WarpKothCommand(this),
                 new CerberusCommand(this)
         );
     }

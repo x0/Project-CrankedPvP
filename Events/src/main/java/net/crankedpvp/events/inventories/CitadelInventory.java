@@ -108,7 +108,7 @@ public class CitadelInventory {
                 "&eCitadel:",
                 " &f• Event Status: " + this.getActiveString(),
                 " &f• Next Event: &a" + this.getNextCitadelString(),
-                " &f• Captured Last: &d" + this.getLastFactionWon()
+                " &f• Captured Last: &e" + this.getLastFactionWon()
         ).colorize().build();
     }
 
