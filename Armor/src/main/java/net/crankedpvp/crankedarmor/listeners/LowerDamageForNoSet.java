@@ -1,5 +1,6 @@
 package net.crankedpvp.crankedarmor.listeners;
 
+import net.crankedpvp.crankedarmor.language.Language;
 import net.crankedpvp.crankedarmor.struct.cache.ArmorSetCache;
 import net.crankedpvp.crankedutils.CrankedUtils;
 import net.crankedpvp.crankedutils.utils.DamageHandler;
@@ -35,13 +36,13 @@ public class LowerDamageForNoSet implements Listener {
 
             if(hasFullSetEquipped(pAttacker)) {
                 if (cacheAttacker == null || cacheAttacker.getCurrentArmorSet() == null) {
-                    damageHandler.reduceDamage(30, event, "Attacker Has No Set");
+                    damageHandler.reduceDamage(Double.parseDouble(Language.NO_SET_DAMAGE_REDUCTION.getValue()), event, "Attacker Has No Set");
                 }
             }
 
             if(hasFullSetEquipped(pAttacked)) {
                 if (cacheAttacked == null || cacheAttacked.getCurrentArmorSet() == null) {
-                    damageHandler.increaseDamage(30, event, "Victim Has No Set");
+                    damageHandler.increaseDamage(Double.parseDouble(Language.NO_SET_DAMAGE_REDUCTION.getValue()), event, "Victim Has No Set");
                 }
             }
         }
