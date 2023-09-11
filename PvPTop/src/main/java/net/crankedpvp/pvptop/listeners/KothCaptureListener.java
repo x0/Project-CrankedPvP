@@ -18,7 +18,6 @@ public class KothCaptureListener implements Listener {
     @EventHandler
     public void onKothCapture(KothCaptureEvent event) {
         if(event.getPlayerCapper() == null) return;
-        if(event.getFactionCapper() == null) return;
 
         Faction faction = FactionUtils.getFaction(event.getPlayerCapper());
         FactionData factionData = this.plugin.getPvpTopManager().getOrCreate(faction);
