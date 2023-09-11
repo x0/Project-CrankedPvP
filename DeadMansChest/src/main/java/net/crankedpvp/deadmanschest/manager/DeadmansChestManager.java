@@ -22,7 +22,7 @@ public class DeadmansChestManager {
         this.cooldownToHit = new ArrayList<>();
     }
 
-    public final static int HEALTH = 75;
+    public final static int HEALTH = 150;
 
     @Getter
     private final List<Player> cooldownToHit;

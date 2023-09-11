@@ -195,8 +195,8 @@ public class EventsPlugin extends JavaPlugin {
         } else if(current.get(Calendar.HOUR_OF_DAY) <= 21) {
             nextCitadel.set(Calendar.HOUR_OF_DAY, 21);
         } else {
-            nextCitadel.add(Calendar.DAY_OF_MONTH, 1);
-            nextCitadel.set(Calendar.HOUR_OF_DAY, 3);
+            nextCitadel.set(Calendar.HOUR_OF_DAY, 21);
+            return ( nextCitadel.getTimeInMillis() + (21600*1000));
         }
         return nextCitadel.getTimeInMillis();
     }
