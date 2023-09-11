@@ -8,6 +8,7 @@ import net.crankedpvp.crankedarmor.struct.cache.ArmorSetCache;
 import net.crankedpvp.crankedutils.events.ArmorEquipEvent;
 import net.crankedpvp.crankedutils.utils.WorldGuardUtils;
 import net.crankedpvp.crankedutils.utils.cache.CacheManager;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
@@ -18,6 +19,9 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.Arrays;
 
 public class PlayerListener  implements Listener {
 
@@ -38,6 +42,7 @@ public class PlayerListener  implements Listener {
         }
     }
 
+    /*
     @EventHandler(priority = EventPriority.HIGH)
     public void onArmorChange(ArmorEquipEvent event) {
         ArmorSetCache cache = (ArmorSetCache) CacheManager.getInstance().getCachedPlayer(event.getPlayer()).getCache("armor_set");
@@ -51,6 +56,14 @@ public class PlayerListener  implements Listener {
         }
     }
 
+     */
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onArmorChange(ArmorEquipEvent event) {
+        ArmorSetCache cache = (ArmorSetCache) CacheManager.getInstance().getCachedPlayer(event.getPlayer()).getCache("armor_set");
+        //cache.refresh();
+        Bukkit.getScheduler().runTaskLater(CrankedArmor.getInstance(), cache::refresh, 1L);
+    }
 
     @EventHandler(priority = EventPriority.LOW)
     public void onReceiveDamage(EntityDamageByEntityEvent event) {

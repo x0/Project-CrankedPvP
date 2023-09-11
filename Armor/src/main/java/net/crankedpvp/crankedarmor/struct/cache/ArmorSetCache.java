@@ -2,11 +2,15 @@ package net.crankedpvp.crankedarmor.struct.cache;
 
 import lombok.Getter;
 import lombok.Setter;
+import net.crankedpvp.crankedarmor.CrankedArmorAPI;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
 import net.crankedpvp.crankedutils.utils.cache.Cache;
+import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.UUID;
 
@@ -23,6 +27,24 @@ public class ArmorSetCache extends Cache {
         this.uuid = player.getUniqueId();
         this.armorSets = new HashMap<>();
         this.currentArmorSet = null;
+    }
+
+    public void refresh() {
+        Player player = Bukkit.getPlayer(uuid);
+        if(player == null) return;
+
+        this.clear();
+        if(hasFullSetEquipped(player)) {
+            for (ItemStack armorContent : player.getInventory().getArmorContents()) {
+                if (CrankedArmorAPI.hasSetTypeOnItem(armorContent)) {
+                    this.addArmorSet(CrankedArmorAPI.getSetTypeOnItem(armorContent));
+                }
+            }
+        }
+    }
+
+    private boolean hasFullSetEquipped(Player player) {
+        return Arrays.stream(player.getInventory().getArmorContents()).filter(itemStack -> !ItemUtils.isAirOrNull(itemStack)).count() == 4;
     }
 
     public void addArmorSet(ArmorSet type) {
