@@ -22,7 +22,7 @@ public class UpdateNextWarpKothTimerTask extends BukkitRunnable {
 
     @Override
     public void run() {
-        if(this.plugin.getTimeUntilNextWarpKoth() < 1000L) return;
+        if(this.plugin.getTimeUntilNextWarpKoth() < -1000L) return;
         if(this.plugin.getTimeUntilNextWarpKoth() <= 0L) {
             this.plugin.getWarpKothManager().startEvent();
         }
