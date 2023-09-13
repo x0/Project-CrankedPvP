@@ -44,8 +44,9 @@ public class BlackMirror extends AdminWeapon implements IVanillaEnchantments, IC
     @Override
     public Map<Enchantment, Integer> getVanillaEnchantments() {
         return new HashMap<Enchantment, Integer>() {{
-            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 5);
+            put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 6);
             put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
+            put(Enchantment.FIRE_ASPECT, 1);
         }};
     }
 
@@ -72,7 +73,7 @@ public class BlackMirror extends AdminWeapon implements IVanillaEnchantments, IC
 
     @Override
     public int equipWeaponOrb() {
-        return 0;
+        return 10;
     }
 
     @Override
