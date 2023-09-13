@@ -85,6 +85,8 @@ public class CrankedCore extends JavaPlugin {
     public void onEnable() {
         instance = this;
 
+        saveDefaultConfig();
+
         this.gson = StorageUtils.getInstance()
                 .getGson()
                 .newBuilder()
@@ -235,6 +237,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new RainbowifyCommand());
         this.commandManager.register(new ProxyPatchCommand(this));
         this.commandManager.register(new FixCommand(this));
+        this.commandManager.register(new MoreCommand(this));
 
 
     }

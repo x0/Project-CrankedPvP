@@ -18,7 +18,7 @@ public class PersonalBoosterBuilder extends CustomItem {
         super("personal_underworld_booster");
 
         ItemStack itemStack = new ItemBuilder(Material.EMERALD)
-                .setName("&c&lUnderworld Event Booster")
+                .setName("&c&lUnderworld " + eventType.getName() + " Booster")
                 .setLore(
                         "&7&oUsed to help travelers conquer",
                         "&7&othe underworld as tougher mobs",
