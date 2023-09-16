@@ -1,12 +1,12 @@
 package net.crankedpvp.crankedcore.commands;
 
-import com.massivecraft.factions.util.CC;
 import me.mattstudios.mf.annotations.Command;
 import me.mattstudios.mf.annotations.Default;
 import me.mattstudios.mf.annotations.Permission;
 import me.mattstudios.mf.annotations.SubCommand;
 import me.mattstudios.mf.base.CommandBase;
 import net.crankedpvp.crankedcore.CrankedCore;
+import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.items.ItemUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;

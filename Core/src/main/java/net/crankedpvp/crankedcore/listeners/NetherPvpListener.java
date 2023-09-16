@@ -6,6 +6,7 @@ import net.crankedpvp.collect.struct.CollectType;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.struct.netherpvp.NetherPvPQueueManager;
 import net.crankedpvp.crankedcore.utils.ConfigManager;
+import net.crankedpvp.crankedutils.events.PlayerCombatEnterEvent;
 import net.crankedpvp.crankedutils.utils.CC;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -29,6 +30,12 @@ public class NetherPvpListener implements Listener {
         this.plugin = plugin;
         this.netherPvPQueueManager = this.plugin.getNetherPvPQueueManager();
         this.configManager = this.plugin.getConfigManager();
+    }
+
+    @EventHandler
+    public void onCombatEnter(PlayerCombatEnterEvent event) {
+        if (!this.netherPvPQueueManager.isPlayerInPvPQueue(event.getPlayer())) return;
+        this.netherPvPQueueManager.removePlayerFromPvpQueue(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
