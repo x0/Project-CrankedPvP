@@ -34,7 +34,7 @@ public class Execute extends WeaponDamageEventEnchant implements Reloadable {
     private double particleSpeed = 0.1;
 
     public Execute() {
-        super("Execute", EnchantTier.ELITE, 7, GearType.WEAPON, "Damage buff when your target is at low hp.");
+        super("Execute", EnchantTier.ELITE, 7, GearType.SWORD, "Damage buff when your target is at low hp.");
     }
 
     @Override
