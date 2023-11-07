@@ -66,7 +66,6 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
         return (new ItemBuilder(Material.DIAMOND_LEGGINGS))
                 .setName(CC.translate("&8&lNightmare Shorts Eyes"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
-                .addEnchantment(Enchantment.DEPTH_STRIDER, 3)
 
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
@@ -76,6 +75,7 @@ public class NightmareArmorSet extends ArmorSet implements Weapon, Sword, Heroic
         return (new ItemBuilder(Material.DIAMOND_BOOTS))
                 .setName(CC.translate("&8&lNightmare Feet Eyes"))
                 .addEnchantment(Enchantment.PROTECTION_ENVIRONMENTAL, 4)
+                .addEnchantment(Enchantment.DEPTH_STRIDER, 3)
                 .addEnchantment(Enchantment.DURABILITY, 3).build();
     }
 

@@ -14,15 +14,12 @@ import java.util.stream.Collectors;
 public class LootboxRegister {
     private final CrankedLootboxes plugin;
 
+    @Getter
     private final Map<String, Lootbox> lootboxes;
 
     public LootboxRegister(CrankedLootboxes plugin) {
         this.lootboxes = Maps.newConcurrentMap();
         this.plugin = plugin;
-    }
-
-    public Map<String, Lootbox> getLootboxes() {
-        return this.lootboxes;
     }
 
     public Map<String, Lootbox> getSortedLootboxes() {

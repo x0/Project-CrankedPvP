@@ -32,7 +32,7 @@ public class MoreCommand extends CommandBase {
         player.getItemInHand().setAmount(64);
 
 
-        //this.log(player, itemStack);
+        this.log(player, itemStack);
     }
 
     @SubCommand("logs")

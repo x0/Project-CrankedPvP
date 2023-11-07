@@ -43,7 +43,7 @@ public class Yorukaze extends AdminWeapon implements IVanillaEnchantments, ICust
                 "&7&oto silence your foes for eternity.",
                 "",
                 "&3Abilites:",
-                " &3• &fDeal +15% damage to enemies",
+                " &3• &fDeal +10% damage to enemies",
                 " &3• &f+15% Silence Proc Chance",
                 " &3• &f+25% Silence Duration",
                 "",
@@ -57,7 +57,7 @@ public class Yorukaze extends AdminWeapon implements IVanillaEnchantments, ICust
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
         if (victim instanceof Player) {
             Player vic = (Player) victim;
-            super.getDamageHandler().increaseDamage(15, event, this.getName());
+            super.getDamageHandler().increaseDamage(10, event, this.getName());
         }
     }
 

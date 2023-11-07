@@ -52,7 +52,6 @@ public class KothStateChangeListener implements Listener {
         if(event.getPlayerCapper() == null) return;
         Faction faction = FactionUtils.getFaction(event.getPlayerCapper());
         if(event.getKoth().getName().equals("End")) {
-            System.out.println("end");
             this.plugin.getWarpKothManager().setLastFactionCaptured(faction);
         }
 

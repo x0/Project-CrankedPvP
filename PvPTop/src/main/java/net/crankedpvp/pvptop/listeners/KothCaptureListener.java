@@ -21,16 +21,15 @@ public class KothCaptureListener implements Listener {
 
         Faction faction = FactionUtils.getFaction(event.getPlayerCapper());
         FactionData factionData = this.plugin.getPvpTopManager().getOrCreate(faction);
-        if(event.getKoth().getName().equals("Citadel")) {
+        if(factionData == null) return;
+        if(event.getKoth().getName().equalsIgnoreCase("Citadel")) {
             factionData.addPoint(FactionData.Points.CITADEL_CAPTURE);
             return;
         }
-
-        if(event.getKoth().getName().equals("End")) {
+        if(event.getKoth().getName().equalsIgnoreCase("End")) {
             factionData.addPoint(FactionData.Points.WARP_KOTH_CAPTURE);
             return;
         }
-
         factionData.addPoint(FactionData.Points.KOTH_CAPTURE);
     }
 }
