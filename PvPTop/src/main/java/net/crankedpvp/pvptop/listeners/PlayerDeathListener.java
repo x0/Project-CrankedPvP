@@ -30,8 +30,10 @@ public class PlayerDeathListener implements Listener {
         Player victim = event.getEntity();
 
         if(FPlayers.getInstance().getByPlayer(victim).hasFaction()) PvPTopAPI.getFactionData(victim).addPoint(FactionData.Points.DEATH);
-        if(CrankedArmorAPI.getCurrentArmorSet(victim) == null) return;
-        if(CrankedEnchantsAPI.getEnchantments(victim).size() < 16) return;
-        if(FPlayers.getInstance().getByPlayer(attacker).hasFaction()) PvPTopAPI.getFactionData(attacker).addPoint(FactionData.Points.KILL);
+        if(FPlayers.getInstance().getByPlayer(attacker).hasFaction()) {
+            if (CrankedArmorAPI.getCurrentArmorSet(victim) == null) return;
+            if (CrankedEnchantsAPI.getEnchantments(victim).size() < 16) return;
+            PvPTopAPI.getFactionData(attacker).addPoint(FactionData.Points.KILL);
+        }
     }
 }

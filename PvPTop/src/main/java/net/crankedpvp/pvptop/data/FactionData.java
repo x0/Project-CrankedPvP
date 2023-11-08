@@ -56,6 +56,9 @@ public class FactionData implements NewKeyToSave<String> {
         this.points = new HashMap<>();
     }
 
+    public int getPointsFor(Points points) {
+        return this.points.getOrDefault(points, 0);
+    }
 
     public int getKills() {
         return this.points.getOrDefault(Points.KILL, 0);
