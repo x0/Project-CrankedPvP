@@ -24,7 +24,8 @@ public class MasksRegister {
         this.registerAll(
                 new BossMask(), new DreamMask(), new GhostMask(), new LeviathanMask(), new MonopolyMask(),
                 new PartyMask(), new PurgeMask(), new ReindeerMask(), new TinkerMask(),
-                new VampireMask(), new WitchMask(), new ZeusMask(), new BunnyMask(), new AntiSilenceMask(), new CoyoteMask()
+                new VampireMask(), new WitchMask(), new ZeusMask(), new BunnyMask(), new AntiSilenceMask(), new CoyoteMask(),
+                new NewSantaMask()
         );
     }
 

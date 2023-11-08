@@ -1,0 +1,125 @@
+package net.crankedpvp.staritems.staritems;
+
+import net.crankedpvp.crankedmasks.CrankedMasksAPI;
+import net.crankedpvp.crankedutils.utils.Arrow;
+import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.CooldownUtils;
+import net.crankedpvp.crankedutils.utils.PotionEffectUtils;
+import net.crankedpvp.staritems.cooldowns.SantasPieAbility;
+import net.crankedpvp.staritems.cooldowns.SantasPresentAbility;
+import net.crankedpvp.staritems.struct.ArmorType;
+import net.crankedpvp.staritems.struct.StarItem;
+import org.bukkit.Material;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.potion.PotionEffectType;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
+
+public class SantasBeard extends StarItem {
+    @Override
+    public String getName() {
+        return "Santas Beard";
+    }
+
+    @Override
+    public Material getHeldMaterial() {
+        return Material.IRON_PLATE;
+    }
+
+    @Override
+    public Material getVisualMaterial() {
+        return Material.IRON_PLATE;
+    }
+
+    @Override
+    public short getData() {
+        return 0;
+    }
+
+    @Override
+    public String getDisplayName() {
+        return "&c&lSantas Beard";
+    }
+
+    @Override
+    public List<String> getLore() {
+        return Arrays.asList(
+                "&fThe long and fluffy beard",
+                "&floved by all at Christmas",
+                ""
+        );
+    }
+
+    @Override
+    public List<String> getAbilities() {
+        return Arrays.asList(
+                "Santas Present Ability",
+                " &7&o(Chance to gain positive effects)",
+                "Santas Pie Eater Ability",
+                " &7&o(Chance to gain +6 absorption hearts)"
+        );
+    }
+
+    @Override
+    public ArmorType getArmorType() {
+        return ArmorType.HELMET;
+    }
+
+
+    @Override
+    public void onEquip(Player player) {
+    }
+
+    @Override
+    public void onUnequip(Player player) {
+    }
+
+
+    @Override
+    public void onIncomingDamage(Player victim, Entity attacker, EntityDamageByEntityEvent event) {
+        if(attacker instanceof Player) {
+            if(CooldownUtils.isCooldownActive(victim, "santas_beard_pie_eater_ability")) return;
+            CooldownUtils.registerCooldown(victim, new SantasPieAbility());
+            PotionEffectUtils.addExtraPotionEffect(victim, PotionEffectType.ABSORPTION, 3, "santas_beard_pie_eater_ability", 5);
+            victim.sendMessage(CC.translate(CC.translate("&c&lSantas Beard &8" + Arrow.arrow() + " &7You ate ALOT of pies, lots of fat, lots of &eabsorption")));
+        }
+    }
+
+    @Override
+    public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
+        if(!(victim instanceof Player)) return;
+        if (event.isCancelled()) return;
+
+        double chance = 0.5D;
+        if(CrankedMasksAPI.hasMaskEquipped(attacker, "santa")) chance *= 2;
+        if(ThreadLocalRandom.current().nextDouble() > chance) return;
+
+        if(CooldownUtils.isCooldownActive(attacker, "santas_beard_present_ability")) return;
+        CooldownUtils.registerCooldown(attacker, new SantasPresentAbility());
+        int num = ThreadLocalRandom.current().nextInt(1, 4);
+        switch(num) {
+            case 1:
+                // + 5% dmg
+                attacker.sendMessage(CC.translate(CC.translate("&c&lSantas Beard &8" + Arrow.arrow() + " &7Santa dropped a present giving you &c+5% outgoing damage")));
+                break;
+            case 2:
+                // -5% inc dmg
+                attacker.sendMessage(CC.translate(CC.translate("&c&lSantas Beard &8" + Arrow.arrow() + " &7Santa dropped a present giving you &b-5% incoming damage")));
+                break;
+            case 3:
+                // speed 5
+                attacker.sendMessage(CC.translate(CC.translate("&c&lSantas Beard &8" + Arrow.arrow() + " &7Santa dropped a present giving you &aSpeed V")));
+                break;
+            case 4:
+                attacker.sendMessage(CC.translate(CC.translate("&c&lSantas Beard &8" + Arrow.arrow() + " &7Santa dropped a present giving you &4+10% Rage Damage")));
+                break;
+                // +10% rage dmg
+        }
+    }
+
+
+}

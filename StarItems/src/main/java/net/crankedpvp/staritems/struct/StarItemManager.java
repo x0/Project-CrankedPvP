@@ -24,10 +24,8 @@ public class StarItemManager {
 
     public void initialize() {
         this.registerAll(
-                new Absence(), new BlackoutBlindfold(),
-                new BlurredSoaker(), new Discharge(),
-                new GalacticVisor(), new GloopGetaway(), new GoldenEyeBandage(), new HermesBoots(),
-                new IgnitedHolograph()
+                new Absence(), new Discharge(), new HermesBoots(),
+                new IgnitedHolograph(), new SantasBeard()
 
         );
         this.register(new Olympus());
