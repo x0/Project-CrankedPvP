@@ -35,12 +35,15 @@ public class Abyss extends ArmorIncomingPVPDamageEventEnchant {
 
         if (Math.random() < procChance * enchantInfo.getLevel() && victim.getHealth() < enchantInfo.getLevel()*2) {
             for (Player enemy : PVPUtils.getNearbyEnemyPlayersExceptPlayer(victim, 6)) {
-                if(!StarItemsAPI.playerHasStarItem(enemy, "void")) {
+                if(StarItemsAPI.playerHasStarItem(enemy, "void")) {
+                    enemy.sendMessage(CC.translate("&d&lVoid &8" + Arrow.arrow() + " &7You have bypassed &4" + victim.getName() + "'s &7abyss enchantment"));
+                } if(StarItemsAPI.playerHasStarItem(enemy, "santasbeard")) {
+                    enemy.sendMessage(CC.translate("&c&lSantas Beard &8" + Arrow.arrow() + " &7You have bypassed &4" + victim.getName() + "'s &7abyss enchantment"));
+                } else {
                     AbyssCache abyssCache = CacheUtils.getAbyssCache(enemy);
                     abyssCache.applyAbyssEffect(enemy, enchantInfo.getLevel());
                     enemy.sendMessage(CC.translate("&4&lAbyss &8" + Arrow.arrow() + " &7You have been frozen by &4" + victim.getName() + "'s &7abyss enchantment"));
-                } else {
-                    enemy.sendMessage(CC.translate("&d&lVoid &8" + Arrow.arrow() + " &7You have bypassed &4" + victim.getName() + "'s &7abyss enchantment"));
+
                 }
 
 

@@ -15,6 +15,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.potion.PotionEffectType;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
@@ -27,12 +28,12 @@ public class SantasBeard extends StarItem {
 
     @Override
     public Material getHeldMaterial() {
-        return Material.IRON_PLATE;
+        return Material.SNOW;
     }
 
     @Override
     public Material getVisualMaterial() {
-        return Material.IRON_PLATE;
+        return Material.SNOW;
     }
 
     @Override
@@ -57,6 +58,7 @@ public class SantasBeard extends StarItem {
     @Override
     public List<String> getAbilities() {
         return Arrays.asList(
+                "Bypass Abyss slowness",
                 "Santas Present Ability",
                 " &7&o(Chance to gain positive effects)",
                 "Santas Pie Eater Ability",
@@ -89,10 +91,18 @@ public class SantasBeard extends StarItem {
         }
     }
 
+
+    private List<Player> damageIncrease = new ArrayList<>();
+    private List<Player> damageDecrease = new ArrayList<>();
+    private List<Player> rageDamage = new ArrayList<>();
+
     @Override
     public void onOutgoingDamage(Player attacker, Entity victim, EntityDamageByEntityEvent event) {
         if(!(victim instanceof Player)) return;
         if (event.isCancelled()) return;
+
+        if(damageIncrease.contains(attacker)) super.getDamageHandler().increaseDamage(5, event, "santas_beard_inc");
+        if(damageDecrease.contains(victim)) super.getDamageHandler().reduceDamage(5, event, "santas_beard_reduc");
 
         double chance = 0.5D;
         if(CrankedMasksAPI.hasMaskEquipped(attacker, "santa")) chance *= 2;
@@ -103,23 +113,30 @@ public class SantasBeard extends StarItem {
         int num = ThreadLocalRandom.current().nextInt(1, 4);
         switch(num) {
             case 1:
-                // + 5% dmg
+                damageIncrease.add(attacker);
                 attacker.sendMessage(CC.translate(CC.translate("&c&lSantas Beard &8" + Arrow.arrow() + " &7Santa dropped a present giving you &c+5% outgoing damage")));
                 break;
             case 2:
-                // -5% inc dmg
+                damageDecrease.add(attacker);
                 attacker.sendMessage(CC.translate(CC.translate("&c&lSantas Beard &8" + Arrow.arrow() + " &7Santa dropped a present giving you &b-5% incoming damage")));
                 break;
             case 3:
-                // speed 5
+                PotionEffectUtils.addPotionEffect(attacker, PotionEffectType.SPEED, 5, "santas_beard_speed", 5);
                 attacker.sendMessage(CC.translate(CC.translate("&c&lSantas Beard &8" + Arrow.arrow() + " &7Santa dropped a present giving you &aSpeed V")));
                 break;
             case 4:
+                rageDamage.add(attacker);
                 attacker.sendMessage(CC.translate(CC.translate("&c&lSantas Beard &8" + Arrow.arrow() + " &7Santa dropped a present giving you &4+10% Rage Damage")));
                 break;
-                // +10% rage dmg
         }
+
+        this.getStarItemsPlugin().getServer().getScheduler().runTaskLater(this.getStarItemsPlugin(), () -> this.removeFromAll(attacker), 5 * 20L);
     }
 
+    private void removeFromAll(Player player) {
+        this.rageDamage.remove(player);
+        this.damageDecrease.remove(player);
+        this.damageIncrease.remove(player);
+    }
 
 }
