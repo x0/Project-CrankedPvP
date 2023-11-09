@@ -14,6 +14,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 import java.io.File;
 import java.io.IOException;
@@ -94,8 +95,45 @@ public class LootboxManager {
         }
     }
 
+    public void createDefaultConfigFromItemStack(ItemStack itemStack, String name, int amountOfRewards) {
+        File file = new File(this.plugin.getDataFolder(), "Lootboxes/" + name + ".yml");
+        if (!file.exists()) {
+            file.getParentFile().mkdirs();
+            try {
+                file.createNewFile();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+        ItemMeta itemMeta = itemStack.getItemMeta();
+        YamlConfiguration yamlConfiguration = new YamlConfiguration();
+        yamlConfiguration.set("Item.Display.Name", itemMeta.getDisplayName());
+        yamlConfiguration.set("Item.Display.Header", itemMeta.getLore());
+        yamlConfiguration.set("Item.Display.Footer", new ArrayList<>());
+        yamlConfiguration.set("Item.Reward.Title", "" + Config.LOOTBOX_REWARD_TITLE.getValue());
+        yamlConfiguration.set("Item.Reward.Line", "" + Config.LOOTBOX_REWARD_LINE.getValue());
+        yamlConfiguration.set("Item.Jackpot.Title", "" + Config.LOOTBOX_JACKPOT_TITLE.getValue());
+        yamlConfiguration.set("Item.Jackpot.Line", "" + Config.LOOTBOX_JACKPOT_LINE.getValue());
+        yamlConfiguration.set("Item.Material", "" + itemStack.getType().name());
+        yamlConfiguration.set("Item.Glowing", itemMeta.hasEnchants());
+        yamlConfiguration.set("Misc.Reward.Amount", amountOfRewards);
+        yamlConfiguration.set("Misc.Reward.Type", "LOOTBOX");
+        yamlConfiguration.set("Misc.View.Rewards", true);
+        yamlConfiguration.set("Misc.Broadcast.Rewards", false);
+        try {
+            yamlConfiguration.save(file);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void createLootbox(String lootbox, Integer amountOfRewards) {
         createDefaultConfig(lootbox, amountOfRewards);
+        this.initialize(lootbox);
+    }
+
+    public void createLootboxFromItemStack(ItemStack itemStack, String lootbox, Integer amountOfRewards) {
+        createDefaultConfigFromItemStack(itemStack, lootbox, amountOfRewards);
         this.initialize(lootbox);
     }
 

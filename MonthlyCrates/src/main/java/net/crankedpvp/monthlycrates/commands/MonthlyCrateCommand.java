@@ -20,7 +20,7 @@ import java.io.File;
 import java.io.IOException;
 
 @Command("monthlycrate")
-@Alias({"monthlycrates", "crankedcrate", "mc", "cc"})
+@Alias({"monthlycrates", "crankedcrate", "cc"})
 public class MonthlyCrateCommand extends CommandBase {
 
     private final MonthlyCratesPlugin plugin;

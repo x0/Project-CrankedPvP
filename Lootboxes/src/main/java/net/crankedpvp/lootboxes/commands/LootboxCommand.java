@@ -22,7 +22,7 @@ import java.util.Locale;
 import java.util.Map;
 
 @Command("lootbox")
-@Alias({"lootboxes", "lb", "crankedlootbox"})
+@Alias({"lootboxes", "lb", "crankedlootbox", "mc"})
 public class LootboxCommand extends CommandBase {
 
     private final CrankedLootboxes plugin;
@@ -69,9 +69,13 @@ public class LootboxCommand extends CommandBase {
             return;
         }
 
+        if(player.getItemInHand() == null) {
+            plugin.getLootboxManager().createLootbox(lootbox, amountOfRewards);
+        } else {
+            plugin.getLootboxManager().createLootboxFromItemStack(player.getItemInHand(), lootbox, amountOfRewards);
+        }
         player.sendMessage(Language.PREFIX.getMessage() + Language.CREATED_LOOTBOX.getMessage().replace("%lootbox%", lootbox));
         player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 2.0F, 2.0F);
-        plugin.getLootboxManager().createLootbox(lootbox, amountOfRewards);
         plugin.registerCommandCompletion();
     }
 
