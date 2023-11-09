@@ -1,13 +1,17 @@
 package net.crankedpvp.cratekeys.managers;
-import java.util.List;
 
+import lombok.Getter;
 import net.crankedpvp.cratekeys.CrankedCrateKeysAPI;
 import net.crankedpvp.cratekeys.data.CrateData;
 import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import org.bukkit.Location;
 import org.bukkit.Material;
 
+import java.util.List;
+
 public class CrateDataManager {
+
+    @Getter
     private static List<CrateData> crates;
 
     public static void init() {
@@ -41,9 +45,5 @@ public class CrateDataManager {
                 return;
             }
         }
-    }
-
-    public static List<CrateData> getCrates() {
-        return crates;
     }
 }

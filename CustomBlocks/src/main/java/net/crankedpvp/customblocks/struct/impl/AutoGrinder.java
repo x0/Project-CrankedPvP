@@ -66,7 +66,7 @@ public class AutoGrinder extends CustomBlock implements LevelAble, TickAble, Act
         exp += expPer;
 
         if (Math.random() < mythicKeyChance) {
-            if (keys.getOrDefault(CrateKeyType.LEGENDARY_KEY, 0) >= getMaxKeys(level)) return;
+            if (keys.getOrDefault(CrateKeyType.ABYSS_KEY, 0) >= getMaxKeys(level)) return;
             addKey(CrateKeyType.MYTHIC_KEY);
         } else if (Math.random() < rareKeyChance) {
             if (keys.getOrDefault(CrateKeyType.RARE_KEY, 0) >= getMaxKeys(level)) return;

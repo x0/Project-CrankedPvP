@@ -29,7 +29,7 @@ public class KeyGrind extends Enchant {
 
         if(level < 8) return;
         if((Math.random() * 1000) > (level * 6) * 3) return;
-        CacheStorage.getCacheStorage().getPlayerCache(player).addKey(CrateKeyType.LEGENDARY_KEY);
+        CacheStorage.getCacheStorage().getPlayerCache(player).addKey(CrateKeyType.ABYSS_KEY);
     }
 
     // * 3 FOR BETA

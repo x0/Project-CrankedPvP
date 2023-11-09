@@ -1,18 +1,19 @@
 package net.crankedpvp.cratekeys.enums;
 
 
+import lombok.Getter;
 import net.crankedpvp.crankedutils.utils.CC;
 
 public enum CrateKeyType {
-    COMMON_KEY("Common", "&f", ""),
-    RARE_KEY("Rare", "&b", ""),
-    LEGENDARY_KEY("Legendary", "&6", ""),
+
+    ABYSS_KEY("Abyss", "&c", ""),
     MYTHIC_KEY("Mythic", "&e", ""),
-    SEASON_KEY("Summer", "&6", "&e");
+    SEASON_KEY("Winter", "&b", "&3");
+
+    @Getter
     private final String name;
-
+    @Getter
     private final String prefix;
-
     private final String prefix2;
 
     CrateKeyType(String name, String prefix, String prefix2) {
@@ -20,14 +21,6 @@ public enum CrateKeyType {
         this.prefix = CC.translate(prefix);
         this.prefix2 = CC.translate(prefix2);
 
-    }
-
-    public String getName() {
-        return this.name;
-    }
-
-    public String getPrefix() {
-        return this.prefix;
     }
 
     public String getPrefixedName() {

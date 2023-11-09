@@ -10,11 +10,9 @@ import org.bukkit.Material;
 @Getter
 public enum LootTableType {
     KOTH(Material.STICK, ChatColor.LIGHT_PURPLE),
-    COMMON_KEY(Material.TRIPWIRE_HOOK,  ChatColor.WHITE),
-    RARE_KEY(Material.TRIPWIRE_HOOK,  ChatColor.AQUA),
-    LEGENDARY_KEY(Material.TRIPWIRE_HOOK,  ChatColor.GOLD),
+    ABYSS_KEY(Material.TRIPWIRE_HOOK,  ChatColor.RED),
     MYTHIC_KEY(Material.TRIPWIRE_HOOK,  ChatColor.YELLOW),
-    SEASON_KEY(Material.TRIPWIRE_HOOK,  ChatColor.GOLD),
+    SEASON_KEY(Material.TRIPWIRE_HOOK,  ChatColor.BLUE),
     UNDERWORLD_TIER_1(Material.CHEST,  ChatColor.GRAY),
     UNDERWORLD_TIER_2(Material.TRAPPED_CHEST,  ChatColor.GREEN),
     UNDERWORLD_TIER_3(Material.ENDER_CHEST,  ChatColor.AQUA),

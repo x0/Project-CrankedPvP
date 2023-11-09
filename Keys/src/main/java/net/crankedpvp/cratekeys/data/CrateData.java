@@ -1,13 +1,15 @@
 package net.crankedpvp.cratekeys.data;
 
 
+import lombok.Getter;
 import net.crankedpvp.cratekeys.enums.CrateKeyType;
 import org.bukkit.Location;
 
 public class CrateData {
-    private CrateKeyType crate;
 
-    private Location location;
+    private final CrateKeyType crate;
+    @Getter
+    private final Location location;
 
     public CrateData(CrateKeyType crate, Location location) {
         this.crate = crate;
@@ -18,7 +20,4 @@ public class CrateData {
         return this.crate;
     }
 
-    public Location getLocation() {
-        return this.location;
-    }
 }
