@@ -8,6 +8,7 @@ import net.crankedpvp.crankedutils.commands.DebugModifierCommand;
 import net.crankedpvp.crankedutils.commands.DebugPotionsCommand;
 import net.crankedpvp.crankedutils.commands.ReloadConfigCommand;
 import net.crankedpvp.crankedutils.listeners.ArmorListener;
+import net.crankedpvp.crankedutils.listeners.DamageDebugHelpListener;
 import net.crankedpvp.crankedutils.listeners.DupePatch;
 import net.crankedpvp.crankedutils.modifiers.ModifierType;
 import net.crankedpvp.crankedutils.potion.PotionManager;
@@ -49,6 +50,7 @@ public class CrankedUtils extends JavaPlugin {
         pm.registerEvents(new ArmorListener(), this);
         pm.registerEvents(new GUIListener(), this);
         pm.registerEvents(new DupePatch(), this);
+        pm.registerEvents(new DamageDebugHelpListener(), this);
 
         //pm.registerEvents(new PotionEffectListener(), this);
 

@@ -182,23 +182,23 @@ public class EventsPlugin extends JavaPlugin {
     }
 
     private long getNextCerberus() {
-        Calendar nextCitadel = Calendar.getInstance(TimeZone.getTimeZone("America/New_York"));
-        nextCitadel.set(Calendar.MINUTE, 0);
-        nextCitadel.set(Calendar.SECOND, 0);
+        Calendar nextCerberus = Calendar.getInstance(TimeZone.getTimeZone("America/New_York"));
+        nextCerberus.set(Calendar.MINUTE, 0);
+        nextCerberus.set(Calendar.SECOND, 0);
 
         Calendar current = Calendar.getInstance(TimeZone.getTimeZone("America/New_York"));
         if(current.get(Calendar.HOUR_OF_DAY) < 3) {
-            nextCitadel.set(Calendar.HOUR_OF_DAY, 3);
+            nextCerberus.set(Calendar.HOUR_OF_DAY, 3);
         } else if(current.get(Calendar.HOUR_OF_DAY) < 9) {
-            nextCitadel.set(Calendar.HOUR_OF_DAY, 9);
+            nextCerberus.set(Calendar.HOUR_OF_DAY, 9);
         } else if(current.get(Calendar.HOUR_OF_DAY) < 15) {
-            nextCitadel.set(Calendar.HOUR_OF_DAY, 15);
+            nextCerberus.set(Calendar.HOUR_OF_DAY, 15);
         } else if(current.get(Calendar.HOUR_OF_DAY) <= 21) {
-            nextCitadel.set(Calendar.HOUR_OF_DAY, 21);
+            nextCerberus.set(Calendar.HOUR_OF_DAY, 21);
         } else {
-            nextCitadel.set(Calendar.HOUR_OF_DAY, 21);
-            return ( nextCitadel.getTimeInMillis() + (21600*1000));
+            nextCerberus.set(Calendar.HOUR_OF_DAY, 21);
+            return ( nextCerberus.getTimeInMillis() + (21600*1000));
         }
-        return nextCitadel.getTimeInMillis();
+        return nextCerberus.getTimeInMillis();
     }
 }

@@ -13,12 +13,11 @@ import java.text.DecimalFormat;
 
 public class DamageHandler {
     private final CrankedUtils plugin;
-    private final DecimalFormat df;
-    private static final String DAMAGE_DEBUG_PERMISSION = "cranked.damage.debug";
+    private static final DecimalFormat df = new DecimalFormat("#.##");
+    public static final String DAMAGE_DEBUG_PERMISSION = "cranked.damage.debug";
 
     public DamageHandler(CrankedUtils plugin) {
         this.plugin = plugin;
-        this.df = new DecimalFormat("#.##");
     }
 
     public void cancelDamage(EntityDamageEvent event, String reason) {
@@ -31,14 +30,14 @@ public class DamageHandler {
     public void setDamage(EntityDamageEvent event, double amount, String reason) {
         event.setDamage(amount);
         if (this.plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY).getConfig().getBoolean("debug-enabled") && event.getEntity() instanceof LivingEntity && event.getEntity().hasPermission(DAMAGE_DEBUG_PERMISSION)) {
-            this.sendDebugMessage(event.getEntity(), "&c&lDMG &7(&b=" + this.formatDamageAmount(amount) + " DMG&7) &7(Reason: " + reason + "&7)");
+            this.sendDebugMessage(event.getEntity(), "&c&lDMG &7(&b=" + formatDamageAmount(amount) + " DMG&7) &7(Reason: " + reason + "&7)");
         }
     }
 
     public void damage(LivingEntity victim, double amount, String reason) {
         victim.damage(amount);
         if (this.plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY).getConfig().getBoolean("debug-enabled") && victim.hasPermission(DAMAGE_DEBUG_PERMISSION)) {
-            this.sendDebugMessage(victim, "&c&l " + this.formatDamageAmount(amount) + " DMG &7(Reason: " + reason + "&7)");
+            this.sendDebugMessage(victim, "&c&l " + formatDamageAmount(amount) + " DMG &7(Reason: " + reason + "&7)");
         }
     }
 
@@ -59,7 +58,7 @@ public class DamageHandler {
         double getNewHealth = Math.max(to.getHealth() - amount, 0);
 
         if (this.plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY).getConfig().getBoolean("debug-enabled") && to instanceof Player && to.hasPermission(DAMAGE_DEBUG_PERMISSION)) {
-            this.sendDebugMessage(to, "&c&l- " + this.formatDamageAmount(amount) + " Health &7(Damage Cause: " + damageCause + "&7)");
+            this.sendDebugMessage(to, "&c&l- " + formatDamageAmount(amount) + " Health &7(Damage Cause: " + damageCause + "&7)");
         }
 
         to.setHealth(getNewHealth);
@@ -74,7 +73,7 @@ public class DamageHandler {
         entity.setHealth(finalHealth);
 
         if (this.plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY).getConfig().getBoolean("debug-enabled") && entity.hasPermission(DAMAGE_DEBUG_PERMISSION)) {
-            this.sendDebugMessage(entity, "&a&l+ " + this.formatDamageAmount(amount) + " HP &7(Heal Reason: " + healReason + "&7)");
+            this.sendDebugMessage(entity, "&a&l+ " + formatDamageAmount(amount) + " HP &7(Heal Reason: " + healReason + "&7)");
         }
 
     }
@@ -91,7 +90,7 @@ public class DamageHandler {
             double oldHealth = entity.getHealth();
             double healthDifference = this.getHealthDifference(entity.getHealth(), oldHealth);
             String color = healthDifference > 9.0D ? "&4&l" : "&c&l";
-            this.sendDebugMessage(event.getDamager(), "&a&l\u2B06 Damage &7(&a+" + Math.round(amountInPercentage) + "%&7) &7(&c" + this.formatDamageAmount(oldDamage) + " &7-> &a" + this.formatDamageAmount(newDamage) + " &7[&f" + entity.getName() + ": " + color + "-" + (int) healthDifference + "HP&7]) &7(Damage Cause: &f" + damageCause + "&7)");
+            this.sendDebugMessage(event.getDamager(), "&a&l\u2B06 Damage &7(&a+" + Math.round(amountInPercentage) + "%&7) &7(&c" + formatDamageAmount(oldDamage) + " &7-> &a" + formatDamageAmount(newDamage) + " &7[&f" + entity.getName() + ": " + color + "-" + (int) healthDifference + "HP&7]) &7(Damage Cause: &f" + damageCause + "&7)");
         }
         event.setDamage(newDamage);
     }
@@ -103,10 +102,10 @@ public class DamageHandler {
         double newDamage = event.getDamage() * decreaseAmount;
 
         if(damageCause.equals("HeadlessAbilityNerf")) {
-            System.out.println("&c&l\u2B07 Damage &7(&c-" + Math.round(amountInPercentage) + "%&7) &7(&a" + this.formatDamageAmount(oldDamage) + " &7-> &c" + this.formatDamageAmount(newDamage) + "&7) (Damage Cause: &f" + damageCause + "&7)");
+            System.out.println("&c&l\u2B07 Damage &7(&c-" + Math.round(amountInPercentage) + "%&7) &7(&a" + formatDamageAmount(oldDamage) + " &7-> &c" + formatDamageAmount(newDamage) + "&7) (Damage Cause: &f" + damageCause + "&7)");
         }
         if (this.plugin.getConfigManager().getAbstractConfig(ConfigManager.ConfigFile.PRIMARY).getConfig().getBoolean("debug-enabled") && event.getEntity().hasPermission(DAMAGE_DEBUG_PERMISSION)) {
-            this.sendDebugMessage(event.getEntity(), "&c&l\u2B07 Damage &7(&c-" + Math.round(amountInPercentage) + "%&7) &7(&a" + this.formatDamageAmount(oldDamage) + " &7-> &c" + this.formatDamageAmount(newDamage) + "&7) (Damage Cause: &f" + damageCause + "&7)");
+            this.sendDebugMessage(event.getEntity(), "&c&l\u2B07 Damage &7(&c-" + Math.round(amountInPercentage) + "%&7) &7(&a" + formatDamageAmount(oldDamage) + " &7-> &c" + formatDamageAmount(newDamage) + "&7) (Damage Cause: &f" + damageCause + "&7)");
         }
 
         event.setDamage(newDamage);
@@ -133,7 +132,7 @@ public class DamageHandler {
         return health;
     }
 
-    private String formatDamageAmount(double damage) {
-        return this.df.format(damage);
+    public static String formatDamageAmount(double damage) {
+        return df.format(damage);
     }
 }
