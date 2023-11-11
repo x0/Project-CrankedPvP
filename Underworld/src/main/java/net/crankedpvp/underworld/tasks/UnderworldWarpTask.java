@@ -6,6 +6,7 @@ import net.crankedpvp.crankedutils.utils.InventoryUtils;
 import net.crankedpvp.underworld.UnderworldPlugin;
 import net.crankedpvp.underworld.struct.player.UnderworldPlayer;
 import net.crankedpvp.underworld.struct.player.UnderworldWarpCooldown;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -63,6 +64,12 @@ public class UnderworldWarpTask extends BukkitRunnable {
             this.underworldPlayer.giveGear();
             UnderworldPlugin.getInstance().getGlobalEventManager().sendAllEventsMessage(Collections.singletonList(this.player));
             this.cancel();
+
+            Bukkit.getScheduler().runTaskLater(UnderworldPlugin.getInstance(), () -> {
+                this.player.setFlying(false);
+                this.player.setAllowFlight(false);
+            }, 20L);
+
             return;
         }
 
