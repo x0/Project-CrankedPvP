@@ -32,7 +32,9 @@ public class StarItemManager {
         this.registerAll(new Void(), new AngelBoots());
         this.registerAll(new PortableBard(), new Combo());
 
-        //this.registerAll(new PortableBard(), new DeterioratedGolem(), new AngelBoots(), new Frostbite());
+        this.registerAll(new BlurredSoaker(), new GalacticVisor(), new GloopGetaway(), new GoldenEyeBandage(), new BlackoutBlindfold());
+
+        this.registerAll(new DeterioratedGolem(), new Frostbite());
     }
 
     public void removeFromCacheCompletely(Player player) {
