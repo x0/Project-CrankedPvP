@@ -45,8 +45,6 @@ public class Abyss extends ArmorIncomingPVPDamageEventEnchant {
                     enemy.sendMessage(CC.translate("&4&lAbyss &8" + Arrow.arrow() + " &7You have been frozen by &4" + victim.getName() + "'s &7abyss enchantment"));
 
                 }
-
-
             }
             super.registerCooldown(victim, 45);
         }
