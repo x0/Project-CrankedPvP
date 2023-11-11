@@ -285,8 +285,10 @@ public final class Collector {
     }
 
     private void updateHologramLine(int line, String newText) {
-        if (this.hologram.size() == 0) return;
+        if (this.hologram.size() == 0 || this.hologram == null) return;
         final TextLine textLine = (TextLine)this.hologram.getLine(line);
-        textLine.setText(newText);
+        if(textLine != null) {
+            textLine.setText(newText);
+        }
     }
 }
