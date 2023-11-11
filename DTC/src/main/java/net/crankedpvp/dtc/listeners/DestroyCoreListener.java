@@ -55,7 +55,7 @@ public class DestroyCoreListener implements Listener {
                 if(current >= max-2) {
                     location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.SEASON_KEY));
                 } else if(current >= max-6) {
-                    location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.LEGENDARY_KEY));
+                    location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.ABYSS_KEY));
                 } else {
                     location.getWorld().dropItem(getUppedLocation(location), LootTableAPI.getRandomLootItem(LootTableType.MYTHIC_KEY));
                 }
