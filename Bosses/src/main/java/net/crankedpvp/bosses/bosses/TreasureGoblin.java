@@ -92,7 +92,7 @@ public class TreasureGoblin extends Boss implements Incrementable {
 
     @Override
     public LootTableType getLootTableType() {
-        return LootTableType.LEGENDARY_KEY;
+        return LootTableType.ABYSS_KEY;
     }
 
     @Override
