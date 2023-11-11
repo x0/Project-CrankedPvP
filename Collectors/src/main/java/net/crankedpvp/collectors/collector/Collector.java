@@ -13,6 +13,7 @@ import net.crankedpvp.collectors.CollectorsPlugin;
 import net.crankedpvp.collectors.language.Language;
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.crankedutils.utils.EconomyUtils;
+import net.crankedpvp.crankedutils.utils.LocationUtils;
 import net.crankedpvp.crankedutils.utils.NumberUtils;
 import net.crankedpvp.spawners.SpawnerPlugin;
 import net.crankedpvp.spawners.data.spawners.SpawnerData;
@@ -286,6 +287,7 @@ public final class Collector {
 
     private void updateHologramLine(int line, String newText) {
         if (this.hologram.size() == 0 || this.hologram == null) return;
+        if(this.hologram.isDeleted()) return;
         final TextLine textLine = (TextLine)this.hologram.getLine(line);
         if(textLine != null) {
             textLine.setText(newText);
