@@ -28,7 +28,7 @@ public class DivineEnlighted extends ArmorIncomingPVPDamageEventEnchant implemen
         if (super.isOnCooldown(victim)) return;
 
         if (Math.random() < this.baseEnchantment.procChance * (baseEnchantment.getMax() + enchantInfo.getLevel())) {
-            super.getDamageHandler().healEntity(victim, enchantInfo.getAmount(), this.getName());
+            super.getDamageHandler().healEntity(victim, enchantInfo.getAmount() * (1 + ((double) enchantInfo.getLevel() /10)), this.getName());
             super.registerCooldown(victim, this.baseEnchantment.cooldown);
         }
     }
