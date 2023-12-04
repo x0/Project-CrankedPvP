@@ -129,7 +129,7 @@ public class CrankedCore extends JavaPlugin {
 
         StarItemsAPI.addItemToStarItemsUI(ArmorSetRegister.getInstance().getArmorSetFromID("spectre").buildHeroicArmorUpgrade(100));
         StarItemsAPI.addItemToStarItemsUI(ArmorSetRegister.getInstance().getArmorSetFromID("spectre").buildHeroicWeaponUpgrade(100));
-        StarItemsAPI.addItemToStarItemsUI(ArmorSetRegister.getInstance().getArmorSetFromID("spectre").buildHeroicHookUpgrade(100));
+        //StarItemsAPI.addItemToStarItemsUI(ArmorSetRegister.getInstance().getArmorSetFromID("spectre").buildHeroicHookUpgrade(100));
 
 
 

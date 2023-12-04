@@ -2,6 +2,7 @@ package net.crankedpvp.crankedarmor.struct;
 
 import net.crankedpvp.crankedarmor.CrankedArmor;
 import lombok.Getter;
+import net.crankedpvp.crankedarmor.armorsets.cosmic.*;
 import net.crankedpvp.crankedarmor.armorsets.current.*;
 import net.crankedpvp.crankedarmor.armorsets.current.WraithArmorSet;
 import org.bukkit.Bukkit;
@@ -23,9 +24,16 @@ public class ArmorSetRegister {
     public void initialize() {
 
         this.registerAll(
+                new CosmicPhantomSet(), new CosmicDragonSet(), new CosmicYetiSet(), new CosmicYijkiSet(), new CosmicTravelerSet(), new KothArmorSet()
+        );
+
+        /*
+        this.registerAll(
                 new KothArmorSet(), new GoblinArmorSet(), new DragonArmorSet(), new PhantomArmorSet(), new YijkiArmorSet(), new YetiArmorSet(), new AssassinArmorSet(), new NightmareArmorSet(), new WraithArmorSet(), new DracoArmorSet(), new ReaperArmorSet()
         );
-        this.registerAll(new BardArmorSet());
+
+         */
+        //this.registerAll(new BardArmorSet());
         //this.register(new MageArmorSet());
 
 
