@@ -3,8 +3,7 @@ package net.crankedpvp.staritems.struct;
 import com.google.common.collect.Maps;
 import lombok.Getter;
 import net.crankedpvp.staritems.StarItemsPlugin;
-import net.crankedpvp.staritems.staritems.*;
-import net.crankedpvp.staritems.staritems.Void;
+import net.crankedpvp.staritems.staritems.cosmic.*;
 import org.apache.commons.lang.Validate;
 import org.bukkit.entity.Player;
 
@@ -23,6 +22,15 @@ public class StarItemManager {
     }
 
     public void initialize() {
+
+        this.registerAll(
+                new CosmicAbsence(), new CosmicAngelBoots(), new CosmicDischarge(),
+                new CosmicGalacticVisor(), new CosmicHermesBoots(), new CosmicIgnitedHolograph(),
+                new CosmicOlympus(), new CosmicSantasBeard(), new CosmicVoid()
+        );
+
+
+        /*
         this.registerAll(
                 new Absence(), new Discharge(), new HermesBoots(),
                 new IgnitedHolograph(), new SantasBeard()
@@ -35,6 +43,8 @@ public class StarItemManager {
         this.registerAll(new BlurredSoaker(), new GalacticVisor(), new GloopGetaway(), new GoldenEyeBandage(), new BlackoutBlindfold());
 
         this.registerAll(new DeterioratedGolem(), new Frostbite());
+
+         */
     }
 
     public void removeFromCacheCompletely(Player player) {

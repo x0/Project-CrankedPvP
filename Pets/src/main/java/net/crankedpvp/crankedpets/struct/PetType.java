@@ -5,7 +5,7 @@ import lombok.Getter;
 
 @Getter @AllArgsConstructor
 public enum PetType {
-    COMMON("&7Common", (short) 8),
+    //COMMON("&7Common", (short) 8),
     RARE("&bRare", (short) 3),
     MYTHIC("&eMythic", (short) 4),
     //SEASON("&cSeason", (short) 14),

@@ -56,7 +56,7 @@ public class StarItemsPlugin extends JavaPlugin {
 
         this.starItemsInventory = new StarItemsInventory();
         StarItemsAPI.addItemToStarItemsUI(StarItemsAPI.buildGoldenKnife());
-        StarItemsAPI.addItemToStarItemsUI(StarItemsAPI.buildHook());
+        //StarItemsAPI.addItemToStarItemsUI(StarItemsAPI.buildHook());
     }
 
     @Override

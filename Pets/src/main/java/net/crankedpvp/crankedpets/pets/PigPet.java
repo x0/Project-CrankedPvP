@@ -20,7 +20,7 @@ public class PigPet extends Pet implements PassivePet {
 
     @Override
     public String getDisplayName() {
-        return "&7&lPig Pet";
+        return "&b&lPig Pet";
     }
 
     @Override
@@ -43,7 +43,7 @@ public class PigPet extends Pet implements PassivePet {
 
     @Override
     public PetType getPetType() {
-        return PetType.COMMON;
+        return PetType.RARE;
     }
 
     @Override
