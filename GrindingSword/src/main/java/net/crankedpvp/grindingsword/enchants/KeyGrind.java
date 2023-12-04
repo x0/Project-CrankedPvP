@@ -19,17 +19,17 @@ public class KeyGrind extends Enchant {
 
         if((Math.random() * 1000) > (level * 16) * 3) return;
         if(level < 8) {
-            CacheStorage.getCacheStorage().getPlayerCache(player).addKey(CrateKeyType.COMMON_KEY);
+            CacheStorage.getCacheStorage().getPlayerCache(player).addKey(CrateKeyType.ABYSS_KEY);
         }
 
         if(level < 3) return;
         if((Math.random() * 1000) > (level * 11) * 3) return;
-        CacheStorage.getCacheStorage().getPlayerCache(player).addKey(CrateKeyType.RARE_KEY);
+        CacheStorage.getCacheStorage().getPlayerCache(player).addKey(CrateKeyType.MYTHIC_KEY);
 
 
         if(level < 8) return;
         if((Math.random() * 1000) > (level * 6) * 3) return;
-        CacheStorage.getCacheStorage().getPlayerCache(player).addKey(CrateKeyType.ABYSS_KEY);
+        CacheStorage.getCacheStorage().getPlayerCache(player).addKey(CrateKeyType.SEASON_KEY);
     }
 
     // * 3 FOR BETA
