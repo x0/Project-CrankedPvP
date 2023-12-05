@@ -16,12 +16,30 @@ public class UnderworldLevelManager extends NewSaveLoadManager<Integer, Underwor
             for (int i = 1; i < 101; i++) {
                 this.addToCache(UnderworldLevel.builder()
                         .level(i)
-                        .requiredExp((double) (i * 215))
+                        .requiredExp(i * getExpFromLevel(i))
                         .waveSpawnerTier(WaveSpawnerUtils.getTierFromLevel(i))
                         .reward(new UnderworldLevelRewards())
                         .build());
             }
         }
+    }
+
+    private static double getExpFromLevel(int level) {
+        switch (WaveSpawnerUtils.getTierFromLevel(level)) {
+            case TIER_I:
+                return 215;
+            case TIER_II:
+                return 255;
+            case TIER_III:
+                return 310;
+            case TIER_IV:
+                return 395;
+            case TIER_V:
+                return 470;
+            case TIER_VI:
+                return 650;
+        }
+        return 215;
     }
 
     @Override
