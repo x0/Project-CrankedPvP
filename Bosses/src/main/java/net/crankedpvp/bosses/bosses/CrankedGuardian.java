@@ -2,6 +2,7 @@ package net.crankedpvp.bosses.bosses;
 
 import net.crankedpvp.bosses.interfaces.Incrementable;
 import net.crankedpvp.bosses.interfaces.TrapAttributes;
+import net.crankedpvp.bosses.interfaces.WarzoneOnly;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.loottable.struct.LootTableType;
 import org.bukkit.Sound;
@@ -13,7 +14,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.Arrays;
 import java.util.List;
 
-public class CrankedGuardian extends Boss implements TrapAttributes, Incrementable {
+public class CrankedGuardian extends Boss implements TrapAttributes, Incrementable, WarzoneOnly {
     @Override
     public String getName() {
         return "Cranked Guardian";
@@ -46,8 +47,9 @@ public class CrankedGuardian extends Boss implements TrapAttributes, Incrementab
                 "&7&olands of cranked and guards it",
                 "&7&owith his life to this very day..",
                 "",
-                "&e&lDIFFICULTY",
-                "&eLegendary"
+                "&e&lINFO",
+                " &f• Difficulty: &c&lHARD",
+                " &f• Warzone Only: &a&lTRUE"
         );
     }
 

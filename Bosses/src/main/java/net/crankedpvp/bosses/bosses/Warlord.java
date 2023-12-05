@@ -50,8 +50,9 @@ public class Warlord extends Boss implements Incrementable {
                 "&7&othe Warlord can be challenging",
                 "&7&oat times, don't underestimate it",
                 "",
-                "&c&lDIFFICULTY",
-                "&cEasy"
+                "&c&lINFO",
+                " &f• Difficulty: &a&lEASY",
+                " &f• Warzone Only: &c&lFALSE"
         );
     }
 

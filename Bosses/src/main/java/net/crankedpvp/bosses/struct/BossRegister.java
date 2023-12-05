@@ -33,7 +33,7 @@ public class BossRegister {
                 new KingSlime(),
                 new BroodMother(),
                 new Gauntlet(),
-                new PlagueBloater(),
+                //new PlagueBloater(),
                 new TreasureGoblin(),
                 new CrankedGuardian(),
                 new Cranker(),

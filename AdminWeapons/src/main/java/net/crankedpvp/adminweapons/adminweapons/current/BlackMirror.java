@@ -1,4 +1,5 @@
-package net.crankedpvp.adminweapons.adminweapons;
+package net.crankedpvp.adminweapons.adminweapons.current;
+
 
 import net.crankedpvp.adminweapons.struct.*;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;
@@ -14,11 +15,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Igniscale extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet, Weighable {
+public class BlackMirror extends AdminWeapon implements IVanillaEnchantments, ICustomEnchantments, ICustomItems, IArmorSet, Weighable {
 
     @Override
     public String getName() {
-        return "Igniscale";
+        return "Black Mirror";
     }
 
     @Override
@@ -28,20 +29,15 @@ public class Igniscale extends AdminWeapon implements IVanillaEnchantments, ICus
 
     @Override
     public String getDisplayName() {
-        return "&8&l~&6&l=&e&l- " + CC.translateAlternating("Igniscale", "&e&l&o", "&6&l&o") + " &e&l-&6&l=&8&l~";
+        return CC.translateAlternating("Black Mirror", "&7&l&o", "&8&l&o");
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
                 "",
-                "&7&oWhat is more important? &a&omoney&7&o, &d&opower&7&o,",
-                "&b&oknowledge&7&o, &c&ostrength&7&o, or being by the",
-                "&7&oside of an actual &e&odragon&7&o..",
-                "",
-                "&7&oMaybe you &f&othink &7&othat you are &6&opowerful&7&o.",
-                "&7&oBut in &f&oreality &7&oyou are just protected...",
-                "&7&oThe &e&odragon &7&ois by your side, but the &4&odevil &7&ois not."
+                "&7&oMirror mirror, on the wall..",
+                "&7&oWho's most likely to &c&odie &7&oin this &8&obrawl&7&o?"
         );
     }
 
@@ -50,21 +46,18 @@ public class Igniscale extends AdminWeapon implements IVanillaEnchantments, ICus
         return new HashMap<Enchantment, Integer>() {{
             put(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 6);
             put(org.bukkit.enchantments.Enchantment.DURABILITY, 3);
+            put(Enchantment.FIRE_ASPECT, 1);
         }};
     }
 
     @Override
     public Map<net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment, Integer> getCustomEnchantments() {
         return new HashMap<net.crankedpvp.crankedenchants.struct.enchantstruct.Enchantment, Integer>() {{
-            put(EnchantRegister.getInstance().getEnchantmentFromID("barbarian"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("devour"), 4);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("insanity"), 8);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("bleed"), 6);
-            put(EnchantRegister.getInstance().getEnchantmentFromID("cleave"), 7);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("deepbleed"), 2);
             put(EnchantRegister.getInstance().getEnchantmentFromID("divineimmolation"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("silence"), 4);
             put(EnchantRegister.getInstance().getEnchantmentFromID("solitude"), 3);
+            put(EnchantRegister.getInstance().getEnchantmentFromID("rage"), 6);
         }};
     }
 
@@ -75,7 +68,7 @@ public class Igniscale extends AdminWeapon implements IVanillaEnchantments, ICus
 
     @Override
     public boolean equipHolyWhiteScroll() {
-        return true;
+        return false;
     }
 
     @Override
@@ -85,11 +78,11 @@ public class Igniscale extends AdminWeapon implements IVanillaEnchantments, ICus
 
     @Override
     public ArmorSet getArmorSet() {
-        return ArmorSetRegister.getInstance().getArmorSetFromID("dragon");
+        return ArmorSetRegister.getInstance().getArmorSetFromID("nightmare");
     }
 
     @Override
     public int getWeight() {
-        return 10;
+        return 14;
     }
 }

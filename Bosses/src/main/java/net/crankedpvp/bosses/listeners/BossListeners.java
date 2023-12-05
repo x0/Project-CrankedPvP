@@ -6,6 +6,7 @@ import net.crankedpvp.bosses.events.BossDeathEvent;
 import net.crankedpvp.bosses.events.BossIncomingPlayerDamageEvent;
 import net.crankedpvp.bosses.events.BossOutgoingPlayerDamageEvent;
 import net.crankedpvp.bosses.events.BossSpawnEvent;
+import net.crankedpvp.bosses.interfaces.WarzoneOnly;
 import net.crankedpvp.bosses.language.Language;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.Arrow;
@@ -73,14 +74,22 @@ public class BossListeners implements Listener {
         BossAPI.getBossFromEgg(event.getItem()).ifPresent(boss -> {
             event.setCancelled(true);
             Location clickedLocation = event.getClickedBlock().getLocation();
-            if (!WorldGuardUtils.canPvPInRegion(clickedLocation) || !WorldGuardUtils.getRegionName(clickedLocation).equals("spawn_warzone") || !clickedLocation.getWorld().getName().equals("world")) {
+            if(boss instanceof WarzoneOnly) {
+                if (!WorldGuardUtils.getRegionName(clickedLocation).equals("spawn_warzone") || !clickedLocation.getWorld().getName().equals("world")) {
+                    Language.SPAWN_BOSS_IN_WARZONE.send(event.getPlayer());
+                    return;
+                }
+                if (!FactionUtils.isWarZone(clickedLocation)) {
+                    Language.SPAWN_BOSS_IN_WARZONE.send(event.getPlayer());
+                    return;
+                }
+            }
+
+            if(!WorldGuardUtils.canPvPInRegion(clickedLocation)) {
                 Language.SPAWN_BOSS_IN_WARZONE.send(event.getPlayer());
                 return;
             }
-            if (!FactionUtils.isWarZone(clickedLocation)) {
-                Language.SPAWN_BOSS_IN_WARZONE.send(event.getPlayer());
-                return;
-            }
+
             if(this.bossManager.getAliveBossesAmount() >= Integer.parseInt(Language.MAX_BOSSES.getValue())) {
                 Language.TOO_MANY_BOSSES.send(event.getPlayer());
                 return;

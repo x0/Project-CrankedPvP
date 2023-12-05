@@ -123,7 +123,7 @@ public class CosmicTravelerSet extends ArmorSet implements Weapon, Axe, Listener
 
     @Override
     public String getDisplayName() {
-        return "&5&lTravellr";
+        return "&5&lTraveler";
     }
 
     @Override
@@ -172,6 +172,6 @@ public class CosmicTravelerSet extends ArmorSet implements Weapon, Axe, Listener
 
     @Override
     public int getWeight() {
-        return 5;
+        return 7;
     }
 }

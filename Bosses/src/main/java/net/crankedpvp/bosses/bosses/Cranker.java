@@ -58,8 +58,9 @@ public class Cranker extends Boss implements TrapAttributes, Incrementable {
                 "&7&oto defeat it now? Or will it",
                 "&7&ostill rule the world...?",
                 "",
-                "&4&lDIFFICULTY",
-                "&4Extreme"
+                "&4&lINFO",
+                " &f• Difficulty: &4&lEXTREME",
+                " &f• Warzone Only: &a&lTRUE"
         );
     }
 

@@ -40,13 +40,14 @@ public class FireLord extends Boss implements Incrementable {
                 "&7This monster egg contains a",
                 "&cdangerous &7warzone boss.",
                 "",
-                "&c&lLORE",
+                "&6&lLORE",
                 "&7&oHow did the fire lord escape",
                 "&7&othe nether? Who knows, but it",
                 "&7&odoesn't matter.. it's here now.",
                 "",
-                "&6&lDIFFICULTY",
-                "&6Easy"
+                "&6&lINFO",
+                " &f• Difficulty: &a&lEASY",
+                " &f• Warzone Only: &c&lFALSE"
         );
     }
 

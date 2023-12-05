@@ -42,14 +42,15 @@ public class Slimicle extends Boss implements Incrementable {
                 "&7This monster egg contains a",
                 "&cdangerous &7warzone boss.",
                 "",
-                "&c&lLORE",
+                "&a&lLORE",
                 "&7&oA child of the King Slime",
                 "&7&oWill it hold the same power",
                 "&7&oas it's ancestors? Let's hope",
                 "&7&oit doesn't...",
                 "",
-                "&a&lDIFFICULTY",
-                "&aEasy"
+                "&a&lINFO",
+                " &f• Difficulty: &a&lEASY",
+                " &f• Warzone Only: &c&lFALSE"
         );
     }
 

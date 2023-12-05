@@ -31,7 +31,7 @@ public class CosmicKothSet extends ArmorSet implements Listener, Weapon, Sword, 
     private double damagePercentIncreaseToPlayers = 20;
 
     @ConfigValue
-    private double damagePercentDecreaseFromPlayers = 20;
+    private double damagePercentDecreaseFromPlayers = 15;
 
 
     @Override
@@ -62,7 +62,7 @@ public class CosmicKothSet extends ArmorSet implements Listener, Weapon, Sword, 
         message.add("");
         message.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lEffects"));
         message.add(CC.translate("&b • &fDeal +20% damage to enemies"));
-        message.add(CC.translate("&b • &fEnemies deal 20% less damage to you"));
+        message.add(CC.translate("&b • &fEnemies deal 15% less damage to you"));
         message.add(CC.translate("&b • &fPermanent Speed IV."));
         message.add(CC.translate("&b • &fAuto Bless."));
         message.add("");
@@ -76,7 +76,7 @@ public class CosmicKothSet extends ArmorSet implements Listener, Weapon, Sword, 
         lore.add(CC.translate(""));
         lore.add(CC.translate("&c&lK&6&l.&e&lO&a&l.&b&lT&5&l.&d&lH &f&lEffects"));
         lore.add(CC.translate("&b • &fDeal +20% damage to enemies"));
-        lore.add(CC.translate("&b • &fEnemies deal 20% less damage to you"));
+        lore.add(CC.translate("&b • &fEnemies deal 15% less damage to you"));
         lore.add(CC.translate("&b • &fPermanent Speed IV."));
         lore.add(CC.translate("&b • &fAuto Bless."));
         //lore.add(CC.translate("&7(&oRequires all 4 koth set items.&7)"));

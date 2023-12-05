@@ -24,7 +24,7 @@ public class ArmorSetRegister {
     public void initialize() {
 
         this.registerAll(
-                new CosmicPhantomSet(), new CosmicDragonSet(), new CosmicYetiSet(), new CosmicYijkiSet(), new CosmicTravelerSet(), new KothArmorSet()
+                new CosmicPhantomSet(), new CosmicDragonSet(), new CosmicYetiSet(), new CosmicYijkiSet(), new CosmicTravelerSet(), new CosmicKothSet()
         );
 
         /*

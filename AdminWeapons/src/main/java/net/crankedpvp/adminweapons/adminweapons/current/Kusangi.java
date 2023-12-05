@@ -1,4 +1,4 @@
-package net.crankedpvp.adminweapons.adminweapons;
+package net.crankedpvp.adminweapons.adminweapons.current;
 
 import net.crankedpvp.adminweapons.struct.*;
 import net.crankedpvp.crankedarmor.struct.ArmorSet;

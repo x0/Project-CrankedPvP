@@ -159,6 +159,6 @@ public class CosmicDragonSet extends ArmorSet implements Listener, Weapon, Sword
 
     @Override
     public int getWeight() {
-        return 6;
+        return 8;
     }
 }

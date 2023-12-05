@@ -2,6 +2,7 @@ package net.crankedpvp.bosses.bosses;
 
 import net.crankedpvp.bosses.interfaces.Incrementable;
 import net.crankedpvp.bosses.interfaces.TrapAttributes;
+import net.crankedpvp.bosses.interfaces.WarzoneOnly;
 import net.crankedpvp.bosses.struct.*;
 import net.crankedpvp.crankedutils.utils.items.ItemBuilder;
 import net.crankedpvp.loottable.struct.LootTableType;
@@ -17,7 +18,7 @@ import org.bukkit.potion.PotionEffectType;
 import java.util.Arrays;
 import java.util.List;
 
-public class Gauntlet extends Boss implements TrapAttributes, Incrementable {
+public class Gauntlet extends Boss implements TrapAttributes, Incrementable, WarzoneOnly {
     @Override
     public String getName() {
         return "Gauntlet";
@@ -56,8 +57,9 @@ public class Gauntlet extends Boss implements TrapAttributes, Incrementable {
                 "&7&ofighting him, you'll need it.",
                 "&7&oThe gauntlet awakens...",
                 "",
-                "&6&lDIFFICULTY",
-                "&6Godly"
+                "&6&lINFO",
+                " &f• Difficulty: &c&lHARD",
+                " &f• Warzone Only: &a&lTRUE"
         );
     }
 

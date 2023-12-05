@@ -53,14 +53,15 @@ public class Cerberus extends Boss implements TrapAttributes, Incrementable {
                 "&7This monster egg contains a",
                 "&cdangerous &7warzone boss.",
                 "",
-                "&4&lLORE",
+                "&6&lLORE",
                 "&7&oAn allegedly impossible boss",
                 "&7&ofrom early 2018... are you able",
                 "&7&oto defeat it now? Or will it",
                 "&7&ostill rule the world...?",
                 "",
-                "&4&lDIFFICULTY",
-                "&4Event"
+                "&6&lINFO",
+                " &f• Difficulty: &4&lEXTREME",
+                " &f• Warzone Only: &a&lTRUE"
         );
     }
 

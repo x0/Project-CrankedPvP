@@ -23,9 +23,9 @@ import java.util.List;
 public class CosmicYetiSet extends ArmorSet implements Weapon, Axe, Listener, Heroic, Weighable {
 
     @ConfigValue
-    private double damagePercentIncreaseToPlayers = 8;
+    private double damagePercentIncreaseToPlayers = 12.5;
     @ConfigValue
-    private double damagePercentDecreaseFromPlayers = 8;
+    private double damagePercentDecreaseFromPlayers = 10;
 
 
     @Override

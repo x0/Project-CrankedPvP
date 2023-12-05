@@ -54,8 +54,9 @@ public class KingSlime extends Boss implements Incrementable {
                 "&7&oCosmoverse. Apparently he has",
                 "&7&oanger issues. Be warned...",
                 "",
-                "&e&lDIFFICULTY",
-                "&eUltimate"
+                "&e&lINFO",
+                " &f• Difficulty: &e&lMEDIUM",
+                " &f• Warzone Only: &c&lFALSE"
         );
     }
 

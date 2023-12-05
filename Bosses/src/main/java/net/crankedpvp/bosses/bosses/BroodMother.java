@@ -45,8 +45,9 @@ public class BroodMother extends Boss implements Incrementable {
                 "&7&olayer of the Cosmoverse.",
                 "&7&oAlthough, it's still a fighter..",
                 "",
-                "&5&lDIFFICULTY",
-                "&5Elite"
+                "&5&lINFO",
+                " &f• Difficulty: &e&lMEDIUM",
+                " &f• Warzone Only: &c&lFALSE"
         );
     }
 

@@ -38,7 +38,7 @@ public class ChristmasInventory {
             }
             ChristmasPlugin.getInstance().getChristmasManager().setAlreadyBought(player);
             player.getInventory().addItem(ChristmasPlugin.getInstance().getChristmasManager().getCurrentItem().clone());
-            Bukkit.broadcastMessage(CC.translate("&2&l<&a&lSanta&2&l> &f" + player.getName() + " &ahas just claimed the " + getCurrentItem().getItemStack().getItemMeta().getDisplayName() + " &afrom the daily &f/santa&a present!"));
+            Bukkit.broadcastMessage(CC.translate("&2&l<&a&lSanta&2&l> &f" + player.getName() + " &ahas just claimed the " + getCurrentItem().getItemStack().getItemMeta().getDisplayName() + "&r &afrom the daily &f/santa&a present!"));
         }){
         };
     }

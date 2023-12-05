@@ -49,8 +49,9 @@ public class TreasureGoblin extends Boss implements Incrementable {
                 "&7&ofor treasures his family left",
                 "&7&obehind in 2018.. take more from him",
                 "",
-                "&6&lDIFFICULTY",
-                "&6Event"
+                "&6&lINFO",
+                " &f• Difficulty: &6&lEVENT",
+                " &f• Warzone Only: &c&lFALSE"
         );
     }
 

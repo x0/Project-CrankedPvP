@@ -47,8 +47,9 @@ public class CrazedWerewolf extends Boss implements Incrementable {
                 "&7&oUnless it was crazy, and had unusual",
                 "&7&oideas and intentions...",
                 "",
-                "&b&lDIFFICULTY",
-                "&bEasy"
+                "&b&lINFO",
+                " &f• Difficulty: &a&lEASY",
+                " &f• Warzone Only: &c&lFALSE"
         );
     }
 
