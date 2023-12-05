@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor;
+package net.crankedpvp.adminarmor.adminarmor.current;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,11 +14,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class NemesisAndTheFallen extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
-
+public class SnowflakeSlippers extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
     @Override
     public String getName() {
-        return "Nemesis And The Fallen";
+        return "Snowflake Slippers";
     }
 
     @Override
@@ -28,17 +27,16 @@ public class NemesisAndTheFallen extends AdminArmor implements CustomEnchantment
 
     @Override
     public String getDisplayName() {
-        return "&f&kii&r &5&lNemesis &f&land the &d&lFallen &f&kii&r";
+        return "&f&ki&r&b❆&f&ki&r &b&lSnowflake Slippers &f&ki&r&b❆&f&ki&r";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
                 "",
-                "&dYou shall &5dig &dyour own &5grave",
-                "&dDeath is uncertain, follow those who &5&olurk",
-                "&dWalk the silent steps,",
-                "&dand let them see &4&lhell..."
+                "&bFor someone who thinks they are from a",
+                "&bmovie, they think they are Elsa..",
+                "&bIn reality they are not, but just as powerful."
         );
     }
 
@@ -47,7 +45,15 @@ public class NemesisAndTheFallen extends AdminArmor implements CustomEnchantment
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("abyss"), 4);
+            put(enchantRegister.getEnchantmentFromID("springs"), 2);
+            put(enchantRegister.getEnchantmentFromID("rocketescape"), 3);
+            put(enchantRegister.getEnchantmentFromID("frozen"), 3);
+            put(enchantRegister.getEnchantmentFromID("hardened"), 3);
+            put(enchantRegister.getEnchantmentFromID("stormcaller"), 4);
+            put(enchantRegister.getEnchantmentFromID("cactus"), 2);
+            put(enchantRegister.getEnchantmentFromID("voodoo"), 6);
+            put(enchantRegister.getEnchantmentFromID("wither"), 5);
+            put(enchantRegister.getEnchantmentFromID("poisoned"), 4);
         }};
     }
 
@@ -58,12 +64,12 @@ public class NemesisAndTheFallen extends AdminArmor implements CustomEnchantment
 
     @Override
     public boolean isHolyWhitescrolled() {
-        return true;
+        return false;
     }
 
     @Override
     public int getArmorOrbLevel() {
-        return 10;
+        return 0;
     }
 
     @Override
@@ -76,6 +82,7 @@ public class NemesisAndTheFallen extends AdminArmor implements CustomEnchantment
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminArmorAPI.getArmorSetFromID("wraith");
+        //return AdminArmorAPI.getArmorSetFromID("rover");
+        return AdminArmorAPI.getArmorSetFromID("yeti");
     }
 }

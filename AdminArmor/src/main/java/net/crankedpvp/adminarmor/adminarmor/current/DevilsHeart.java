@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor;
+package net.crankedpvp.adminarmor.adminarmor.current;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,29 +14,31 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class AbyssWalkingSabatons extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+public class DevilsHeart extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+
     @Override
     public String getName() {
-        return "Abyss Walking Sabatons";
+        return "The Devils Heart";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_BOOTS;
+        return Material.DIAMOND_CHESTPLATE;
     }
 
     @Override
     public String getDisplayName() {
-        return "&d&kii&r &f&lAbyss Walking Sabatons &d&kii&r";
+        return "&f&l<&c&l❤ &4&lThe Devil's Heart &c&l❤&f&l>";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
                 "",
-                "&fShoes that allow the wearer to walk",
-                "&fon the ocean floor and summon creatures",
-                "&ffrom the deep to do their bidding."
+                "&cA legendary object of unsurpassed power and mystery.",
+                "&cAn isolated archaeological outpost has suddenly",
+                "&cstopped responding to repeated requests for information"
+
         );
     }
 
@@ -45,7 +47,8 @@ public class AbyssWalkingSabatons extends AdminArmor implements CustomEnchantmen
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("abyss"), 4);
+            put(enchantRegister.getEnchantmentFromID("fat"), 6);
+            //put(enchantRegister.getEnchantmentFromID("mirror"), 5);
         }};
     }
 
@@ -61,7 +64,7 @@ public class AbyssWalkingSabatons extends AdminArmor implements CustomEnchantmen
 
     @Override
     public int getArmorOrbLevel() {
-        return 0;
+        return 10;
     }
 
     @Override
@@ -74,7 +77,6 @@ public class AbyssWalkingSabatons extends AdminArmor implements CustomEnchantmen
 
     @Override
     public ArmorSet getArmorSet() {
-        //return AdminArmorAPI.getArmorSetFromID("rover");
-        return AdminArmorAPI.getArmorSetFromID("yijki");
+        return AdminArmorAPI.getArmorSetFromID("draco");
     }
 }

@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor;
+package net.crankedpvp.adminarmor.adminarmor.current;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,29 +14,31 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class StarForgedChausses extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+public class HoodOfDarkSouls extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+
     @Override
     public String getName() {
-        return "Star Forged Chausses";
+        return "Hood Of Dark Souls";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_LEGGINGS;
+        return Material.DIAMOND_HELMET;
     }
 
     @Override
     public String getDisplayName() {
-        return "&6&kii&r &e&lStar Forged Chausses &6&kii&r";
+        return "&f&kii&r &4&l&oHood&r &c&lof &4&l&nDark Souls&r &f&kii&r";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
                 "",
-                "&eLeg armor forged from the hearts of dying stars",
-                "&ethat grant the wearer the power to manipulate",
-                "&egravity and shoot beams of intense &b&l&nENERGY."
+                "&4You start to feel dizzy as Dark Souls",
+                "&4play tricks on your mind...,",
+                "&4You were told this wouldn't be easy,",
+                "&4and now you &l&nSUFFER&r &4the consequences."
         );
     }
 
@@ -45,9 +47,18 @@ public class StarForgedChausses extends AdminArmor implements CustomEnchantments
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("lucky"), 10);
-            put(enchantRegister.getEnchantmentFromID("obsidianshield"), 1);
-            put(enchantRegister.getEnchantmentFromID("anticactus"), 1);
+            put(enchantRegister.getEnchantmentFromID("divineenlighted"), 1);
+
+            put(enchantRegister.getEnchantmentFromID("drunk"), 4);
+            put(enchantRegister.getEnchantmentFromID("deathgod"), 3);
+            put(enchantRegister.getEnchantmentFromID("armored"), 4);
+
+            put(enchantRegister.getEnchantmentFromID("tank"), 4);
+            put(enchantRegister.getEnchantmentFromID("valor"), 5);
+            put(enchantRegister.getEnchantmentFromID("angelic"), 5);
+            put(enchantRegister.getEnchantmentFromID("implants"), 3);
+
+            put(enchantRegister.getEnchantmentFromID("endershift"), 3);
         }};
     }
 
@@ -63,7 +74,7 @@ public class StarForgedChausses extends AdminArmor implements CustomEnchantments
 
     @Override
     public int getArmorOrbLevel() {
-        return 0;
+        return 11;
     }
 
     @Override
@@ -76,7 +87,7 @@ public class StarForgedChausses extends AdminArmor implements CustomEnchantments
 
     @Override
     public ArmorSet getArmorSet() {
-        //return AdminArmorAPI.getArmorSetFromID("fortune");
-        return AdminArmorAPI.getArmorSetFromID("dragon");
+        return AdminArmorAPI.getArmorSetFromID("reaper");
+        //return AdminArmorAPI.getArmorSetFromID("diablo");
     }
 }

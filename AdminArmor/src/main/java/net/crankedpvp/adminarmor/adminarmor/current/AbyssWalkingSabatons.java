@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor;
+package net.crankedpvp.adminarmor.adminarmor.current;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,31 +14,29 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class HoodOfDarkSouls extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
-
+public class AbyssWalkingSabatons extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
     @Override
     public String getName() {
-        return "Hood Of Dark Souls";
+        return "Abyss Walking Sabatons";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_HELMET;
+        return Material.DIAMOND_BOOTS;
     }
 
     @Override
     public String getDisplayName() {
-        return "&f&kii&r &4&l&oHood&r &c&lof &4&l&nDark Souls&r &f&kii&r";
+        return "&d&kii&r &f&lAbyss Walking Sabatons &d&kii&r";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
                 "",
-                "&4You start to feel dizzy as Dark Souls",
-                "&4play tricks on your mind...,",
-                "&4You were told this wouldn't be easy,",
-                "&4and now you &l&nSUFFER&r &4the consequences."
+                "&fShoes that allow the wearer to walk",
+                "&fon the ocean floor and summon creatures",
+                "&ffrom the deep to do their bidding."
         );
     }
 
@@ -47,18 +45,7 @@ public class HoodOfDarkSouls extends AdminArmor implements CustomEnchantments, V
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("divineenlighted"), 1);
-
-            put(enchantRegister.getEnchantmentFromID("drunk"), 4);
-            put(enchantRegister.getEnchantmentFromID("deathgod"), 3);
-            put(enchantRegister.getEnchantmentFromID("armored"), 4);
-
-            put(enchantRegister.getEnchantmentFromID("tank"), 4);
-            put(enchantRegister.getEnchantmentFromID("valor"), 5);
-            put(enchantRegister.getEnchantmentFromID("angelic"), 5);
-            put(enchantRegister.getEnchantmentFromID("implants"), 3);
-
-            put(enchantRegister.getEnchantmentFromID("endershift"), 3);
+            put(enchantRegister.getEnchantmentFromID("abyss"), 4);
         }};
     }
 
@@ -74,7 +61,7 @@ public class HoodOfDarkSouls extends AdminArmor implements CustomEnchantments, V
 
     @Override
     public int getArmorOrbLevel() {
-        return 11;
+        return 0;
     }
 
     @Override
@@ -87,7 +74,7 @@ public class HoodOfDarkSouls extends AdminArmor implements CustomEnchantments, V
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminArmorAPI.getArmorSetFromID("reaper");
-        //return AdminArmorAPI.getArmorSetFromID("diablo");
+        //return AdminArmorAPI.getArmorSetFromID("rover");
+        return AdminArmorAPI.getArmorSetFromID("yijki");
     }
 }

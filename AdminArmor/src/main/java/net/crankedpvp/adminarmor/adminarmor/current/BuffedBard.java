@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor;
+package net.crankedpvp.adminarmor.adminarmor.current;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,30 +14,27 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class CaptainsDreadHelm extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
-
+public class BuffedBard extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
     @Override
     public String getName() {
-        return "Captains Dread Helm";
+        return "Buffed Bard";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_HELMET;
+        return Material.GOLD_BOOTS;
     }
 
     @Override
     public String getDisplayName() {
-        return "&4&kii&r &c&lCaptains Dread Helm &4&kii&r";
+        return "&e&kii&r &6&lBuffed Bard &e&kii&r";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
                 "",
-                "&cA helmet made from the timbers of a cursed",
-                "&cship, granting the wearer the power to",
-                "&ccommand the winds and waves."
+                "&fBard sucks.. so you need me!"
         );
     }
 
@@ -46,9 +43,10 @@ public class CaptainsDreadHelm extends AdminArmor implements CustomEnchantments,
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("drunk"), 4);
-            put(enchantRegister.getEnchantmentFromID("enlighted"), 3);
-            put(enchantRegister.getEnchantmentFromID("implants"), 3);
+            put(enchantRegister.getEnchantmentFromID("abyss"), 4);
+            put(enchantRegister.getEnchantmentFromID("divineenlighted"), 2);
+            put(enchantRegister.getEnchantmentFromID("polymorphicmetaphysical"), 2);
+            put(enchantRegister.getEnchantmentFromID("etherealdodge"), 1);
         }};
     }
 
@@ -59,7 +57,7 @@ public class CaptainsDreadHelm extends AdminArmor implements CustomEnchantments,
 
     @Override
     public boolean isHolyWhitescrolled() {
-        return false;
+        return true;
     }
 
     @Override
@@ -77,7 +75,7 @@ public class CaptainsDreadHelm extends AdminArmor implements CustomEnchantments,
 
     @Override
     public ArmorSet getArmorSet() {
-        //return AdminArmorAPI.getArmorSetFromID("pirate");
-        return AdminArmorAPI.getArmorSetFromID("phantom");
+        //return AdminArmorAPI.getArmorSetFromID("rover");
+        return AdminArmorAPI.getArmorSetFromID("bard");
     }
 }

@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor;
+package net.crankedpvp.adminarmor.adminarmor.current;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,37 +14,40 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class TasteTheRainbow extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+public class NemesisAndTheFallen extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+
     @Override
     public String getName() {
-        return "Taste The Rainbow";
+        return "Nemesis And The Fallen";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_LEGGINGS;
+        return Material.DIAMOND_BOOTS;
     }
 
     @Override
     public String getDisplayName() {
-        return "&f&l~-=&4&lT&c&la&6&ls&e&lt&a&le &2&lThe Ra&b&li&9&ln&1&lb&5&lo&d&lw&f&l=-~";
+        return "&f&kii&r &5&lNemesis &f&land the &d&lFallen &f&kii&r";
     }
 
     @Override
     public List<String> getLore() {
-        return Arrays.asList("", "&fYes, it's &c&l&nB&6&l&nR&e&l&nO&a&l&nK&b&l&nE&d&l&nN&5&l&n!&r &fWanna &9CRY?", "");
+        return Arrays.asList(
+                "",
+                "&dYou shall &5dig &dyour own &5grave",
+                "&dDeath is uncertain, follow those who &5&olurk",
+                "&dWalk the silent steps,",
+                "&dand let them see &4&lhell..."
+        );
     }
+
 
     @Override
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("tank"), 4);
-            put(enchantRegister.getEnchantmentFromID("obsidianshield"), 1);
-            put(enchantRegister.getEnchantmentFromID("divineenlighted"), 1);
-            put(enchantRegister.getEnchantmentFromID("armored"), 4);
-            put(enchantRegister.getEnchantmentFromID("angelic"), 5);
-            put(enchantRegister.getEnchantmentFromID("valor"), 5);
+            put(enchantRegister.getEnchantmentFromID("abyss"), 4);
         }};
     }
 
@@ -73,6 +76,6 @@ public class TasteTheRainbow extends AdminArmor implements CustomEnchantments, V
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminArmorAPI.getArmorSetFromID("phantom");
+        return AdminArmorAPI.getArmorSetFromID("wraith");
     }
 }

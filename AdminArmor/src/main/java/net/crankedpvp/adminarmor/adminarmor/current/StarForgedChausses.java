@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor;
+package net.crankedpvp.adminarmor.adminarmor.current;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,29 +14,29 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class SnowflakeSlippers extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+public class StarForgedChausses extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
     @Override
     public String getName() {
-        return "Snowflake Slippers";
+        return "Star Forged Chausses";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_BOOTS;
+        return Material.DIAMOND_LEGGINGS;
     }
 
     @Override
     public String getDisplayName() {
-        return "&f&ki&r&b❆&f&ki&r &b&lSnowflake Slippers &f&ki&r&b❆&f&ki&r";
+        return "&6&kii&r &e&lStar Forged Chausses &6&kii&r";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
                 "",
-                "&bFor someone who thinks they are from a",
-                "&bmovie, they think they are Elsa..",
-                "&bIn reality they are not, but just as powerful."
+                "&eLeg armor forged from the hearts of dying stars",
+                "&ethat grant the wearer the power to manipulate",
+                "&egravity and shoot beams of intense &b&l&nENERGY."
         );
     }
 
@@ -45,15 +45,9 @@ public class SnowflakeSlippers extends AdminArmor implements CustomEnchantments,
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("springs"), 2);
-            put(enchantRegister.getEnchantmentFromID("rocketescape"), 3);
-            put(enchantRegister.getEnchantmentFromID("frozen"), 3);
-            put(enchantRegister.getEnchantmentFromID("hardened"), 3);
-            put(enchantRegister.getEnchantmentFromID("stormcaller"), 4);
-            put(enchantRegister.getEnchantmentFromID("cactus"), 2);
-            put(enchantRegister.getEnchantmentFromID("voodoo"), 6);
-            put(enchantRegister.getEnchantmentFromID("wither"), 5);
-            put(enchantRegister.getEnchantmentFromID("poisoned"), 4);
+            put(enchantRegister.getEnchantmentFromID("lucky"), 10);
+            put(enchantRegister.getEnchantmentFromID("obsidianshield"), 1);
+            put(enchantRegister.getEnchantmentFromID("anticactus"), 1);
         }};
     }
 
@@ -64,7 +58,7 @@ public class SnowflakeSlippers extends AdminArmor implements CustomEnchantments,
 
     @Override
     public boolean isHolyWhitescrolled() {
-        return false;
+        return true;
     }
 
     @Override
@@ -82,7 +76,7 @@ public class SnowflakeSlippers extends AdminArmor implements CustomEnchantments,
 
     @Override
     public ArmorSet getArmorSet() {
-        //return AdminArmorAPI.getArmorSetFromID("rover");
-        return AdminArmorAPI.getArmorSetFromID("yeti");
+        //return AdminArmorAPI.getArmorSetFromID("fortune");
+        return AdminArmorAPI.getArmorSetFromID("dragon");
     }
 }

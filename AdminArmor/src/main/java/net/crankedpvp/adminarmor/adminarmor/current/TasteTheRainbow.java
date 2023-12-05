@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor;
+package net.crankedpvp.adminarmor.adminarmor.current;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,39 +14,37 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class BuffedBard extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+public class TasteTheRainbow extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
     @Override
     public String getName() {
-        return "Buffed Bard";
+        return "Taste The Rainbow";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.GOLD_BOOTS;
+        return Material.DIAMOND_LEGGINGS;
     }
 
     @Override
     public String getDisplayName() {
-        return "&e&kii&r &6&lBuffed Bard &e&kii&r";
+        return "&f&l~-=&4&lT&c&la&6&ls&e&lt&a&le &2&lThe Ra&b&li&9&ln&1&lb&5&lo&d&lw&f&l=-~";
     }
 
     @Override
     public List<String> getLore() {
-        return Arrays.asList(
-                "",
-                "&fBard sucks.. so you need me!"
-        );
+        return Arrays.asList("", "&fYes, it's &c&l&nB&6&l&nR&e&l&nO&a&l&nK&b&l&nE&d&l&nN&5&l&n!&r &fWanna &9CRY?", "");
     }
-
 
     @Override
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("abyss"), 4);
-            put(enchantRegister.getEnchantmentFromID("divineenlighted"), 2);
-            put(enchantRegister.getEnchantmentFromID("polymorphicmetaphysical"), 2);
-            put(enchantRegister.getEnchantmentFromID("etherealdodge"), 1);
+            put(enchantRegister.getEnchantmentFromID("tank"), 4);
+            put(enchantRegister.getEnchantmentFromID("obsidianshield"), 1);
+            put(enchantRegister.getEnchantmentFromID("divineenlighted"), 1);
+            put(enchantRegister.getEnchantmentFromID("armored"), 4);
+            put(enchantRegister.getEnchantmentFromID("angelic"), 5);
+            put(enchantRegister.getEnchantmentFromID("valor"), 5);
         }};
     }
 
@@ -62,7 +60,7 @@ public class BuffedBard extends AdminArmor implements CustomEnchantments, Vanill
 
     @Override
     public int getArmorOrbLevel() {
-        return 0;
+        return 10;
     }
 
     @Override
@@ -75,7 +73,6 @@ public class BuffedBard extends AdminArmor implements CustomEnchantments, Vanill
 
     @Override
     public ArmorSet getArmorSet() {
-        //return AdminArmorAPI.getArmorSetFromID("rover");
-        return AdminArmorAPI.getArmorSetFromID("bard");
+        return AdminArmorAPI.getArmorSetFromID("phantom");
     }
 }

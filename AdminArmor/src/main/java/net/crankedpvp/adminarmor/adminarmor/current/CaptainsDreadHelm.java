@@ -1,4 +1,4 @@
-package net.crankedpvp.adminarmor.adminarmor;
+package net.crankedpvp.adminarmor.adminarmor.current;
 
 import net.crankedpvp.adminarmor.AdminArmorAPI;
 import net.crankedpvp.adminarmor.struct.AdminArmor;
@@ -14,31 +14,30 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class DevilsHeart extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
+public class CaptainsDreadHelm extends AdminArmor implements CustomEnchantments, VanillaEnchantments {
 
     @Override
     public String getName() {
-        return "The Devils Heart";
+        return "Captains Dread Helm";
     }
 
     @Override
     public Material getMaterial() {
-        return Material.DIAMOND_CHESTPLATE;
+        return Material.DIAMOND_HELMET;
     }
 
     @Override
     public String getDisplayName() {
-        return "&f&l<&c&l❤ &4&lThe Devil's Heart &c&l❤&f&l>";
+        return "&4&kii&r &c&lCaptains Dread Helm &4&kii&r";
     }
 
     @Override
     public List<String> getLore() {
         return Arrays.asList(
                 "",
-                "&cA legendary object of unsurpassed power and mystery.",
-                "&cAn isolated archaeological outpost has suddenly",
-                "&cstopped responding to repeated requests for information"
-
+                "&cA helmet made from the timbers of a cursed",
+                "&cship, granting the wearer the power to",
+                "&ccommand the winds and waves."
         );
     }
 
@@ -47,8 +46,9 @@ public class DevilsHeart extends AdminArmor implements CustomEnchantments, Vanil
     public Map<Enchantment, Integer> getCustomEnchantments() {
         EnchantRegister enchantRegister = EnchantRegister.getInstance();
         return new HashMap<Enchantment, Integer>() {{
-            put(enchantRegister.getEnchantmentFromID("fat"), 6);
-            //put(enchantRegister.getEnchantmentFromID("mirror"), 5);
+            put(enchantRegister.getEnchantmentFromID("drunk"), 4);
+            put(enchantRegister.getEnchantmentFromID("enlighted"), 3);
+            put(enchantRegister.getEnchantmentFromID("implants"), 3);
         }};
     }
 
@@ -59,12 +59,12 @@ public class DevilsHeart extends AdminArmor implements CustomEnchantments, Vanil
 
     @Override
     public boolean isHolyWhitescrolled() {
-        return true;
+        return false;
     }
 
     @Override
     public int getArmorOrbLevel() {
-        return 10;
+        return 0;
     }
 
     @Override
@@ -77,6 +77,7 @@ public class DevilsHeart extends AdminArmor implements CustomEnchantments, Vanil
 
     @Override
     public ArmorSet getArmorSet() {
-        return AdminArmorAPI.getArmorSetFromID("draco");
+        //return AdminArmorAPI.getArmorSetFromID("pirate");
+        return AdminArmorAPI.getArmorSetFromID("phantom");
     }
 }
