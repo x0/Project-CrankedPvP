@@ -69,7 +69,7 @@ public class SkullUtils {
         NBTCompound propertiesCompound = skullOwnerCompound.getCompound("Properties");
         if(propertiesCompound == null) return null;
         if(propertiesCompound.getCompoundList("textures") == null) return null;
-        propertiesCompound.getCompoundList("textures").stream().filter(nbtListCompound -> nbtListCompound.hasKey("Value")).forEach(nbtListCompound -> nbtListCompound.getString("Value"));
+        propertiesCompound.getCompoundList("textures").stream().filter(nbtListCompound -> nbtListCompound.hasTag("Value")).forEach(nbtListCompound -> nbtListCompound.getString("Value"));
         return nbtItem.getItem();
     }
 

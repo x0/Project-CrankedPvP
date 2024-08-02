@@ -82,7 +82,6 @@ public class MonthlyCrateManager {
             }
             Reward reward = new Reward(itemStack, fileConfiguration.getConfigurationSection("rewards." + key).getDouble("chance"), LootType.valueOf(fileConfiguration.getConfigurationSection("rewards." + key).getString("loot-type").toUpperCase()), fileConfiguration.getConfigurationSection("rewards."+key).getString("special-name"));
             rewards.add(reward);
-            System.out.println("added reward: " + reward.getGetSpecialName());
         });
         return rewards;
     }

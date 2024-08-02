@@ -45,17 +45,17 @@ public class DiscordSyncPlugin extends JavaPlugin {
     }
 
     public void onEnable() {
-        Bukkit.getScheduler().runTaskAsynchronously(this, (Runnable)(() -> {
+        Bukkit.getScheduler().runTaskAsynchronously(this, () -> {
             try {
                 this.jda = (new JDABuilder()).setToken(TOKEN).setActivity(Activity.playing("play.crankedpvp.org")).setStatus(OnlineStatus.ONLINE).build();
             } catch (LoginException var2) {
-                Bukkit.getScheduler().runTask(this, (Runnable)(() -> {
+                Bukkit.getScheduler().runTask(this, () -> {
                     Bukkit.getPluginManager().disablePlugin(this);
                     throw new RuntimeException("Shutting Discord Link plugin down, failed to initiate bot!", var2);
-                }));
+                });
             }
 
-            Bukkit.getScheduler().runTask(this, (Runnable)(() -> {
+            Bukkit.getScheduler().runTask(this, () -> {
                 this.commandManager = new CommandManager(this, true);
                 this.syncManager = new SyncManager(this);
                 this.chatListener = new ChatListener(this);
@@ -64,16 +64,16 @@ public class DiscordSyncPlugin extends JavaPlugin {
                 this.commandManager.register(new UnSyncCommand(this));
                 this.discordListener = new DiscordListener(this);
                 this.jda.addEventListener(this.discordListener);
-            }));
-        }));
+            });
+        });
         this.databaseManager = new DatabaseManager(this);
         Bukkit.getScheduler().runTaskAsynchronously(this, ()-> {
             try {
                 DiscordSyncPlugin.this.databaseManager.connect();
                 DiscordSyncPlugin.this.databaseManager.createTable();
-                Bukkit.getScheduler().runTaskLater(DiscordSyncPlugin.this, (Runnable)(() -> {
+                Bukkit.getScheduler().runTaskLater(DiscordSyncPlugin.this, () -> {
                     DiscordSyncPlugin.this.databaseManager.fetchMap();
-                }), 5L);
+                }, 5L);
                 DiscordSyncPlugin.this.databaseManager.autoReconnect(850);
             } catch (Exception var2) {
                 var2.printStackTrace();

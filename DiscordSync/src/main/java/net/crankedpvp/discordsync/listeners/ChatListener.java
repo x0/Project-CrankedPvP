@@ -1,7 +1,6 @@
 package net.crankedpvp.discordsync.listeners;
 
 
-
 import net.crankedpvp.crankedutils.utils.CC;
 import net.crankedpvp.discordsync.DiscordSyncPlugin;
 import net.crankedpvp.discordsync.utils.DiscordSettings;
@@ -13,7 +12,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.*;
 
@@ -114,9 +112,9 @@ public class ChatListener implements Listener {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " permission set cranked.kit.faction true");                        }
 
         if (player.hasPermission("cranked.kit.media") && !isYoutuber(player) && !player.isOp()) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent set corrupt");
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent remove media");
         } else if (isYoutuber(player) && !player.hasPermission("cranked.kit.media") && !player.isOp()) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent set media");
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "lp user " + player.getUniqueId() + " parent add media");
         }
 
     }

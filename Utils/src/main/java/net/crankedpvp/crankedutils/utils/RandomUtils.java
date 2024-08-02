@@ -2,10 +2,7 @@ package net.crankedpvp.crankedutils.utils;
 
 import org.bukkit.inventory.ItemStack;
 
-import java.util.Collection;
-import java.util.Map;
-import java.util.Random;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class RandomUtils {

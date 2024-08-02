@@ -1,10 +1,10 @@
 package net.crankedpvp.crankedcore.managers;
 
-import com.massivecraft.factions.util.Clickable;
 import net.crankedpvp.crankedcore.CrankedCore;
 import net.crankedpvp.crankedcore.struct.GiveAway;
 import net.crankedpvp.crankedcore.tasks.GiveAwayTask;
 import net.crankedpvp.crankedutils.utils.CC;
+import net.crankedpvp.crankedutils.utils.Clickable;
 import net.crankedpvp.crankedutils.utils.JSONMessage;
 import org.apache.commons.lang.StringUtils;
 import org.bukkit.Bukkit;
@@ -13,7 +13,10 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.Random;
 
 public class GiveAwayManager {
 

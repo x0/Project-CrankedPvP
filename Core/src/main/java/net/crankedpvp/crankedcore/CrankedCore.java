@@ -42,9 +42,7 @@ import net.crankedpvp.storageutils.StorageUtils;
 import net.crankedpvp.storageutils.gson.Gson;
 import net.crankedpvp.storageutils.gson.reflect.TypeToken;
 import net.milkbowl.vault.economy.Economy;
-import net.minecraft.server.v1_8_R3.PacketPlayOutNamedSoundEffect;
 import org.bukkit.Bukkit;
-import org.bukkit.Sound;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -238,6 +236,7 @@ public class CrankedCore extends JavaPlugin {
         this.commandManager.register(new ProxyPatchCommand(this));
         this.commandManager.register(new FixCommand(this));
         this.commandManager.register(new MoreCommand(this));
+        this.commandManager.register(new SeeAllCommand());
 
 
     }

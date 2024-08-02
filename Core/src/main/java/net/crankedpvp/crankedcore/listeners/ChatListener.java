@@ -148,12 +148,10 @@ public class ChatListener  implements Listener {
 
                 clickable.add( "&8[" + faction.getRelationTo(recipientFaction).getColor() + fPlayer.getChatTag() + "&8]&r ",
                         "&4&lFaction Info: &f" + faction.getTag() + " \n" +
-                                "&8 • &cStrikes: &f" + faction.getStrikes().size() + " \n" +
                                 "&8 • &cPower: &a" + (int) faction.getPower() + "&8/&a" + (int) faction.getPowerMax() + " \n" +
                                 "&8 • &cShield: &f" + shieldStatus + "\n" +
                                 "&8 • &cOnline: &f" + faction.getOnlinePlayers().size() + " \n" +
                                 "&8 • &cFtop: &f#" + SpawnerPlugin.getInstance().getFactionsTopManager().getFactionTop(faction) + " \n" + " \n" +
-                                //"&4* &cFaction Koth Wins: &f" + CosmicKOTHAPI.getFactionKothWins(FactionUtils.getFaction(event.getPlayer())) + " \n\n" +
                                 "&7&oClick to view this faction",
                         "/f who " + player.getName()
                 );

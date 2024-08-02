@@ -80,6 +80,9 @@
         <module>FactionLogs</module>
         <module>DeadMansChest</module>
         <module>PvPTop</module>
+        <module>HypeBoxes</module>
+        <module>HypeBoxes</module>
+        <module>AstroGlint</module>
     </modules>
 
     <properties>
@@ -87,7 +90,7 @@
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <particle-api-version>1.7</particle-api-version>
-        <item-nbt-api-plugin-version>2.9.2</item-nbt-api-plugin-version>
+        <item-nbt-api-plugin-version>2.12.2</item-nbt-api-plugin-version>
         <triumph-gui-version>3.1.2</triumph-gui-version>
         <spigot-version>1.8.8-R0.1-SNAPSHOT</spigot-version>
         <lombok-version>1.18.24</lombok-version>

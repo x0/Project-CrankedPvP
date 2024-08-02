@@ -24,6 +24,7 @@ public class CrankedLootboxes extends JavaPlugin {
     @Getter
     private LootboxManager lootboxManager;
 
+
     @Getter
     private CommandManager commandManager;
 
